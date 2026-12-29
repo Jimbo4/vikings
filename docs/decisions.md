@@ -98,3 +98,14 @@ Rapporto in `qa/reports/m1-balance.md`.
 - **Catene:** il limite di un colpo vale per generazione e per tipo di effetto, altrimenti Thurisaz e Hagalaz si ostacolano contro la regola della somma.
 - **C1 sospesa:** si riparte dai valori attuali e si rimisura con Picco dell'aquila, zattere a pagamento e nemici nuovi. Un'armatura di 10 è l'ultima risorsa: annullerebbe quasi del tutto la Vedetta.
 - **Il bot conosce il percorso, il giocatore no** (G-22): le vittorie del bot sono un limite superiore. La difficoltà media si conferma solo con la prova dell'utente.
+
+## D-021: interfaccia minimale approvata
+Riferimento: scene `battle`, `battle_compact`, `battle_rune` e `battle_tower` in `art/scenes/` (f1a247f). Due caratteri: `saga` per titoli e numeri, `skald` per le frasi. Correzioni da fare senza una nuova approvazione:
+1. **Barra in alto:** numeri e pulsanti bianchi spariscono sulla neve. Serve una fascia scura dello stesso piano del pannello in basso, senza bordi.
+2. **Scelta della runa:** le rune offerte sono 2; 3 solo con il nodo Occhio di Odino. La disposizione deve reggere entrambi i casi.
+3. **Fusioni:** il nome compare solo se già scoperta, altrimenti "???" (U-03).
+4. **Rune sulle torri:** ora stanno a metà tra due torri e non si capisce di chi sono. Vanno sotto la torre, accanto al prezzo.
+5. **Vendi:** moneta e "+55" non bastano a capire che si vende. Qui serve la parola.
+6. **Torre troppo cara:** si attenua tutta la torre, non solo il prezzo.
+7. **Picco dell'aquila:** deve distinguersi dalle montagne dello sfondo, con nido più grande e un elemento in legno, il colore delle nostre costruzioni.
+8. **Ventaglio di Berkano:** i tre colpi si aprono subito, così si contano.

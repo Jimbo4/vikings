@@ -4,7 +4,7 @@
 
 **In corso:** secondo giro di M1 dopo il feedback dell'utente (D-019), tabella in `docs/m1.md`. Una partita si gioca già dall'inizio alla fine (2f2eeee).
 
-**Prossimo passo:** approvare o correggere le schermate finte della nuova interfaccia di ART. Poi provare zattere a pagamento, aquila, drago e serpente man mano che DEV li consegna.
+**Prossimo passo:** provare zattere a pagamento, aquila, drago e serpente man mano che DEV li consegna, poi la nuova interfaccia nel gioco (approvata, D-021). Infine Q2 e Q3 di QA e prova dell'utente.
 
 **Da sapere:**
 - QA propone per la Vedetta i valori C1 (`docs/progress/qa.md`): da rivalutare quando c'è il Picco dell'aquila.
