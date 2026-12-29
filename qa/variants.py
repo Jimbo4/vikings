@@ -18,7 +18,7 @@ import balance
 
 FIRST_SEED = 20001  # not the seeds of balance.py, so values are not fitted to the matches that check them
 NO_LIMIT = 99
-FREE = ["rules.raft_costs=[0,0,0,0]"]
+FREE = ["rules.raft_cell_cost=0"]
 RAFT_CASES = {"none": (0, []), "paid": (NO_LIMIT, []), "free": (NO_LIMIT, FREE)}
 
 

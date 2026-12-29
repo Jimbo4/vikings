@@ -2,14 +2,13 @@ extends SceneTree
 ## D-023: starts the game from its main scene and plays a whole match with touch
 ## events that go through the input system. It opens a window for about 30 s.
 ##
-##   godot --path game --resolution 432x936 --script res://tests/qa/real_launch.gd -- [PREFIX]
+##   godot --path game --max-fps 60 --resolution 432x936 --script res://tests/qa/real_launch.gd -- [PREFIX]
 ##
 ## With PREFIX it saves PREFIX_<step>.png. Useful sizes: 432x936, 450x800, 768x1024.
+## Without --max-fps a covered window runs too fast and touches get lost.
 ## Gold and the third set of runes are set by hand, to reach every panel.
 
 const CALM_SECONDS := 0.6
-const SMALLEST_TARGET := 44.0
-const PHONE_WIDTH := 360.0
 
 var _battle: Battle
 var _prefix: String = ""
@@ -48,36 +47,27 @@ func _run() -> void:
 
 func _build_and_buy() -> void:
 	var state: SimState = _battle.simulation.state
-	await _press("lookout")
-	await _touch_cell(_free_cell())
-	await _look("placing")
-	await _press("confirm")
-	_check(state.towers.size() == 1, "tower first, then cell")
-	state.gold += 200
-	await _touch_cell(_free_cell())
-	await _press("brazier")
-	await _press("confirm")
-	_check(state.towers.size() == 2, "cell first, then tower")
-	var move: Dictionary = _raft_move()
-	var card: Vector2 = _find("raft_" + state.rafts[0]).get_global_rect().get_center()
-	var goal: Vector2 = _battle.layout.to_canvas(SimGrid.center(move["cell"]))
-	_send_touch(card, true)
-	for i: int in 6:
-		_send_drag(card.lerp(goal, (i + 1) / 6.0))
-		await _frames(1)
-	_send_touch(goal, false)
+	state.gold += 60
 	await _frames(3)
-	_check(_battle.placement != null, "a dragged raft waits for the confirmation")
+	var goal: Vector2 = SimGrid.center(_free_cell())
+	await _drag("lookout", goal, "dragging")
+	_check(state.towers.size() == 1, "tower dragged to the field")
+	await _press("undo")
+	_check(state.towers.is_empty(), "tower taken back")
+	await _drag("lookout", goal)
+	_check(state.towers.size() == 1, "tower dragged again")
+	var move: Dictionary = _raft_move()
+	var card: String = "raft_" + state.rafts[0]
 	for i: int in move["rotation"]:
-		await _press("rotate")
-	await _touch_cell(move["cell"])
-	await _look("raft")
+		await _press(card)
+	var middle := Vector2.ZERO
+	var cells: Array[Vector2i] = SimCommands.raft_cells(state, 0, move["cell"], move["rotation"])
+	for cell: Vector2i in cells:
+		middle += SimGrid.center(cell) / cells.size()
 	var gold: int = state.gold
 	var cost: int = _battle.simulation.raft_cost(0)
-	if state.rafts_bought == 0:
-		await _press("confirm")
-		_check(state.gold == gold - cost, "raft paid")
-	_check(state.rafts_bought == 1, "raft bought")
+	await _drag(card, middle, "raft")
+	_check(state.rafts_bought == 1 and state.gold == gold - cost, "raft dragged and paid")
 
 
 func _play_controls() -> void:
@@ -106,8 +96,8 @@ func _play_controls() -> void:
 func _play_waves() -> void:
 	var state: SimState = _battle.simulation.state
 	var types: Array = state.content.towers.keys()
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in state.grid.height:
+		for x: int in state.grid.width:
 			_battle.simulation.apply({"type": "build", "tower": types[(x + y) % types.size()], "cell": Vector2i(x, y)})
 	Engine.time_scale = 6.0
 	var offers: int = 0
@@ -176,7 +166,7 @@ func _look(step: String) -> void:
 		var rect: Rect2 = button.get_global_rect()
 		if not Rect2(Vector2.ZERO, _battle.size).grow(0.5).encloses(rect):
 			_check(false, "%s: button out of the screen at %s" % [step, rect])
-		if minf(rect.size.x, rect.size.y) * PHONE_WIDTH / BattleLayout.WIDTH < SMALLEST_TARGET - 1.0:
+		if minf(rect.size.x, rect.size.y) < UiKit.TOUCH:
 			_check(false, "%s: button too small, %s" % [step, rect])
 	if _prefix != "":
 		await _frames(3)
@@ -233,6 +223,25 @@ func _touch(pos: Vector2) -> void:
 	await _frames(3)
 
 
+## Drags a card of the panel with a finger, so that the piece, which stays above
+## the finger, reaches a position in cells. The picture is taken before the release.
+func _drag(mark: String, goal: Vector2, step: String = "") -> void:
+	var card: Button = _find(mark)
+	if card == null:
+		_check(false, "card %s on screen" % mark)
+		return
+	var from: Vector2 = card.get_global_rect().get_center()
+	var to: Vector2 = _battle.layout.to_canvas(goal) - FieldTouches.FINGER_OFFSET
+	_send_touch(from, true)
+	for i: int in 6:
+		_send_drag(from.lerp(to, (i + 1) / 6.0))
+		await _frames(1)
+	if step != "":
+		await _look(step)
+	_send_touch(to, false)
+	await _frames(3)
+
+
 func _send_touch(pos: Vector2, pressed: bool) -> void:
 	var event := InputEventScreenTouch.new()
 	event.pressed = pressed
@@ -260,17 +269,19 @@ func _calm() -> void:
 
 
 func _free_cell() -> Vector2i:
-	for y: int in range(4, SimGrid.HEIGHT):
-		for x: int in SimGrid.WIDTH:
+	var grid: SimGrid = _battle.simulation.state.grid
+	for y: int in range(4, grid.height):
+		for x: int in grid.width:
 			var cell := Vector2i(x, y)
-			if _battle.simulation.state.grid.is_buildable(cell) and not _battle.simulation.state.tower_at.has(cell):
+			if grid.is_buildable(cell) and not _battle.simulation.state.tower_at.has(cell):
 				return cell
 	return SimGrid.NO_CELL
 
 
 func _raft_move() -> Dictionary:
-	for y: int in range(3, SimGrid.HEIGHT):
-		for x: int in SimGrid.WIDTH:
+	var grid: SimGrid = _battle.simulation.state.grid
+	for y: int in range(3, grid.height):
+		for x: int in grid.width:
 			for rotation: int in 4:
 				var move: Dictionary = {"type": "place_raft", "raft": 0, "cell": Vector2i(x, y), "rotation": rotation}
 				if _battle.simulation.check(move) == "":

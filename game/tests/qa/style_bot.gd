@@ -21,7 +21,7 @@ extends Bot
 ##   save        how much more than the gold in hand a purchase may cost before
 ##               the bot prefers a cheaper one
 ##   ignore      enemy types that the purchases do not take into account
-##   random      true plays random accepted moves, never selling
+##   random      true plays random accepted moves, never selling or undoing
 
 const TowerValue := preload("res://tests/qa/tower_value.gd")
 const DEFAULTS: Dictionary = {
@@ -127,8 +127,8 @@ func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
 		for raft: int in state.rafts.size():
 			if state.rafts.find(state.rafts[raft]) < raft or simulation.raft_cost(raft) > state.gold:
 				continue
-			for y: int in SimGrid.HEIGHT:
-				for x: int in SimGrid.WIDTH:
+			for y: int in state.grid.height:
+				for x: int in state.grid.width:
 					for rotation: int in 4:
 						var preview: Dictionary = simulation.preview_raft(raft, Vector2i(x, y), rotation)
 						if preview["error"] != "":
@@ -200,7 +200,7 @@ func _inscribe(simulation: Simulation, rune: String, type: String) -> bool:
 func _act_randomly(simulation: Simulation) -> void:
 	var by_kind: Dictionary = {}
 	for move: Dictionary in simulation.legal_moves():
-		if move["type"] != "sell":
+		if move["type"] not in ["sell", "undo"]:
 			by_kind.get_or_add(move["type"], []).append(move)
 	if by_kind.is_empty():
 		return

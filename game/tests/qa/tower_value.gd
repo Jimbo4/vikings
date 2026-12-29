@@ -141,7 +141,7 @@ func best_purchase(budget: int, max_towers: int) -> Dictionary:
 		return best
 	for type: String in _content.towers:
 		var cost: int = _simulation.build_cost(type)
-		if cost > budget or _weight(type) <= 0.0:
+		if cost > budget or _weight(type) <= 0.0 or _is_locked(type):
 			continue
 		for cell: Vector2i in _free_cells():
 			var more: Array[Dictionary] = towers.duplicate()
@@ -167,6 +167,10 @@ func _better(best: Dictionary, command: Dictionary, cost: int, gain: float) -> D
 	return {"command": command, "cost": cost, "ratio": ratio}
 
 
+func _is_locked(type: String) -> bool:
+	return _simulation.check({"type": BUILD, "tower": type, "cell": SimGrid.NO_CELL}) == "tower_locked"
+
+
 func _weight(type: String) -> float:
 	return 1.0 if _weights.is_empty() else _weights.get(type, _weights.get("*", 0.0))
 
@@ -180,8 +184,8 @@ func _current_towers() -> Array[Dictionary]:
 
 func _free_cells() -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in _simulation.state.grid.height:
+		for x: int in _simulation.state.grid.width:
 			var cell := Vector2i(x, y)
 			if _simulation.state.grid.is_buildable(cell) and not _simulation.state.tower_at.has(cell):
 				result.append(cell)

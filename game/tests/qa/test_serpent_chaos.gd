@@ -2,23 +2,22 @@ extends TestCase
 ## G-24 in real matches: random rafts, two serpents together, random pieces hurt
 ## or frozen. The unit tests cover each rule alone.
 
-const LEVEL := "fjord_01"
 const MATCHES := 40
 const LIMIT := 5 * 60 * SimState.TICK_RATE
 
 
 func test_serpents_stay_whole_and_accounts_match() -> void:
 	var content: Content = content_with({
-		"levels.fjord_01.gold": 1000,
-		"levels.fjord_01.rune_offers_after_waves": [],
-		"levels.fjord_01.waves": [{"bonus": 7, "groups": [{"enemy": "sea_serpent", "count": 2, "interval": 3.0}]}],
+		"levels.test.gold": 1000,
+		"levels.test.rune_offers_after_waves": [],
+		"levels.test.waves": [{"bonus": 7, "groups": [{"enemy": "sea_serpent", "count": 2, "interval": 3.0}]}],
 	})
 	var leaked: int = 0
 	var killed: int = 0
 	for match_seed: int in MATCHES:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = match_seed
-		var game := Simulation.new(content, LEVEL, match_seed)
+		var game := Simulation.new(content, TEST_LEVEL, match_seed)
 		_place_rafts(game, rng)
 		var gold: int = game.state.gold
 		game.apply({"type": "start_wave"})
@@ -61,7 +60,7 @@ func _place_rafts(game: Simulation, rng: RandomNumberGenerator) -> void:
 	for attempt: int in 150:
 		game.apply({
 			"type": "place_raft", "raft": rng.randi_range(0, 2), "rotation": rng.randi_range(0, 3),
-			"cell": Vector2i(rng.randi_range(0, SimGrid.WIDTH - 1), rng.randi_range(0, SimGrid.HEIGHT - 1)),
+			"cell": Vector2i(rng.randi_range(0, game.state.grid.width - 1), rng.randi_range(0, game.state.grid.height - 1)),
 		})
 
 
