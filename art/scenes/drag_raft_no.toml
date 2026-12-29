@@ -56,11 +56,11 @@ animation = "idle"
 frame = 1
 at = [256, 380]
 [[effect]]
-sprite = "cell_no"
-cell = [5, 10]
+sprite = "cell_mark"
+cell = [6, 10]
 [[effect]]
 sprite = "cell_no"
-cell = [6, 10]
+cell = [5, 10]
 [[effect]]
 sprite = "cell_no"
 cell = [6, 11]

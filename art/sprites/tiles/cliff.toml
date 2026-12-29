@@ -1,8 +1,12 @@
-# Crag for a single cell left over by the larger mountains. Pivot: centre of the block of cells it covers. See Scene.mountains for how blocks are chosen.
+# Crag for a single cell: five shapes, so that no two neighbours look alike. Pivot: centre of the block of cells it covers. See Scene.mountains for how blocks and shapes are chosen.
 generator = "terrain.mountain"
-pivot = [17, 24]
+pivot = [17, 32]
 [params]
-size = [34, 38]
+size = [34, 46]
 variants = [
-  [[16, 5, 3, 31, 36, 8]],
+  [[16, 13, 3, 31, 44, 8]],
+  [[20, 6, 4, 31, 44, 12]],
+  [[16, 25, 2, 32, 44, 0, 7]],
+  [[10, 24, 2, 20, 44, 0], [22, 12, 9, 32, 44, 9]],
+  [[24, 30, 12, 32, 44, 0, 4], [13, 17, 3, 25, 44, 6, 3]],
 ]

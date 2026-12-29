@@ -92,10 +92,11 @@ Ordine dal fondo: `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arro
 Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune`, `battle_rune_odin` e `battle_tower`.
 
 - **Piani:** uno solo, scuro (`k`), sopra e sotto il campo. `ui/plane` è bianco e si tinge: `k` fondo, `1` scelta corrente e azioni secondarie, `j` azione principale. Mai bordi, mai un riquadro dentro un altro.
+- **Sull'oro** testo e simboli sono piatti e scuri (`K`), senza contorno.
 - **Oro** solo per l'azione che conta: prossima ondata, potenziamento, slot dove posare la runa scelta.
 - **Zattere:** `ui/raft_<id>`, un quadretto per casella, mai ridimensionate.
 - **Torri:** lo sprite del gioco in piedi sul pannello. Prezzo e `runes_small` sotto la torre. Se costa troppo si attenua tutto: opacità 35%.
-- **Trascinamento:** chi si trascina resta attenuato al suo posto. L'anteprima sta due caselle sopra il dito, agganciata alla casella valida più vicina. Torre: `cell_mark` sulle caselle libere, `cell_ok` su quella scelta, cerchio della portata. Zattera: `cell_ok` su ogni quadretto, oppure `cell_no` (rosso con croce) su tutti se non ci sta.
+- **Trascinamento:** chi si trascina resta attenuato al suo posto. L'anteprima sta due caselle sopra il dito, agganciata alla casella valida più vicina. Torre: `cell_mark` sulle caselle libere, `cell_ok` su quella scelta, cerchio della portata. Zattera: `cell_ok` su ogni quadretto, oppure `cell_no` (rosso con croce) solo sui quadretti che impediscono la posa e `cell_mark` sugli altri; se il pezzo chiuderebbe ogni passaggio, `cell_no` su tutti.
 - **Torri da conquistare:** `ui/locked_<torre>` sui piedi della torre vera, `ui/lock` in basso a destra (+13, -5), sotto `ui/wave` e il numero dell'ondata del Guardiano.
 - **Annulla:** `ui/undo` tra zattere e pulsante d'oro, visibile solo quando c'è qualcosa da annullare.
 - **Scelta della runa:** `runes_large` e, sotto le torri, `runes` con `ui/slot`. Il nome di una fusione compare solo se già scoperta, altrimenti "???".

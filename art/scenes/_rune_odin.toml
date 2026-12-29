@@ -113,6 +113,8 @@ anchor = "panel"
 text = "+"
 at = [42, 60]
 align = "centre"
+colour = "K"
+outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "catapult"
@@ -131,6 +133,8 @@ anchor = "panel"
 text = "+"
 at = [83, 60]
 align = "centre"
+colour = "K"
+outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "slot"
@@ -149,6 +153,8 @@ anchor = "panel"
 text = "+"
 at = [124, 60]
 align = "centre"
+colour = "K"
+outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "slot"
@@ -171,6 +177,8 @@ anchor = "panel"
 text = "+"
 at = [178, 60]
 align = "centre"
+colour = "K"
+outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "slot"
@@ -197,6 +205,8 @@ anchor = "panel"
 text = "+"
 at = [245, 60]
 align = "centre"
+colour = "K"
+outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "slot"

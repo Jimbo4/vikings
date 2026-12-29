@@ -1,16 +1,16 @@
 {
   "frame": [
     34,
-    38
+    46
   ],
   "pivot": [
     17,
-    24
+    32
   ],
   "animations": {
     "variant": {
       "from": 0,
-      "count": 1,
+      "count": 10,
       "fps": 0,
       "loop": false
     }

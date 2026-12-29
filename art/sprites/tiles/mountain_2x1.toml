@@ -1,8 +1,12 @@
-# Low mountain, 2 cells wide and 1 deep. Pivot: centre of the block of cells it covers. See Scene.mountains for how blocks are chosen.
+# Low mountain, 2 cells wide and 1 deep: five shapes, so that no two neighbours look alike. Pivot: centre of the block of cells it covers. See Scene.mountains for how blocks and shapes are chosen.
 generator = "terrain.mountain"
-pivot = [28, 26]
+pivot = [28, 34]
 [params]
-size = [56, 40]
+size = [56, 48]
 variants = [
-  [[38, 16, 22, 54, 38, 0], [21, 4, 2, 42, 38, 10]],
+  [[38, 24, 22, 54, 46, 0], [21, 12, 2, 42, 46, 10]],
+  [[14, 28, 2, 30, 46, 0], [36, 7, 12, 54, 46, 14]],
+  [[30, 27, 2, 54, 46, 0, 13]],
+  [[12, 30, 2, 26, 46, 0], [45, 26, 30, 54, 46, 0], [28, 14, 12, 44, 46, 8]],
+  [[44, 31, 28, 54, 46, 0, 4], [18, 20, 2, 40, 46, 6, 4]],
 ]

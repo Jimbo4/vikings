@@ -1,8 +1,12 @@
-# Great mountain on 3x2 cells, with two lower shoulders. Pivot: centre of the block of cells it covers. See Scene.mountains for how blocks are chosen.
+# Great mountain on 3x2 cells: five shapes, so that no two neighbours look alike. Pivot: centre of the block of cells it covers. See Scene.mountains for how blocks and shapes are chosen.
 generator = "terrain.mountain"
-pivot = [40, 48]
+pivot = [40, 60]
 [params]
-size = [80, 74]
+size = [80, 86]
 variants = [
-  [[16, 34, 2, 34, 72, 0], [65, 30, 46, 78, 72, 0], [38, 4, 8, 70, 72, 20]],
+  [[16, 46, 2, 34, 84, 0], [65, 42, 46, 78, 84, 0], [38, 16, 8, 70, 84, 20]],
+  [[60, 20, 28, 78, 84, 16], [24, 36, 2, 50, 84, 8]],
+  [[42, 32, 2, 78, 84, 9, 16]],
+  [[60, 44, 34, 78, 84, 0, 6], [22, 18, 2, 50, 84, 18]],
+  [[14, 50, 2, 30, 84, 0], [68, 54, 52, 78, 84, 0], [40, 4, 10, 72, 84, 30]],
 ]

@@ -78,18 +78,22 @@ def land(top: str, face: str, foot: str = "", height: int = 6, inset: float = 1)
 
 
 def mountain(variants: list[list[list[int]]], size: list[int], light: str = "2", dark: str = "1", snow: str = "6"):
-    """One mountain per frame. Each peak is apex x, apex y, left foot, right foot, foot y, snow depth (0 = none).
-    Two flat sides and a single cap of snow: nothing else.
+    """Each peak is apex x, apex y, left foot, right foot, foot y, snow depth (0 = none), half width of a flat top.
+    Two flat sides and a single cap of snow: nothing else. Every variant gives two frames, itself and its mirror
+    image, always lit from the left.
     """
-    frames = []
-    for peaks in variants:
+    frames, w = [], size[0]
+    both = [side for peaks in variants for side in (peaks, [[w - p[0], p[1], w - p[3], w - p[2], *p[4:]] for p in peaks])]
+    for peaks in both:
         out = Canvas(*size)
-        for ax, ay, x0, x1, y1, cap in peaks:
+        for ax, ay, x0, x1, y1, cap, *top in peaks:
+            flat = top[0] if top else 0
             c = Canvas(*size)
             for y in range(ay, y1):
                 t = (y - ay + 1.5) / (y1 - ay)
                 bulge = min(1, t * 1.4)  # steep shoulders, vertical feet
-                left, right = ax - (ax - x0) * bulge, ax + (x1 - ax) * bulge
+                level = flat * min(1, (y - ay + 1) / 3)  # rounded corners of a flat top
+                left, right = min(ax - level, ax - (ax - x0) * bulge), max(ax + level, ax + (x1 - ax) * bulge)
                 ridge = ax + 1 + (x1 - ax) * .3 * min(1, t * 1.4)
                 for x in range(round(left), max(round(right), round(left) + 2)):
                     # The snow ends in one broad tooth, lower on the lit side.

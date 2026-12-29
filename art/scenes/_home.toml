@@ -42,11 +42,15 @@ rect = [172, 2, 95, 29]
 anchor = "panel"
 sprite = "play"
 at = [197, 16]
+tint = "K"
 [[ui]]
 anchor = "panel"
 text = "+1"
 at = [210, 13]
+colour = "K"
+outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "coin"
 at = [238, 17]
+tint = "K"

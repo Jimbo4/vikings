@@ -20,7 +20,7 @@ SHOT_ORDER = ["kenaz", "isa", "thurisaz", "body", "hagalaz"]
 FAN = 22  # degrees
 DIM = .35  # opacity of a tower that costs too much
 # Sizes in cells of the mountains, largest first.
-BLOCKS = [(3, 2), (2, 2), (2, 1), (1, 1)]
+BLOCKS = [(3, 2), (2, 2), (2, 1), (1, 2), (1, 1)]
 LAND = {"C": "scree", "R": "skerry", "V": "shore"}
 
 
@@ -94,6 +94,10 @@ class Scene:
             return
         px = c.w - s.pivot[0] if spec.get("flip") else s.pivot[0]
         img = c.to_image()
+        if tint := spec.get("tint"):  # flat symbol, as on the gold button
+            flat = Image.new("RGBA", img.size, palette.rgba(tint))
+            flat.putalpha(img.getchannel("A"))
+            img = flat
         if spec.get("dim"):
             img.putalpha(img.getchannel("A").point(lambda a: int(a * DIM)))
         self.paste(img, x + dx - px, y + dy - s.pivot[1])
@@ -139,7 +143,7 @@ class Scene:
 
         From the bottom row up and from the middle columns outwards, each free cliff cell takes the largest
         block that fits, growing upwards and away from the middle. A block may leave the map by one column
-        only, so that its peak stays on the screen. The result does not depend on the screen size.
+        only, so that its peak stays on the screen. The shape depends on the row and column where the block starts. The result does not depend on the screen size.
         """
         bottom, middle = self.first + len(self.rows) - 1, (len(self.rows[0]) - 1) / 2
         side, taken, out = 3, set(), []  # cells drawn beyond each side of the map
@@ -160,7 +164,7 @@ class Scene:
                         x = sum(cell[0] for cell in fits) / len(fits)
                         name = "cliff" if (w, h) == (1, 1) else f"mountain_{w}x{h}"
                         out.append({"sprite": name, "cell": [x, r - (h - 1) / 2], "z": (h - 1) * CELL // 2,
-                                    "frame": (x > middle) + 2 * (r // 2 % 2) - self.step})
+                                    "frame": (x > middle) + 2 * ((r + 3 * c + 2 * (x > middle)) % 60) - self.step})
                         break
         return out
 

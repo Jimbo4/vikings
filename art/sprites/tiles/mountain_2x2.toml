@@ -1,11 +1,12 @@
-# Mountain on 2x2 cells. Even variants have the peak on the right, odd ones on the left, to face the water. Pivot: centre of the block of cells it covers. See Scene.mountains for how blocks are chosen.
+# Mountain on 2x2 cells: five shapes, so that no two neighbours look alike. Pivot: centre of the block of cells it covers. See Scene.mountains for how blocks and shapes are chosen.
 generator = "terrain.mountain"
-pivot = [28, 40]
+pivot = [28, 52]
 [params]
-size = [56, 66]
+size = [56, 78]
 variants = [
-  [[38, 4, 2, 54, 64, 17]],
-  [[20, 4, 2, 54, 64, 17]],
-  [[16, 26, 2, 32, 64, 0], [37, 14, 10, 54, 64, 13]],
-  [[42, 26, 24, 54, 64, 0], [19, 14, 2, 46, 64, 13]],
+  [[38, 16, 2, 54, 76, 17]],
+  [[30, 3, 4, 54, 76, 26]],
+  [[32, 38, 2, 54, 76, 0, 12]],
+  [[16, 40, 2, 32, 76, 0], [37, 24, 10, 54, 76, 13]],
+  [[30, 28, 2, 54, 76, 9, 8]],
 ]
