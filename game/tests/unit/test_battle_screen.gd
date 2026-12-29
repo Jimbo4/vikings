@@ -13,7 +13,7 @@ func _open(size: Vector2i = PHONE) -> void:
 	_screen = SubViewport.new()
 	_screen.size = size
 	(Engine.get_main_loop() as SceneTree).root.add_child(_screen)
-	_player = ScreenPlayer.new(_screen, content_with())
+	_player = ScreenPlayer.new(_screen, content_with(), 1, TEST_LEVEL)
 	_battle = _player.battle
 
 
@@ -40,7 +40,7 @@ func test_build_from_card_then_cell() -> void:
 	check(_battle.simulation.state.towers.is_empty(), "nothing is built before the confirmation")
 	_tap_button("confirm")
 	equal(_battle.simulation.state.towers.size(), 1, "towers")
-	equal(_battle.simulation.state.gold, 100, "gold")
+	equal(_battle.simulation.state.gold, 10, "gold")
 	check(_battle.placement == null, "the placement ends")
 	_close()
 
@@ -61,7 +61,7 @@ func test_placement_snaps_and_cancels() -> void:
 	_player.tap(_battle.layout.to_canvas(Vector2(5.2, 2.5)))
 	equal(_battle.placement.cell, ROCK, "touching the water next to a rock")
 	_tap_button("close")
-	check(_battle.placement == null and _battle.simulation.state.gold == 150, "cancelling costs nothing")
+	check(_battle.placement == null and _battle.simulation.state.gold == 15, "cancelling costs nothing")
 	_close()
 
 
@@ -116,7 +116,7 @@ func test_raft_bought_and_rotated() -> void:
 	check(_battle.placement.cells != cells, "it turns")
 	_tap_button("confirm")
 	equal(_battle.simulation.state.rafts_bought, 1, "rafts bought")
-	equal(_battle.simulation.state.gold, 115, "gold")
+	equal(_battle.simulation.state.gold, 13, "gold")
 	_close()
 
 
@@ -256,13 +256,13 @@ func test_full_match_through_the_screen() -> void:
 	bot.start(_battle.simulation)
 	_player.play_with(bot, 600.0)
 	check(_battle.simulation.is_over(), "the match ends")
-	equal(_battle.simulation.state.waves_started, 6, "waves")
+	equal(_battle.simulation.state.waves_started, 3, "waves")
 	check(_player.open_window() is EndWindow, "the result is shown")
 	_close()
 
 
 func test_mountains_cover_each_cliff_once() -> void:
-	var map: Array = content_with().levels["fjord_01"]["map"]
+	var map: Array = content_with().levels[TEST_LEVEL]["map"]
 	var is_cliff: Callable = func(cell: Vector2i) -> bool: return map[maxi(cell.y, 0)][clampi(cell.x, 0, SimGrid.WIDTH - 1)] == "X"
 	var covered: Dictionary[Vector2i, bool] = {}
 	for mountain: Mountains in Mountains.arrange(is_cliff):

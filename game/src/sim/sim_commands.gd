@@ -154,10 +154,9 @@ static func rune_holder(s: SimState, command: Dictionary) -> Variant:
 	return tower.runes if tower != null else null
 
 
-## Price of a raft in the hand: by size, plus a bit for each one already bought.
+## Price of a raft in the hand: the same for every cell, always.
 static func raft_cost(s: SimState, raft: int) -> int:
-	var size: int = s.content.rafts[s.rafts[raft]]["cells"].size()
-	return roundi(s.content.rules["raft_costs"][size - 1] * pow(1.0 + s.content.rules["raft_cost_growth"], s.rafts_bought))
+	return s.content.rafts[s.rafts[raft]]["cells"].size() * s.content.rules["raft_cell_cost"]
 
 
 ## Draws the missing shapes; new ones go to `position`, or to the end.

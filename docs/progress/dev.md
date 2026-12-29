@@ -12,16 +12,14 @@
 
 **Fatto anche:** f) versione web. `game/tools/web.sh build` e poi `serve`: basta http, il motore senza thread non chiede https. Provata in Chrome emulando un telefono (tocchi, 60 fps); manca la prova su un telefono vero. I template sono già in `game/build/templates` (fuori da git).
 
-**Poi, nell'ordine di GM:**
-- [x] suoni di ART con interruttore (si vede in pausa, sul bordo destro) e tre note di GM sull'interfaccia
-- [x] schermata iniziale (`src/ui/title_screen.gd`), icona e nome dell'app; versione web rigenerata
-- [x] D3 b) scosse, lampi, fermi immagine, numeri, raggio del Valhalla (`src/view/impact_feel.gd`, `damage_numbers.gd`); U-06 misurato in `test_impact_feel.gd`
-- [x] D3 c1) atlante unico degli sprite (`src/view/sprite_atlas.gd`): da 1336 a 34 chiamate di disegno; numeri dei danni senza scansioni
-- [x] sei problemi di QA (`qa/reports/m1-interface.md`)
-- [x] D3 c2) terreno ridisegnato solo quando cambia, zone cercate per casella. Scena peggiore (80 nemici, 260 colpi) da 22,8 a 12,6 ms per fotogramma sul Mac, versione di sviluppo; scena tipica da 4,8 a 3,5. Il traguardo T-04 va misurato su un telefono (M2). Resta il costo di `SimCombat.step` (circa 3 ms) e del disegno in GDScript (7 ms)
-- [x] D3 d) riordino: `battle.gd` diviso in `field_touches.gd`, `field_view.gd`, `notice.gd`
+**In corso: terzo giro** (D-026, tabella in `docs/m1.md`), quattro passi di seguito con commit a ogni passo e solo i test toccati; serie completa e una prova sola alla fine (D-027).
+- [x] 1 oro intero, zattere a 1 moneta per quadretto, 10 ondate
+- [ ] 2 mappa 11x15 (misure lette dalla mappa), base 270x480, trascinamento, annullamento
+- [ ] 3 Guardiani e sblocco delle torri (segnaposto: nemico normale ingrandito)
+- [ ] 4 battute dei vichinghi al tocco e al salto (`locale/vikings.csv`), togliere le vecchie chiavi `farewell`
+- [ ] fine: taratura grossolana con il bot, tutti i test, una prova dall'avvio vero e nel browser (telefono, 16:9, tablet), versione web, un solo messaggio a GM
 
-**Prossimo passo:** attendere le nuove regole di GM (feedback dell'utente su oro, dimensione della mappa, ondate, posa a trascinamento, sblocco delle torri). La versione in `game/build/web` è precedente alle correzioni di QA: rigenerarla con le nuove regole.
+**Prossimo passo:** il primo non spuntato. D3 (prestazioni e riordino) è chiuso.
 
 **Da sapere:**
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).

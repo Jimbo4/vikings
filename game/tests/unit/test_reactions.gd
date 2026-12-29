@@ -113,7 +113,7 @@ func test_reactions_happen_in_ordinary_matches() -> void:
 	var content: Content = content_with()
 	var seen: Dictionary = {}
 	for match_seed: int in 40:
-		var simulation := Simulation.new(content, "fjord_01", match_seed, {"record_events": false})
+		var simulation := Simulation.new(content, TEST_LEVEL, match_seed, {"record_events": false})
 		var bot: Bot = load("res://tools/example_bot.gd").new()
 		bot.start(simulation)
 		while not simulation.is_over():

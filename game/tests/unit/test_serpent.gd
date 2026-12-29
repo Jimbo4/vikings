@@ -77,7 +77,7 @@ func test_without_the_head_everything_dies_and_pays() -> void:
 	_hurt(lab, serpent.head(), 1000.0)
 	lab.step()
 	equal(lab.state.enemies.size(), 0, "enemies left")
-	equal(lab.state.gold - gold, 30, "gold of the whole serpent")
+	equal(lab.state.gold - gold, 4, "gold of the whole serpent")
 
 
 func test_shorter_serpents_take_fewer_vikings() -> void:
@@ -105,10 +105,10 @@ func test_pieces_have_their_own_statuses() -> void:
 
 ## A wave ends only when every piece is gone.
 func test_waves_count_the_pieces() -> void:
-	var content: Content = content_with({"levels.fjord_01.waves": [
+	var content: Content = content_with({"levels.test.waves": [
 		{"bonus": 7, "groups": [{"enemy": "sea_serpent", "count": 1, "interval": 1.0}]},
-	], "levels.fjord_01.rune_offers_after_waves": []})
-	var match_: Simulation = Simulation.new(content, "fjord_01", 1)
+	], "levels.test.rune_offers_after_waves": []})
+	var match_: Simulation = Simulation.new(content, TEST_LEVEL, 1)
 	match_.apply({"type": "start_wave"})
 	match_.step(30)
 	var serpent: Serpent = match_.state.enemies[0].serpent

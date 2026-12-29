@@ -133,7 +133,7 @@ func test_aurora_jumps_farther_between_frozen_enemies() -> void:
 
 
 func test_bindrune_is_discovered_once() -> void:
-	var simulation := Simulation.new(content_with(), "fjord_01", 1, {"known_bindrunes": ["loyly"]})
+	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1, {"known_bindrunes": ["loyly"]})
 	simulation.state.runes.assign(["kenaz", "isa", "berkano"])
 	for rune: String in ["kenaz", "isa", "berkano"]:
 		equal(simulation.apply({"type": "inscribe", "rune": rune, "tower": "lookout"}), "", rune)
@@ -144,7 +144,7 @@ func test_bindrune_is_discovered_once() -> void:
 
 
 func test_third_copy_and_replacement() -> void:
-	var simulation := Simulation.new(content_with(), "fjord_01", 1)
+	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	simulation.state.runes.assign(["isa", "isa", "isa", "kenaz", "berkano"])
 	var inscribe: Dictionary = {"type": "inscribe", "rune": "isa", "tower": "lookout"}
 	simulation.apply(inscribe)
@@ -185,7 +185,7 @@ func test_menhir_sends_one_rune_per_grade() -> void:
 
 ## D-003: runes can go on the single tower instead of the type.
 func test_runes_on_single_towers() -> void:
-	var simulation := Simulation.new(content_with({"rules.rune_target": "tower"}), "fjord_01", 1)
+	var simulation := Simulation.new(content_with({"rules.rune_target": "tower"}), TEST_LEVEL, 1)
 	simulation.state.gold = 1000
 	simulation.state.runes.assign(["kenaz"])
 	simulation.apply({"type": "build", "tower": "lookout", "cell": [3, 2]})

@@ -17,8 +17,8 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"bindrunes.loyly.runes": ["kenaz", "sauna"],
 		"reactions.shatter.status": [],
 		"rules.rune_target": "enemy",
-		"levels.fjord_01.waves.0.groups.0.enemy": "submarine",
-		"levels.fjord_01.rafts": ["titanic"],
+		"levels.test.waves.0.groups.0.enemy": "submarine",
+		"levels.test.rafts": ["titanic"],
 	}
 	for path: String in cases:
 		var errors: PackedStringArray = content_with({path: cases[path]}).errors
@@ -39,11 +39,11 @@ func test_missing_and_unknown_fields_are_reported() -> void:
 
 
 func test_bad_maps_are_refused() -> void:
-	var map: Array = content_with().levels["fjord_01"]["map"]
+	var map: Array = content_with().levels[TEST_LEVEL]["map"]
 	for change: Array in [[0, "XXXXXXXXX"], [5, "XXXXXXXXX"], [3, "X.X"], [3, "X.XRR?R.X"]]:
 		var broken: Array = map.duplicate()
 		broken[change[0]] = change[1]
-		check(not content_with({"levels.fjord_01.map": broken}).is_valid(), "accepted row %s" % change[1])
+		check(not content_with({"levels.test.map": broken}).is_valid(), "accepted row %s" % change[1])
 
 
 func test_missing_folder_is_reported() -> void:
@@ -80,3 +80,18 @@ func test_every_text_exists_in_both_languages() -> void:
 		var translation: Translation = load("res://locale/strings.%s.translation" % language)
 		for key: String in keys:
 			check(translation.get_message(key) != &"", "%s: missing %s" % [language, key])
+
+
+## G-26, G-27: small whole numbers of gold, few enemies per wave.
+func test_shipped_numbers_stay_small() -> void:
+	var content: Content = Content.load_default()
+	for id: String in content.towers:
+		check(content.towers[id]["cost"] in range(5, 10), "cost of " + id)
+		for grade: Dictionary in content.towers[id]["grades"]:
+			check(grade["cost"] < 100, "upgrade of " + id)
+	for id: String in content.levels:
+		var waves: Array = content.levels[id]["waves"]
+		equal(waves.size(), 10, "waves")
+		var counts: Array = waves.map(func(wave: Dictionary) -> int:
+			return wave["groups"].reduce(func(sum: int, group: Dictionary) -> int: return sum + group["count"], 0))
+		check(counts[0] <= 2 and counts[-1] <= 14, "enemies per wave: %s" % [counts])

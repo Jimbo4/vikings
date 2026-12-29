@@ -10,12 +10,12 @@ var _viewport: Viewport
 
 
 ## Opens the battle inside `viewport`, which must already be in the tree.
-func _init(viewport: Viewport, content: Content, match_seed: int = 1) -> void:
+func _init(viewport: Viewport, content: Content, match_seed: int = 1, level: String = "fjord_01") -> void:
 	_viewport = viewport
 	battle = Battle.new()
 	battle.set_process(false)
 	viewport.add_child(battle)
-	battle.start(content, "fjord_01", match_seed)
+	battle.start(content, level, match_seed)
 	battle.advance(0.0)
 
 

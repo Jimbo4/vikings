@@ -57,7 +57,7 @@ func test_random_rafts_never_close_the_route() -> void:
 	rng.seed = 3
 	var refused: int = 0
 	for match_index: int in 80:
-		var simulation := Simulation.new(content, "fjord_01", match_index)
+		var simulation := Simulation.new(content, TEST_LEVEL, match_index)
 		simulation.state.gold = 100000
 		for attempt: int in 25:
 			var command: Dictionary = {
@@ -78,26 +78,26 @@ func test_random_rafts_never_close_the_route() -> void:
 
 ## G-03: bought shapes are paid and replaced; refused ones cost nothing.
 func test_rafts_are_bought_and_drawn_again() -> void:
-	var content: Content = content_with({"rules.raft_costs": [10, 20, 30, 40], "rules.raft_cost_growth": 0.5})
-	var simulation := Simulation.new(content, "fjord_01", 5)
+	var content: Content = content_with()
+	var simulation := Simulation.new(content, TEST_LEVEL, 5)
 	var s: SimState = simulation.state
-	equal(s.rafts, Simulation.new(content, "fjord_01", 5).state.rafts, "same seed, same shapes")
+	equal(s.rafts, Simulation.new(content, TEST_LEVEL, 5).state.rafts, "same seed, same shapes")
 	s.rafts.assign(["duo", "single", "bend"])
-	equal([simulation.raft_cost(0), simulation.raft_cost(1), simulation.raft_cost(2)], [20, 10, 30], "prices")
+	equal([simulation.raft_cost(0), simulation.raft_cost(1), simulation.raft_cost(2)], [2, 1, 3], "prices")
 	equal(simulation.apply({"type": "place_raft", "raft": 1, "cell": [4, 0], "rotation": 0}), "raft_reserved_cell", "refused")
-	equal(s.gold, 150, "gold after a refusal")
+	equal(s.gold, 15, "gold after a refusal")
 	equal(simulation.apply({"type": "place_raft", "raft": 1, "cell": [4, 4], "rotation": 0}), "", "bought")
-	equal(s.gold, 140, "gold after the purchase")
+	equal(s.gold, 14, "gold after the purchase")
 	equal([s.rafts.size(), s.rafts[0], s.rafts[2]], [3, "duo", "bend"], "only the bought shape changes")
-	equal(simulation.raft_cost(0), 30, "the next one costs more")
-	s.gold = 29
+	equal(simulation.raft_cost(0), 2, "the next one costs the same")
+	s.gold = 1
 	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [2, 4], "rotation": 0}), "not_enough_gold", "too expensive")
 
 
 func test_hand_never_has_three_equal_shapes() -> void:
-	var content: Content = content_with({"levels.fjord_01.rafts": ["single", "duo"]})
+	var content: Content = content_with({"levels.test.rafts": ["single", "duo"]})
 	for match_seed: int in 50:
-		var simulation := Simulation.new(content, "fjord_01", match_seed)
+		var simulation := Simulation.new(content, TEST_LEVEL, match_seed)
 		simulation.state.gold = 100000
 		for cell: Array in [[4, 4], [2, 4], [6, 4], [4, 9]]:
 			simulation.apply({"type": "place_raft", "raft": 0, "cell": cell, "rotation": 0})
@@ -115,7 +115,7 @@ func test_corner_contact_closes_the_passage() -> void:
 
 
 func test_rafts_need_an_empty_field() -> void:
-	var simulation := Simulation.new(content_with(), "fjord_01", 1)
+	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	var raft: Dictionary = {"type": "place_raft", "raft": 0, "cell": [4, 4], "rotation": 0}
 	equal(simulation.check(raft), "", "before the first wave")
 	simulation.apply({"type": "start_wave"})
@@ -125,10 +125,10 @@ func test_rafts_need_an_empty_field() -> void:
 
 
 func test_boats_follow_the_route_and_fliers_go_straight() -> void:
-	var content: Content = content_with({"levels.fjord_01.waves": [{"bonus": 0, "groups": [
+	var content: Content = content_with({"levels.test.waves": [{"bonus": 0, "groups": [
 		{"enemy": "skiff", "count": 1, "interval": 1.0}, {"enemy": "hel_raven", "count": 1, "interval": 1.0},
-	]}], "levels.fjord_01.rune_offers_after_waves": []})
-	var simulation := Simulation.new(content, "fjord_01", 1)
+	]}], "levels.test.rune_offers_after_waves": []})
+	var simulation := Simulation.new(content, TEST_LEVEL, 1)
 	var route: Array = simulation.routes()[0]
 	simulation.apply({"type": "start_wave"})
 	var visited: Array[Vector2i] = []

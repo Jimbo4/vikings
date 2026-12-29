@@ -2,7 +2,7 @@ extends TestCase
 
 
 func _simulation(changes: Dictionary = {}) -> Simulation:
-	return Simulation.new(content_with(changes), "fjord_01", 5)
+	return Simulation.new(content_with(changes), TEST_LEVEL, 5)
 
 
 func _rich(changes: Dictionary = {}) -> Simulation:
@@ -16,18 +16,18 @@ func test_build_upgrade_sell() -> void:
 	var cell := Vector2i(2, 1) + Vector2i(1, 1)
 	var gold: int = simulation.state.gold
 	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cell}), "", "build")
-	equal(simulation.state.gold, gold - 50, "gold after building")
+	equal(simulation.state.gold, gold - 5, "gold after building")
 	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cell}), "occupied", "same cell")
 	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": Vector2i(4, 1)}), "not_buildable", "on water")
 	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": Vector2i(0, 0)}), "not_buildable", "on a cliff")
 	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": Vector2i(9, 0)}), "outside_grid", "outside")
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "", "first upgrade")
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "not_enough_gold", "second upgrade")
-	simulation.state.gold = 1000
+	simulation.state.gold = 100
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "", "second upgrade with gold")
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "max_grade", "third upgrade")
 	equal(simulation.apply({"type": "sell", "cell": cell}), "", "sell")
-	equal(simulation.state.gold, 1000 - 110 + floori((50 + 60 + 110) * 0.7), "refund")
+	equal(simulation.state.gold, 100 - 11 + floori((5 + 6 + 11) * 0.7), "refund")
 	equal(simulation.apply({"type": "sell", "cell": cell}), "no_tower", "sell twice")
 
 
@@ -37,8 +37,8 @@ func test_each_copy_costs_a_quarter_more() -> void:
 	for cell: Vector2i in [Vector2i(1, 1), Vector2i(7, 1), Vector2i(3, 2)]:
 		costs.append(simulation.build_cost("lookout"))
 		simulation.apply({"type": "build", "tower": "lookout", "cell": cell})
-	equal(costs, [50, 63, 78] as Array[int], "costs")
-	equal(simulation.build_cost("catapult"), 80, "another type")
+	equal(costs, [5, 6, 8] as Array[int], "costs")
+	equal(simulation.build_cost("catapult"), 8, "another type")
 
 
 func test_trading_towers_never_earns_gold() -> void:
@@ -83,8 +83,8 @@ func test_second_offer_completes_a_bindrune() -> void:
 	var content: Content = content_with()
 	var seen: Dictionary = {}
 	for match_seed: int in 1000:
-		var offers: Dictionary[int, Array] = Simulation.new(content, "fjord_01", match_seed).state.planned_offers
-		equal(offers.keys(), [1, 2, 4, 5], "waves")
+		var offers: Dictionary[int, Array] = Simulation.new(content, TEST_LEVEL, match_seed).state.planned_offers
+		equal(offers.keys(), [1, 2], "waves")
 		for offer: Array in offers.values():
 			check(offer.size() == 2 and offer[0] != offer[1], "bad offer %s" % [offer])
 		seen[offers[1][0]] = true
@@ -95,7 +95,7 @@ func test_second_offer_completes_a_bindrune() -> void:
 	equal(seen.size(), content.runes.size(), "runes offered")
 
 
-func test_early_call_pays_a_share_and_two_waves_at_most() -> void:
+func test_early_call_pays_and_two_waves_at_most() -> void:
 	var simulation: Simulation = _simulation()
 	equal(simulation.early_bonus(), 0, "first wave")
 	simulation.apply({"type": "start_wave"})
@@ -103,7 +103,7 @@ func test_early_call_pays_a_share_and_two_waves_at_most() -> void:
 	while simulation.state.phase == SimState.PHASE_SPAWNING:
 		simulation.step()
 	var bonus: int = simulation.early_bonus()
-	equal(bonus, floori((10 * 5 + 3 * 6 + 25) * 0.15), "bonus")
+	equal(bonus, simulation.state.content.rules["early_call_gold"], "bonus")
 	var gold: int = simulation.state.gold
 	equal(simulation.apply({"type": "start_wave"}), "", "second wave")
 	equal(simulation.state.gold, gold + bonus, "gold")
@@ -135,8 +135,8 @@ func test_defeat_without_towers() -> void:
 
 func test_shield_ship_takes_two_vikings() -> void:
 	var simulation: Simulation = _simulation({
-		"levels.fjord_01.waves": [{"bonus": 0, "groups": [{"enemy": "shield_ship", "count": 1, "interval": 1.0}]}],
-		"levels.fjord_01.rune_offers_after_waves": [],
+		"levels.test.waves": [{"bonus": 0, "groups": [{"enemy": "shield_ship", "count": 1, "interval": 1.0}]}],
+		"levels.test.rune_offers_after_waves": [],
 	})
 	simulation.apply({"type": "start_wave"})
 	simulation.step(20 * 120)
@@ -148,14 +148,14 @@ func test_shield_ship_takes_two_vikings() -> void:
 func test_replay_gives_the_same_match() -> void:
 	var content: Content = content_with()
 	for match_seed: int in 4:
-		var simulation := Simulation.new(content, "fjord_01", match_seed)
+		var simulation := Simulation.new(content, TEST_LEVEL, match_seed)
 		var bot: Bot = load("res://tools/example_bot.gd").new()
 		bot.start(simulation)
 		while not simulation.is_over():
 			bot.act(simulation)
 			simulation.step(10)
 		var saved: Array = JSON.parse_string(JSON.stringify(simulation.history))
-		var copy: Simulation = Simulation.replay(content, "fjord_01", match_seed, saved, simulation.state.tick)
+		var copy: Simulation = Simulation.replay(content, TEST_LEVEL, match_seed, saved, simulation.state.tick)
 		equal(copy.state_hash(), simulation.state_hash(), "seed %d" % match_seed)
 		equal(copy.summary(), simulation.summary(), "summary of seed %d" % match_seed)
 
@@ -164,7 +164,7 @@ func test_recording_events_does_not_change_the_match() -> void:
 	var content: Content = content_with()
 	var hashes: Array[int] = []
 	for record: bool in [true, false]:
-		var simulation := Simulation.new(content, "fjord_01", 9, {"record_events": record})
+		var simulation := Simulation.new(content, TEST_LEVEL, 9, {"record_events": record})
 		simulation.apply({"type": "build", "tower": "lookout", "cell": [3, 2]})
 		simulation.apply({"type": "start_wave"})
 		simulation.step(400)

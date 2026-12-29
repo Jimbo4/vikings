@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bjig7lfpxx6ib"
+
+[deps]
+
+files=["res://locale/vikings.en.translation", "res://locale/vikings.it.translation"]
+
+source_file="res://locale/vikings.csv"
+dest_files=["res://locale/vikings.en.translation", "res://locale/vikings.it.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

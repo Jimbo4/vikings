@@ -30,23 +30,14 @@ static func can_start(s: SimState) -> bool:
 			and s.waves_started < s.level["waves"].size() and _active_waves(s) < s.content.rules["max_active_waves"]
 
 
-## Gold for calling the next wave now: a share of its gold, in proportion to the
-## wait that is skipped. The first wave has no timer and no reward.
+## Gold for calling the next wave now, as long as at least half of the wait is
+## skipped. The first wave has no timer and no reward.
 static func early_bonus(s: SimState) -> int:
 	if not can_start(s) or s.phase == SimState.PHASE_READY:
 		return 0
-	var skipped: float = 1.0
-	if s.phase == SimState.PHASE_INTERMISSION:
-		skipped = float(s.intermission_ticks) / SimState.ticks(s.content.rules["intermission"])
-	return floori(wave_gold(s, s.waves_started) * s.content.rules["early_call_max_share"] * skipped)
-
-
-static func wave_gold(s: SimState, wave_index: int) -> int:
-	var wave: Dictionary = s.level["waves"][wave_index]
-	var total: int = wave["bonus"]
-	for group: Dictionary in wave["groups"]:
-		total += group["count"] * s.content.enemies[group["enemy"]]["gold"]
-	return total
+	if s.phase == SimState.PHASE_INTERMISSION and s.intermission_ticks * 2 < SimState.ticks(s.content.rules["intermission"]):
+		return 0
+	return s.content.rules["early_call_gold"]
 
 
 static func start_next(s: SimState) -> void:
