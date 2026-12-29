@@ -7,7 +7,8 @@ from pathlib import Path
 from . import SPRITES
 from .canvas import Canvas
 
-KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint"}
+KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint",
+         "size_class", "body"}
 
 
 @dataclass
@@ -20,6 +21,9 @@ class Sprite:
     animations: dict[str, dict]
     margins: list[int] | None = None
     lint: dict = field(default_factory=dict)
+    parts: dict[str, Canvas] = field(default_factory=dict)  # as drawn, before the outline
+    size_class: str = ""
+    extent: dict[str, tuple[int, int]] = field(default_factory=dict)  # animation -> size of the body
 
     def frame(self, animation: str | None = None, index: int = 0) -> Canvas:
         if animation is None:
@@ -28,18 +32,24 @@ class Sprite:
         return self.frames[a["from"] + index % a["count"]]
 
 
-def _part(spec: dict, parts: dict, default_outline: str) -> Canvas:
-    """Build a part. `like` derives it from another part, e.g. with other colours."""
+def _part(spec: dict, parts: dict) -> Canvas:
+    """Build a part without outline. `like` derives it from another part, e.g. with other colours."""
     if "like" in spec:
-        merged = {**parts[spec["like"]], **{k: v for k, v in spec.items() if k != "like"}}
-        return _part(merged, parts, default_outline)
+        return _part({**parts[spec["like"]], **{k: v for k, v in spec.items() if k != "like"}}, parts)
     c = Canvas.from_text(spec["grid"], spec.get("mirror", ""))
     if spec.get("flip"):
         c = c.flipped()
     if "swap" in spec:
         c = c.swapped(spec["swap"])
-    outline = spec.get("outline", default_outline)
-    return c.outlined(outline) if outline else c
+    return c
+
+
+def _extent(layers, built, body) -> tuple[int, int]:
+    """Size covered by the parts listed in `body`, shadows excluded."""
+    points = [(x - built[n][1] + i, y - built[n][1] + j) for n, x, y, *_ in layers if not body or n in body
+              for j, row in enumerate(built[n][0].px) for i, key in enumerate(row) if key not in ".~"]
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    return (max(xs) - min(xs) + 1, max(ys) - min(ys) + 1) if points else (0, 0)
 
 
 def _compose(size, layers, built) -> Canvas:
@@ -63,10 +73,10 @@ def load(path: Path) -> Sprite:
 
 
 def _read(path: Path) -> dict:
-    """Read a source. `extends = "_base"` starts from another file: tables are merged, the rest is replaced."""
+    """Read a source. `extends = "../_people"` starts from another file: tables are merged, the rest is replaced."""
     raw = tomllib.loads(path.read_text())
     if parent := raw.pop("extends", None):
-        base = _read(path.with_name(f"{parent}.toml"))
+        base = _read(path.parent / f"{parent}.toml")
         for key, value in raw.items():
             base[key] = {**base[key], **value} if isinstance(value, dict) and key in base else value
         return base
@@ -87,22 +97,27 @@ def _load(path: Path) -> Sprite:
     size = tuple(raw["size"])
     outline = raw.get("outline", "K")
     parts = raw["parts"]
-    built = {}
+    built, drawn = {}, {}
     for name, spec in parts.items():
         try:
-            c = _part(spec, parts, outline)
+            c = _part(spec, parts)
         except ValueError as e:
             raise ValueError(f"part {name!r}: {e}") from e
-        src = {**parts.get(spec.get("like"), {}), **spec}
-        built[name] = (c, 1 if src.get("outline", outline) else 0)
-    frames, animations = [], {}
+        drawn[name] = c
+        edge = {**parts.get(spec.get("like"), {}), **spec}.get("outline", outline)
+        built[name] = (c.outlined(edge), 1) if edge else (c, 0)
+    frames, animations, extent, used = [], {}, {}, set()
     for name, anim in raw["animations"].items():
         animations[name] = {"from": len(frames), "count": len(anim["frames"]),
                             "fps": anim.get("fps", 6), "loop": anim.get("loop", True)}
         for layers in anim["frames"]:
             base, over = (anim.get(k, raw.get(k, [])) for k in ("base", "over"))
-            frames.append(_compose(size, [*base, *layers, *over], built))
-    return Sprite(size=size, pivot=tuple(raw["pivot"]), frames=frames, animations=animations, **common)
+            stack = [*base, *layers, *over]
+            frames.append(_compose(size, stack, built))
+            used |= {layer[0] for layer in stack}
+        extent[name] = _extent(stack, built, raw.get("body"))
+    return Sprite(size=size, pivot=tuple(raw["pivot"]), frames=frames, animations=animations, extent=extent,
+                  parts={n: c for n, c in drawn.items() if n in used}, size_class=raw.get("size_class", ""), **common)
 
 
 def find(sprite_id: str) -> Path:
@@ -124,9 +139,14 @@ def select(names: list[str]) -> list[Path]:
     return list(dict.fromkeys(out))
 
 
+def settings() -> dict:
+    """export.toml: what is held back and what is still in the old style."""
+    return tomllib.loads((SPRITES.parent / "export.toml").read_text())
+
+
 def held() -> list[str]:
     """Categories that must not reach the game yet."""
-    return tomllib.loads((SPRITES.parent / "export.toml").read_text())["hold"]
+    return settings()["hold"]
 
 
 def all_paths() -> list[Path]:

@@ -6,16 +6,16 @@ outline = ""
 grid = """
 .KKKKKKKKKKK.
 KkkkkkkkkkkkK
-KkKKKKKKKKKkK
-KkKKKKKKKKKkK
-KkKKKKKKKKKkK
-KkKKKKKKKKKkK
-KkKKKK2KKKKkK
-KkKKKKKKKKKkK
-KkKKKKKKKKKkK
-KkKKKKKKKKKkK
-KkKKKKKKKKKkK
-K22222222222K
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
+KkkkkkkkkkkkK
 .KKKKKKKKKKK.
 """
 [animations.idle]

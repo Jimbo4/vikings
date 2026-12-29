@@ -1,167 +1,107 @@
-size = [30, 34]
-pivot = [15, 28]
-
+# The oarsman is a full-size person: same head and body as the vikings.
+extends = "../_people"
+size = [32, 38]
+pivot = [16, 32]
+size_class = "small"
+body = ["hull", "head", "hood", "sail", "mast"]
 [lint]
 outline = "the wake has no ink edge"
 
-[parts.wake]
-outline = ""
+[parts.head]
+swap = { T = "1", K = "F" }
 grid = """
-..eeeeeeeeeeeeeeeeeeeee..
-fffeeffffffeeefffffeefff.
-.ffff..ffffff..fffff..fff
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
 """
-[parts.wake_2]
-outline = ""
+[parts.body]
+swap = { M = "2", L = "1" }
 grid = """
-.eeeeeeeeeeeeeeeeeeeeeee.
-.fffffeefffffeeeffffffef.
-ffff..fffff..ffffff..fff.
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+"""
+[parts.hood]
+grid = """
+.22222222.
+2222222222
+2222222222
+22......22
+22......22
+22......22
+22......22
+22......22
+22......22
 """
 [parts.hull]
 grid = """
-.oo..................o..
-opo.................opo.
-.no................oppo.
-.nooooooooooooooooopoo..
-.mnnpnnnpnnnpnnnpnnnon..
-..mmnnnnnnnnnnnnnnnnm...
-...mmmmmmmmmmmmmmmmm....
+oo......................oo
+oo......................oo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+.oooooooooooooooooooooooo.
+.nnnnnnnnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnnnnnnnn..
+..nnnnnnnnnnnnnnnnnnnnnn..
+....nnnnnnnnnnnnnnnnnn....
 """
 [parts.mast]
 grid = """
-o
-o
-o
-o
-o
-o
-o
-o
-o
-o
-o
-o
-o
-o
-o
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
 """
 [parts.sail]
 grid = """
-oooooooooooooo
-.rrsstrrsstrrs
-.rrssrrrssrrrs
-..rrssrrrssrrr
-..rrssrrrssrrr
-..rrssrrrssrrr
-..rrqqrrrqqrrr
-.rrqqrrrqqrrr.
-.xrqqxrrqqxrr.
-.xx.qqxxqq.xx.
-..x..q.x.q..x.
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
+rrr666rrrrxx
 """
-# Drowned oarsman: blue-grey skin and Hel-green eyes mark every enemy.
-[parts.draugr]
-grid = """
-..33332..
-.3222221.
-.2eeeed1.
-.eFeeFd..
-.eeeeed..
-..eKKd...
-.1222211.
-.1122111.
-"""
-
-[parts.sail_front]
-mirror = "even"
-grid = """
-oooooooo
-.rrssrrs
-.rrssrrs
-.rrssrrs
-.rrssrrs
-.rrssrrs
-.rrssrrs
-.rrqqrrq
-.xrqqxrq
-..x.q.xq
-"""
-[parts.sail_back]
-like = "sail_front"
-swap = { r = "x", s = "p", q = "o", x = "m" }
-[parts.draugr_back]
-like = "draugr"
-swap = { e = "2", d = "1", F = "2", K = "1" }
-[parts.hull_front]
-mirror = "even"
-grid = """
-oo.......
-onooooooo
-.nnnnnnnn
-.nnnpnnnp
-..nnnnnnn
-..mnnnnnn
-...mmmmmm
-"""
-[parts.prow]
-grid = """
-.qp.
-qqpo
-.qpo
-.qpo
-.qpo
-.qpo
-.qpo
-.qpo
-.ppo
-..o.
-"""
-[parts.stern]
-grid = """
-.op.
-.op.
-.no.
-.no.
-.mn.
-"""
-[parts.wake_front]
+[parts.wake]
 outline = ""
-mirror = "even"
 grid = """
-e..........
-fe.........
-.ffe.......
-..fffeee...
-....ffffeee
-"""
-[parts.wake_front_2]
-outline = ""
-mirror = "even"
-grid = """
-.e.........
-.ffe.......
-..ffee.....
-....fffee..
-......fffff
+ffffffffffffffffffffffffff
+ffffffffffffffffffffffffff
+...ffffffff....ffffffff...
 """
 
 [animations.side]
-fps = 4
+fps = 3
+base = [["wake", 3, 31]]
 frames = [
-  [["mast", 9, 6], ["draugr", 15, 16], ["hull", 3, 21], ["sail", 2, 7], ["wake", 2, 28]],
-  [["mast", 9, 5], ["draugr", 15, 15], ["hull", 3, 20], ["sail", 2, 6], ["wake_2", 2, 28]],
-]
-
-[animations.down]
-fps = 4
-frames = [
-  [["wake_front", 4, 26], ["sail_front", 7, 4], ["draugr", 11, 13], ["hull_front", 6, 20], ["prow", 13, 18]],
-  [["wake_front_2", 4, 26], ["sail_front", 7, 3], ["draugr", 11, 12], ["hull_front", 6, 19], ["prow", 13, 17]],
-]
-[animations.up]
-fps = 4
-frames = [
-  [["wake_front", 4, 26], ["prow", 13, 2], ["sail_back", 7, 5], ["draugr_back", 11, 14], ["hull_front", 6, 20], ["stern", 13, 21]],
-  [["wake_front_2", 4, 26], ["prow", 13, 1], ["sail_back", 7, 4], ["draugr_back", 11, 13], ["hull_front", 6, 19], ["stern", 13, 20]],
+  [["mast", 8, 4], ["body", 18, 18], ["head", 18, 11], ["hood", 17, 9], ["hull", 3, 23], ["sail", 3, 6]],
+  [["mast", 8, 3], ["body", 18, 17], ["head", 18, 10], ["hood", 17, 8], ["hull", 3, 22], ["sail", 3, 5]],
 ]

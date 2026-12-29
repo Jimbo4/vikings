@@ -1,80 +1,62 @@
-# Shared skeleton of the ten vikings. Each one supplies head, weapon, offhand and colours.
-# Faces keep eyes on rows 6-7 and the mouth on rows 8-9 of a 14x12 head, so `mouth` fits everyone.
-size = [30, 34]
-pivot = [15, 30]
-base = [["shadow", 8, 28]]
+# Shared skeleton of the ten vikings. Each one supplies hat, beard, weapon, offhand and colours.
+extends = "../_people"
+size = [30, 32]
+pivot = [14, 26]
+size_class = "person"
+body = ["head", "body", "legs", "legs_run", "legs_tap"]
+base = [["shadow", 7, 24]]
 
-[parts.none]
-outline = ""
-grid = "."
 [parts.shadow]
 outline = ""
 grid = """
-.~~~~~~~~~~~~~~.
-~~~~~~~~~~~~~~~~
-.~~~~~~~~~~~~~~.
-"""
-[parts.mouth]
-outline = ""
-grid = """
-KKKK
-xrrx
-.xx.
-"""
-[parts.legs]
-grid = """
-nn....nn
-nn....nm
-mm....mm
+.~~~~~~~~~~~~.
+~~~~~~~~~~~~~~
+.~~~~~~~~~~~~.
 """
 [parts.legs_tap]
 grid = """
-nn....nn
-mm....nm
-......mm
+nn..nn
+nn.nnn
 """
-[parts.legs_a]
+[parts.legs_run]
 grid = """
-.nn..nn.
-mn....nn
-m......m
+nnnnnn
+nn..nn
 """
-[parts.legs_b]
+[parts.chin]
+outline = ""
 grid = """
-..nnnn..
-..nmnm..
-..m..m..
+iiiiiiii
+.iiiiii.
 """
-[parts.body]
-grid = """
-.MNMMMMML.
-TMMMMMMMLS
-TMMMMMMMLS
-.nnnyjnnn.
-.MMMMMMLL.
-"""
+[parts.weapon]
+like = "none"
+[parts.offhand]
+like = "none"
+[parts.hat]
+like = "none"
 
 [animations.idle]
 fps = 4
 frames = [
-  [["legs", 11, 26], ["weapon", 20, 12], ["torso", 10, 21], ["head", 8, 10], ["offhand", 3, 19]],
-  [["legs", 11, 26], ["weapon", 20, 13], ["torso", 10, 21], ["head", 8, 11], ["offhand", 3, 20]],
-  [["legs", 11, 26], ["weapon", 20, 12], ["torso", 10, 21], ["head", 8, 10], ["offhand", 3, 19]],
-  [["legs_tap", 11, 26], ["weapon", 20, 11], ["torso", 10, 21], ["head", 8, 10], ["offhand", 3, 19]],
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+  [["offhand", 2, 14], ["weapon", 20, 10], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+  [["offhand", 2, 13], ["weapon", 20, 8], ["legs_tap", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
 ]
 [animations.cheer]
 fps = 8
 frames = [
-  [["legs", 11, 26], ["weapon", 20, 13], ["torso", 10, 22], ["head", 8, 12], ["offhand", 3, 21]],
-  [["legs", 11, 23], ["weapon", 20, 5], ["torso", 10, 18], ["head", 8, 7], ["mouth", 13, 16], ["offhand", 3, 13]],
-  [["legs_a", 11, 22], ["weapon", 20, 3], ["torso", 10, 17], ["head", 8, 6], ["mouth", 13, 15], ["offhand", 3, 11]],
-  [["legs", 11, 24], ["weapon", 20, 7], ["torso", 10, 19], ["head", 8, 8], ["mouth", 13, 17], ["offhand", 3, 15]],
+  [["offhand", 2, 15], ["weapon", 20, 10], ["legs", 11, 23], ["body", 10, 19], ["head", 10, 12], ["beard", 10, 17], ["hat", 8, 7]],
+  [["offhand", 2, 9], ["weapon", 20, 3], ["legs", 11, 20], ["body", 10, 15], ["head", 10, 8], ["mouth", 12, 13], ["chin", 10, 15], ["hat", 8, 3]],
+  [["offhand", 2, 8], ["weapon", 20, 1], ["legs", 11, 19], ["body", 10, 14], ["head", 10, 7], ["mouth", 12, 12], ["chin", 10, 14], ["hat", 8, 2]],
+  [["offhand", 2, 11], ["weapon", 20, 5], ["legs", 11, 21], ["body", 10, 16], ["head", 10, 9], ["mouth", 12, 14], ["chin", 10, 16], ["hat", 8, 4]],
 ]
 [animations.charge]
 fps = 10
 frames = [
-  [["legs_a", 11, 26], ["weapon", 21, 7], ["torso", 11, 21], ["head", 10, 10], ["mouth", 15, 19], ["offhand", 4, 17]],
-  [["legs_b", 11, 25], ["weapon", 21, 5], ["torso", 11, 20], ["head", 10, 9], ["mouth", 15, 18], ["offhand", 4, 16]],
-  [["legs_a", 11, 26], ["weapon", 21, 7], ["torso", 11, 21], ["head", 10, 10], ["mouth", 15, 19], ["offhand", 4, 17]],
-  [["legs_b", 11, 25], ["weapon", 21, 6], ["torso", 11, 20], ["head", 10, 9], ["mouth", 15, 18], ["offhand", 4, 15]],
+  [["offhand", 3, 12], ["weapon", 22, 5], ["legs", 11, 23], ["body", 11, 18], ["head", 12, 11], ["mouth", 14, 16], ["chin", 11, 18], ["hat", 10, 6]],
+  [["offhand", 3, 10], ["weapon", 22, 3], ["legs_run", 11, 22], ["body", 11, 17], ["head", 12, 10], ["mouth", 14, 15], ["chin", 11, 17], ["hat", 10, 5]],
+  [["offhand", 3, 12], ["weapon", 22, 5], ["legs", 11, 23], ["body", 11, 18], ["head", 12, 11], ["mouth", 14, 16], ["chin", 11, 18], ["hat", 10, 6]],
+  [["offhand", 3, 10], ["weapon", 22, 3], ["legs_run", 11, 22], ["body", 11, 17], ["head", 12, 10], ["mouth", 14, 15], ["chin", 11, 17], ["hat", 10, 5]],
 ]

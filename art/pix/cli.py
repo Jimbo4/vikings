@@ -1,10 +1,16 @@
 """Command line: uv run pix --help"""
 import argparse
+import io
+import os
+import subprocess
 import sys
+import tarfile
 import tempfile
 from pathlib import Path
 
-from . import ASSETS, BUILD, SCENES, export, lint, preview, scene, sprite
+from PIL import Image
+
+from . import ART, ASSETS, BUILD, SCENES, export, lint, preview, scene, sprite
 
 
 def _load(ids: list[str]) -> list[sprite.Sprite]:
@@ -70,6 +76,21 @@ def cmd_scene(a) -> int:
     return 0
 
 
+def cmd_compare(a) -> int:
+    """The old scene is drawn by the tool and the sources of its own revision, in a temporary folder."""
+    with tempfile.TemporaryDirectory() as tmp:
+        packed = subprocess.run(["git", "archive", a.rev, "."], cwd=ART, capture_output=True, check=True).stdout
+        with tarfile.open(fileobj=io.BytesIO(packed)) as tar:
+            tar.extractall(tmp, filter="data")
+        old = Path(tmp) / "before.png"
+        subprocess.run([sys.executable, "-c", "from pix.cli import main; main()", "scene", a.name, "--out", str(old)],
+                       cwd=tmp, env={**os.environ, "PYTHONPATH": tmp}, capture_output=True, check=True)
+        before = Image.open(old).convert("RGBA")
+    after = scene.render(SCENES / f"{a.name}.toml")
+    _save(preview.side_by_side(before, after, a.scale), BUILD / f"compare_{a.name}.png")
+    return 0
+
+
 def cmd_symbols(a) -> int:
     found = [sprite.load(p) for p in sprite.all_paths() if p.parent.name in ("runes", "bindrunes")]
     _save(preview.symbols(found), BUILD / "symbols.png")
@@ -107,6 +128,10 @@ def main() -> None:
     q.add_argument("--crop", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     q.add_argument("--grey", action="store_true")
     q.add_argument("--out", help="also save at 1x to this path")
+    q = add("compare", cmd_compare, "a scene as it was at a git revision, next to how it is now", ids=False)
+    q.add_argument("name")
+    q.add_argument("--rev", default="4259184", help="revision of the old version (default: first approved style)")
+    q.add_argument("--scale", type=int, default=3)
     add("symbols", cmd_symbols, "runes and bindrunes upright, mirrored and rotated", ids=False)
     add("palette", cmd_palette, "palette swatches", ids=False)
 

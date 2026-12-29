@@ -1,13 +1,14 @@
-# Points right. Pivot is shared with every layer_* sprite, so layers stack without offsets.
+# Points right. Same frame and pivot as every shot layer.
 size = [32, 17]
 pivot = [22, 8]
 [parts.p]
 grid = """
-4......44..
-.4......54.
-44ppqppp555
-.3......53.
-3......33..
+66........33..
+66........333.
+66oooooooo3333
+66oooooooo3333
+66........333.
+66........33..
 """
 [animations.idle]
-frames = [[["p", 15, 6]]]
+frames = [[["p", 14, 5]]]

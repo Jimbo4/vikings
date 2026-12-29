@@ -57,3 +57,11 @@ def swatches() -> Image.Image:
             draw.rectangle((x, y, x + size - 2, y + size - 2), fill=palette.rgba(key)[:3])
             draw.text((x + 4, y + 2), key, fill=(255, 255, 255) if sum(palette.rgba(key)[:3]) < 380 else (0, 0, 0))
     return out
+
+
+def side_by_side(before: Image.Image, after: Image.Image, scale: int, gap: int = 12) -> Image.Image:
+    """Two versions of a scene at the same scale, before on the left."""
+    out = Image.new("RGBA", (before.width + after.width + gap, max(before.height, after.height)), palette.rgba("6"))
+    out.paste(before, (0, 0))
+    out.paste(after, (before.width + gap, 0))
+    return enlarge(out, scale)

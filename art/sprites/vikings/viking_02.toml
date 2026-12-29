@@ -1,48 +1,55 @@
-# Bjarni the Punctual: pointed helmet, halberd, yellow shield, always first in line.
+# Bjarni the Punctual: pointed helmet, yellow beard, halberd, always first in line.
 extends = "_base"
 
-[parts.head]
+[parts.body]
+swap = { M = "j", L = "i" }
 grid = """
-......5.......
-......54......
-.....554......
-.....5443.....
-....554433....
-...jjjjjjjj...
-...TTKjjKTS...
-...TTKjjKTS...
-...TTTjTTTS...
-...yyyTTjjj...
-....jyyjj.....
-.....jyj......
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
 """
-[parts.torso]
-like = "body"
-swap = { N = "y", M = "j", L = "i" }
+[parts.beard]
+outline = ""
+swap = { i = "j" }
+grid = """
+iiiiiiii
+iiiiiiii
+iiiiiiii
+.iiiiii.
+..iiii..
+"""
+[parts.chin]
+outline = ""
+swap = { i = "j" }
+grid = """
+iiiiiiii
+.iiiiii.
+"""
+[parts.hat]
+grid = """
+.....33.....
+.....33.....
+....3333....
+...333322...
+..33333322..
+.3333333322.
+.3333333322.
+"""
 [parts.weapon]
 grid = """
-...5...
-...4...
-554po..
-5554o45
-5544o4.
-454po..
-.4.po..
-...po..
-...po..
-.TTpT..
-...po..
-...po..
-...po..
-...no..
-"""
-[parts.offhand]
-grid = """
-..444..
-.4yjj3.
-4yj5jj3
-4j543j3
-4jj3ji3
-.4jii3.
-..333..
+..33..
+..33..
+333333
+333333
+3333oo
+..oo..
+..oo..
+TTTT..
+TTTT..
+..oo..
+..oo..
+..oo..
+..oo..
 """

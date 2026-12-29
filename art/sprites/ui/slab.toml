@@ -1,8 +1,8 @@
-# Nine-patch background of the bottom panel.
+# Background of the bottom panel.
 size = [8, 8]
-pivot = [0, 0]
-margins = [0, 0, 0, 0]
+pivot = [4, 4]
 outline = ""
+margins = [0, 0, 0, 0]
 [parts.p]
 grid = """
 kkkkkkkk

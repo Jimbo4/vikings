@@ -1,40 +1,46 @@
-# Frida Bearhugger: bear pelt, red braids, club.
+# Frida Bearhugger: a bear pelt with ears, and a club.
 extends = "_base"
 
-[parts.head]
+[parts.body]
+swap = { M = "o", L = "n" }
 grid = """
-..on......no..
-..oooooooonn..
-..opoooooonn..
-..oKooooKonn..
-..ossssssson..
-..oTTTTTTSno..
-..oTTKTTKTSn..
-..oTTKTTKTSn..
-..otTTTTTtSn..
-..oiTTTTTSin..
-..ji.TTTS.ij..
-..j........j..
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
 """
-[parts.torso]
-like = "body"
-swap = { N = "q", M = "o", L = "n" }
+[parts.beard]
+like = "none"
+[parts.chin]
+like = "none"
+[parts.hat]
+grid = """
+............
+.ooo....ooo.
+.ooo....ooo.
+.oooooooooo.
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oo........oo
+oo........oo
+oo........oo
+oo........oo
+oo........oo
+oo........oo
+"""
 [parts.weapon]
 grid = """
-..qpo..
-.qppoo.
-.4ppo4.
-.qppoo.
-.4ppo4.
-.qppoo.
-..ppo..
-..ppo..
-...po..
-.TTpT..
-...po..
-...po..
-...po..
-...no..
+.pppo.
+pppooo
+pppooo
+pppooo
+.pppo.
+..oo..
+..oo..
+TTTT..
+TTTT..
+..oo..
+..oo..
 """
-[parts.offhand]
-like = "none"

@@ -1,60 +1,73 @@
 # Stile grafico
 
-Schermata di riferimento: `uv run pix scene battle` (sorgente `scenes/battle.toml`). È composta solo con gli sprite veri, disegnati come dovrà fare il gioco.
+Schermata di riferimento: `uv run pix scene battle` (sorgente `scenes/battle.toml`). È composta solo con gli sprite veri, disegnati come dovrà fare il gioco. `uv run pix compare battle` la affianca alla prima versione.
 
-**In una frase:** mare blu e calmo, soggetti tozzi, saturi e ben contornati, umorismo nelle facce.
+**In una frase:** forme grandi e piatte, pochi colori, contorno netto, umorismo nelle facce.
+
+## Semplicità
+
+Le regole segnate con ✓ sono controllate da `pix check`.
+
+- ✓ Massimo **2 toni per materiale** in ogni parte di uno sprite, più il contorno.
+- ✓ Nessun dettaglio più piccolo di **2x2 px**, salvo gli occhi (1x2). Il controllo vale per le parti disegnate, non per gli sprite generati da codice.
+- ✓ Massimo 14 colori per sprite.
+- Niente trama: erba, sabbia, roccia e legno sono campiture piatte. Niente puntini, venature, chiodi, retinature.
+- Se togliendo un dettaglio il soggetto si riconosce ancora, il dettaglio va tolto.
+- Gli asset ancora da rifare sono in `old_style` dentro `export.toml` e saltano le regole su semplicità e dimensioni. L'elenco deve tornare vuoto, e con lui il gruppo `legacy` della tavolozza.
+
+## Dimensioni
+
+**Una sola densità di pixel:** un pixel di sprite è un pixel dello schermo base, sempre. Mai ingrandire o ridurre uno sprite, nemmeno nelle carte o nelle icone: se serve più piccolo si ridisegna. L'unica trasformazione ammessa è ruotare i colpi sulla griglia a bassa risoluzione.
+
+Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, scia e oggetti sottili.
+
+| Classe | Largo x alto (px) | Chi |
+|---|---|---|
+| `person` | 10-14 x 16 | Vichinghi, vedetta, rematore |
+| `small` | 20-28 x 24-36 | Torri, barchino |
+| `flyer` | 24-32 x 12-24 | Corvo |
+| `large` | 32-40 x 32-40 | Nave scudata |
+| `boss` | 56-96 x 56-96 | Boss |
+
+- ✓ Torri, nemici e vichinghi dichiarano `size_class` e devono starci dentro.
+- ✓ **Una persona è alta uguale ovunque**, riva, torre o barca: testa 8x7, corpo 8x5, gambe 6x2, prese da `sprites/_people.toml`. Cappelli e armi si aggiungono sopra e non contano.
+- Casella 24x24. Runa 13x13. Una torre ha la base dentro la casella e la parte alta copre quella dietro.
 
 ## Tavolozza
 
-42 colori pieni più un'ombra, in `palette.toml`; `uv run pix palette` la mostra. Nessun altro colore è ammesso: lo strumento rifiuta le lettere sconosciute.
+28 colori pieni più un'ombra, in `palette.toml`; `uv run pix palette` la mostra. Lo strumento rifiuta le lettere sconosciute. Ogni gruppo del file è un materiale.
 
 | Gruppo | Uso | Regola |
 |---|---|---|
-| Acqua | Sfondo | Blu medio, poco contrasto. Niente soggetti dello stesso blu senza contorno |
+| Acqua | Sfondo | Blu medio, poche onde larghe |
 | Verde | Roccia edificabile, Berkano | Cima verde = si può costruire |
-| Pietra e neve | Scogliere, Menhir, metallo | Massi scuri e innevati = non si può costruire |
-| Legno chiaro | Zattere, torri, oggetti nostri | È il colore della nostra parte |
-| Rosso cupo e legno scuro | Vele e scafi nemici | È il colore dei nemici galleggianti |
-| Verde di Hel | Occhi dei nemici | Tutti i nemici hanno occhi verdi luminosi; nessun alleato li ha |
+| Pietra | Scogliere, Menhir, metallo | Roccia scura e nuda = non si può costruire |
+| Legno chiaro | Zattere, torri | È il colore della nostra parte |
+| Rosso e legno scuro | Vele e scafi nemici | È il colore dei nemici galleggianti |
+| Verde di Hel | Occhi dei nemici | Nessun alleato li ha |
 | Oro | Monete, costi, selezione, bindrune | Attira l'occhio: usarlo poco |
 | Blu acceso | Pulsanti | Si tocca |
 
-Rampe di 2-6 toni con tinta che cambia: ombre verso il viola, luci verso il giallo. Mai ombre in grigio o nero.
-
 ## Luce, contorno, ombra
 
-- Luce dall'alto a sinistra. Due o tre toni per materiale, più un filo di luce sul bordo alto o sinistro.
-- Contorno `ink` di 1 px, blu notte, continuo intorno a ogni soggetto e tra le parti che si sovrappongono.
+- Luce da sinistra: tono chiaro a sinistra o in alto, tono scuro a destra o in basso, con un confine netto.
+- ✓ Contorno `ink` di 1 px, continuo intorno a ogni soggetto e tra le parti che si sovrappongono.
 - Fuoco: bordo `red_2`, non `ink`. Schiuma, ghiaccio e scintille: nessun contorno scuro.
-- Ombra piatta `shadow` sotto i piedi, spostata di 1-2 px a destra. I volanti hanno l'ombra staccata, circa 15 px sotto il corpo: è così che si riconosce la quota.
+- Ombra piatta `shadow` sotto i piedi. Volanti e massi in volo hanno l'ombra staccata: è così che si riconosce la quota.
 - Niente sfumature, antialiasing o sfocature. L'unica trasparenza è l'ombra.
-
-## Proporzioni
-
-| Soggetto | Ingombro visibile | Note |
-|---|---|---|
-| Casella | 24x24 | Vista dall'alto con la faccia verso il giocatore |
-| Torre | base entro 24, altezza 32-36 | Il pivot sta a terra; la parte alta copre la casella dietro |
-| Barchino | circa 26x26 | |
-| Nave scudata | circa 34x37 | La stazza dice la resistenza |
-| Corvo | circa 38 di apertura | |
-| Vichingo | circa 19x21 con l'arma | Testa grande quanto il corpo, occhi di 1x2 px |
-| Runa | 13x13, quadrata | Segno di 9 px |
-| Bindrune | 21x21, ottagono d'oro | |
 
 ## Leggibilità
 
 - Ogni torre, nemico e vichingo si riconosce dalla **sagoma**. Prova: `--grey` e `--scale 1`.
 - Informazione mai affidata al solo colore: forma del segno per le rune, angoli chiari per le caselle libere, ombra per la quota.
-- Lo sfondo non compete: onde brevi e rade, dettagli raccolti ai bordi.
+- Lo sfondo non compete: poche onde larghe, terreni a tinta piatta.
 - Nessun testo nelle immagini degli sprite.
 
 ## Terreno
 
-- `skerry`, `shore`, `scree` e `coast` usano una **griglia doppia**: caselle sfalsate di 12 px in entrambe le direzioni, scelte guardando le quattro celle intorno. Indice: 1 alto a sinistra, 2 alto a destra, 4 basso a sinistra, 8 basso a destra.
+- `skerry`, `shore`, `cliff` e `coast` usano una **griglia doppia**: caselle sfalsate di 12 px in entrambe le direzioni, scelte guardando le quattro celle intorno. Indice: 1 alto a sinistra, 2 alto a destra, 4 basso a sinistra, 8 basso a destra.
 - `raft` sta sulla griglia normale. Indice: 1 su, 2 destra, 4 giù, 8 sinistra, se il pezzo continua da quella parte.
 - Ordine: `water`, `coast` intorno a tutto ciò che non è acqua, terreni, zattere, segni a terra, oggetti ordinati per y, effetti, interfaccia.
-- `cliff` si disegna una volta per cella, dall'alto in basso, sopra `scree`.
 
 ## Colpi a strati
 
@@ -74,24 +87,24 @@ Ordine dal fondo: `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arro
 
 ## Interfaccia
 
-- Lastra blu notte, trave di legno intagliata, pannelli con filo d'oro. Pulsanti blu, oro per l'azione che conta.
+- Lastra blu notte, trave di legno liscia, pannelli piatti. La carta scelta è più alta di 3 px, chiara e con bordo giallo: si distingue anche in grigio. Pulsanti blu, oro per l'azione che conta.
 - Pulsanti almeno 26x26 px, cioè circa 47 pt su un telefono largo 390 pt.
 - Primi 31 px liberi per notch e barra di stato, ultimi 19 per la barra di sistema.
 - Testo con contorno `ink`, alto almeno 7 px.
 
 ## I dieci vichinghi
 
-| ID | Chi è | Si riconosce da |
+| ID | Nome | Si riconosce da |
 |---|---|---|
-| `viking_01` | Il capo | Corna, barba bianca, ascia |
-| `viking_02` | La guerriera | Trecce bionde, lancia, scudo blu |
-| `viking_03` | Il fabbro | Testa calva, barba rossa, martello |
-| `viking_04` | Il berserker | Pelle d'orso, petto nudo, due asce |
-| `viking_05` | Il piccoletto | Elmo troppo grande, spada troppo lunga |
-| `viking_06` | Il razziatore | Cresta rossa, pittura blu, due pugnali |
-| `viking_07` | La nonna | Chioma bianca, vestito viola, padella |
-| `viking_08` | La guardia | Elmo a punta, alabarda, scudo giallo |
-| `viking_09` | Il bevitore | Barba nera intrecciata, clava, boccale |
-| `viking_10` | Lo scaldo | Cappello con piuma, baffi, corno |
+| `viking_01` | Astrid Mezzelmo | Elmo che copre gli occhi, trecce, spada |
+| `viking_02` | Bjarni il Puntuale | Elmo a punta, barba gialla, alabarda |
+| `viking_03` | Dagny Dueasce | Capelli biondi, tunica blu, due asce |
+| `viking_04` | Eskil il Silenzioso | Calvo, barba rossa, martello |
+| `viking_05` | Frida Abbracciaorsi | Pelle d'orso con le orecchie, clava |
+| `viking_06` | Gunnar il Modesto | Cresta rossa, due pugnali |
+| `viking_07` | Helga Maldimare | Faccia verde, capelli rossi, lancia, scudo |
+| `viking_08` | Ivar Toccavaame | Cappello verde con piuma, corno |
+| `viking_09` | Ketil il Vecchio | Elmo con le corna, barba bianca, ascia |
+| `viking_10` | Runa Ultimaparola | Chignon bianco, vestito viola, padella |
 
 Animazioni comuni: `idle` (batte il piede), `cheer` (salta urlando), `charge` (parte per la battaglia).

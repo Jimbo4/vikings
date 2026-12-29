@@ -1,40 +1,44 @@
-# Eskil the Quiet: bald, huge red beard, hammer. Quiet until he leaves.
+# Eskil the Quiet: bald, big red beard, hammer. Quiet until he leaves.
 extends = "_base"
 
-[parts.head]
+[parts.body]
+swap = { M = "p", L = "o" }
 grid = """
-......TT......
-....TZZTTT....
-...TZZTTTTS...
-...TZTTTTTS...
-...TTTTTTTS...
-...iiTTTTir...
-..TTTKTTKTSS..
-...iTKTTKTr...
-...iitTTtir...
-..iiittttirr..
-..iiiiiiirrr..
-...iitiirr....
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
 """
-[parts.torso]
-like = "body"
-swap = { N = "q", M = "p", L = "o" }
+[parts.beard]
+outline = ""
+swap = { i = "r" }
+grid = """
+iiiiiiii
+iiiiiiii
+iiiiiiii
+.iiiiii.
+..iiii..
+"""
+[parts.chin]
+outline = ""
+swap = { i = "r" }
+grid = """
+iiiiiiii
+.iiiiii.
+"""
 [parts.weapon]
 grid = """
-4555554
-4444433
-3444432
-2333322
-...po..
-...po..
-...po..
-...po..
-...po..
-.TTpT..
-...po..
-...po..
-...po..
-...no..
+333322
+333322
+333322
+333322
+..oo..
+..oo..
+..oo..
+TTTT..
+TTTT..
+..oo..
+..oo..
+..oo..
 """
-[parts.offhand]
-like = "none"

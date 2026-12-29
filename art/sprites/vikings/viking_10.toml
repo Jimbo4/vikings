@@ -1,40 +1,47 @@
 # Runa Last-Word: white bun, purple dress, frying pan.
 extends = "_base"
 
-[parts.head]
+[parts.body]
+swap = { M = "V", L = "U" }
 grid = """
-......55......
-.....5654.....
-....665544....
-...66655544...
-..6655555544..
-..65TTTTTT44..
-..5TTKTTKTS4..
-..5TTKTTKTS4..
-..5TtTTTTtS4..
-...TTTTTTTS...
-....VTTTTU....
-.....VVUU.....
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
 """
-[parts.torso]
-like = "body"
-swap = { N = "W", M = "V", L = "U" }
+[parts.beard]
+like = "none"
+[parts.chin]
+like = "none"
+[parts.hat]
+grid = """
+....6666....
+....6666....
+....6666....
+..66666666..
+.6666666666.
+666666666666
+666666666666
+66........66
+66........66
+66........66
+66........66
+66........66
+66........66
+"""
 [parts.weapon]
 grid = """
-.22222.
-2111112
-21kkk12
-21kkk12
-2111112
-.22222.
-...1...
-...po..
-...po..
-.TTpT..
-...po..
-...po..
-...po..
-...no..
+.2222.
+222222
+221122
+221122
+222222
+.2222.
+..oo..
+..oo..
+TTTT..
+TTTT..
+..oo..
+..oo..
 """
-[parts.offhand]
-like = "none"

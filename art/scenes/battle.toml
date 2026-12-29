@@ -53,7 +53,7 @@ at = [159, 326]
 sprite = "viking_04"
 animation = "cheer"
 frame = 2
-at = [201, 326]
+at = [197, 326]
 [[object]]
 sprite = "viking_07"
 animation = "idle"
@@ -78,7 +78,7 @@ at = [140, 342]
 sprite = "viking_06"
 animation = "cheer"
 frame = 1
-at = [182, 342]
+at = [177, 342]
 
 # Lookout is selected: free cells are marked.
 [[ground]]
@@ -118,12 +118,9 @@ cell = [4, 9]
 # --- towers --------------------------------------------------------------
 [[object]]
 sprite = "menhir"
-animation = "idle"
-frame = 1
 cell = [2, 3]
 [[object]]
 sprite = "lookout"
-animation = "attack"
 cell = [3, 3]
 [[object]]
 sprite = "catapult"
@@ -148,7 +145,7 @@ z = 100
 
 # --- effects -------------------------------------------------------------
 [[ground]]
-sprite = "burning_water"
+sprite = "zone_burning"
 cell = [5, 8]
 offset = [8, 2]
 [[effect]]
@@ -167,6 +164,9 @@ layers = ["layer_kenaz", "arrow"]
 at = [130, 121]
 angle = 5
 [[effect]]
+sprite = "shot_shadow"
+at = [122, 184]
+[[effect]]
 sprite = "boulder"
 at = [122, 160]
 [[effect]]
@@ -176,16 +176,13 @@ at = [106, 212]
 # --- interface: health and damage ----------------------------------------
 [[ui]]
 bar = 0.45
-rect = [122, 66, 20, 5]
-colours = "tr"
+rect = [122, 57, 20, 5]
 [[ui]]
 bar = 0.8
 rect = [60, 172, 28, 5]
-colours = "tr"
 [[ui]]
 bar = 1.0
 rect = [170, 72, 20, 5]
-colours = "tr"
 [[ui]]
 text = "-12"
 at = [92, 190]
@@ -215,13 +212,10 @@ align = "centre"
 colour = "y"
 [[ui]]
 panel = "panel"
-rect = [95, 34, 50, 20]
-[[ui]]
-sprite = "sail"
-at = [107, 43]
+rect = [95, 34, 34, 20]
 [[ui]]
 text = "3/6"
-at = [128, 39]
+at = [112, 39]
 align = "centre"
 [[ui]]
 panel = "button"
@@ -242,7 +236,7 @@ panel = "slab"
 rect = [0, 352, 216, 116]
 [[ui]]
 panel = "beam"
-rect = [0, 344, 216, 11]
+rect = [0, 345, 216, 8]
 [[ui]]
 panel = "card"
 rect = [4, 357, 26, 26]
@@ -272,7 +266,7 @@ at = [98, 364]
 [[ui]]
 text = "+12"
 at = [171, 364]
-colour = "Y"
+colour = "y"
 [[ui]]
 sprite = "coin"
 at = [200, 369]
@@ -280,7 +274,7 @@ at = [200, 369]
 [[ui]]
 panel = "card"
 frame = 1
-rect = [1, 387, 42, 62]
+rect = [1, 384, 42, 65]
 [[ui]]
 panel = "card"
 rect = [44, 387, 42, 62]
@@ -296,17 +290,16 @@ frame = 2
 rect = [173, 387, 42, 62]
 [[ui]]
 sprite = "lookout"
-at = [22, 424]
+at = [22, 422]
 [[ui]]
 sprite = "catapult"
-at = [65, 422]
+at = [65, 420]
 [[ui]]
 sprite = "brazier"
-at = [108, 424]
+at = [108, 420]
 [[ui]]
 sprite = "menhir"
-frame = 1
-at = [151, 424]
+at = [151, 420]
 [[ui]]
 sprite = "coin"
 at = [14, 430]

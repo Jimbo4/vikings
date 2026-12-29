@@ -1,37 +1,38 @@
-# Ivar Who Was Next: feathered hat, moustache, war horn.
+# Ivar Who Was Next: green hat with a feather, war horn.
 extends = "_base"
 
-[parts.head]
+[parts.body]
+swap = { M = "V", L = "U" }
 grid = """
-...........tt.
-....DBBB..tr..
-...DCBBBBtr...
-..DCCBBBBrA...
-.CCCBBBBBBBA..
-.jjjjjjjjjji..
-..oTTKTTKTSn..
-..oTTKTTKTSn..
-..oTTTTTTTSn..
-...oToooSTn...
-....ToTToS....
-.....TTTS.....
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
 """
-[parts.torso]
-like = "body"
-swap = { N = "F", M = "E", L = "B" }
+[parts.beard]
+like = "none"
+[parts.chin]
+like = "none"
+[parts.hat]
+grid = """
+.......rr...
+.......rr...
+...CCCCrr...
+..CCCCCCCC..
+..CCCCCCCC..
+.BBBBBBBBBB.
+.BBBBBBBBBB.
+"""
 [parts.weapon]
 grid = """
-.......
-sq.....
-sss....
-jjqq...
-.sqqp..
-..qppo.
-..jjpo.
-...ppo.
-...ooo.
-.TToT..
-....o..
+......
+......
+....33
+...333
+..3333
+..333.
+TT333.
+TT33..
+TT....
 """
-[parts.offhand]
-like = "none"

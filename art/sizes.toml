@@ -1,0 +1,16 @@
+# Fixed size classes, in pixels, outline included; shadows, wakes and thin gear are not counted.
+# `pix check` measures the parts named in `body` by each sprite source (or the whole frame).
+# [min_width, max_width, min_height, max_height]
+
+[classes]
+person = [10, 14, 16, 16]     # feet to forehead, without hat and weapon
+small = [20, 28, 24, 36]      # tower, skiff
+flyer = [24, 32, 12, 24]      # raven: as wide as a skiff, wings open
+large = [32, 40, 32, 40]      # shield ship
+boss = [56, 96, 56, 96]
+
+[parts]
+# Shared people: whoever they are and wherever they stand, these never change size.
+head = [8, 7]
+body = [8, 5]
+legs = [6, 2]

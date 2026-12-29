@@ -1,236 +1,110 @@
-size = [46, 50]
-pivot = [23, 38]
-
+size = [42, 48]
+pivot = [21, 38]
+size_class = "large"
+body = ["hull", "sail", "prow", "yard"]
 [lint]
 outline = "the wake has no ink edge"
 
-[parts.wake]
-outline = ""
+[parts.hull]
 mirror = "even"
 grid = """
-eee..............
-fffe.............
-.fffe............
-..ffffe..........
-...ffffee........
-.....ffffee......
-.......ffffeeee..
-.........fffffeee
-...........ffffff
+oo...............
+ooo..............
+ooooooooooooooooo
+ooooooooooooooooo
+.nnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnn
+..nnnnnnnnnnnnnnn
+....nnnnnnnnnnnnn
+......nnnnnnnnnnn
+........nnnnnnnnn
 """
-[parts.wake_2]
-outline = ""
-mirror = "even"
+[parts.yard]
 grid = """
-.eee.............
-ffee.............
-.ffffe...........
-...fffe..........
-...fffffe........
-......ffffee.....
-.......fffffeee..
-...........fffeee
-..........fffffff
+pppppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppppp
 """
 [parts.sail]
 mirror = "even"
 grid = """
-sqqqqqqqqqqqqqqq
-.oooooooooooooop
-.trrrxrrrrrrrrrr
-.trrrxrrrrrrrrrr
-.trrrxrrr5555555
-.trrrxrr55555555
-.trrrxrr55KKK555
-.trrrxrr55KKK555
-.trrrxrr555KK55K
-.rrrrxrrr4555555
-.rrrrxrrrr445K5K
-.rrrrxrrrrr45K5K
-.rrrrxrrrrrrrrrr
-.xrrrxxrrrrrrrrr
-.xxrrxxrrrrrrrrr
-..xxxx.xxxrrrxxx
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
+xxxrrrrrrrrrrrr
 """
-[parts.hull]
+[parts.skull]
 mirror = "even"
+outline = ""
 grid = """
-oo.............
-poo............
-ponoooooooooooo
-.onnnnnnnnnnnnn
-.nnnnnnnnnnnnnn
-..nnmnnnnmnnnnn
-..mnnnnnnnnnnnn
-...mmnnnnmnnnnn
-....mmmnnnnnnnn
-......mmmmnnnnn
-.........mmmmmm
+.666666
+6666666
+66KKK66
+66KKK66
+6666666
+.666666
+..66666
+..6666K
+..6666K
 """
 [parts.shield]
 grid = """
-.3443.
-344433
-44yj32
-43jj32
-333221
-.3221.
+..3333..
+.333333.
+33333322
+33333322
+33333322
+33332222
+.332222.
+..2222..
 """
 [parts.prow]
 mirror = "even"
 grid = """
-q...
-sq.q
-.qpp
-.qqp
+pp..
+pppp
+pppp
+FFpp
+FFpp
+pppp
+pppp
 .ppp
-.FFp
-oFKp
-.onp
-..op
+.ppp
 ..pp
-.qqq
-.oKp
-.ooo
-..pp
-..nn
-..pp
-..nn
-...n
+..oo
+..oo
+..oo
+..oo
 """
-
-[parts.sail_side]
-grid = """
-qqqqqqqqqqqqqqqqqqqqp...
-.ooooooooooooooooooop...
-.trrrxrrrrrrrrrrxrrr....
-.trrrxrrrrrrrrrrxrrr....
-..trrrxrrrrrrrrrrxrrr...
-..trrrxrrrrrrrrrrxrrr...
-...trrrxrrrrrrrrrrxrrr..
-...trrrxrrrrrrrrrrxrrr..
-...trrrxrrrrrrrrrrxrrr..
-...trrrxrrrrrrrrrrxrrr..
-..trrrxrrrrrrrrrrxrrr...
-..trrrxrrrrrrrrrrxrrr...
-.trrrxrrrrrrrrrrxrrr....
-.trrrxrrrrrrrrrrxrrr....
-.xrrxxrrrxrrrxxrrxr.....
-..xx..xxx.xxx..xx.......
-"""
-[parts.skull]
-outline = ""
-grid = """
-.55555555.
-5555555555
-55KK55KK55
-55KK55KK55
-555554K555
-.45555554.
-..5K5K55..
-..4K4K44..
-"""
-[parts.hull_side]
-grid = """
-oooooooooooooooooooooooooooooooo
-nonnnnonnnnonnnnonnnnonnnnonnnno
-.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
-.mnnnnnnnnnnnnnnnnnnnnnnnnnnnnm.
-..mmnnnnnnnnnnnnnnnnnnnnnnnnmm..
-...mmmmmmmmmmmmmmmmmmmmmmmmmm...
-"""
-[parts.dragon]
-grid = """
-q.q......
-.qqpp....
-.qppppp..
-.ppFKppp.
-.pppppppp
-.opp.x.x.
-.opp.....
-.oqq.....
-..opp....
-..oqq....
-..oppp...
-"""
-[parts.tail]
-grid = """
-.qq...
-qpqq..
-qp.q..
-opp...
-.op...
-.opp..
-..op..
-..opp.
-"""
-[parts.mast]
-grid = """
-po
-po
-po
-po
-po
-po
-"""
-[parts.wake_side]
-outline = ""
-grid = """
-...eeeeeeeeeeeeeeeeeeeeeeeeeeeeee...
-.fffeefffffffeeefffffffeeeffffffeff.
-fff.fffff..ffffffff..fffffff..ffffff
-"""
-[parts.wake_side_2]
-outline = ""
-grid = """
-..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..
-ffffeeeffffffeefffffffeefffffffeefff
-..fffffff..fffffff..ffffffff..ffff..
-"""
-[parts.sail_back]
-like = "sail"
-swap = { r = "x", t = "r", x = "m", 5 = "x", 4 = "x", K = "x" }
-[parts.stern]
+[parts.wake]
 mirror = "even"
+outline = ""
 grid = """
-.qq
-qpp
-qp.
-opp
-.op
-.op
-.on
-.on
-.on
-.nn
-.nn
-..n
-"""
-[parts.draugr]
-grid = """
-..33332..
-.3222221.
-.2222221.
-.2222221.
-.1222211.
-.1122111.
+ff.................
+fff................
+.ffff..............
+..fffff............
+....fffff..........
+......fffffff......
+..........fffffffff
+............fffffff
 """
 
 [animations.down]
-fps = 4
+fps = 3
+base = [["wake", 2, 35]]
 frames = [
-  [["wake", 6, 34], ["hull", 8, 27], ["shield", 9, 26], ["shield", 31, 26], ["shield", 15, 28], ["shield", 25, 28], ["sail", 7, 8], ["prow", 19, 25]],
-  [["wake_2", 6, 34], ["hull", 8, 26], ["shield", 9, 25], ["shield", 31, 25], ["shield", 15, 27], ["shield", 25, 27], ["sail", 7, 7], ["prow", 19, 24]],
-]
-[animations.side]
-fps = 4
-frames = [
-  [["tail", 2, 20], ["dragon", 35, 17], ["mast", 19, 24], ["hull_side", 7, 28], ["shield", 9, 26], ["shield", 16, 26], ["shield", 23, 26], ["shield", 30, 26], ["sail_side", 10, 8], ["skull", 16, 12], ["wake_side", 5, 34]],
-  [["tail", 2, 19], ["dragon", 35, 16], ["mast", 19, 23], ["hull_side", 7, 27], ["shield", 9, 25], ["shield", 16, 25], ["shield", 23, 25], ["shield", 30, 25], ["sail_side", 10, 7], ["skull", 16, 11], ["wake_side_2", 5, 34]],
-]
-[animations.up]
-fps = 4
-frames = [
-  [["wake", 6, 34], ["prow", 19, 3], ["sail_back", 7, 8], ["draugr", 11, 21], ["draugr", 26, 21], ["hull", 8, 27], ["shield", 9, 26], ["shield", 31, 26], ["shield", 15, 28], ["shield", 25, 28], ["stern", 20, 25]],
-  [["wake_2", 6, 34], ["prow", 19, 2], ["sail_back", 7, 7], ["draugr", 11, 20], ["draugr", 26, 20], ["hull", 8, 26], ["shield", 9, 25], ["shield", 31, 25], ["shield", 15, 27], ["shield", 25, 27], ["stern", 20, 24]],
+  [["hull", 4, 29], ["sail", 6, 11], ["yard", 4, 9], ["skull", 14, 15], ["shield", 5, 27], ["shield", 29, 27], ["prow", 17, 26]],
+  [["hull", 4, 28], ["sail", 6, 10], ["yard", 4, 8], ["skull", 14, 14], ["shield", 5, 26], ["shield", 29, 26], ["prow", 17, 25]],
 ]

@@ -1,35 +1,27 @@
-# Drawn behind the body: flame trail.
+# Drawn behind the body: flame on the tail, the point stays visible.
 size = [32, 17]
 pivot = [22, 8]
-outline = ""
+outline = "r"
 [parts.a]
 grid = """
-......r....rr.......
-...r....rriiirr.....
-.....rriijjjjiirr...
-..r.riijjjyyyyjjir..
-.rriijjyyyYYYYYyjir.
-r.iijjyyYYYYYYYYyji.
-.rriijjyyyYYYYYyjir.
-....riijjjyyyyjjir..
-.r....rriijjjiirr...
-.........rriirr.....
-......r....r........
+......iiiiiii
+...iiiiiiiiii
+iiiiiyyyyyyii
+..iiiyyyyyyii
+iiiiiyyyyyyii
+...iiiiiiiiii
+......iiiiiii
 """
 [parts.b]
 grid = """
-...r......rr........
-......r.rriiirr.....
-..r..rriijjjjiirr...
-....riijjyyyyyjjir..
-r.riijjyyYYYYYYyjir.
-.riijjyyYYYYYYYYyji.
-..rrijjyyyYYYYYyjir.
-.r...riijjyyyyjjir..
-.......rriijjiirr...
-...r.....rriirr.....
-...........r........
+.......iiiiii
+iiiiiiiiiiiii
+..iiiyyyyyyii
+iiiiiyyyyyyii
+..iiiyyyyyyii
+iiiiiiiiiiiii
+.......iiiiii
 """
 [animations.idle]
-fps = 10
-frames = [[["a", 7, 3]], [["b", 7, 3]]]
+fps = 8
+frames = [[["a", 5, 5]], [["b", 5, 5]]]

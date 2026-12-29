@@ -1,21 +1,21 @@
-# Nine-patch. Night-blue slate inside a thin gold edge.
+# Nine-patch: flat night-blue plate.
 size = [12, 12]
-pivot = [0, 0]
-margins = [5, 5, 5, 5]
+pivot = [6, 6]
 outline = ""
+margins = [4, 4, 4, 5]
 [parts.p]
 grid = """
 .KKKKKKKKKK.
-KqqqqqqqqqqK
-KqKKKKKKKKqK
-KqK111111KqK
-KqK1kkkkkKqK
-KqK1kkkkkKqK
-KqK1kkkkkKqK
-KqK1kkkkkKqK
-KqK1kkkkkKqK
-KqKKKKKKKKqK
-KppppppppppK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
+KkkkkkkkkkkK
 .KKKKKKKKKK.
 """
 [animations.idle]

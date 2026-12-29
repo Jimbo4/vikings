@@ -9,6 +9,7 @@ uv run pix preview lookout skiff      # fotogrammi ingranditi
 uv run pix scene battle               # schermata finta, 5x
 uv run pix scene battle --scale 8 --crop 0 285 216 455
 uv run pix scene shots                # come si sommano i colpi
+uv run pix compare battle             # la scena com'era (--rev) accanto a com'è
 uv run pix symbols                    # simboli dritti, specchiati e ruotati (D-006)
 uv run pix build                      # controlla ed esporta in game/assets
 uv run pix build --verify             # fallisce se game/assets non corrisponde ai sorgenti
@@ -51,6 +52,7 @@ frames = [[["body_blue", 4, 4]], [["body_blue", 4, 5]]]
 
 - Le coordinate indicano il disegno **senza** contorno: il contorno si aggiunge fuori, da solo. `outline = ""` lo toglie, `outline = "r"` lo cambia colore.
 - `over` elenca le parti davanti a tutte. `["parte", x, y, "flip"]` la specchia.
-- `extends = "_base"` parte da un altro file della stessa cartella. I file che iniziano con `_` non sono sprite. I dieci vichinghi usano così lo stesso scheletro.
+- `size_class` è la classe di `sizes.toml`; `body` elenca le parti da misurare.
+- `extends = "_base"` parte da un altro file, con percorso relativo. `sprites/_people.toml` contiene l'unica figura umana. I file che iniziano con `_` non sono sprite. I dieci vichinghi usano così lo stesso scheletro.
 - `generator = "terrain.land"` con `[params]` usa una funzione di `pix/gen/` al posto delle griglie.
 - `[lint] outline = "motivo"` disattiva un controllo e spiega perché.

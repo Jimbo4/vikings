@@ -1,31 +1,59 @@
-# Nine-patch tower card: normal, selected, empty.
+# Nine-patch tower card: normal, selected (bright border, light fill), empty.
 size = [14, 14]
-pivot = [0, 0]
-margins = [5, 5, 5, 5]
+pivot = [7, 7]
 outline = ""
+margins = [4, 4, 4, 5]
 [parts.normal]
 grid = """
-..KKKKKKKKKK..
-.K4444444443K.
-K411111111112K
-K411111111112K
-K411111111112K
-K411111111112K
-K411111111112K
-K411111111112K
-K411111111112K
-K411111111112K
-K311111111112K
-K311111111112K
-.K2222222222K.
-..KKKKKKKKKK..
+.KKKKKKKKKKKK.
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+K111111111111K
+.KKKKKKKKKKKK.
 """
 [parts.selected]
-like = "normal"
-swap = { 3 = "j", 4 = "y", 2 = "j", 1 = "L" }
+grid = """
+.KKKKKKKKKKKK.
+KyyyyyyyyyyyyK
+KyyyyyyyyyyyyK
+KyyMMMMMMMMyyK
+KyyMMMMMMMMyyK
+KyyMMMMMMMMyyK
+KyyMMMMMMMMyyK
+KyyMMMMMMMMyyK
+KyyMMMMMMMMyyK
+KyyMMMMMMMMyyK
+KyyMMMMMMMMyyK
+KyyyyyyyyyyyyK
+KyyyyyyyyyyyyK
+.KKKKKKKKKKKK.
+"""
 [parts.empty]
-like = "normal"
-swap = { 3 = "1", 4 = "1", 2 = "1", 1 = "k" }
+grid = """
+.KKKKKKKKKKKK.
+K111111111111K
+K111111111111K
+K11kkkkkkkk11K
+K11kkkkkkkk11K
+K11kkkkkkkk11K
+K11kkkkkkkk11K
+K11kkkkkkkk11K
+K11kkkkkkkk11K
+K11kkkkkkkk11K
+K11kkkkkkkk11K
+K111111111111K
+K111111111111K
+.KKKKKKKKKKKK.
+"""
 [animations.normal]
 frames = [[["normal", 0, 0]]]
 [animations.selected]

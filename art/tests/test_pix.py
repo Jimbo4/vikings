@@ -57,14 +57,28 @@ class SourceTest(unittest.TestCase):
 
 class LintTest(unittest.TestCase):
     def test_open_outline_and_pivot_are_reported(self):
-        s = sprite.Sprite("x", "towers", (2, 1), (9, 0), [Canvas.from_text("aa")], {})
+        s = sprite.Sprite("x", "towers", (2, 1), (9, 0), [Canvas.from_text("cc")], {}, size_class="small",
+                          extent={"idle": (24, 30)})
         self.assertEqual(len(lint.check(s)), 2)
+
+    def test_small_details_are_found_but_eyes_are_allowed(self):
+        self.assertEqual(lint.too_small(Canvas.from_text("ccc\ncKc\nccc\nccc")), [])
+        self.assertEqual(lint.too_small(Canvas.from_text("cccc\ncdcc\ncccc\ncccc")), [("d", 1, 1)])
+
+    def test_three_tones_and_wrong_sizes_are_reported(self):
+        def problems(**kw):
+            return lint.check(sprite.Sprite("x", "vikings", (2, 2), (0, 0), [Canvas(2, 2)], {}, **kw))
+        rows = Canvas.from_text("\n".join(["112233"] * 2))
+        self.assertIn("3 tones of stone", problems(parts={"a": rows}, size_class="person")[0])
+        self.assertIn("must be 8x7", problems(parts={"head": Canvas(9, 7)}, size_class="person")[0])
+        self.assertIn("does not fit", problems(size_class="person", extent={"idle": (12, 20)})[0])
+        self.assertIn("size class", problems()[0])
 
 
 class TerrainTest(unittest.TestCase):
     def test_neighbouring_tiles_meet(self):
         """Where two tiles share the same two cells, land must start on the same row."""
-        frames, _ = terrain.land()
+        frames, _ = terrain.land("C", "2")
         coast = lambda col, x: [frames[col].solid(x, y) for y in range(24)]
         for right in range(16):
             for left in range(16):

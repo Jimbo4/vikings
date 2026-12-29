@@ -1,8 +1,8 @@
 generator = "icons.rune"
 pivot = [6, 6]
 [params]
-colours = "irx"
-ink = "Y"
+colour = "r"
+ink = "6"
 glyph = """
 ....##
 ...##.

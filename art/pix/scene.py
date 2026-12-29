@@ -16,7 +16,7 @@ CELL = 24
 # Shot layers from back to front; Berkano fans out three complete shots instead of adding a layer.
 SHOT_ORDER = ["kenaz", "isa", "thurisaz", "body", "hagalaz"]
 FAN = 22  # degrees
-LAND = {"C": "scree", "R": "skerry", "V": "shore"}
+LAND = {"C": "cliff", "R": "skerry", "V": "shore"}
 
 
 @cache
@@ -110,12 +110,7 @@ class Scene:
                     self.draw(_sprite(name).frame(animation, mask), x, y)
 
     def objects(self) -> None:
-        items = list(self.spec.get("object", []))
-        for i, row in enumerate(self.rows):
-            for c, key in enumerate(row):
-                if key == "C":
-                    r = i + self.first
-                    items.append({"sprite": "cliff", "cell": [c, r], "frame": (c * 5 + r * 3) % 4 - self.step})
+        items = self.spec.get("object", [])
         depth = lambda o: (self.centre(*o["cell"])[1] if "cell" in o else o["at"][1]) + o.get("z", 0)
         for o in sorted(items, key=depth):
             self.put(o)
@@ -155,7 +150,7 @@ class Scene:
                 for j in range(h):
                     for i in range(w):
                         edge = i in (0, w - 1) or j in (0, h - 1)
-                        c.set(i, j, "K" if edge else (u["colours"][min(j - 1, 1)] if i <= full else "k"))
+                        c.set(i, j, "K" if edge else (u.get("colour", "r") if i <= full else "k"))
                 self.draw(c, x, y)
             else:
                 self.put(u)

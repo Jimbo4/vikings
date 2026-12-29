@@ -1,47 +1,52 @@
-# Dagny Two-Axes: blonde braids, blue tunic, two axes.
+# Dagny Two-Axes: blonde hair, blue tunic, two axes.
 extends = "_base"
 
-[parts.head]
+[parts.beard]
+like = "none"
+[parts.chin]
+like = "none"
+[parts.hat]
 grid = """
-......jj......
-....jyyjjj....
-...jyyjjjji...
-..jyyjjjjjji..
-..jyNNNNNNji..
-..jTTTTTTTSi..
-..jTTKTTKTSi..
-..jTTKTTKTSi..
-..yTtTTTTtSi..
-.jyjTTTTTSiji.
-.yj..TTTS..ji.
-.j..........i.
+............
+............
+............
+..jjjjjjjj..
+.jjjjjjjjjj.
+jjjjjjjjjjjj
+jjjjjjjjjjjj
+jj........jj
+jj........jj
+jj........jj
+jj........jj
+jj........jj
+jj........jj
 """
-[parts.torso]
-like = "body"
 [parts.weapon]
 grid = """
-...po..
-455po..
-5554o..
-5544o..
-455po..
-.34po..
-...po..
-...po..
-...po..
-.TTpT..
-...po..
-...po..
-...po..
-...no..
+3333oo
+3333oo
+3333oo
+3333oo
+....oo
+....oo
+....oo
+TTTToo
+TTTToo
+....oo
+....oo
+....oo
+....oo
 """
 [parts.offhand]
 grid = """
-..po455
-..po555
-..po455
-..po.4.
-.TpTT..
-..po...
-..no...
+......oo
+..3333oo
+..3333oo
+..3333oo
+..3333oo
+......oo
+......TT
+......TT
+......oo
+......oo
 """

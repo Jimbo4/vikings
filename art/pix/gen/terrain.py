@@ -6,7 +6,7 @@ Tile index bits: 1 = top-left cell, 2 = top-right, 4 = bottom-left, 8 = bottom-r
 """
 import math
 
-from ..canvas import Canvas
+from ..canvas import NEIGHBOURS, Canvas
 from ..palette import CLEAR, INK
 
 TILE = 24
@@ -51,114 +51,72 @@ def _distance(mask: int, x: float, y: float, inset: float) -> float:
     return d + inset
 
 
-def _wobble(mask: int, x: float, y: float, amount: float) -> float:
-    """Coast irregularity, fading to zero at tile borders so that neighbours always match."""
-    edge = min(x, y, TILE - x, TILE - y)
-    if edge <= 0:
-        return 0
-    n = math.sin(x * 0.9 + mask * 1.7) + math.sin(y * 1.1 + mask * 2.3) + math.sin((x + y) * 0.6 + mask)
-    return n / 3 * amount * min(1, edge / 4)
+def land(top: str, face: str, foot: str = "", height: int = 6, inset: float = 1):
+    """Raised ground: flat top, plain vertical face towards the viewer, ink outline.
 
-
-def land(top: str = "C", light: str = "D", shade: str = "B", lip: str = "A", face: str = "321",
-         height: int = 6, inset: float = 1, tufts: float = 0.02):
-    """Raised ground: flat top, vertical face towards the viewer, ink outline."""
+    `foot` colours the lower half of the face, two tones at most.
+    """
     frames = []
     for mask in range(16):
         def inside(x, y):
-            return _distance(mask, x + .5, y + .5, inset) + _wobble(mask, x + .5, y + .5, 1.3) < 0
+            return _distance(mask, x + .5, y + .5, inset) < 0
 
         c = Canvas(TILE, TILE)
         for y in range(TILE):
             for x in range(TILE):
                 if not inside(x, y):
-                    if any(inside(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    if any(inside(x + dx, y + dy) for dx, dy in NEIGHBOURS):
                         c.set(x, y, INK)
-                    continue
-                depth = next((h for h in range(height + 1) if not inside(x, y + h)), None)
-                if depth is not None:  # front face; depth 1 is the waterline
-                    row = height - depth
-                    crack = _hash(x // 5, mask, 5) * 5
-                    key = face[0] if row < 2 else face[1]
-                    if depth == 1 or int(crack) == x % 5:
-                        key = face[2]
-                    if row == 0 or (row == 1 and _hash(x // 2, mask, 9) < .45):
-                        key = lip
-                    c.set(x, y, key)
-                    continue
-                key = top
-                if not inside(x, y - 1) or not inside(x - 1, y):
-                    key = light
-                elif not inside(x, y + height + 1) or not inside(x + 1, y):
-                    key = shade
+                elif inside(x, y + height + 1):
+                    c.set(x, y, top)
+                elif inside(x, y + height):  # rim between top and face
+                    c.set(x, y, INK)
                 else:
-                    # Tufts: a light blade with its shade to the right.
-                    if _hash(x, y, mask, 3) < tufts:
-                        key = light
-                    elif _hash(x - 1, y, mask, 3) < tufts:
-                        key = shade
-                c.set(x, y, key)
+                    c.set(x, y, foot if foot and not inside(x, y + (height + 1) // 2) else face)
         frames.append(c)
     return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}
 
 
 def coast(steps: int = 4, inset: float = 1):
-    """Shallow water and foam around any land. One 16-tile set per animation step."""
+    """A ring of foam and one of shallow water around any land. One 16-tile set per animation step."""
     frames, animations = [], {}
     for step in range(steps):
-        phase = step / steps * math.tau
+        swell = (0, .5, 1, .5)[step % 4]
         animations[f"step_{step}"] = {"from": len(frames), "count": 16, "fps": 0, "loop": False}
         for mask in range(16):
             c = Canvas(TILE, TILE)
             for y in range(TILE):
                 for x in range(TILE):
-                    d = _distance(mask, x + .5, y + .5, inset) + _wobble(mask, x + .5, y + .5, 1.3)
-                    if d < -2 or d > 20:
-                        continue
-                    # Period 12 along both axes keeps the ripple continuous between tiles.
-                    along = math.sin((x - y) * math.tau / 12 + phase)
-                    key = CLEAR
-                    if d < 2.1 + 0.5 * along:
-                        key = "f"
-                    elif d < 5.6 + 0.7 * math.sin((x + y) * math.tau / 24 + phase):
-                        key = "d"
-                    elif d < 6.6 + 0.7 * math.sin((x + y) * math.tau / 24 + phase) and along > .3:
-                        key = "e"
-                    c.set(x, y, key)
+                    d = _distance(mask, x + .5, y + .5, inset)
+                    if -2 < d < 3:
+                        c.set(x, y, "f")
+                    elif 3 <= d < 6 + swell:
+                        c.set(x, y, "d")
             frames.append(c)
     return frames, animations
 
 
-CRESTS = [  # x, y, length; the pattern wraps around
-    (6, 7, 9), (41, 3, 6), (56, 17, 14), (22, 21, 7), (3, 33, 6), (36, 31, 16),
-    (63, 43, 6), (14, 46, 12), (46, 55, 7), (4, 61, 8), (28, 66, 6), (60, 66, 9),
-]
+CRESTS = [(8, 10, 10), (46, 30, 14), (20, 54, 12)]  # x, y, length; the pattern wraps around
 
 
 def water(size: int = 72, steps: int = 4):
-    """Open sea, repeating every 3 cells. Low contrast on purpose: it is the background."""
+    """Open sea, repeating every 3 cells: flat blue and a few broad waves."""
     frames = []
     for step in range(steps):
         c = Canvas(size, size)
         c.px = [["c"] * size for _ in range(size)]
         for i, (x, y, n) in enumerate(CRESTS):
-            t = (step + i) % steps
-            shift, grow = (0, 1, 2, 1)[t], (0, 1, 0, -1)[t]
-            n += grow
+            shift = (0, 1, 2, 1)[(step + i) % steps]
             for k in range(n):
-                rise = 0 if 1 < k < n - 3 else 1
-                px, py = (x + k + shift) % size, (y + rise) % size
-                c.set(px, py, "d")
-                if rise == 0:
-                    c.set(px, (py + 1) % size, "b")
-            if t == 1:
-                c.set((x + shift + 3) % size, y, "e")
+                for dy in (0, 1):
+                    c.set((x + k + shift) % size, (y + dy) % size, "d")
         frames.append(c)
     return frames, {"idle": {"from": 0, "count": steps, "fps": 3, "loop": True}}
 
 
-def raft(logs: int = 5):
-    """Raft cell. Index bits say where the same piece continues: 1 = up, 2 = right, 4 = down, 8 = left."""
+def raft(board: int = 8):
+    """Raft cell: three broad boards. Index bits say where the same piece continues:
+    1 = up, 2 = right, 4 = down, 8 = left."""
     frames = []
     for mask in range(16):
         up, right, down, left = (bool(mask >> i & 1) for i in range(4))
@@ -167,101 +125,13 @@ def raft(logs: int = 5):
         c = Canvas(TILE, TILE)
         for y in range(y0, y1):
             for x in range(x0, x1):
-                log, row = divmod(y, 4)
-                # Log ends are staggered, so the short sides look hand made.
-                cut = 1 if log % 2 else 0
-                if (not left and x < x0 + cut) or (not right and x >= x1 - cut):
-                    continue
-                key = "qppo"[row]
-                if not down and y >= y1 - 3:
-                    key = "onm"[y - (y1 - 3)]
-                elif row == 1 and _hash(x // 3, log, mask) < .16:
-                    key = "o"
-                elif row == 0 and _hash(x // 4, log, 7) < .25:
-                    key = "s"
-                if (not left and x == x0 + cut) or (not right and x == x1 - cut - 1):
-                    key = "s" if row in (0, 1) and y < y1 - 3 else "o"
-                c.set(x, y, key)
-        # Rope lashings.
-        for x in (5, 18):
-            for y in range(y0, y1 - (0 if down else 1)):
-                row = y % 4
-                c.set(x, y, "4" if row != 3 else "2")
-                c.set(x + 1, y, "3" if row != 3 else "1")
+                seam = y % board >= board - 2
+                front = not down and y >= y1 - 4
+                c.set(x, y, "o" if seam or front else "p")
         out = Canvas(TILE, TILE)
         for y in range(TILE):
             for x in range(TILE):
-                key = c.get(x, y)
-                if key == CLEAR:
-                    near = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-                    if any(c.solid(*n) for n in near):
-                        key = INK
-                out.set(x, y, key)
+                edge = c.get(x, y) == CLEAR and any(c.solid(x + dx, y + dy) for dx, dy in NEIGHBOURS)
+                out.set(x, y, INK if edge else c.get(x, y))
         frames.append(out)
     return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}
-
-
-def boulder(shapes: list[dict]):
-    """Faceted boulders with snow, for cliffs that cannot be built on. One frame per shape."""
-    frames = []
-    for i, s in enumerate(shapes):
-        w, h = s["frame"]
-        c = Canvas(w, h)
-        for rock in s["rocks"]:
-            _rock(c, *rock, seed=i * 31 + rock[0], snow=s.get("snow", True))
-        frames.append(c)
-    return frames, {"variant": {"from": 0, "count": len(frames), "fps": 0, "loop": False}}
-
-
-def _polygon(points, x, y) -> bool:
-    hit = False
-    for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
-        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
-            hit = not hit
-    return hit
-
-
-def _rock(c: Canvas, x0: int, y0: int, w: int, h: int, seed: int, snow: bool) -> None:
-    def j(n, amount):
-        return (_hash(seed, n) - .5) * amount
-
-    at = lambda u, v: (x0 + u * w, y0 + v * h)
-    # Shared corners: the facets meet at `peak`, `brow` and `knee`.
-    west, shoulder = at(.02, .5 + j(1, .1)), at(.17 + j(2, .06), .2 + j(2, .1))
-    peak, crest = at(.46 + j(3, .16), 0), at(.74 + j(4, .06), .1 + j(4, .1))
-    east, brow = at(.97, .46 + j(5, .14)), at(.66 + j(6, .1), .4 + j(6, .1))
-    knee, notch = at(.36 + j(7, .1), .54 + j(7, .1)), at(.14, .5)
-    foot = at(.6 + j(8, .12), 1.1)
-    hull = [at(.0, .8), west, shoulder, peak, crest, east, at(1, .84), at(.88, 1), at(.12, 1)]
-    ridge = [west, shoulder, peak, crest, brow, knee, notch]
-    side = [brow, crest, east, at(1.1, .8), at(1, 1.1), foot]
-    fold = [knee, brow, foot, at(.4, 1.1)]
-
-    def inside(x, y):
-        return _polygon(hull, x + .5, y + .5)
-
-    for y in range(y0 - 1, y0 + h + 2):
-        for x in range(x0 - 1, x0 + w + 2):
-            if not inside(x, y):
-                if any(inside(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                    c.set(x, y, INK)
-                continue
-            p = (x + .5, y + .5)
-            if _polygon(ridge, *p):
-                key = "3"
-            elif _polygon(side, *p):
-                key = "k"
-            elif _polygon(fold, *p):
-                key = "1"
-            else:
-                key = "2"
-            if y > y0 + h * .86 and key != "k":
-                key = "1" if key == "2" else "k"
-            if snow and _polygon(ridge, *p):
-                drip = round(math.sin((x + seed) * 1.1) + math.sin((x + seed) * .47))
-                key = "6" if _polygon(ridge, p[0], p[1] + 2 + drip) else "4"
-                if not inside(x + 1, y) or not _polygon(ridge, p[0] + 2, p[1]):
-                    key = "4"
-            elif not inside(x - 1, y) or not inside(x, y - 1):
-                key = "3" if key in "12" else "2"
-            c.set(x, y, key)

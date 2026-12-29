@@ -1,40 +1,55 @@
 # Ketil the Elder: horned helmet, long white beard, axe.
 extends = "_base"
 
-[parts.head]
+[parts.body]
+swap = { M = "r", L = "x" }
 grid = """
-s............s
-ss...4554...ss
-qs..455443..sq
-.qs45544433sq.
-..q45444433q..
-...jjjjjjjj...
-...TTKTTKTS...
-...TTKTTKTS...
-...65TTTT54...
-...66555554...
-....665554....
-....566554....
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
 """
-[parts.torso]
-like = "body"
-swap = { N = "t", M = "r", L = "x" }
+[parts.beard]
+outline = ""
+swap = { i = "6" }
+grid = """
+iiiiiiii
+iiiiiiii
+iiiiiiii
+.iiiiii.
+..iiii..
+"""
+[parts.chin]
+outline = ""
+swap = { i = "6" }
+grid = """
+iiiiiiii
+.iiiiii.
+"""
+[parts.hat]
+grid = """
+66........66
+66........66
+663333332266
+.6333333226.
+.3333333322.
+.3333333322.
+.3333333322.
+"""
 [parts.weapon]
 grid = """
-...po..
-455po..
-5554o..
-5544o..
-455po..
-.34po..
-...po..
-...po..
-...po..
-.TTpT..
-...po..
-...po..
-...po..
-...no..
+3333oo
+3333oo
+3333oo
+3333oo
+....oo
+....oo
+....oo
+TTTToo
+TTTToo
+....oo
+....oo
+....oo
+....oo
 """
-[parts.offhand]
-like = "none"

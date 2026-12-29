@@ -1,151 +1,70 @@
-size = [40, 46]
-pivot = [20, 40]
-base = [["shadow", 11, 38]]
+size = [34, 46]
+pivot = [17, 40]
+size_class = "flyer"
+body = ["wings_up", "wings_down", "torso"]
+base = [["shadow", 9, 38]]
 
 [parts.shadow]
 outline = ""
+grid = """
+..~~~~~~~~~~~~..
+~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~
+..~~~~~~~~~~~~..
+"""
+[parts.torso]
 mirror = "even"
 grid = """
-...~~~~~~
-.~~~~~~~~
-~~~~~~~~~
-.~~~~~~~~
-...~~~~~~
+.VVVV
+VVVVV
+VVVVV
+FFVVV
+FFVVV
+VVVVV
+VVVVV
+UUUUU
+UUUUU
+.UUUU
+..UUU
+..UUU
+"""
+[parts.beak]
+grid = """
+jjjj
+jjjj
+.jj.
+.jj.
 """
 [parts.wings_up]
 mirror = "even"
 grid = """
-..U...............
-.UV..U............
-.UVU.UV...........
-EUVV.UVU..........
-.UVVUUVVU.........
-.EUVVUVVVU........
-..UVVVVVVVU.......
-..EUVVWVVVVU......
-...UUVVWWVVVU.....
-...EkUVVVWWVVU....
-....EkUUVVVVVVU...
-......EkkUUVVVVU..
-.........EkkUUUUU.
-............kkkkU.
+VV...........
+VVVV.........
+VVVVVV.......
+VVVVVVVV.....
+UUVVVVVVVV...
+UUUUVVVVVVVV.
+.UUUUUVVVVVVV
+...UUUUUVVVVV
+.....UUUUUUUU
+.......UUUUUU
 """
 [parts.wings_down]
 mirror = "even"
 grid = """
-......UUUUVVVU....
-...UUVVWWWVVVVUU..
-.UUVVWWVVVVVVVVVU.
-UVVWVVVVVVVVUUUUU.
-UVVVUVVVUUVUkkkkk.
-UVU.UVVU.UVUk.....
-UV..UVU..UVk......
-UE..UV...UUk......
-.E..UE...UE.......
-.....E....E.......
-"""
-[parts.body]
-mirror = "even"
-grid = """
-..kUUU
-.kUVVV
-kUVVVW
-kUVVVV
-UFFVVV
-UFKFVj
-UUFUjj
-kUUUjy
-.kUUUi
-.kkUUi
-..kkkk
-...kUU
-...kUk
-...k.k
-"""
-
-[parts.wings_mid]
-mirror = "even"
-grid = """
-....UUUUUUVVVVVU..
-.UUVVVWWWWVVVVVVU.
-UVVVVVVVVVVVVVVVU.
-EUVUUVVVUVVVUUUU..
-..E..EUU.EUUkk....
-......E...E.......
-"""
-[parts.body_back]
-like = "body"
-swap = { F = "V", K = "U", j = "V", y = "V", i = "U" }
-[parts.body_side]
-grid = """
-............UUUU....
-..........UVVVVVU...
-kU......UUVVVFFVjj..
-UVVUUUUUVVVVVFKVjjii
-.UVVVVVVVVVVVVVVjj..
-..kUVVVVVVVWVVVU....
-...kkUUVVVVVVUU.....
-.....kkkUUUUkk......
-........i..i........
-"""
-[parts.wing_side_up]
-grid = """
-UU..........
-EVU.........
-.UVVU.U.....
-.EVVVUVU....
-..UVVVVVU...
-..EVVWVVVU..
-...UVVWVVVU.
-...EUVVWVVU.
-.....UVVWVVU
-......UUVVVU
-........UVVU
-..........UU
-"""
-[parts.wing_side_mid]
-grid = """
-..UUUUUVVVU.
-UVVWWWVVVVVU
-EUVVVVVVVVVU
-..EUUVVUUUU.
-....EUU.....
-"""
-[parts.wing_side_down]
-grid = """
-.......UUUU.
-.....UVVVVVU
-...UVVWWVVVU
-..UVVWVVVVU.
-.UVVVVVVUU..
-UVVVUVVU....
-UVVUEUVU....
-UVU..EVU....
-EU....E.....
-.E..........
+....VVVVVVVVV
+..VVVVVVVVVVV
+VVVVVVVVVVVVV
+VVVVVVVVVVVVV
+UUUUUUUUUUUUU
+UUUUUUUUUUUU.
+UU..UUU..UUU.
+UU..UUU..UU..
 """
 
 [animations.down]
-fps = 8
+fps = 6
 frames = [
-  [["wings_up", 2, 3], ["body", 14, 9]],
-  [["wings_mid", 2, 10], ["body", 14, 8]],
-  [["wings_down", 2, 9], ["body", 14, 7]],
-  [["wings_mid", 2, 10], ["body", 14, 8]],
-]
-[animations.side]
-fps = 8
-frames = [
-  [["body_side", 10, 12], ["wing_side_up", 11, 4]],
-  [["body_side", 10, 11], ["wing_side_mid", 11, 11]],
-  [["body_side", 10, 10], ["wing_side_down", 11, 13]],
-  [["body_side", 10, 11], ["wing_side_mid", 11, 11]],
-]
-[animations.up]
-fps = 8
-frames = [
-  [["wings_up", 2, 3], ["body_back", 14, 9]],
-  [["wings_mid", 2, 10], ["body_back", 14, 8]],
-  [["wings_down", 2, 9], ["body_back", 14, 7]],
-  [["wings_mid", 2, 10], ["body_back", 14, 8]],
+  [["wings_up", 4, 5], ["torso", 12, 8], ["beak", 15, 13]],
+  [["wings_down", 4, 10], ["torso", 12, 6], ["beak", 15, 11]],
 ]

@@ -1,0 +1,70 @@
+# The one and only human figure. Shore, towers and boats all use these parts, so everybody has the same size.
+# Stack from the feet: legs, body, head. 16 px tall with the outline; hats and gear come on top.
+[parts.none]
+outline = ""
+grid = "."
+[parts.head]
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.body]
+grid = """
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+"""
+[parts.legs]
+grid = """
+nn..nn
+nn..nn
+"""
+[parts.mouth]
+outline = ""
+grid = """
+xxxx
+xxxx
+"""
+[parts.helmet]
+grid = """
+..333333..
+.33333322.
+3333333322
+3333333322
+3333333322
+"""
+[parts.horns]
+grid = """
+66........66
+66........66
+666......666
+.66......66.
+"""
+[parts.beard]
+outline = ""
+grid = """
+iiiiiiii
+iiiiiiii
+iiiiiiii
+.iiiiii.
+..iiii..
+"""
+[parts.hair]
+grid = """
+.jjjjjjjj.
+jjjjjjjjjj
+jjjjjjjjjj
+jj......jj
+jj......jj
+jj......jj
+jj......jj
+jj......jj
+jj......jj
+"""

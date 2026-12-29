@@ -1,48 +1,72 @@
 # Helga Seasick: green in the face, red hair, spear and shield.
 extends = "_base"
 
-[parts.head]
+[parts.body]
+swap = { M = "d", L = "c" }
 grid = """
-......rr......
-....rttrrr....
-...rttrrrrx...
-..rttrrrrrrx..
-..rtqqqqqqrx..
-..rDDDDDDDCx..
-..rDDKDDKDCx..
-..rDDKDDKDCx..
-..tDCDDDDCCx..
-.rtrDDDDDCxrx.
-.tr..DDDC..rx.
-.r..........x.
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
 """
-[parts.torso]
-like = "body"
-swap = { N = "e", M = "d", L = "b" }
+[parts.head]
+swap = { T = "C" }
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.beard]
+like = "none"
+[parts.chin]
+like = "none"
+[parts.hat]
+grid = """
+............
+............
+............
+..rrrrrrrr..
+.rrrrrrrrrr.
+rrrrrrrrrrrr
+rrrrrrrrrrrr
+rr........rr
+rr........rr
+rr........rr
+rr........rr
+rr........rr
+rr........rr
+"""
 [parts.weapon]
 grid = """
-...5...
-..454..
-..454..
-..443..
-..rjr..
-...po..
-...po..
-...po..
-...po..
-.TTpT..
-...po..
-...po..
-...po..
-...no..
+..33..
+..33..
+.3333.
+.3333.
+..oo..
+..oo..
+..oo..
+TTTT..
+TTTT..
+..oo..
+..oo..
+..oo..
+..oo..
+..oo..
+..oo..
 """
 [parts.offhand]
 grid = """
-..qqq..
-.qNMMo.
-qMMsMMo
-qMsqpMo
-qMMpMLo
-.qMMLo.
-..ooo..
+..rrrr..
+.rrrrrr.
+rrrrrrrr
+rrr66rrr
+rrr66rrr
+rrrrrrrr
+.rrrrrr.
+..rrrr..
 """

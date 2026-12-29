@@ -1,17 +1,6 @@
-# Villagers left: a helmeted head.
-size = [15, 13]
-pivot = [7, 6]
-[parts.p]
-grid = """
-s.........s
-ss.45543.ss
-.q4555443q.
-..jjjjjjj..
-..TKTTTKS..
-..TKTTTKS..
-..ijTTTji..
-..iijjjii..
-...iiiii...
-"""
+# Vikings left: the same head everybody has.
+extends = "../_people"
+size = [16, 16]
+pivot = [8, 8]
 [animations.idle]
-frames = [[["p", 2, 2]]]
+frames = [[["head", 4, 7], ["horns", 2, 1], ["helmet", 3, 3]]]

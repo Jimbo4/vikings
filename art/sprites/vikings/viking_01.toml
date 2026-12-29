@@ -1,38 +1,48 @@
-# Astrid Half-Helmet: a helmet that hides her eyes, blonde braids, a long sword.
+# Astrid Half-Helmet: a helmet that hides her eyes, long braids, a sword.
 extends = "_base"
 
-[parts.head]
+[parts.body]
+swap = { M = "C", L = "B" }
 grid = """
-..............
-..............
-....455444....
-...45544433...
-..4554444333..
-..4554444332..
-..4544444332..
-..jjKKjjKKji..
-...jTTTTTTj...
-..jyTTTTTSji..
-..j..TTTS..i..
-..y........j..
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
 """
-[parts.torso]
-like = "body"
-swap = { N = "D", M = "C", L = "B" }
+[parts.beard]
+like = "none"
+[parts.chin]
+like = "none"
+[parts.hat]
+grid = """
+............
+............
+............
+...333333...
+.3333333322.
+.3333333322.
+.3333333322.
+.3333333322.
+.3333333322.
+.3333333322.
+jj........jj
+jj........jj
+jj........jj
+jj........jj
+jj........jj
+"""
 [parts.weapon]
 grid = """
-...5...
-..554..
-..554..
-..554..
-..554..
-..554..
-..554..
-..554..
-jjjjjjj
-.TTnT..
-...o...
-..yjy..
+..33..
+..33..
+..33..
+..33..
+..33..
+..33..
+..33..
+jjjjjj
+jjjjjj
+TTTT..
+TTTT..
 """
-[parts.offhand]
-like = "none"

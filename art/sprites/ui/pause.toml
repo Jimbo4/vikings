@@ -1,3 +1,4 @@
+# 
 size = [12, 13]
 pivot = [6, 6]
 [parts.p]
@@ -10,7 +11,7 @@ grid = """
 66
 66
 66
-44
+66
 """
 [animations.idle]
 frames = [[["p", 2, 2], ["p", 7, 2]]]

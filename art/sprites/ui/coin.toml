@@ -1,15 +1,17 @@
+# Gold.
 size = [11, 11]
 pivot = [5, 5]
 [parts.p]
 grid = """
-..yyyy...
-.yjjjjj..
-yjYYjjji.
-yjYjjjii.
-yjjjjjii.
-yjjjjiii.
-.jjjiii..
-..iiii...
+..jjjjj..
+.jjjjjjj.
+jjjjjjjii
+jjjjjjjii
+jjjjjjjii
+jjjjjjjii
+jjjjjiiii
+.iiiiiii.
+..iiiii..
 """
 [animations.idle]
 frames = [[["p", 1, 1]]]
