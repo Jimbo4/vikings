@@ -8,11 +8,11 @@
 - [x] 1) percorso nascosto, zattere a pagamento con pesca; un colpo per generazione e per tipo di effetto
 - [x] 2) torre `eagle_peak` e stato `bleeding`
 - [x] 3) `hel_drake` e `sea_serpent` a pezzi; livello 1 con le cinque classi; `game/README.md`; avvisare QA (t7) e GM (t6)
-- [ ] 4) nuova interfaccia, solo dopo l'approvazione delle schermate di ART. Non rifinire quella attuale
+- [ ] 4) nuova interfaccia (D-021), quando ci sono i file di ART. Non rifinire quella attuale
 
 **In pausa:** f) versione web. `game/tools/web.sh` e `game/export_presets.cfg` sono scritti ma mai provati. Da verificare: se il browser del telefono accetta http semplice o serve https.
 
-**Prossimo passo:** aspettare da GM le schermate approvate per il passo 4. Quando ART consegna `enemies/hel_drake`, `enemies/sea_serpent_head`, `_body`, `_tail` ed `effects/status_bleeding` basta rifare l'import: i segnaposto in `game/src/view/placeholders.gd` spariscono da soli e, arrivati tutti, si toglie il file.
+**Prossimo passo:** passo 4, approvato da GM (D-021: scene `battle_rune` e `battle_tower`, con otto correzioni). Si parte quando ART avvisa che interfaccia e font sono in `game/assets/`. Quando ART consegna `enemies/hel_drake`, `enemies/sea_serpent_head`, `_body`, `_tail` ed `effects/status_bleeding` basta rifare l'import: i segnaposto in `game/src/view/placeholders.gd` spariscono da soli e, arrivati tutti, si toglie il file.
 
 **Da sapere:**
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
