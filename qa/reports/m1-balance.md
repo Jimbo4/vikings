@@ -15,6 +15,8 @@ Altro: il gioco casuale non vince mai; tutte le reazioni avvengono in almeno il 
 
 ## Proposta: 5 rocce
 
+> **Da rileggere con cautela:** il 40 contro 30 qui sotto è probabilmente falsato da uno stile del bot. Vedi `m2-balance.md`.
+
 Il bot costruisce circa 6 torri e le rocce sono 8: il posto non manca mai, quindi le zattere non servono. In `levels/fjord_01.json` cambiano tre righe della mappa, il resto rimane come in D-029:
 
 | Riga (da 0) | Ora | Proposta |
