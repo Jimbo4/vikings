@@ -106,7 +106,7 @@ func _portrait(enemy: String) -> Control:
 	var sheet: SpriteSheet = SpriteSheet.find(sprite)
 	var shown: Rect2 = sheet.visible_region(sheet.frame_at(sheet.pick(["down"]), 0.0))
 	window.size = shown.size.min(PORTRAIT)
-	var corner: Vector2 = shown.position.posmodv(sheet.frame_size) - sheet.pivot
+	var corner: Vector2 = shown.position - sheet.pivot
 	corner.x += floorf((shown.size.x - window.size.x) / 2.0)
 	Icon.create(window, -corner, sprite, "down")
 	return window

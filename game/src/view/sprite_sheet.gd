@@ -6,12 +6,15 @@ extends RefCounted
 const FOLDER := "res://assets"
 
 static var _cache: Dictionary[String, SpriteSheet] = {}
+static var _atlas: SpriteAtlas
 
 var texture: Texture2D
 var frame_size: Vector2
 var pivot: Vector2
 var animations: Dictionary
 
+## Place of each frame in the texture.
+var _regions: Array[Rect2] = []
 var _visible: Dictionary[int, Rect2] = {}
 
 
@@ -22,19 +25,33 @@ static func find(path: String) -> SpriteSheet:
 	return _cache[path]
 
 
-static func _load(path: String) -> SpriteSheet:
-	var base: String = "%s/%s" % [FOLDER, path]
+## The description of a sheet, empty when it is missing or wrong.
+static func read(path: String) -> Dictionary:
+	var base: String = FOLDER.path_join(path)
 	if not ResourceLoader.exists(base + ".png") or not FileAccess.file_exists(base + ".json"):
-		return null
+		return {}
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(base + ".json"))
 	if not data is Dictionary or not data.has_all(["frame", "pivot", "animations"]) or data["animations"].is_empty():
 		push_error("%s.json: expected frame, pivot and animations" % base)
+		return {}
+	return data
+
+
+static func _load(path: String) -> SpriteSheet:
+	var data: Dictionary = read(path)
+	if data.is_empty():
 		return null
+	if _atlas == null:
+		_atlas = SpriteAtlas.build()
 	var sheet := SpriteSheet.new()
-	sheet.texture = load(base + ".png")
+	sheet.texture = _atlas.texture
 	sheet.frame_size = Vector2(data["frame"][0], data["frame"][1])
 	sheet.pivot = Vector2(data["pivot"][0], data["pivot"][1])
 	sheet.animations = data["animations"]
+	sheet._regions.assign(_atlas.frames_of(path))
+	if sheet._regions.is_empty():
+		push_error("%s.png cannot be read" % path)
+		return null
 	return sheet
 
 
@@ -60,21 +77,14 @@ func frame_at(animation: String, seconds: float, offset: int = 0) -> int:
 
 
 func region(frame: int) -> Rect2:
-	return Rect2(Vector2(frame * frame_size.x, 0.0), frame_size)
+	return _regions[frame] if frame < _regions.size() else Rect2()
 
 
-## The part of a frame that is not transparent.
+## The part of a frame that is not transparent, from the corner of the frame.
 func visible_region(frame: int) -> Rect2:
 	if not _visible.has(frame):
-		var whole: Rect2 = region(frame)
-		var image: Image = texture.get_image()
-		if image != null and not image.is_empty():
-			if image.is_compressed():
-				image.decompress()
-			var used: Rect2i = image.get_region(Rect2i(whole)).get_used_rect()
-			if used.has_area():
-				whole = Rect2(whole.position + Vector2(used.position), used.size)
-		_visible[frame] = whole
+		var used: Rect2i = _atlas.image.get_region(Rect2i(region(frame))).get_used_rect()
+		_visible[frame] = Rect2(used) if used.has_area() else Rect2(Vector2.ZERO, frame_size)
 	return _visible[frame]
 
 

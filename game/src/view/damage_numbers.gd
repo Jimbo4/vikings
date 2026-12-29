@@ -11,28 +11,34 @@ const LEAST := 12.0
 const LIMIT := 10
 const STRONG := ["shatter", "conduct"]
 
-## {enemy, pos, amount, start, strong}
+## {pos, amount, start, strong}, oldest first.
 var _items: Array[Dictionary] = []
+## Enemy id -> its newest number.
+var _latest: Dictionary[int, Dictionary] = {}
 
 
 func clear() -> void:
 	_items.clear()
+	_latest.clear()
 
 
 func add(event: Dictionary, clock: float) -> void:
 	if event["generation"] == 0:
 		return
-	for item: Dictionary in _items:
-		if item["enemy"] == event["enemy"] and clock - item["start"] < MERGE_SECONDS:
-			item["amount"] += event["amount"]
-			item["strong"] = item["strong"] or event["source"] in STRONG
-			return
-	_items.append({"enemy": event["enemy"], "pos": event["pos"], "amount": event["amount"], "start": clock, "strong": event["source"] in STRONG})
+	var item: Dictionary = _latest.get(event["enemy"], {})
+	if item.is_empty() or clock - item["start"] >= MERGE_SECONDS:
+		item = {"pos": event["pos"], "amount": 0.0, "start": clock, "strong": false}
+		_latest[event["enemy"]] = item
+		_items.append(item)
+	item["amount"] += event["amount"]
+	item["strong"] = item["strong"] or event["source"] in STRONG
 
 
 ## The strongest ones that can be read together.
 func shown(clock: float) -> Array[Dictionary]:
 	_items = _items.filter(func(item: Dictionary) -> bool: return clock - item["start"] < SECONDS)
+	if _items.is_empty():
+		_latest.clear()
 	var strong: Array[Dictionary] = _items.filter(func(item: Dictionary) -> bool: return item["amount"] >= LEAST)
 	strong.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["amount"] > b["amount"])
 	return strong.slice(0, LIMIT)
