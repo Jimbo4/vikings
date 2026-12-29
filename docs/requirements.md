@@ -20,7 +20,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-02 | M1 | I nemici seguono il percorso valido più breve; i volanti vanno dritti | Test su mappe diverse e su ogni dimensione di nemico |
 | G-03 | M1 | Le zattere si comprano: 3 forme in mano da 1 a 4 quadretti, quella comprata sparisce e se ne pesca un'altra; costano una moneta a quadretto, senza rincari. Un pezzo che chiude ogni passaggio è rifiutato con una spiegazione | Test con posizionamenti casuali: esiste sempre un percorso; nessun oro speso se la posa è rifiutata |
 | G-22 | M1 | Il percorso dei nemici non è mai indicato, nemmeno posando una zattera | Prova manuale |
-| G-23 | M1 | Cinque classi di nemici: piccoli, grandi, a pezzi, volanti piccoli, volanti grandi | Ogni classe richiede una risposta diversa: il bot vince meno del 30% se la ignora |
+| G-23 | M1 | Cinque classi di nemici: piccoli, grandi, a pezzi, volanti piccoli, volanti grandi. Massimo 4 torri per tipo (D-030) | Bot: con un solo tipo di torre vince meno del 30%; per ogni classe almeno una torre rende più della Vedetta a parità di oro |
 | G-24 | M1 | Nemici a pezzi: ogni pezzo segue la scia, ha vita e stati propri; regole in `vision.md` | Test su curve, morte di ogni pezzo e della testa |
 | G-25 | M1 | Ogni torre ha una forma d'attacco propria, e ogni runa vi si somma in modo visibile | Laboratorio su ogni torre e runa; revisione di GM |
 | G-26 | M1 | Oro solo in numeri interi: nemici comuni 1, torri da 5 a 9, mai prezzi oltre le decine | Controllo sui dati; nessun arrotondamento visibile |

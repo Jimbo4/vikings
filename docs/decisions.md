@@ -185,3 +185,10 @@ Misura di GM, bot di esempio, 40 partite per caso, su 07d68fe. Il bot conosce la
 - Oro iniziale 15 invece di 12; Ammiraglia 200 di vita e armatura 1; vita dei nemici x1,0 all'ondata 4 e x2,2, x2,4, x2,6 alle ultime tre. Modifica ai dati fatta da GM per risparmiare token, da ricontrollare nel giro unico di QA.
 - **Pulsanti da 31 px:** accettati in M1 anche se sono 41 pt sui telefoni larghi 360 pt. Da portare a 44 pt in M2 (U-02).
 - **Confermate le scelte di DEV** del terzo giro, compresa la runa su una torre ancora bloccata.
+
+## D-030: esito del giro unico di QA, da applicare dopo i pareri degli amici
+Rapporto in `qa/reports/m1-balance.md` (350bcb4). I valori online (D-029) non cambiano durante la prova.
+- **Massimo 4 torri per tipo.** Oggi la sola Vedetta vince il 100% delle partite del bot, e ritoccare i numeri non basta. Un limite si capisce subito (contatore 2/4), vale per tutte le torri e dà valore ai Guardiani. Da misurare: nessuno l'ha ancora provato.
+- **5 rocce invece di 8**, come propone QA: con le zattere 40 vittorie su 40, senza 30 su 40. Va misurato insieme al limite, perché da solo porta il bot di esempio da 22 a 12 su 40.
+- **G-23 ridefinito:** una difesa con un solo tipo di torre vince meno del 30%, e per ogni classe di nemici almeno una torre rende chiaramente più della Vedetta a parità di oro.
+- Un parere concorde degli amici pesa più del bot.

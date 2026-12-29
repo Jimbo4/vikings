@@ -4,7 +4,7 @@
 
 **Fatto:** terzo giro di M1 (D-026) completo e provato da GM dall'avvio vero, con i valori di D-029. Pubblicato su https://jimbo4.github.io/vikings/ (D-028).
 
-**Prossimo passo:** raccogliere i pareri dell'utente e degli amici, un solo giro di QA sul bilanciamento, poi decidere il quarto giro o `docs/m2.md`.
+**Prossimo passo:** raccogliere i pareri dell'utente e degli amici, poi un quarto giro unico con D-030 (massimo 4 torri per tipo, 5 rocce) e le loro richieste. Credito dell'utente limitato: non riattivare gli altri agenti finché non lo chiede.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
