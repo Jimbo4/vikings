@@ -198,3 +198,19 @@ func test_texts_of_the_tree_and_of_the_hand_fit() -> void:
 		for type: String in content.towers:
 			check(UiKit.line_count(tr("tower.%s.desc" % type), HandScreen.TEXT.size.x) <= 3, "%s: %s" % [language, type])
 	TranslationServer.set_locale("it")
+
+
+func test_next_difficulty_starts_right_after_a_victory() -> void:
+	_open()
+	_tap(tr("ui.play"))
+	_tap("level_easy")
+	_battle.play({"type": "start_wave"})
+	_finish(10)
+	_player.play(3.5)
+	_tap(tr("ui.next"))
+	_player.play(0.4)
+	_tap("level_medium")
+	_player.play(0.1)
+	check(_battle.is_playable() and _battle.simulation.state.waves_started == 0, "a new match")
+	equal(_battle.simulation.state.difficulty, Difficulty.MEDIUM, "difficulty")
+	_close()
