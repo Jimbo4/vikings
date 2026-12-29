@@ -16,6 +16,8 @@ const PHASE_LAB := "lab"
 
 var content: Content
 var level_id: String
+var difficulty: String
+## The level as it is played at that difficulty.
 var level: Dictionary
 var match_seed: int
 var rng := RandomNumberGenerator.new()

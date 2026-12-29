@@ -41,6 +41,7 @@ godot --headless --path game --script res://tools/play.gd -- \
 
 - Una riga JSON per partita: esito, durata, vichinghi rimasti, rune, bindrune, statistiche e `state_hash`.
 - `--set=towers.lookout.cost=6` cambia un valore dei dati solo per quella esecuzione, e si può ripetere. `--set='rules.rune_target="tower"'` prova le rune sulla singola torre (D-003). `--data=CARTELLA` usa un'altra cartella di dati.
+- `--difficulty=easy|medium|hard` sceglie la difficoltà (`medium` se manca). Per provarne i valori: `--set=levels.fjord_01.difficulties.easy.gold=22`.
 - `--history` aggiunge le mosse, da ripetere con `Simulation.replay()`.
 - Codice di uscita 0 se le partite sono state giocate, 1 se opzioni, dati o bot non sono validi.
 - Le partite usano tutti i core. 100 livelli con il bot di esempio richiedono circa 7 secondi.
@@ -64,7 +65,7 @@ Per i numeri casuali usa `rng` del bot, mai quello della simulazione. `legal_mov
 
 ```gdscript
 var content := Content.load_default()          # content.errors è vuoto se i dati sono validi
-var simulation := Simulation.new(content, "fjord_01", seed)
+var simulation := Simulation.new(content, "fjord_01", seed, {"difficulty": "hard"})   # medium se manca
 ```
 
 | Metodo | Uso |
@@ -78,6 +79,7 @@ var simulation := Simulation.new(content, "fjord_01", seed)
 | `preview_raft(zattera, casella, rotazione)` | `error`, `cells`, `blocked` (caselle che impediscono la posa) e nuovo percorso `routes` |
 | `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
 | `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `early_bonus()`, `next_wave()`, `guardian_of(tipo)` | Informazioni per decidere |
+| `tower_count(tipo)`, `tower_limit(tipo)` | Torri possedute e massimo per tipo (`tower_type_max` in `rules.json`) |
 | `is_over()`, `is_won()`, `summary()` | Esito e statistiche |
 | `state_hash()` | Impronta dello stato, per confrontare due esecuzioni |
 | `history`, `Simulation.replay(...)` | Mosse accettate e loro ripetizione |
@@ -161,5 +163,7 @@ lab.step(200)
 Una torre, un nemico, una runa, una bindrune, una zattera o un livello con effetti già esistenti richiedono solo una voce nei dati e i testi in `strings.csv`. I tipi di effetto disponibili sono in `src/content/content_specs.gd`; un effetto nuovo va aggiunto anche in `src/sim/`.
 
 Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano le altre. La griglia prende le misure dalla mappa, fino a 16x24 caselle; l'interfaccia è pensata per 11x15.
+
+**Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera) e `final_waves` (sostituisce altrettante ondate alla fine). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera.

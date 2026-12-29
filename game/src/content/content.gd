@@ -19,6 +19,9 @@ var rafts: Dictionary
 var vikings: Array
 var levels: Dictionary
 
+## Level id -> difficulty -> the level as it is played.
+var _played: Dictionary[String, Dictionary] = {}
+
 ## Reactions by element, each with its "id": those that need an enemy status and
 ## those that need a kind of ground.
 var status_reactions: Dictionary[String, Array] = {}
@@ -85,6 +88,10 @@ static func build(raw: Dictionary) -> Content:
 	if content.errors.is_empty():
 		for key: String in checked:
 			content.set(key, checked[key])
+		for id: String in content.levels:
+			content._played[id] = {}
+			for difficulty: String in Difficulty.ALL:
+				content._played[id][difficulty] = Difficulty.apply(content.levels[id], difficulty)
 		ContentChecks.run(content, content.errors)
 		content._index_reactions()
 	return content
@@ -92,6 +99,11 @@ static func build(raw: Dictionary) -> Content:
 
 func is_valid() -> bool:
 	return errors.is_empty()
+
+
+## The level as it is played at a difficulty.
+func level(id: String, difficulty: String) -> Dictionary:
+	return _played[id][difficulty]
 
 
 func _index_reactions() -> void:

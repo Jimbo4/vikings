@@ -7,6 +7,7 @@ const HELP := """Usage: godot --headless --path game --script res://tools/play.g
                      paths outside the project also work.
   --bot-args=JSON    Object given to the bot as `arguments`.
   --level=ID         Level (default fjord_01).
+  --difficulty=ID    easy, medium or hard (default medium).
   --seeds=A-B        Seeds to play (default 1-10).
   --data=DIR         Alternative data folder (default res://data).
   --set=PATH=JSON    Change one value of the data, repeatable. PATH is the file
@@ -23,7 +24,7 @@ var _content: Content
 var _bot_script: Script
 var _bot_arguments: Dictionary = {}
 var _options: Dictionary = {
-	"bot": "res://tools/example_bot.gd", "bot-args": "{}", "level": "fjord_01", "seeds": "1-10",
+	"bot": "res://tools/example_bot.gd", "bot-args": "{}", "level": "fjord_01", "difficulty": Difficulty.MEDIUM, "seeds": "1-10",
 	"data": Content.DATA_DIR, "out": "", "max-minutes": "20",
 }
 var _overrides: PackedStringArray = []
@@ -54,6 +55,8 @@ func _run() -> int:
 		return _fail("Invalid data:\n  " + "\n  ".join(_content.errors))
 	if not _content.levels.has(_options["level"]):
 		return _fail("Unknown level: %s" % _options["level"])
+	if not Difficulty.ALL.has(_options["difficulty"]):
+		return _fail("--difficulty must be one of: %s" % ", ".join(Difficulty.ALL))
 	var parsed: Variant = JSON.parse_string(_options["bot-args"])
 	if not parsed is Dictionary:
 		return _fail("--bot-args must be a JSON object")
@@ -87,7 +90,7 @@ func _load_content() -> Content:
 
 func _play(index: int) -> void:
 	var match_seed: int = _first_seed + index
-	var simulation := Simulation.new(_content, _options["level"], match_seed, {"record_events": false})
+	var simulation := Simulation.new(_content, _options["level"], match_seed, {"record_events": false, "difficulty": _options["difficulty"]})
 	var bot: Bot = _bot_script.new()
 	bot.arguments = _bot_arguments.duplicate(true)
 	bot.rng.seed = match_seed

@@ -14,6 +14,7 @@ const LEVEL_DATA: Dictionary = {
 	],
 	"rafts": ["single", "duo", "trio", "bend", "square", "hook", "tee", "zigzag"],
 	"rune_offers_after_waves": [1, 2],
+	"difficulties": {},
 	"waves": [
 		{"bonus": 2, "groups": [{"enemy": "skiff", "count": 4, "interval": 1.6}]},
 		{"bonus": 3, "hp_factor": 1.3, "groups": [

@@ -110,5 +110,73 @@
         { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 16 }
       ]
     }
-  ]
+  ],
+  "difficulties": {
+    "easy": { "gold": 20, "hp_factor": 0.75, "thin_groups_from": 3 },
+    "medium": {},
+    "hard": {
+      "hp_factor": 1.2,
+      "raft_extra_cost": 1,
+      "final_waves": [
+        {
+          "bonus": 3,
+          "hp_factor": 1.6,
+          "groups": [
+            { "enemy": "hel_raven", "count": 4, "interval": 1.0 },
+            { "enemy": "shield_ship", "count": 1, "interval": 1, "delay": 3 },
+            { "enemy": "skiff", "count": 3, "interval": 1.6, "delay": 6 }
+          ]
+        },
+        {
+          "bonus": 3,
+          "hp_factor": 1.9,
+          "groups": [
+            { "enemy": "skiff", "count": 4, "interval": 1.4 },
+            { "enemy": "shield_ship", "count": 2, "interval": 3.0, "delay": 2 },
+            { "enemy": "hel_raven", "count": 3, "interval": 1.0, "delay": 7 }
+          ],
+          "guardian": { "enemy": "raven_chief", "unlocks": "eagle_peak" }
+        },
+        {
+          "bonus": 4,
+          "hp_factor": 2.2,
+          "groups": [
+            { "enemy": "sea_serpent", "count": 2, "interval": 9.0 },
+            { "enemy": "hel_raven", "count": 4, "interval": 1.0, "delay": 5 }
+          ]
+        },
+        {
+          "bonus": 4,
+          "hp_factor": 2.2,
+          "groups": [
+            { "enemy": "hel_drake", "count": 1, "interval": 1 },
+            { "enemy": "shield_ship", "count": 3, "interval": 3.0, "delay": 2 },
+            { "enemy": "skiff", "count": 4, "interval": 1.4, "delay": 8 }
+          ],
+          "guardian": { "enemy": "elder_drake", "unlocks": "menhir" }
+        },
+        {
+          "bonus": 5,
+          "hp_factor": 2.4,
+          "groups": [
+            { "enemy": "flagship", "count": 1, "interval": 1 },
+            { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 3 },
+            { "enemy": "skiff", "count": 5, "interval": 1.2, "delay": 7 },
+            { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 13 }
+          ]
+        },
+        {
+          "bonus": 0,
+          "hp_factor": 2.6,
+          "groups": [
+            { "enemy": "shield_ship", "count": 4, "interval": 2.6 },
+            { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 5 },
+            { "enemy": "hel_drake", "count": 2, "interval": 6.0, "delay": 9 },
+            { "enemy": "skiff", "count": 3, "interval": 1.2, "delay": 13 },
+            { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 17 }
+          ]
+        }
+      ]
+    }
+  }
 }

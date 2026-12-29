@@ -15,6 +15,8 @@ static func run(content: Content, errors: PackedStringArray) -> void:
 		errors.append("levels: at least one level is needed")
 	for id: String in content.levels:
 		_check_level(content, id, errors)
+		for difficulty: String in Difficulty.ALL:
+			_check_waves(content, content.level(id, difficulty), "levels.%s, %s" % [id, difficulty], errors)
 
 
 static func _check_towers(content: Content, errors: PackedStringArray) -> void:
@@ -104,7 +106,6 @@ static func _check_vikings(content: Content, errors: PackedStringArray) -> void:
 static func _check_level(content: Content, id: String, errors: PackedStringArray) -> void:
 	var level: Dictionary = content.levels[id]
 	var path: String = "levels.%s" % id
-	var count_before: int = errors.size()
 	for raft: String in level["rafts"]:
 		_reference(content.rafts, raft, path + ".rafts", "raft", errors)
 	var kinds: Dictionary = {}
@@ -112,20 +113,24 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 		kinds[raft] = true
 	if not kinds.is_empty() and kinds.size() * content.rules["raft_same_max"] < content.rules["raft_hand"]:
 		errors.append("%s.rafts: too few shapes to fill a hand of %d" % [path, content.rules["raft_hand"]])
+	if not level["rune_offers_after_waves"].is_empty() and content.runes.size() < 2:
+		errors.append("%s.rune_offers_after_waves: needs at least two runes" % path)
+	errors.append_array(SimGrid.map_errors(level["map"], path + ".map"))
+
+
+## What changes with the difficulty.
+static func _check_waves(content: Content, level: Dictionary, path: String, errors: PackedStringArray) -> void:
 	for wave: int in level["rune_offers_after_waves"]:
 		if wave > level["waves"].size():
 			errors.append("%s.rune_offers_after_waves: wave %d does not exist" % [path, wave])
-	if not level["rune_offers_after_waves"].is_empty() and content.runes.size() < 2:
-		errors.append("%s.rune_offers_after_waves: needs at least two runes" % path)
 	for i: int in level["waves"].size():
 		for group: Dictionary in level["waves"][i]["groups"]:
 			_reference(content.enemies, group["enemy"], "%s.waves[%d]" % [path, i], "enemy", errors)
 	_check_unlocks(content, level, path, errors)
-	errors.append_array(SimGrid.map_errors(level["map"], path + ".map"))
-	if errors.size() > count_before:
+	if not errors.is_empty():
 		return
 	var grid := SimGrid.new(level["map"])
-	for size: int in SimGrid.sizes_in_level(content, id):
+	for size: int in SimGrid.sizes_in_level(content, level):
 		if not grid.has_route(size, grid.raft):
 			errors.append("%s.map: enemies of size %d cannot reach the shore" % [path, size])
 

@@ -9,19 +9,21 @@ var state: SimState
 var history: Array[Dictionary] = []
 
 
-## Options: "known_bindrunes" (Array of ids already in the player's codex) and
+## Options: "difficulty" (medium when missing), "known_bindrunes" (Array of ids already in the player's codex) and
 ## "record_events" (false makes long batches of matches faster).
 func _init(content: Content, level_id: String, match_seed: int, options: Dictionary = {}) -> void:
 	assert(content.is_valid(), "Invalid content: " + "; ".join(content.errors))
-	var level: Dictionary = content.levels[level_id]
+	var difficulty: String = options.get("difficulty", Difficulty.MEDIUM)
+	var level: Dictionary = content.level(level_id, difficulty)
 	var s := SimState.new()
 	s.content = content
 	s.level_id = level_id
+	s.difficulty = difficulty
 	s.level = level
 	s.match_seed = match_seed
 	s.rng.seed = hash([match_seed, "combat"])
 	s.grid = SimGrid.new(level["map"])
-	s.enemy_sizes = SimGrid.sizes_in_level(content, level_id)
+	s.enemy_sizes = SimGrid.sizes_in_level(content, level)
 	s.gold = level["gold"]
 	s.unlocked.assign(level["towers"])
 	s.vikings.assign(content.vikings)
@@ -202,6 +204,7 @@ func guardian_of(tower_type: String) -> Dictionary:
 func summary() -> Dictionary:
 	return {
 		"level": state.level_id,
+		"difficulty": state.difficulty,
 		"seed": state.match_seed,
 		"phase": state.phase,
 		"won": is_won(),
@@ -233,9 +236,10 @@ func state_hash() -> int:
 	return hash(parts)
 
 
-## Rebuilds a match from its history and advances it to `until_tick`.
-static func replay(content: Content, level_id: String, match_seed: int, moves: Array, until_tick: int) -> Simulation:
-	var simulation := Simulation.new(content, level_id, match_seed)
+## Rebuilds a match from its history and advances it to `until_tick`. The options
+## must be those of the original match.
+static func replay(content: Content, level_id: String, match_seed: int, moves: Array, until_tick: int, options: Dictionary = {}) -> Simulation:
+	var simulation := Simulation.new(content, level_id, match_seed, options)
 	for move: Dictionary in moves:
 		simulation.step(int(move["tick"]) - simulation.state.tick)
 		simulation.apply(move["command"])

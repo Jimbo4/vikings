@@ -22,6 +22,8 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"levels.fjord_01.towers": ["lookout", "catapult"],
 		"levels.fjord_01.waves.1.guardian.enemy": "submarine",
 		"enemies.smuggler.kin": "submarine",
+		"levels.fjord_01.difficulties.easy.gold": -3,
+		"levels.fjord_01.difficulties.hard.final_waves.0.groups.0.enemy": "submarine",
 	}
 	for path: String in cases:
 		var errors: PackedStringArray = content_with({path: cases[path]}).errors
@@ -85,6 +87,31 @@ func test_every_text_exists_in_both_languages() -> void:
 			check(translation.get_message(key) != &"", "%s: missing %s" % [language, key])
 
 
+func test_difficulties_change_only_what_they_say() -> void:
+	var level: Dictionary = content_with().levels[TEST_LEVEL].duplicate(true)
+	level.erase("difficulties")
+	level["raft_extra_cost"] = 0
+	equal(content_with().level(TEST_LEVEL, Difficulty.EASY), level, "without changes")
+	var final_wave: Dictionary = {"bonus": 0, "groups": [{"enemy": "hel_drake", "count": 2, "interval": 1.0}]}
+	var content: Content = content_with({"levels.test.difficulties": {
+		"easy": {"gold": 20, "hp_factor": 0.5, "thin_groups_from": 3}, "hard": {"raft_extra_cost": 1, "final_waves": [final_wave]},
+	}})
+	equal(content.errors, PackedStringArray(), "errors")
+	var easy: Dictionary = content.level(TEST_LEVEL, Difficulty.EASY)
+	equal(easy["gold"], 20, "gold")
+	equal(easy["waves"][1]["hp_factor"], 0.65, "health")
+	equal(easy["waves"][1]["groups"].map(func(group: Dictionary) -> int: return group["count"]), [5, 2], "thinner groups")
+	equal(easy["waves"][2]["groups"][0]["count"], 1, "small groups stay")
+	var hard: Dictionary = content.level(TEST_LEVEL, Difficulty.HARD)
+	equal(hard["waves"].size(), 3, "waves")
+	equal(hard["waves"][2]["groups"][0]["enemy"], "hel_drake", "last wave")
+	equal(hard["gold"], 15, "gold of the level")
+	var simulation := Simulation.new(content, TEST_LEVEL, 1, {"difficulty": Difficulty.HARD})
+	simulation.state.rafts.assign(["duo", "single", "bend"])
+	equal(simulation.raft_cost(0), 3, "a raft of two cells")
+	equal(content.level(TEST_LEVEL, Difficulty.MEDIUM), level, "medium is the level itself")
+
+
 ## G-26, G-27: small whole numbers of gold, few enemies per wave.
 func test_shipped_numbers_stay_small() -> void:
 	var content: Content = Content.load_default()
@@ -93,8 +120,9 @@ func test_shipped_numbers_stay_small() -> void:
 		for grade: Dictionary in content.towers[id]["grades"]:
 			check(grade["cost"] < 100, "upgrade of " + id)
 	for id: String in content.levels:
-		var waves: Array = content.levels[id]["waves"]
-		equal(waves.size(), 10, "waves")
-		var counts: Array = waves.map(func(wave: Dictionary) -> int:
-			return wave["groups"].reduce(func(sum: int, group: Dictionary) -> int: return sum + group["count"], int(not wave["guardian"].is_empty())))
-		check(counts[0] <= 2 and counts[-1] <= 14, "enemies per wave: %s" % [counts])
+		for difficulty: String in Difficulty.ALL:
+			var waves: Array = content.level(id, difficulty)["waves"]
+			equal(waves.size(), 10, "waves")
+			var counts: Array = waves.map(func(wave: Dictionary) -> int:
+				return wave["groups"].reduce(func(sum: int, group: Dictionary) -> int: return sum + group["count"], int(not wave["guardian"].is_empty())))
+			check(counts[0] <= 2 and counts[-1] <= 14, "enemies per wave: %s" % [counts])
