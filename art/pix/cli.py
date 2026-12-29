@@ -8,7 +8,7 @@ from . import ASSETS, BUILD, SCENES, export, lint, preview, scene, sprite
 
 
 def _load(ids: list[str]) -> list[sprite.Sprite]:
-    return [sprite.load(p) for p in (map(sprite.find, ids) if ids else sprite.all_paths())]
+    return [sprite.load(p) for p in sprite.select(ids)]
 
 
 def _save(img, path: Path) -> None:
@@ -32,10 +32,14 @@ def cmd_build(a) -> int:
     if cmd_check(a):
         return 1
     root = Path(a.out) if a.out else ASSETS
+    held = [s for s in _load(a.ids) if s.category in sprite.held()]
+    ready = [s for s in _load(a.ids) if s.category not in sprite.held()]
+    if held:
+        print(f"held back, see export.toml: {', '.join(s.id for s in held)}")
     if a.verify:
         stale = []
         with tempfile.TemporaryDirectory() as tmp:
-            for s in _load(a.ids):
+            for s in ready:
                 png = export.write(s, Path(tmp))
                 for made in (png, png.with_suffix(".json")):
                     ref = root / made.relative_to(tmp)
@@ -43,7 +47,7 @@ def cmd_build(a) -> int:
                         stale.append(str(ref))
         print("\n".join(stale) or "exported files match the sources")
         return 1 if stale else 0
-    for s in _load(a.ids):
+    for s in ready:
         export.write(s, root)
     print(f"exported to {root}")
     return 0
@@ -85,7 +89,7 @@ def main() -> None:
         q = sub.add_parser(name, help=text, description=text)
         q.set_defaults(func=func)
         if ids:
-            q.add_argument("ids", nargs="*", help="sprite ids (default: all)")
+            q.add_argument("ids", nargs="*", help="sprite ids or categories (default: all)")
         return q
 
     add("check", cmd_check, "check palette, size, pivot and outlines")

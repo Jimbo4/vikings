@@ -1,0 +1,36 @@
+{
+  "frame": [
+    24,
+    24
+  ],
+  "pivot": [
+    12,
+    12
+  ],
+  "animations": {
+    "step_0": {
+      "from": 0,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "step_1": {
+      "from": 16,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "step_2": {
+      "from": 32,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "step_3": {
+      "from": 48,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    }
+  }
+}

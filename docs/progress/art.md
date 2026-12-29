@@ -1,20 +1,20 @@
 # Avanzamento: ART
 
-**Fatto:**
-- A1: strumento `pix` in `art/`, con controlli, esportazione ripetibile, anteprime, scene, test e guida (`art/README.md`).
-- A2a: tavolozza e regole in `art/STYLE.md`.
-- A2b: schermata finta `art/scenes/battle.toml` con dieci vichinghi, 4 torri, 3 nemici, zattere e tre frecce infuocate (Kenaz + Berkano).
-- Tavola dei simboli per D-006: 5 rune e 5 bindrune, `uv run pix symbols`.
-- Colpi a strati: `art/scenes/shots.toml`.
+**Fatto:** A1 e A2 (approvati, D-014).
 
-**In corso:** A2c, in attesa della revisione di GM sulla schermata e di QA sui simboli.
+**In corso:** A3, un commit per passo, con esportazione in `game/assets/`:
+- [ ] a) caselle, cartello della fermata
+- [ ] b) torri: gradi 1-3, attesa e attacco
+- [ ] c) nemici: `down`, `side`, `up`
+- [ ] d) vichinghi
+- [ ] f) colpi ed effetti: zone, stati, impatti, reazioni
+- [ ] schermate finte 216x468 e 216x384 sulla mappa vera `fjord_01`
+- [ ] g) interfaccia, font con minuscole e accenti, logo
+- [ ] e) rune e bindrune: esportare solo dopo l'esito di QA (D-006)
+- [ ] h) riordino
 
-**Prossimo passo:** applicare le correzioni, poi A3a: esportare le caselle con `cd art && uv run pix build`.
+**Prossimo passo:** `cd art && uv run pix check && uv run pix build`, poi il primo passo non spuntato.
 
 **Da sapere:**
-- Niente è ancora in `game/assets/`: si esporta dopo l'approvazione.
-- Mancano per A3: nemici `side`/`down`/`up` completi (ora barchino solo `side`, nave e corvo solo `down`), torri di grado 2 e 3, attacco del braciere, effetti di impatto e stati, minuscole e accenti nel font.
-- DEV deve sapere che il terreno usa una griglia doppia e che i colpi sono strati sovrapposti con lo stesso pivot: regole in `art/STYLE.md`.
-- Hagalaz ruotata di 90 gradi somiglia a una Z: le rune non si ruotano mai nel gioco. Da confermare con QA.
-- Thurisaz + Berkano mostra tre scariche insieme: partono da fotogrammi diversi per non sembrare saette parallele. Da confermare con QA.
-- Pillow 12.0.0 (licenza MIT-CMU) è l'unica dipendenza dello strumento; hatchling 1.28.0 serve solo a installarlo. Da registrare in `docs/decisions.md`.
+- Regole per DEV in `art/STYLE.md`: griglia doppia del terreno, strati dei colpi, disposizione dello schermo.
+- Hagalaz ruotata somiglia a una Z e Thurisaz + Berkano mostra tre scariche: in attesa di QA.

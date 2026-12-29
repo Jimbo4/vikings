@@ -1,0 +1,65 @@
+# Where the vikings wait for their ride to Valhalla. Symbol only: a longship.
+size = [22, 38]
+pivot = [11, 34]
+base = [["shadow", 4, 33], ["post", 9, 14], ["board", 5, 18], ["plate", 3, 2]]
+
+[parts.shadow]
+outline = ""
+grid = """
+.~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~.
+"""
+[parts.post]
+grid = """
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpn
+qpn
+onn
+"""
+[parts.plate]
+grid = """
+...yyyyyyyyy...
+..yjjjjjjjjjj..
+.yjjjjjjjjjjji.
+yjjjjjjjjjjjjji
+yjjjjjKjjjjjjji
+yjjjjjKrrrjjjji
+yjjjjjKrrrjjjji
+yjKjjjKrrrjjKji
+yjKKjjKjjjjKKji
+yjjKKKKKKKKKjji
+.jjjKKKKKKKjji.
+..jjeejeejeji..
+...iiiiiiiii...
+"""
+# Timetable: a peg and five scratches, no writing.
+[parts.board]
+grid = """
+sqqqqqqqqqp
+q5555555554
+q5K5K5K5K54
+q5K5K5K5K54
+q5555555554
+q5rr5555554
+q4444444444
+opppppppppo
+"""
+[animations.idle]
+frames = [[]]

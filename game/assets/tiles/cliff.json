@@ -1,0 +1,18 @@
+{
+  "frame": [
+    34,
+    38
+  ],
+  "pivot": [
+    17,
+    24
+  ],
+  "animations": {
+    "variant": {
+      "from": 0,
+      "count": 4,
+      "fps": 0,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Categories kept out of game/assets.
+hold = [
+  "runes",      # waiting for the QA check of symbols (D-006)
+  "bindrunes",  # same
+]

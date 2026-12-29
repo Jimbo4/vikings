@@ -112,6 +112,22 @@ def find(sprite_id: str) -> Path:
     return hits[0]
 
 
+def select(names: list[str]) -> list[Path]:
+    """Sprites by id, "category/id" or whole category. No names means everything."""
+    if not names:
+        return all_paths()
+    out = []
+    for name in names:
+        group = [p for p in all_paths() if p.parent.name == name]
+        out += group or [find(name)]
+    return list(dict.fromkeys(out))
+
+
+def held() -> list[str]:
+    """Categories that must not reach the game yet."""
+    return tomllib.loads((SPRITES.parent / "export.toml").read_text())["hold"]
+
+
 def all_paths() -> list[Path]:
     """Every sprite source. Files starting with "_" are shared bases, not sprites."""
     return sorted(p for p in SPRITES.rglob("*.toml") if not p.name.startswith("_"))
