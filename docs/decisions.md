@@ -220,3 +220,10 @@ Come disegnate da ART: sono ostacoli che deviano le barche e cambiano la rotta q
 È solo una questione di vista: la simulazione toglie il nemico e i vichinghi come adesso, quindi le partite restano ripetibili. I tempi seguono la velocità x1 o x2 e la pausa.
 
 **Vite:** i nemici grandi ne tolgono 2, non più 3. Vale per tutto ciò che ne toglieva 3: Guardiani, Drago di Hel e Serpente intero (da 1 a 2 secondo la lunghezza). Il Kraken, unico boss, si decide nel gruppo C.
+
+## D-035: massimo 3 torri per tipo, Nave scudata corazzata davvero
+Rapporto di QA in `qa/reports/m2-balance.md` (9e19c62). Il limite di 4 (D-030) non bastava: la sola Vedetta vinceva ancora 40 partite su 40.
+- `tower_type_max` **3**, `shield_ship.armor` **12**. Contro lo scudo servono colpi pesanti: ogni classe chiede una risposta propria (G-23).
+- **Si deve capire guardando:** un colpo ridotto almeno della metà dall'armatura rimbalza con una scintilla grigia e un suono metallico; un colpo pesante mostra l'impatto normale. Senza questo segno la regola sembra un difetto.
+- **Accettato per ora** il 68% della sola Vedetta: il bot conosce la rotta. Si riguarda con le torri del gruppo C.
+- **Le 5 rocce restano**, anche se la misura che le proponeva era in parte falsata: con i nuovi valori le zattere valgono 82% contro 50%.

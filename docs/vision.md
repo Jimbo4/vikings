@@ -75,7 +75,7 @@ I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla 
 
 ## Torri
 
-La **mano** contiene fino a 5 tipi di torre. **Si comincia con la sola Vedetta:** le altre 4 si vedono in ombra, con un lucchetto e l'ondata in cui arrivano, e si sbloccano battendo i Guardiani. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più e se ne possono avere **al massimo 4 per tipo** (D-030).
+La **mano** contiene fino a 5 tipi di torre. **Si comincia con la sola Vedetta:** le altre 4 si vedono in ombra, con un lucchetto e l'ondata in cui arrivano, e si sbloccano battendo i Guardiani. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più e se ne possono avere **al massimo 3 per tipo** (D-035).
 
 **Le rune si incidono sul tipo di torre, non sulla singola torre.** Se metti Kenaz sugli arcieri, tutti gli arcieri tirano frecce infuocate fino alla fine del livello. Così la build cresce di ondata in ondata, si vede sullo schermo e richiede pochi tocchi.
 
