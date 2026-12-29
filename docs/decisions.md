@@ -239,3 +239,19 @@ Rapporto di QA in `qa/reports/m2-group-a.md` (9e396e3), prova di GM dall'avvio v
 - Ferme le misure del bot, le partite di prova, le schermate di verifica, le prove nel browser e il giro di QA sul gruppo B, anche se DEV consegna.
 - DEV continua a sviluppare. Restano solo i test automatici brevi della parte modificata, per non salvare codice che non parte.
 - Nessuna nuova pubblicazione: online resta e65d6c1, perché si pubblica solo ciò che è stato provato (D-028).
+
+## D-038: ripensato il cuore del gioco, sulle schermate di Viking Defense
+**Data:** 30/12/2026. Parere dell'utente, con cinque schermate in `../references/gameplay/` (fuori dal repository). Regole in `vision.md`, piano in `docs/m2.md`, gruppo R.
+
+**Cosa mostrano le schermate:** griglia di circa 15x15 con metà terra e coste irregolari; torri sparse in punti scelti, non ammassate; quota di ogni nemico scritta in modo evidente (volante, galleggiante, sommerso) e torri che ne coprono una o due; rune comprate e inserite **in una torre sola**, con la lettera visibile sulla torre; una sola piattaforma, usata per un punto preciso; due ondate future annunciate con grandezza, numero e quota.
+
+**Cosa cambia:**
+- Lanciere (solo acqua) e Arciere (solo aria) al posto della Vedetta. Via il Menhir; entrano Idolo di pietra (rallenta) e Totem della tempesta (scossa a catena).
+- Molta più terra. **Sostituisce** la richiesta di D-026 di avere poche caselle libere e le 5 rocce di D-030 e D-035: vale il parere più recente.
+- Decade il limite di 3 torri per tipo: ora sono le quote a chiedere varietà.
+- Rune sulla singola torre, lasciate da un nemico d'élite per ondata. Spariscono le offerte dopo le ondate dispari.
+- Raidho (insegue) e Uruz (più danno, non più trapassa) sono disponibili da subito.
+- Alcuni nemici si immergono, già dal livello 1.
+- Menù con Livelli, Yggdrasil, Enciclopedia. Prospettiva unica per tutti gli asset.
+
+**Prove riprese:** termina la pausa di D-037, restano le regole di D-027. **Il gruppo B non esce da solo:** esce insieme al gruppo R, per non provare due volte regole che cambiano.

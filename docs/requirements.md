@@ -16,20 +16,22 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 
 | ID | M | Requisito | Verifica |
 |---|---|---|---|
-| G-01 | M1 | Griglia 11x15 (dimensione letta dalla mappa, circa 5 caselle di roccia nel livello 1) con acqua, roccia e scogliera, letta da file | Un secondo livello si aggiunge senza toccare il codice |
+| G-01 | M2 | Griglia 11x15 (dimensione letta dalla mappa) con acqua, terra edificabile e montagna; circa 70 caselle di terra nel livello 1 (D-038) | Un livello si aggiunge senza toccare il codice; con lo stesso oro, le caselle migliori e peggiori danno risultati molto diversi (bot) |
 | G-02 | M1 | I nemici seguono il percorso valido più breve; i volanti vanno dritti | Test su mappe diverse e su ogni dimensione di nemico |
 | G-03 | M1 | Le zattere si comprano: 3 forme in mano da 1 a 4 quadretti, quella comprata sparisce e se ne pesca un'altra; costano una moneta a quadretto, senza rincari. Un pezzo che chiude ogni passaggio è rifiutato con una spiegazione | Test con posizionamenti casuali: esiste sempre un percorso; nessun oro speso se la posa è rifiutata |
 | G-22 | M1 | Il percorso dei nemici non è mai indicato, nemmeno posando una zattera | Prova manuale |
-| G-23 | M1 | Cinque classi di nemici: piccoli, grandi, a pezzi, volanti piccoli, volanti grandi. Massimo 3 torri per tipo (D-035) | Bot: con un solo tipo di torre vince meno del 30%; per ogni classe almeno una torre rende più della Vedetta a parità di oro |
+| G-23 | M2 | Classi e quote chiedono risposte diverse: il Lanciere colpisce solo i galleggianti, l'Arciere solo i volanti. Nessun limite di copie | Bot: con un solo tipo di torre non vince mai a medio; ogni classe ha una torre migliore delle due di base |
 | G-24 | M1 | Nemici a pezzi: ogni pezzo segue la scia, ha vita e stati propri; regole in `vision.md` | Test su curve, morte di ogni pezzo e della testa |
 | G-25 | M1 | Ogni torre ha una forma d'attacco propria, e ogni runa vi si somma in modo visibile | Laboratorio su ogni torre e runa; revisione di GM |
 | G-26 | M1 | Oro solo in numeri interi: nemici comuni 1, torri da 5 a 9, mai prezzi oltre le decine | Controllo sui dati; nessun arrotondamento visibile |
 | G-27 | M1 | 10 ondate: 1-2 nemici nella prima, crescita graduale, massimo 14 nell'ultima; livello di 4-6 minuti | Controllo sui dati; durata misurata con il bot |
-| G-28 | M1 | Si parte con la sola Vedetta; i Guardiani delle ondate 2, 4, 6 e 8 sbloccano le altre torri secondo `vision.md` | Test: sblocco alla morte e all'arrivo a riva; torre bloccata non acquistabile |
-| G-29 | M1 | Una zattera usata bene fa vincere di più (D-022) e almeno un terzo delle torri finisce su zattere nelle partite vinte | Bot |
+| G-28 | M2 | Si parte con Lanciere e Arciere; i Guardiani delle ondate 2, 4, 6 e 8 sbloccano le altre torri secondo `vision.md` | Test: sblocco alla morte e all'arrivo a riva; torre bloccata non acquistabile |
+| G-29 | M2 | Una zattera usata bene fa vincere di più: apre una posizione migliore o cambia la rotta | Bot |
+| G-30 | M2 | Alcuni nemici si immergono: visibili come sagoma, colpiti solo da chi arriva ai sommersi | Test su ogni torre; nessun nemico comune resta immerso per sempre |
+| G-31 | M2 | Dopo il titolo, menù con Livelli, Yggdrasil, Enciclopedia | Prova dall'avvio vero |
 | G-04 | M1 | Si costruisce, si migliora (3 gradi) e si vende, anche in pausa | Prova manuale e test |
-| G-05 | M1 | Le rune si applicano al tipo di torre e modificano lancio, volo, impatto e uccisione | Ogni coppia mostra entrambi gli effetti, si distingue dalle singole per danno, bersagli, controllo o area, e non è mai peggiore di una singola |
-| G-06 | M1 | Il Menhir trasmette una runa per grado alle torri nelle 8 caselle vicine | Test; il collegamento è visibile sulla mappa |
+| G-05 | M2 | Le rune si incidono sulla singola torre, un incavo per grado, e modificano lancio, volo, impatto e uccisione | Due torri uguali con rune diverse; ogni coppia mostra entrambi gli effetti e non è mai peggiore di una singola |
+| G-06 | M2 | Idolo di pietra che rallenta e Totem la cui scossa si concatena ai nemici vicini. Il Menhir è eliminato | Test; effetto visibile su ogni nemico colpito |
 | G-07 | M1 | Reazioni definite come regole generali, indipendenti dalla fonte | Test per ogni reazione, e ognuna avviene in partite normali del bot |
 | G-08 | M1 | Le catene di effetti hanno un limite: tre generazioni per colpo e 300 colpi attivi, scartando prima le generazioni più alte | Test con le combinazioni peggiori: nessun colpo attivo 10 s dopo l'ultimo attacco |
 | G-09 | M1 | Velocità x1 e x2, pausa, ondata anticipata con premio in oro proporzionale all'attesa saltata (massimo 15% dell'oro dell'ondata) e al massimo 2 ondate in campo | Prova manuale |
@@ -38,10 +40,10 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-12 | M2 | 3 livelli, ognuno a facile, medio e difficile, definiti nei dati; sblocco progressivo; salvataggio a ogni inizio ondata | Chiudere e riaprire non annulla le perdite e non cambia le rune offerte |
 | G-13 | M2 | Rubini a fine livello secondo la tabella in `vision.md`; mai acquistabili | Test: premi di prima vittoria e imprese dati una sola volta |
 | G-14 | M2 | Tutorial giocato, senza pagine di testo: si impara a costruire, posare una zattera e fondere due rune entro il primo livello | Una persona che non conosce il gioco ci riesce senza aiuto |
-| G-15 | M2 | Codice delle scoperte | Prova manuale |
+| G-15 | M2 | Enciclopedia di torri, mostri, rune e bindrune; le voci mai viste sono sagome | Prova manuale; il salvataggio ricorda le voci viste |
 | G-16 | M2 | Yggdrasil: tre rami, nodi definiti nei dati, riassegnazione gratuita, effetti leggibili prima dell'acquisto | Test per ogni nodo; riassegnare restituisce esattamente i rubini spesi |
 | G-17 | M1 | Nessuna strategia dominante | Soglie di bilanciamento in `qa/plan.md`; ogni runa ha almeno una build vincente |
-| G-18 | M1 | Le rune arrivano dopo le ondate 1, 3, 5, 7 e 9, una scelta su due; la seconda offerta permette sempre una bindrune con la prima runa presa | Test |
+| G-18 | M2 | Ogni ondata ha un nemico d'élite con un comportamento coerente con la runa che lascia (`vision.md`); la runa va nella sacca e si trascina su una torre | Test per ogni élite; runa ottenuta anche se arriva a riva; annunciata prima dell'ondata |
 | G-20 | M2 | Ogni livello a facile si vince senza nodi; medio con pochi nodi; difficile con circa metà albero; l'albero intero non lo rende banale | Bot con albero vuoto, a metà e completo su tutte le 9 combinazioni |
 | G-21 | M1 | Un vichingo dice una battuta in un fumetto quando salta e quando viene toccato, senza fermare il gioco: 10 e 10 a testa, in `vikings.csv` | Prova manuale; nessuna ripetizione finché non sono finite; il salto ha la precedenza sul tocco |
 | G-19 | M1 | Le zattere si posano solo senza nemici in campo; movimento in 4 direzioni | Test |
@@ -72,6 +74,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | A-03 | M1 | Torri, nemici e quote si distinguono a grandezza reale | QA li riconosce in miniatura e in scala di grigi |
 | A-07 | M1 | Stile essenziale: al massimo 2 toni per materiale più il contorno, niente trama, dettagli di almeno 2 px salvo gli occhi | Controllo automatico dei toni e revisione di GM |
 | A-08 | M1 | Scala coerente: una sola densità di pixel, classi di grandezza fisse, una persona è alta uguale ovunque | Controllo automatico delle dimensioni per classe |
+| A-09 | M2 | Una sola prospettiva per ogni asset: faccia superiore e davanti visibili, mai il profilo puro | Scena con tutti gli asset affiancati, revisione di GM e dell'utente |
 | A-04 | M2 | Ogni runa cambia l'aspetto della torre e dei colpi, anche in combinazione | Schermate delle combinazioni |
 | A-05 | M2 | Musica per menu, preparazione, battaglia e boss, che cresce con la tensione; suoni per ogni azione | Ascolto; cicli senza stacchi |
 | A-06 | M1 | Tutto originale, oppure CC0/OFL e indicato in `CREDITS.md` | Controllo a ogni milestone |

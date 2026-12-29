@@ -10,7 +10,7 @@ Ogni idea deve rafforzarne almeno uno. In caso di conflitto vince quello più in
 
 1. **Le rune si fondono.** Il momento più bello è "aspetta, cosa succede se metto insieme queste due?". Ogni combinazione ha senso, si vede e può sorprendere.
 2. **Il mare è un'arma.** L'acqua conduce i fulmini, si ghiaccia, brucia, spinge. Non è solo la strada dei nemici.
-3. **Ogni scoglio conta.** Poco spazio, posizioni diverse tra loro, percorso modificabile. Dove metti una torre conta quanto quale torre scegli.
+3. **Ogni casella conta.** Tanta terra dove costruire e poco oro: le posizioni sono molto diverse tra loro e il percorso si può modificare. Dove metti una torre conta quanto quale torre scegli.
 4. **Si perde ridendo.** Livelli brevi, sconfitte comprensibili e spettacolari, voglia immediata di riprovare.
 
 ## Una partita
@@ -19,7 +19,7 @@ La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e diffici
 
 1. **Prepara.** Guarda chi arriva nella prossima ondata, trascina torri e zattere sul fiordo. La pausa è sempre disponibile e si può costruire mentre è attiva.
 2. **Difendi.** 10 ondate: la prima ha 1 o 2 nemici, l'ultima al massimo 14. Pochi nemici, ognuno riconoscibile e importante. Chi chiama l'ondata in anticipo riceve oro.
-3. **Fondi e sblocca.** Dopo le ondate dispari (1, 3, 5, 7, 9) scegli una runa su due e incidila su un tipo di torre. Alla fine delle ondate 2, 4, 6 e 8 arriva un **Guardiano**: battilo e sblocchi una torre nuova. Tutto vale per quel livello: ogni tentativo è una build nuova.
+3. **Fondi e sblocca.** In ogni ondata c'è un nemico **d'élite** che lascia cadere una runa: la incidi su **una singola torre**. Alla fine delle ondate 2, 4, 6 e 8 arriva un **Guardiano**: battilo e sblocchi una torre nuova. Tutto vale per quel livello: ogni tentativo è una build nuova.
 4. **Cresci.** A fine livello incassi i rubini, sblocchi qualcosa in Yggdrasil e riparti, con un livello nuovo o con una difficoltà più alta.
 
 ### I tre livelli
@@ -44,7 +44,7 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 
 ### Il fiordo
 
-- Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Tanta acqua e poca roccia:** circa 5 caselle edificabili all'inizio, il resto del posto si compra con le zattere.
+- Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Tanta terra (D-038):** circa 70 caselle edificabili nel livello 1, coste irregolari e una penisola in mezzo al canale, come in Viking Defense. A limitare è l'oro, non lo spazio: la domanda è *quale* casella.
 - I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. I volanti vanno dritti.
 - **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri e deviano le barche. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
 - **Si compra trascinando:** torri e zattere si trascinano dal pannello al fiordo; rilasciando su una casella valida si paga e si posa, altrimenti l'oggetto torna al suo posto. Un tocco sulla zattera la ruota, un tocco sulla torre la descrive. L'ultima posa si può annullare finché non se ne fa un'altra o parte l'ondata.
@@ -75,33 +75,50 @@ I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla 
 
 ## Torri
 
-La **mano** contiene fino a 5 tipi di torre. **Si comincia con la sola Vedetta:** le altre 4 si vedono in ombra, con un lucchetto e l'ondata in cui arrivano, e si sbloccano battendo i Guardiani. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più e se ne possono avere **al massimo 3 per tipo** (D-035).
+**Si comincia con due torri complementari:** il Lanciere colpisce solo sull'acqua, l'Arciere solo in aria. Nessuna torre di base copre tutto: guardare *chi* arriva decide *cosa* costruire. Altre 4 si vedono in ombra, con l'ondata in cui arrivano, e si sbloccano battendo i Guardiani. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più; non c'è un numero massimo.
 
-**Le rune si incidono sul tipo di torre, non sulla singola torre.** Se metti Kenaz sugli arcieri, tutti gli arcieri tirano frecce infuocate fino alla fine del livello. Così la build cresce di ondata in ondata, si vede sullo schermo e richiede pochi tocchi.
+Il punto di partenza sono le torri di Viking Defense, reinterpretate con nomi, aspetto e regole nostri. Ognuna ha una **forma d'attacco diversa**, riconoscibile guardando solo il movimento, e simboli chiari per le quote che colpisce.
 
-Il punto di partenza sono le dieci torri di Viking Defense, reinterpretate con nomi, aspetto e regole nostri. Ognuna deve avere una **forma d'attacco diversa**, riconoscibile guardando solo il movimento.
+| Torre | ID | Bersagli | Forma d'attacco | Ispirazione | Quando |
+|---|---|---|---|---|---|
+| **Lanciere** | `spearman` | galleggianti | Lancia rapida su un bersaglio, debole contro le armature | Watchtower | da subito |
+| **Arciere** | `archer` | volanti | Frecce rapide verso l'alto | Sacred Oak | da subito |
+| **Catapulta** | `catapult` | galleggianti, sommersi | Masso ad arco, colpisce un'area, manca i veloci | Catapult | Guardiano |
+| **Idolo di pietra** | `stone_idol` | galleggianti, volanti | Sguardo che insegue e **rallenta**; poco danno | Stone Head | Guardiano |
+| **Totem della tempesta** | `storm_totem` | galleggianti, volanti | **Scossa che si concatena** ai nemici vicini | Sparkling Pillar | Guardiano |
+| **Picco dell'aquila** | `eagle_peak` | volanti, galleggianti | Montagna con un'aquila che piomba, artiglia (**sanguinamento**) e torna a girare | Falcon Cliff | Guardiano |
+| **Braciere** | `brazier` | galleggianti | Portata corta, lascia acqua in fiamme, scioglie il ghiaccio | Greek Fire | dal livello 2 |
+| **Quercia sacra** | `sacred_oak` | volanti | Tante foglie leggere che inseguono bersagli diversi | Sacred Oak | Yggdrasil |
+| **Corno di guerra** | `war_horn` | galleggianti, sommersi | Onda sonora che colpisce e respinge **tutti** nel raggio | Bastion | Yggdrasil |
+| **Arpione** | `harpoon` | galleggianti, sommersi | Trafigge in linea retta e trascina indietro | nostra | Yggdrasil, gruppo C |
 
-| Torre | Bersagli | Forma d'attacco | Ispirazione | Milestone |
-|---|---|---|---|---|
-| **Vedetta** | galleggianti, volanti | Freccia rapida su un bersaglio, debole contro le armature | Watchtower | M1 |
-| **Catapulta** | galleggianti, sommersi | Masso ad arco, colpisce un'area, manca i veloci | Catapult | M1 |
-| **Braciere** | galleggianti | Portata corta, lascia acqua in fiamme | Greek Fire | M1 |
-| **Picco dell'aquila** | volanti, galleggianti | Montagna con un'aquila che gira in cerchio: piomba su un nemico nel raggio, lo artiglia (**sanguinamento**, danno nel tempo) e torna a girare | Falcon Cliff | M1 |
-| **Menhir** | nessuno | Trasmette alle torri adiacenti una runa per grado | nostra | M1 |
-| **Quercia sacra** | volanti | Foglie che inseguono il bersaglio, tante e leggere | Sacred Oak | M2 |
-| **Corno di guerra** | galleggianti, sommersi | Onda sonora che colpisce e respinge **tutti** nel raggio | Bastion | M2 |
-| **Idolo di pietra** | tutti | Sguardo continuo che rallenta chi sta nel raggio | Stone Head | M2 |
-| **Totem della tempesta** | volanti, galleggianti | Scariche veloci; ogni quinta è un fulmine enorme | Sparkling Pillar, Sanctum of Tempest | M2 |
-| **Arpione** | galleggianti, sommersi | Trafigge in linea retta e trascina indietro | nostra | M2 |
-| Idromeleria, Sauna, Drakkar | | | nostre | dopo |
+Il Menhir è eliminato: una torre che non attacca non piace. Con più di 4 torri da sbloccare, prima di partire si sceglie quali affidare ai Guardiani.
 
-La frammentazione della Quarry of Rage è già coperta dalla runa Hagalaz. Con 10 torri e 5 posti in mano, dal secondo livello si sceglie quali 4 affidare ai Guardiani e in che ordine: Yggdrasil allarga la scelta, i Guardiani danno il ritmo.
-
-**Rune e torri particolari:** la regola della somma vale per ogni forma d'attacco. Per esempio, sul Picco dell'aquila Kenaz dà un'aquila infuocata, Berkano tre aquile, Isa artigli che congelano.
+**Rune e torri particolari:** la regola della somma vale per ogni forma d'attacco. Per esempio, sul Picco dell'aquila Kenaz dà un'aquila infuocata, Berkano tre aquile, Isa artigli che congelano; sul Totem Thurisaz allunga la catena.
 
 ## Rune
 
-Ogni tipo di torre ha 3 incavi. Una runa modifica una fase del colpo (lancio, volo, impatto, uccisione), quindi le rune si combinano da sole.
+**Le rune si incidono sulla singola torre:** due Lancieri possono avere rune diverse. Ogni torre ha un incavo per grado, quindi da 1 a 3. Una runa modifica una fase del colpo (lancio, volo, impatto, uccisione), quindi le rune si combinano da sole.
+
+### Come si ottengono: i nemici d'élite
+
+In ogni ondata **un nemico è d'élite**: più grosso, con la runa che brilla addosso e un comportamento che anticipa cosa fa quella runa. La striscia della prossima ondata mostra quale runa porta, così ci si può preparare.
+
+| Runa | L'élite che la porta |
+|---|---|
+| Kenaz | **Ardente:** immune al fuoco; sotto metà vita divampa e accelera |
+| Isa | **Glaciale:** una crosta di ghiaccio assorbe i primi colpi; il fuoco la scioglie in fretta |
+| Thurisaz | **Tonante:** ogni pochi secondi una scarica spegne per un istante la torre più vicina |
+| Hagalaz | **Fragile:** quando muore si spezza in due nemici piccoli |
+| Berkano | **Trigemino:** arriva in tre copie più deboli; la runa cade dall'ultima |
+| Laguz | **Sommerso:** si immerge e riemerge di continuo |
+| Raidho | **Sfuggente:** scarta di lato, e i colpi che non inseguono spesso lo mancano |
+| Uruz | **Possente:** molta più vita e armatura, ma lento |
+
+- La runa cade dove muore l'élite e vola da sola nella **sacca**, nel pannello. Da lì si trascina su una torre, in qualsiasi momento, anche durante l'ondata o in pausa.
+- Se l'élite arriva a riva, chi gli salta addosso recupera la runa: la si ottiene lo stesso, ma è costata vichinghi.
+- La runa di ogni ondata è estratta a caso tra quelle conosciute, senza ripetere la precedente; le prime tre sono sempre diverse tra loro, così una bindrune è possibile presto.
+- Vendendo una torre le sue rune tornano nella sacca. Incidere sopra una runa già presente la sostituisce, e la vecchia va persa.
 
 ### Regola della somma
 
@@ -119,8 +136,8 @@ Ogni tipo di torre ha 3 incavi. Una runa modifica una fase del colpo (lancio, vo
 | Hagalaz (grandine) | All'impatto si divide in schegge | M1 |
 | Berkano (betulla) | Tre colpi a ventaglio, ciascuno più debole | M1 |
 | Laguz (acqua) | Il colpo bagna e spinge | M2 |
-| Raidho (viaggio) | Il colpo insegue il bersaglio | M2 |
-| Uruz (forza) | Il colpo trapassa | M2 |
+| Raidho (viaggio) | Il colpo insegue il bersaglio e, se muore, ne cerca un altro | subito |
+| Uruz (forza) | Il colpo fa molto più danno e sente meno le armature | subito |
 | Fehu, Jera, Ansuz, Gebo, Perthro, Nauthiz | Oro, crescita, eco, scambio, caso, disperazione | dopo |
 
 ### Reazioni
@@ -135,7 +152,7 @@ Regole generali, valide per qualunque fonte. Gli stati appartengono anche alle *
 
 ### Bindrune
 
-Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui sono le nostre sinergie: tutte le coppie funzionano grazie alla regola della somma, e alcune ottengono anche un nome, un simbolo e un tocco in più. Alla prima scoperta il gioco si ferma un istante, mostra il nuovo simbolo e lo scrive nel **Codice**, la raccolta delle scoperte.
+Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui sono le nostre sinergie: tutte le coppie funzionano grazie alla regola della somma, e alcune ottengono anche un nome, un simbolo e un tocco in più. Alla prima scoperta il gioco si ferma un istante, mostra il nuovo simbolo e lo scrive nell'**Enciclopedia**.
 
 | Fusione | Nome | Somma dei due effetti | Tocco in più |
 |---|---|---|---|
@@ -145,15 +162,14 @@ Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui s
 | Kenaz + Isa | Löyly | Colpo che brucia e raffredda | Dove il ghiaccio incontra il fuoco nasce vapore bollente |
 | Thurisaz + Isa | Aurora | Fulmine che salta e raffredda | Tra nemici congelati salta più lontano |
 | Thurisaz + Laguz | Marea di Thor | Fulmine che bagna e spinge | La scarica corre più a lungo sull'acqua |
-| Raidho + Uruz | Caccia selvaggia | Colpo che insegue e trapassa | Dopo aver trapassato cerca il bersaglio successivo |
+| Raidho + Uruz | Caccia selvaggia | Colpo potente che insegue | Se uccide, il danno in eccesso passa al bersaglio successivo |
 | Raidho + Berkano | Stormo | Tre colpi che inseguono | Ognuno sceglie un bersaglio diverso |
-| Laguz + Uruz | Onda lunga | Colpo che spinge e trapassa | Diventa un'onda larga quanto il canale |
+| Laguz + Uruz | Onda lunga | Colpo potente che bagna e spinge | La spinta travolge anche chi sta subito dietro |
 
 ### Regole di calcolo
 
-- Contano al massimo 2 copie della stessa runa, sommando torre e Menhir. La seconda potenzia l'effetto e ne cambia l'aspetto. Incidere una terza copia sulla stessa torre è rifiutato con una spiegazione; se la terza arriva dal Menhir, non ha effetto e l'interfaccia lo segnala.
-- Le bindrune nascono anche tra una runa propria e una trasmessa. Un Menhir non trasmette ad altri Menhir e due Menhir non si sommano sulla stessa torre.
-- Una runa incisa si può sostituire; la vecchia va persa.
+- Sulla stessa torre contano al massimo 2 copie della stessa runa. La seconda potenzia l'effetto e ne cambia l'aspetto; una terza è rifiutata con una spiegazione.
+- Le bindrune nascono tra le rune della stessa torre.
 - Gli effetti secondari (schegge, salti, nubi) colpiscono tutte le quote.
 - Ogni colpo lanciato ha una propria catena di effetti, che si ferma alla terza generazione. Nella stessa catena un nemico è colpito al massimo una volta per generazione **e per tipo di effetto**: un salto di fulmine e una scheggia non si escludono. I tre colpi di Berkano sono tre catene distinte.
 
@@ -176,13 +192,13 @@ Yggdrasil, l'albero che nella mitologia norrena regge i nove mondi, è la scherm
 
 ### I tre rami
 
-Tre tipi di nodo: **torri** nuove, **talenti** che cambiano il modo di giocare, **potenziamenti** piccoli e permanenti. I potenziamenti sono la minoranza.
+Tre tipi di nodo: **torri** nuove, **talenti** che cambiano il modo di giocare, **potenziamenti** piccoli e permanenti. Costi e gruppi in `docs/m2.md`.
 
 | Ramo | Nodi |
 |---|---|
-| **Midgard** (torri) | cinque torri (Quercia sacra, Corno di guerra, Idolo di pietra, Totem della tempesta, Arpione); Fondamenta: la prima torre di ogni livello costa la metà; Mastro d'ascia: vendere rimborsa tutto tra un'ondata e l'altra; Mira: +5% di portata, 2 gradi |
-| **Asgard** (rune) | Laguz, Raidho, Uruz (rune); Occhio di Odino: tre rune tra cui scegliere invece di due; Ripensamento: cambia l'offerta una volta per livello; Eredità: inizi con una runa a scelta |
-| **Niflheim** (mare e vichinghi) | Occhio del falegname: quattro forme di zattera tra cui scegliere invece di tre; Barba di Njörðr: togliere una zattera tra un'ondata e l'altra rimborsa metà prezzo; Ultimo saluto: chi salta addosso a un nemico ferisce anche i vicini; Acque inquiete: le reazioni sull'acqua durano di più; Tesoretto: +10% di oro iniziale, 2 gradi |
+| **Midgard** (torri) | Quercia sacra, Corno di guerra, Arpione; Fondamenta: la prima torre costa 2 monete in meno; Mastro d'ascia: vendere tra le ondate rimborsa tutto; Mira: +5% di portata, 2 gradi; Clan numeroso: la seconda copia di ogni torre costa quanto la prima; Sguardo pesante: l'Idolo rallenta di più; Scintilla in più: la scossa del Totem raggiunge un nemico in più |
+| **Asgard** (rune) | Laguz; Occhio di Odino: quando cade una runa ne scegli una tra due; Ripensamento: una volta per livello cambi la runa dell'élite in arrivo; Eredità: inizi con una runa a scelta; Runa errante: tra le ondate sposti una runa da una torre a un'altra; Preda ricca: ogni élite dà 2 monete in più |
+| **Niflheim** (mare e vichinghi) | Occhio del falegname, Barba di Njörðr, Ultimo saluto, Acque inquiete, Tesoretto |
 
 ### Equilibrio
 
@@ -200,10 +216,14 @@ I nemici si dividono in **classi**: grandezza e modo di muoversi dicono subito c
 | A pezzi | **Serpente del fiordo** | galleggiante | Sai colpire più punti insieme? | 1 o 2 | M1 |
 | Volanti piccoli | Corvo di Hel | volante | Copri l'aria? Arrivano a stormi | 1 | M1 |
 | Volanti grandi | **Drago di Hel** | volante | Hai danno contro l'aria, non solo copertura? | 2 | M1 |
-| Piccoli | Draugr nuotatore | sommerso | Sai colpire sott'acqua? | 1 | M2 |
+| Piccoli | **Draugr nuotatore** | si immerge | Sai colpire sott'acqua, o aspettare che riemerga? | 1 | livello 1 |
 | Grandi | Barca dello sciamano | galleggiante | Sai chi eliminare prima? Cura i vicini | 2 | M2 |
 | Grandi | Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | 2 | M2 |
 | **Boss** | Kraken in ferie | sommerso | Afferra le zattere e chiude passaggi | 5 | M2 |
+
+### Chi si immerge
+
+Un nemico immerso si vede come una sagoma scura con le bolle: lo colpiscono solo le torri che arrivano ai **sommersi** (Catapulta, Corno, Arpione). Il Draugr alterna pochi secondi sopra e sotto; il Serpente del fiordo si immerge tutto intero a tratti. Nessun nemico comune resta sott'acqua per sempre, quindi il Lanciere ha sempre un momento buono. Il vapore (fuoco + gelo) li fa emergere.
 
 ### I Guardiani
 
@@ -212,9 +232,9 @@ Chiudono le ondate 2, 4, 6 e 8. Sono versioni grandi e dorate di nemici che il g
 | Ondata | Guardiano | ID | Sblocca |
 |---|---|---|---|
 | 2 | Barcone del contrabbandiere | `smuggler` | Catapulta |
-| 4 | Ammiraglia scudata | `flagship` | Braciere |
-| 6 | Capostormo di Hel | `raven_chief` | Picco dell'aquila |
-| 8 | Drago anziano | `elder_drake` | Menhir |
+| 4 | Ammiraglia scudata | `flagship` | Idolo di pietra |
+| 6 | Capostormo di Hel | `raven_chief` | Totem della tempesta |
+| 8 | Drago anziano | `elder_drake` | Picco dell'aquila |
 
 - Arrivano per ultimi, da soli, con una breve presentazione che non ferma il gioco.
 - La torre si sblocca appena il Guardiano cade. Se arriva alla riva servono **due vichinghi** per abbatterlo: la torre si sblocca lo stesso, ma è costata cara. Così un errore pesa senza rendere impossibile il resto del livello.
@@ -233,6 +253,14 @@ Idee conservate, da riprendere solo se la 1.0 piace. Non si progettano ora:
 
 - **Saga:** una serie di livelli di fila in cui la build si conserva, con doni degli dei e Patti di Loki.
 - Altri livelli e boss (Naglfar, Jörmungandr), torri (Idromeleria, Sauna, Drakkar) e rune (Fehu, Jera, Ansuz, Gebo, Perthro, Nauthiz).
+
+## Prospettiva
+
+**Una sola camera per tutto, come in King Crusher:** alta, frontale, a circa 45 gradi. Di ogni oggetto si vedono la **faccia superiore** e la **faccia davanti**, mai il profilo puro. Vale per terra, montagne, torri, barche, mostri, zattere e ghiaccio. La luce arriva dall'alto a sinistra, l'ombra cade sotto. Regole ed esempi in `art/STYLE.md`.
+
+## Menù e Enciclopedia
+
+Dopo il titolo, tre scelte: **Livelli** (la carta nautica), **Yggdrasil**, **Enciclopedia**. L'Enciclopedia raccoglie torri, mostri e rune con le bindrune: ciò che non si è ancora visto è una sagoma con "???". Ogni voce mostra il disegno animato, le quote, i punti forti e una riga ironica. Sostituisce il Codice.
 
 ## Interfaccia
 
