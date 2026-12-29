@@ -1,6 +1,7 @@
 {
   "gold": 15,
-  "towers": ["lookout"],
+  "towers": ["spearman", "archer"],
+  "more_towers": ["stone_idol"],
   "map": [
     "XXXX.E.XXXX",
     "XX.......XX",
@@ -71,7 +72,7 @@
         { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 2 },
         { "enemy": "skiff", "count": 3, "interval": 1.8, "delay": 5 }
       ],
-      "guardian": { "enemy": "raven_chief", "unlocks": "eagle_peak" }
+      "guardian": { "enemy": "raven_chief", "unlocks": "storm_totem" }
     },
     {
       "bonus": 4,
@@ -90,7 +91,7 @@
         { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 2 },
         { "enemy": "hel_raven", "count": 4, "interval": 0.9, "delay": 7 }
       ],
-      "guardian": { "enemy": "elder_drake", "unlocks": "menhir" }
+      "guardian": { "enemy": "elder_drake", "unlocks": "eagle_peak" }
     },
     {
       "bonus": 5,
@@ -140,7 +141,7 @@
             { "enemy": "fire_ship", "count": 1, "interval": 1, "delay": 6 },
             { "enemy": "hel_raven", "count": 3, "interval": 1.0, "delay": 9 }
           ],
-          "guardian": { "enemy": "raven_chief", "unlocks": "eagle_peak" }
+          "guardian": { "enemy": "raven_chief", "unlocks": "storm_totem" }
         },
         {
           "bonus": 4,
@@ -160,7 +161,7 @@
             { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 5 },
             { "enemy": "fire_ship", "count": 1, "interval": 1, "delay": 10 }
           ],
-          "guardian": { "enemy": "elder_drake", "unlocks": "menhir" }
+          "guardian": { "enemy": "elder_drake", "unlocks": "eagle_peak" }
         },
         {
           "bonus": 5,

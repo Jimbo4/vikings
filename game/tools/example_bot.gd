@@ -10,8 +10,8 @@ const RAFTS_AFTER := 2
 ## Steps that a raft must add to the route to be worth its price.
 const RAFT_GAIN := 3
 
-var _order: Array = ["lookout", "brazier", "lookout", "catapult"]
-var _main: String = "lookout"
+var _order: Array = ["spearman", "archer", "spearman", "stone_idol", "catapult", "storm_totem"]
+var _main: String = "spearman"
 var _use_rafts := true
 var _call_early := false
 var _built: int = 0
@@ -60,7 +60,7 @@ func _buy_raft(simulation: Simulation) -> void:
 ## Each rune goes on the first tower with a free slot, those of the main type before.
 func _inscribe(simulation: Simulation) -> void:
 	var towers: Array = simulation.state.towers.filter(func(tower: Tower) -> bool: return tower.type == _main)
-	towers += simulation.state.towers.filter(func(tower: Tower) -> bool: return tower.type != _main and tower.profile != null)
+	towers += simulation.state.towers.filter(func(tower: Tower) -> bool: return tower.type != _main)
 	for rune: String in simulation.state.runes.duplicate():
 		for tower: Tower in towers:
 			if simulation.apply({"type": "inscribe", "rune": rune, "cell": tower.cell}) == "":
@@ -78,8 +78,8 @@ func _build_next(simulation: Simulation) -> bool:
 	return true
 
 
-## The next of the order that is unlocked and below its limit; the first tower of
-## the level while none of the order is unlocked. Empty when there is nothing to build.
+## The next of the order that is unlocked; the first tower of the level while none of
+## the order is. Empty when there is nothing to build.
 func _next_type(simulation: Simulation) -> String:
 	if _built >= 10:
 		return ""
@@ -87,10 +87,7 @@ func _next_type(simulation: Simulation) -> String:
 	candidates = candidates.filter(func(type: String) -> bool: return simulation.state.unlocked.has(type))
 	if candidates.is_empty():
 		candidates = [simulation.state.unlocked[0]]
-	for type: String in candidates:
-		if simulation.tower_count(type) < simulation.tower_limit(type):
-			return type
-	return ""
+	return candidates[0]
 
 
 func _best_cell(simulation: Simulation, type: String) -> Vector2i:

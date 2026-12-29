@@ -12,7 +12,7 @@ var _name: Label
 var _runes: Array[Icon] = []
 ## Value name -> [icon, value now, value of the next grade].
 var _values: Dictionary[String, Array] = {}
-var _note: Label
+var _layers: LayerMarks
 var _price: Label
 var _upgrade: Button
 var _cost: Label
@@ -41,7 +41,7 @@ func setup(battle: Battle) -> void:
 		var now: Label = UiKit.line(_details, Vector2(VALUES[value] + 9.0, 28))
 		now.modulate = Palette.STONE_LIGHT
 		_values[value] = [Icon.create(_details, Vector2(VALUES[value], 31), value), now, UiKit.line(_details, Vector2(0, 28))]
-	_note = UiKit.line(_details, Vector2(54, 28))
+	_layers = LayerMarks.create(_details, Vector2(200, 11), [])
 	var sell: Button = UiKit.button(_details, Rect2(54, 48, 88, UiKit.TOUCH), battle.sell_selected, "SoftButton")
 	UiKit.line(sell, Vector2(8, 12), tr("ui.sell"))
 	_price = UiKit.title(sell, Vector2(60, 12), "", UiKit.RIGHT)
@@ -68,6 +68,7 @@ func refresh() -> void:
 	if _exchange.visible:
 		_show_exchange(tower)
 		return
+	_layers.layers = simulation.state.content.towers[tower.type]["attack"]["targets"]
 	_name.text = tr("tower.%s.name" % tower.type)
 	for i: int in _runes.size():
 		_runes[i].visible = i < tower.grade
@@ -107,13 +108,8 @@ func _show_values(tower: Tower) -> void:
 	var grades: Array = _battle.simulation.state.content.towers[tower.type]["grades"]
 	var now: Dictionary = grades[tower.grade - 1]
 	var next: Dictionary = grades[mini(tower.grade, grades.size() - 1)]
-	var attacks: bool = tower.profile != null
-	_note.visible = not attacks
-	_note.text = "%s %s%s" % [tr("ui.runes_sent"), _short(now["runes_transmitted"]), _next(now, next, "runes_transmitted")]
 	for value: String in _values:
 		var parts: Array = _values[value]
-		for part: Control in parts:
-			part.visible = attacks
 		parts[1].text = _short(now[value])
 		parts[2].text = _next(now, next, value)
 		parts[2].position.x = parts[1].position.x + UiKit.text_width(parts[1].text) + 1.0

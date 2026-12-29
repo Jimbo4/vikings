@@ -19,7 +19,7 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
   gold:N         Set the gold (to reach a scene quickly).
   unlock:1       Every tower of the match can be built.
   runes:A,B      Put runes in the player's hand.
-  do:JSON        Send a command, for example {"type":"build","tower":"menhir","cell":[4,2]}.
+  do:JSON        Send a command, for example {"type":"build","tower":"archer","cell":[4,2]}.
   enemy:T,X,Y    Put an enemy of type T at a point given in cells.
   bot:S          Let the example bot play up to S seconds.
   window:S       Let it play until a window opens, or up to S seconds.

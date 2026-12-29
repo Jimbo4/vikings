@@ -13,7 +13,7 @@ of the simulation, "advance" the logic of a frame, "draw" the scripts of the vie
 "render" the engine, "frame" everything. Close other heavy programs first."""
 
 const RUNES: Array = [["isa", "thurisaz", "berkano"], ["kenaz", "hagalaz", "berkano"], ["isa", "kenaz", "berkano"]]
-const TYPES: Array[String] = ["lookout", "catapult", "brazier", "eagle_peak"]
+const TYPES: Array[String] = ["spearman", "catapult", "brazier", "eagle_peak"]
 const ENEMIES: Array[String] = ["skiff", "shield_ship", "hel_raven"]
 
 var _options: Dictionary = {"enemies": "80", "shots": "300", "seconds": "8", "speed": "2"}

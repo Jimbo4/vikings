@@ -33,7 +33,7 @@ func _match_in_progress() -> Simulation:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 3, {"difficulty": Difficulty.HARD})
 	var bot: Bot = load("res://tools/example_bot.gd").new()
 	bot.start(simulation)
-	while simulation.state.vikings.size() == 10 and not simulation.is_over():
+	while (simulation.state.vikings.size() == 10 or not simulation.state.has_enemies()) and not simulation.is_over():
 		if simulation.state.waves_started < 2:
 			bot.act(simulation)
 		simulation.step()

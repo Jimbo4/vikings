@@ -4,6 +4,9 @@ extends RefCounted
 
 const REACTIONS: Dictionary = {"shatter": "shatter", "conduct": "discharge", "flash_freeze": "frost_burst"}
 const BOLT_SECONDS := 0.22
+const STARE_SECONDS := 0.3
+## Place of the eyes of an idol above the centre of its cell, in cells.
+const STARE_EYES := Vector2(0.0, 0.5)
 const LIMIT := 120
 const BLAST_FLAMES := 6
 ## Grey spark of a hit that the armour stops (D-035).
@@ -49,6 +52,13 @@ func _add_waves(tower: Tower, count: int, clock: float) -> void:
 			_items.append({"sheet": sheet, "pos": tower.pos, "start": start, "tint": tint, "seconds": seconds})
 
 
+## The beam from the eyes of an idol to who it is looking at.
+func _add_stare(tower: Tower, target: int, clock: float, simulation: Simulation) -> void:
+	for enemy: Enemy in simulation.state.enemies:
+		if enemy.id == target and _items.size() < LIMIT:
+			_items.append({"stare": true, "from": tower.pos - STARE_EYES, "to": enemy.pos, "start": clock, "seconds": STARE_SECONDS})
+
+
 func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> void:
 	match event["type"]:
 		"impact":
@@ -66,8 +76,12 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 						add("hit", event["pos"], clock)
 		"shot_fired":
 			for tower: Tower in simulation.state.towers:
-				if tower.id == event["tower"] and tower.profile != null and tower.profile.wave:
+				if tower.id != event["tower"]:
+					continue
+				if tower.profile.wave:
 					_add_waves(tower, event["projectiles"].size(), clock)
+				elif tower.profile.gaze:
+					_add_stare(tower, event["target"], clock, simulation)
 		"pushed":
 			if event["by_water"]:
 				add("surge", event["pos"], clock, false, event["way"].angle())
@@ -102,6 +116,10 @@ func draw(canvas: CanvasItem, layout: BattleLayout, clock: float) -> void:
 	for item: Dictionary in _items:
 		if item.has("bolt"):
 			_draw_bolt(canvas, layout, item, clock)
+			continue
+		if item.has("stare"):
+			var strength: float = 1.0 - (clock - item["start"]) / STARE_SECONDS
+			canvas.draw_line(layout.to_canvas(item["from"]), layout.to_canvas(item["to"]), Color(Palette.GOLD, strength), 2.0)
 			continue
 		if clock < item["start"]:
 			continue

@@ -74,4 +74,4 @@ func reset() -> void:
 
 ## More towers than the match can hold: the player has to choose the hand.
 func needs_hand(content: Content, level: Dictionary) -> bool:
-	return loadout.owned(content, "tower").size() > level["towers"].size() + loadout.guardian_towers(content, level).size()
+	return loadout.arsenal(content, level).size() > loadout.guardian_towers(content, level).size()

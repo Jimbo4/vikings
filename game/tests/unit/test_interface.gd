@@ -79,7 +79,7 @@ func test_bubbles_wait_for_their_turn_below_the_band() -> void:
 
 ## Three shots at 0 and 22 degrees on each side, as far from the tower (D-021).
 func test_volley_starts_open_and_symmetric() -> void:
-	for type: String in ["lookout", "catapult", "brazier"]:
+	for type: String in ["spearman", "catapult", "brazier"]:
 		var lab: Simulation = Laboratory.create(content_with(), 1)
 		Laboratory.add_tower(lab, type, Vector2i(4, 6), ["berkano"])
 		var target: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(5.6, 4.9), {"speed": 0.0, "hp": 1000.0})

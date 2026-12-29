@@ -1,16 +1,20 @@
 keys,en,it
 app.title,Next Stop Valhalla,Next Stop Valhalla
 app.bad_data,The game data has errors:,I dati di gioco contengono errori:
-tower.lookout.name,Lookout,Vedetta
-tower.lookout.desc,"Fast archer. Hits one enemy, on the water or in the air. Weak against armor.","Arciere rapido. Colpisce un nemico, in acqua o in aria. Debole contro le armature."
+tower.spearman.name,Spearman,Lanciere
+tower.spearman.desc,"Quick spear, only on the water. Weak against armor.","Lancia rapida, solo sull'acqua. Debole contro le armature."
+tower.archer.name,Archer,Arciere
+tower.archer.desc,"Quick arrows, only in the air.","Frecce rapide, solo in aria."
+tower.stone_idol.name,Stone Idol,Idolo di pietra
+tower.stone_idol.desc,"Its stare follows an enemy and slows it. Little damage.","Il suo sguardo insegue un nemico e lo rallenta. Poco danno."
+tower.storm_totem.name,Storm Totem,Totem della tempesta
+tower.storm_totem.desc,"A bolt that jumps from one enemy to the next.","Una scossa che salta da un nemico al vicino."
 tower.catapult.name,Catapult,Catapulta
 tower.catapult.desc,"Slow and heavy. Hits an area on or under the water, but fast boats slip away. Shatters frozen enemies.","Lenta e pesante. Colpisce un'area sopra e sott'acqua, ma le barche veloci le sfuggono. Manda in frantumi i nemici congelati."
 tower.brazier.name,Brazier,Braciere
 tower.brazier.desc,Short range. Throws embers that set boats and water on fire.,Portata corta. Lancia braci che incendiano barche e acqua.
 tower.eagle_peak.name,Eagle Peak,Picco dell'aquila
 tower.eagle_peak.desc,"Its eagle dives on an enemy, fliers first, and leaves it bleeding: armor does not help.","L'aquila piomba su un nemico, prima i volanti, e lo lascia sanguinante: l'armatura non serve."
-tower.menhir.name,Menhir,Menhir
-tower.menhir.desc,"Does not attack. Sends its runes to the towers around it, one for each grade.","Non attacca. Trasmette le sue rune alle torri intorno, una per grado."
 tower.sacred_oak.name,Sacred Oak,Quercia sacra
 tower.sacred_oak.desc,"Many light leaves chase the fliers, and only them.","Tante foglie leggere inseguono i volanti, e solo loro."
 tower.war_horn.name,War Horn,Corno di guerra
@@ -100,7 +104,6 @@ error.rune_at_max,"Two copies of this rune are already here, a third has no effe
 error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
 error.nothing_to_undo,There is nothing to undo.,Non c'è niente da annullare.
-error.tower_limit,You already have all the towers of this type. Sell one to move it.,Hai già tutte le torri di questo tipo. Vendine una per spostarla.
 error.no_reroll,The rune cannot be changed any more.,Non puoi più cambiare la runa.
 error.no_raft,There is no raft here.,Qui non c'è nessuna zattera.
 error.raft_fixed,Rafts cannot be removed without Njörðr's Beard.,Senza la Barba di Njörðr le zattere non si tolgono.
@@ -121,15 +124,12 @@ ui.raft,Raft,Zattera
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
 ui.remove,Remove,Togli
 ui.sell,Sell,Vendi
-ui.runes_sent,Runes sent,Rune trasmesse
-ui.ignored_rune,"{rune} from the menhir has no effect, there are already two.","{rune} dal Menhir non ha effetto, ce ne sono già due."
 ui.choose_rune,Choose a rune,Scegli una runa
 ui.new_bindrune,New bindrune!,Nuova bindrune!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
 ui.play,Play,Gioca
 ui.replace,Which one goes?,Quale togli?
 ui.replace_note,The rune you replace is lost.,La runa sostituita va persa.
-ui.received_runes,From the menhir: {runes},Dal Menhir: {runes}
 ui.victory,Victory!,Vittoria!
 ui.defeat,Fjord fallen,Fiordo caduto
 ui.again,Try again,Riprova

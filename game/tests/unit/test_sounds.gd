@@ -21,17 +21,17 @@ func test_index_is_valid_and_names_match_the_content() -> void:
 
 func test_gap_and_voices_are_respected() -> void:
 	var player: SoundPlayer = _player()
-	player.bank.sounds["fire_lookout"].merge({"gap": 0.1, "voices": 2}, true)
+	player.bank.sounds["fire_spearman"].merge({"gap": 0.1, "voices": 2}, true)
 	var started: int = 0
 	for i: int in 10:
 		player.advance(10.0 + i * 0.001)
-		started += 1 if player.play("fire_lookout") != "" else 0
+		started += 1 if player.play("fire_spearman") != "" else 0
 	equal(started, 1, "sounds within the gap")
-	player._ends["fire_lookout"] = [99.0, 99.0]
+	player._ends["fire_spearman"] = [99.0, 99.0]
 	player.advance(11.0)
-	equal(player.play("fire_lookout"), "", "a third copy")
+	equal(player.play("fire_spearman"), "", "a third copy")
 	player.advance(100.0)
-	check(player.play("fire_lookout") != "", "copies that ended leave room")
+	check(player.play("fire_spearman") != "", "copies that ended leave room")
 	player.free()
 
 

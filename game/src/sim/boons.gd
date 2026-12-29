@@ -9,8 +9,7 @@ var first_tower: int = 0
 var full_refund := false
 ## Multiplies the range of the towers.
 var reach: float = 1.0
-var clan: String = ""
-var clan_extra: int = 0
+var clan := false
 ## Runes on offer beyond two, and how many times the offer can be changed.
 var offer_extra: int = 0
 var rerolls: int = 0
@@ -44,14 +43,13 @@ func _add(content: Content, loadout: Loadout, node: Dictionary, grade: int) -> v
 		"reach":
 			reach += node["share"] * grade
 		"clan":
-			clan = loadout.choice(content, "tower")
-			clan_extra = node["amount"]
+			clan = true
 		"offer":
 			offer_extra += node["amount"]
 		"reroll":
 			rerolls += node["amount"]
 		"start_rune":
-			first_rune = loadout.choice(content, "rune")
+			first_rune = loadout.rune_choice(content)
 		"raft_hand":
 			raft_hand += node["amount"]
 		"raft_refund":

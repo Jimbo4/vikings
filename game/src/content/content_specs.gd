@@ -48,7 +48,6 @@ static func _rules() -> Dictionary:
 	return S.object({
 		"sell_refund": S.num(0.0, 1.0),
 		"copy_cost_growth": S.num(0.0, 1.0),
-		"tower_type_max": S.integer(1, 100),
 		"raft_hand": S.integer(0, 5),
 		"raft_same_max": S.integer(1, 5),
 		"raft_cell_cost": S.integer(),
@@ -68,7 +67,7 @@ static func _rules() -> Dictionary:
 static func _tower() -> Dictionary:
 	var attack: Dictionary = S.object({
 		"targets": S.list(S.text(LAYERS), 1, 3),
-		"delivery": S.text(["guided", "lob", "swoop", "wave"]),
+		"delivery": S.text(["guided", "lob", "swoop", "wave", "gaze", "bolt"]),
 	}, {
 		"speed": [S.num(1.0, 19.0), 9.0],
 		"flight_time": [_seconds(), 0.5],
@@ -77,6 +76,9 @@ static func _tower() -> Dictionary:
 		"burn_duration": [_seconds(), 1.0],
 		"prefers": [S.text(LAYERS), ""],
 		"orbit": [S.num(0.1, 5.0), 1.0],
+		"slow_duration": [_seconds(), 1.0],
+		"jump_factor": [_factor(), 1.0],
+		"jump_range": [S.num(0.1, 12.0), 2.0],
 		"bleed_ratio": [_factor(), 0.0],
 		"bleed_duration": [_seconds(), 1.0],
 	})
@@ -86,10 +88,10 @@ static func _tower() -> Dictionary:
 		"cooldown": [_seconds(), 0.0],
 		"burn_dps": [S.num(), 0.0],
 		"push": [S.num(0.0, 5.0), 0.0],
-		"runes_transmitted": [S.integer(0, 5), 0],
+		"slow": [S.num(0.0, 0.9), 0.0],
+		"jumps": [S.integer(0, 20), 0],
 	})
-	return S.object({"cost": S.integer(1), "grades": S.list(grade, 3, 3)}, {
-		"attack": [attack, {}],
+	return S.object({"cost": S.integer(1), "attack": attack, "grades": S.list(grade, 3, 3)}, {
 		# Ice floes in its range stay water: see SimIce.
 		"melts_ice": [S.flag(), false],
 	})
@@ -211,6 +213,8 @@ static func _level() -> Dictionary:
 		"waves": S.list(wave, 1, 20),
 	}, {
 		"difficulties": _difficulties(wave),
+		# Beside those of the guardians and of the nodes, the player can entrust these.
+		"more_towers": [S.list(S.text(), 0, 10), []],
 		"ice_turns_after_waves": [S.list(S.integer(1, 100)), []],
 	})
 
@@ -243,7 +247,7 @@ static func _node() -> Dictionary:
 		"first_tower": {"discount": S.integer(1, 10)},
 		"full_refund": {},
 		"reach": {"share": S.num(0.0, 1.0)},
-		"clan": amount,
+		"clan": {},
 		"offer": amount,
 		"reroll": amount,
 		"start_rune": {},

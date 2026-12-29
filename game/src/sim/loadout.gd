@@ -6,9 +6,7 @@ extends RefCounted
 
 ## Node id -> grade, from 1.
 var nodes: Dictionary[String, int] = {}
-## Tower type of the "clan" node and rune of the "start_rune" node; when empty or not
-## owned, the first one counts.
-var clan: String = ""
+## Rune of the "start_rune" node; when empty or not owned, the first one counts.
 var first_rune: String = ""
 ## Towers of the guardians, in order. Used only when it suits the level.
 var hand: Array[String] = []
@@ -24,7 +22,6 @@ static func from_data(data: Variant) -> Loadout:
 			var grade: Variant = data["nodes"][id]
 			if id is String and (grade is int or grade is float) and is_finite(grade) and grade >= 1 and grade <= 9:
 				loadout.nodes[id] = int(grade)
-	loadout.clan = data["clan"] if data.get("clan") is String else ""
 	loadout.first_rune = data["first_rune"] if data.get("first_rune") is String else ""
 	if data.get("hand") is Array:
 		for type: Variant in data["hand"].slice(0, 9):
@@ -34,7 +31,7 @@ static func from_data(data: Variant) -> Loadout:
 
 
 func to_data() -> Dictionary:
-	return {"nodes": nodes, "clan": clan, "first_rune": first_rune, "hand": hand}
+	return {"nodes": nodes, "first_rune": first_rune, "hand": hand}
 
 
 func copy() -> Loadout:
@@ -59,31 +56,40 @@ func owned(content: Content, kind: String) -> Array[String]:
 	return ids
 
 
-## The "tower" or the "rune" chosen for the nodes that ask for one.
-func choice(content: Content, kind: String) -> String:
-	var available: Array[String] = owned(content, kind)
-	var chosen: String = clan if kind == "tower" else first_rune
-	return chosen if available.has(chosen) else available[0]
+## The rune chosen for the node that asks for one.
+func rune_choice(content: Content) -> String:
+	var available: Array[String] = owned(content, "rune")
+	return first_rune if available.has(first_rune) else available[0]
 
 
-func choose_next(content: Content, kind: String) -> void:
-	var available: Array[String] = owned(content, kind)
-	var next: String = available[(available.find(choice(content, kind)) + 1) % available.size()]
-	if kind == "tower":
-		clan = next
-	else:
-		first_rune = next
+func choose_next_rune(content: Content) -> void:
+	var available: Array[String] = owned(content, "rune")
+	first_rune = available[(available.find(rune_choice(content)) + 1) % available.size()]
 
 
-## Towers of the guardians of a level, in order.
-func guardian_towers(content: Content, level: Dictionary) -> Array[String]:
+## Towers of the guardians when the player does not choose.
+static func usual_towers(level: Dictionary) -> Array[String]:
 	var usual: Array[String] = []
 	for wave: Dictionary in level["waves"]:
 		if not wave["guardian"].is_empty():
 			usual.append(wave["guardian"]["unlocks"])
-	var available: Array[String] = owned(content, "tower")
+	return usual
+
+
+## Towers that can be entrusted to the guardians of a level.
+func arsenal(content: Content, level: Dictionary) -> Array[String]:
+	var usual: Array[String] = usual_towers(level)
+	return owned(content, "tower").filter(func(type: String) -> bool:
+		return not level["towers"].has(type) \
+				and (content.node_of("tower", type) != "" or usual.has(type) or level["more_towers"].has(type)))
+
+
+## Towers of the guardians of a level, in order.
+func guardian_towers(content: Content, level: Dictionary) -> Array[String]:
+	var usual: Array[String] = usual_towers(level)
+	var available: Array[String] = arsenal(content, level)
 	var suits: bool = hand.size() == usual.size() and hand.all(func(type: String) -> bool:
-		return available.has(type) and hand.count(type) == 1 and not level["towers"].has(type))
+		return available.has(type) and hand.count(type) == 1)
 	return hand.duplicate() if suits else usual
 
 

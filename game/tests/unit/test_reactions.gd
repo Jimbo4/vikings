@@ -15,7 +15,7 @@ func _reactions(lab: Simulation) -> Dictionary:
 func test_lightning_spreads_on_water_but_not_from_the_air() -> void:
 	for type: String in ["skiff", "hel_raven"]:
 		var lab: Simulation = _lab()
-		Laboratory.add_tower(lab, "lookout", Vector2i(4, 6), ["thurisaz"])
+		Laboratory.add_tower(lab, "spearman", Vector2i(4, 6), ["thurisaz"])
 		Laboratory.add_enemy(lab, type, POS, STILL).remaining = 0.0
 		var near: Enemy = Laboratory.add_enemy(lab, "shield_ship", POS + Vector2(0.0, -1.0), STILL)
 		Laboratory.add_enemy(lab, "skiff", POS + Vector2(0.0, -1.2), STILL)
@@ -29,7 +29,7 @@ func test_lightning_spreads_on_water_but_not_from_the_air() -> void:
 
 func test_cold_freezes_wet_enemies_and_the_water() -> void:
 	var lab: Simulation = _lab()
-	Laboratory.add_tower(lab, "lookout", Vector2i(4, 6), ["isa"])
+	Laboratory.add_tower(lab, "spearman", Vector2i(4, 6), ["isa"])
 	var enemy: Enemy = Laboratory.add_enemy(lab, "shield_ship", POS, STILL)
 	enemy.wet_ticks = 100
 	lab.step(10)
@@ -57,7 +57,7 @@ func test_ice_slows_those_who_follow() -> void:
 
 
 func test_heavy_hit_shatters_frozen_enemies() -> void:
-	for tower: String in ["catapult", "lookout"]:
+	for tower: String in ["catapult", "spearman"]:
 		var lab: Simulation = _lab()
 		Laboratory.add_tower(lab, tower, Vector2i(4, 6))
 		var enemy: Enemy = Laboratory.add_enemy(lab, "skiff", POS, STILL)
@@ -99,7 +99,7 @@ func test_fire_burns_on_water_only() -> void:
 
 func test_steam_brings_submerged_enemies_up() -> void:
 	var lab: Simulation = _lab({"enemies.shield_ship.layer": "submerged"})
-	Laboratory.add_tower(lab, "lookout", Vector2i(4, 6))
+	Laboratory.add_tower(lab, "spearman", Vector2i(4, 6))
 	var enemy: Enemy = Laboratory.add_enemy(lab, "shield_ship", POS, STILL)
 	lab.step(40)
 	equal(enemy.hp, enemy.max_hp, "a lookout reached a submerged enemy")
@@ -115,12 +115,12 @@ func test_reactions_happen_in_ordinary_matches() -> void:
 	for match_seed: int in 40:
 		if seen.size() == content.reactions.size():
 			break
-		var simulation := Simulation.new(content, "fjord_01", match_seed, {"record_events": false})
+		var simulation := Simulation.new(content, TEST_LEVEL, match_seed, {"record_events": false})
 		# Rich, so that the match is long and full of runes whatever the balance.
 		simulation.state.gold = 200
-		simulation.state.runes.assign(["isa", "thurisaz", "isa", "kenaz", "isa", "isa"])
+		simulation.state.runes.assign(["isa", "laguz", "kenaz", "isa", "thurisaz", "laguz", "isa", "kenaz"])
 		var bot: Bot = load("res://tools/example_bot.gd").new()
-		bot.arguments = {"main": ["brazier", "catapult"][match_seed % 2]}
+		bot.arguments = {"towers": ["brazier", "catapult", "spearman", "archer"], "main": ["brazier", "catapult"][match_seed % 2]}
 		bot.start(simulation)
 		while not simulation.is_over():
 			bot.act(simulation)

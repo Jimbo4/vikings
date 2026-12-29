@@ -28,8 +28,8 @@ func test_shaman_heals_the_others_only() -> void:
 
 func test_fire_ship_silences_close_towers() -> void:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
-	var close: Tower = Laboratory.add_tower(lab, "lookout", Vector2i(3, 5))
-	var distant: Tower = Laboratory.add_tower(lab, "lookout", Vector2i(4, 9))
+	var close: Tower = Laboratory.add_tower(lab, "spearman", Vector2i(3, 5))
+	var distant: Tower = Laboratory.add_tower(lab, "spearman", Vector2i(4, 9))
 	var ship: Enemy = Laboratory.add_enemy(lab, "fire_ship", Vector2(4.5, 5.5), {"speed": 0.0, "hp": 1.0})
 	for i: int in 100:
 		if ship.alive:
@@ -49,7 +49,7 @@ func test_fire_ship_silences_close_towers() -> void:
 
 func test_fire_ship_on_the_shore_does_not_blow_up() -> void:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
-	Laboratory.add_tower(lab, "menhir", Vector2i(4, 10))
+	Laboratory.add_tower(lab, "archer", Vector2i(4, 10))
 	Laboratory.add_enemy(lab, "fire_ship", Vector2(4.5, 10.5))
 	lab.step(100)
 	var events: Array[Dictionary] = lab.take_events()

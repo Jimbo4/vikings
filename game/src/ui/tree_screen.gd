@@ -186,7 +186,7 @@ func _add_panel() -> void:
 	UiKit.line(reset, Vector2(58, 15), tr("ui.reassign"), UiKit.CENTER)
 	reset.disabled = _tree.loadout.nodes.is_empty()
 	UiKit.dim(reset, reset.disabled)
-	if _choice_kind() != "" and _tree.loadout.nodes.has(node):
+	if _content.yggdrasil[node]["effect"] == "start_rune" and _tree.loadout.nodes.has(node):
 		_add_choice(actions)
 	elif _tree.price(_content, node) >= 0 and _tree.refusal(_content, node) != WorldTree.COMING:
 		_add_price(actions)
@@ -203,26 +203,17 @@ func _add_price(page: Control) -> void:
 	UiKit.dim(Icon.create(button, Vector2(86, 19), "ruby"), not can_buy)
 
 
-## "tower" or "rune" for the nodes that ask for one.
-func _choice_kind() -> String:
-	return {"clan": "tower", "start_rune": "rune"}.get(_content.yggdrasil[node]["effect"], "")
-
-
-## Each touch goes to the next tower or rune.
+## Each touch goes to the next rune.
 func _add_choice(page: Control) -> void:
-	var kind: String = _choice_kind()
-	var chosen: String = _tree.loadout.choice(_content, kind)
+	var chosen: String = _tree.loadout.rune_choice(_content)
 	var button: Button = UiKit.button(page, ACTION, _choose_next, "SoftButton")
-	if kind == "rune":
-		Icon.create(button, Vector2(20, 18), "runes/" + chosen)
-	else:
-		Icon.create(button, Vector2(22, 34), "towers/" + chosen, "idle_1")
-	UiKit.line(button, Vector2(46, 15), tr("%s.%s.name" % [kind, chosen]))
+	Icon.create(button, Vector2(20, 18), "runes/" + chosen)
+	UiKit.line(button, Vector2(46, 15), tr("rune.%s.name" % chosen))
 	Icon.create(button, Vector2(144, 18), "play")
 
 
 func _choose_next() -> void:
-	_tree.loadout.choose_next(_content, _choice_kind())
+	_tree.loadout.choose_next_rune(_content)
 	_sounds.play("ui_rotate")
 	_keep.call()
 	_build()

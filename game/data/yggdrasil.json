@@ -4,7 +4,7 @@
   "foundations": { "branch": "midgard", "costs": [2], "effect": "first_tower", "discount": 2 },
   "master_axeman": { "branch": "midgard", "costs": [2], "effect": "full_refund" },
   "aim": { "branch": "midgard", "costs": [2, 2], "effect": "reach", "share": 0.05 },
-  "big_clan": { "branch": "midgard", "costs": [4], "effect": "clan", "amount": 1 },
+  "big_clan": { "branch": "midgard", "costs": [4], "effect": "clan" },
   "stone_idol": { "branch": "midgard", "costs": [3], "effect": "coming" },
   "storm_totem": { "branch": "midgard", "costs": [3], "effect": "coming" },
   "harpoon": { "branch": "midgard", "costs": [3], "effect": "coming" },

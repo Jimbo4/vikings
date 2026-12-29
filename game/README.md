@@ -22,7 +22,7 @@ game/tools/web.sh --help                  # versione web, servita solo sulla ret
 |---|---|
 | `data/` | Contenuti e regole in JSON. Un file in `data/levels/` è un livello |
 | `locale/` | Testi in inglese e italiano. `strings.csv`: `tower.<id>.name`, `rune.<id>.desc`, `error.<codice>`... `vikings.csv`: battute, `viking.<id>.tap.NN` e `viking.<id>.farewell.NN`, quante se ne vogliono |
-| `src/content/` | Lettura e controllo dei dati. Errori del tipo `towers.lookout.cost: expected a value from 1 to 1000000, got -5` |
+| `src/content/` | Lettura e controllo dei dati. Errori del tipo `towers.spearman.cost: expected a value from 1 to 1000000, got -5` |
 | `src/sim/` | Simulazione, senza nodi né grafica |
 | `src/view/` | Disegno del campo, letto dallo stato della simulazione. `arrivals.gd` mostra il nemico a riva fino all'impatto, anche se la simulazione l'ha già tolto (D-034). Dimensioni e pivot degli sprite vengono dai loro JSON |
 | `src/ui/` | Barra in alto, pannelli in basso, fogli che salgono dal basso (`modal.gd`), secondo `art/STYLE.md`. `ui_kit.gd` ha tema, caratteri e piani |
@@ -40,7 +40,7 @@ godot --headless --path game --script res://tools/play.gd -- \
 ```
 
 - Una riga JSON per partita: esito, durata, vichinghi rimasti, rune, bindrune, statistiche e `state_hash`.
-- `--set=towers.lookout.cost=6` cambia un valore dei dati solo per quella esecuzione, e si può ripetere. `--set='rules.rune_target="tower"'` prova le rune sulla singola torre (D-003). `--data=CARTELLA` usa un'altra cartella di dati.
+- `--set=towers.spearman.cost=6` cambia un valore dei dati solo per quella esecuzione, e si può ripetere. `--data=CARTELLA` usa un'altra cartella di dati.
 - `--difficulty=easy|medium|hard` sceglie la difficoltà (`medium` se manca). Per provarne i valori: `--set=levels.fjord_01.difficulties.easy.gold=22`.
 - `--history` aggiunge le mosse, da ripetere con `Simulation.replay()`.
 - Codice di uscita 0 se le partite sono state giocate, 1 se opzioni, dati o bot non sono validi.
@@ -79,7 +79,7 @@ var simulation := Simulation.new(content, "fjord_01", seed, {"difficulty": "hard
 | `preview_raft(zattera, casella, rotazione)` | `error`, `cells`, `blocked` (caselle che impediscono la posa) e nuovo percorso `routes` |
 | `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
 | `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `early_bonus()`, `next_wave()`, `guardian_of(tipo)` | Informazioni per decidere |
-| `tower_count(tipo)`, `tower_limit(tipo)` | Torri possedute e massimo per tipo (`tower_type_max` in `rules.json`) |
+| `tower_count(tipo)` | Torri possedute di quel tipo |
 | `is_over()`, `is_won()`, `summary()` | Esito e statistiche |
 | `state_hash()` | Impronta dello stato, per confrontare due esecuzioni |
 | `history`, `Simulation.replay(...)` | Mosse accettate e loro ripetizione |
@@ -147,7 +147,7 @@ Per misurare torri, rune e nemici scelti a mano, senza ondate, oro o fine partit
 
 ```gdscript
 var lab := Laboratory.create(content, 1)
-Laboratory.add_tower(lab, "lookout", Vector2i(4, 6), ["kenaz", "berkano"], 1)
+Laboratory.add_tower(lab, "spearman", Vector2i(4, 6), ["kenaz", "berkano"], 1)
 Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 5.0), {"speed": 0.0, "hp": 1000.0})
 lab.step(200)
 ```

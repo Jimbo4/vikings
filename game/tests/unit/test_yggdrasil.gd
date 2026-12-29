@@ -42,11 +42,11 @@ func test_tree_is_saved_and_old_files_still_open() -> void:
 	var save: SaveGame = SaveGame.open(FILE)
 	save.progress.rubies = 10
 	save.tree.buy(content, "aim")
-	save.tree.loadout.clan = "catapult"
+	save.tree.loadout.first_rune = "isa"
 	save.keep_match(_simulation({"nodes": {"aim": 1, "nest_egg": 2}}))
 	var again: SaveGame = SaveGame.open(FILE)
 	again.tree.repair(content)
-	equal([again.tree.available(content), again.tree.loadout.clan], [8, "catapult"], "tree")
+	equal([again.tree.available(content), again.tree.loadout.first_rune], [8, "isa"], "tree")
 	equal(again.open_match(content).state.gold, 17, "the match keeps its own nodes")
 	var outer: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 	var data: Dictionary = JSON.parse_string(outer["data"])
@@ -66,10 +66,10 @@ func test_wrong_trees_are_repaired() -> void:
 	var content: Content = content_with()
 	var progress := Progress.new()
 	progress.rubies = 6
-	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"aim": 7, "harpoon": 1, "ghost": 1, "nest_egg": "x", 3: 1}, "clan": 5, "hand": [1, "menhir"]}))
+	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"aim": 7, "harpoon": 1, "ghost": 1, "nest_egg": "x", 3: 1}, "first_rune": 5, "hand": [1, "brazier"]}))
 	tree.repair(content)
 	equal(tree.loadout.nodes.keys(), ["aim"], "only what exists")
-	equal([tree.available(content), tree.loadout.clan, tree.loadout.hand.size()], [2, "", 1], "grades and choices")
+	equal([tree.available(content), tree.loadout.first_rune, tree.loadout.hand.size()], [2, "", 1], "grades and choices")
 	progress.rubies = 3
 	tree.repair(content)
 	equal(tree.available(content), 3, "worth more than the rubies earned: it starts again")
@@ -78,13 +78,13 @@ func test_wrong_trees_are_repaired() -> void:
 func test_coins_first_tower_and_refund() -> void:
 	equal(_with("nest_egg", 2).state.gold, 17, "nest egg")
 	var simulation: Simulation = _with("foundations")
-	equal(simulation.build_cost("lookout"), 3, "first tower")
-	simulation.apply({"type": "build", "tower": "lookout", "cell": [3, 3]})
-	equal(simulation.build_cost("lookout"), 6, "second tower")
+	equal(simulation.build_cost("spearman"), 3, "first tower")
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
+	equal(simulation.build_cost("spearman"), 6, "second tower")
 	simulation.apply({"type": "undo"})
-	equal([simulation.build_cost("lookout"), simulation.state.gold], [3, 15], "taken back")
+	equal([simulation.build_cost("spearman"), simulation.state.gold], [3, 15], "taken back")
 	simulation = _with("master_axeman")
-	simulation.apply({"type": "build", "tower": "lookout", "cell": [3, 3]})
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
 	equal(simulation.sell_value(simulation.state.towers[0]), 5, "everything between waves")
 	simulation.apply({"type": "start_wave"})
 	equal(simulation.sell_value(simulation.state.towers[0]), 3, "the usual share during a wave")
@@ -92,10 +92,15 @@ func test_coins_first_tower_and_refund() -> void:
 
 func test_reach_and_clan() -> void:
 	var simulation: Simulation = _simulation({"nodes": {"aim": 2, "big_clan": 1}, "clan": "catapult"})
-	simulation.apply({"type": "build", "tower": "lookout", "cell": [3, 3]})
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
 	check(is_equal_approx(simulation.state.towers[0].profile.attack_range, 2.75), "ten percent farther")
-	equal([simulation.tower_limit("catapult"), simulation.tower_limit("lookout")], [4, 3], "only the chosen type")
-	equal(_with("big_clan").tower_limit("lookout"), 4, "without a choice, the first")
+	var first: int = _simulation({}).build_cost("spearman")
+	simulation = _with("big_clan")
+	simulation.state.gold = 100
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
+	equal(simulation.build_cost("spearman"), first, "the second copy")
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [4, 2]})
+	check(simulation.build_cost("spearman") > first, "the third one")
 
 
 func test_runes_of_the_elites() -> void:
@@ -116,7 +121,7 @@ func test_runes_of_the_elites() -> void:
 	equal(wise.state.runes, [offer[1]] as Array[String], "the bag")
 	var heir: Simulation = _simulation({"nodes": {"heritage": 1}, "first_rune": "isa"})
 	equal(heir.state.runes, ["isa"] as Array[String], "the chosen rune")
-	heir.apply({"type": "build", "tower": "lookout", "cell": [3, 3]})
+	heir.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
 	equal(heir.apply({"type": "inscribe", "rune": "isa", "cell": [3, 3]}), "", "inscribed before the first wave")
 
 
@@ -127,7 +132,7 @@ func test_rafts() -> void:
 	simulation.state.rafts.assign(["trio", "single", "duo"])
 	equal(simulation.check({"type": "remove_raft", "cell": [4, 4]}), "no_raft", "no raft")
 	equal(simulation.apply({"type": "place_raft", "raft": 0, "cell": [3, 4], "rotation": 0}), "", "placed")
-	simulation.apply({"type": "build", "tower": "lookout", "cell": [3, 4]})
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 4]})
 	equal(simulation.check({"type": "remove_raft", "cell": [4, 4]}), "raft_in_use", "a tower on it")
 	simulation.apply({"type": "sell", "cell": [3, 4]})
 	var gold: int = simulation.state.gold
@@ -154,10 +159,10 @@ func test_farewell_and_restless_waters() -> void:
 
 
 func test_guardians_bring_the_chosen_hand() -> void:
-	var hand: Array = ["menhir", "eagle_peak", "brazier", "catapult"]
+	var hand: Array = ["eagle_peak", "storm_totem", "stone_idol", "catapult"]
 	var simulation: Simulation = _simulation({"hand": hand}, "fjord_01")
-	equal(simulation.guardian_of("menhir"), {"enemy": "smuggler", "wave": 2}, "the first one")
-	equal(simulation.state.hand, ["lookout"] + hand, "towers of the match")
+	equal(simulation.guardian_of("eagle_peak"), {"enemy": "smuggler", "wave": 2}, "the first one")
+	equal(simulation.state.hand, ["spearman", "archer"] + hand, "towers of the match")
 	equal(content_with().level("fjord_01", Difficulty.MEDIUM)["waves"][1]["guardian"]["unlocks"], "catapult", "the data stay as they are")
-	for wrong: Array in [["menhir"], ["menhir", "menhir", "brazier", "catapult"], ["lookout", "eagle_peak", "brazier", "catapult"], ["ghost", "eagle_peak", "brazier", "catapult"]]:
+	for wrong: Array in [["eagle_peak"], ["eagle_peak", "eagle_peak", "stone_idol", "catapult"], ["spearman", "storm_totem", "stone_idol", "catapult"], ["ghost", "storm_totem", "stone_idol", "catapult"]]:
 		equal(_simulation({"hand": wrong}, "fjord_01").guardian_of("catapult")["wave"], 2, "wrong hand %s" % [wrong])

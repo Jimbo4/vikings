@@ -169,11 +169,6 @@ func tower_count(tower_type: String) -> int:
 	return SimCommands.tower_count(state, tower_type)
 
 
-## Most towers of a type that can stand together: selling one makes room.
-func tower_limit(tower_type: String) -> int:
-	return SimCommands.tower_limit(state, tower_type)
-
-
 ## Price of the next grade, or -1 at the top grade.
 func upgrade_cost(tower: Tower) -> int:
 	if tower.grade == state.content.towers[tower.type]["grades"].size():

@@ -3,12 +3,12 @@ extends Node2D
 ## Draws towers, enemies, shots, cell states and short effects from the state of
 ## the simulation. It never changes it.
 
-const SHOT_BODIES: Dictionary = {"lookout": "arrow", "catapult": "boulder", "brazier": "ember", "sacred_oak": "leaf", "shard": "shard"}
+const SHOT_BODIES: Dictionary = {"spearman": "arrow", "archer": "arrow", "catapult": "boulder", "brazier": "ember", "sacred_oak": "leaf", "shard": "shard"}
 const LAYERS_UNDER: Array[String] = ["laguz", "kenaz", "isa", "thurisaz"]
 const LAYERS_OVER: Array[String] = ["hagalaz"]
 const LOOP: Array[String] = ["loop"]
 const IDLE: Array[String] = ["idle"]
-const STATUSES: Array[String] = ["burning", "chilled", "frozen", "wet", "bleeding"]
+const STATUSES: Array[String] = ["burning", "chilled", "frozen", "wet", "bleeding", "slowed"]
 const LOB_HEIGHT := 26.0
 const FAN_WIDTH := 9.0
 ## Shots that flutter to their target instead of flying straight.
@@ -123,7 +123,6 @@ func _draw() -> void:
 	standing.append_array(s.towers)
 	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING))
 	standing.sort_custom(func(a: RefCounted, b: RefCounted) -> bool: return a.pos.y < b.pos.y if a.pos.y != b.pos.y else a.id < b.id)
-	_draw_links()
 	for actor: RefCounted in standing:
 		if actor is Tower:
 			_draw_tower(actor)
@@ -157,22 +156,6 @@ func _draw_zone(zone: Zone) -> void:
 		draw_circle(center, 9.0, Color(Palette.FOAM, 0.4))
 		return
 	sheet.draw(self, sheet.frame_at(sheet.pick(["loop"]), clock, zone.id), center)
-
-
-## Dotted lines from each menhir to the towers that receive its runes (G-06).
-func _draw_links() -> void:
-	var sheet: SpriteSheet = SpriteSheet.find("effects/link")
-	for tower: Tower in simulation.state.towers:
-		for sender: int in tower.linked_from:
-			var from: Tower = _tower(sender)
-			if from == null or from.runes.is_empty():
-				continue
-			for i: int in range(1, 5):
-				var pos: Vector2 = layout.to_canvas(from.pos.lerp(tower.pos, i / 5.0)) + Vector2(0.0, 6.0)
-				if sheet != null:
-					sheet.draw(self, sheet.frame_at(sheet.pick(["idle"]), clock, i), pos)
-				else:
-					draw_circle(pos, 1.5, Palette.GOLD)
 
 
 func _draw_tower(tower: Tower) -> void:
@@ -261,6 +244,9 @@ func _draw_statuses(enemy: Enemy, pos: Vector2) -> void:
 		var overlay: SpriteSheet = SpriteSheet.find("effects/status_" + status)
 		if overlay != null:
 			overlay.draw(self, overlay.frame_at(overlay.pick(LOOP), clock, enemy.id), pos)
+		elif status == "slowed":
+			# Until ART draws it: a ring that closes on the enemy.
+			draw_arc(pos, 13.0 - fmod(clock * 8.0, 4.0), 0.0, TAU, 20, Palette.GOLD, 1.0)
 
 
 func _draw_health(enemy: Enemy) -> void:

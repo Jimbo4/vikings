@@ -7,7 +7,7 @@ extends RefCounted
 const TEST_LEVEL := "test"
 const LEVEL_DATA: Dictionary = {
 	"gold": 15,
-	"towers": ["lookout", "catapult", "brazier", "eagle_peak", "menhir"],
+	"towers": ["spearman", "catapult", "brazier", "eagle_peak", "archer"],
 	"map": [
 		"XXX.E.XXX", "XR.....RX", "X..RR...X", "X.XRR.R.X", "X.......X", "XR.XX.R.X",
 		"X..RX...X", "X.R....RX", "X.R.RR..X", "X....R..X", "XR.....RX", "XXR.S.RXX",

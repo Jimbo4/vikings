@@ -4,7 +4,7 @@ extends RefCounted
 ## enemies, with no waves, gold or end. Advance the match with step() as usual.
 ##
 ##     var lab := Laboratory.create(content, 1)
-##     Laboratory.add_tower(lab, "lookout", Vector2i(4, 5), ["kenaz", "berkano"])
+##     Laboratory.add_tower(lab, "spearman", Vector2i(4, 5), ["kenaz", "berkano"])
 ##     Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 3.5), {"speed": 0.0, "hp": 1000.0})
 ##     lab.step(200)
 

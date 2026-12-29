@@ -25,10 +25,6 @@ static func run(content: Content, errors: PackedStringArray) -> void:
 static func _check_towers(content: Content, errors: PackedStringArray) -> void:
 	for id: String in content.towers:
 		var tower: Dictionary = content.towers[id]
-		if tower["attack"].is_empty():
-			if tower["grades"][0]["runes_transmitted"] == 0:
-				errors.append("towers.%s: needs \"attack\" or grades with \"runes_transmitted\"" % id)
-			continue
 		for i: int in tower["grades"].size():
 			for field: String in ["damage", "range", "cooldown"]:
 				if tower["grades"][i][field] <= 0.0:
@@ -145,8 +141,8 @@ static func _check_waves(content: Content, level: Dictionary, path: String, erro
 			errors.append("%s.map: enemies of size %d cannot reach the shore" % [path, size])
 
 
-## Every tower is there from the start or comes with one guardian, except those of
-## Yggdrasil, which take the place of others.
+## A tower of the level is there from the start, comes with one guardian or can be
+## entrusted; those of Yggdrasil only take the place of others.
 static func _check_unlocks(content: Content, level: Dictionary, path: String, errors: PackedStringArray) -> void:
 	var found: Array = level["towers"].duplicate()
 	for i: int in level["waves"].size():
@@ -154,11 +150,12 @@ static func _check_unlocks(content: Content, level: Dictionary, path: String, er
 		if not guardian.is_empty():
 			_reference(content.enemies, guardian["enemy"], "%s.waves[%d].guardian" % [path, i], "enemy", errors)
 			found.append(guardian["unlocks"])
+	found.append_array(level["more_towers"])
 	for type: String in found:
 		_reference(content.towers, type, path + ".towers", "tower", errors)
 	for type: String in content.towers:
-		if found.count(type) != int(content.node_of("tower", type) == ""):
-			errors.append("%s.towers: \"%s\" must be there from the start or come with one guardian, unless a node gives it" % [path, type])
+		if found.count(type) > int(content.node_of("tower", type) == ""):
+			errors.append("%s.towers: \"%s\" can come only once, and never when a node gives it" % [path, type])
 
 
 static func _reference(table: Dictionary, id: String, path: String, kind: String, errors: PackedStringArray) -> void:

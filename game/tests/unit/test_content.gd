@@ -8,8 +8,8 @@ func test_shipped_content_is_valid() -> void:
 ## Each entry breaks one value; the message must name the place.
 func test_bad_data_gives_a_clear_message() -> void:
 	var cases: Dictionary = {
-		"towers.lookout.cost": -5,
-		"towers.lookout.attack.targets": ["space"],
+		"towers.spearman.cost": -5,
+		"towers.spearman.attack.targets": ["space"],
 		"enemies.skiff.hp": "many",
 		"enemies.skiff.size": 1.5,
 		"runes.kenaz.effect": "explode",
@@ -20,7 +20,7 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"levels.test.waves.0.groups.0.enemy": "submarine",
 		"levels.test.rafts": ["titanic"],
 		"rules.rubies.easy": {"won": 3},
-		"levels.fjord_01.towers": ["lookout", "catapult"],
+		"levels.fjord_01.towers": ["spearman", "catapult"],
 		"levels.fjord_01.waves.1.guardian.enemy": "submarine",
 		"enemies.smuggler.kin": "submarine",
 		"levels.fjord_01.difficulties.easy.gold": -3,

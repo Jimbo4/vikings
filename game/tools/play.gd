@@ -14,7 +14,7 @@ const HELP := """Usage: godot --headless --path game --script res://tools/play.g
   --seeds=A-B        Seeds to play (default 1-10).
   --data=DIR         Alternative data folder (default res://data).
   --set=PATH=JSON    Change one value of the data, repeatable. PATH is the file
-                     and the keys, for example towers.lookout.grades.0.damage=9
+                     and the keys, for example towers.spearman.grades.0.damage=9
   --out=FILE         Write the lines to a file instead of standard output.
   --history          Add the moves to each line, so the match can be replayed.
   --max-minutes=N    Give up on longer matches (default 20 minutes of play).

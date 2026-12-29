@@ -43,7 +43,7 @@ func _play(seconds: float) -> void:
 
 func test_tower_dragged_from_its_card() -> void:
 	_open()
-	var card: Vector2 = _card("towers/lookout")
+	var card: Vector2 = _card("towers/spearman")
 	_player.hold(card, _cell(ROCK) + Vector2(20, 9))
 	equal(_battle.placement.cell, ROCK, "it snaps to the closest rock")
 	check(_battle.simulation.state.towers.is_empty(), "nothing is built before the release")
@@ -81,7 +81,7 @@ func test_piece_follows_the_finger_everywhere() -> void:
 		panel.position + Vector2(100, 50), panel.position + Vector2(200, 20), panel.position - Vector2(-90, 10), _cell(ROCK), _cell(Vector2i(4, 6)),
 		_cell(Vector2i(4, 6)) + Vector2(7, 11), _cell(Vector2i(0, 4)), Vector2(3, 3), panel.position + Vector2(20, 90),
 	]
-	for card: String in ["towers/lookout", "raft_duo", "raft_square"]:
+	for card: String in ["towers/spearman", "raft_duo", "raft_square"]:
 		_player.press(_card(card), true)
 		for place: Vector2 in places:
 			_slide(place)
@@ -99,7 +99,7 @@ func test_piece_follows_the_finger_everywhere() -> void:
 func test_light_shows_where_the_piece_falls() -> void:
 	_open()
 	var finger := Vector2(0, BattleLayout.CELL)
-	_player.press(_card("towers/lookout"), true)
+	_player.press(_card("towers/spearman"), true)
 	_slide(_cell(ROCK) + finger + Vector2(9, 6))
 	equal(_battle.placement.cell, ROCK, "the closest rock")
 	check(_battle.placement.can_confirm(), "green")
@@ -111,8 +111,8 @@ func test_light_shows_where_the_piece_falls() -> void:
 	check(_battle.simulation.state.towers.is_empty() and _battle.placement == null, "nothing is built")
 	check(_battle.dragged.piece != null, "it flies back")
 	_play(0.3)
-	check(_battle.dragged.piece == null and ScreenPlayer._find_button(_battle, "towers/lookout").get_child(0).visible, "to its card")
-	_player.press(_card("towers/lookout"), true)
+	check(_battle.dragged.piece == null and ScreenPlayer._find_button(_battle, "towers/spearman").get_child(0).visible, "to its card")
+	_player.press(_card("towers/spearman"), true)
 	_slide(_cell(ROCK) + finger + Vector2(9, 6))
 	_player.press(_cell(ROCK) + finger, false)
 	equal(_battle.simulation.state.towers.size(), 1, "built")
@@ -124,26 +124,9 @@ func test_light_shows_where_the_piece_falls() -> void:
 
 func test_touch_on_a_tower_card_describes_it() -> void:
 	_open()
-	_tap_button("towers/lookout")
+	_tap_button("towers/spearman")
 	check(_battle.placement == null and _battle._panels.notice.visible, "a description")
-	check(_battle._panels.notice.text.contains(tr("tower.lookout.desc")), _battle._panels.notice.text)
-	_close()
-
-
-## D-030: the count appears with the first tower, and a full type says why.
-func test_tower_limit_is_shown_and_explained() -> void:
-	_open()
-	_battle.simulation.state.gold = 1000
-	_battle.advance(0.0)
-	var rocks: Array[Vector2i] = Placement.for_tower(_battle.simulation, "lookout").free_cells()
-	for i: int in 3:
-		_player.drag_card("towers/lookout", rocks[i])
-	check(_player.has_text("3/3"), "count")
-	_player.drag_card("towers/lookout", rocks[3])
-	equal(_battle.simulation.state.towers.size(), 3, "the fourth cannot be picked up")
-	_battle.cancel()
-	_tap_button("towers/lookout")
-	equal(_battle._panels.notice.text, tr("error.tower_limit"), "reason")
+	check(_battle._panels.notice.text.contains(tr("tower.spearman.desc")), _battle._panels.notice.text)
 	_close()
 
 
@@ -157,11 +140,11 @@ func test_undo_the_last_placement() -> void:
 	equal(_battle.simulation.state.rafts_bought, 1, "raft bought")
 	_tap_button("undo")
 	equal(_battle.simulation.state_hash(), before, "as before the raft")
-	_player.drag_card("towers/lookout", ROCK)
+	_player.drag_card("towers/spearman", ROCK)
 	_tap_button("undo")
 	equal(_battle.simulation.state.gold, 15, "gold")
 	check(_battle.simulation.state.towers.is_empty() and not _player.tap_button("undo"), "only one step")
-	_player.drag_card("towers/lookout", ROCK)
+	_player.drag_card("towers/spearman", ROCK)
 	_battle.call_wave()
 	_battle.advance(0.0)
 	check(not _player.tap_button("undo"), "too late when the wave starts")
@@ -183,7 +166,7 @@ func test_upgrade_and_sell() -> void:
 
 func test_wave_pause_and_speed() -> void:
 	_open()
-	_battle.play({"type": "build", "tower": "lookout", "cell": ROCK})
+	_battle.play({"type": "build", "tower": "spearman", "cell": ROCK})
 	_battle.call_wave()
 	_play(8.0)
 	check(_battle.simulation.state.has_enemies(), "enemies arrive")
@@ -274,7 +257,7 @@ func test_rune_dragged_onto_a_tower() -> void:
 	_open()
 	var s: SimState = _battle.simulation.state
 	s.gold = 100
-	_battle.play({"type": "build", "tower": "lookout", "cell": ROCK})
+	_battle.play({"type": "build", "tower": "spearman", "cell": ROCK})
 	s.runes.assign(["kenaz", "isa"])
 	_play(0.2)
 	_tap_button("runes/isa")
@@ -292,7 +275,7 @@ func test_full_tower_asks_which_rune_goes() -> void:
 	_open()
 	var s: SimState = _battle.simulation.state
 	s.gold = 100
-	_battle.play({"type": "build", "tower": "lookout", "cell": ROCK})
+	_battle.play({"type": "build", "tower": "spearman", "cell": ROCK})
 	_battle.play({"type": "upgrade", "cell": ROCK})
 	s.tower_at[ROCK].runes.assign(["kenaz", "isa"])
 	s.runes.assign(["berkano", "isa"])
@@ -398,6 +381,7 @@ func test_defeat_and_new_match() -> void:
 
 func test_full_match_through_the_screen() -> void:
 	_open()
+	_battle.simulation.state.gold = 100
 	var bot: Bot = load("res://tools/example_bot.gd").new()
 	bot.start(_battle.simulation)
 	_player.play_with(bot, 600.0)
@@ -448,7 +432,7 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	battle.advance(0.5)
 	check(battle.is_stopped() and not battle._panels.visible, "the title screen waits")
 	var field: Vector2 = battle.layout.to_canvas(SimGrid.center(ROCK))
-	var rock: Vector2i = Placement.for_tower(battle.simulation, "lookout").free_cells()[0]
+	var rock: Vector2i = Placement.for_tower(battle.simulation, "spearman").free_cells()[0]
 	_touch(field, field)
 	check(battle.selected == null, "the field cannot be used yet")
 	var start: Vector2 = battle.layout.panel.position + Vector2(BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT) / 2.0
@@ -459,7 +443,7 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	_touch(easy, easy)
 	battle.advance(0.0)
 	check(not battle.is_stopped() and battle._panels.visible, "the match starts")
-	var card: Vector2 = ScreenPlayer._find_button(battle, "towers/lookout").get_global_rect().get_center()
+	var card: Vector2 = ScreenPlayer._find_button(battle, "towers/spearman").get_global_rect().get_center()
 	_touch(card, battle.layout.to_canvas(SimGrid.center(rock)))
 	equal(battle.simulation.state.towers.size(), 1, "a tower built by dragging")
 	_close()

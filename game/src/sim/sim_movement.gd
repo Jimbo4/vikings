@@ -81,6 +81,8 @@ static func _freedom(s: SimState, enemy: Enemy) -> float:
 	if enemy.frozen_ticks > 0:
 		return 0.0
 	var share: float = 1.0 - enemy.chill_slow if enemy.chill_ticks > 0 else 1.0
+	if enemy.slow_ticks > 0:
+		share *= 1.0 - enemy.slow
 	var cell_index: int = SimGrid.index_at(enemy.pos)
 	if cell_index >= 0:
 		share *= 1.0 - s.zone_slow[enemy.current_layer()][cell_index]

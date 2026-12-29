@@ -5,8 +5,8 @@ extends Button
 
 ## Place of the lock from the feet of the figure.
 const LOCK := Vector2(13.0, -5.0)
-## Place of the count from the price.
-const OWNED_Y := 11.0
+## Place of the altitudes from the price.
+const LAYERS_Y := 15.0
 
 var type: String
 
@@ -72,9 +72,8 @@ func show_wave(row: Control, y: float, wave: int) -> void:
 	UiKit.title(row, Vector2(middle() + 4.0, y + 3.0), str(wave))
 
 
-## Price under the figure. `owned`, below it,
-## counts the towers against their limit.
-func show_price(row: Control, y: float, cost: int, owned: String) -> void:
+## Price under the figure and, below it, the altitudes that the tower reaches.
+func show_price(row: Control, y: float, cost: int, layers: Array) -> void:
 	UiKit.clear(row)
 	UiKit.title(row, Vector2(middle(), y), str(cost), UiKit.CENTER)
-	UiKit.title(row, Vector2(middle(), y + OWNED_Y), owned, UiKit.CENTER).modulate = Palette.STONE_LIGHT
+	LayerMarks.create(row, Vector2(middle(), y + LAYERS_Y), layers)

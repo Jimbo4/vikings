@@ -55,6 +55,9 @@ var wet_ticks: int
 var bleed_ticks: int
 var bleed_dps: float
 var bleed_profile: ShotProfile
+## The stare of an idol.
+var slow_ticks: int
+var slow: float
 var surfaced_ticks: int
 ## Tiles still to drift back, ticks before another push and pushes received.
 var push_left: float
@@ -81,6 +84,8 @@ func has_status(status: String) -> bool:
 			return wet_ticks > 0
 		"bleeding":
 			return bleed_ticks > 0
+		"slowed":
+			return slow_ticks > 0
 	return false
 
 
@@ -100,11 +105,14 @@ func clear_status(status: String) -> void:
 		"bleeding":
 			bleed_ticks = 0
 			bleed_dps = 0.0
+		"slowed":
+			slow_ticks = 0
+			slow = 0.0
 
 
 func statuses() -> PackedStringArray:
 	var active: PackedStringArray = []
-	for status: String in ["burning", "chilled", "frozen", "wet", "bleeding"]:
+	for status: String in ["burning", "chilled", "frozen", "wet", "bleeding", "slowed"]:
 		if has_status(status):
 			active.append(status)
 	return active

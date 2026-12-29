@@ -68,7 +68,7 @@ static func read_raw(dir: String, read_errors: PackedStringArray) -> Dictionary:
 	return raw
 
 
-## Replaces a value of the raw data, with a path like "towers.lookout.grades.0.damage".
+## Replaces a value of the raw data, with a path like "towers.spearman.grades.0.damage".
 ## Returns false when the path does not exist.
 static func set_raw(raw: Dictionary, path: String, value: Variant) -> bool:
 	var keys: PackedStringArray = path.split(".")

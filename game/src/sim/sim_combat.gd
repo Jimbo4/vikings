@@ -15,15 +15,14 @@ const ALL_LAYERS := Enemy.LAYER_FLOATING | Enemy.LAYER_SUBMERGED | Enemy.LAYER_F
 
 static func step(s: SimState) -> void:
 	for tower: Tower in s.towers:
-		if tower.profile != null:
-			_step_tower(s, tower)
+		_step_tower(s, tower)
 	# Shots created while landing start moving on the next tick.
 	for shot: Projectile in s.projectiles.duplicate():
 		if shot.ticks_left > 0:
 			_step_projectile(s, shot)
 	s.projectiles = s.projectiles.filter(func(shot: Projectile) -> bool: return shot.ticks_left > 0)
 	for tower: Tower in s.towers:
-		if tower.profile != null and tower.profile.swoop:
+		if tower.profile.swoop:
 			SimEagles.step(s, tower)
 
 
@@ -163,6 +162,8 @@ static func _land(s: SimState, shot: Projectile) -> void:
 		"projectile": shot.id, "kind": shot.kind, "generation": shot.generation, "pos": shot.pos, "hits": struck.size(),
 		"stopped": SimEffects.is_stopped(s, struck, shot.damage, shot.chain),
 	})
+	if profile.bolt and shot.generation == 1 and not struck.is_empty():
+		s.emit("lightning", {"from": shot.origin, "to": struck[0].pos, "enemy": struck[0].id, "generation": 1})
 	# Lightning goes first, so it can still use the statuses that the hit consumes.
 	if profile.chain_jumps > 0 and not struck.is_empty():
 		_lightning(s, struck[0], shot, profile)

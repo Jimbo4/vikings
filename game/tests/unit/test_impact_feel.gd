@@ -6,7 +6,7 @@ func test_never_more_than_three_flashes_per_second() -> void:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
 	for x: int in range(1, 8):
 		Laboratory.add_tower(lab, "catapult", Vector2i(x, 6), ["isa", "thurisaz", "hagalaz"], 3)
-		Laboratory.add_tower(lab, "lookout", Vector2i(x, 7), ["isa", "thurisaz", "berkano"], 3)
+		Laboratory.add_tower(lab, "spearman", Vector2i(x, 7), ["isa", "thurisaz", "berkano"], 3)
 	for i: int in 60:
 		@warning_ignore("integer_division")
 		Laboratory.add_enemy(lab, "shield_ship", Vector2(1.0 + 0.7 * (i % 10), 3.0 + 0.3 * (i / 10)), {"speed": 0.0, "hp": 200.0 + 60.0 * i})

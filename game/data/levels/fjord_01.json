@@ -1,6 +1,6 @@
 {
   "gold": 15,
-  "towers": ["lookout"],
+  "towers": ["spearman", "archer"],
   "map": [
     "XXXX.E.XXXX",
     "XX.......XX",
@@ -50,7 +50,7 @@
         { "enemy": "skiff", "count": 3, "interval": 2.0 },
         { "enemy": "shield_ship", "count": 1, "interval": 1, "delay": 3 }
       ],
-      "guardian": { "enemy": "flagship", "unlocks": "brazier" }
+      "guardian": { "enemy": "flagship", "unlocks": "stone_idol" }
     },
     {
       "bonus": 3,
@@ -68,7 +68,7 @@
         { "enemy": "skiff", "count": 3, "interval": 1.8, "delay": 3 },
         { "enemy": "hel_raven", "count": 1, "interval": 1, "delay": 8 }
       ],
-      "guardian": { "enemy": "raven_chief", "unlocks": "eagle_peak" }
+      "guardian": { "enemy": "raven_chief", "unlocks": "storm_totem" }
     },
     {
       "bonus": 4,
@@ -86,7 +86,7 @@
         { "enemy": "shield_ship", "count": 3, "interval": 3.5 },
         { "enemy": "hel_raven", "count": 5, "interval": 0.9, "delay": 6 }
       ],
-      "guardian": { "enemy": "elder_drake", "unlocks": "menhir" }
+      "guardian": { "enemy": "elder_drake", "unlocks": "eagle_peak" }
     },
     {
       "bonus": 5,
@@ -134,7 +134,7 @@
             { "enemy": "shield_ship", "count": 2, "interval": 3.0, "delay": 2 },
             { "enemy": "hel_raven", "count": 3, "interval": 1.0, "delay": 7 }
           ],
-          "guardian": { "enemy": "raven_chief", "unlocks": "eagle_peak" }
+          "guardian": { "enemy": "raven_chief", "unlocks": "storm_totem" }
         },
         {
           "bonus": 4,
@@ -152,7 +152,7 @@
             { "enemy": "shield_ship", "count": 3, "interval": 3.0, "delay": 2 },
             { "enemy": "skiff", "count": 4, "interval": 1.4, "delay": 8 }
           ],
-          "guardian": { "enemy": "elder_drake", "unlocks": "menhir" }
+          "guardian": { "enemy": "elder_drake", "unlocks": "eagle_peak" }
         },
         {
           "bonus": 5,

@@ -82,6 +82,8 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 			s.record_events and is_stopped(s, [enemy], amount, chain))
 	if profile.bleed_ratio > 0.0 and generation == 1:
 		wound(s, enemy, profile, amount)
+	if profile.slow > 0.0 and generation == 1:
+		slow_down(s, enemy, profile)
 	if profile.heavy and generation == 1:
 		apply_element(s, enemy, "heavy", profile, amount, chain, generation)
 	if profile.burn_dps > 0.0:
@@ -160,6 +162,15 @@ static func wound(s: SimState, enemy: Enemy, profile: ShotProfile, amount: float
 	enemy.bleed_profile = profile
 
 
+static func slow_down(s: SimState, enemy: Enemy, profile: ShotProfile) -> void:
+	if not enemy.alive:
+		return
+	if enemy.slow_ticks == 0:
+		s.emit("status_applied", {"enemy": enemy.id, "status": "slowed"})
+	enemy.slow_ticks = maxi(enemy.slow_ticks, profile.slow_ticks)
+	enemy.slow = maxf(enemy.slow, profile.slow)
+
+
 static func soak(s: SimState, enemy: Enemy) -> void:
 	if enemy.wet_ticks == 0:
 		s.emit("status_applied", {"enemy": enemy.id, "status": "wet"})
@@ -212,6 +223,10 @@ static func _step_statuses(s: SimState, enemy: Enemy) -> void:
 		enemy.freeze_immunity -= 1
 	if enemy.wet_ticks > 0:
 		enemy.wet_ticks -= 1
+	if enemy.slow_ticks > 0:
+		enemy.slow_ticks -= 1
+		if enemy.slow_ticks == 0:
+			enemy.clear_status("slowed")
 	if enemy.chill_ticks > 0:
 		enemy.chill_ticks -= 1
 		if enemy.chill_ticks == 0:

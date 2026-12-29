@@ -57,8 +57,8 @@ func _init(content: Content, tree: WorldTree, sounds: SoundPlayer, level: Dictio
 		if not guardian.is_empty():
 			_guardians.append({"enemy": guardian["enemy"], "wave": i + 1})
 	_towers = tree.loadout.guardian_towers(content, level)
-	for type: String in tree.loadout.owned(content, "tower"):
-		if not _towers.has(type) and not _first.has(type):
+	for type: String in tree.loadout.arsenal(content, level):
+		if not _towers.has(type):
 			_towers.append(type)
 	_shown = _towers[_guardians.size()]
 	_sea.shore_rows = 20

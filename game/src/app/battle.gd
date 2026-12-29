@@ -346,8 +346,6 @@ func touch_card(piece: Placement) -> void:
 			"guardian": tr("enemy.%s.name" % guardian["enemy"]), "tower": tr("tower.%s.name" % piece.tower_type), "wave": guardian["wave"],
 		}))
 		sounds.play("ui_tap")
-	elif piece.refusal() == "tower_limit":
-		_refuse("tower_limit")
 	else:
 		notify("%s: %s" % [tr("tower.%s.name" % piece.tower_type), tr("tower.%s.desc" % piece.tower_type)])
 		sounds.play("ui_tap")

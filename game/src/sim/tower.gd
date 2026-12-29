@@ -16,13 +16,7 @@ var invested: int
 var cooldown: int
 ## Out of action after the blast of a fire ship.
 var disabled_ticks: int
-## What a shot does, runes included. Null for towers that do not attack.
+## What a shot does, runes included.
 var profile: ShotProfile
-## Ids of the towers whose runes reach this one.
-var linked_from: Array[int] = []
-## Runes received from a menhir, and those among them that have no effect because
-## enough copies are already there.
-var received_runes: Array[String] = []
-var ignored_runes: Array[String] = []
 ## Only for towers with the "swoop" delivery.
 var eagles: Array[Eagle] = []

@@ -43,18 +43,10 @@ func _reach(type: String, grade: int) -> float:
 ## Dots around what the tower can reach.
 func _draw_range(pos: Vector2, reach: float, colour: Color) -> void:
 	var center: Vector2 = layout.to_canvas(pos)
-	if reach > 0.0:
-		var radius: float = reach * BattleLayout.CELL
-		var count: int = roundi(TAU * radius / DOT_STEP)
-		for i: int in count:
-			_draw_dot(center + Vector2.from_angle(TAU * i / count) * radius, colour)
-		return
-	# A menhir reaches the eight cells around.
-	var half: float = BattleLayout.CELL * 1.5
-	for i: int in roundi(2.0 * half / DOT_STEP):
-		var along: float = i * DOT_STEP - half
-		for dot: Vector2 in [Vector2(along, -half), Vector2(half, along), Vector2(-along, half), Vector2(-half, -along)]:
-			_draw_dot(center + dot, colour)
+	var radius: float = reach * BattleLayout.CELL
+	var count: int = roundi(TAU * radius / DOT_STEP)
+	for i: int in count:
+		_draw_dot(center + Vector2.from_angle(TAU * i / count) * radius, colour)
 
 
 func _draw_dot(pos: Vector2, colour: Color) -> void:

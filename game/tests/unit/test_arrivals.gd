@@ -98,7 +98,7 @@ func test_news_wait_for_the_explosion() -> void:
 
 
 func test_armour_stops_light_hits() -> void:
-	for case: Array in [["lookout", "shield_ship", true], ["lookout", "skiff", false], ["catapult", "shield_ship", false]]:
+	for case: Array in [["spearman", "shield_ship", true], ["spearman", "skiff", false], ["catapult", "shield_ship", false]]:
 		var lab: Simulation = Laboratory.create(content_with(), 1)
 		Laboratory.add_tower(lab, case[0], Vector2i(4, 6), [], 1)
 		Laboratory.add_enemy(lab, case[1], Vector2(4.5, 5.0), {"speed": 0.0, "hp": 1000.0})

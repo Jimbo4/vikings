@@ -82,8 +82,6 @@ func refusal() -> String:
 		return "enemies_on_field"
 	if not is_raft() and not simulation.state.unlocked.has(tower_type):
 		return "tower_locked"
-	if not is_raft() and simulation.tower_count(tower_type) >= simulation.tower_limit(tower_type):
-		return "tower_limit"
 	return "" if simulation.state.gold >= cost() else "not_enough_gold"
 
 

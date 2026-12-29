@@ -3,6 +3,9 @@ extends RefCounted
 ## Everything a shot does, computed from tower, grade, runes and bindrunes.
 ## Rebuilt only when one of those changes, then shared by all the shots.
 
+## Tiles per tick that cross any map.
+const INSTANT := 100.0
+
 var tower: String
 var targets: int
 ## The shot always reaches its target, instead of landing where it was.
@@ -12,6 +15,12 @@ var swoop: bool
 var orbit: float
 ## A ring around the tower that strikes everybody in range at once.
 var wave: bool
+## A stare or a bolt: it strikes at once.
+var gaze: bool
+var bolt: bool
+## Share of the speed that the stare takes away, and for how long.
+var slow: float
+var slow_ticks: int
 ## Layer to attack first, 0 for none.
 var prefers: int
 var speed: float
@@ -42,7 +51,7 @@ var volley: int = 1
 var volley_factor: float = 1.0
 var volley_spread: float
 
-## Rune id -> copies that count, own and received runes together.
+## Rune id -> copies that count.
 var runes: Dictionary = {}
 ## Active bindrune ids.
 var bindrunes: Array[String] = []
@@ -53,17 +62,19 @@ var specials: Dictionary = {}
 static func build(content: Content, type: String, grade: int, rune_list: Array[String], reach: float = 1.0) -> ShotProfile:
 	var tower_data: Dictionary = content.towers[type]
 	var attack: Dictionary = tower_data["attack"]
-	if attack.is_empty():
-		return null
 	var stats: Dictionary = tower_data["grades"][grade - 1]
 	var profile := ShotProfile.new()
 	profile.tower = type
 	profile.targets = layer_mask(attack["targets"])
 	profile.swoop = attack["delivery"] == "swoop"
-	profile.guided = profile.swoop or attack["delivery"] == "guided"
+	profile.guided = profile.swoop or attack["delivery"] in ["guided", "gaze", "bolt"]
+	profile.gaze = attack["delivery"] == "gaze"
+	profile.bolt = attack["delivery"] == "bolt"
 	profile.orbit = attack["orbit"]
 	profile.prefers = Enemy.LAYER_BITS.get(attack["prefers"], 0)
 	profile.speed = attack["speed"] / SimState.TICK_RATE
+	if profile.gaze or profile.bolt:
+		profile.speed = INSTANT
 	profile.flight_ticks = SimState.ticks(attack["flight_time"])
 	profile.damage = stats["damage"]
 	profile.attack_range = stats["range"] * reach
@@ -74,6 +85,12 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 		profile.area = profile.attack_range
 	profile.push = stats["push"]
 	profile.heavy = attack["heavy"]
+	profile.slow = stats["slow"]
+	profile.slow_ticks = SimState.ticks(attack["slow_duration"])
+	if stats["jumps"] > 0:
+		profile.chain_jumps = stats["jumps"]
+		profile.chain_factor = attack["jump_factor"]
+		profile.chain_range = attack["jump_range"]
 	if stats["burn_dps"] > 0.0:
 		profile.burn_dps = stats["burn_dps"]
 		profile.burn_ticks = SimState.ticks(attack["burn_duration"])

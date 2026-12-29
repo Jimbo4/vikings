@@ -15,12 +15,12 @@ func test_build_upgrade_sell() -> void:
 	var simulation: Simulation = _simulation()
 	var cell := Vector2i(2, 1) + Vector2i(1, 1)
 	var gold: int = simulation.state.gold
-	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cell}), "", "build")
+	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": cell}), "", "build")
 	equal(simulation.state.gold, gold - 5, "gold after building")
-	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cell}), "occupied", "same cell")
-	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": Vector2i(4, 1)}), "not_buildable", "on water")
-	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": Vector2i(0, 0)}), "not_buildable", "on a cliff")
-	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": Vector2i(9, 0)}), "outside_grid", "outside")
+	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": cell}), "occupied", "same cell")
+	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": Vector2i(4, 1)}), "not_buildable", "on water")
+	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": Vector2i(0, 0)}), "not_buildable", "on a cliff")
+	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": Vector2i(9, 0)}), "outside_grid", "outside")
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "", "first upgrade")
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "not_enough_gold", "second upgrade")
 	simulation.state.gold = 100
@@ -35,22 +35,10 @@ func test_each_copy_costs_a_quarter_more() -> void:
 	var simulation: Simulation = _rich()
 	var costs: Array[int] = []
 	for cell: Vector2i in [Vector2i(1, 1), Vector2i(7, 1), Vector2i(3, 2)]:
-		costs.append(simulation.build_cost("lookout"))
-		simulation.apply({"type": "build", "tower": "lookout", "cell": cell})
+		costs.append(simulation.build_cost("spearman"))
+		simulation.apply({"type": "build", "tower": "spearman", "cell": cell})
 	equal(costs, [5, 6, 8] as Array[int], "costs")
 	equal(simulation.build_cost("catapult"), 8, "another type")
-
-
-## D-030: the limit is a value of the data, and selling makes room.
-func test_towers_of_a_type_have_a_limit() -> void:
-	var simulation: Simulation = _rich({"rules.tower_type_max": 2})
-	var cells: Array[Vector2i] = [Vector2i(1, 1), Vector2i(7, 1), Vector2i(3, 2)]
-	for cell: Vector2i in cells.slice(0, 2):
-		equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cell}), "", "below the limit")
-	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cells[2]}), "tower_limit", "above the limit")
-	equal(simulation.check({"type": "build", "tower": "catapult", "cell": cells[2]}), "", "other types have their own")
-	simulation.apply({"type": "sell", "cell": cells[0]})
-	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cells[2]}), "", "after selling one")
 
 
 func test_trading_towers_never_earns_gold() -> void:
@@ -58,7 +46,7 @@ func test_trading_towers_never_earns_gold() -> void:
 	var gold: int = simulation.state.gold
 	for i: int in 20:
 		for cell: Vector2i in [Vector2i(1, 1), Vector2i(7, 1)]:
-			simulation.apply({"type": "build", "tower": "lookout", "cell": cell})
+			simulation.apply({"type": "build", "tower": "spearman", "cell": cell})
 			simulation.apply({"type": "upgrade", "cell": cell})
 		for cell: Vector2i in [Vector2i(1, 1), Vector2i(7, 1)]:
 			simulation.apply({"type": "sell", "cell": cell})
@@ -70,8 +58,8 @@ func test_malformed_commands_are_refused() -> void:
 	var simulation: Simulation = _simulation()
 	var before: int = simulation.state_hash()
 	for command: Dictionary in [
-		{}, {"type": 3}, {"type": "win"}, {"type": "build"}, {"type": "build", "tower": "lookout", "cell": "a1"},
-		{"type": "build", "tower": "lookout", "cell": [1]}, {"type": "build", "tower": "lookout", "cell": [1.5, 2]},
+		{}, {"type": 3}, {"type": "win"}, {"type": "build"}, {"type": "build", "tower": "spearman", "cell": "a1"},
+		{"type": "build", "tower": "spearman", "cell": [1]}, {"type": "build", "tower": "spearman", "cell": [1.5, 2]},
 		{"type": "build", "tower": "castle", "cell": [3, 2]}, {"type": "choose_rune", "choice": 0},
 		{"type": "place_raft", "raft": 99, "cell": [4, 4], "rotation": 0}, {"type": "place_raft", "raft": -1, "cell": [4, 4], "rotation": 0},
 		{"type": "place_raft", "raft": 0, "cell": [4, 0], "rotation": 0}, {"type": "inscribe", "rune": "kenaz", "cell": [3, 2]},
@@ -187,7 +175,7 @@ func test_recording_events_does_not_change_the_match() -> void:
 	var hashes: Array[int] = []
 	for record: bool in [true, false]:
 		var simulation := Simulation.new(content, TEST_LEVEL, 9, {"record_events": record})
-		simulation.apply({"type": "build", "tower": "lookout", "cell": [3, 2]})
+		simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 2]})
 		simulation.apply({"type": "start_wave"})
 		simulation.step(400)
 		equal(simulation.take_events().is_empty(), not record, "events")

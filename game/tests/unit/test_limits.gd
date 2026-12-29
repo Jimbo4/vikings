@@ -11,8 +11,8 @@ const COMBINATIONS: Array[Array] = [
 func _crowd(runes: Array, hp: float) -> Simulation:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
 	for x: int in range(1, 8):
-		for type: String in ["lookout", "catapult"]:
-			Laboratory.add_tower(lab, type, Vector2i(x, 5 if type == "lookout" else 6), runes, 3)
+		for type: String in ["spearman", "catapult"]:
+			Laboratory.add_tower(lab, type, Vector2i(x, 5 if type == "spearman" else 6), runes, 3)
 	for i: int in 80:
 		@warning_ignore("integer_division")
 		Laboratory.add_enemy(lab, "skiff", Vector2(1.0 + 0.7 * (i % 10), 2.6 + 0.25 * (i / 10)), {"speed": 0.0, "hp": hp, "freeze_threshold": 2})
@@ -53,7 +53,7 @@ func test_an_enemy_is_struck_once_per_generation_and_effect() -> void:
 ## D-020: whoever gets the jump of Thurisaz also gets the shard of Hagalaz.
 func test_jumps_and_shards_do_not_compete() -> void:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
-	Laboratory.add_tower(lab, "lookout", Vector2i(4, 6), ["thurisaz", "hagalaz"])
+	Laboratory.add_tower(lab, "spearman", Vector2i(4, 6), ["thurisaz", "hagalaz"])
 	Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 5.0), {"speed": 0.0, "hp": 1000.0})
 	var other: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(5.2, 5.0), {"speed": 0.0, "hp": 1000.0})
 	while lab.state.projectiles.is_empty():

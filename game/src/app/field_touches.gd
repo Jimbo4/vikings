@@ -100,19 +100,9 @@ func _press(pos: Vector2) -> void:
 	_battle.cancel()
 	if _battle.simulation.state.tower_at.has(cell):
 		_battle.selected = _battle.simulation.state.tower_at[cell]
-		_tell_received_runes()
 		_battle.sounds.play("ui_open")
 	elif _battle.simulation.check({"type": "remove_raft", "cell": cell}) == "":
 		_battle.selected_raft = cell
 		_battle.sounds.play("ui_open")
 	elif was_open:
 		_battle.sounds.play("ui_close")
-
-
-## Runes that come from a menhir are not in the slots of the panel.
-func _tell_received_runes() -> void:
-	var names: Array = _battle.selected.received_runes.map(func(rune: String) -> String: return tr("rune.%s.name" % rune))
-	if not _battle.selected.ignored_runes.is_empty():
-		_battle.notify(tr("ui.ignored_rune").format({"rune": tr("rune.%s.name" % _battle.selected.ignored_runes[0])}))
-	elif not names.is_empty():
-		_battle.notify(tr("ui.received_runes").format({"runes": ", ".join(names)}))

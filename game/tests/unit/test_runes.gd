@@ -36,15 +36,15 @@ func _row() -> Array:
 
 func test_each_rune_does_what_it_says() -> void:
 	var content: Content = content_with()
-	var kenaz: Dictionary = _measure(content, "lookout", ["kenaz"], [AHEAD])
+	var kenaz: Dictionary = _measure(content, "spearman", ["kenaz"], [AHEAD])
 	check(count_events(kenaz["events"], "status_applied", {"status": "burning"}) > 0, "kenaz does not burn")
-	var isa: Dictionary = _measure(content, "lookout", ["isa"], [AHEAD])
+	var isa: Dictionary = _measure(content, "spearman", ["isa"], [AHEAD])
 	check(count_events(isa["events"], "status_applied", {"status": "frozen"}) > 0, "isa does not freeze")
-	var thurisaz: Dictionary = _measure(content, "lookout", ["thurisaz"], _group())
+	var thurisaz: Dictionary = _measure(content, "spearman", ["thurisaz"], _group())
 	check(count_events(thurisaz["events"], "lightning") > 0, "thurisaz does not jump")
-	var hagalaz: Dictionary = _measure(content, "lookout", ["hagalaz"], _group())
+	var hagalaz: Dictionary = _measure(content, "spearman", ["hagalaz"], _group())
 	check(count_events(hagalaz["events"], "impact", {"kind": "shard"}) > 0, "hagalaz does not split")
-	var berkano: Dictionary = _measure(content, "lookout", ["berkano"], [AHEAD])
+	var berkano: Dictionary = _measure(content, "spearman", ["berkano"], [AHEAD])
 	equal(count_events(berkano["events"], "impact"), 3 * count_events(berkano["events"], "shot_fired"), "berkano shots")
 
 
@@ -61,7 +61,7 @@ func _sailed(content: Content, tower: String, runes: Array) -> float:
 func test_pairs_add_up() -> void:
 	var content: Content = content_with()
 	var scenes: Array[Array] = [[AHEAD], _group(), _row()]
-	for tower: String in ["lookout", "catapult", "brazier", "eagle_peak"]:
+	for tower: String in ["spearman", "catapult", "brazier", "eagle_peak"]:
 		var single: Dictionary = {}
 		for rune: String in content.runes:
 			single[rune] = scenes.map(func(scene: Array) -> Dictionary: return _measure(content, tower, [rune], scene))
@@ -89,7 +89,7 @@ func test_pairs_add_up() -> void:
 
 func test_order_does_not_matter() -> void:
 	var content: Content = content_with()
-	for tower: String in ["lookout", "catapult"]:
+	for tower: String in ["spearman", "catapult"]:
 		var first: Dictionary = _measure(content, tower, ["kenaz", "isa", "hagalaz"], _group(), 10)
 		var second: Dictionary = _measure(content, tower, ["hagalaz", "kenaz", "isa"], _group(), 10)
 		equal(first["damage"], second["damage"], tower)
@@ -114,19 +114,19 @@ func test_bindrunes_add_their_touch() -> void:
 	var plain: Dictionary = _measure(content, "catapult", ["kenaz"], [AHEAD], 5)
 	var fan: Dictionary = _measure(content, "catapult", ["kenaz", "berkano"], [AHEAD], 5)
 	check(fan["state"].zones.size() > plain["state"].zones.size() + 2, "muspell_fan: no large patch")
-	var rain: Dictionary = _measure(content, "lookout", ["kenaz", "hagalaz"], [AHEAD])
+	var rain: Dictionary = _measure(content, "spearman", ["kenaz", "hagalaz"], [AHEAD])
 	var drops: Dictionary = {}
 	for event: Dictionary in rain["events"]:
 		if event["type"] == "zone_added":
 			drops[event["cell"]] = true
 	check(drops.size() > 2, "surtr_rain: shards leave no flames")
-	var steam: Dictionary = _measure(content, "lookout", ["kenaz", "isa"], [AHEAD])
+	var steam: Dictionary = _measure(content, "spearman", ["kenaz", "isa"], [AHEAD])
 	check(steam["state"].stats.damage_by_source.get("boiling_steam", 0.0) > 0.0, "loyly: no boiling steam")
 
 
 func test_skadi_bursts_frozen_enemies() -> void:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
-	Laboratory.add_tower(lab, "lookout", TOWER_CELL, ["isa", "hagalaz"])
+	Laboratory.add_tower(lab, "spearman", TOWER_CELL, ["isa", "hagalaz"])
 	Laboratory.add_enemy(lab, "skiff", AHEAD, {"speed": 0.0, "hp": 18.0, "freeze_threshold": 1})
 	Laboratory.add_enemy(lab, "skiff", AHEAD + Vector2(1.0, 0.0), {"speed": 0.0, "hp": 45.0, "freeze_threshold": 1})
 	lab.step(400)
@@ -136,7 +136,7 @@ func test_skadi_bursts_frozen_enemies() -> void:
 func test_aurora_jumps_farther_between_frozen_enemies() -> void:
 	for runes: Array in [["thurisaz"], ["thurisaz", "isa"]]:
 		var lab: Simulation = Laboratory.create(content_with(), 1)
-		Laboratory.add_tower(lab, "lookout", TOWER_CELL, runes)
+		Laboratory.add_tower(lab, "spearman", TOWER_CELL, runes)
 		var far: Enemy = Laboratory.add_enemy(lab, "skiff", AHEAD + Vector2(3.0, -1.5), STILL)
 		Laboratory.add_enemy(lab, "skiff", AHEAD, STILL)
 		for i: int in 200:
@@ -160,7 +160,7 @@ func test_bindrune_is_discovered_once() -> void:
 
 ## A tower of the last grade, with its three slots.
 func _build_top(simulation: Simulation, cell: Vector2i) -> void:
-	simulation.apply({"type": "build", "tower": "lookout", "cell": cell})
+	simulation.apply({"type": "build", "tower": "spearman", "cell": cell})
 	for grade: int in 2:
 		simulation.apply({"type": "upgrade", "cell": cell})
 
@@ -183,37 +183,13 @@ func test_third_copy_and_replacement() -> void:
 	equal(simulation.state.runes, [] as Array[String], "the old rune is lost")
 
 
-## G-06: one rune for each grade, to the 8 cells around, without adding up.
-func test_menhir_sends_one_rune_per_grade() -> void:
-	var lab: Simulation = Laboratory.create(content_with(), 1)
-	var near: Tower = Laboratory.add_tower(lab, "lookout", Vector2i(4, 4), ["isa", "isa"])
-	var far: Tower = Laboratory.add_tower(lab, "lookout", Vector2i(4, 6))
-	var menhir: Tower = Laboratory.add_tower(lab, "menhir", Vector2i(3, 3), ["kenaz", "berkano", "isa"])
-	var expected: Array = [["kenaz"], ["kenaz", "berkano"], ["kenaz", "berkano", "isa"]]
-	for grade: int in [1, 2, 3]:
-		menhir.grade = grade
-		SimCommands.refresh_profiles(lab.state)
-		equal(near.received_runes, Array(expected[grade - 1], TYPE_STRING, "", null), "grade %d" % grade)
-	equal(near.ignored_runes, ["isa"] as Array[String], "third copy from the menhir")
-	equal(near.profile.runes, {"isa": 2, "kenaz": 1, "berkano": 1}, "runes in effect")
-	check(near.profile.bindrunes.has("muspell_fan") and near.profile.bindrunes.has("loyly"), "bindrunes with received runes")
-	equal(far.received_runes, [] as Array[String], "two cells away")
-	Laboratory.add_tower(lab, "menhir", Vector2i(5, 5), ["thurisaz"])
-	equal(near.received_runes.size(), 3, "two menhirs do not add up")
-	equal(near.linked_from.size(), 2, "links")
-	lab.apply({"type": "sell", "cell": [3, 3]})
-	equal(near.received_runes, ["thurisaz"] as Array[String], "after selling the first menhir")
-	lab.apply({"type": "sell", "cell": [5, 5]})
-	equal(near.profile.runes, {"isa": 2}, "after selling both")
-
-
 ## D-038: two equal towers with different runes, one slot for each grade.
 func test_runes_on_single_towers() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	simulation.state.gold = 1000
 	simulation.state.runes.assign(["kenaz", "isa", "berkano"])
-	simulation.apply({"type": "build", "tower": "lookout", "cell": [3, 2]})
-	simulation.apply({"type": "build", "tower": "lookout", "cell": [1, 1]})
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 2]})
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
 	equal(simulation.apply({"type": "inscribe", "rune": "kenaz", "cell": [4, 4]}), "no_tower", "on the water")
 	equal(simulation.apply({"type": "inscribe", "rune": "kenaz", "cell": [3, 2]}), "", "first tower")
 	equal(simulation.apply({"type": "inscribe", "rune": "isa", "cell": [1, 1]}), "", "second tower")

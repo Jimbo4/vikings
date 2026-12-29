@@ -1,6 +1,6 @@
 extends TestCase
 
-const PROFILE_TOWER := "lookout"
+const PROFILE_TOWER := "spearman"
 ## A channel with four bends.
 const WINDING: Array[String] = [
 	"XXXXEXXXX", "XXXX.XXXX", "X.......X", "X.XXXXXXX", "X.XXXXXXX", "X.......X",
@@ -124,7 +124,7 @@ func test_lightning_and_shards_love_serpents() -> void:
 	var damage: Array[float] = []
 	for runes: Array in [[], ["thurisaz"], ["hagalaz"]]:
 		var lab: Simulation = _lab()
-		Laboratory.add_tower(lab, "lookout", Vector2i(5, 5), runes)
+		Laboratory.add_tower(lab, "spearman", Vector2i(5, 5), runes)
 		_serpent(lab, Vector2(4.5, 6.5), {"speed": 0.0, "hp": 1.0e6})
 		lab.step(400)
 		var total: float = 0.0

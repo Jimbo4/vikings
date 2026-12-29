@@ -85,14 +85,11 @@ func refresh() -> void:
 		var cost: int = simulation.build_cost(type)
 		if _is_locked(i):
 			continue
-		var count: int = simulation.tower_count(type)
-		var limit: int = simulation.tower_limit(type)
-		var owned: String = "%d/%d" % [count, limit] if count > 0 else ""
-		var shown: Array = [cost, owned]
+		var shown: Array = [cost]
 		if _shown[i] != shown:
 			_shown[i] = shown
-			_towers[i].show_price(_prices[i], PRICE_Y, cost, owned)
-		UiKit.dim(_towers[i], count >= limit or s.gold < cost)
+			_towers[i].show_price(_prices[i], PRICE_Y, cost, s.content.towers[type]["attack"]["targets"])
+		UiKit.dim(_towers[i], s.gold < cost)
 		_towers[i].show_figure(not _battle.dragged.is_from_card(type, -1))
 	_refresh_wave()
 

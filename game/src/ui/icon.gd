@@ -1,7 +1,7 @@
 class_name Icon
 extends Control
 ## A sprite of the interface, never scaled (art/STYLE.md). Names are sprite paths
-## ("towers/lookout") or symbols of the "ui" folder ("coin").
+## ("towers/spearman") or symbols of the "ui" folder ("coin").
 
 var symbol: String:
 	set(value):

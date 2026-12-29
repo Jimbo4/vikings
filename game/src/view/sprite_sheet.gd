@@ -21,10 +21,13 @@ var _regions: Array[Rect2] = []
 var _visible: Dictionary[int, Rect2] = {}
 
 
-## For example find("towers/lookout"). Null when ART has not delivered it yet.
+## For example find("towers/spearman"). Null when ART has not delivered it yet.
 static func find(path: String) -> SpriteSheet:
 	if not _cache.has(path):
 		_cache[path] = _load(path)
+		var other: String = StandIns.path_for(path, StandIns.SPRITES)
+		if _cache[path] == null and other != "":
+			_cache[path] = _load(other)
 	return _cache[path]
 
 

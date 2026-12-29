@@ -2,7 +2,7 @@ extends TestCase
 ## G-28: towers to conquer.
 
 const CHANGES: Dictionary = {
-	"levels.test.towers": ["lookout", "brazier", "eagle_peak", "menhir"],
+	"levels.test.towers": ["spearman", "brazier", "eagle_peak", "archer"],
 	"levels.test.waves": [
 		{"bonus": 2, "groups": [{"enemy": "skiff", "count": 2, "interval": 1.0}], "guardian": {"enemy": "smuggler", "unlocks": "catapult"}},
 		{"bonus": 0, "groups": [{"enemy": "skiff", "count": 1, "interval": 1.0}]},
@@ -43,7 +43,7 @@ func test_guardian_comes_last_and_alone_and_unlocks_when_beaten() -> void:
 		enemy.max_hp = 1.0
 		enemy.hp = 1.0
 	for cell: Array in [[4, 2], [3, 2]]:
-		simulation.apply({"type": "build", "tower": "lookout", "cell": cell})
+		simulation.apply({"type": "build", "tower": "spearman", "cell": cell})
 	_step_until(simulation, func() -> bool: return s.enemies.any(func(enemy: Enemy) -> bool: return enemy.type == "smuggler"))
 	equal(s.enemies.size(), 1, "alone")
 	equal(count_events(simulation.take_events(), "wave_cleared"), 0, "the wave is not over")

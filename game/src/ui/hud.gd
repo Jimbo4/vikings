@@ -98,6 +98,7 @@ func _show_forecast(groups: Array) -> void:
 		var portrait: Control = _portrait(enemy)
 		_tab.add_child(portrait)
 		portrait.position = Vector2(x, 1.0)
+		LayerMarks.create(_tab, Vector2(x + 4.0, 16.0), [_battle.simulation.state.content.enemies[enemy]["layer"]])
 		x += portrait.size.x + 2.0
 		if enemy != guardian:
 			UiKit.title(_tab, Vector2(x, 7.0), str(counts[enemy]))

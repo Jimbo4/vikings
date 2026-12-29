@@ -22,7 +22,7 @@ const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
-	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "tower_limit", "raft_on_floe",
+	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_floe",
 	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
 ]
 
@@ -179,8 +179,10 @@ static func _undo(s: SimState) -> void:
 	s.emit("placement_undone", {"raft": last.has("raft"), "gold": gold})
 
 
+## Every copy costs more; with a big clan the second one costs as much as the first.
 static func build_cost(s: SimState, type: String) -> int:
-	var cost: int = roundi(s.content.towers[type]["cost"] * pow(1.0 + s.content.rules["copy_cost_growth"], tower_count(s, type)))
+	var copies: int = maxi(tower_count(s, type) - int(s.boons.clan), 0)
+	var cost: int = roundi(s.content.towers[type]["cost"] * pow(1.0 + s.content.rules["copy_cost_growth"], copies))
 	var is_first: bool = s.stats.towers_built.values().all(func(count: int) -> bool: return count == 0)
 	return maxi(cost - s.boons.first_tower, 1) if is_first else cost
 
@@ -191,11 +193,6 @@ static func tower_count(s: SimState, type: String) -> int:
 		if tower.type == type:
 			count += 1
 	return count
-
-
-## Most towers of a type that can stand together.
-static func tower_limit(s: SimState, type: String) -> int:
-	return s.content.rules["tower_type_max"] + (s.boons.clan_extra if type == s.boons.clan else 0)
 
 
 static func upgrade_cost(s: SimState, tower: Tower) -> int:
@@ -237,36 +234,11 @@ static func raft_cells(s: SimState, raft: int, origin: Vector2i, rotation: int) 
 	return cells
 
 
-## Recomputes what each tower shoots, with the runes sent by adjacent menhirs.
-## Several menhirs do not add up: the one that sends more runes counts.
+## Recomputes what each tower shoots.
 static func refresh_profiles(s: SimState) -> void:
 	for tower: Tower in s.towers:
-		tower.linked_from.clear()
-		tower.received_runes.clear()
-		tower.ignored_runes.clear()
-		if s.content.towers[tower.type]["attack"].is_empty():
-			continue
-		var best_sender: Tower = null
-		var best_sent: int = 0
-		for other: Tower in s.towers:
-			var sent: int = s.content.towers[other.type]["grades"][other.grade - 1]["runes_transmitted"]
-			var gap: Vector2i = (other.cell - tower.cell).abs()
-			if sent > 0 and maxi(gap.x, gap.y) == 1:
-				tower.linked_from.append(other.id)
-				if mini(sent, other.runes.size()) > best_sent:
-					best_sender = other
-					best_sent = mini(sent, other.runes.size())
-		var rune_list: Array[String] = []
-		rune_list.assign(tower.runes)
-		if best_sender != null:
-			tower.received_runes.assign(best_sender.runes.slice(0, best_sent))
-		for rune: String in tower.received_runes:
-			if rune_list.count(rune) < s.content.runes[rune]["levels"].size():
-				rune_list.append(rune)
-			else:
-				tower.ignored_runes.append(rune)
-		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, rune_list, s.boons.reach)
-		SimRunes.discover(s, rune_list, tower.type)
+		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons.reach)
+		SimRunes.discover(s, tower.runes, tower.type)
 	SimIce.refresh(s)
 
 
@@ -275,8 +247,6 @@ static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
 		return "unknown_tower"
 	if not s.unlocked.has(type):
 		return "tower_locked"
-	if tower_count(s, type) >= tower_limit(s, type):
-		return "tower_limit"
 	if not s.grid.is_buildable(cell):
 		return "not_buildable"
 	if s.tower_at.has(cell):
@@ -337,9 +307,7 @@ static func _build(s: SimState, type: String, cell: Vector2i) -> void:
 	s.towers.append(tower)
 	s.tower_at[cell] = tower
 	SimStats.add(s.stats.towers_built, type, 1)
-	# During a wave only what has not been used yet: see SimCombat.
-	var is_idle: bool = s.has_enemies() and s.content.towers[type]["attack"].is_empty()
-	s.last_placement = {} if is_idle else {"tower": tower.id}
+	s.last_placement = {"tower": tower.id}
 	refresh_profiles(s)
 	s.emit("tower_built", {"tower": tower.id, "tower_type": type, "cell": cell, "gold": cost})
 

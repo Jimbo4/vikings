@@ -12,13 +12,13 @@ func _lab() -> Simulation:
 func test_towers_and_rune_come_only_with_their_nodes() -> void:
 	var content: Content = Content.load_default()
 	var plain := Loadout.new()
-	equal([plain.owned(content, "tower").size(), plain.owned(content, "rune").size()], [5, 5], "without nodes")
-	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1, "laguz": 1}, "hand": ["sacred_oak", "war_horn", "menhir", "brazier"]})
-	equal([grown.owned(content, "tower").size(), grown.owned(content, "rune").size()], [7, 6], "with nodes")
+	equal([plain.owned(content, "tower").size(), plain.owned(content, "rune").size()], [7, 5], "without nodes")
+	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1, "laguz": 1}, "hand": ["sacred_oak", "war_horn", "catapult", "eagle_peak"]})
+	equal([grown.owned(content, "tower").size(), grown.owned(content, "rune").size()], [9, 6], "with nodes")
 	var simulation := Simulation.new(content, "fjord_01", 1, {"loadout": grown})
-	equal(simulation.state.hand.slice(1, 3), ["sacred_oak", "war_horn"], "on the guardians")
+	equal(simulation.state.hand.slice(2, 4), ["sacred_oak", "war_horn"], "on the guardians")
 	check(simulation.state.rune_pool.has("laguz"), "laguz can be offered")
-	equal(simulation.check({"type": "build", "tower": "catapult", "cell": [3, 7]}), "unknown_tower", "left at home")
+	equal(simulation.check({"type": "build", "tower": "storm_totem", "cell": [3, 7]}), "unknown_tower", "left at home")
 
 
 func test_oak_strikes_only_fliers() -> void:
@@ -71,7 +71,7 @@ func test_nobody_is_held_back_for_ever() -> void:
 	for type: String in ["shield_ship", "hel_raven"]:
 		var lab: Simulation = Laboratory.create(content, 1)
 		for cell: Vector2i in [Vector2i(3, 6), Vector2i(5, 6), Vector2i(3, 8), Vector2i(5, 8)]:
-			Laboratory.add_tower(lab, "war_horn" if type == "shield_ship" else "lookout", cell, ["laguz", "laguz"], 3)
+			Laboratory.add_tower(lab, "war_horn" if type == "shield_ship" else "spearman", cell, ["laguz", "laguz"], 3)
 		var enemy: Enemy = Laboratory.add_enemy(lab, type, Vector2(4.5, 1.5), {"hp": 1000000.0})
 		lab.step(1600)
 		check(not enemy.alive, "%s is still at %s" % [type, enemy.pos])
@@ -79,7 +79,7 @@ func test_nobody_is_held_back_for_ever() -> void:
 
 func test_laguz_wets_for_the_next_hit() -> void:
 	var lab: Simulation = _lab()
-	Laboratory.add_tower(lab, "lookout", TOWER_CELL, ["laguz", "isa"])
+	Laboratory.add_tower(lab, "spearman", TOWER_CELL, ["laguz", "isa"])
 	var enemy: Enemy = Laboratory.add_enemy(lab, "shield_ship", AHEAD, {"speed": 0.0, "hp": 1000.0})
 	while enemy.chill_ticks == 0:
 		lab.step()
@@ -92,7 +92,7 @@ func test_tide_of_thor_runs_farther_on_water() -> void:
 	var struck: Array[int] = []
 	for runes: Array in [["thurisaz"], ["thurisaz", "laguz"]]:
 		var lab: Simulation = _lab()
-		Laboratory.add_tower(lab, "lookout", TOWER_CELL, runes)
+		Laboratory.add_tower(lab, "spearman", TOWER_CELL, runes)
 		Laboratory.add_enemy(lab, "skiff", AHEAD, {"speed": 0.0, "hp": 1000.0})
 		for x: float in [2.4, 6.6]:
 			Laboratory.add_enemy(lab, "skiff", Vector2(x, 4.7), {"speed": 0.0, "hp": 1000.0})
