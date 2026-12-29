@@ -4,6 +4,15 @@
 
 Provato: `game/` al commit 6dd908a, livello 1, 18 stili di gioco. Dati attuali con 60 partite per stile (±13 punti), C1 con 400 (±5).
 
+## Seconda misura (D-022), interrotta il 29/12/2026
+
+Fatta sui dati di c88ae49 e fermata perché cambiano le regole. **Non è una proposta:** i numeri vengono da 32-100 partite per caso e valgono solo per quei dati. Restano utili le cause.
+
+- **I Corvi decidevano quasi ogni partita** (3,6 passati a partita con `mixed`), mentre navi, serpenti e draghi non arrivavano quasi mai a riva.
+- **Per questo le zattere non servivano:** allungano la rotta delle navi, che non erano un pericolo. A parità di torri e posizioni non aiutavano mai, qualunque fosse il merito apparente: quello veniva da dove il bot metteva le torri.
+- **Con Corvi più deboli e navi più resistenti** le zattere tornavano utili: a prezzi 10/15/20/25 Vedetta+Catapulta+Braciere passava dall'80% al 98% (60 partite). Il prezzo da solo non bastava.
+- **G-23:** con le navi più resistenti, ignorare un nemico negli acquisti faceva perdere solo coi barchini (22%); con gli altri quattro si vinceva dal 60% al 98%, perché una torre generica copre più nemici. Senza niente contro i volanti si vinceva il 13%. Conviene misurare la capacità che manca, non il nemico ignorato.
+
 ## Perché la Vedetta domina
 
 È l'unica torre che colpisce i volanti. In un campione di 40 partite, da ogni build con le rune su Catapulta o Braciere sono passati **solo Corvi di Hel**. Indebolire la Vedetta senza toccare i Corvi peggiora le altre build. Il Picco dell'aquila agisce proprio sulla causa.

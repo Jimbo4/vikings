@@ -13,25 +13,12 @@
 - Simboli, rune grandi e piccole, ali del logo: `qa/reports/m1-symbols.md`.
 
 ## In corso
-D-022, sui dati di c88ae49. Proposta **C2**, scelta con prove da 32-60 partite, da confermare con 400:
-
-| Dato | Ora | C2 |
-|---|---|---|
-| `enemies.hel_raven.hp` | 24 | 14 |
-| `enemies.skiff.hp` | 30 | 34 |
-| `enemies.shield_ship.hp` | 150 | 195 |
-| `enemies.sea_serpent`: testa, corpo, coda | 90, 60, 45 | 180, 120, 90 |
-| `towers.lookout.grades` danno | 5, 9, 15 | 4, 7, 11 |
-| `rules.raft_costs` | 20, 35, 50, 65 | 10, 15, 20, 25 |
-| `rules.intermission` | 15 | 10 |
-
-- **Perché:** i Corvi decidevano le partite e le navi non erano un pericolo; quindi dominava la Vedetta e le zattere, che deviano solo le navi, non servivano.
-- **Zattere:** si confrontano sempre con `no_rafts` (`max_rafts: 0`, stesse posizioni). Una build passa dall'80% al 98%, nessuna perde oltre l'errore.
-- **Serpente:** con i valori attuali non arriva mai a riva; con C2 circa 0,1-0,3 a partita.
+Fermo in attesa delle nuove regole: l'utente ha giocato e cambiano oro, mappa, ondate e sblocco delle torri. La misura di D-022 è stata interrotta prima della verifica finale, quindi **nessun valore è proposto**. Quello che resta utile è in `qa/reports/m1-balance.md`.
 
 ## Prossimo passo
-- [ ] a) quando DEV ha finito di misurare le prestazioni: 400 partite per stile su C2 (`qa/balance.py --seeds 400 --set ...`), zattere, `--search 60`.
-- [ ] b) rapporto `qa/reports/m1-balance.md` rifatto con C2, avviso a GM e DEV.
+- [ ] a) leggere le nuove regole e adattare bot, stili e soglie di `qa/plan.md`.
+- [ ] b) rimisurare tutto da zero su una copia del commit indicato: `qa/variants.py` per scegliere i valori, `qa/balance.py` con 400 partite per confermarli.
+- [ ] c) rapporto `m1-balance.md` rifatto con una proposta sola, avviso a GM e DEV.
 - Dopo: `--pairs`, confronto D-003, Q3 con le prove di D-023.
 
 ## Da sapere

@@ -38,6 +38,7 @@ Un comando che non risponde qui è di gravità bloccante, anche se tutti i test 
 | `game/tests/run.sh qa` | Test di QA: partite ripetibili, oro, offerte di rune, regola della somma fino a 2 rune |
 | `qa/balance.py` | Gioca gli stili e confronta le soglie qui sotto. Gli stili `mono_`, `no_` e `main_` nascono dai dati, uno per torre; gli altri sono in `game/tests/qa/styles.json` |
 | `qa/balance.py --set PERCORSO=VALORE` | Prova una modifica dei dati senza toccare i file |
+| `qa/variants.py VARIANTI.json stile ...` | Confronta più modifiche dei dati fra loro. Con `--rafts` misura quanto valgono le zattere a parità di torri e posizioni (D-022) |
 | `qa/balance.py --search 120` | Cerca strategie più forti; le giudica su semi mai visti durante la ricerca |
 | `qa/balance.py --pairs` | Ogni coppia di rune su ogni torre |
 | `game/tests/qa/rune_lab.gd` | Tutti gli insiemi fino a 6 rune, in laboratorio |
