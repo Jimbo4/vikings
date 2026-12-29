@@ -1,0 +1,46 @@
+# macOS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Godot
+.godot/
+.import/
+*.translation
+export_credentials.cfg
+game/android/
+game/build/
+build/
+dist/
+
+# Segreti e firme: mai nel repository
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.pem
+*.key
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+secrets/
+
+# Python (strumenti ART)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Stato locale del team (indirizzi dei terminali, bozze)
+.team/
+.claude/settings.local.json
+
+# Materiale di terzi: resta fuori dal repo
+references/
