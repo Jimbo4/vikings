@@ -156,6 +156,7 @@ Per qualsiasi versione: mai la V bianca senza ali, mai strisce arancioni e nere,
 - **10 ondate con pochi nemici** (G-27). Rune dopo le ondate dispari, torri dopo le pari: ogni ondata porta una novità.
 - **Trascinamento** per comprare e posare (U-09), al posto di tocco e conferma.
 - **Torri bloccate e Guardiani** (G-28). Scelta di GM: se il Guardiano arriva a riva la torre si sblocca lo stesso, al prezzo di tre vichinghi, per evitare sconfitte a catena.
+- **Schermate a 270 px approvate** (regole in `art/STYLE.md`), con tre ritocchi: testo e simboli scuri sul pulsante oro, come già nel gioco; la croce rossa solo sulle caselle che impediscono la posa (su tutte se la zattera chiude il passaggio); montagne ai bordi e in acqua con sagome e altezze diverse, senza file di punte uguali.
 - **Da rivedere in M2:** nodi di Yggdrasil legati all'oro e alle zattere (Tesoretto, Barba di Njörðr, Fondamenta), perché con numeri così piccoli una percentuale non si vede.
 
 ## D-027: meno prove, raggruppate
