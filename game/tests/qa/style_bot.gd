@@ -8,21 +8,26 @@ extends Bot
 ##   second      type that gets the runes when `main` is full
 ##   runes       runes to prefer, best first
 ##   use_runes   false ignores the offers
-##   rafts       "worth" (when better than any tower for its price), "maze"
-##               (longest route first, once before each wave), "random" (one
-##               before each wave) or "none"
+##   rafts       "planned" (chooses a raft of the hand that brings the route
+##               near the towers, builds with it in mind and buys it when it is
+##               better than any tower for its price), "maze" (longest route
+##               first, once before each wave), "random" (one before each wave)
+##               or "none"
+##   max_rafts   stops buying rafts at this number; with "planned" and 0 the
+##               towers go in the same places, to measure the raft alone
 ##   call        "patient" (waits for the timer), "ready" (as soon as the sea is
 ##               clear) or "rush" (as soon as the rules allow)
 ##   max_towers  stops building at this number and only upgrades
 ##   save        how much more than the gold in hand a purchase may cost before
 ##               the bot prefers a cheaper one
+##   ignore      enemy types that the purchases do not take into account
 ##   random      true plays random accepted moves, never selling
 
 const TowerValue := preload("res://tests/qa/tower_value.gd")
 const DEFAULTS: Dictionary = {
 	"weights": {},
-	"main": "", "second": "", "runes": [], "use_runes": true, "rafts": "worth", "call": "ready",
-	"max_towers": 14, "save": 1.3, "random": false,
+	"main": "", "second": "", "runes": [], "use_runes": true, "rafts": "planned", "max_rafts": 99, "call": "ready",
+	"max_towers": 14, "save": 1.3, "ignore": [], "random": false,
 }
 
 var _style: Dictionary
@@ -41,7 +46,7 @@ func start(simulation: Simulation) -> void:
 	_style = DEFAULTS.merged(arguments, true)
 	if _style["random"]:
 		return
-	_value = TowerValue.new(simulation, _style["weights"])
+	_value = TowerValue.new(simulation, _style["weights"], _style["ignore"])
 
 
 func act(simulation: Simulation) -> void:
@@ -54,6 +59,8 @@ func act(simulation: Simulation) -> void:
 	if not simulation.state.has_enemies() and _raft_wave != simulation.state.waves_started:
 		_raft_wave = simulation.state.waves_started
 		_gold_seen = -1
+		if _style["rafts"] == "planned":
+			_value.plan_raft(_affordable_rafts(simulation))
 		if _style["rafts"] in ["maze", "random"]:
 			_buy_first_raft(simulation)
 	if simulation.state.gold != _gold_seen:
@@ -66,9 +73,9 @@ func _spend(simulation: Simulation) -> void:
 	while true:
 		var gold: int = simulation.state.gold
 		var wish: Dictionary = _value.best_purchase(int(gold * _style["save"]), _style["max_towers"])
-		if _style["rafts"] == "worth" and not simulation.state.has_enemies():
+		if _style["rafts"] == "planned" and not simulation.state.has_enemies():
 			var raft: Dictionary = _value.best_raft(_affordable_rafts(simulation))
-			if not raft.is_empty() and raft["ratio"] > wish.get("ratio", 0.0):
+			if not raft.is_empty() and simulation.state.rafts_bought < _style["max_rafts"] and raft["ratio"] > wish.get("ratio", 0.0):
 				if not _buy_raft(simulation, raft):
 					return
 				continue
@@ -101,9 +108,11 @@ func _buy_first_raft(simulation: Simulation) -> void:
 
 
 func _buy_raft(simulation: Simulation, raft: Dictionary) -> bool:
-	if simulation.apply(raft["command"]) != "":
+	if simulation.state.rafts_bought >= _style["max_rafts"] or simulation.apply(raft["command"]) != "":
 		return false
 	_value.refresh_route()
+	if _style["rafts"] == "planned":
+		_value.plan_raft(_affordable_rafts(simulation))
 	return true
 
 

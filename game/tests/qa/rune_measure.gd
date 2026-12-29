@@ -106,7 +106,7 @@ func _work(index: int) -> void:
 	job["peak"] = 0
 	job["generation"] = 0
 	job["shots_left"] = 0
-	for scene: String in ["single", "group", "row", "armored", "stream"]:
+	for scene: String in ["single", "group", "row", "armored", "stream", "serpent"]:
 		_measure(job, scene)
 
 
@@ -170,6 +170,8 @@ func _populate(lab: Simulation, scene: String) -> void:
 		"row":
 			for i: int in 8:
 				Laboratory.add_enemy(lab, "skiff", AHEAD + Vector2(0.9 * (i - 3), 0.0), still)
+		"serpent":
+			Laboratory.add_enemy(lab, "sea_serpent", AHEAD, still)
 		"stream":
 			# Boats that sail past the tower: slowdowns and misses count here.
 			for i: int in 10:

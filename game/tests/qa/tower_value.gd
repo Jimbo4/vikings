@@ -16,22 +16,31 @@ var _content: Content
 ## Factor of each tower type: 0 forbids it, 1 trusts the estimate, "*"
 ## stands for the types not named. Empty allows all.
 var _weights: Dictionary
+## Enemy types that the player does not prepare for (G-23).
+var _ignored: Array
 ## Cells of the current route and of the straight flight.
 var _route: Array[Vector2] = []
 var _flight: Array[Vector2] = []
 var _exposure: Dictionary[Array, float] = {}
+## Route after the raft that the player means to buy, or empty.
+var _planned: Array[Vector2] = []
+## Reach and number of the towers used to compare routes.
+const PLAN_REACH := 2.8
+const PLAN_TOWERS := 5
 
 
-func _init(simulation: Simulation, weights: Dictionary) -> void:
+func _init(simulation: Simulation, weights: Dictionary, ignored: Array = []) -> void:
 	_simulation = simulation
 	_content = simulation.state.content
 	_weights = weights
+	_ignored = ignored
 	refresh_route()
 
 
 ## To be called after every raft.
 func refresh_route() -> void:
 	_exposure.clear()
+	_planned.clear()
 	_flight.clear()
 	_route = centers(_simulation.routes())
 	var from: Vector2 = _route[0]
@@ -52,23 +61,62 @@ static func centers(routes: Array[Array]) -> Array[Vector2]:
 	return result
 
 
+## Chooses the raft to aim at: the one that lets the towers, those in place and a
+## few in the best free cells, cover the most cells of the route. From then on
+## purchases count half the present route and half the planned one.
+func plan_raft(rafts: Array[Dictionary]) -> void:
+	_planned = []
+	_exposure.clear()
+	var best: int = _coverage(_route)
+	for raft: Dictionary in rafts:
+		var covered: int = _coverage(raft["route"])
+		if covered > best:
+			best = covered
+			_planned = raft["route"]
+
+
+func _coverage(route: Array[Vector2]) -> int:
+	var total: int = 0
+	for tower: Tower in _simulation.state.towers:
+		total += _cells_near(SimGrid.center(tower.cell), route)
+	var free: Array[int] = []
+	for cell: Vector2i in _free_cells():
+		free.append(_cells_near(SimGrid.center(cell), route))
+	free.sort()
+	for i: int in clampi(PLAN_TOWERS - _simulation.state.towers.size(), 0, free.size()):
+		total += free[-1 - i]
+	return total
+
+
+static func _cells_near(center: Vector2, route: Array[Vector2]) -> int:
+	var count: int = 0
+	for pos: Vector2 in route:
+		if pos.distance_to(center) <= PLAN_REACH:
+			count += 1
+	return count
+
+
 ## The raft whose route helps the present towers most for its price, with its
 ## "ratio", or empty. The value of the new building places is not counted.
 func best_raft(rafts: Array[Dictionary]) -> Dictionary:
 	var towers: Array[Dictionary] = _current_towers()
 	var threats: Array[Dictionary] = _threats()
-	var before: float = _score(towers, threats)
 	var best: Dictionary = {}
 	var present: Array[Vector2] = _route
+	var planned: Array[Vector2] = _planned
+	_planned = []
+	_exposure.clear()
+	var before: float = _score(towers, threats)
 	for raft: Dictionary in rafts:
 		if raft["route"] == present:
 			continue
 		_route = raft["route"]
 		_exposure.clear()
-		var ratio: float = (_score(towers, threats) - before) / raft["cost"]
+		var ratio: float = (_score(towers, threats) - before) / maxi(raft["cost"], 1)
 		if ratio > best.get("ratio", 0.0):
 			best = raft.merged({"ratio": ratio})
 	_route = present
+	_planned = planned
 	_exposure.clear()
 	return best
 
@@ -147,14 +195,25 @@ func _threats() -> Array[Dictionary]:
 	var found: Dictionary = {}
 	for index: int in range(first, mini(first + 2, waves.size())):
 		for group: Dictionary in waves[index]["groups"]:
+			if _ignored.has(group["enemy"]):
+				continue
 			var data: Dictionary = _content.enemies[group["enemy"]]
 			var entry: Dictionary = found.get(group["enemy"], {"data": data, "hp": 0.0, "weight": 0.0})
-			entry["hp"] = maxf(entry["hp"], data["hp"] * waves[index]["hp_factor"])
+			entry["hp"] = maxf(entry["hp"], _health(data) * waves[index]["hp_factor"])
 			entry["weight"] += float(group["count"]) * data["vikings"]
 			found[group["enemy"]] = entry
 	var result: Array[Dictionary] = []
 	result.assign(found.values())
 	return result
+
+
+## Damage needed to stop one enemy. A serpent falls with its head, which the body
+## protects, or piece by piece.
+static func _health(data: Dictionary) -> float:
+	var segments: Dictionary = data["segments"]
+	if segments.is_empty():
+		return data["hp"]
+	return minf(data["hp"] / segments["head_guard"], data["hp"] + segments["body_count"] * segments["body_hp"] + segments["tail_hp"])
 
 
 ## Concave in the damage, so that covering a weak side is worth more than
@@ -187,6 +246,9 @@ func _damage(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -
 	if seconds <= 0.0:
 		return 0.0
 	var hit: float = maxf(grade["damage"] - enemy["armor"], _content.rules["min_damage"])
+	if attack["bleed_ratio"] > 0.0:
+		var stacked: float = minf(attack["bleed_duration"], grade["cooldown"] * _content.statuses["bleeding"]["max_stacks"])
+		hit *= 1.0 + attack["bleed_ratio"] * stacked
 	if attack["delivery"] == "lob":
 		hit *= (1.0 + CROWD * attack["area"]) * minf(1.0, LOB_REFERENCE_SPEED / (enemy["speed"] * attack["flight_time"] + 0.4))
 	return hit * seconds / grade["cooldown"] * _trust(entry, towers)
@@ -226,5 +288,8 @@ func _tiles_in_range(cell: Vector2i, reach: float, layer: String) -> float:
 	if not _exposure.has(key):
 		var center: Vector2 = SimGrid.center(cell)
 		var path: Array[Vector2] = _flight if layer == "flying" else _route
-		_exposure[key] = float(path.filter(func(pos: Vector2) -> bool: return pos.distance_to(center) <= reach).size())
+		var near: Callable = func(pos: Vector2) -> bool: return pos.distance_to(center) <= reach
+		_exposure[key] = float(path.filter(near).size())
+		if layer != "flying" and not _planned.is_empty():
+			_exposure[key] = (_exposure[key] + _planned.filter(near).size()) / 2.0
 	return _exposure[key]

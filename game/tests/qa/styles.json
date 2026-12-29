@@ -3,7 +3,7 @@
   "random": {"random": true, "main": ""},
   "mono_lookout_menhir": {"weights": {"lookout": 1, "menhir": 1}, "main": "lookout"},
   "menhir_hub": {"main": "menhir", "weights": {"*": 1, "menhir": 3}},
-  "no_rafts": {"rafts": "none"},
+  "no_rafts": {"max_rafts": 0},
   "maze": {"rafts": "maze"},
   "no_runes": {"use_runes": false, "main": ""},
   "patient": {"call": "patient"},

@@ -9,8 +9,8 @@
   qa/balance.py --difficulty hard --nodes a,b  other levels, difficulties and
                                                Yggdrasil nodes, once play.gd has them
 
-mono_, no_ and main_ styles exist for each tower of the data, the others are in
-styles.json. Every style plays the same seeds. A style of styles.json without "main" is played in
+mono_, no_ and main_ styles exist for each tower of the data, blind_ ones for each
+enemy that the player does not prepare for, the others are in styles.json. Every style plays the same seeds. A style of styles.json without "main" is played in
 equal parts with the runes on each attacking tower, so that styles stay comparable. Needs Python 3.9 and Godot, nothing else."""
 import argparse
 import itertools
@@ -26,12 +26,14 @@ from pathlib import Path
 
 GAME = Path(__file__).resolve().parent.parent / "game"
 TOWERS = json.loads((GAME / "data/towers.json").read_text())
+ENEMIES = json.loads((GAME / "data/enemies.json").read_text())
 RUNES = list(json.loads((GAME / "data/runes.json").read_text()))
 ATTACKERS = [t for t, data in TOWERS.items() if "attack" in data]
 STYLES = {**json.loads((GAME / "tests/qa/styles.json").read_text()),
           **{f"mono_{t}": {"weights": {t: 1}, "main": t} for t in ATTACKERS},
           **{f"no_{t}": {"weights": {"*": 1, t: 0}} for t in TOWERS},
-          **{f"main_{t}": {"main": t} for t in ATTACKERS}}
+          **{f"main_{t}": {"main": t} for t in ATTACKERS},
+          **{f"blind_{e}": {"ignore": [e]} for e in ENEMIES}}
 BOT = "res://tests/qa/style_bot.gd"
 # Matches of one process do not fill all the cores: a few processes together do.
 PROCESSES = 4
@@ -101,10 +103,18 @@ def describe(name, matches):
             f"{mean(m['waves_started'] for m in matches):.1f}", f"{mean(m['seconds'] for m in pool):.0f}"] \
         + [percent(mean(damage_share(m, t) for m in pool)) for t in ATTACKERS] \
         + [f"{mean(m['stats']['towers_built'].get('menhir', 0) for m in pool):.1f}",
-           max(m["stats"]["peak_projectiles"] for m in matches)]
+           max(m["stats"]["peak_projectiles"] for m in matches), leaks(matches)]
 
 
-HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ATTACKERS] + ["Menhirs", "Peak shots"]
+def leaks(matches):
+    """Enemies that reached the shore, on average for each match."""
+    total = Counter()
+    for m in matches:
+        total.update(m["stats"]["leaks_by_enemy"])
+    return ", ".join(f"{enemy} {count / len(matches):.1f}" for enemy, count in total.most_common(3)) or "-"
+
+
+HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ATTACKERS] + ["Menhirs", "Peak shots", "Leaks per match"]
 
 
 def checks(results):
@@ -147,8 +157,13 @@ def checks(results):
         name = f"no_{tower}"
         add([name, "mixed"], f"Without {tower}: at least half the wins of `mixed`",
             lambda: f"{percent(rates[name])} against {percent(rates['mixed'])}", lambda: rates[name] >= 0.5 * rates["mixed"])
+    for enemy in ENEMIES:
+        name = f"blind_{enemy}"
+        add([name], f"`{name}` wins less than 30%", lambda: percent(rates[name]), lambda: rates[name] < 0.3)
     add(["no_runes", "mixed"], "`no_runes` at least 30 points under `mixed`",
         lambda: f"{percent(rates['no_runes'])} against {percent(rates['mixed'])}", lambda: rates["mixed"] - rates["no_runes"] >= 0.3)
+    add(["maze", "no_rafts"], "`maze` and `no_rafts` within 20 points",
+        lambda: f"{percent(rates['maze'])} against {percent(rates['no_rafts'])}", lambda: abs(rates["maze"] - rates["no_rafts"]) < 0.2)
     add(["rush", "patient"], "`rush` and `patient` within 20 points",
         lambda: f"{percent(rates['rush'])} against {percent(rates['patient'])}", lambda: abs(rates["rush"] - rates["patient"]) < 0.2)
     if "mixed" in results:
@@ -251,7 +266,7 @@ def run_search(steps, setup, search_seed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("styles", nargs="*", metavar="style", help="names from styles.json, or mono_, no_, main_ and a tower")
+    parser.add_argument("styles", nargs="*", metavar="style", help="names from styles.json, or mono_, no_, main_ and a tower, or blind_ and an enemy")
     parser.add_argument("--seeds", type=int, default=400, help="matches for each style (default 400)")
     parser.add_argument("--set", action="append", default=[], metavar="PATH=JSON", help="passed to play.gd, repeatable")
     for name in ("level", "difficulty", "nodes"):

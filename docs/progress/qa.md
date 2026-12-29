@@ -9,18 +9,22 @@
 - Bot pronto per zattere a pagamento e Picco dell'aquila (9a90b8d): una zattera è un acquisto valutato come gli altri, gli stili per torre si ricavano dai dati, il conteggio di `test_rune_sum.gd` anche.
 
 ## In corso
-Niente. In attesa che DEV consegni drago e serpente a pezzi (D-019): **non rimisurare prima**.
+Misura di D-022 sui dati di c88ae49, chiesta da GM: (1) criterio del bot sulle zattere, fatto; (2) prezzi; (3) Corvi; (4) G-23, G-24 e serpente. Una sola proposta di valori in `qa/reports/m1-balance.md`, poi avvisare GM e DEV.
+
+Risultati già ottenuti, 60-100 partite per caso:
+- Sola Vedetta 99%, runa principale su Vedetta 99% e su Picco 100%, su Catapulta 47%, su Braciere 53%. Passano quasi solo Corvi (3,6 a partita in `mixed`); Navi, Drago e Serpente quasi mai.
+- **Zattere:** la posa migliore possibile copre il 12-18% di rotta in più, e un quadretto vale quanto quattro. Con le torri nelle stesse posizioni, comprarle non aiuta: 98% contro 98%, 87% contro 45%, 98% contro 80%. Senza questo controllo sembrano utili, ma il merito è delle torri messe altrove.
+- **Ipotesi in prova:** le zattere valgono poco perché le navi non sono un pericolo. Prima meno pressione dai Corvi e più dalle navi, poi i prezzi.
+- **G-23:** gli stili `blind_` vincono dal 58% al 96%, soglia 30%: non rispettata.
 
 ## Prossimo passo
-Quando DEV avvisa, un commit per passo:
-- [ ] a) rileggere `docs/vision.md` e `game/README.md`; aggiungere a `tower_value.gd` i nemici nuovi e il sanguinamento dell'aquila, che oggi non è stimato.
-- [ ] b) aggiornare `qa/plan.md` e i test: G-03, G-19, G-22, G-23 (vittorie sotto il 30% se si ignora una classe), G-24 (nemici a pezzi), G-25 (ogni torre con ogni runa).
-- [ ] c) `qa/balance.py --seeds 100`, tarare partendo dai valori attuali (D-020), poi 400 partite sulla proposta, `--search 120` e `--pairs`.
-- [ ] d) confronto D-003 e rapporto `qa/reports/m1-balance.md` rifatto.
+- [ ] a) valori per Corvi, navi e Vedetta; poi zattere pagate, gratis e con altri prezzi, sempre contro `no_rafts` (stesse posizioni, nessun acquisto).
+- [ ] b) prove su G-24 (serpente) e `rune_lab.gd` con la scena `serpent`.
+- [ ] c) 400 partite sulla proposta, `--search 120`, `--pairs`.
+- [ ] d) rapporto, avviso a GM e DEV.
+- Dopo: confronto D-003; Q3 con le prove di D-023 (avvio normale, tocchi veri, versione web).
 
 ## Da sapere
-- La Vedetta domina perché è l'unica contro i volanti, non per il danno. Primo indizio con il Picco dell'aquila, da confermare: domina ancora (100% su 8 partite).
-- **Zattere, da confermare:** `maze` vince il 42%, `no_rafts` il 66% (80 partite l'uno). Il percorso lungo va da 16 a 20 caselle ma esce dalla portata delle torri già posate. Il bot `mixed` infatti non ne compra. La stima non conta le caselle nuove su cui costruire né le torri future: può sottovalutarle.
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`: DEV modifica il gioco nel frattempo.
 - Uno stile senza `main` è giocato in parti uguali con le rune su ogni torre: senza questo, le varianti non sono confrontabili.
-- Da rivedere in Q3: carta selezionata, ombra del masso e barra della vita nel gioco vero; fotogramma iniziale dei fulmini con due Vedette vicine; A-07 e A-08.
+- Da rivedere in Q3: carta selezionata, ombra del masso e barra della vita nel gioco vero; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.
