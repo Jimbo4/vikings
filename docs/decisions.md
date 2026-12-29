@@ -192,3 +192,9 @@ Rapporto in `qa/reports/m1-balance.md` (350bcb4). I valori online (D-029) non ca
 - **5 rocce invece di 8**, come propone QA: con le zattere 40 vittorie su 40, senza 30 su 40. Va misurato insieme al limite, perché da solo porta il bot di esempio da 22 a 12 su 40.
 - **G-23 ridefinito:** una difesa con un solo tipo di torre vince meno del 30%, e per ogni classe di nemici almeno una torre rende chiaramente più della Vedetta a parità di oro.
 - Un parere concorde degli amici pesa più del bot.
+
+## D-031: si parte con M2, per gruppi
+**Data:** 29/12/2026. L'utente ha chiesto di far riprendere il lavoro agli agenti. Pareri degli amici non ancora arrivati: si comincia da ciò che non ne dipende. Piano in `docs/m2.md`.
+- **D-030 si applica subito**, senza aspettare i pareri: con la difficoltà facile chi inizia ha un livello più clemente, quindi il medio può diventare più esigente.
+- La versione online resta e4bed65 finché GM non approva l'intero gruppo A.
+- A facile le zattere costano come a medio: sotto una moneta a quadretto non si può scendere.

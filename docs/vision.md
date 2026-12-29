@@ -38,13 +38,13 @@ Cambiano le regole, non solo la vita dei nemici.
 |---|---|---|---|
 | Per chi | Chi impara o vuole rilassarsi | L'esperienza di riferimento | Chi ha già una build in testa |
 | Nemici | Meno numerosi, meno resistenti | Tutti i tipi del livello | Ondate con combinazioni nuove e nemici corazzati |
-| Aiuti | Zattere meno care e un po' d'oro in più | Nessuno | Zattere più care |
+| Aiuti | Un po' d'oro in più | Nessuno | Zattere più care |
 
 Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio. Ogni livello si apre vincendo il precedente a qualsiasi difficoltà.
 
 ### Il fiordo
 
-- Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Tanta acqua e poca roccia:** circa 8 caselle edificabili all'inizio, il resto del posto si compra con le zattere.
+- Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Tanta acqua e poca roccia:** circa 5 caselle edificabili all'inizio, il resto del posto si compra con le zattere.
 - I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. I volanti vanno dritti.
 - **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri e deviano le barche. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
 - **Si compra trascinando:** torri e zattere si trascinano dal pannello al fiordo; rilasciando su una casella valida si paga e si posa, altrimenti l'oggetto torna al suo posto. Un tocco sulla zattera la ruota, un tocco sulla torre la descrive. L'ultima posa si può annullare finché non se ne fa un'altra o parte l'ondata.
@@ -75,7 +75,7 @@ I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla 
 
 ## Torri
 
-La **mano** contiene fino a 5 tipi di torre. **Si comincia con la sola Vedetta:** le altre 4 si vedono in ombra, con un lucchetto e l'ondata in cui arrivano, e si sbloccano battendo i Guardiani. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più.
+La **mano** contiene fino a 5 tipi di torre. **Si comincia con la sola Vedetta:** le altre 4 si vedono in ombra, con un lucchetto e l'ondata in cui arrivano, e si sbloccano battendo i Guardiani. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più e se ne possono avere **al massimo 4 per tipo** (D-030).
 
 **Le rune si incidono sul tipo di torre, non sulla singola torre.** Se metti Kenaz sugli arcieri, tutti gli arcieri tirano frecce infuocate fino alla fine del livello. Così la build cresce di ondata in ondata, si vede sullo schermo e richiede pochi tocchi.
 

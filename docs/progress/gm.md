@@ -4,9 +4,11 @@
 
 **Fatto:** terzo giro di M1 (D-026) completo e provato da GM dall'avvio vero, con i valori di D-029. Pubblicato su https://jimbo4.github.io/vikings/ (D-028).
 
-**Prossimo passo:** raccogliere i pareri dell'utente e degli amici, poi un quarto giro unico con D-030 (massimo 4 torri per tipo, 5 rocce) e le loro richieste. Credito dell'utente limitato: non riattivare gli altri agenti finché non lo chiede.
+**In corso:** M2, gruppo A (`docs/m2.md`), assegnato a DEV, ART e QA il 29/12/2026.
+
+**Prossimo passo:** approvare le due schermate finte di ART; alla consegna del gruppo A una prova breve, poi `gh workflow run pages.yml --ref main` e avviso all'utente. I pareri degli amici hanno la precedenza.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
 - Prima di M3: ricerca nei registri dei marchi per "Next Stop Valhalla".
-- Scrivere `docs/m2.md` solo dopo che l'utente ha provato M1.
+- Token dell'utente limitati: prove raggruppate (D-027), messaggi brevi.

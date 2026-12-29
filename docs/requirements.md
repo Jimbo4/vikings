@@ -16,7 +16,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 
 | ID | M | Requisito | Verifica |
 |---|---|---|---|
-| G-01 | M1 | Griglia 11x15 (dimensione letta dalla mappa, circa 8 caselle di roccia nel livello 1) con acqua, roccia e scogliera, letta da file | Un secondo livello si aggiunge senza toccare il codice |
+| G-01 | M1 | Griglia 11x15 (dimensione letta dalla mappa, circa 5 caselle di roccia nel livello 1) con acqua, roccia e scogliera, letta da file | Un secondo livello si aggiunge senza toccare il codice |
 | G-02 | M1 | I nemici seguono il percorso valido più breve; i volanti vanno dritti | Test su mappe diverse e su ogni dimensione di nemico |
 | G-03 | M1 | Le zattere si comprano: 3 forme in mano da 1 a 4 quadretti, quella comprata sparisce e se ne pesca un'altra; costano una moneta a quadretto, senza rincari. Un pezzo che chiude ogni passaggio è rifiutato con una spiegazione | Test con posizionamenti casuali: esiste sempre un percorso; nessun oro speso se la posa è rifiutata |
 | G-22 | M1 | Il percorso dei nemici non è mai indicato, nemmeno posando una zattera | Prova manuale |
