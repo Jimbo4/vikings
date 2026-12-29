@@ -7,11 +7,10 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | | Obiettivo | Si passa avanti se |
 |---|---|---|
 | **M0** | Fondamenta: ruoli, ricerca, requisiti, progetto | Documenti coerenti, progetto che si avvia |
-| **M1** | Prototipo: capire se è divertente. 1 livello, 4 torri, 5 rune, 3 nemici, zattere | L'utente lo gioca e vuole rigiocarlo; almeno 3 build diverse per torre principale o bindrune vincono almeno il 60% delle partite del bot |
-| **M2** | Primo atto completo con grafica e audio definitivi. 6 torri, 8 rune, 9 bindrune, 10 doni, 1 boss | Una partita di 4 livelli senza bug bloccanti, provata su un telefono vero |
-| **M3** | Contenuti completi: 3 atti, 10 torri, 14 rune, 20 bindrune, 30 doni, 3 boss | Bilanciamento e accessibilità approvati da QA |
-| **M4** | Pubblicità, acquisto, privacy, build per gli store | Percorsi di prova completi su iOS e Android |
-| **M5** | Beta chiusa e pubblicazione | Nessun problema grave aperto |
+| **M1** | Prototipo: capire se è divertente. Livello 1 a difficoltà media, 4 torri, 5 rune, 3 nemici, zattere | L'utente lo gioca e vuole rigiocarlo; almeno 3 build diverse per torre principale o bindrune vincono almeno il 60% delle partite del bot |
+| **M2** | Prima versione completa: 3 livelli x 3 difficoltà, rubini, Yggdrasil, 6 torri, 8 rune, 9 bindrune, 6 nemici e un boss, grafica e audio definitivi | Dal primo avvio all'albero completo senza bug bloccanti, provato su un telefono vero |
+| **M3** | Pubblicità, acquisto, privacy, rifinitura, build per gli store | Percorsi di prova completi su iOS e Android; bilanciamento e accessibilità approvati da QA |
+| **M4** | Beta chiusa e pubblicazione | Nessun problema grave aperto |
 
 ## Gioco
 
@@ -28,13 +27,15 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-09 | M1 | Velocità x1 e x2, pausa, ondata anticipata con premio in oro proporzionale all'attesa saltata (massimo 15% dell'oro dell'ondata) e al massimo 2 ondate in campo | Prova manuale |
 | G-10 | M1 | 10 vichinghi visibili sulla riva come punti vita; chi supera le difese ne fa partire 1 o 2 secondo il nemico (5 per i boss); schermate di vittoria e sconfitta | Prova manuale |
 | G-11 | M1 | Bindrune con nome, simbolo e annuncio alla prima scoperta (almeno 3) | Prova manuale |
-| G-12 | M2 | Saga con scelta di una ricompensa su tre e salvataggio tra i livelli | Salvataggio a ogni inizio ondata; chiudere e riaprire non annulla le perdite e non cambia le ricompense offerte |
-| G-13 | M2 | Doni degli dei, compresi i Patti di Loki | Test per ogni dono |
+| G-12 | M2 | 3 livelli, ognuno a facile, medio e difficile, definiti nei dati; sblocco progressivo; salvataggio a ogni inizio ondata | Chiudere e riaprire non annulla le perdite e non cambia le rune offerte |
+| G-13 | M2 | Rubini a fine livello secondo la tabella in `vision.md`; mai acquistabili | Test: premi di prima vittoria e imprese dati una sola volta |
 | G-14 | M2 | Tutorial giocato, senza pagine di testo: si impara a costruire, posare una zattera e fondere due rune entro il primo livello | Una persona che non conosce il gioco ci riesce senza aiuto |
 | G-15 | M2 | Codice delle scoperte | Prova manuale |
-| G-16 | M3 | Sblocchi tramite imprese e livelli di difficoltà | Test |
+| G-16 | M2 | Yggdrasil: tre rami, nodi definiti nei dati, riassegnazione gratuita, effetti leggibili prima dell'acquisto | Test per ogni nodo; riassegnare restituisce esattamente i rubini spesi |
 | G-17 | M1 | Nessuna strategia dominante | Soglie di bilanciamento in `qa/plan.md`; ogni runa ha almeno una build vincente |
 | G-18 | M1 | Le rune arrivano durante il livello, una scelta su due; la seconda offerta permette sempre una bindrune con la prima runa presa | Test |
+| G-20 | M2 | Ogni livello a facile si vince senza nodi; medio con pochi nodi; difficile con circa metà albero; l'albero intero non lo rende banale | Bot con albero vuoto, a metà e completo su tutte le 9 combinazioni |
+| G-21 | M1 | Il vichingo che salta grida una battuta in un fumetto, senza fermare il gioco; almeno 3 a testa in M2, una in M1 | Prova manuale; nessuna ripetizione finché non sono finite |
 | G-19 | M1 | Le zattere si posano solo senza nemici in campo; movimento in 4 direzioni | Test |
 
 ## Interfaccia e accessibilità
@@ -59,6 +60,8 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | A-01 | M1 | Caselle da 24x24 px, base 216x468, tavolozza unica e limitata, contorno blu notte | Controllo automatico dei colori |
 | A-02 | M1 | Strumento riutilizzabile per creare, animare, controllare ed esportare gli sprite | Tutti gli asset si rigenerano con un comando, con risultato identico |
 | A-03 | M1 | Torri, nemici e quote si distinguono a grandezza reale | QA li riconosce in miniatura e in scala di grigi |
+| A-07 | M1 | Stile essenziale: al massimo 2 toni per materiale più il contorno, niente trama, dettagli di almeno 2 px salvo gli occhi | Controllo automatico dei toni e revisione di GM |
+| A-08 | M1 | Scala coerente: una sola densità di pixel, classi di grandezza fisse, una persona è alta uguale ovunque | Controllo automatico delle dimensioni per classe |
 | A-04 | M2 | Ogni runa cambia l'aspetto della torre e dei colpi, anche in combinazione | Schermate delle combinazioni |
 | A-05 | M2 | Musica per menu, preparazione, battaglia e boss, che cresce con la tensione; suoni per ogni azione | Ascolto; cicli senza stacchi |
 | A-06 | M1 | Tutto originale, oppure CC0/OFL e indicato in `CREDITS.md` | Controllo a ogni milestone |
@@ -73,21 +76,21 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | T-04 | M2 | 60 fps su iPhone 11 e su un Android di fascia media, con 80 nemici e 300 colpi | Misura su dispositivo |
 | T-05 | M2 | Salvataggi con versione, controllo di integrità e scrittura atomica; se il file è rovinato il gioco riparte senza bloccarsi | Test con file corrotti |
 | T-06 | M2 | Verifiche automatiche su GitHub: test, segreti, avvio del progetto. Permessi minimi e azioni bloccate per hash | Esecuzione verde |
-| T-07 | M4 | App sotto i 150 MB, avvio sotto i 4 secondi | Misura |
+| T-07 | M3 | App sotto i 150 MB, avvio sotto i 4 secondi | Misura |
 | T-08 | M2 | Funziona senza connessione | Prova in modalità aereo |
 
 ## Pubblicità, acquisto e privacy
 
 | ID | M | Requisito | Verifica |
 |---|---|---|---|
-| B-01 | M4 | Annuncio a schermo intero solo a fine livello, dopo la schermata del risultato e prima della scelta successiva. Mai durante il gioco, all'avvio o dopo "Riprova" | Prova manuale |
-| B-02 | M4 | Nessun annuncio nei primi due livelli dopo l'installazione | Test |
-| B-03 | M4 | Se l'annuncio non è pronto o manca la rete, si prosegue subito | Prova in modalità aereo |
-| B-04 | M4 | Acquisto unico "Togli la pubblicità per sempre" a 2,99 €, non consumabile, con ripristino. Il prezzo e lo stato dell'acquisto arrivano dallo store, con copia locale per l'uso senza rete, mai dal salvataggio. Gestisce conferma e pagamenti in sospeso | Acquisto, rimborso e reinstallazione in ambiente di prova |
-| B-05 | M4 | Consenso GDPR prima di caricare annunci e, su iOS, richiesta di tracciamento. Il rifiuto non limita il gioco e la scelta si può cambiare dalle opzioni | Prova su entrambe le piattaforme |
-| B-06 | M4 | Informativa privacy, dichiarazioni degli store e manifest privacy coerenti con i dati raccolti davvero | Controllo QA |
-| B-07 | M4 | Nessuna statistica raccolta da noi nella 1.0 | Controllo del traffico di rete |
-| B-08 | M4 | Pubblico dichiarato dai 13 anni in su | Schede degli store |
+| B-01 | M3 | Annuncio a schermo intero solo a fine livello, dopo la schermata del risultato e prima della scelta successiva. Mai durante il gioco, all'avvio o dopo "Riprova" | Prova manuale |
+| B-02 | M3 | Nessun annuncio nei primi due livelli dopo l'installazione | Test |
+| B-03 | M3 | Se l'annuncio non è pronto o manca la rete, si prosegue subito | Prova in modalità aereo |
+| B-04 | M3 | Acquisto unico "Togli la pubblicità per sempre" a 2,99 €, non consumabile, con ripristino. Il prezzo e lo stato dell'acquisto arrivano dallo store, con copia locale per l'uso senza rete, mai dal salvataggio. Gestisce conferma e pagamenti in sospeso | Acquisto, rimborso e reinstallazione in ambiente di prova |
+| B-05 | M3 | Consenso GDPR prima di caricare annunci e, su iOS, richiesta di tracciamento. Il rifiuto non limita il gioco e la scelta si può cambiare dalle opzioni | Prova su entrambe le piattaforme |
+| B-06 | M3 | Informativa privacy, dichiarazioni degli store e manifest privacy coerenti con i dati raccolti davvero | Controllo QA |
+| B-07 | M3 | Nessuna statistica raccolta da noi nella 1.0 | Controllo del traffico di rete |
+| B-08 | M3 | Pubblico dichiarato dai 13 anni in su | Schede degli store |
 
 ## Cosa servirà dall'utente
 
@@ -95,6 +98,6 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 |---|---|---|
 | Fine M1 | Giocare e dire cosa diverte e cosa annoia | Decide se proseguire o cambiare |
 | M2 | Xcode (gratuito, dall'App Store) e SDK Android; un telefono per le prove | Creare le app |
-| Prima di M4 | Verificare se sei un "trader" per il Digital Services Act; in quel caso preparare recapiti dedicati | Apple pubblica indirizzo, telefono ed email di chi vende nell'UE |
-| M4 | Account Apple Developer (99 $ l'anno), Google Play Console (25 $ una tantum) e AdMob | Pubblicare, vendere e mostrare annunci |
-| M5 | Almeno 12 persone con Android per 14 giorni consecutivi | Google lo richiede agli account personali creati dopo il 13 novembre 2023 |
+| Prima di M3 | Verificare se sei un "trader" per il Digital Services Act; in quel caso preparare recapiti dedicati | Apple pubblica indirizzo, telefono ed email di chi vende nell'UE |
+| M3 | Account Apple Developer (99 $ l'anno), Google Play Console (25 $ una tantum) e AdMob | Pubblicare, vendere e mostrare annunci |
+| M4 | Almeno 12 persone con Android per 14 giorni consecutivi | Google lo richiede agli account personali creati dopo il 13 novembre 2023 |

@@ -1,11 +1,11 @@
 # Avanzamento: GM
 
-**Fatto:** ruoli, ricerca, vision, requisiti, piano M1; revisione di QA recepita (D-011); nome scelto dall'utente (D-007); strumento e stile di ART approvati (D-014).
+**Fatto:** ruoli, vision, requisiti, piano M1; revisione di QA (D-011); nome (D-007); struttura a 3 livelli, 3 difficoltà, rubini e Yggdrasil (D-015); M1-D1 verificata (45 test verdi).
 
-**In corso:** M1. DEV su D1, ART su A3, QA sul controllo dei simboli e poi in attesa dell'interfaccia per il bot.
+**In corso:** M1. DEV su D2, ART sulla schermata semplificata (D-016), QA su Q2.
 
-**Prossimo passo:** quando DEV consegna D1, provarla, assegnare D2 e far partire Q2. Guardare gli asset di A3 man mano che arrivano.
+**Prossimo passo:** approvare o correggere la nuova schermata di ART, poi far rifare gli asset. Provare D2 appena si vede il campo di gioco. Leggere il rapporto Q2 sulla Vedetta troppo forte.
 
 **Da sapere:**
-- Nella cartella madre c'è un collegamento temporaneo `runefjord` verso `vikings`: va tolto quando DEV ha finito D1.
-- Prima di M4: ricerca nei registri dei marchi per "Next Stop Valhalla".
+- Prima di M3: ricerca nei registri dei marchi per "Next Stop Valhalla".
+- Scrivere `docs/m2.md` solo dopo che l'utente ha provato M1.

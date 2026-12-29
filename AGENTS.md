@@ -67,7 +67,7 @@ I token possono finire in qualsiasi momento. Chi riprende deve poter ripartire d
 ## Costruire una volta, riusare sempre
 
 - Se fai la stessa cosa per la seconda volta, trasformala in uno strumento, un componente o un dato. Prima di scrivere qualcosa, cerca se esiste già.
-- Torri, rune, nemici, doni e livelli sono **dati**. Aggiungerne uno non deve richiedere modifiche al motore di gioco, salvo un effetto davvero nuovo.
+- Torri, rune, nemici, livelli, difficoltà e nodi di Yggdrasil sono **dati**. Aggiungerne uno non deve richiedere modifiche al motore di gioco, salvo un effetto davvero nuovo.
 - Gli asset si rigenerano con un comando a partire dai sorgenti in `art/`. Non si ritocca a mano un file esportato.
 - Ogni strumento ha un `--help` o una breve guida nel README della sua cartella.
 - **Refactoring:** a fine milestone ognuno riordina le proprie cartelle: duplicati, codice e asset inutilizzati, file troppo grandi (indicativamente oltre 400 righe), nomi incoerenti, peso delle texture. Il refactoring sta in commit separati e non cambia il comportamento.

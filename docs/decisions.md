@@ -4,7 +4,7 @@ Una voce per decisione, con motivo e conseguenze. Per cambiarne una se ne aggiun
 
 ## D-001: Godot 4.8 con GDScript
 **Motivo:** gratuito e open source, adatto al 2D, esporta su iOS e Android. Scene e script sono file di testo e il gioco si può eseguire senza finestra, quindi il team può provarlo da riga di comando.
-**Conseguenze:** pubblicità e acquisti passano da plugin. Candidati visti il 29/12/2026, da provare in M2 e scegliere prima di M4: `poingstudios/godot-admob-plugin` (MIT), `godot-sdk-integrations/godot-google-play-billing` (MIT) e `godot-sdk-integrations/godot-storekit2` (MIT, ancora alla versione 0.2: è il rischio maggiore).
+**Conseguenze:** pubblicità e acquisti passano da plugin. Candidati visti il 29/12/2026, da provare in M2 e scegliere prima di M3: `poingstudios/godot-admob-plugin` (MIT), `godot-sdk-integrations/godot-google-play-billing` (MIT) e `godot-sdk-integrations/godot-storekit2` (MIT, ancora alla versione 0.2: è il rischio maggiore).
 
 ## D-002: simulazione separata dalla grafica
 **Motivo:** le combinazioni di rune sono troppe per provarle a mano. Una simulazione ripetibile permette a QA di giocare centinaia di partite in automatico.
@@ -29,7 +29,7 @@ Othala, Sowilo, Tiwaz, Algiz ed Eihwaz non si usano per l'associazione con simbo
 ## D-007: il gioco si chiama "Next Stop Valhalla", il progetto "vikings"
 **Nome commerciale:** `Next Stop Valhalla`, scelto dall'utente il 29/12/2026. Si scrive così, senza due punti né virgola, in tutte le lingue. Riserve: "Valhalla Later" e "Kraken Season".
 **Nome del progetto:** cartella e repository restano `vikings`, come chiesto dall'utente.
-**Conseguenze:** nel codice il nome compare solo nella chiave `app.title`. Le ricerche del 29/12/2026 su App Store, Google Play, Steam, itch.io e web non hanno trovato giochi omonimi; esiste un episodio della serie TV "Oz" intitolato "Next Stop, Valhalla". Prima di M4 serve una ricerca nei registri dei marchi (EUIPO, USPTO, UIBM), che non è stata fatta.
+**Conseguenze:** nel codice il nome compare solo nella chiave `app.title`. Le ricerche del 29/12/2026 su App Store, Google Play, Steam, itch.io e web non hanno trovato giochi omonimi; esiste un episodio della serie TV "Oz" intitolato "Next Stop, Valhalla". Prima di M3 serve una ricerca nei registri dei marchi (EUIPO, USPTO, UIBM), che non è stata fatta.
 
 ## D-008: codice riservato fino a nuova decisione
 Nessuna licenza open source per ora: senza licenza restano validi tutti i diritti d'autore. Il repository è pubblico (D-009), quindi chiunque può leggere il codice ma non riutilizzarlo. L'utente può cambiare questa scelta quando vuole.
@@ -44,7 +44,7 @@ Nessuna licenza open source per ora: senza licenza restano validi tutti i diritt
 
 ## D-011: esito della revisione M1-Q1
 Accolti i punti 1-8 e 10 di `qa/reports/m1-design-review.md`, comprese le soglie segnate con (*) in `qa/plan.md`. Regole in `vision.md` e `requirements.md`. Precisazioni:
-- **Punto 1:** nella saga 2 rune per livello. M1 ne offre 4 perché comprime un atto in un livello.
+- **Punto 1:** superato da D-015: ogni livello offre 4 rune, in M1 come nel gioco finale.
 - **Punto 2:** ogni copia di una torre costa il 25% in più della precedente (composto); la Nave scudata ha armatura fissa di 3 per colpo. Sono valori nei dati, da correggere con il bot.
 - **Punto 5:** il limite di un colpo per generazione vale per catena, altrimenti Berkano non potrebbe colpire tre volte lo stesso nemico.
 - **Punto 9:** accolto tranne i 6 minuti minimi tra due annunci, perché l'utente ha chiesto l'annuncio a fine livello.
@@ -60,3 +60,19 @@ Pillow 12.0.0 (licenza MIT-CMU) per leggere e scrivere immagini, hatchling 1.28.
 La schermata `art/scenes/battle.toml` e `art/STYLE.md` sono il riferimento per la produzione. Condizioni:
 - serve una disposizione compatta per schermi 16:9 (216x384): quella attuale occupa 468 px in altezza;
 - i simboli entrano nel gioco dopo il controllo di QA (D-006).
+
+## D-015: tre livelli, tre difficoltà, rubini e Yggdrasil
+**Motivo:** richiesta dell'utente del 29/12/2026.
+**Conseguenze:**
+- La saga a livelli concatenati e i doni degli dei escono dalla prima versione; restano come idee per il dopo.
+- Le rune valgono per un livello: la varietà roguelike sta dentro il livello, la crescita permanente nell'albero.
+- La progressione ora dà anche potenza, non solo varietà. Per questo il bilanciamento si misura con albero vuoto, a metà e completo (G-20).
+- Le milestone sono state rinumerate: M2 contenuti completi, M3 pubblicità e store, M4 pubblicazione.
+- Il nome si scrive **Yggdrasil**, forma corrente in italiano e inglese (in norreno Yggdrasill).
+
+## D-016: stile più essenziale e scala coerente
+**Motivo:** l'utente vuole una pixel art più semplice e dimensioni coerenti. Sostituisce l'approvazione di D-014 finché GM non approva la nuova schermata.
+**Conseguenze:** A-07 e A-08. Gli asset già esportati si rifanno. Il cartello della fermata è eliminato; il suo spirito passa ai gridi dei vichinghi.
+
+## D-017: scelte di DEV in M1-D1
+Confermate: i colpi di Berkano si dividono l'armatura, perché una fusione non deve mai essere peggiore; il ghiaccio appena formato non si frantuma nello stesso istante; con la runa sulla singola torre, venderla restituisce le rune; la vita dei nemici cresce con le ondate, purché ogni livello introduca difficoltà anche con nemici e combinazioni diverse.

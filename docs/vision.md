@@ -11,16 +11,36 @@ Ogni idea deve rafforzarne almeno uno. In caso di conflitto vince quello più in
 1. **Le rune si fondono.** Il momento più bello è "aspetta, cosa succede se metto insieme queste due?". Ogni combinazione ha senso, si vede e può sorprendere.
 2. **Il mare è un'arma.** L'acqua conduce i fulmini, si ghiaccia, brucia, spinge. Non è solo la strada dei nemici.
 3. **Ogni scoglio conta.** Poco spazio, posizioni diverse tra loro, percorso modificabile. Dove metti una torre conta quanto quale torre scegli.
-4. **Si perde ridendo.** Partite brevi, sconfitte comprensibili e spettacolari, voglia immediata di riprovare.
+4. **Si perde ridendo.** Livelli brevi, sconfitte comprensibili e spettacolari, voglia immediata di riprovare.
 
 ## Una partita
 
-Una partita si chiama **saga**: 3 atti da 4 livelli, l'ultimo di ogni atto con un boss. Un livello dura 3-4 minuti e si salva tra uno e l'altro, quindi si può giocare un livello alla volta.
+La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e difficile**. Un livello dura 3-5 minuti. Vincendo si ottengono **rubini**, da spendere nell'albero **Yggdrasil** per talenti, torri e potenziamenti permanenti.
 
 1. **Prepara.** Guarda il percorso e la prossima ondata, piazza torri e zattere. La pausa è sempre disponibile e si può costruire mentre è attiva.
 2. **Difendi.** 6-8 ondate. Chi chiama l'ondata in anticipo riceve oro.
-3. **Fondi.** Due volte per livello, dopo le ondate 2 e 4, scegli una runa su due e incidila su un tipo di torre.
-4. **Scegli.** A fine livello prendi una ricompensa su tre tra torri e doni degli dei, poi riparti.
+3. **Fondi.** Dopo le ondate 1, 2, 4 e 5 scegli una runa su due e incidila su un tipo di torre. Le rune valgono per quel livello: ogni tentativo è una build nuova.
+4. **Cresci.** A fine livello incassi i rubini, sblocchi qualcosa in Yggdrasil e riparti, con un livello nuovo o con una difficoltà più alta.
+
+### I tre livelli
+
+| Livello | Idea | Domanda | Finale |
+|---|---|---|---|
+| **1. Fiordo di casa** | Acque calme, due passaggi | Sai scegliere dove costruire? | Ondata mista |
+| **2. Mare di ghiaccio** | Lastre che si sciolgono e si riformano, cambiando il percorso | Sai adattarti? | Flotta di Navi scudate |
+| **3. Bocca del Kraken** | Acque profonde, nemici sommersi | Sai difendere tutte le quote? | Boss: il Kraken in ferie |
+
+### Le tre difficoltà
+
+Cambiano le regole, non solo la vita dei nemici.
+
+| | Facile | Medio | Difficile |
+|---|---|---|---|
+| Per chi | Chi impara o vuole rilassarsi | L'esperienza di riferimento | Chi ha già una build in testa |
+| Nemici | Meno numerosi, meno resistenti | Tutti i tipi del livello | Ondate con combinazioni nuove e nemici corazzati |
+| Aiuti | Una zattera e un po' d'oro in più | Nessuno | Una zattera in meno |
+
+Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio. Ogni livello si apre vincendo il precedente a qualsiasi difficoltà.
 
 ### Il fiordo
 
@@ -31,18 +51,17 @@ Una partita si chiama **saga**: 3 atti da 4 livelli, l'ultimo di ogni atto con u
 
 ### I dieci vichinghi
 
-I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla riva e impazienti di combattere. Quando un nemico supera le difese, uno di loro (o più, se il nemico è grosso) gli salta addosso urlando di gioia, lo porta via con sé e parte per il Valhalla. Per loro è una bella notizia; per te no, perché quando la riva resta vuota il fiordo cade.
+I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla riva e impazienti di combattere. Quando un nemico supera le difese, uno di loro (o più, se il nemico è grosso) gli salta addosso gridando qualcosa di assurdo, lo porta via con sé e parte per il Valhalla. Per loro è una bella notizia; per te no, perché quando la riva resta vuota il fiordo cade.
 
 - Finché aspettano, reagiscono: esultano, si annoiano, affilano le asce, litigano per chi va prima.
-- Ognuno ha una propria battuta d'addio.
-- Sulla riva c'è un cartello di legno, come a una fermata: "Prossima fermata: Valhalla". Loro aspettano il passaggio; tu fai di tutto perché lo perdano. È il gioco racchiuso nel titolo.
-- Dopo ogni boss due vichinghi tornano dal Valhalla, controvoglia. Una nuova saga riparte da dieci.
+- **Il grido del salto:** appare in un fumetto, senza fermare il gioco. Ognuno ne ha almeno tre, coerenti con il suo carattere, e non si ripetono finché non sono finiti. Per esempio: "Tenetemi la birra!" (il bevitore), "Ai miei tempi si affogava meglio!" (la nonna), "Questa la metto in rima!" (lo scaldo), "Prossima fermata: Valhalla!" (il capo, solo se è l'ultimo rimasto).
+- Ogni livello riparte da dieci.
 
 ## Torri
 
 La **mano** contiene fino a 5 tipi di torre. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più.
 
-**Le rune si incidono sul tipo di torre, non sulla singola torre.** Se metti Kenaz sugli arcieri, tutti gli arcieri tirano frecce infuocate per il resto della saga. Così la build cresce per tutta la partita, si vede sullo schermo e richiede pochi tocchi.
+**Le rune si incidono sul tipo di torre, non sulla singola torre.** Se metti Kenaz sugli arcieri, tutti gli arcieri tirano frecce infuocate fino alla fine del livello. Così la build cresce di ondata in ondata, si vede sullo schermo e richiede pochi tocchi.
 
 | Torre | Bersagli | Carattere | Milestone |
 |---|---|---|---|
@@ -52,10 +71,10 @@ La **mano** contiene fino a 5 tipi di torre. Le torri si costruiscono con l'oro 
 | Menhir | nessuno | **Trasmette alle torri adiacenti una runa per grado** | M1 |
 | Albero dei corvi | volanti, galleggianti | Corvi che inseguono il bersaglio | M2 |
 | Arpione | galleggianti, sommersi | Trafigge e trascina indietro | M2 |
-| Corno | tutti | Onda sonora che respinge | M3 |
-| Idromeleria | nessuno | Le torri vicine sparano più in fretta ma meno dritto | M3 |
-| Sauna | galleggianti, sommersi | Nube di vapore che rallenta e fa emergere | M3 |
-| Drakkar | galleggianti | Torre che pattuglia sull'acqua | M3 |
+| Corno | tutti | Onda sonora che respinge | dopo |
+| Idromeleria | nessuno | Le torri vicine sparano più in fretta ma meno dritto | dopo |
+| Sauna | galleggianti, sommersi | Nube di vapore che rallenta e fa emergere | dopo |
+| Drakkar | galleggianti | Torre che pattuglia sull'acqua | dopo |
 
 ## Rune
 
@@ -79,7 +98,7 @@ Ogni tipo di torre ha 3 incavi. Una runa modifica una fase del colpo (lancio, vo
 | Laguz (acqua) | Il colpo bagna e spinge | M2 |
 | Raidho (viaggio) | Il colpo insegue il bersaglio | M2 |
 | Uruz (forza) | Il colpo trapassa | M2 |
-| Fehu, Jera, Ansuz, Gebo, Perthro, Nauthiz | Oro, crescita, eco, scambio, caso, disperazione | M3 |
+| Fehu, Jera, Ansuz, Gebo, Perthro, Nauthiz | Oro, crescita, eco, scambio, caso, disperazione | dopo |
 
 ### Reazioni
 
@@ -93,7 +112,7 @@ Regole generali, valide per qualunque fonte. Gli stati appartengono anche alle *
 
 ### Bindrune
 
-Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui sono le nostre sinergie: tutte le coppie funzionano grazie alla regola della somma, e alcune ottengono anche un nome, un simbolo e un tocco in più. Alla prima scoperta il gioco si ferma un istante, mostra il nuovo simbolo e lo scrive nel **Codice**.
+Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui sono le nostre sinergie: tutte le coppie funzionano grazie alla regola della somma, e alcune ottengono anche un nome, un simbolo e un tocco in più. Alla prima scoperta il gioco si ferma un istante, mostra il nuovo simbolo e lo scrive nel **Codice**, la raccolta delle scoperte.
 
 | Fusione | Nome | Somma dei due effetti | Tocco in più |
 |---|---|---|---|
@@ -115,17 +134,37 @@ Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui s
 - Gli effetti secondari (schegge, salti, nubi) colpiscono tutte le quote.
 - Ogni colpo lanciato ha una propria catena di effetti, che si ferma alla terza generazione. Nella stessa catena un nemico è colpito al massimo una volta per generazione. I tre colpi di Berkano sono tre catene distinte.
 
-## Doni degli dei
+## Rubini e Yggdrasil
 
-Oggetti passivi validi per tutta la saga. Devono cambiare il modo di giocare, non aggiungere "+5%".
+Yggdrasil, l'albero che nella mitologia norrena regge i nove mondi, è la schermata di crescita permanente. Cresce davvero: ogni nodo acceso fa spuntare foglie, luci e abitanti. Lo scoiattolo **Ratatoskr**, che nel mito porta insulti su e giù per il tronco, spiega i nodi e commenta le scelte.
 
-- **Capra di Thor:** la prima torre venduta in ogni livello rimborsa tutto il suo costo.
-- **Occhio di Odino:** vedi due ondate in anticipo, ma hai una scelta in meno tra le ricompense.
-- **Collana di Freyja:** i nemici congelati attirano gli altri.
-- **Martello in prestito:** ogni 30 uccisioni cade un fulmine dove tocchi.
-- **Gatti di Freyja:** due gatti camminano tra le torri; quella su cui si siedono spara il doppio.
-- **Barba di Njörðr:** le zattere si possono riprendere tra un'ondata e l'altra.
-- **Patti di Loki:** doni molto forti con un prezzo dichiarato. Per esempio: "ogni runa vale doppio, ma un vichingo scommette contro di te e parte subito".
+### Rubini
+
+| Difficoltà | Prima vittoria | Impresa: nessun vichingo perso | Vittorie successive |
+|---|---|---|---|
+| Facile | 3 | +1 | 1 |
+| Medio | 5 | +2 | 1 |
+| Difficile | 8 | +3 | 2 |
+
+- Con tutte le prime vittorie e le imprese si ottengono 66 rubini. L'albero intero ne costa 60: si completa giocando bene, senza ripetere livelli per forza.
+- Una sconfitta dopo metà livello dà 1 rubino, al massimo una volta per livello e difficoltà: chi è bloccato riceve una spinta.
+- I rubini **non si comprano** e non si ottengono guardando pubblicità.
+- Si possono riassegnare tutti in ogni momento, gratis: sperimentare non deve costare.
+
+### I tre rami
+
+Tre tipi di nodo: **torri** nuove, **talenti** che cambiano il modo di giocare, **potenziamenti** piccoli e permanenti. I potenziamenti sono la minoranza.
+
+| Ramo | Nodi |
+|---|---|
+| **Midgard** (torri) | Albero dei corvi (torre); Arpione (torre); Fondamenta: la prima torre di ogni livello costa la metà; Mastro d'ascia: vendere rimborsa tutto tra un'ondata e l'altra; Mira: +5% di portata, 2 gradi |
+| **Asgard** (rune) | Laguz, Raidho, Uruz (rune); Occhio di Odino: tre rune tra cui scegliere invece di due; Ripensamento: cambia l'offerta una volta per livello; Eredità: inizi con una runa a scelta |
+| **Niflheim** (mare e vichinghi) | Zattera in più; Barba di Njörðr: le zattere si possono riprendere tra un'ondata e l'altra; Ultimo saluto: chi salta addosso a un nemico ferisce anche i vicini; Acque inquiete: le reazioni sull'acqua durano di più; Tesoretto: +10% di oro iniziale, 2 gradi |
+
+### Equilibrio
+
+- Facile si vince in tutti i livelli **senza alcun nodo**. Medio è alla portata con pochi nodi, difficile con circa metà albero e una buona build.
+- L'albero intero non deve rendere banale il difficile: aggiunge possibilità, non forza bruta.
 
 ## Nemici
 
@@ -139,18 +178,19 @@ Ogni nemico pone una domanda alla difesa. Nemici nuovi, non solo più resistenti
 | Draugr nuotatore | sommerso | Sai colpire sott'acqua? | M2 |
 | Barca dello sciamano | galleggiante | Sai scegliere chi eliminare prima? | M2 |
 | Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | M2 |
-| **Boss: Kraken in ferie** | sommerso | Afferra le zattere e chiude passaggi | M2 |
-| **Boss: Naglfar** | galleggiante | Nave di unghie che perde pezzi, e i pezzi combattono | M3 |
-| **Boss: Jörmungandr** | tutte | Il serpente è così lungo da diventare parte della mappa | M3 |
+| **Boss: Kraken in ferie** | sommerso | Afferra le zattere e chiude passaggi. Costa 5 vichinghi | M2 |
+| **Boss: Naglfar** | galleggiante | Nave di unghie che perde pezzi, e i pezzi combattono | dopo |
+| **Boss: Jörmungandr** | tutte | Il serpente è così lungo da diventare parte della mappa | dopo |
 
-## Progressione
+## Dopo la prima versione
 
-- Le imprese sbloccano nuove torri, rune, doni e vichinghi, che entrano nel mazzo delle saghe successive. Si sblocca **varietà**, non potenza.
-- Il Codice raccoglie bindrune, nemici e vichinghi.
-- Vinta una saga, si aprono livelli di difficoltà ("Inverni") con regole aggiuntive.
+Idee conservate, da riprendere solo se la 1.0 piace. Non si progettano ora:
+
+- **Saga:** una serie di livelli di fila in cui la build si conserva, con doni degli dei e Patti di Loki.
+- Altri livelli e boss (Naglfar, Jörmungandr), torri (Corno, Idromeleria, Sauna, Drakkar) e rune (Fehu, Jera, Ansuz, Gebo, Perthro, Nauthiz).
 
 ## Cosa non è
 
 - Niente energia, valute a pagamento, casse premio, timer o notifiche insistenti.
-- Niente vantaggi in vendita. L'unico acquisto toglie la pubblicità.
+- Niente vantaggi in vendita, nemmeno i rubini. L'unico acquisto toglie la pubblicità.
 - Niente account, server o multiplayer nella versione 1.0.
