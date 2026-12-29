@@ -1,6 +1,7 @@
 {
-  "fire_pool": { "duration": 2.5, "layers": ["floating"], "element": "fire" },
-  "ice": { "duration": 3.0, "layers": ["floating"], "slow": 0.4 },
-  "steam": { "duration": 2.0, "layers": ["floating", "submerged", "flying"], "slow": 0.3, "surfaces": true, "wets": true },
-  "boiling_steam": { "duration": 1.6, "layers": ["floating", "submerged", "flying"], "slow": 0.3, "surfaces": true, "wets": true }
+  "burning": { "duration": 2.5, "layers": ["floating"], "element": "fire" },
+  "frozen": { "duration": 3.0, "layers": ["floating"], "slow": 0.4, "becomes": "wet" },
+  "wet": { "duration": 3.0, "layers": ["floating"], "wets": true },
+  "steam": { "duration": 2.0, "layers": ["floating", "submerged", "flying"], "slow": 0.3, "surfaces": true },
+  "boiling_steam": { "duration": 1.6, "layers": ["floating", "submerged", "flying"], "slow": 0.3, "surfaces": true }
 }

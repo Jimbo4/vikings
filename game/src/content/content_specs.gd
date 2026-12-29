@@ -18,7 +18,7 @@ static func all() -> Dictionary:
 		"runes": S.table(_rune()),
 		"bindrunes": S.table(_bindrune()),
 		"rafts": S.table(S.object({"cells": S.list(_cell(), 1, 4)})),
-		"villagers": S.list(S.text(), 1, 10),
+		"vikings": S.list(S.text(), 1, 10),
 		"levels": S.table(_level()),
 	}
 
@@ -37,24 +37,24 @@ static func _factor() -> Dictionary:
 
 static func _rules() -> Dictionary:
 	return S.object({
+		"rune_target": S.text(["type", "tower"]),
 		"rune_slots": S.integer(1, 5),
 		"sell_refund": S.num(0.0, 1.0),
 		"copy_cost_growth": S.num(0.0, 1.0),
 		"intermission": S.num(1.0, 120.0),
-		"early_call_gold_per_second": S.num(0.0, 100.0),
+		"early_call_max_share": S.num(0.0, 1.0),
 		"max_active_waves": S.integer(1, 20),
-		"rafts_during_waves": S.flag(),
 		"min_damage": S.num(0.0, 100.0),
 		"max_projectiles": S.integer(1, 300),
 		"max_hits_per_tick": S.integer(1, 5000),
-		"max_chain_depth": S.integer(1, 5),
+		"max_generations": S.integer(1, 5),
 	})
 
 
 static func _tower() -> Dictionary:
 	var attack: Dictionary = S.object({
 		"targets": S.list(S.text(LAYERS), 1, 3),
-		"delivery": S.text(["homing", "lob"]),
+		"delivery": S.text(["guided", "lob"]),
 	}, {
 		"speed": [S.num(1.0, 19.0), 9.0],
 		"flight_time": [_seconds(), 0.5],
@@ -82,7 +82,7 @@ static func _enemy() -> Dictionary:
 		"armor": S.num(),
 		"speed": S.num(0.05, 5.0),
 		"gold": S.integer(),
-		"villagers": S.integer(1, 10),
+		"vikings": S.integer(1, 10),
 		"freeze_threshold": S.integer(1, 100),
 	})
 
@@ -90,7 +90,7 @@ static func _enemy() -> Dictionary:
 static func _statuses() -> Dictionary:
 	return S.object({
 		"burning": S.object({}),
-		"chilled": S.object({"duration": _seconds(), "slow": S.num(0.0, 0.95)}),
+		"chilled": S.object({"duration": _seconds()}),
 		"frozen": S.object({
 			"duration": _seconds(),
 			"repeat_factor": S.num(0.0, 1.0),
@@ -107,6 +107,7 @@ static func _zone() -> Dictionary:
 		"element": [S.text(["fire", "cold"]), ""],
 		"surfaces": [S.flag(), false],
 		"wets": [S.flag(), false],
+		"becomes": [S.text(), ""],
 	})
 
 
@@ -120,7 +121,7 @@ static func _reaction() -> Dictionary:
 		"ground": [S.text(), ""],
 	}
 	var effects: Dictionary = {
-		"extra_jumps": {"jumps": S.integer(1, 20)},
+		"discharge": {"damage_factor": _factor(), "radius": S.num(0.1, 5.0)},
 		"freeze": {"zone": S.text()},
 		"burst": {"damage_factor": _factor(), "splash_factor": _factor(), "radius": S.num(0.1, 5.0)},
 		"zone": {"zone": S.text()},
@@ -131,18 +132,20 @@ static func _reaction() -> Dictionary:
 static func _rune() -> Dictionary:
 	return _effects({}, {
 		"burn": {"levels": _levels({"dps": S.num(), "damage_ratio": _factor(), "duration": _seconds()})},
-		"chill": {"levels": _levels({"stacks": S.integer(1, 100)})},
+		"chill": {"levels": _levels({"stacks": S.integer(1, 100), "slow": S.num(0.0, 0.95)})},
 		"chain": {"levels": _levels({"jumps": S.integer(1, 20), "damage_factor": _factor(), "range": S.num(0.1, 12.0)})},
 		"shards": {"levels": _levels({"count": S.integer(1, 20), "damage_factor": _factor(), "range": S.num(0.1, 12.0)})},
+		"volley": {"levels": _levels({"count": S.integer(2, 9), "damage_factor": _factor(), "spread": S.num(0.0, 3.0)})},
 	})
 
 
 static func _bindrune() -> Dictionary:
 	return _effects({"runes": S.list(S.text(), 2, 2)}, {
-		"meteors": {"fall_time": _seconds(), "area": S.num(0.1, 5.0), "damage_factor": _factor(), "range_bonus": S.num(0.0, 12.0)},
+		"joined_flames": {},
+		"shard_flames": {},
 		"frozen_burst": {"count": S.integer(1, 20), "damage_factor": _factor()},
-		"impact_zone": {"zone": S.text(), "dps": S.num(), "damage_ratio": _factor()},
-		"frozen_arc": {"extra_jumps": S.integer(0, 20)},
+		"hot_steam": {"instead_of": S.text(), "zone": S.text(), "dps": S.num(), "damage_ratio": _factor()},
+		"frozen_arc": {"range_factor": S.num(1.0, 20.0)},
 	})
 
 
@@ -160,12 +163,13 @@ static func _level() -> Dictionary:
 		"map": S.list(S.text(), SimGrid.HEIGHT, SimGrid.HEIGHT),
 		"rafts": S.list(S.text(), 0, 5),
 		"rune_offers_after_waves": S.list(S.integer(1, 100)),
-		"waves": S.list(S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}), 1, 20),
+		"waves": S.list(S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {"hp_factor": [S.num(0.1, 100.0), 1.0]}), 1, 20),
 	})
 
 
+## One entry per copy of the rune: at most two copies count.
 static func _levels(fields: Dictionary) -> Dictionary:
-	return S.list(S.object(fields), 1, 3)
+	return S.list(S.object(fields), 1, 2)
 
 
 static func _effects(common: Dictionary, effects: Dictionary, optional: Dictionary = {}) -> Dictionary:

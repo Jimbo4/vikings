@@ -11,7 +11,7 @@ const NO_CELL := Vector2i(-1, -1)
 
 enum Terrain { WATER, ROCK, CLIFF }
 
-const LEGEND: Dictionary = {".": Terrain.WATER, "E": Terrain.WATER, "V": Terrain.WATER, "R": Terrain.ROCK, "X": Terrain.CLIFF}
+const LEGEND: Dictionary = {".": Terrain.WATER, "E": Terrain.WATER, "S": Terrain.WATER, "R": Terrain.ROCK, "X": Terrain.CLIFF}
 ## Order used to break ties between routes of equal length.
 const DIRECTIONS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP]
 
@@ -19,7 +19,7 @@ var terrain: PackedByteArray
 ## Raft index covering each cell, or -1.
 var raft: PackedInt32Array
 var entries: Array[Vector2i] = []
-var village: Array[Vector2i] = []
+var shore: Array[Vector2i] = []
 
 var _fields: Dictionary[int, PackedInt32Array] = {}
 
@@ -34,8 +34,8 @@ func _init(map: Array) -> void:
 			terrain[y * WIDTH + x] = LEGEND[symbol]
 			if symbol == "E":
 				entries.append(Vector2i(x, y))
-			elif symbol == "V":
-				village.append(Vector2i(x, y))
+			elif symbol == "S":
+				shore.append(Vector2i(x, y))
 
 
 static func map_errors(map: Array, path: String) -> PackedStringArray:
@@ -47,7 +47,7 @@ static func map_errors(map: Array, path: String) -> PackedStringArray:
 	for symbol: String in joined:
 		if not LEGEND.has(symbol):
 			errors.append("%s: unknown symbol \"%s\", use %s" % [path, symbol, " ".join(PackedStringArray(LEGEND.keys()))])
-	for symbol: String in ["E", "V"]:
+	for symbol: String in ["E", "S"]:
 		if not joined.contains(symbol):
 			errors.append("%s: at least one \"%s\" is needed" % [path, symbol])
 	return errors
@@ -106,7 +106,7 @@ func with_raft(cells: Array[Vector2i]) -> PackedInt32Array:
 	return layer
 
 
-## Steps to the village from every cell for the current rafts.
+## Steps to the shore from every cell for the current rafts.
 func field(size: int) -> PackedInt32Array:
 	if not _fields.has(size):
 		_fields[size] = compute_field(size, raft)
@@ -119,7 +119,7 @@ func compute_field(size: int, raft_layer: PackedInt32Array) -> PackedInt32Array:
 	distance.resize(CELLS)
 	distance.fill(UNREACHABLE)
 	var queue: Array[Vector2i] = []
-	for goal: Vector2i in village:
+	for goal: Vector2i in shore:
 		for dy: int in size:
 			for dx: int in size:
 				var cell := Vector2i(goal.x - dx, goal.y - dy)
@@ -153,7 +153,7 @@ static func next_cell(distance: PackedInt32Array, cell: Vector2i, heading: Vecto
 	return NO_CELL
 
 
-## Cells crossed from an entry to the village; empty when there is no way.
+## Cells crossed from an entry to the shore; empty when there is no way.
 static func route(distance: PackedInt32Array, start: Vector2i) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
 	if distance[index(start)] < 0:

@@ -1,6 +1,6 @@
 {
   "burning": {},
-  "chilled": { "duration": 3.0, "slow": 0.3 },
+  "chilled": { "duration": 3.0 },
   "frozen": { "duration": 1.5, "repeat_factor": 0.8, "min_duration": 0.5, "immunity": 2.5 },
   "wet": { "duration": 4.0 }
 }

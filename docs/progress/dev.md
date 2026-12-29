@@ -1,13 +1,14 @@
 # Avanzamento: DEV
 
-**Fatto (M1-D1):** progetto Godot in `game/`; dati in `game/data/` controllati da `src/content/`; simulazione a 20 passi al secondo in `src/sim/` (percorsi, zattere, torri, nemici, rune, reazioni); partite automatiche con `tools/play.gd`.
+**Fatto (M1-D1):** checkpoint da a) a f). Dati validati, percorsi e zattere, torri e nemici, rune con regola della somma, reazioni e limiti, laboratorio, partite automatiche, test, testi in italiano e inglese, `game/README.md` con l'interfaccia per il bot.
 
-**In corso (M1-D1), in ordine:**
-1. Allineare il motore a D-011 e alla vision nuova: berkano e `muspell_fan`, regola della somma, `vikings` al posto di `villagers`, stati sulle caselle d'acqua, zattere solo senza nemici in campo, copie +25%, massimo 2 copie di una runa, sostituzione delle rune, opzione runa sul tipo / sulla torre.
-2. Test automatici in `game/tests/` e comando unico per eseguirli.
-3. `game/README.md` con l'interfaccia per il bot, poi avviso a QA.
-4. Testi in italiano e inglese in `game/locale/strings.csv`.
+**In corso:** prima taratura dei numeri in `game/data/` (la Vedetta è ancora troppo forte, Braciere e Menhir troppo deboli). Il bilanciamento vero arriva dal bot di QA in M1-Q2.
 
-**Prossimo passo:** punto 1, da `src/sim/shot_profile.gd` e `src/sim/sim_combat.gd`.
+**Prossimo passo:** riferire a GM e aspettare M1-D2, checkpoint a): campo e nemici a schermo. Partire da `game/src/app/main.gd`.
 
-**Da sapere:** dopo un clone, o dopo aver aggiunto uno script con `class_name`, serve `godot --headless --path game --import`. Al primo import Godot segnala che mancano le traduzioni: è normale, le sta creando.
+**Da sapere:**
+- Dopo un clone, o dopo aver aggiunto uno script con `class_name`, serve `godot --headless --path game --import`. Al primo import Godot segnala che mancano le traduzioni: è normale, le sta creando.
+- Per D2, da ART: terreno a griglia doppia sfalsata di 12 px, vichinghi su una striscia sotto la riga 11 (`art/STYLE.md`, `art/pix/scene.py`). Le animazioni delle torri finiscono col grado: `idle_1`, `attack_1`. Il Menhir ha solo `idle_*`.
+- Per D3, da ART: ogni colpo sceglie il fotogramma iniziale degli strati dal proprio id, non dal tempo (D-006).
+- Tutti i nemici di M1 occupano una casella; percorsi e zattere funzionano già anche con nemici 2x2.
+- Stato `chilled`: esiste sui nemici, non sulle caselle, perché nessuna reazione lo usa a terra.

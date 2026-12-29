@@ -1,13 +1,14 @@
 class_name Zone
 extends RefCounted
-## Lasting effect on one cell. There is at most one zone of each kind per cell.
+## State of one cell: "burning", "frozen", "wet", "steam"... There is at most one
+## zone of each kind per cell.
 
 var id: int
 var kind: String
 var cell_index: int
 var ticks_left: int
 var dps: float
-## Element strength and owner, in the same form used by shots.
+## Element strength, owner and runes, in the same form used by shots.
 var profile: ShotProfile
 var layers: int
 var element: String

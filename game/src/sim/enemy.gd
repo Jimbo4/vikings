@@ -9,7 +9,8 @@ const LAYER_BITS: Dictionary = {"floating": LAYER_FLOATING, "submerged": LAYER_S
 
 var id: int
 var type: String
-var wave: int
+## Index of its wave, or -1 in the laboratory.
+var wave: int = -1
 var alive := true
 
 var max_hp: float
@@ -21,22 +22,26 @@ var layer: int
 var size: int
 var radius: float
 var gold: int
-var villagers: int
+## Vikings it takes along when it reaches the shore.
+var vikings: int
 var freeze_threshold: int
 
 var pos: Vector2
 var cell: Vector2i
 var next: Vector2i
 var heading := Vector2i.DOWN
-## Tiles left to the village. Towers aim at the lowest value.
+## Tiles left to the shore. Towers aim at the lowest value.
 var remaining: float
 
 var burn_ticks: int
 var burn_dps: float
-var burn_tower: String
+var burn_profile: ShotProfile
 var chill_ticks: int
 var chill_stacks: int
+var chill_slow: float
 var frozen_ticks: int
+## Tick of the last freeze: new ice cannot be shattered before the next one.
+var frozen_since: int = -1
 var freeze_count: int
 var freeze_immunity: int
 var wet_ticks: int
@@ -69,6 +74,7 @@ func clear_status(status: String) -> void:
 		"chilled":
 			chill_ticks = 0
 			chill_stacks = 0
+			chill_slow = 0.0
 		"frozen":
 			frozen_ticks = 0
 		"wet":

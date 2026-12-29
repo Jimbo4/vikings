@@ -79,26 +79,10 @@ func _load_content() -> Content:
 	for override: String in _overrides:
 		var parts: PackedStringArray = override.split("=", true, 1)
 		var json := JSON.new()
-		if parts.size() != 2 or json.parse(parts[1]) != OK or not _set_value(raw, parts[0].split("."), json.data):
+		if parts.size() != 2 or json.parse(parts[1]) != OK or not Content.set_raw(raw, parts[0], json.data):
 			content.errors.append("--set: cannot apply \"%s\"" % override)
 			return content
 	return Content.build(raw)
-
-
-## Replaces an existing value; a wrong path is an error, not a new field.
-func _set_value(raw: Dictionary, keys: PackedStringArray, value: Variant) -> bool:
-	var node: Variant = raw
-	for i: int in keys.size():
-		var key: Variant = keys[i]
-		if node is Array and keys[i].is_valid_int() and int(keys[i]) >= 0 and int(keys[i]) < node.size():
-			key = int(keys[i])
-		elif not node is Dictionary or not node.has(key):
-			return false
-		if i == keys.size() - 1:
-			node[key] = value
-		else:
-			node = node[key]
-	return true
 
 
 func _play(index: int) -> void:

@@ -1,0 +1,82 @@
+extends TestCase
+
+
+func test_shipped_content_is_valid() -> void:
+	equal(Content.load_default().errors, PackedStringArray(), "errors")
+
+
+## Each entry breaks one value; the message must name the place.
+func test_bad_data_gives_a_clear_message() -> void:
+	var cases: Dictionary = {
+		"towers.lookout.cost": -5,
+		"towers.lookout.attack.targets": ["space"],
+		"enemies.skiff.hp": "many",
+		"enemies.skiff.size": 1.5,
+		"runes.kenaz.effect": "explode",
+		"bindrunes.loyly.zone": "fog",
+		"bindrunes.loyly.runes": ["kenaz", "sauna"],
+		"reactions.shatter.status": [],
+		"rules.rune_target": "enemy",
+		"levels.fjord_01.waves.0.groups.0.enemy": "submarine",
+		"levels.fjord_01.rafts": ["titanic"],
+	}
+	for path: String in cases:
+		var errors: PackedStringArray = content_with({path: cases[path]}).errors
+		var place: String = path.get_slice(".", 0) + "." + path.get_slice(".", 1)
+		check(not errors.is_empty(), "%s: accepted a bad value" % path)
+		check(errors.is_empty() or errors[0].begins_with(place), "%s: unclear message %s" % [path, errors])
+
+
+func test_missing_and_unknown_fields_are_reported() -> void:
+	var errors: PackedStringArray = []
+	var raw: Dictionary = Content.read_raw(Content.DATA_DIR, errors)
+	raw["enemies"]["skiff"].erase("hp")
+	raw["enemies"]["skiff"]["hpp"] = 3
+	var text: String = "\n".join(Content.build(raw).errors)
+	check(text.contains("missing field \"hp\"") and text.contains("unknown field \"hpp\""), text)
+	raw.erase("towers")
+	check(not Content.build(raw).is_valid(), "a missing file was accepted")
+
+
+func test_bad_maps_are_refused() -> void:
+	var map: Array = content_with().levels["fjord_01"]["map"]
+	for change: Array in [[0, "XXXXXXXXX"], [5, "XXXXXXXXX"], [3, "X.X"], [3, "X.XRR?R.X"]]:
+		var broken: Array = map.duplicate()
+		broken[change[0]] = change[1]
+		check(not content_with({"levels.fjord_01.map": broken}).is_valid(), "accepted row %s" % change[1])
+
+
+func test_missing_folder_is_reported() -> void:
+	check(not Content.load_dir("res://no_such_folder").is_valid(), "accepted")
+
+
+## G-01: a new level is only a new entry in the data.
+func test_second_level_needs_no_code() -> void:
+	var errors: PackedStringArray = []
+	var raw: Dictionary = Content.read_raw(Content.DATA_DIR, errors)
+	raw["levels"]["other"] = raw["levels"]["fjord_01"].duplicate(true)
+	raw["levels"]["other"]["map"][3] = "X.......X"
+	var content: Content = Content.build(raw)
+	equal(content.errors, PackedStringArray(), "errors")
+	var simulation := Simulation.new(content, "other", 1)
+	simulation.apply({"type": "start_wave"})
+	simulation.step(100)
+	check(simulation.state.enemies.size() > 0, "no enemy in the new level")
+
+
+func test_every_text_exists_in_both_languages() -> void:
+	var content: Content = Content.load_default()
+	var keys: PackedStringArray = []
+	for group: Array in [["tower", content.towers], ["rune", content.runes], ["bindrune", content.bindrunes], ["enemy", content.enemies]]:
+		for id: String in group[1]:
+			keys.append_array(["%s.%s.name" % [group[0], id], "%s.%s.desc" % [group[0], id]])
+	for id: String in content.vikings:
+		keys.append_array(["viking.%s.name" % id, "viking.%s.farewell" % id])
+	for id: String in ["burning", "chilled", "frozen", "wet"]:
+		keys.append("status.%s.name" % id)
+	for error: String in SimCommands.ERRORS:
+		keys.append("error." + error)
+	for language: String in ["en", "it"]:
+		var translation: Translation = load("res://locale/strings.%s.translation" % language)
+		for key: String in keys:
+			check(translation.get_message(key) != &"", "%s: missing %s" % [language, key])

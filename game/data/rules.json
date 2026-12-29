@@ -1,13 +1,13 @@
 {
+  "rune_target": "type",
   "rune_slots": 3,
   "sell_refund": 0.7,
-  "copy_cost_growth": 0.2,
+  "copy_cost_growth": 0.25,
   "intermission": 15.0,
-  "early_call_gold_per_second": 1.0,
+  "early_call_max_share": 0.15,
   "max_active_waves": 2,
-  "rafts_during_waves": false,
   "min_damage": 1.0,
   "max_projectiles": 300,
-  "max_hits_per_tick": 500,
-  "max_chain_depth": 3
+  "max_generations": 3,
+  "max_hits_per_tick": 500
 }

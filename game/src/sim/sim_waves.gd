@@ -30,14 +30,23 @@ static func can_start(s: SimState) -> bool:
 			and s.waves_started < s.level["waves"].size() and _active_waves(s) < s.content.rules["max_active_waves"]
 
 
-## Gold for calling the next wave now. The first wave has no timer and no reward.
+## Gold for calling the next wave now: a share of its gold, in proportion to the
+## wait that is skipped. The first wave has no timer and no reward.
 static func early_bonus(s: SimState) -> int:
 	if not can_start(s) or s.phase == SimState.PHASE_READY:
 		return 0
-	var left: float = s.content.rules["intermission"]
+	var skipped: float = 1.0
 	if s.phase == SimState.PHASE_INTERMISSION:
-		left = float(s.intermission_ticks) / SimState.TICK_RATE
-	return ceili(left * s.content.rules["early_call_gold_per_second"])
+		skipped = float(s.intermission_ticks) / SimState.ticks(s.content.rules["intermission"])
+	return floori(wave_gold(s, s.waves_started) * s.content.rules["early_call_max_share"] * skipped)
+
+
+static func wave_gold(s: SimState, wave_index: int) -> int:
+	var wave: Dictionary = s.level["waves"][wave_index]
+	var total: int = wave["bonus"]
+	for group: Dictionary in wave["groups"]:
+		total += group["count"] * s.content.enemies[group["enemy"]]["gold"]
+	return total
 
 
 static func start_next(s: SimState) -> void:
@@ -72,9 +81,11 @@ static func step(s: SimState) -> void:
 		s.phase = SimState.PHASE_CLEARING
 
 
-## Called when an enemy dies or reaches the village.
+## Called when an enemy dies or reaches the shore.
 static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	enemy.alive = false
+	if enemy.wave < 0:
+		return
 	s.wave_enemies[enemy.wave] -= 1
 	if s.wave_enemies[enemy.wave] > 0 or s.is_over():
 		return
@@ -88,13 +99,13 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 		s.emit("rune_offered", {"runes": s.planned_offers[number].duplicate()})
 
 
-static func reach_village(s: SimState, enemy: Enemy) -> void:
+static func reach_shore(s: SimState, enemy: Enemy) -> void:
 	SimStats.add(s.stats.leaks_by_enemy, enemy.type, 1)
-	s.emit("enemy_leaked", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos})
-	for i: int in mini(enemy.villagers, s.villagers.size()):
-		var lost: String = s.villagers.pop_at(s.rng.randi_range(0, s.villagers.size() - 1))
-		s.emit("villager_lost", {"villager": lost, "left": s.villagers.size()})
-	if s.villagers.is_empty():
+	var leaving: Array[String] = []
+	for i: int in mini(enemy.vikings, s.vikings.size()):
+		leaving.append(s.vikings.pop_at(s.rng.randi_range(0, s.vikings.size() - 1)))
+	s.emit("enemy_leaked", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos, "vikings": leaving, "left": s.vikings.size()})
+	if s.vikings.is_empty() and s.phase != SimState.PHASE_LAB:
 		_finish(s, SimState.PHASE_LOST)
 	enemy_gone(s, enemy)
 
@@ -122,25 +133,14 @@ static func _completes_bindrune(content: Content, first: Array, second: Array) -
 
 static func _finish(s: SimState, phase: String) -> void:
 	s.phase = phase
-	s.emit("match_ended", {"won": phase == SimState.PHASE_WON, "villagers": s.villagers.size()})
+	s.emit("match_ended", {"won": phase == SimState.PHASE_WON, "vikings": s.vikings.size()})
 
 
 static func _spawn(s: SimState, spawn: Dictionary) -> void:
-	var data: Dictionary = s.content.enemies[spawn["enemy"]]
-	var enemy := Enemy.new()
-	enemy.id = s.new_id()
-	enemy.type = spawn["enemy"]
+	var enemy: Enemy = create_enemy(s, spawn["enemy"])
 	enemy.wave = spawn["wave"]
-	enemy.max_hp = data["hp"]
+	enemy.max_hp *= s.level["waves"][enemy.wave]["hp_factor"]
 	enemy.hp = enemy.max_hp
-	enemy.armor = data["armor"]
-	enemy.speed = data["speed"] / SimState.TICK_RATE
-	enemy.layer = Enemy.LAYER_BITS[data["layer"]]
-	enemy.size = data["size"]
-	enemy.radius = 0.3 * enemy.size
-	enemy.gold = data["gold"]
-	enemy.villagers = data["villagers"]
-	enemy.freeze_threshold = data["freeze_threshold"]
 	var flying: bool = enemy.layer == Enemy.LAYER_FLYING
 	var entries: Array[Vector2i] = s.grid.entries if flying else s.grid.open_entries(enemy.size)
 	enemy.cell = entries[spawn["entry"] % entries.size()]
@@ -150,3 +150,22 @@ static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	SimMovement.update_remaining(s, enemy)
 	s.enemies.append(enemy)
 	s.emit("enemy_spawned", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos})
+
+
+## An enemy with the values of its type, not placed yet.
+static func create_enemy(s: SimState, type: String) -> Enemy:
+	var data: Dictionary = s.content.enemies[type]
+	var enemy := Enemy.new()
+	enemy.id = s.new_id()
+	enemy.type = type
+	enemy.max_hp = data["hp"]
+	enemy.hp = enemy.max_hp
+	enemy.armor = data["armor"]
+	enemy.speed = data["speed"] / SimState.TICK_RATE
+	enemy.layer = Enemy.LAYER_BITS[data["layer"]]
+	enemy.size = data["size"]
+	enemy.radius = 0.3 * enemy.size
+	enemy.gold = data["gold"]
+	enemy.vikings = data["vikings"]
+	enemy.freeze_threshold = data["freeze_threshold"]
+	return enemy

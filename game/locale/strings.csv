@@ -1,4 +1,84 @@
 keys,en,it
-app.title,Vikings,Vikings
+app.title,Next Stop Valhalla,Next Stop Valhalla
 app.ready,The game data is valid.,I dati di gioco sono validi.
 app.bad_data,The game data has errors:,I dati di gioco contengono errori:
+tower.lookout.name,Lookout,Vedetta
+tower.lookout.desc,"Fast archer. Hits one enemy, on the water or in the air. Weak against armor.","Arciere rapido. Colpisce un nemico, in acqua o in aria. Debole contro le armature."
+tower.catapult.name,Catapult,Catapulta
+tower.catapult.desc,"Slow and heavy. Hits an area on or under the water, but fast boats slip away. Shatters frozen enemies.","Lenta e pesante. Colpisce un'area sopra e sott'acqua, ma le barche veloci le sfuggono. Manda in frantumi i nemici congelati."
+tower.brazier.name,Brazier,Braciere
+tower.brazier.desc,Short range. Throws embers that set boats and water on fire.,Portata corta. Lancia braci che incendiano barche e acqua.
+tower.menhir.name,Menhir,Menhir
+tower.menhir.desc,"Does not attack. Sends its runes to the towers around it, one for each grade.","Non attacca. Trasmette le sue rune alle torri intorno, una per grado."
+rune.kenaz.name,Kenaz,Kenaz
+rune.kenaz.desc,The shot sets fire.,Il colpo incendia.
+rune.isa.name,Isa,Isa
+rune.isa.desc,"The shot chills, then freezes.","Il colpo raffredda, poi congela."
+rune.thurisaz.name,Thurisaz,Thurisaz
+rune.thurisaz.desc,Lightning jumps from the target to a nearby enemy and spreads on water.,Un fulmine salta dal bersaglio a un nemico vicino e si propaga sull'acqua.
+rune.hagalaz.name,Hagalaz,Hagalaz
+rune.hagalaz.desc,The shot breaks into shards on impact.,All'impatto il colpo si divide in schegge.
+rune.berkano.name,Berkano,Berkano
+rune.berkano.desc,"Three shots in a fan, each one weaker.","Tre colpi a ventaglio, ciascuno più debole."
+bindrune.unknown.name,???,???
+bindrune.muspell_fan.name,Muspell's Fan,Ventaglio di Muspell
+bindrune.muspell_fan.desc,Three burning shots. Flames that fall close together join into a large patch.,Tre colpi infuocati. Le fiamme che cadono vicine si uniscono in una chiazza grande.
+bindrune.surtr_rain.name,Surtr's Rain,Pioggia di Surtr
+bindrune.surtr_rain.desc,Burning shards. Each one leaves a small flame on the water.,Schegge infuocate. Ognuna lascia una piccola fiamma sull'acqua.
+bindrune.skadi_hail.name,Skadi's Hail,Grandine di Skadi
+bindrune.skadi_hail.desc,Icy shards. Enemies that die frozen burst into more shards.,Schegge gelate. Chi muore congelato esplode in altre schegge.
+bindrune.loyly.name,Löyly,Löyly
+bindrune.loyly.desc,The shot burns and chills. Where ice meets fire the steam boils.,Il colpo brucia e raffredda. Dove il ghiaccio incontra il fuoco nasce vapore bollente.
+bindrune.aurora.name,Aurora,Aurora
+bindrune.aurora.desc,Lightning that chills. It jumps farther between frozen enemies.,Un fulmine che raffredda. Tra nemici congelati salta più lontano.
+enemy.skiff.name,Skiff,Barchino
+enemy.skiff.desc,Fast and fragile. Never alone.,Veloce e fragile. Mai da solo.
+enemy.shield_ship.name,Shield Ship,Nave scudata
+enemy.shield_ship.desc,Slow. Its armor weakens every hit: use heavy ones. Takes two vikings.,"Lenta. L'armatura indebolisce ogni colpo: servono colpi pesanti. Porta via due vichinghi."
+enemy.hel_raven.name,Raven of Hel,Corvo di Hel
+enemy.hel_raven.desc,Flies straight to the shore and ignores the rafts.,Vola dritto verso la riva e ignora le zattere.
+status.burning.name,Burning,In fiamme
+status.chilled.name,Chilled,Raffreddato
+status.frozen.name,Frozen,Congelato
+status.wet.name,Wet,Bagnato
+viking.viking_01.name,Astrid Half-Helmet,Astrid Mezzelmo
+viking.viking_01.farewell,Finally! Keep my soup warm!,Finalmente! Tenetemi in caldo la zuppa!
+viking.viking_02.name,Bjarni the Punctual,Bjarni il Puntuale
+viking.viking_02.farewell,Right on time!,In perfetto orario!
+viking.viking_03.name,Dagny Two-Axes,Dagny Dueasce
+viking.viking_03.farewell,One axe each!,Un'ascia per uno!
+viking.viking_04.name,Eskil the Quiet,Eskil il Silenzioso
+viking.viking_04.farewell,AAAAAAAAAAH!,AAAAAAAAAAH!
+viking.viking_05.name,Frida Bearhugger,Frida Abbracciaorsi
+viking.viking_05.farewell,Come here and give me a hug!,"Vieni qui, fatti abbracciare!"
+viking.viking_06.name,Gunnar the Modest,Gunnar il Modesto
+viking.viking_06.farewell,"Write a saga about it. A long one.",Scriveteci una saga. Lunga.
+viking.viking_07.name,Helga Seasick,Helga Maldimare
+viking.viking_07.farewell,"Anything, as long as it is not another boat!","Tutto, purché non sia un'altra barca!"
+viking.viking_08.name,Ivar Who Was Next,Ivar Toccavaame
+viking.viking_08.farewell,It was my turn!,Era il mio turno!
+viking.viking_09.name,Ketil the Elder,Ketil il Vecchio
+viking.viking_09.farewell,Seventy years in the queue!,Settant'anni di fila!
+viking.viking_10.name,Runa Last-Word,Runa Ultimaparola
+viking.viking_10.farewell,And another thing...,E un'altra cosa...
+error.unknown_command,Unknown command.,Comando sconosciuto.
+error.bad_arguments,Incomplete or invalid command.,Comando incompleto o non valido.
+error.match_over,The battle is over.,La battaglia è finita.
+error.outside_grid,That is outside the fjord.,È fuori dal fiordo.
+error.unknown_tower,Unknown tower.,Torre sconosciuta.
+error.not_buildable,You can only build on skerries and rafts.,Si costruisce solo su scogli e zattere.
+error.occupied,There is already a tower here.,Qui c'è già una torre.
+error.not_enough_gold,Not enough gold.,Oro insufficiente.
+error.no_tower,There is no tower here.,Qui non c'è nessuna torre.
+error.max_grade,This tower is already at the highest grade.,Questa torre è già al grado massimo.
+error.unknown_raft,Unknown raft.,Zattera sconosciuta.
+error.raft_used,This raft is already in the water.,Questa zattera è già in acqua.
+error.raft_not_on_water,Rafts need open water.,Le zattere vanno posate su acqua libera.
+error.raft_reserved_cell,The entrance and the landing must stay free.,L'ingresso e l'approdo devono restare liberi.
+error.enemies_on_field,Rafts can be placed only when there are no enemies.,Le zattere si posano solo quando non ci sono nemici.
+error.raft_blocks_path,Boats would have no way through. They must be able to reach the shore.,Le barche non avrebbero più un passaggio: devono poter raggiungere la riva.
+error.rune_not_owned,You do not have this rune.,Non hai questa runa.
+error.no_free_slot,No free slot: choose a rune to replace.,Nessun incavo libero: scegli una runa da sostituire.
+error.rune_at_max,"Two copies of this rune are already here, a third has no effect.","Ci sono già due copie di questa runa, una terza non ha effetto."
+error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
+error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.

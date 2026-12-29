@@ -1,7 +1,7 @@
 {
   "lookout": {
     "cost": 50,
-    "attack": { "targets": ["floating", "flying"], "delivery": "homing", "speed": 9.0 },
+    "attack": { "targets": ["floating", "flying"], "delivery": "guided", "speed": 9.0 },
     "grades": [
       { "cost": 0, "damage": 7, "range": 2.6, "cooldown": 0.7 },
       { "cost": 60, "damage": 12, "range": 2.9, "cooldown": 0.6 },

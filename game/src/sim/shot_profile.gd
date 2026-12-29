@@ -5,7 +5,8 @@ extends RefCounted
 
 var tower: String
 var targets: int
-var homing: bool
+## The shot always reaches its target, instead of landing where it was.
+var guided: bool
 var speed: float
 var flight_ticks: int
 var damage: float
@@ -17,14 +18,18 @@ var heavy: bool
 var burn_dps: float
 var burn_ticks: int
 var chill: int
+var chill_slow: float
 var chain_jumps: int
 var chain_factor: float
 var chain_range: float
 var shard_count: int
 var shard_factor: float
 var shard_range: float
+var volley: int = 1
+var volley_factor: float = 1.0
+var volley_spread: float
 
-## Rune id -> level, own and received runes together.
+## Rune id -> copies that count, own and received runes together.
 var runes: Dictionary = {}
 ## Active bindrune ids.
 var bindrunes: Array[String] = []
@@ -41,7 +46,7 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	var profile := ShotProfile.new()
 	profile.tower = type
 	profile.targets = layer_mask(attack["targets"])
-	profile.homing = attack["delivery"] == "homing"
+	profile.guided = attack["delivery"] == "guided"
 	profile.speed = attack["speed"] / SimState.TICK_RATE
 	profile.flight_ticks = SimState.ticks(attack["flight_time"])
 	profile.damage = stats["damage"]
@@ -73,6 +78,17 @@ static func bindrunes_of(content: Content, rune_list: Array[String]) -> Array[St
 	return found
 
 
+## Element strength and owner for a zone left by this shot.
+func for_zone(dps: float, element_ticks: int) -> ShotProfile:
+	var copy := ShotProfile.new()
+	copy.tower = tower
+	copy.runes = runes
+	copy.burn_dps = dps
+	copy.burn_ticks = element_ticks
+	copy.chill = 1
+	return copy
+
+
 func _add_runes(content: Content, rune_list: Array[String]) -> void:
 	for rune: String in rune_list:
 		runes[rune] = mini(runes.get(rune, 0) + 1, content.runes[rune]["levels"].size())
@@ -85,6 +101,7 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 				burn_ticks = maxi(burn_ticks, SimState.ticks(level["duration"]))
 			"chill":
 				chill += level["stacks"]
+				chill_slow = level["slow"]
 			"chain":
 				chain_jumps += level["jumps"]
 				chain_factor = maxf(chain_factor, level["damage_factor"])
@@ -93,9 +110,11 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 				shard_count += level["count"]
 				shard_factor = maxf(shard_factor, level["damage_factor"])
 				shard_range = maxf(shard_range, level["range"])
+			"volley":
+				volley = level["count"]
+				volley_factor = level["damage_factor"]
+				volley_spread = level["spread"]
 	bindrunes = bindrunes_of(content, rune_list)
 	for id: String in bindrunes:
 		var data: Dictionary = content.bindrunes[id]
 		specials[data["effect"]] = data
-	if specials.has("frozen_arc"):
-		chain_jumps += specials["frozen_arc"]["extra_jumps"]

@@ -11,6 +11,8 @@ const PHASE_CLEARING := "clearing"
 const PHASE_INTERMISSION := "intermission"
 const PHASE_WON := "won"
 const PHASE_LOST := "lost"
+## Laboratory: no waves, never ends.
+const PHASE_LAB := "lab"
 
 var content: Content
 var level_id: String
@@ -23,7 +25,7 @@ var enemy_sizes: Array[int]
 var tick: int = 0
 var phase: String = PHASE_READY
 var gold: int
-var villagers: Array[String] = []
+var vikings: Array[String] = []
 
 ## Waves started so far; the next one has this index.
 var waves_started: int = 0
@@ -46,7 +48,7 @@ var zones_changed := true
 var rafts: Array[Dictionary] = []
 ## Runes held and not yet inscribed.
 var runes: Array[String] = []
-## Tower type -> inscribed runes.
+## Tower type -> inscribed runes. Unused when runes go on single towers.
 var inscriptions: Dictionary[String, Array] = {}
 ## Rune pairs waiting for a choice, oldest first.
 var offers: Array[Array] = []
@@ -72,6 +74,15 @@ func new_id() -> int:
 
 func is_over() -> bool:
 	return phase == PHASE_WON or phase == PHASE_LOST
+
+
+func has_enemies() -> bool:
+	return not enemies.is_empty() or not spawn_queue.is_empty()
+
+
+func count_reaction(id: String, pos: Vector2) -> void:
+	SimStats.add(stats.reactions, id, 1)
+	emit("reaction", {"reaction": id, "pos": pos})
 
 
 func emit(type: String, data: Dictionary = {}) -> void:

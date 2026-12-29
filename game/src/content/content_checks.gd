@@ -5,10 +5,11 @@ extends RefCounted
 
 static func run(content: Content, errors: PackedStringArray) -> void:
 	_check_towers(content, errors)
+	_check_zones(content, errors)
 	_check_reactions(content, errors)
 	_check_bindrunes(content, errors)
 	_check_rafts(content, errors)
-	_check_villagers(content, errors)
+	_check_vikings(content, errors)
 	if content.levels.is_empty():
 		errors.append("levels: at least one level is needed")
 	for id: String in content.levels:
@@ -38,12 +39,19 @@ static func _check_reactions(content: Content, errors: PackedStringArray) -> voi
 		if not ground.is_empty():
 			if ground != "water":
 				_reference(content.zones, ground, path + ".ground", "zone", errors)
-			if reaction["effect"] != "zone":
-				errors.append("%s.effect: a ground reaction can only create a zone" % path)
-		if reaction["effect"] == "extra_jumps" and reaction["on"] != "lightning":
-			errors.append("%s.on: extra_jumps needs lightning" % path)
+			if not reaction["effect"] in ["zone", "discharge"]:
+				errors.append("%s.effect: a ground reaction can only be a zone or a discharge" % path)
+		elif reaction["effect"] == "discharge":
+			errors.append("%s.effect: a discharge needs \"ground\"" % path)
 		if reaction.has("zone"):
 			_reference(content.zones, reaction["zone"], path + ".zone", "zone", errors)
+
+
+static func _check_zones(content: Content, errors: PackedStringArray) -> void:
+	for id: String in content.zones:
+		var next: String = content.zones[id]["becomes"]
+		if next != "":
+			_reference(content.zones, next, "zones.%s.becomes" % id, "zone", errors)
 
 
 static func _check_bindrunes(content: Content, errors: PackedStringArray) -> void:
@@ -60,8 +68,9 @@ static func _check_bindrunes(content: Content, errors: PackedStringArray) -> voi
 		if pairs.has(pair):
 			errors.append("%s.runes: same pair as \"%s\"" % [path, pairs[pair]])
 		pairs[pair] = id
-		if bindrune.has("zone"):
-			_reference(content.zones, bindrune["zone"], path + ".zone", "zone", errors)
+		for field: String in ["zone", "instead_of"]:
+			if bindrune.has(field):
+				_reference(content.zones, bindrune[field], "%s.%s" % [path, field], "zone", errors)
 
 
 static func _check_rafts(content: Content, errors: PackedStringArray) -> void:
@@ -74,11 +83,11 @@ static func _check_rafts(content: Content, errors: PackedStringArray) -> void:
 			errors.append("rafts.%s.cells: repeated cell" % id)
 
 
-static func _check_villagers(content: Content, errors: PackedStringArray) -> void:
+static func _check_vikings(content: Content, errors: PackedStringArray) -> void:
 	var seen: Dictionary = {}
-	for id: String in content.villagers:
+	for id: String in content.vikings:
 		if seen.has(id):
-			errors.append("villagers: \"%s\" is repeated" % id)
+			errors.append("vikings: \"%s\" is repeated" % id)
 		seen[id] = true
 
 
@@ -102,7 +111,7 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 	var grid := SimGrid.new(level["map"])
 	for size: int in SimGrid.sizes_in_level(content, id):
 		if not grid.has_route(size, grid.raft):
-			errors.append("%s.map: enemies of size %d cannot reach the village" % [path, size])
+			errors.append("%s.map: enemies of size %d cannot reach the shore" % [path, size])
 
 
 static func _reference(table: Dictionary, id: String, path: String, kind: String, errors: PackedStringArray) -> void:

@@ -23,7 +23,7 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	s.grid = SimGrid.new(level["map"])
 	s.enemy_sizes = SimGrid.sizes_in_level(content, level_id)
 	s.gold = level["gold"]
-	s.villagers.assign(content.villagers)
+	s.vikings.assign(content.vikings)
 	s.stats = SimStats.new()
 	s.record_events = options.get("record_events", true)
 	s.known_bindrunes.assign(options.get("known_bindrunes", []))
@@ -59,6 +59,7 @@ func step(count: int = 1) -> void:
 		state.tick += 1
 		state.hits_this_tick = 0
 		SimWaves.step(state)
+		SimZones.step(state)
 		SimEffects.step(state)
 		SimMovement.step(state)
 		SimCombat.step(state)
@@ -84,8 +85,13 @@ func legal_moves() -> Array[Dictionary]:
 					for rotation: int in 4:
 						candidates.append({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
 	for rune: String in state.content.runes:
-		for type: String in state.content.towers:
-			candidates.append({"type": "inscribe", "rune": rune, "tower": type})
+		for slot: int in state.content.rules["rune_slots"]:
+			if state.content.rules["rune_target"] == "type":
+				for type: String in state.content.towers:
+					candidates.append({"type": "inscribe", "rune": rune, "tower": type, "slot": slot})
+			else:
+				for tower: Tower in state.towers:
+					candidates.append({"type": "inscribe", "rune": rune, "cell": tower.cell, "slot": slot})
 	if not state.offers.is_empty():
 		for choice: int in state.offers[0].size():
 			candidates.append({"type": "choose_rune", "choice": choice})
@@ -105,6 +111,15 @@ func take_events() -> Array[Dictionary]:
 	var events: Array[Dictionary] = state.events
 	state.events = []
 	return events
+
+
+## States of a cell: "burning", "frozen", "wet", "steam"...
+func cell_states(cell: Vector2i) -> PackedStringArray:
+	var kinds: PackedStringArray = []
+	for zone: Zone in state.zones:
+		if zone.cell() == cell:
+			kinds.append(zone.kind)
+	return kinds
 
 
 ## Current route of single cell boats, one list of cells for each entry.
@@ -136,10 +151,12 @@ func upgrade_cost(tower: Tower) -> int:
 	return SimCommands.upgrade_cost(state, tower)
 
 
+## Gold returned by selling the tower.
 func sell_value(tower: Tower) -> int:
 	return SimCommands.sell_value(state, tower)
 
 
+## Gold offered for calling the next wave now.
 func early_bonus() -> int:
 	return SimWaves.early_bonus(state)
 
@@ -160,7 +177,7 @@ func summary() -> Dictionary:
 		"won": is_won(),
 		"seconds": float(state.tick) / SimState.TICK_RATE,
 		"waves_started": state.waves_started,
-		"villagers_left": state.villagers.size(),
+		"vikings_left": state.vikings.size(),
 		"gold": state.gold,
 		"inscriptions": state.inscriptions.duplicate(true),
 		"bindrunes": state.known_bindrunes.duplicate(),
@@ -171,11 +188,11 @@ func summary() -> Dictionary:
 ## Fingerprint of everything that influences the rest of the match.
 func state_hash() -> int:
 	var s: SimState = state
-	var parts: Array = [s.tick, s.phase, s.gold, s.villagers, s.rng.state, s.waves_started, s.runes, s.inscriptions, s.grid.raft]
+	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.inscriptions, s.grid.raft]
 	for enemy: Enemy in s.enemies:
 		parts.append([enemy.id, enemy.pos, enemy.hp, enemy.statuses(), enemy.chill_stacks, enemy.freeze_count])
 	for tower: Tower in s.towers:
-		parts.append([tower.id, tower.type, tower.cell, tower.grade, tower.cooldown])
+		parts.append([tower.id, tower.type, tower.cell, tower.grade, tower.cooldown, tower.runes])
 	for shot: Projectile in s.projectiles:
 		parts.append([shot.id, shot.pos, shot.ticks_left])
 	for zone: Zone in s.zones:

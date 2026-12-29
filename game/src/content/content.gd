@@ -4,7 +4,7 @@ extends RefCounted
 
 const DATA_DIR := "res://data"
 const FILES: Array[String] = [
-	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "rafts", "villagers",
+	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "rafts", "vikings",
 ]
 
 var rules: Dictionary
@@ -16,8 +16,13 @@ var reactions: Dictionary
 var runes: Dictionary
 var bindrunes: Dictionary
 var rafts: Dictionary
-var villagers: Array
+var vikings: Array
 var levels: Dictionary
+
+## Reactions by element, each with its "id": those that need an enemy status and
+## those that need a kind of ground.
+var status_reactions: Dictionary[String, Array] = {}
+var ground_reactions: Dictionary[String, Array] = {}
 
 ## Human readable problems. The content is usable only when this is empty.
 var errors: PackedStringArray
@@ -42,12 +47,33 @@ static func read_raw(dir: String, read_errors: PackedStringArray) -> Dictionary:
 	var raw: Dictionary = {"levels": {}}
 	for file: String in FILES:
 		raw[file] = _read_json("%s/%s.json" % [dir, file], read_errors)
+	if not DirAccess.dir_exists_absolute(dir + "/levels"):
+		read_errors.append("%s/levels: missing folder" % dir)
+		return raw
 	var names: PackedStringArray = DirAccess.get_files_at(dir + "/levels")
 	names.sort()
 	for file: String in names:
 		if file.get_extension() == "json":
 			raw["levels"][file.get_basename()] = _read_json("%s/levels/%s" % [dir, file], read_errors)
 	return raw
+
+
+## Replaces a value of the raw data, with a path like "towers.lookout.grades.0.damage".
+## Returns false when the path does not exist.
+static func set_raw(raw: Dictionary, path: String, value: Variant) -> bool:
+	var keys: PackedStringArray = path.split(".")
+	var node: Variant = raw
+	for i: int in keys.size():
+		var key: Variant = keys[i]
+		if node is Array and keys[i].is_valid_int() and int(keys[i]) >= 0 and int(keys[i]) < node.size():
+			key = int(keys[i])
+		elif not node is Dictionary or not node.has(key):
+			return false
+		if i == keys.size() - 1:
+			node[key] = value
+		else:
+			node = node[key]
+	return true
 
 
 static func build(raw: Dictionary) -> Content:
@@ -60,11 +86,23 @@ static func build(raw: Dictionary) -> Content:
 		for key: String in checked:
 			content.set(key, checked[key])
 		ContentChecks.run(content, content.errors)
+		content._index_reactions()
 	return content
 
 
 func is_valid() -> bool:
 	return errors.is_empty()
+
+
+func _index_reactions() -> void:
+	for element: String in ContentSpecs.ELEMENTS:
+		status_reactions[element] = []
+		ground_reactions[element] = []
+	for id: String in reactions:
+		var reaction: Dictionary = reactions[id]
+		reaction["id"] = id
+		var index: Dictionary = ground_reactions if reaction["status"].is_empty() else status_reactions
+		index[reaction["on"]].append(reaction)
 
 
 static func _read_json(path: String, read_errors: PackedStringArray) -> Variant:

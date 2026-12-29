@@ -1,0 +1,148 @@
+# Gioco
+
+Progetto Godot 4.8. La simulazione è separata dalla grafica (D-002): stesso contenuto, livello, seme e mosse danno sempre la stessa partita.
+
+## Comandi
+
+Dalla radice del repository. Dopo un clone, o quando si aggiunge uno script con `class_name`, va eseguito prima l'import; la prima volta segnala che mancano le traduzioni, perché le sta creando.
+
+```sh
+godot --headless --path game --import     # prepara il progetto
+godot --path game                         # avvia il gioco
+game/tests/run.sh                         # tutti i test, in parallelo
+game/tests/run.sh runes                   # solo i file di test che contengono "runes"
+godot --headless --path game --script res://tools/play.gd -- --help   # partite automatiche
+```
+
+## Struttura
+
+| Cartella | Contenuto |
+|---|---|
+| `data/` | Contenuti e regole in JSON. Un file in `data/levels/` è un livello |
+| `locale/strings.csv` | Testi in inglese e italiano. Chiavi: `tower.<id>.name`, `rune.<id>.desc`, `viking.<id>.farewell`, `error.<codice>`... |
+| `src/content/` | Lettura e controllo dei dati. Errori del tipo `towers.lookout.cost: expected a value from 1 to 1000000, got -5` |
+| `src/sim/` | Simulazione, senza nodi né grafica |
+| `src/app/` | Schermate |
+| `tools/` | Partite automatiche e bot di esempio |
+| `tests/unit/` | Test di DEV |
+| `tests/qa/` | Bot e test di QA: i file `test_*.gd` vengono eseguiti da `run.sh` |
+
+## Partite automatiche
+
+```sh
+godot --headless --path game --script res://tools/play.gd -- \
+    --bot=res://tests/qa/my_bot.gd --bot-args='{"main":"catapult"}' --seeds=1-100 --out=/tmp/results.jsonl
+```
+
+- Una riga JSON per partita: esito, durata, vichinghi rimasti, rune, bindrune, statistiche e `state_hash`.
+- `--set=towers.lookout.cost=60` cambia un valore dei dati solo per quella esecuzione, e si può ripetere. `--set='rules.rune_target="tower"'` prova le rune sulla singola torre (D-003). `--data=CARTELLA` usa un'altra cartella di dati.
+- `--history` aggiunge le mosse, da ripetere con `Simulation.replay()`.
+- Codice di uscita 0 se le partite sono state giocate, 1 se opzioni, dati o bot non sono validi.
+- Le partite usano tutti i core. 100 livelli con il bot di esempio richiedono circa 7 secondi.
+
+### Scrivere un bot
+
+```gdscript
+extends Bot
+
+func start(simulation: Simulation) -> void:   # una volta, prima dell'inizio
+	print(arguments)                            # contenuto di --bot-args
+
+func act(simulation: Simulation) -> void:     # ogni mezzo secondo di gioco
+	var moves: Array[Dictionary] = simulation.legal_moves()
+	simulation.apply(moves[rng.randi_range(0, moves.size() - 1)])
+```
+
+Per i numeri casuali usa `rng` del bot, mai quello della simulazione. `legal_moves()` prova tutte le posizioni e costa circa un millisecondo: se sai già che mossa fare, chiama direttamente `apply`. Esempio completo in `tools/example_bot.gd`.
+
+## Interfaccia della simulazione
+
+```gdscript
+var content := Content.load_default()          # content.errors è vuoto se i dati sono validi
+var simulation := Simulation.new(content, "fjord_01", seed)
+```
+
+| Metodo | Uso |
+|---|---|
+| `apply(comando)` | Esegue la mossa. Restituisce `""` oppure un codice di errore, senza cambiare nulla |
+| `check(comando)` | Stessa risposta, senza eseguire |
+| `legal_moves()` | Tutte le mosse accettate in questo momento |
+| `step(n)` | Avanza di n passi da 1/20 di secondo. Pausa e velocità si ottengono chiamandolo di meno o di più |
+| `take_events()` | Eventi dall'ultima chiamata |
+| `routes()` | Percorso attuale, un elenco di caselle per ogni ingresso |
+| `preview_raft(zattera, casella, rotazione)` | `error`, `cells` e nuovo percorso `routes` |
+| `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
+| `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `early_bonus()`, `next_wave()` | Informazioni per decidere |
+| `is_over()`, `is_won()`, `summary()` | Esito e statistiche |
+| `state_hash()` | Impronta dello stato, per confrontare due esecuzioni |
+| `history`, `Simulation.replay(...)` | Mosse accettate e loro ripetizione |
+
+### Mosse
+
+Le caselle sono `Vector2i` oppure `[x, y]`, con `[0, 0]` in alto a sinistra.
+
+| Comando | Campi |
+|---|---|
+| `{"type": "build"}` | `tower`, `cell` |
+| `{"type": "upgrade"}`, `{"type": "sell"}` | `cell` |
+| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro) |
+| `{"type": "choose_rune"}` | `choice` (0 o 1, dalla prima offerta in attesa) |
+| `{"type": "inscribe"}` | `rune` e `tower`; con `rune_target: "tower"` si usa `cell` al posto di `tower`. `slot` è facoltativo e sostituisce la runa già presente, che va persa |
+| `{"type": "start_wave"}` | nessuno |
+
+I codici di errore sono in `SimCommands.ERRORS`, con il testo per il giocatore in `error.<codice>`.
+
+### Stato
+
+`simulation.state` si legge e non si modifica. Campi principali: `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (`type`, `placed`, `cells`), `runes` (in mano), `inscriptions` (per tipo di torre), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
+
+Le posizioni sono in caselle: il centro di `[4, 0]` è `(4.5, 0.5)`.
+
+### Eventi
+
+Ogni evento ha `type` e `tick`.
+
+| Evento | Campi |
+|---|---|
+| `wave_started`, `wave_cleared`, `early_call` | `wave`, `gold` |
+| `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; la morte aggiunge `gold`, `source`, `tower_type` |
+| `enemy_leaked` | `enemy`, `enemy_type`, `pos`, `vikings` (id partiti), `left` |
+| `shot_fired` | `tower`, `projectiles` (più di uno con Berkano), `target` |
+| `impact` | `projectile`, `kind`, `generation`, `pos`, `hits` |
+| `damage` | `enemy`, `amount`, `source`, `tower_type`, `runes`, `generation`, `pos` |
+| `lightning` | `from`, `to`, `enemy`, `generation` |
+| `status_applied` | `enemy`, `status` |
+| `reaction` | `reaction`, `pos` |
+| `frozen_burst` | `pos` |
+| `zone_added`, `zone_removed` | `zone`, `kind`, `cell` |
+| `tower_built`, `tower_upgraded`, `tower_sold`, `raft_placed` | dati della mossa |
+| `rune_offered`, `rune_chosen`, `rune_inscribed`, `bindrune_discovered` | dati della runa |
+| `match_ended` | `won`, `vikings` |
+
+`source` vale `shot`, `shard`, `lightning`, `burning`, `boiling_steam` oppure l'id della reazione (`conduct`, `shatter`). La generazione è 1 per il colpo, 2 e 3 per ciò che ne deriva, 0 per il danno nel tempo. In `stats`, `damage_by_rune` somma il danno di tutto ciò che portava quella runa: un colpo con due rune conta per entrambe.
+
+### Laboratorio
+
+Per misurare torri, rune e nemici scelti a mano, senza ondate, oro o fine partita:
+
+```gdscript
+var lab := Laboratory.create(content, 1)
+Laboratory.add_tower(lab, "lookout", Vector2i(4, 6), ["kenaz", "berkano"], 1)
+Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 5.0), {"speed": 0.0, "hp": 1000.0})
+lab.step(200)
+```
+
+## Regole della simulazione
+
+- 20 passi al secondo. La grafica interpola le posizioni.
+- **Catene:** ogni colpo di torre apre una `HitChain`. Il colpo è la generazione 1; schegge, salti, scariche e frantumi sono la successiva, fino a 3. Ogni generazione colpisce un nemico al massimo una volta. A 300 colpi attivi si scartano prima le generazioni più alte (`stats.dropped_projectiles`).
+- **Armatura:** si toglie a ogni colpo. I colpi di una raffica di Berkano se la dividono, altrimenti tre colpi deboli varrebbero meno di uno.
+- **Colpi `guided`** (Vedetta, schegge): raggiungono sempre il bersaglio, ma si perdono se muore prima. I colpi `lob` cadono dove il bersaglio era al momento del lancio.
+- **Reazioni:** sono in `data/reactions.json`. Quelle con `consume` sostituiscono l'effetto normale dell'elemento, le altre si aggiungono.
+- **Terza copia di una runa:** incisa a mano è rifiutata (`rune_at_max`). Se arriva da un Menhir non ha effetto e compare in `tower.ignored_runes`.
+
+## Aggiungere contenuti
+
+Una torre, un nemico, una runa, una bindrune, una zattera o un livello con effetti già esistenti richiedono solo una voce nei dati e i testi in `strings.csv`. I tipi di effetto disponibili sono in `src/content/content_specs.gd`; un effetto nuovo va aggiunto anche in `src/sim/`.
+
+Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera.

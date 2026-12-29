@@ -1,24 +1,27 @@
 class_name Projectile
 extends RefCounted
-## A shot in flight. Homing shots chase `target`; the others land on `destination`.
+## A shot in flight. With a `target` it always reaches it, unless the target dies
+## first; without one it lands on `destination`.
 
 var id: int
-## Tower id, "shard" or "meteor": tells the view what to draw.
+## Tower type, or "shard": tells the view what to draw.
 var kind: String
 var profile: ShotProfile
+var chain: HitChain
+var generation: int
 var damage: float
-## 0 for the shot of a tower, +1 for every split.
-var depth: int
 var area: float
-var homing: bool
-## Harmless splinters only exist for the view.
-var harmless: bool
+## Position in the fan, 0 for the central shot: -1, 1, -2, 2...
+var fan: int
+var guided: bool
+## Shards without an enemy to strike.
+var stray: bool
 
 var pos: Vector2
 var origin: Vector2
 var destination: Vector2
 var target: Enemy
-## Tiles per tick, homing only.
+## Tiles per tick, guided shots only.
 var speed: float
 var ticks_left: int
 var ticks_total: int

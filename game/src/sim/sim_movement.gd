@@ -6,13 +6,12 @@ extends RefCounted
 static func step(s: SimState) -> void:
 	if s.zones_changed:
 		_refresh_slow(s)
-	var chill_slow: float = s.content.statuses["chilled"]["slow"]
 	for enemy: Enemy in s.enemies:
 		if not enemy.alive or enemy.frozen_ticks > 0:
 			continue
 		var distance: float = enemy.speed
 		if enemy.chill_ticks > 0:
-			distance *= 1.0 - chill_slow
+			distance *= 1.0 - enemy.chill_slow
 		var cell_index: int = SimGrid.index_at(enemy.pos)
 		if cell_index >= 0:
 			distance *= 1.0 - s.zone_slow[enemy.current_layer()][cell_index]
@@ -44,7 +43,7 @@ static func _sail(s: SimState, enemy: Enemy, distance: float) -> void:
 		enemy.cell = enemy.next
 		var next: Vector2i = SimGrid.next_cell(s.grid.field(enemy.size), enemy.cell, enemy.heading)
 		if next == SimGrid.NO_CELL:
-			SimWaves.reach_village(s, enemy)
+			SimWaves.reach_shore(s, enemy)
 			return
 		enemy.heading = next - enemy.cell
 		enemy.next = next
@@ -56,14 +55,14 @@ static func _fly(s: SimState, enemy: Enemy, distance: float) -> void:
 	enemy.pos = enemy.pos.move_toward(goal, distance)
 	enemy.remaining = enemy.pos.distance_to(goal)
 	if enemy.remaining < 0.001:
-		SimWaves.reach_village(s, enemy)
+		SimWaves.reach_shore(s, enemy)
 
 
-## Fliers head for the village cell closest to their entry.
+## Fliers head for the shore cell closest to their entry.
 static func _landing(s: SimState, enemy: Enemy) -> Vector2:
-	var best: Vector2 = SimGrid.center(s.grid.village[0])
+	var best: Vector2 = SimGrid.center(s.grid.shore[0])
 	var start: Vector2 = SimGrid.center(enemy.cell)
-	for cell: Vector2i in s.grid.village:
+	for cell: Vector2i in s.grid.shore:
 		if SimGrid.center(cell).distance_squared_to(start) < best.distance_squared_to(start):
 			best = SimGrid.center(cell)
 	return best
