@@ -15,6 +15,7 @@ const PROOFS: Dictionary = {
 	"isa": ["status_applied", "status", "chilled"],
 	"thurisaz": ["damage", "source", "lightning"],
 	"hagalaz": ["impact", "kind", "shard"],
+	"laguz": ["status_applied", "status", "wet"],
 }
 
 var results: Dictionary = {}
@@ -92,7 +93,9 @@ func _compare(found: PackedStringArray, id: String, whole: Dictionary, rune: Str
 		for measure: String in MEASURES:
 			var now: float = whole["scenes"][scene][measure]
 			var before: float = part["scenes"][scene][measure]
-			if now < before * TOLERANCE:
+			# Enemies held back do not come within reach: fewer are struck, and it is no loss.
+			var held: bool = scene == "stream" and measure == "struck" and whole["scenes"][scene]["control"] > part["scenes"][scene]["control"] * (1.0 + DIFFERENCE)
+			if now < before * TOLERANCE and not held:
 				found.append("%s: %s in scene %s falls to %d%% by adding %s" % [id, measure, scene, roundi(100.0 * now / before), rune])
 			different = different or absf(now - before) > DIFFERENCE * before
 	if not different:
@@ -113,7 +116,7 @@ func _work(index: int) -> void:
 func _measure(job: Dictionary, scene: String) -> void:
 	var lab: Simulation = Laboratory.create(_content, 1)
 	Laboratory.add_tower(lab, job["tower"], TOWER_CELL, job["runes"])
-	_populate(lab, scene)
+	_populate(lab, scene, _content.towers[job["tower"]]["attack"]["targets"].has("floating"))
 	var control: float = 0.0
 	var volley: int = 0
 	var damage: float = 0.0
@@ -122,7 +125,7 @@ func _measure(job: Dictionary, scene: String) -> void:
 	for tick: int in SECONDS * SimState.TICK_RATE:
 		var before: Dictionary = {}
 		for enemy: Enemy in lab.state.enemies:
-			before[enemy.id] = enemy.pos
+			before[enemy.id] = enemy.remaining
 		lab.step()
 		for enemy: Enemy in lab.state.enemies:
 			control += _slowdown(enemy, before[enemy.id])
@@ -151,28 +154,32 @@ func _measure(job: Dictionary, scene: String) -> void:
 	job["shots_left"] = maxi(job["shots_left"], lab.state.projectiles.size())
 
 
-## Share of its movement that an enemy lost in this tick, whatever the cause. For
-## motionless ones only the statuses can tell.
-static func _slowdown(enemy: Enemy, before: Vector2) -> float:
+## Share of its way that an enemy lost in this tick, whatever the cause: more than 1
+## when it goes back. For motionless ones only the statuses can tell.
+static func _slowdown(enemy: Enemy, remaining_before: float) -> float:
 	if enemy.speed > 0.0:
-		return clampf(1.0 - enemy.pos.distance_to(before) / enemy.speed, 0.0, 1.0)
+		return maxf(1.0 - (remaining_before - enemy.remaining) / enemy.speed, 0.0)
 	return 1.0 if enemy.has_status("frozen") else enemy.chill_slow
 
 
-func _populate(lab: Simulation, scene: String) -> void:
+## Boats, or fliers for the towers that cannot hit boats.
+func _populate(lab: Simulation, scene: String, boats: bool) -> void:
 	var still: Dictionary = TOUGH.merged({"speed": 0.0})
+	var small: String = "skiff" if boats else "hel_raven"
+	var large: String = "shield_ship" if boats else "raven_chief"
+	var armored: Dictionary = still if boats else still.merged({"armor": _content.enemies["elder_drake"]["armor"]})
 	match scene:
 		"single":
-			Laboratory.add_enemy(lab, "skiff", AHEAD, still)
+			Laboratory.add_enemy(lab, small, AHEAD, still)
 		"group", "armored":
 			for offset: Vector2 in [Vector2.ZERO, Vector2(0.7, 0.2), Vector2(-0.8, 0.1), Vector2(0.2, -0.9)]:
-				Laboratory.add_enemy(lab, "skiff" if scene == "group" else "shield_ship", AHEAD + offset, still)
+				Laboratory.add_enemy(lab, small if scene == "group" else large, AHEAD + offset, still if scene == "group" else armored)
 		"row":
 			for i: int in 8:
-				Laboratory.add_enemy(lab, "skiff", AHEAD + Vector2(0.9 * (i - 3), 0.0), still)
+				Laboratory.add_enemy(lab, small, AHEAD + Vector2(0.9 * (i - 3), 0.0), still)
 		"serpent":
-			Laboratory.add_enemy(lab, "sea_serpent", AHEAD, still)
+			Laboratory.add_enemy(lab, "sea_serpent" if boats else "hel_drake", AHEAD, still)
 		"stream":
-			# Boats that sail past the tower: slowdowns and misses count here.
+			# Enemies that go past the tower: slowdowns and misses count here.
 			for i: int in 10:
-				Laboratory.add_enemy(lab, "skiff", Vector2(3.5, 0.5 - 0.9 * i), TOUGH)
+				Laboratory.add_enemy(lab, small, Vector2(3.5, 0.5 - 0.9 * i), TOUGH)
