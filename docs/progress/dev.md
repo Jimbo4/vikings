@@ -12,16 +12,17 @@
 
 **Fatto anche:** f) versione web. `game/tools/web.sh build` e poi `serve`: basta http, il motore senza thread non chiede https. Provata in Chrome emulando un telefono (tocchi, 60 fps); manca la prova su un telefono vero. I template sono già in `game/build/templates` (fuori da git).
 
-**In corso: terzo giro** (D-026, tabella in `docs/m1.md`), quattro passi di seguito con commit a ogni passo e solo i test toccati; serie completa e una prova sola alla fine (D-027).
-- [x] 1 oro intero, zattere a 1 moneta per quadretto, 10 ondate
-- [x] 2 mappa 11x15 (misure lette dalla mappa), base 270x480, trascinamento, annullamento
-- [x] 3 Guardiani e sblocco delle torri (segnaposto: nemico normale ingrandito)
-- [x] 4 battute dei vichinghi al tocco e al salto (`locale/vikings.csv`), togliere le vecchie chiavi `farewell`
-- [ ] fine: taratura grossolana con il bot, tutti i test, una prova dall'avvio vero e nel browser (telefono, 16:9, tablet), versione web, un solo messaggio a GM
+**Terzo giro finito** (D-026, D-027, D-028): oro intero e 10 ondate, mappa 11x15 su base 270x480, trascinamento e annullamento, Guardiani e torri da conquistare, battute dei vichinghi. Il passo 5 (GitHub Pages) l'ha scritto GM: provata la build con numero di versione e `noindex`.
 
-**Prossimo passo:** il primo non spuntato. D3 (prestazioni e riordino) è chiuso.
+**In corso:** nulla.
+
+**Prossimo passo:** attendere l'esito di GM e le misure di QA. I valori in `data/enemies.json` e `data/levels/fjord_01.json` sono un punto di partenza (bot di esempio: 16 vittorie su 40, 5,9 minuti).
 
 **Da sapere:**
+- La griglia legge le misure dalla mappa (`grid.width`, `grid.height`); in memoria le righe sono lunghe 16.
+- Torri di partenza e Guardiani sono dati del livello (`towers`, `guardian`). Si può incidere una runa su una torre ancora bloccata.
+- I test usano il livello fisso `TEST_LEVEL`: i valori veri si cambiano liberamente.
+- `tests/qa/real_launch.gd` va lanciato con `--max-fps 60`.
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
 - Il conto alla rovescia tra le ondate si ferma mentre si posa una zattera, come durante la scelta delle rune.
 - La pesca delle zattere ha un generatore casuale proprio: dipende dal seme e dagli acquisti, non dai combattimenti.
