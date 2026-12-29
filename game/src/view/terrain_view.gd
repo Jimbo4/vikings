@@ -2,25 +2,45 @@ class_name TerrainView
 extends Node2D
 ## Water, land, cliffs and rafts. Land uses the dual grid described in
 ## art/STYLE.md: tiles are half a cell off and look at the four cells around.
+## The land is drawn again only when it changes, the sea a few times per second.
 
 const STEPS_PER_SECOND := 3.0
 const CORNERS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]
 const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 const LAND: Dictionary = {"X": "tiles/scree", "R": "tiles/skerry", "V": "tiles/shore"}
-const PLACEHOLDERS: Dictionary = {"X": Palette.STONE, "R": Palette.GREEN, "V": Color("edbd72")}
 
-var layout: BattleLayout
+var layout: BattleLayout:
+	set(value):
+		layout = value
+		refresh()
 var grid: SimGrid
 var map: Array
 
 var _step: int = -1
 var _mountains: Array[Mountains] = []
+var _land := Node2D.new()
+## Tiles of the coast: [mask, position].
+var _coast: Array[Array] = []
+
+
+func _init() -> void:
+	_land.draw.connect(_draw_land)
+	add_child(_land)
 
 
 func show_level(new_grid: SimGrid, new_map: Array) -> void:
 	grid = new_grid
 	map = new_map
 	_mountains = Mountains.arrange(func(cell: Vector2i) -> bool: return _symbol(cell) == "X")
+	refresh()
+
+
+## To call when a raft changes the coast.
+func refresh() -> void:
+	if grid == null or layout == null:
+		return
+	_coast = _dual_tiles(_is_solid)
+	_land.queue_redraw()
 	queue_redraw()
 
 
@@ -47,21 +67,23 @@ func _is_solid(cell: Vector2i) -> bool:
 
 
 func _draw() -> void:
-	if grid == null:
+	if grid == null or layout == null:
 		return
 	_draw_water()
-	var first := Vector2i((-layout.field / BattleLayout.CELL).floor()) - Vector2i.ONE
-	var last := Vector2i(((layout.size - layout.field) / BattleLayout.CELL).ceil())
-	last.y = mini(last.y, SimGrid.HEIGHT + 2)
-	_draw_dual("tiles/coast", "step_%d" % posmod(_step, 4), first, last, _is_solid, Palette.FOAM)
+	_draw_tiles(self, "tiles/coast", "step_%d" % posmod(_step, 4), _coast)
+
+
+func _draw_land() -> void:
+	if grid == null or layout == null:
+		return
 	for symbol: String in LAND:
-		_draw_dual(LAND[symbol], "mask", first, last, func(cell: Vector2i) -> bool: return _symbol(cell) == symbol, PLACEHOLDERS[symbol])
+		_draw_tiles(_land, LAND[symbol], "mask", _dual_tiles(func(cell: Vector2i) -> bool: return _symbol(cell) == symbol))
 	_draw_rafts()
 	for mountain: Mountains in _mountains:
 		var sheet: SpriteSheet = SpriteSheet.find(mountain.sprite())
 		if sheet != null:
 			var variants: Dictionary = sheet.animations[sheet.pick(["variant"])]
-			sheet.draw(self, int(variants["from"]) + mountain.variant % int(variants["count"]), layout.to_canvas(mountain.center))
+			sheet.draw(_land, int(variants["from"]) + mountain.variant % int(variants["count"]), layout.to_canvas(mountain.center))
 
 
 func _draw_water() -> void:
@@ -77,20 +99,30 @@ func _draw_water() -> void:
 			water.draw(self, frame, start + Vector2(x, y) * water.frame_size)
 
 
-func _draw_dual(path: String, animation: String, first: Vector2i, last: Vector2i, belongs: Callable, placeholder: Color) -> void:
-	var sheet: SpriteSheet = SpriteSheet.find(path)
+## Tiles of the dual grid that touch at least one cell of the kind.
+func _dual_tiles(belongs: Callable) -> Array[Array]:
+	var first := Vector2i((-layout.field / BattleLayout.CELL).floor()) - Vector2i.ONE
+	var last := Vector2i(((layout.size - layout.field) / BattleLayout.CELL).ceil())
+	last.y = mini(last.y, SimGrid.HEIGHT + 2)
+	var tiles: Array[Array] = []
 	for y: int in range(first.y, last.y + 1):
 		for x: int in range(first.x, last.x + 1):
 			var mask: int = 0
 			for i: int in CORNERS.size():
 				if belongs.call(Vector2i(x, y) + CORNERS[i]):
 					mask |= 1 << i
-			if mask == 0:
-				continue
-			if sheet != null:
-				sheet.draw(self, int(sheet.animations[sheet.pick([animation])]["from"]) + mask, layout.to_canvas(Vector2(x + 1, y + 1)))
-			elif mask & 1 and path != "tiles/coast":
-				draw_rect(Rect2(layout.to_canvas(Vector2(x, y)), Vector2.ONE * BattleLayout.CELL), placeholder)
+			if mask != 0:
+				tiles.append([mask, layout.to_canvas(Vector2(x + 1, y + 1))])
+	return tiles
+
+
+func _draw_tiles(canvas: CanvasItem, path: String, animation: String, tiles: Array[Array]) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find(path)
+	if sheet == null:
+		return
+	var from: int = int(sheet.animations[sheet.pick([animation])]["from"])
+	for tile: Array in tiles:
+		sheet.draw(canvas, from + tile[0], tile[1])
 
 
 func _draw_rafts() -> void:
@@ -100,7 +132,7 @@ func _draw_rafts() -> void:
 			var cell := Vector2i(x, y)
 			var raft: int = _raft(cell)
 			if raft >= 0:
-				draw_raft_cell(self, layout, sheet, cell, func(other: Vector2i) -> bool: return _raft(other) == raft)
+				draw_raft_cell(_land, layout, sheet, cell, func(other: Vector2i) -> bool: return _raft(other) == raft)
 
 
 ## Shared with the placement preview.

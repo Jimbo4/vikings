@@ -161,7 +161,6 @@ func _arrange() -> void:
 	layout = BattleLayout.new(size, margins.x, margins.y)
 	for view: Node2D in [_terrain, _planning, _actors, _shore]:
 		view.set("layout", layout)
-	_terrain.queue_redraw()
 	_hud.position = Vector2(layout.left, layout.top + 1.0)
 	UiKit.place(_band, Rect2(0.0, 0.0, layout.size.x, _hud.position.y + Hud.HEIGHT - UiKit.PLANE_MARGIN))
 	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
@@ -238,7 +237,7 @@ func _handle_events() -> void:
 		sounds.play(EventSounds.id_for(event, simulation))
 		match event["type"]:
 			"raft_placed":
-				_terrain.queue_redraw()
+				_terrain.refresh()
 			"rune_offered":
 				cancel()
 				_runes.open_next()

@@ -6,6 +6,9 @@ extends Node2D
 const SHOT_BODIES: Dictionary = {"lookout": "arrow", "catapult": "boulder", "brazier": "ember", "shard": "shard"}
 const LAYERS_UNDER: Array[String] = ["kenaz", "isa", "thurisaz"]
 const LAYERS_OVER: Array[String] = ["hagalaz"]
+const LOOP: Array[String] = ["loop"]
+const IDLE: Array[String] = ["idle"]
+const STATUSES: Array[String] = ["burning", "chilled", "frozen", "wet", "bleeding"]
 const LOB_HEIGHT := 26.0
 const FAN_WIDTH := 9.0
 ## The shots of a volley start already open, far enough from the tower to be
@@ -117,7 +120,8 @@ func _draw() -> void:
 			_draw_shot(shot)
 	effects.draw(self, layout, clock)
 	for enemy: Enemy in s.enemies:
-		_draw_health(enemy)
+		if enemy.hp < enemy.max_hp:
+			_draw_health(enemy)
 	numbers.draw(self, layout, clock)
 
 
@@ -185,15 +189,15 @@ static func _enemy_sprite(enemy: Enemy) -> String:
 
 
 func _draw_statuses(enemy: Enemy, pos: Vector2) -> void:
-	for status: String in enemy.statuses():
+	for status: String in STATUSES:
+		if not enemy.has_status(status):
+			continue
 		var overlay: SpriteSheet = SpriteSheet.find("effects/status_" + status)
 		if overlay != null:
-			overlay.draw(self, overlay.frame_at(overlay.pick(["loop"]), clock, enemy.id), pos)
+			overlay.draw(self, overlay.frame_at(overlay.pick(LOOP), clock, enemy.id), pos)
 
 
 func _draw_health(enemy: Enemy) -> void:
-	if enemy.hp >= enemy.max_hp:
-		return
 	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
 	var height: float = sheet.pivot.y if sheet != null else 12.0
 	var width: float = BAR_WIDTH + (6.0 if enemy.armor > 0.0 else 0.0)
@@ -225,15 +229,17 @@ func _draw_flying_eagle(ground: Vector2, altitude: float, flip: bool, animation:
 func _draw_shadow(ground: Vector2) -> void:
 	var shadow: SpriteSheet = SpriteSheet.find("effects/shot_shadow")
 	if shadow != null:
-		shadow.draw(self, shadow.frame_at(shadow.pick(["idle"]), 0.0), ground)
+		shadow.draw(self, shadow.frame_at(shadow.pick(IDLE), 0.0), ground)
 
 
 ## The first frame depends on the shot: two shots never show the same bolt (D-006).
 func _draw_rune_layers(runes: Array[String], profile: ShotProfile, pos: Vector2, angle: float, offset: int) -> void:
 	for rune: String in runes:
+		if not profile.runes.has(rune):
+			continue
 		var sheet: SpriteSheet = SpriteSheet.find("projectiles/layer_" + rune)
-		if sheet != null and profile.runes.has(rune):
-			sheet.draw(self, sheet.frame_at(sheet.pick(["idle"]), clock, offset), pos, false, angle)
+		if sheet != null:
+			sheet.draw(self, sheet.frame_at(sheet.pick(IDLE), clock, offset), pos, false, angle)
 
 
 ## Position and direction of a shot of a volley: it leaves at its angle and bends
@@ -284,7 +290,7 @@ func _draw_shot(shot: Projectile) -> void:
 	_draw_rune_layers(LAYERS_UNDER, shot.profile, drawn, direction.angle(), shot.id)
 	var body: SpriteSheet = SpriteSheet.find("projectiles/" + SHOT_BODIES.get(shot.kind, "arrow"))
 	if body != null:
-		body.draw(self, body.frame_at(body.pick(["idle"]), clock, shot.id), drawn, false, direction.angle())
+		body.draw(self, body.frame_at(body.pick(IDLE), clock, shot.id), drawn, false, direction.angle())
 	else:
 		draw_circle(drawn, 2.0, Palette.SNOW)
 	if shot.generation == 1:

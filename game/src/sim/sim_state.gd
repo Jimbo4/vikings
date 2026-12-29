@@ -40,6 +40,8 @@ var towers: Array[Tower] = []
 var tower_at: Dictionary[Vector2i, Tower] = {}
 var projectiles: Array[Projectile] = []
 var zones: Array[Zone] = []
+## Cell index -> its zones, in the same order. Kept up to date by SimZones.
+var zones_at: Dictionary[int, Array] = {}
 ## Slowdown of each cell by layer bit, refreshed when the zones change.
 var zone_slow: Dictionary[int, PackedFloat32Array] = {}
 var zones_changed := true

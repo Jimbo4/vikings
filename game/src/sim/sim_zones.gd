@@ -20,6 +20,8 @@ static func step(s: SimState) -> void:
 	s.zones_changed = true
 	s.zones = s.zones.filter(func(zone: Zone) -> bool: return zone.ticks_left > 0)
 	for zone: Zone in expired:
+		s.zones_at[zone.cell_index].erase(zone)
+	for zone: Zone in expired:
 		s.emit("zone_removed", {"zone": zone.id, "kind": zone.kind, "cell": zone.cell()})
 		var next: String = s.content.zones[zone.kind]["becomes"]
 		if next != "":
@@ -48,6 +50,7 @@ static func add(s: SimState, kind: String, cell_index: int, source: ShotProfile)
 		zone.surfaces = data["surfaces"]
 		zone.wets = data["wets"]
 		s.zones.append(zone)
+		s.zones_at.get_or_add(cell_index, []).append(zone)
 		s.zones_changed = true
 		s.emit("zone_added", {"zone": zone.id, "kind": kind, "cell": zone.cell(), "tower_type": source.tower})
 	zone.ticks_left = SimState.ticks(data["duration"])
@@ -57,8 +60,8 @@ static func add(s: SimState, kind: String, cell_index: int, source: ShotProfile)
 
 
 static func find(s: SimState, kind: String, cell_index: int) -> Zone:
-	for zone: Zone in s.zones:
-		if zone.cell_index == cell_index and zone.ticks_left > 0 and zone.kind == kind:
+	for zone: Zone in s.zones_at.get(cell_index, []):
+		if zone.ticks_left > 0 and zone.kind == kind:
 			return zone
 	return null
 
