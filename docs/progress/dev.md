@@ -18,7 +18,7 @@
 
 **In corso:** M2, gruppo B (`docs/m2.md`), un commit per passo:
 - [x] 1a) lastre nella mappa (`A`, `B`), cambio tra le ondate, percorso valido in ogni stato, Braciere che scioglie, disegno
-- [ ] 1b) barca dello sciamano (cura) e nave incendiaria (spegne le torri)
+- [x] 1b) barca dello sciamano (cura) e nave incendiaria (spegne le torri)
 - [ ] 2) livello 2 `fjord_02` con tre difficoltà, aperto da una vittoria nel livello 1
 - [ ] 3) nodi di Yggdrasil nei dati e nella simulazione, acquisto e riassegnazione nel salvataggio
 - [ ] 4) Quercia sacra, Corno di guerra, Laguz e bindrune

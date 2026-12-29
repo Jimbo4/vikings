@@ -64,6 +64,7 @@ func step(count: int = 1) -> void:
 		SimWaves.step(state)
 		SimZones.step(state)
 		SimEffects.step(state)
+		SimAbilities.step(state)
 		SimMovement.step(state)
 		SimCombat.step(state)
 		state.enemies = state.enemies.filter(func(enemy: Enemy) -> bool: return enemy.alive)
@@ -233,6 +234,12 @@ func state_hash() -> int:
 		parts.append([shot.id, shot.pos, shot.ticks_left])
 	for zone: Zone in s.zones:
 		parts.append([zone.id, zone.kind, zone.cell_index, zone.ticks_left])
+	for enemy: Enemy in s.enemies:
+		if enemy.heal_ticks > 0:
+			parts.append([enemy.id, enemy.heal_ticks])
+	for tower: Tower in s.towers:
+		if tower.disabled_ticks > 0:
+			parts.append([tower.id, tower.disabled_ticks])
 	if s.grid.has_floes():
 		parts.append([s.grid.ice, s.ice_group])
 	return hash(parts)

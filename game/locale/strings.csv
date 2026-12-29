@@ -40,6 +40,10 @@ enemy.hel_raven.name,Raven of Hel,Corvo di Hel
 enemy.hel_raven.desc,Flies straight to the shore and ignores the rafts.,Vola dritto verso la riva e ignora le zattere.
 enemy.hel_drake.name,Hel Drake,Drago di Hel
 enemy.hel_drake.desc,"Large flier. Covering the sky is not enough, it takes real damage. Takes two vikings.","Grande volante. Coprire il cielo non basta, serve danno vero. Porta via due vichinghi."
+enemy.shaman_boat.name,Shaman's Boat,Barca dello sciamano
+enemy.shaman_boat.desc,"Its broth heals every enemy around, never itself. Sink it first. Takes two vikings.","Il suo brodo cura tutti i nemici vicini, mai se stessa. Affondala per prima. Porta via due vichinghi."
+enemy.fire_ship.name,Fire Ship,Nave incendiaria
+enemy.fire_ship.desc,"It blows up when it sinks and silences the closest towers for a while. Better far away. Takes two vikings.","Quando affonda esplode e zittisce per un po' le torri vicine. Meglio lontano. Porta via due vichinghi."
 enemy.smuggler.name,Smuggler's Barge,Barcone del contrabbandiere
 enemy.smuggler.desc,Slow and stubborn. It carries a catapult that fell off someone else's ship. Takes two vikings.,Lento e testardo. Trasporta una catapulta caduta da una nave altrui. Porta via due vichinghi.
 enemy.flagship.name,Shield Flagship,Ammiraglia scudata

@@ -24,6 +24,16 @@
     "freeze_threshold": 6
   },
   "hel_raven": { "layer": "flying", "size": 1, "hp": 45, "armor": 0, "speed": 1.2, "gold": 1, "vikings": 1, "freeze_threshold": 3 },
+  "shaman_boat": {
+    "layer": "floating", "size": 1, "hp": 140, "armor": 0, "speed": 0.7,
+    "gold": 2, "vikings": 2, "freeze_threshold": 5,
+    "heal": { "share": 0.08, "range": 1.8, "interval": 2.0 }
+  },
+  "fire_ship": {
+    "layer": "floating", "size": 1, "hp": 170, "armor": 0, "speed": 0.75,
+    "gold": 2, "vikings": 2, "freeze_threshold": 5,
+    "blast": { "range": 1.8, "duration": 4.0 }
+  },
   "smuggler": {
     "layer": "floating", "size": 1, "radius": 0.6, "hp": 150, "armor": 0, "speed": 0.6,
     "gold": 5, "vikings": 2, "freeze_threshold": 6, "kin": "skiff"

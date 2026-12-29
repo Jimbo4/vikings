@@ -49,6 +49,8 @@ static func frozen_burst(s: SimState, profile: ShotProfile, enemy: Enemy, chain:
 
 
 static func _step_tower(s: SimState, tower: Tower) -> void:
+	if tower.disabled_ticks > 0:
+		return
 	if tower.cooldown > 0:
 		tower.cooldown -= 1
 	if tower.cooldown > 0:

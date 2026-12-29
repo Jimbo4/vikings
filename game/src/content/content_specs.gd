@@ -106,6 +106,9 @@ static func _enemy() -> Dictionary:
 		"radius": [S.num(0.1, 3.0), 0.0],
 		# The common enemy that a guardian is a larger version of.
 		"kin": [S.text(), ""],
+		# See SimAbilities. "share" is a part of the health that the healed enemy had at first.
+		"heal": [S.object({"share": S.num(0.0, 1.0), "range": S.num(0.1, 12.0), "interval": _seconds()}), {}],
+		"blast": [S.object({"range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
 		"segments": [S.object({
 			"body_count": S.integer(1, 20),
 			"body_hp": S.num(1.0),

@@ -46,6 +46,7 @@ static func _kill(s: SimState, enemy: Enemy, source: String, profile: ShotProfil
 		"enemy": enemy.id, "enemy_type": enemy.type, "part": enemy.part, "pos": enemy.pos, "gold": enemy.gold,
 		"source": source, "tower_type": profile.tower,
 	})
+	SimAbilities.sunk(s, enemy)
 	SimWaves.enemy_gone(s, enemy)
 
 

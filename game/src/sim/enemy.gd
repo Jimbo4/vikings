@@ -56,6 +56,8 @@ var bleed_ticks: int
 var bleed_dps: float
 var bleed_profile: ShotProfile
 var surfaced_ticks: int
+## Since the last time it healed the others.
+var heal_ticks: int
 
 
 ## Layer that counts for targeting: surfaced enemies are treated as floating.

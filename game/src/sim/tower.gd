@@ -14,6 +14,8 @@ var runes: Array
 var invested: int
 ## Ticks before the next shot.
 var cooldown: int
+## Out of action after the blast of a fire ship.
+var disabled_ticks: int
 ## What a shot does, runes included. Null for towers that do not attack.
 var profile: ShotProfile
 ## Ids of the towers whose runes reach this one.

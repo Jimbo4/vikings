@@ -5,6 +5,7 @@ extends RefCounted
 const REACTIONS: Dictionary = {"shatter": "shatter", "conduct": "discharge", "flash_freeze": "frost_burst"}
 const BOLT_SECONDS := 0.22
 const LIMIT := 120
+const BLAST_FLAMES := 6
 ## Grey spark of a hit that the armour stops (D-035).
 const SPARK := Palette.STONE_LIGHT
 
@@ -37,6 +38,13 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 		"reaction":
 			if REACTIONS.has(event["reaction"]):
 				add(REACTIONS[event["reaction"]], event["pos"], clock)
+		"heal":
+			for place: Vector2 in event["places"]:
+				add("heal", place, clock)
+		"blast":
+			add("fire_burst", event["pos"], clock)
+			for i: int in BLAST_FLAMES:
+				add("fire_burst", event["pos"] + Vector2.from_angle(TAU * i / BLAST_FLAMES) * event["range"] * 0.6, clock)
 		"frozen_burst":
 			add("shatter", event["pos"], clock)
 		"lightning":

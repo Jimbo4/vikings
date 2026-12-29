@@ -20,6 +20,8 @@ const BAR_WIDTH := 18.0
 const GUARDIAN_BAR_WIDTH := 40.0
 ## Colour multiplier of an enemy that has just been hit.
 const LIT := Color(2.2, 2.2, 2.2)
+## A tower that a fire ship has put out of action.
+const DISABLED := Color(0.45, 0.42, 0.5)
 ## Towers stand a little below the centre of their cell, so they fill it.
 const TOWER_DROP := Vector2(0.0, 5.0)
 
@@ -172,7 +174,12 @@ func _draw_tower(tower: Tower) -> void:
 	if tower.cell == falling_cell:
 		return
 	draw_tower(self, tower.type, tower.grade, layout.to_canvas(tower.pos), clock,
-			clock - _attack_times.get(tower.id, -INF), _facing_left.get(tower.id, false), tower.id)
+			clock - _attack_times.get(tower.id, -INF), _facing_left.get(tower.id, false), tower.id,
+			DISABLED if tower.disabled_ticks > 0 else Color.WHITE)
+	if tower.disabled_ticks > 0:
+		var smoke: SpriteSheet = SpriteSheet.find("effects/zone_steam")
+		if smoke != null:
+			smoke.draw(self, smoke.frame_at(smoke.pick(LOOP), clock, tower.id), layout.to_canvas(tower.pos) - Vector2(0.0, 8.0))
 
 
 ## Shared with the placement preview.

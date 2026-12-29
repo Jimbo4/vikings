@@ -126,6 +126,8 @@ Ogni evento ha `type` e `tick`.
 | `tower_built`, `tower_upgraded`, `tower_sold` | dati della mossa |
 | `raft_placed` | `raft` (id della forma), `cells`, `gold` |
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
+| `heal` | `enemy` (chi cura), `healed`, `places` |
+| `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
 | `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |
 | `guardian_coming` | `enemy_type`, `tower_type` |
 | `tower_unlocked` | `tower_type`, `pos` |
@@ -155,6 +157,7 @@ lab.step(200)
 - **Sanguinamento:** ignora l'armatura e si somma fino a `max_stacks` ferite piene. Lo apre solo la picchiata, non schegge e salti.
 - **Serpente:** con `segments` un nemico è fatto di pezzi, ognuno un `Enemy` in `state.enemies` con `part` (`head`, `body`, `tail`) e `serpent` in comune. I pezzi seguono la scia della testa; la velocità è la media di quella che gli stati lasciano a ciascuno, più `haste` per ogni pezzo perso. L'arrivo della testa conta per tutto il serpente.
 - **Guardiani:** il campo `guardian` di un'ondata. Arriva quando il resto dell'ondata è finito; la torre in `unlocks` si sblocca quando muore o tocca riva. `kin` è il nemico comune di cui riprende il suono.
+- **Capacità dei nemici** (`SimAbilities`): `heal` cura i vicini di una parte della loro vita massima, mai chi cura; `blast` scatta quando la nave affonda e ferma le torri nel raggio (`tower.disabled_ticks`), non quando tocca riva.
 - **Mira:** le torri non mirano a chi è ancora fuori dallo schermo.
 - **Reazioni:** sono in `data/reactions.json`. Quelle con `consume` sostituiscono l'effetto normale dell'elemento, le altre si aggiungono.
 - **Terza copia di una runa:** incisa a mano è rifiutata (`rune_at_max`). Se arriva da un Menhir non ha effetto e compare in `tower.ignored_runes`.
