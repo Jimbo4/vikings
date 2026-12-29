@@ -8,23 +8,34 @@
 
 - Bot pronto per zattere a pagamento e Picco dell'aquila (9a90b8d): una zattera è un acquisto valutato come gli altri, gli stili per torre si ricavano dai dati, il conteggio di `test_rune_sum.gd` anche.
 
-## In corso
-Misura di D-022 sui dati di c88ae49, chiesta da GM: (1) criterio del bot sulle zattere, fatto; (2) prezzi; (3) Corvi; (4) G-23, G-24 e serpente. Una sola proposta di valori in `qa/reports/m1-balance.md`, poi avvisare GM e DEV.
+- Interfaccia approvata a 9a48210: `qa/reports/m1-interface.md`. Prove di D-023: `game/tests/qa/real_launch.gd` (una finestra alla volta) e `qa/web_touch.py`.
+- G-24: `game/tests/qa/test_serpent_chaos.gd`, 40 partite casuali, tutto regolare.
+- Simboli, rune grandi e piccole, ali del logo: `qa/reports/m1-symbols.md`.
 
-Risultati già ottenuti, 60-100 partite per caso:
-- Sola Vedetta 99%, runa principale su Vedetta 99% e su Picco 100%, su Catapulta 47%, su Braciere 53%. Passano quasi solo Corvi (3,6 a partita in `mixed`); Navi, Drago e Serpente quasi mai.
-- **Zattere:** la posa migliore possibile copre il 12-18% di rotta in più, e un quadretto vale quanto quattro. Con le torri nelle stesse posizioni, comprarle non aiuta: 98% contro 98%, 87% contro 45%, 98% contro 80%. Senza questo controllo sembrano utili, ma il merito è delle torri messe altrove.
-- **Ipotesi in prova:** le zattere valgono poco perché le navi non sono un pericolo. Prima meno pressione dai Corvi e più dalle navi, poi i prezzi.
-- **G-23:** gli stili `blind_` vincono dal 58% al 96%, soglia 30%: non rispettata.
+## In corso
+D-022, sui dati di c88ae49. Proposta **C2**, scelta con prove da 32-60 partite, da confermare con 400:
+
+| Dato | Ora | C2 |
+|---|---|---|
+| `enemies.hel_raven.hp` | 24 | 14 |
+| `enemies.skiff.hp` | 30 | 34 |
+| `enemies.shield_ship.hp` | 150 | 195 |
+| `enemies.sea_serpent`: testa, corpo, coda | 90, 60, 45 | 180, 120, 90 |
+| `towers.lookout.grades` danno | 5, 9, 15 | 4, 7, 11 |
+| `rules.raft_costs` | 20, 35, 50, 65 | 10, 15, 20, 25 |
+| `rules.intermission` | 15 | 10 |
+
+- **Perché:** i Corvi decidevano le partite e le navi non erano un pericolo; quindi dominava la Vedetta e le zattere, che deviano solo le navi, non servivano.
+- **Zattere:** si confrontano sempre con `no_rafts` (`max_rafts: 0`, stesse posizioni). Una build passa dall'80% al 98%, nessuna perde oltre l'errore.
+- **Serpente:** con i valori attuali non arriva mai a riva; con C2 circa 0,1-0,3 a partita.
 
 ## Prossimo passo
-- [ ] a) valori per Corvi, navi e Vedetta; poi zattere pagate, gratis e con altri prezzi, sempre contro `no_rafts` (stesse posizioni, nessun acquisto).
-- [ ] b) prove su G-24 (serpente) e `rune_lab.gd` con la scena `serpent`.
-- [ ] c) 400 partite sulla proposta, `--search 120`, `--pairs`.
-- [ ] d) rapporto, avviso a GM e DEV.
-- Dopo: confronto D-003; Q3 con le prove di D-023 (avvio normale, tocchi veri, versione web).
+- [ ] a) quando DEV ha finito di misurare le prestazioni: 400 partite per stile su C2 (`qa/balance.py --seeds 400 --set ...`), zattere, `--search 60`.
+- [ ] b) rapporto `qa/reports/m1-balance.md` rifatto con C2, avviso a GM e DEV.
+- Dopo: `--pairs`, confronto D-003, Q3 con le prove di D-023.
 
 ## Da sapere
-- Le prove lunghe si fanno su una copia di `game/` e `qa/`: DEV modifica il gioco nel frattempo.
+- Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
 - Uno stile senza `main` è giocato in parti uguali con le rune su ogni torre: senza questo, le varianti non sono confrontabili.
-- Da rivedere in Q3: carta selezionata, ombra del masso e barra della vita nel gioco vero; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.
+- G-23: gli stili `blind_` restano sopra il 30% per quasi tutti i nemici, perché una torre generica copre più classi. `no_air`, senza niente contro i volanti, vince il 13%.
+- Da rivedere in Q3: ombra del masso e barra della vita; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.
