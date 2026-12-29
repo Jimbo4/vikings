@@ -2,6 +2,20 @@
 
 **Esito attuale: tutto approvato, anche nello stile semplificato e nelle rune grandi e piccole (commit 3072c7c). `runes_small` può uscire da `hold`.**
 
+## Logo con le ali (D-025), 29/12/2026
+
+Tavola `art/build/logo_proposals.png`. Provate le tre icone in piccolo (54 px), in grigio e capovolte.
+
+| Proposta | Esito | Perché |
+|---|---|---|
+| **A**, V d'oro e ali bianche | **Approvata** | Ali verticali e tondeggianti, da elmo: nessuna aquila araldica. La V si legge anche a 54 px |
+| **B**, V d'argento e ali d'oro su rosso scuro | **Da correggere** | È la più marziale: V stretta e appuntita, sembra una lama. Lama più ali ricorda il pugnale alato dei reparti speciali, e il fondo cremisi con oro e argento una decorazione. È anche la più vicina a una V bianca da sola, usata dal 2022 come segno militare russo. A 54 px è la meno leggibile |
+| **C**, V rossa e ali bianche | **Approvata** | La più lontana da un distintivo: V larga, ali corte. Il titolo su due righe si legge meno sul campo di gioco |
+
+- **Se si sceglie B:** V più larga con la punta piatta, colore pieno invece di argento, fondo blu.
+- **Per tutte:** mai una V bianca senza ali, mai strisce arancioni e nere, niente dentro o sotto la V. Le ali restano verticali anche nelle animazioni.
+- **Non verificato:** somiglianza con marchi registrati. Va aggiunta alla ricerca prevista da D-007 prima di M3.
+
 ## Stile semplificato (D-016), 29/12/2026
 
 | Disegno | Esito | Cosa ho visto |
