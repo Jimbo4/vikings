@@ -1,8 +1,8 @@
-# Runefjord
+# Vikings
 
-Tower defense roguelike in pixel art per iOS e Android. Difendi l'ultimo villaggio in fondo al fiordo fondendo rune in armi assurde.
+Tower defense roguelike in pixel art per iOS e Android. Difendi il fiordo fondendo rune in armi assurde, con dieci vichinghi alle spalle che non vedono l'ora di buttarsi nella mischia.
 
-**Stato:** M1, prototipo. Il nome è provvisorio.
+**Stato:** M1, prototipo. "Vikings" è il nome di lavoro: quello commerciale è da scegliere.
 
 ## Struttura
 
@@ -33,4 +33,4 @@ L'avvio funziona da quando DEV consegna M1-D1 ([piano di M1](docs/m1.md)).
 
 Chi contribuisce, persona o agente, parte da [AGENTS.md](AGENTS.md).
 
-Tutti i diritti riservati.
+Il codice è visibile ma non open source: tutti i diritti riservati.

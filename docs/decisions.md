@@ -17,17 +17,36 @@ Una voce per decisione, con motivo e conseguenze. Per cambiarne una se ne aggiun
 
 ## D-004: verticale, 216x468, caselle da 24 px, griglia 9x12
 **Motivo:** si gioca con una mano. Nove colonne danno caselle di circa 43 pt su un telefono largo 390 pt, vicine ai 44 pt consigliati. A 1080 px di larghezza la scala è esattamente 5x.
-**Conseguenze:** l'area toccabile è un po' più grande della casella. Il campo occupa 216x288 px e lascia 96 px all'interfaccia sugli schermi 16:9. Le scale non intere vanno gestite senza sfocare i pixel.
+**Conseguenze:** le caselle restano sotto i 44 pt sui telefoni stretti, quindi il tocco si aggancia alla casella valida più vicina (U-02). Il campo occupa 216x288 px e lascia 96 px all'interfaccia sugli schermi 16:9. Le scale non intere vanno gestite senza sfocare i pixel.
 
 ## D-005: grafica e audio generati da strumenti nostri
 **Motivo:** l'utente non vuole usare Aseprite e chiede strumenti riutilizzabili. I sorgenti testuali si confrontano e si rigenerano.
 **Conseguenze:** ART costruisce prima lo strumento e poi gli asset. Le dipendenze Python stanno in un ambiente locale con versioni bloccate.
 
-## D-006: rune escluse
-Othala, Sowilo, Tiwaz, Algiz ed Eihwaz non si usano per l'associazione con simboli neonazisti. Vedi `research.md`.
+## D-006: rune e simboli esclusi
+Othala, Sowilo, Tiwaz, Algiz ed Eihwaz non si usano per l'associazione con simboli neonazisti. Vedi `research.md`. Le bindrune sono **disegni fissi approvati uno per uno**, mai segni sovrapposti in automatico: Kenaz + Isa può ricreare Algiz, Laguz doppia Tiwaz. Di Hagalaz si usa solo la forma `ᚺ`. Mai due saette parallele. QA controlla la tavola dei simboli dritti, specchiati e ruotati prima della produzione.
 
-## D-007: nome provvisorio "Runefjord"
-Il 29/12/2026 una ricerca su App Store (USA) e web non ha trovato giochi con questo nome. Prima di M4 servono un controllo su Google Play e nei registri dei marchi.
+## D-007: il progetto si chiama "vikings"
+Cartella e repository si chiamano `vikings`, su richiesta dell'utente, che ha scartato "Runefjord". Il nome commerciale del gioco è da scegliere: nel codice compare solo come chiave di traduzione `app.title`, così cambiarlo costa una riga. Prima di M4 servono un controllo su Google Play e nei registri dei marchi.
 
 ## D-008: codice riservato fino a nuova decisione
 Nessuna licenza open source per ora: senza licenza restano validi tutti i diritti d'autore. La scelta spetta all'utente, se il repository diventerà pubblico.
+
+## D-009: repository pubblico `Jimbo4/vikings`
+**Motivo:** richiesta dell'utente del 29/12/2026. Ognuno fa push dei propri commit.
+**Conseguenze:** tutto ciò che si committa è pubblico da subito. Resta valido D-008: pubblico non significa open source.
+
+## D-010: checkpoint frequenti
+**Motivo:** le sessioni possono interrompersi per esaurimento dei token.
+**Conseguenze:** ogni ruolo tiene `docs/progress/<ruolo>.md` e pubblica a ogni passo concluso. Regole in `AGENTS.md`.
+
+## D-011: esito della revisione M1-Q1
+Accolti i punti 1-8 e 10 di `qa/reports/m1-design-review.md`, comprese le soglie segnate con (*) in `qa/plan.md`. Regole in `vision.md` e `requirements.md`. Precisazioni:
+- **Punto 1:** nella saga 2 rune per livello. M1 ne offre 4 perché comprime un atto in un livello.
+- **Punto 2:** ogni copia di una torre costa il 25% in più della precedente (composto); la Nave scudata ha armatura fissa di 3 per colpo. Sono valori nei dati, da correggere con il bot.
+- **Punto 5:** il limite di un colpo per generazione vale per catena, altrimenti Berkano non potrebbe colpire tre volte lo stesso nemico.
+- **Punto 9:** accolto tranne i 6 minuti minimi tra due annunci, perché l'utente ha chiesto l'annuncio a fine livello.
+- **Punto 10:** D-003 si prova in M1 con un'opzione nei dati, "runa sul tipo" oppure "runa sulla torre".
+
+## D-012: Berkano anticipata a M1
+**Motivo:** triplicare i colpi è l'esempio più chiaro della regola della somma, richiesta dall'utente.
