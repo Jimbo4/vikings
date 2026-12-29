@@ -1,4 +1,4 @@
-# Difficulty: 2 flames. Counted, not told by colour.
+# Difficulty: 2 flames. Counted, not told by colour. `on_gold` for the gold button, without tint.
 size = [37, 13]
 pivot = [18, 6]
 [parts.s]
@@ -15,8 +15,16 @@ iiyyyyii
 .iiyyii.
 ..iiii..
 """
+[parts.dark]
+like = "s"
+swap = { i = "K" }
 [animations.idle]
 fps = 6
 frames = [
   [["s", 8, 1], ["s", 20, 1]],
+]
+[animations.on_gold]
+fps = 6
+frames = [
+  [["dark", 8, 1], ["dark", 20, 1]],
 ]

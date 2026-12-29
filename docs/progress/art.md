@@ -11,11 +11,11 @@
 **Fatto anche:** terzo giro (D-026): schermate a 270 px approvate da GM, con i tre ritocchi (scuro sull'oro, croce solo dove serve, montagne varie); quattro Guardiani; `ui/lock` con `open`, `effects/unlock`, suono `tower_unlocked`; animazione `talk` dei vichinghi.
 
 **In corso:** M2, gruppo A, compiti ART di `docs/m2.md`.
-1. [x] Schermate finte `levels`, `levels_compact`, `end_win`, `end_loss`, mandate a GM. Le bozze sono in `hold`: si esportano solo dopo il suo via.
-2. [ ] Dopo il via: rubino piccolo e grande, segni di difficoltà, vittoria e impresa, tappe, suono del rubino. Togliere le bozze da `hold`, avvisare DEV.
-3. [ ] Subito, senza aspettare: caselle di ghiaccio (intera, incrinata, che si riforma), barca dello sciamano, nave incendiaria, con icone `ui/enemy_*` e suoni.
+1. [x] Schermate finte `levels`, `levels_compact`, `end_win`, `end_loss`, approvate da GM, corrette (premi su due righe, nucleo chiaro sull'oro).
+2. [x] Esportati `stops/*`, `ui/ruby`, `ruby_large`, `level_*`, `won`, `feat`, `back`, `retry`, suono `ruby`; DEV avvisato.
+3. [ ] caselle di ghiaccio (intera, incrinata, che si riforma), barca dello sciamano, nave incendiaria, con icone `ui/enemy_*` e suoni.
 
-**Prossimo passo:** da `art/`, `uv run pix scene levels`; il punto 3 è indipendente.
+**Prossimo passo:** da `art/`, `uv run pix scene levels`; poi il punto 3.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.

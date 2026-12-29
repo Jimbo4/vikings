@@ -3,7 +3,7 @@ size = [270, 480]
 origin = [0, 0]
 [anchors]
 hud = [0, 0]
-panel = [0, 383]
+panel = [0, 373]
 [[ui]]
 sprite = "stops/paper"
 at = [45, 45]
@@ -60,120 +60,120 @@ sprite = "stops/paper"
 at = [225, 495]
 [[ui]]
 sprite = "stops/dot"
-at = [102, 313]
+at = [102, 305]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [86, 306]
+at = [86, 298]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [73, 298]
+at = [73, 290]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [61, 290]
+at = [61, 282]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [52, 280]
+at = [52, 273]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [45, 270]
+at = [45, 263]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [40, 259]
+at = [40, 252]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [37, 247]
+at = [37, 240]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [36, 234]
+at = [36, 228]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [138, 202]
+at = [138, 196]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [158, 200]
+at = [158, 194]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [175, 196]
+at = [175, 190]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [191, 190]
+at = [191, 184]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [204, 182]
+at = [204, 176]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [214, 173]
+at = [214, 167]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [222, 162]
+at = [222, 156]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [228, 149]
+at = [228, 143]
 tint = "o"
 [[ui]]
 sprite = "stops/dot"
-at = [232, 134]
+at = [232, 128]
 tint = "o"
 [[ui]]
 sprite = "stops/fjord_03_closed"
-at = [186, 92]
+at = [186, 86]
 [[ui]]
 sprite = "stops/fjord_02_closed"
-at = [80, 192]
+at = [80, 186]
 [[ui]]
 sprite = "stops/fjord_01"
 animation = "idle"
-at = [160, 317]
+at = [160, 309]
 [[ui]]
 sprite = "ui/lock"
-at = [80, 223]
+at = [80, 217]
 [[ui]]
 text = "In arrivo"
 font = "skald"
 colour = "n"
 outline = ""
 align = "centre"
-at = [80, 240]
+at = [80, 234]
 [[ui]]
 sprite = "ui/lock"
-at = [186, 123]
+at = [186, 117]
 [[ui]]
 text = "In arrivo"
 font = "skald"
 colour = "n"
 outline = ""
 align = "centre"
-at = [186, 140]
+at = [186, 134]
 [[ui]]
 sprite = "ui/won"
-at = [142, 363]
+at = [142, 355]
 [[ui]]
 sprite = "ui/won"
-at = [160, 363]
+at = [160, 355]
 tint = "o"
 [[ui]]
 sprite = "ui/won"
-at = [178, 363]
+at = [178, 355]
 tint = "o"
 [[ui]]
 sprite = "stops/here"
-at = [158, 283]
+at = [158, 275]
 [[ui]]
 anchor = "hud"
 plane = "k"
@@ -208,6 +208,7 @@ rect = [4, 23, 86, 42]
 anchor = "panel"
 sprite = "level_easy"
 at = [47, 35]
+animation = "idle"
 [[ui]]
 anchor = "panel"
 text = "Facile"
@@ -219,11 +220,11 @@ outline = "K"
 [[ui]]
 anchor = "panel"
 sprite = "ui/won"
-at = [35, 77]
+at = [47, 77]
 [[ui]]
 anchor = "panel"
 sprite = "ui/feat"
-at = [59, 76]
+at = [47, 94]
 [[ui]]
 anchor = "panel"
 plane = "j"
@@ -232,7 +233,7 @@ rect = [92, 23, 86, 42]
 anchor = "panel"
 sprite = "level_medium"
 at = [135, 35]
-tint = "K"
+animation = "on_gold"
 [[ui]]
 anchor = "panel"
 text = "Medio"
@@ -244,35 +245,36 @@ outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "ui/won"
-at = [101, 77]
+at = [115, 77]
 dim = true
 [[ui]]
 anchor = "panel"
-text = "5"
-at = [109, 74]
+text = "+5"
+at = [126, 74]
 colour = "6"
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby"
-at = [123, 78]
+at = [152, 78]
 [[ui]]
 anchor = "panel"
 sprite = "ui/feat"
-at = [140, 76]
+at = [115, 94]
 dim = true
 [[ui]]
 anchor = "panel"
 text = "+2"
-at = [148, 74]
+at = [126, 91]
 colour = "6"
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby"
-at = [170, 78]
+at = [152, 95]
 [[ui]]
 anchor = "panel"
 sprite = "level_hard"
 at = [223, 35]
+animation = "idle"
 dim = true
 [[ui]]
 anchor = "panel"
@@ -289,30 +291,30 @@ at = [256, 48]
 [[ui]]
 anchor = "panel"
 sprite = "ui/won"
-at = [189, 77]
+at = [203, 77]
 dim = true
 [[ui]]
 anchor = "panel"
-text = "8"
-at = [197, 74]
+text = "+8"
+at = [214, 74]
 colour = "2"
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby"
-at = [211, 78]
+at = [240, 78]
 dim = true
 [[ui]]
 anchor = "panel"
 sprite = "ui/feat"
-at = [228, 76]
+at = [203, 94]
 dim = true
 [[ui]]
 anchor = "panel"
 text = "+3"
-at = [236, 74]
+at = [214, 91]
 colour = "2"
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby"
-at = [258, 78]
+at = [240, 95]
 dim = true

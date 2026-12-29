@@ -187,6 +187,13 @@
     "gap": 0.3,
     "voices": 1
   },
+  "ruby": {
+    "files": [
+      "ruby.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
   "fire_lookout": {
     "files": [
       "fire_lookout_1.wav",
