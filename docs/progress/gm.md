@@ -4,9 +4,11 @@
 
 **Fatto:** terzo giro di M1 (D-026) completo e provato da GM dall'avvio vero, con i valori di D-029. Pubblicato su https://jimbo4.github.io/vikings/ (D-028).
 
-**In corso:** M2, gruppo A (`docs/m2.md`), assegnato a DEV, ART e QA il 29/12/2026.
+**Fatto:** M2 gruppo A online (26.12.29-e65d6c1), con i pareri dell'utente su trascinamento (D-032) e salto dei vichinghi (D-034). Sito controllato da GM in Chrome con tocchi simulati.
 
-**Prossimo passo:** approvare le due schermate finte di ART; alla consegna del gruppo A una prova breve, poi `gh workflow run pages.yml --ref main` e avviso all'utente. I pareri degli amici hanno la precedenza.
+**In corso:** M2, gruppo B (`docs/m2.md`), assegnato il 29/12/2026.
+
+**Prossimo passo:** approvare le schermate finte di ART (Yggdrasil, mano); alla consegna una prova breve, poi `gh workflow run pages.yml --ref main` e avviso all'utente. I pareri dell'utente e degli amici hanno la precedenza.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
