@@ -1,10 +1,16 @@
 # Avanzamento: DEV
 
-**Fatto (M1-D1):** checkpoint da a) a f). Dati validati, percorsi e zattere, torri e nemici, rune con regola della somma, reazioni e limiti, laboratorio, partite automatiche, test, testi in italiano e inglese, `game/README.md` con l'interfaccia per il bot.
+**Fatto:** M1-D1 (simulazione, dati, test, interfaccia per il bot), approvata da GM.
 
-**In corso:** niente.
+**In corso:** M1-D2, un commit per passo:
+- [ ] a) campo e nemici a schermo: `src/view/` disegna lo stato, `src/app/battle.gd` fa scorrere il tempo
+- [ ] b) costruzione con soli tocchi, miglioramento, vendita, ondata, pausa, velocità. **Avvisare GM (t6)**
+- [ ] c) zattere con anteprima del percorso e rotazione
+- [ ] d) scelta e incisione delle rune, annuncio delle bindrune, "???"
+- [ ] e) vichinghi sulla riva, grido nel fumetto (G-21), vittoria e sconfitta
+- [ ] f) esportazione web servita solo sulla rete locale; template ufficiali di Godot 4.8
 
-**Prossimo passo:** riferire a GM e aspettare M1-D2, checkpoint a): campo e nemici a schermo. Partire da `game/src/app/main.gd`.
+**Prossimo passo:** `godot --path game`, poi il primo passo non spuntato.
 
 **Da sapere:**
 - Dopo un clone, o dopo aver aggiunto uno script con `class_name`, serve `godot --headless --path game --import`. Al primo import Godot segnala che mancano le traduzioni: è normale, le sta creando.
