@@ -50,8 +50,9 @@ def cmd_build(a) -> int:
             if s.squares:
                 made += export.squares(s, where)
             else:
-                png = export.write(s, where)
-                made += [png, png.with_suffix(".json")]
+                for one in (s, *s.derived):
+                    png = export.write(one, where)
+                    made += [png, png.with_suffix(".json")]
         return made + (export.fonts(where) if fonts else [])
 
     if not a.verify:

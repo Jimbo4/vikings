@@ -19,6 +19,7 @@
 4. [x] Tappa del Mare di ghiaccio a colori: `stops/fjord_02` è già esportata.
 5. [x] Elementi di Yggdrasil e della mano esportati (`tree/*`, suoni `node_bought` e `tree_reset`), DEV avvisato.
 6. [x] Abitanti, uno per ramo completato: aquila (Asgard), cervo (Midgard), drago (Niflheim), in `tree/guest_*`. Scena: `yggdrasil_full`.
+7. [x] Guardiani senza torre: `enemies/<id>_back` e `_front` con `mounts`, torri a bordo in `carried/`. Formato in `art/README.md`.
 
 **Prossimo passo:** aspettare il prossimo compito da GM. Per il gruppo C mancano le rune Raidho e Uruz: i loro nodi mostrano una pietra vuota.
 

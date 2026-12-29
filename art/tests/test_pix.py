@@ -56,6 +56,28 @@ class SourceTest(unittest.TestCase):
         self.assertGreater(len(shots), 5)
         self.assertEqual(len({(tuple(s.size), tuple(s.pivot)) for s in shots}), 1)
 
+    def test_guardians_can_carry_any_tower(self):
+        guardians = [s for s in self.sprites if s.size_class == "guardian"]
+        towers = {s.id: s.derived[0] for s in self.sprites if s.category == "towers"}
+        self.assertEqual(len(guardians), 4)
+        for s in guardians:
+            back, front = s.derived
+            drawn = {t: [self.on_board(back, front, tower, f, i) for i in range(len(s.frames)) for f in tower.frames]
+                     for t, tower in towers.items()}
+            whole = [t for t, frames in drawn.items() if all(f.px in [d.px for d in frames] for f in s.frames)]
+            self.assertEqual(len(whole), 1, f"{s.id}: back, tower and front must give the drawn Guardian")
+            for a in s.animations.values():  # the tower follows the hull, it does not jump with its own flame
+                ys = [y for _, y in back.mounts[a["from"]:a["from"] + a["count"]]]
+                self.assertLessEqual(max(abs(p - q) for p, q in zip(ys, ys[1:])), 1, s.id)
+
+    @staticmethod
+    def on_board(back, front, tower, frame, i):
+        c, (x, y) = Canvas(*back.size), back.mounts[i]
+        c.blit(back.frames[i], 0, 0)
+        c.blit(frame, x - tower.pivot[0], y - tower.pivot[1], clip=True)
+        c.blit(front.frames[i], 0, 0)
+        return c
+
     def test_scenes_render(self):
         for path in SCENES.glob("[!_]*.toml"):
             self.assertEqual({p[3] for p in scene.render(path).getdata()}, {255}, path.name)

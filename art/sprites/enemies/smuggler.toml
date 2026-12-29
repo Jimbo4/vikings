@@ -2,6 +2,7 @@
 size = [64, 58]
 pivot = [32, 46]
 size_class = "guardian"
+carries = ["cargo"]
 body = ["hull", "hull_front", "sail", "sail_front", "cargo"]
 [lint]
 outline = "wakes, shadows and the tower on board bring their own edges"

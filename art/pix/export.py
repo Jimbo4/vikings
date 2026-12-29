@@ -23,6 +23,8 @@ def write(s: Sprite, root: Path) -> Path:
     meta = {"frame": list(s.size), "pivot": list(s.pivot), "animations": s.animations}
     if s.margins:
         meta["margins"] = s.margins
+    if s.mounts:
+        meta["mounts"] = s.mounts
     (folder / f"{s.id}.json").write_text(json.dumps(meta, indent=2) + "\n")
     return png
 

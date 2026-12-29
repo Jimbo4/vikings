@@ -2,6 +2,7 @@
 size = [64, 64]
 pivot = [32, 50]
 size_class = "guardian"
+carries = ["cargo", "cargo_1", "cargo_2", "cargo_3"]
 body = ["hull", "hull_side", "sail", "sail_side", "cargo"]
 [lint]
 outline = "wakes, shadows and the tower on board bring their own edges"
@@ -277,25 +278,25 @@ fps = 6
 base = [["wake", 1, 53]]
 frames = [
   [["mast", 16, 6], ["tail", 3, 33], ["neck", 51, 24], ["sail_side", 4, 9], ["yard_side", 3, 5], ["skull_side", 15, 14], ["cargo", 27, 15], ["hull_side", 4, 41], ["shield", 9, 40], ["shield", 21, 40], ["shield", 33, 40], ["shield", 45, 40]],
-  [["mast", 16, 6], ["tail", 3, 33], ["neck", 51, 24], ["sail_side", 4, 9], ["yard_side", 3, 5], ["skull_side", 15, 14], ["cargo_1", 27, 15], ["hull_side", 4, 41], ["shield", 9, 40], ["shield", 21, 40], ["shield", 33, 40], ["shield", 45, 40]],
+  [["mast", 16, 6], ["tail", 3, 33], ["neck", 51, 24], ["sail_side", 4, 9], ["yard_side", 3, 5], ["skull_side", 15, 14], ["cargo_1", 27, 13], ["hull_side", 4, 41], ["shield", 9, 40], ["shield", 21, 40], ["shield", 33, 40], ["shield", 45, 40]],
   [["mast", 16, 5], ["tail", 3, 32], ["neck", 51, 23], ["sail_side", 4, 8], ["yard_side", 3, 4], ["skull_side", 15, 13], ["cargo_2", 27, 14], ["hull_side", 4, 40], ["shield", 9, 39], ["shield", 21, 39], ["shield", 33, 39], ["shield", 45, 39]],
-  [["mast", 16, 5], ["tail", 3, 32], ["neck", 51, 23], ["sail_side", 4, 8], ["yard_side", 3, 4], ["skull_side", 15, 13], ["cargo_3", 27, 14], ["hull_side", 4, 40], ["shield", 9, 39], ["shield", 21, 39], ["shield", 33, 39], ["shield", 45, 39]],
+  [["mast", 16, 5], ["tail", 3, 32], ["neck", 51, 23], ["sail_side", 4, 8], ["yard_side", 3, 4], ["skull_side", 15, 13], ["cargo_3", 27, 12], ["hull_side", 4, 40], ["shield", 9, 39], ["shield", 21, 39], ["shield", 33, 39], ["shield", 45, 39]],
 ]
 [animations.down]
 fps = 6
 base = [["wake_front", 5, 52]]
 frames = [
   [["sail", 12, 7], ["yard", 9, 4], ["skull", 23, 9], ["cargo", 22, 21], ["hull", 7, 40], ["shield", 9, 40], ["shield", 45, 40], ["prow", 27, 42]],
-  [["sail", 12, 7], ["yard", 9, 4], ["skull", 23, 9], ["cargo_1", 22, 21], ["hull", 7, 40], ["shield", 9, 40], ["shield", 45, 40], ["prow", 27, 42]],
+  [["sail", 12, 7], ["yard", 9, 4], ["skull", 23, 9], ["cargo_1", 22, 19], ["hull", 7, 40], ["shield", 9, 40], ["shield", 45, 40], ["prow", 27, 42]],
   [["sail", 12, 6], ["yard", 9, 3], ["skull", 23, 8], ["cargo_2", 22, 20], ["hull", 7, 39], ["shield", 9, 39], ["shield", 45, 39], ["prow", 27, 41]],
-  [["sail", 12, 6], ["yard", 9, 3], ["skull", 23, 8], ["cargo_3", 22, 20], ["hull", 7, 39], ["shield", 9, 39], ["shield", 45, 39], ["prow", 27, 41]],
+  [["sail", 12, 6], ["yard", 9, 3], ["skull", 23, 8], ["cargo_3", 22, 18], ["hull", 7, 39], ["shield", 9, 39], ["shield", 45, 39], ["prow", 27, 41]],
 ]
 [animations.up]
 fps = 6
 base = [["wake_front", 5, 52]]
 frames = [
   [["prow", 27, 20], ["cargo", 22, 18], ["hull", 7, 40], ["shield", 9, 40], ["shield", 27, 41], ["shield", 45, 40], ["sail", 12, 9], ["yard", 9, 6]],
-  [["prow", 27, 20], ["cargo_1", 22, 18], ["hull", 7, 40], ["shield", 9, 40], ["shield", 27, 41], ["shield", 45, 40], ["sail", 12, 9], ["yard", 9, 6]],
+  [["prow", 27, 20], ["cargo_1", 22, 16], ["hull", 7, 40], ["shield", 9, 40], ["shield", 27, 41], ["shield", 45, 40], ["sail", 12, 9], ["yard", 9, 6]],
   [["prow", 27, 19], ["cargo_2", 22, 17], ["hull", 7, 39], ["shield", 9, 39], ["shield", 27, 40], ["shield", 45, 39], ["sail", 12, 8], ["yard", 9, 5]],
-  [["prow", 27, 19], ["cargo_3", 22, 17], ["hull", 7, 39], ["shield", 9, 39], ["shield", 27, 40], ["shield", 45, 39], ["sail", 12, 8], ["yard", 9, 5]],
+  [["prow", 27, 19], ["cargo_3", 22, 15], ["hull", 7, 39], ["shield", 9, 39], ["shield", 27, 40], ["shield", 45, 39], ["sail", 12, 8], ["yard", 9, 5]],
 ]

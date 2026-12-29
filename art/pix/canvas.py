@@ -64,10 +64,15 @@ class Canvas:
         c.px = [[table.get(k, k) for k in row] for row in self.px]
         return c
 
+    def bounds(self) -> tuple[int, int, int, int]:
+        """Left, top, right and bottom of the drawing; the last two are just outside it."""
+        cells = [(x, y) for y, row in enumerate(self.px) for x, key in enumerate(row) if key != CLEAR]
+        xs, ys = zip(*cells)
+        return min(xs), min(ys), max(xs) + 1, max(ys) + 1
+
     def trimmed(self) -> "Canvas":
         """Without the empty rows and columns around the drawing."""
-        cells = [(x, y) for y, row in enumerate(self.px) for x, key in enumerate(row) if key != CLEAR]
-        (x0, x1), (y0, y1) = ((min(v), max(v) + 1) for v in zip(*cells))
+        x0, y0, x1, y1 = self.bounds()
         c = Canvas(x1 - x0, y1 - y0)
         c.px = [row[x0:x1] for row in self.px[y0:y1]]
         return c

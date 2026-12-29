@@ -2,6 +2,7 @@
 size = [72, 74]
 pivot = [36, 66]
 size_class = "guardian"
+carries = ["cargo"]
 body = ["w_up", "w_mid", "w_down", "body_front", "body_back", "body_side", "cargo"]
 base = [["shadow", 18, 62]]
 [lint]

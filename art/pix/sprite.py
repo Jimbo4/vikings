@@ -9,7 +9,7 @@ from .canvas import Canvas
 from .palette import CLEAR, SHADOW
 
 KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint",
-         "size_class", "body", "squares"}
+         "size_class", "body", "squares", "carries"}
 
 
 @dataclass
@@ -26,6 +26,8 @@ class Sprite:
     size_class: str = ""
     squares: list[int] = field(default_factory=list)  # sides of the PNG files, for icons outside the game
     extent: dict[str, tuple[int, int]] = field(default_factory=dict)  # animation -> size of the body
+    mounts: list[tuple[int, int]] | None = None  # for each frame, where the pivot of the tower on board goes
+    derived: list["Sprite"] = field(default_factory=list)  # exported together with this one
 
     def frame(self, animation: str | None = None, index: int = 0) -> Canvas:
         if animation is None:
@@ -34,12 +36,18 @@ class Sprite:
         return self.frames[a["from"] + index % a["count"]]
 
 
+def _borrowed(spec: dict) -> tuple["Sprite", Canvas]:
+    """The sprite a part comes from, and the frame it takes without its shadow."""
+    source = load(find(spec["sprite"]))
+    return source, source.frame(spec.get("animation"), spec.get("frame", 0)).swapped({SHADOW: CLEAR})
+
+
 def _part(spec: dict, parts: dict) -> Canvas:
     """Build a part without outline. `like` derives it from another part, e.g. with other colours."""
     if "like" in spec:
         return _part({**parts[spec["like"]], **{k: v for k, v in spec.items() if k != "like"}}, parts)
     if "sprite" in spec:  # a frame of another sprite, for what an enemy carries; its shadow stays behind
-        c = load(find(spec["sprite"])).frame(spec.get("animation"), spec.get("frame", 0)).swapped({SHADOW: CLEAR}).trimmed()
+        c = _borrowed(spec)[1].trimmed()
     else:
         c = Canvas.from_text(spec["grid"], spec.get("mirror", ""))
     if spec.get("flip"):
@@ -67,6 +75,28 @@ def _compose(size, layers, built) -> Canvas:
             part = part.flipped()
         c.blit(part, x - grown, y - grown)
     return c
+
+
+def _without_cargo(s: Sprite, stacks: list, built: dict, parts: dict, cargo: list[str]) -> list[Sprite]:
+    """What is behind and in front of the tower on board, so that the game can put any tower in between."""
+    back, front, mounts = [], [], []
+    for stack in stacks:
+        at = next(i for i, layer in enumerate(stack) if layer[0] in cargo)
+        name, x, y = stack[at]
+        tower, drawn = _borrowed(parts[name])
+        left, top, *_ = drawn.bounds()
+        mounts.append((x - left + tower.pivot[0], y - top + tower.pivot[1]))
+        back.append(_compose(s.size, stack[:at], built))
+        front.append(_compose(s.size, stack[at + 1:], built))
+    return [Sprite(f"{s.id}_{side}", s.category, s.size, s.pivot, frames, s.animations, mounts=mounts)
+            for side, frames in (("back", back), ("front", front))]
+
+
+def _on_board(s: Sprite) -> Sprite:
+    """A tower as a Guardian carries it: first grade, at rest, without the shadow on the ground."""
+    idle = s.animations["idle_1"]
+    frames = [f.swapped({SHADOW: CLEAR}) for f in s.frames[idle["from"]:idle["from"] + idle["count"]]]
+    return Sprite(s.id, "carried", s.size, s.pivot, frames, {"idle": {**idle, "from": 0}})
 
 
 def load(path: Path) -> Sprite:
@@ -112,7 +142,7 @@ def _load(path: Path) -> Sprite:
         drawn[name] = c
         edge = {**parts.get(spec.get("like"), {}), **spec}.get("outline", outline)
         built[name] = (c.outlined(edge), 1) if edge else (c, 0)
-    frames, animations, extent, used = [], {}, {}, set()
+    frames, animations, extent, used, stacks = [], {}, {}, set(), []
     for name, anim in raw["animations"].items():
         animations[name] = {"from": len(frames), "count": len(anim["frames"]),
                             "fps": anim.get("fps", 6), "loop": anim.get("loop", True)}
@@ -120,10 +150,16 @@ def _load(path: Path) -> Sprite:
             base, over = (anim.get(k, raw.get(k, [])) for k in ("base", "over"))
             stack = [*base, *layers, *over]
             frames.append(_compose(size, stack, built))
+            stacks.append(stack)
             used |= {layer[0] for layer in stack}
         extent[name] = _extent(stack, built, raw.get("body"))
-    return Sprite(size=size, pivot=tuple(raw["pivot"]), frames=frames, animations=animations, extent=extent,
-                  parts={n: c for n, c in drawn.items() if n in used}, size_class=raw.get("size_class", ""), **common)
+    s = Sprite(size=size, pivot=tuple(raw["pivot"]), frames=frames, animations=animations, extent=extent,
+               parts={n: c for n, c in drawn.items() if n in used}, size_class=raw.get("size_class", ""), **common)
+    if "carries" in raw:
+        s.derived = _without_cargo(s, stacks, built, parts, raw["carries"])
+    elif s.category == "towers":
+        s.derived = [_on_board(s)]
+    return s
 
 
 def find(sprite_id: str) -> Path:
