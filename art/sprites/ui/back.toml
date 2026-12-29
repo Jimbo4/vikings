@@ -1,0 +1,21 @@
+# Back to the previous screen.
+size = [9, 12]
+pivot = [4, 6]
+[parts.p]
+grid = """
+....666
+...666.
+..666..
+.666...
+666....
+666....
+.666...
+..666..
+...666.
+....666
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]

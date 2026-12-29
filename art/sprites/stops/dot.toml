@@ -1,0 +1,16 @@
+# One step of the route. Tinted `o` where nobody can sail yet.
+size = [4, 4]
+pivot = [2, 2]
+outline = ""
+[parts.p]
+grid = """
+.xx.
+xxxx
+xxxx
+.xx.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 0, 0]],
+]

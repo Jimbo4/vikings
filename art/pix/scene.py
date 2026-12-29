@@ -243,8 +243,10 @@ class Scene:
                 for k, line in enumerate(lines):
                     c = font.text(line, u.get("colour", "6"), u.get("outline", "K") or None, name=name)
                     x, y = u["at"]
-                    x -= {"left": 0, "centre": c.w // 2, "right": c.w}[u.get("align", "left")]
-                    self.draw(c, x, y - font.ABOVE + k * 10)
+                    big = u.get("scale", 1)  # whole multiples, for titles only
+                    x -= {"left": 0, "centre": c.w * big // 2, "right": c.w * big}[u.get("align", "left")]
+                    img = c.to_image()
+                    self.paste(img.resize((c.w * big, c.h * big), Image.NEAREST), x, y - font.ABOVE * big + k * 10 * big)
             elif "bar" in u:
                 x, y, w, h = u["rect"]
                 c = Canvas(w, h)

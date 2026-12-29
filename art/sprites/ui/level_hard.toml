@@ -1,0 +1,22 @@
+# Difficulty: 3 flames. Counted, not told by colour.
+size = [37, 13]
+pivot = [18, 6]
+[parts.s]
+grid = """
+...ii...
+...ii...
+..iiii..
+..iiii..
+.iiiiiii
+iiiyyiii
+iiiyyyii
+iiyyyyii
+iiyyyyii
+.iiyyii.
+..iiii..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["s", 2, 1], ["s", 14, 1], ["s", 26, 1]],
+]

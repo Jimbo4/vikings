@@ -1,0 +1,109 @@
+# First stop of the chart: the home fjord, two mountains and a lookout.
+size = [116, 88]
+pivot = [58, 44]
+[lint]
+outline = "made of finished sprites"
+detail = "made of finished sprites"
+tones = "made of finished sprites"
+colours = "a whole place in one picture"
+[parts.sea]
+grid = """
+.......................................dddddddddddddddddddddddddddddddddd.......................................
+..............................dddddddddddddddddddddddddddddddddddddddddddddddddddd..............................
+.........................dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.........................
+.....................dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.....................
+.................ddddddddddddddddddddddccccccccccccccccccccccccccccccccccdddddddddddddddddddddd.................
+...............dddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccddddddddddddddd...............
+.............ddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddddddddd.............
+...........ddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddddddd...........
+.........dddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddddddd.........
+........ddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddddd........
+.......dddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddddd.......
+......ddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddd......
+.....ddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddd.....
+....dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd....
+...dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd...
+..dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd..
+..dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd..
+.dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd.
+.dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd.
+.ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd.
+.ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd.
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd
+.ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd.
+.ddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddd.
+.dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd.
+.dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd.
+..dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd..
+..dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd..
+...dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd...
+....dddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddd....
+.....ddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddd.....
+......ddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddd......
+.......dddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddddd.......
+........ddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddddd........
+.........dddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccddddddddd.........
+...........ddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddddddd...........
+.............ddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccdddddddddddd.............
+...............dddddddddddddddccccccccccccccccccccccccccccccccccccccccccccccccccccddddddddddddddd...............
+.................ddddddddddddddddddddddccccccccccccccccccccccccccccccccccdddddddddddddddddddddd.................
+.....................dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.....................
+.........................dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.........................
+..............................dddddddddddddddddddddddddddddddddddddddddddddddddddd..............................
+.......................................dddddddddddddddddddddddddddddddddd.......................................
+"""
+[parts.a]
+sprite = "tiles/mountain_1x2"
+animation = "variant"
+frame = 0
+outline = ""
+[parts.b]
+sprite = "tiles/mountain_2x1"
+animation = "variant"
+frame = 2
+outline = ""
+[parts.c]
+sprite = "tiles/cliff"
+animation = "variant"
+frame = 4
+outline = ""
+[parts.t]
+sprite = "towers/lookout"
+animation = "idle_2"
+frame = 0
+outline = ""
+[parts.rock]
+grid = """
+..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..
+.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+22222222222222222222222222222222222222
+22222222222222222222222222222222222222
+22222222222222222222222222222222222222
+.222222222222222222222222222222222222.
+..2222222222222222222222222222222222..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["sea", 2, 32], ["a", 10, 3], ["b", 58, 17], ["c", 24, 42], ["rock", 55, 62], ["t", 60, 38]],
+]

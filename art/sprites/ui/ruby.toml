@@ -1,0 +1,19 @@
+# Rubies, in the top bar and beside prices. Flat top and pointed foot: never a coin, even without colour.
+size = [11, 11]
+pivot = [5, 5]
+[parts.p]
+grid = """
+.rrrrrxx.
+66rrrrxxx
+66rrrrxxx
+rrrrrrxxx
+.rrrrrxx.
+..rrrxx..
+...rrx...
+...rrx...
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]

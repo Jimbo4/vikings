@@ -1,0 +1,38 @@
+# One ruby won at the end of a level. `shine` once when it lands.
+size = [16, 14]
+pivot = [8, 7]
+[parts.p]
+grid = """
+...rrrrrxxx...
+..rrrrrrrxxx..
+.rr66rrrrrxxx.
+rrr66rrrrrrxxx
+rrr66rrrrrrxxx
+rrrrrrrrrrrxxx
+.rrrrrrrrrxxx.
+..rrrrrrrxxx..
+...rrrrrxxx...
+....rrrxxx....
+.....rrxx.....
+......rx......
+"""
+[parts.glint]
+outline = ""
+grid = """
+66
+66
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]
+[animations.shine]
+fps = 12
+loop = false
+frames = [
+  [["p", 1, 1], ["glint", 6, 3]],
+  [["p", 1, 1], ["glint", 8, 5]],
+  [["p", 1, 1], ["glint", 10, 4]],
+  [["p", 1, 1]],
+]

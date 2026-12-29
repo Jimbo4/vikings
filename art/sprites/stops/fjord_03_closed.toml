@@ -1,0 +1,8 @@
+# The mouth of the Kraken, not reached yet: an ink sketch on the chart.
+generator = "icons.sketch"
+pivot = [56, 44]
+[params]
+source = "stops/fjord_03"
+[lint]
+outline = "drawn with the ink of the chart"
+detail = "a drawing on paper"

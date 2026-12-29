@@ -50,6 +50,14 @@ def silhouette(tower: str, key: str = "2"):
     return _single(c)
 
 
+def sketch(source: str, line: str = "o", wash: str = "p"):
+    """A stop of the chart nobody has reached yet: only its outlines, with the shaded sides washed."""
+    c = sprite.load(sprite.find(source)).frame()
+    tones = {INK: line, CLEAR: CLEAR, SHADOW: CLEAR, **dict.fromkeys("1UxneB", wash)}
+    c.px = [[tones.get(k, "q") for k in row] for row in c.px]
+    return _single(c)
+
+
 def raft_piece(cells: list[list[int]], unit: int = 8):
     """Shape of a raft piece as an icon. Every cell is a separate square, so they can be counted at a glance."""
     w, h = (max(p[i] for p in cells) + 1 for i in (0, 1))

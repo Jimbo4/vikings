@@ -1,0 +1,327 @@
+# The sea chart: one tap on a stop, one on a difficulty and the match starts. Closed stops are ink sketches.
+size = [270, 585]
+origin = [0, 0]
+[anchors]
+hud = [0, 30]
+panel = [0, 466]
+[[ui]]
+sprite = "stops/paper"
+at = [45, 45]
+[[ui]]
+sprite = "stops/paper"
+at = [135, 45]
+[[ui]]
+sprite = "stops/paper"
+at = [225, 45]
+[[ui]]
+sprite = "stops/paper"
+at = [45, 135]
+[[ui]]
+sprite = "stops/paper"
+at = [135, 135]
+[[ui]]
+sprite = "stops/paper"
+at = [225, 135]
+[[ui]]
+sprite = "stops/paper"
+at = [45, 225]
+[[ui]]
+sprite = "stops/paper"
+at = [135, 225]
+[[ui]]
+sprite = "stops/paper"
+at = [225, 225]
+[[ui]]
+sprite = "stops/paper"
+at = [45, 315]
+[[ui]]
+sprite = "stops/paper"
+at = [135, 315]
+[[ui]]
+sprite = "stops/paper"
+at = [225, 315]
+[[ui]]
+sprite = "stops/paper"
+at = [45, 405]
+[[ui]]
+sprite = "stops/paper"
+at = [135, 405]
+[[ui]]
+sprite = "stops/paper"
+at = [225, 405]
+[[ui]]
+sprite = "stops/paper"
+at = [45, 495]
+[[ui]]
+sprite = "stops/paper"
+at = [135, 495]
+[[ui]]
+sprite = "stops/paper"
+at = [225, 495]
+[[ui]]
+sprite = "stops/paper"
+at = [45, 585]
+[[ui]]
+sprite = "stops/paper"
+at = [135, 585]
+[[ui]]
+sprite = "stops/paper"
+at = [225, 585]
+[[ui]]
+sprite = "stops/dot"
+at = [92, 392]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [77, 385]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [65, 376]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [56, 366]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [50, 355]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [47, 342]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [47, 328]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [50, 313]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [56, 296]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [158, 264]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [177, 261]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [194, 256]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [207, 248]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [216, 238]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [223, 224]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [227, 209]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [227, 191]
+tint = "o"
+[[ui]]
+sprite = "stops/dot"
+at = [224, 170]
+tint = "o"
+[[ui]]
+sprite = "stops/fjord_03_closed"
+at = [178, 128]
+[[ui]]
+sprite = "stops/fjord_02_closed"
+at = [100, 254]
+[[ui]]
+sprite = "stops/fjord_01"
+animation = "idle"
+at = [150, 396]
+[[ui]]
+sprite = "ui/lock"
+at = [100, 285]
+[[ui]]
+text = "In arrivo"
+font = "skald"
+colour = "n"
+outline = ""
+align = "centre"
+at = [100, 302]
+[[ui]]
+sprite = "ui/lock"
+at = [178, 159]
+[[ui]]
+text = "In arrivo"
+font = "skald"
+colour = "n"
+outline = ""
+align = "centre"
+at = [178, 176]
+[[ui]]
+sprite = "ui/won"
+at = [132, 442]
+[[ui]]
+sprite = "ui/won"
+at = [150, 442]
+tint = "o"
+[[ui]]
+sprite = "ui/won"
+at = [168, 442]
+tint = "o"
+[[ui]]
+sprite = "stops/here"
+at = [148, 362]
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [0, -60, 270, 80]
+[[ui]]
+anchor = "hud"
+sprite = "back"
+at = [14, 9]
+[[ui]]
+anchor = "hud"
+text = "24"
+at = [246, 6]
+align = "right"
+[[ui]]
+anchor = "hud"
+sprite = "ui/ruby"
+at = [255, 10]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+text = "FIORDO DI CASA"
+at = [135, 8]
+align = "centre"
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [4, 23, 86, 42]
+[[ui]]
+anchor = "panel"
+sprite = "level_easy"
+at = [47, 35]
+[[ui]]
+anchor = "panel"
+text = "Facile"
+font = "skald"
+at = [47, 49]
+align = "centre"
+colour = "6"
+outline = "K"
+[[ui]]
+anchor = "panel"
+sprite = "ui/won"
+at = [35, 77]
+[[ui]]
+anchor = "panel"
+sprite = "ui/feat"
+at = [59, 76]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [92, 23, 86, 42]
+[[ui]]
+anchor = "panel"
+sprite = "level_medium"
+at = [135, 35]
+tint = "K"
+[[ui]]
+anchor = "panel"
+text = "Medio"
+font = "skald"
+at = [135, 49]
+align = "centre"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "ui/won"
+at = [101, 77]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "5"
+at = [109, 74]
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [123, 78]
+[[ui]]
+anchor = "panel"
+sprite = "ui/feat"
+at = [140, 76]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "+2"
+at = [148, 74]
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [170, 78]
+[[ui]]
+anchor = "panel"
+sprite = "level_hard"
+at = [223, 35]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "Difficile"
+font = "skald"
+at = [223, 49]
+align = "centre"
+colour = "2"
+outline = "K"
+[[ui]]
+anchor = "panel"
+sprite = "ui/lock"
+at = [256, 48]
+[[ui]]
+anchor = "panel"
+sprite = "ui/won"
+at = [189, 77]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "8"
+at = [197, 74]
+colour = "2"
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [211, 78]
+dim = true
+[[ui]]
+anchor = "panel"
+sprite = "ui/feat"
+at = [228, 76]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "+3"
+at = [236, 74]
+colour = "2"
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [258, 78]
+dim = true

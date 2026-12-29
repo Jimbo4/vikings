@@ -11,7 +11,7 @@
 **Fatto anche:** terzo giro (D-026): schermate a 270 px approvate da GM, con i tre ritocchi (scuro sull'oro, croce solo dove serve, montagne varie); quattro Guardiani; `ui/lock` con `open`, `effects/unlock`, suono `tower_unlocked`; animazione `talk` dei vichinghi.
 
 **In corso:** M2, gruppo A, compiti ART di `docs/m2.md`.
-1. [ ] Schermate finte `levels` (scelta del livello), `end_win` e `end_loss` (fine livello), con bozze in `hold`. Poi aspettare il via di GM.
+1. [x] Schermate finte `levels`, `levels_compact`, `end_win`, `end_loss`, mandate a GM. Le bozze sono in `hold`: si esportano solo dopo il suo via.
 2. [ ] Dopo il via: rubino piccolo e grande, segni di difficoltà, vittoria e impresa, tappe, suono del rubino. Togliere le bozze da `hold`, avvisare DEV.
 3. [ ] Subito, senza aspettare: caselle di ghiaccio (intera, incrinata, che si riforma), barca dello sciamano, nave incendiaria, con icone `ui/enemy_*` e suoni.
 

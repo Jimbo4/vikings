@@ -1,0 +1,88 @@
+# The fjord has fallen: an empty shore, one ruby for having passed wave 5, retry in gold.
+extends = ["_match"]
+size = [270, 585]
+origin = [3, 42]
+[anchors]
+hud = [0, 30]
+panel = [0, 456]
+[[object]]
+sprite = "pine"
+at = [8, 414]
+[[object]]
+sprite = "pine"
+at = [262, 414]
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [0, -60, 270, 80]
+[[ui]]
+anchor = "hud"
+text = "20"
+at = [246, 6]
+align = "right"
+[[ui]]
+anchor = "hud"
+sprite = "ui/ruby"
+at = [255, 10]
+[[ui]]
+plane = "k"
+rect = [-6, 176, 282, 74]
+[[ui]]
+text = "FIORDO CADUTO"
+scale = 2
+colour = "6"
+align = "centre"
+at = [135, 190]
+[[ui]]
+sprite = "ui/level_medium"
+at = [60, 229]
+[[ui]]
+text = "Fiordo di casa"
+font = "skald"
+at = [76, 225]
+[[ui]]
+sprite = "ui/wave"
+at = [178, 228]
+[[ui]]
+text = "7/10"
+at = [189, 225]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+sprite = "ui/wave"
+at = [124, 21]
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby_large"
+animation = "idle"
+at = [146, 22]
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [4, 44, 100, 36]
+[[ui]]
+anchor = "panel"
+text = "Mappa"
+font = "skald"
+at = [54, 59]
+align = "centre"
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [108, 44, 158, 36]
+[[ui]]
+anchor = "panel"
+text = "Riprova"
+font = "skald"
+at = [194, 59]
+align = "centre"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "ui/retry"
+at = [160, 62]
+tint = "K"
