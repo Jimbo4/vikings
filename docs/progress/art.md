@@ -10,15 +10,19 @@
 
 **Fatto anche:** terzo giro (D-026): schermate a 270 px approvate da GM, con i tre ritocchi (scuro sull'oro, croce solo dove serve, montagne varie); quattro Guardiani; `ui/lock` con `open`, `effects/unlock`, suono `tower_unlocked`; animazione `talk` dei vichinghi.
 
-**In corso:** niente. Finiti i compiti ART del gruppo A di `docs/m2.md`:
-1. [x] Schermate finte `levels`, `levels_compact`, `end_win`, `end_loss`, approvate da GM, corrette (premi su due righe, nucleo chiaro sull'oro).
-2. [x] Esportati `stops/*`, `ui/ruby`, `ruby_large`, `level_*`, `won`, `feat`, `back`, `retry`, suono `ruby`; DEV avvisato.
-3. [x] `tiles/floe` (lastre), `enemies/shaman_boat`, `enemies/fire_ship`, `effects/heal`, `ui/enemy_shaman_boat`, `ui/enemy_fire_ship`; suoni `kill_shaman_boat`, `kill_fire_ship`, `heal`, `ice_crack`, `ice_form`. Scena: `ice`.
+**Fatto anche:** M2, gruppo A (approvato da GM): carta nautica, fine livello, rubini, lastre `tiles/floe`, sciamano, nave incendiaria e i loro suoni. Scene: `levels`, `end_win`, `end_loss`, `ice`.
 
-**Prossimo passo:** aspettare il prossimo compito da GM.
+**In corso:** M2, gruppo B, compiti ART di `docs/m2.md`.
+1. [ ] Torri `sacred_oak` e `war_horn` in 3 gradi, colpi `leaf` e onda `effects/horn_wave`, suoni.
+2. [ ] Schermate finte `yggdrasil` e `hand`, con bozze in `hold`; mandarle a GM e aspettare il via per quegli elementi.
+3. [ ] Runa Laguz in tre misure, `layer_laguz`, bindrune Marea di Thor (Thurisaz + Laguz): in `hold` finché QA non approva i simboli.
+4. [x] Tappa del Mare di ghiaccio a colori: `stops/fjord_02` è già esportata.
+5. [ ] Dopo il via di GM: elementi di Yggdrasil e della mano, avvisare DEV.
+
+**Prossimo passo:** il primo punto senza segno di spunta.
 
 **Da sapere:**
-- Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.
+- Schermate: da `art/`, `uv run pix scene battle` (270x585), `battle_compact` (270x480), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.
 - Font: `saga` per titoli e numeri, `skald` (tratto di 1 px, minuscole e accenti) per le frasi.
 - L'aquila guarda a destra e non ha ombra: DEV la specchia e disegna l'ombra.
 - I simboli nuovi vanno in `hold` dentro `art/export.toml` finché QA non li approva. Per `discharge`: mai 4, 6 o 12 bracci, mai un anello, mai pieghe tutte nello stesso verso.
