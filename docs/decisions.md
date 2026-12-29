@@ -198,3 +198,14 @@ Rapporto in `qa/reports/m1-balance.md` (350bcb4). I valori online (D-029) non ca
 - **D-030 si applica subito**, senza aspettare i pareri: con la difficoltà facile chi inizia ha un livello più clemente, quindi il medio può diventare più esigente.
 - La versione online resta e4bed65 finché GM non approva l'intero gruppo A.
 - A facile le zattere costano come a medio: sotto una moneta a quadretto non si può scendere.
+
+## D-032: il pezzo trascinato segue sempre il dito
+**Data:** 29/12/2026. Parere dell'utente sulla versione e4bed65: torri e zattere devono seguire il dito per tutto il tempo ed essere lasciate dove vanno. Oggi il pezzo appare solo agganciato a una casella valida e altrove sparisce.
+- **Segue il dito:** dal primo movimento al rilascio il pezzo intero è disegnato nella posizione del dito, in modo continuo, senza scatti, sopra ogni altra cosa: anche sul pannello, sulla roccia e fuori dal fiordo. Non sparisce mai.
+- **Poco sopra il dito:** la base del pezzo tocca la punta del dito, circa una casella più in alto e non due. Con il mouse sta sotto il puntatore.
+- **La casella d'arrivo si illumina** sotto il pezzo, con il raggio della torre: verde se va bene, rossa se no. L'aggancio decide solo dove cadrà, non sposta il pezzo. Distanza massima di aggancio: una casella.
+- **Al rilascio** il pezzo cade nella casella illuminata con un movimento breve. Se non va bene torna in volo alla sua carta, senza spesa.
+- La carta da cui è partito resta vuota finché il pezzo è in mano.
+
+## D-033: sulle lastre di ghiaccio non si costruisce
+Come disegnate da ART: sono ostacoli che deviano le barche e cambiano la rotta quando si sciolgono. Così il livello 2 resta leggibile e lo spazio si compra con le zattere.

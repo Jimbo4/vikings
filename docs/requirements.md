@@ -60,7 +60,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | U-10 | M2 | Volumi separati, vibrazione disattivabile | Prova manuale |
 | U-07 | M2 | Tutto giocabile senza audio | Prova manuale |
 | U-08 | M2 | Italiano e inglese completi; il resto pronto per altre lingue | Test sulle chiavi mancanti |
-| U-09 | M1 | Torri e zattere si comprano trascinandole sul fiordo; rilascio non valido = nessuna spesa; annullamento dell'ultima posa | Prova con tocchi veri, dall'avvio normale e nel browser |
+| U-09 | M1 | Torri e zattere si comprano trascinandole sul fiordo; il pezzo segue il dito dal pannello al rilascio, senza mai sparire (D-032); rilascio non valido = nessuna spesa; annullamento dell'ultima posa | Prova con tocchi veri, dall'avvio normale e nel browser |
 | U-12 | M2 | In alternativa al trascinamento, un'opzione per posare con due tocchi | Prova manuale |
 
 ## Grafica e audio
