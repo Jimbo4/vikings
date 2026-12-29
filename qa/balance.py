@@ -30,11 +30,12 @@ TOWERS = json.loads((GAME / "data/towers.json").read_text())
 ENEMIES = json.loads((GAME / "data/enemies.json").read_text())
 RUNES = list(json.loads((GAME / "data/runes.json").read_text()))
 ATTACKERS = [t for t, data in TOWERS.items() if "attack" in data]
+COMMON = [e for e, data in ENEMIES.items() if "kin" not in data]  # a guardian is ignored with its kin
 STYLES = {**json.loads((GAME / "tests/qa/styles.json").read_text()),
           **{f"mono_{t}": {"weights": {t: 1}, "main": t} for t in ATTACKERS},
           **{f"no_{t}": {"weights": {"*": 1, t: 0}} for t in TOWERS},
           **{f"main_{t}": {"main": t} for t in ATTACKERS},
-          **{f"blind_{e}": {"ignore": [e]} for e in ENEMIES},
+          **{f"blind_{e}": {"ignore": [e]} for e in COMMON},
           "no_air": {"weights": {t: 1 for t in ATTACKERS if "flying" not in TOWERS[t]["attack"]["targets"]}}}
 BOT = "res://tests/qa/style_bot.gd"
 # Matches of one process do not fill all the cores: a few processes together do.
@@ -51,7 +52,7 @@ def play(style, seeds, setup=(), first=1):
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "out.jsonl"
         command = ["godot", "--headless", "--no-header", "--path", str(GAME), "--script", "res://tools/play.gd", "--",
-                   f"--bot={BOT}", f"--bot-args={json.dumps(style)}", f"--seeds={first}-{first + seeds - 1}", f"--out={out}"]
+                   f"--bot={BOT}", f"--bot-args={json.dumps(style)}", f"--seeds={first}-{first + seeds - 1}", f"--out={out}", "--history"]
         command += setup
         done = subprocess.run(command, capture_output=True, text=True)
         if "handle_crash" in done.stderr + done.stdout:
@@ -74,6 +75,13 @@ def mean(values):
 
 def win_rate(matches):
     return mean(m["won"] for m in matches)
+
+
+def raft_share(match):
+    """Towers built on rafts: the others stand on the rock of the map."""
+    rows = json.loads((GAME / f"data/levels/{match['level']}.json").read_text())["map"]
+    built = [entry["command"]["cell"] for entry in match["history"] if entry["command"]["type"] == "build"]
+    return mean(rows[y][x] != "R" for x, y in built)
 
 
 def damage_share(match, tower):
@@ -109,7 +117,13 @@ def describe(name, matches):
             f"{mean(m['waves_started'] for m in matches):.1f}", f"{mean(m['seconds'] for m in pool):.0f}"] \
         + [percent(mean(damage_share(m, t) for m in pool)) for t in ATTACKERS] \
         + [f"{mean(m['stats']['towers_built'].get('menhir', 0) for m in pool):.1f}",
-           max(m["stats"]["peak_projectiles"] for m in matches), leaks(matches)]
+           f"{mean(m['rafts_bought'] for m in pool):.1f}", percent(mean(raft_share(m) for m in pool)), lost_waves(matches), leaks(matches)]
+
+
+def lost_waves(matches):
+    """Wave of each defeat and how many, for example 4:12 6:3."""
+    count = Counter(m["waves_started"] for m in matches if not m["won"])
+    return " ".join(f"{wave}:{number}" for wave, number in sorted(count.items())) or "-"
 
 
 def leaks(matches):
@@ -120,7 +134,7 @@ def leaks(matches):
     return ", ".join(f"{enemy} {count / len(matches):.1f}" for enemy, count in total.most_common(3)) or "-"
 
 
-HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ATTACKERS] + ["Menhirs", "Peak shots", "Leaks per match"]
+HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ATTACKERS] + ["Menhirs", "Rafts", "On rafts", "Lost at wave", "Leaks per match"]
 
 
 def checks(results):
@@ -163,7 +177,7 @@ def checks(results):
         name = f"no_{tower}"
         add([name, "mixed"], f"Without {tower}: at least half the wins of `mixed`",
             lambda: f"{percent(rates[name])} against {percent(rates['mixed'])}", lambda: rates[name] >= 0.5 * rates["mixed"])
-    for enemy in ENEMIES:
+    for enemy in COMMON:
         name = f"blind_{enemy}"
         add([name], f"`{name}` wins less than 30%", lambda: percent(rates[name]), lambda: rates[name] < 0.3)
     add(["no_runes", "mixed"], "`no_runes` at least 30 points under `mixed`",

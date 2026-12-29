@@ -6,9 +6,8 @@
 
 VARIANTS.json: {"ravens 14": {"enemies.hel_raven.hp": 14}, ...}. The data as they are come first.
 
---rafts measures what rafts are worth (D-022). Each build plans the same rafts and puts its towers
-in the same places; "none" never buys them, "paid" pays the price, "free" does not. Only the
-difference between them counts: planning a raft also changes where the towers go."""
+--rafts measures what rafts are worth (D-022, G-29): the same builds never buy them ("none"), pay
+the price ("paid") or get them for nothing ("free")."""
 import argparse
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -17,9 +16,8 @@ from pathlib import Path
 import balance
 
 FIRST_SEED = 20001  # not the seeds of balance.py, so values are not fitted to the matches that check them
-NO_LIMIT = 99
 FREE = ["rules.raft_cell_cost=0"]
-RAFT_CASES = {"none": (0, []), "paid": (NO_LIMIT, []), "free": (NO_LIMIT, FREE)}
+RAFT_CASES = {"none": ("none", []), "paid": ("best", []), "free": ("best", FREE)}
 
 
 def play_jobs(jobs, seeds):
@@ -46,8 +44,8 @@ def compare_rafts(variants, seeds):
     jobs = {}
     for variant, settings in variants.items():
         for build, used in builds.items():
-            for case, (limit, extra) in RAFT_CASES.items():
-                styles = [{"weights": {t: 1 for t in used}, "main": main, "max_rafts": limit} for main in used]
+            for case, (rafts, extra) in RAFT_CASES.items():
+                styles = [{"weights": {t: 1 for t in used}, "main": main, "rafts": rafts} for main in used]
                 jobs[variant, build, case] = (styles, settings + extra)
     results = play_jobs(jobs, seeds)
     rows = []
@@ -55,8 +53,9 @@ def compare_rafts(variants, seeds):
         for build in builds:
             cells = [results[variant, build, case] for case in RAFT_CASES]
             rows.append([variant, build] + [balance.percent(balance.win_rate(matches)) for matches in cells]
-                        + ["%.1f" % balance.mean(match["rafts_bought"] for match in cells[1])])
-    balance.table(["Variant", "Build"] + list(RAFT_CASES) + ["Rafts paid per match"], rows)
+                        + ["%.1f" % balance.mean(match["rafts_bought"] for match in cells[1]),
+                           balance.percent(balance.mean(balance.raft_share(match) for match in cells[1] if match["won"]))])
+    balance.table(["Variant", "Build"] + list(RAFT_CASES) + ["Rafts paid per match", "Towers on rafts, won"], rows)
 
 
 def main():

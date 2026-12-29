@@ -95,10 +95,7 @@ func _play_controls() -> void:
 
 func _play_waves() -> void:
 	var state: SimState = _battle.simulation.state
-	var types: Array = state.content.towers.keys()
-	for y: int in state.grid.height:
-		for x: int in state.grid.width:
-			_battle.simulation.apply({"type": "build", "tower": types[(x + y) % types.size()], "cell": Vector2i(x, y)})
+	_fortify()
 	Engine.time_scale = 6.0
 	var offers: int = 0
 	var limit: float = _battle.real_clock + 600.0
@@ -113,10 +110,24 @@ func _play_waves() -> void:
 			await _look("discovery")
 			await _touch(_buttons()[0].get_global_rect().get_center())
 		elif state.phase == SimState.PHASE_INTERMISSION:
+			_fortify()
+			await _frames(3)
 			await _press("play")
 	Engine.time_scale = 1.0
 	_check(state.is_over(), "the match ends")
 	_check(offers == state.level["rune_offers_after_waves"].size(), "%d rune offers" % offers)
+
+
+## Every free place gets a tower and every tower its best grade, to see all the waves.
+func _fortify() -> void:
+	var state: SimState = _battle.simulation.state
+	state.gold = 5000
+	for y: int in state.grid.height:
+		for x: int in state.grid.width:
+			var cell := Vector2i(x, y)
+			_battle.simulation.apply({"type": "build", "tower": state.unlocked[(x + y) % state.unlocked.size()], "cell": cell})
+			while _battle.simulation.apply({"type": "upgrade", "cell": cell}) == "":
+				pass
 
 
 ## From the third offer on the tower is full, so a rune has to be replaced.
