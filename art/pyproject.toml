@@ -1,7 +1,7 @@
 [project]
-name = "runefjord-pix"
+name = "vikings-pix"
 version = "0.1.0"
-description = "Text-based pixel art pipeline for Runefjord"
+description = "Text-based pixel art pipeline for Next Stop Valhalla"
 requires-python = ">=3.13,<3.14"
 dependencies = ["pillow==12.0.0"]
 

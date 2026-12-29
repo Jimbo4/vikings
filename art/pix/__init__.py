@@ -1,4 +1,4 @@
-"""pix: text-based pixel art pipeline for Runefjord."""
+"""pix: text-based pixel art pipeline for Next Stop Valhalla."""
 from pathlib import Path
 
 ART = Path(__file__).resolve().parent.parent

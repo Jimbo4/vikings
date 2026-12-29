@@ -1,199 +1,341 @@
-# How shots add up. Columns: arrow, boulder, ember. Rows: plain, then one or two runes.
-# Layer order: kenaz, isa, body, hagalaz, thurisaz. Berkano adds bodies, not a layer.
-size = [216, 300]
+# How shots add up, for reviews. Left block: every rune and every pair on arrow, boulder and ember.
+# Bottom: vertical fan, then two neighbouring towers firing the same way (D-006).
+size = [432, 476]
 origin = [0, 0]
 map = "........."
 [[ui]]
-layers = ["arrow"]
-at = [76, 13]
+shot = "arrow"
+runes = []
+at = [82, 20]
 [[ui]]
-layers = ["boulder"]
-at = [132, 13]
+shot = "boulder"
+runes = []
+at = [138, 20]
 [[ui]]
-layers = ["ember"]
-at = [188, 13]
-
+shot = "ember"
+runes = []
+at = [194, 20]
 [[ui]]
 sprite = "kenaz"
-at = [10, 39]
+at = [10, 60]
 [[ui]]
-layers = ["layer_kenaz", "arrow"]
-at = [76, 39]
+shot = "arrow"
+runes = ["kenaz"]
+at = [82, 60]
 [[ui]]
-layers = ["layer_kenaz", "boulder"]
-at = [132, 39]
+shot = "boulder"
+runes = ["kenaz"]
+at = [138, 60]
 [[ui]]
-layers = ["layer_kenaz", "ember"]
-at = [188, 39]
-
+shot = "ember"
+runes = ["kenaz"]
+at = [194, 60]
 [[ui]]
 sprite = "isa"
-at = [10, 65]
+at = [10, 100]
 [[ui]]
-layers = ["layer_isa", "arrow"]
-at = [76, 65]
+shot = "arrow"
+runes = ["isa"]
+at = [82, 100]
 [[ui]]
-layers = ["layer_isa", "boulder"]
-at = [132, 65]
+shot = "boulder"
+runes = ["isa"]
+at = [138, 100]
 [[ui]]
-layers = ["layer_isa", "ember"]
-at = [188, 65]
-
+shot = "ember"
+runes = ["isa"]
+at = [194, 100]
 [[ui]]
 sprite = "thurisaz"
-at = [10, 91]
+at = [10, 140]
 [[ui]]
-layers = ["arrow", "layer_thurisaz"]
-at = [76, 91]
+shot = "arrow"
+runes = ["thurisaz"]
+at = [82, 140]
 [[ui]]
-layers = ["boulder", "layer_thurisaz"]
-at = [132, 91]
+shot = "boulder"
+runes = ["thurisaz"]
+at = [138, 140]
 [[ui]]
-layers = ["ember", "layer_thurisaz"]
-at = [188, 91]
-
-[[ui]]
-sprite = "hagalaz"
-at = [10, 117]
-[[ui]]
-layers = ["arrow", "layer_hagalaz"]
-at = [76, 117]
-[[ui]]
-layers = ["boulder", "layer_hagalaz"]
-at = [132, 117]
-[[ui]]
-layers = ["ember", "layer_hagalaz"]
-at = [188, 117]
-
-[[ui]]
-sprite = "kenaz"
-at = [10, 143]
-
-[[ui]]
-sprite = "isa"
-at = [24, 143]
-[[ui]]
-layers = ["layer_kenaz", "layer_isa", "arrow"]
-at = [76, 143]
-[[ui]]
-layers = ["layer_kenaz", "layer_isa", "boulder"]
-at = [132, 143]
-[[ui]]
-layers = ["layer_kenaz", "layer_isa", "ember"]
-at = [188, 143]
-
-[[ui]]
-sprite = "kenaz"
-at = [10, 169]
-
+shot = "ember"
+runes = ["thurisaz"]
+at = [194, 140]
 [[ui]]
 sprite = "hagalaz"
-at = [24, 169]
+at = [10, 180]
 [[ui]]
-layers = ["layer_kenaz", "arrow", "layer_hagalaz"]
-at = [76, 169]
+shot = "arrow"
+runes = ["hagalaz"]
+at = [82, 180]
 [[ui]]
-layers = ["layer_kenaz", "boulder", "layer_hagalaz"]
-at = [132, 169]
+shot = "boulder"
+runes = ["hagalaz"]
+at = [138, 180]
 [[ui]]
-layers = ["layer_kenaz", "ember", "layer_hagalaz"]
-at = [188, 169]
-
+shot = "ember"
+runes = ["hagalaz"]
+at = [194, 180]
 [[ui]]
-sprite = "thurisaz"
-at = [10, 195]
-
-[[ui]]
-sprite = "isa"
-at = [24, 195]
-[[ui]]
-layers = ["layer_isa", "arrow", "layer_thurisaz"]
-at = [76, 195]
-[[ui]]
-layers = ["layer_isa", "boulder", "layer_thurisaz"]
-at = [132, 195]
-[[ui]]
-layers = ["layer_isa", "ember", "layer_thurisaz"]
-at = [188, 195]
-
-[[ui]]
-sprite = "kenaz"
+sprite = "berkano"
 at = [10, 229]
-
 [[ui]]
-sprite = "berkano"
-at = [24, 229]
+shot = "arrow"
+runes = ["berkano"]
+at = [56, 229]
+reach = 32
 [[ui]]
-layers = ["layer_kenaz", "arrow"]
-at = [76, 216]
-angle = -22
+shot = "boulder"
+runes = ["berkano"]
+at = [112, 229]
+reach = 32
 [[ui]]
-layers = ["layer_kenaz", "arrow"]
-at = [81, 229]
+shot = "ember"
+runes = ["berkano"]
+at = [168, 229]
+reach = 32
 [[ui]]
-layers = ["layer_kenaz", "arrow"]
-at = [76, 242]
-angle = 22
-[[ui]]
-layers = ["layer_kenaz", "boulder"]
-at = [132, 216]
-angle = -22
-[[ui]]
-layers = ["layer_kenaz", "boulder"]
-at = [137, 229]
-[[ui]]
-layers = ["layer_kenaz", "boulder"]
-at = [132, 242]
-angle = 22
-[[ui]]
-layers = ["layer_kenaz", "ember"]
-at = [188, 216]
-angle = -22
-[[ui]]
-layers = ["layer_kenaz", "ember"]
-at = [193, 229]
-[[ui]]
-layers = ["layer_kenaz", "ember"]
-at = [188, 242]
-angle = 22
-
+sprite = "kenaz"
+at = [10, 278]
 [[ui]]
 sprite = "isa"
-at = [10, 271]
-
+at = [24, 278]
+[[ui]]
+shot = "arrow"
+runes = ["kenaz", "isa"]
+at = [82, 278]
+[[ui]]
+shot = "boulder"
+runes = ["kenaz", "isa"]
+at = [138, 278]
+[[ui]]
+shot = "ember"
+runes = ["kenaz", "isa"]
+at = [194, 278]
+[[ui]]
+sprite = "kenaz"
+at = [10, 318]
+[[ui]]
+sprite = "thurisaz"
+at = [24, 318]
+[[ui]]
+shot = "arrow"
+runes = ["kenaz", "thurisaz"]
+at = [82, 318]
+[[ui]]
+shot = "boulder"
+runes = ["kenaz", "thurisaz"]
+at = [138, 318]
+[[ui]]
+shot = "ember"
+runes = ["kenaz", "thurisaz"]
+at = [194, 318]
+[[ui]]
+sprite = "kenaz"
+at = [226, 20]
+[[ui]]
+sprite = "hagalaz"
+at = [240, 20]
+[[ui]]
+shot = "arrow"
+runes = ["kenaz", "hagalaz"]
+at = [298, 20]
+[[ui]]
+shot = "boulder"
+runes = ["kenaz", "hagalaz"]
+at = [354, 20]
+[[ui]]
+shot = "ember"
+runes = ["kenaz", "hagalaz"]
+at = [410, 20]
+[[ui]]
+sprite = "kenaz"
+at = [226, 69]
 [[ui]]
 sprite = "berkano"
-at = [24, 271]
+at = [240, 69]
 [[ui]]
-layers = ["layer_isa", "arrow"]
-at = [76, 258]
-angle = -22
+shot = "arrow"
+runes = ["kenaz", "berkano"]
+at = [272, 69]
+reach = 32
 [[ui]]
-layers = ["layer_isa", "arrow"]
-at = [81, 271]
+shot = "boulder"
+runes = ["kenaz", "berkano"]
+at = [328, 69]
+reach = 32
 [[ui]]
-layers = ["layer_isa", "arrow"]
-at = [76, 284]
-angle = 22
+shot = "ember"
+runes = ["kenaz", "berkano"]
+at = [384, 69]
+reach = 32
 [[ui]]
-layers = ["layer_isa", "boulder"]
-at = [132, 258]
-angle = -22
+sprite = "isa"
+at = [226, 118]
 [[ui]]
-layers = ["layer_isa", "boulder"]
-at = [137, 271]
+sprite = "thurisaz"
+at = [240, 118]
 [[ui]]
-layers = ["layer_isa", "boulder"]
-at = [132, 284]
-angle = 22
+shot = "arrow"
+runes = ["isa", "thurisaz"]
+at = [298, 118]
 [[ui]]
-layers = ["layer_isa", "ember"]
-at = [188, 258]
-angle = -22
+shot = "boulder"
+runes = ["isa", "thurisaz"]
+at = [354, 118]
 [[ui]]
-layers = ["layer_isa", "ember"]
-at = [193, 271]
+shot = "ember"
+runes = ["isa", "thurisaz"]
+at = [410, 118]
 [[ui]]
-layers = ["layer_isa", "ember"]
-at = [188, 284]
-angle = 22
+sprite = "isa"
+at = [226, 158]
+[[ui]]
+sprite = "hagalaz"
+at = [240, 158]
+[[ui]]
+shot = "arrow"
+runes = ["isa", "hagalaz"]
+at = [298, 158]
+[[ui]]
+shot = "boulder"
+runes = ["isa", "hagalaz"]
+at = [354, 158]
+[[ui]]
+shot = "ember"
+runes = ["isa", "hagalaz"]
+at = [410, 158]
+[[ui]]
+sprite = "isa"
+at = [226, 207]
+[[ui]]
+sprite = "berkano"
+at = [240, 207]
+[[ui]]
+shot = "arrow"
+runes = ["isa", "berkano"]
+at = [272, 207]
+reach = 32
+[[ui]]
+shot = "boulder"
+runes = ["isa", "berkano"]
+at = [328, 207]
+reach = 32
+[[ui]]
+shot = "ember"
+runes = ["isa", "berkano"]
+at = [384, 207]
+reach = 32
+[[ui]]
+sprite = "thurisaz"
+at = [226, 256]
+[[ui]]
+sprite = "hagalaz"
+at = [240, 256]
+[[ui]]
+shot = "arrow"
+runes = ["thurisaz", "hagalaz"]
+at = [298, 256]
+[[ui]]
+shot = "boulder"
+runes = ["thurisaz", "hagalaz"]
+at = [354, 256]
+[[ui]]
+shot = "ember"
+runes = ["thurisaz", "hagalaz"]
+at = [410, 256]
+[[ui]]
+sprite = "thurisaz"
+at = [226, 305]
+[[ui]]
+sprite = "berkano"
+at = [240, 305]
+[[ui]]
+shot = "arrow"
+runes = ["thurisaz", "berkano"]
+at = [272, 305]
+reach = 32
+[[ui]]
+shot = "boulder"
+runes = ["thurisaz", "berkano"]
+at = [328, 305]
+reach = 32
+[[ui]]
+shot = "ember"
+runes = ["thurisaz", "berkano"]
+at = [384, 305]
+reach = 32
+[[ui]]
+sprite = "hagalaz"
+at = [226, 363]
+[[ui]]
+sprite = "berkano"
+at = [240, 363]
+[[ui]]
+shot = "arrow"
+runes = ["hagalaz", "berkano"]
+at = [272, 363]
+reach = 32
+[[ui]]
+shot = "boulder"
+runes = ["hagalaz", "berkano"]
+at = [328, 363]
+reach = 32
+[[ui]]
+shot = "ember"
+runes = ["hagalaz", "berkano"]
+at = [384, 363]
+reach = 32
+[[ui]]
+shot = "arrow"
+runes = ["thurisaz", "berkano"]
+at = [40, 416]
+angle = 90
+reach = 44
+[[ui]]
+shot = "arrow"
+runes = ["kenaz", "berkano"]
+at = [110, 416]
+angle = 90
+reach = 44
+[[ui]]
+shot = "boulder"
+runes = ["isa", "berkano"]
+at = [180, 416]
+angle = 90
+reach = 44
+[[ui]]
+shot = "arrow"
+runes = ["thurisaz"]
+at = [240, 436]
+angle = 90
+seed = 0
+[[ui]]
+shot = "arrow"
+runes = ["thurisaz"]
+at = [260, 436]
+angle = 90
+seed = 2
+[[ui]]
+shot = "arrow"
+runes = ["kenaz", "thurisaz"]
+at = [304, 436]
+angle = 90
+seed = 1
+[[ui]]
+shot = "arrow"
+runes = ["kenaz", "thurisaz"]
+at = [324, 436]
+angle = 90
+seed = 3
+[[ui]]
+shot = "boulder"
+runes = ["thurisaz"]
+at = [368, 436]
+angle = 90
+seed = 2
+[[ui]]
+shot = "boulder"
+runes = ["thurisaz"]
+at = [388, 436]
+angle = 90
+seed = 4

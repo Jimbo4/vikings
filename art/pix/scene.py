@@ -2,6 +2,7 @@
 
 It draws the way the game is expected to, so an approved scene is a scene the game can reproduce.
 """
+import math
 import tomllib
 from functools import cache
 from pathlib import Path
@@ -12,6 +13,9 @@ from . import font, palette, sprite
 from .canvas import Canvas
 
 CELL = 24
+# Shot layers from back to front; Berkano fans out three complete shots instead of adding a layer.
+SHOT_ORDER = ["kenaz", "isa", "thurisaz", "body", "hagalaz"]
+FAN = 22  # degrees
 LAND = {"C": "scree", "R": "skerry", "V": "shore"}
 
 
@@ -69,6 +73,18 @@ class Scene:
         px = c.w - s.pivot[0] if spec.get("flip") else s.pivot[0]
         self.draw(c, x + dx - px, y + dy - s.pivot[1])
 
+    def shot(self, spec: dict) -> None:
+        """A shot from its body and runes: the reference for how the game must stack them."""
+        runes, angle, seed = spec.get("runes", []), spec.get("angle", 0), spec.get("seed", 0)
+        layers = [spec["shot"] if name == "body" else f"layer_{name}"
+                  for name in SHOT_ORDER if name == "body" or name in runes]
+        x, y = spec["at"]
+        for i, turn in enumerate((-FAN, 0, FAN) if "berkano" in runes else (0,)):
+            way = math.radians(angle + turn)
+            reach = spec.get("reach", 0)
+            self.put({"layers": layers, "angle": angle + turn, "frame": seed + i,
+                      "at": [round(x + reach * math.cos(way)), round(y + reach * math.sin(way))]})
+
     def terrain(self) -> None:
         water = _sprite("water").frame("idle", self.step)
         for y in range(self.oy % water.h - water.h, self.img.height, water.h):
@@ -86,7 +102,7 @@ class Scene:
 
     def dual(self, name: str, animation: str, rows: range, belongs) -> None:
         for r in rows:
-            for c in range(-1, 10):
+            for c in range(-1, self.img.width // CELL + 1):
                 mask = sum(1 << i for i, (dc, dr) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1)))
                            if belongs(c + dc, r + dr))
                 if mask:
@@ -123,7 +139,9 @@ class Scene:
 
     def interface(self) -> None:
         for u in self.spec.get("ui", []):
-            if "panel" in u:
+            if "shot" in u:
+                self.shot(u)
+            elif "panel" in u:
                 self.panel(u)
             elif "text" in u:
                 c = font.text(u["text"], u.get("colour", "6"), u.get("outline", "K") or None)
@@ -150,6 +168,6 @@ def render(path: Path, step: int = 0) -> Image.Image:
         s.put(o)
     s.objects()
     for o in s.spec.get("effect", []):
-        s.put(o)
+        s.shot(o) if "shot" in o else s.put(o)
     s.interface()
     return s.img

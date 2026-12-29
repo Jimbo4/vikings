@@ -60,13 +60,16 @@ Rampe di 2-6 toni con tinta che cambia: ombre verso il viola, luci verso il gial
 
 `uv run pix scene shots` mostra le combinazioni. Tutti gli sprite in `projectiles` hanno stesso formato e stesso pivot, puntano a destra e si ruotano sulla griglia a bassa risoluzione.
 
-Ordine dal fondo: `layer_kenaz`, `layer_isa`, **corpo** (`arrow`, `boulder`, `ember`), `layer_hagalaz`, `layer_thurisaz`. Berkano non è uno strato: sono tre corpi, ognuno con tutti gli strati. Kenaz + Berkano mostra quindi tre colpi infuocati senza disegni nuovi.
+Ordine dal fondo: `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arrow`, `boulder`, `ember`), `layer_hagalaz`. Berkano non è uno strato: sono tre colpi completi, aperti di 22 gradi. Kenaz + Berkano mostra quindi tre colpi infuocati senza disegni nuovi. La funzione `Scene.shot` in `pix/scene.py` è il riferimento.
+
+**Fotogramma iniziale:** ogni colpo parte da un fotogramma scelto dal proprio identificativo, non dal tempo. Così due colpi vicini non mostrano mai scariche parallele uguali (D-006).
 
 ## Rune e bindrune (D-006)
 
 - Una runa è un segno su pietra quadrata. Non si ruota, non si specchia e non si sovrappone mai a un'altra.
 - Una bindrune è un **disegno fisso** su ottagono d'oro: una scena, non un intreccio di segni. Niente aste con rami, stelle a sei punte, croci uncinate o saette doppie.
-- Con Thurisaz + Berkano i tre colpi partono da fotogrammi diversi di `layer_thurisaz`, così non appaiono saette parallele uguali.
+- Hagalaz si mostra solo dritta: ruotata sembra una Z. Vale anche per animazioni e annunci.
+- Vapore e fulmini: mai due fili affiancati, mai uno zigzag che possa sembrare una S.
 - Ogni simbolo nuovo si controlla con `uv run pix symbols` e passa da QA prima di entrare nel gioco.
 
 ## Interfaccia
