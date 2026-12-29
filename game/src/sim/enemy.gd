@@ -9,6 +9,11 @@ const LAYER_BITS: Dictionary = {"floating": LAYER_FLOATING, "submerged": LAYER_S
 
 var id: int
 var type: String
+## Piece of a serpent ("head", "body" or "tail"), empty for the others.
+var part: String = ""
+var serpent: Serpent
+## Tiles behind the head, along its wake.
+var wake_distance: float
 ## Index of its wave, or -1 in the laboratory.
 var wave: int = -1
 var alive := true

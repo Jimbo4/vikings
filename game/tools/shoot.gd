@@ -15,6 +15,7 @@ Steps, in order. Positions are canvas units, 216 wide on phones:
   gold:N         Set the gold (to reach a scene quickly).
   runes:A,B      Put runes in the player's hand.
   do:JSON        Send a command, for example {"type":"build","tower":"menhir","cell":[4,2]}.
+  enemy:T,X,Y    Put an enemy of type T at a point given in cells.
   bot:S          Let the example bot play up to S seconds.
   window:S       Let it play until a window opens, or up to S seconds.
   shot:FILE      Save a PNG."""
@@ -82,6 +83,8 @@ func _do(action: String, value: String) -> void:
 			_battle.simulation.state.gold = int(numbers[0])
 		"runes":
 			_battle.simulation.state.runes.assign(value.split(","))
+		"enemy":
+			Laboratory.add_enemy(_battle.simulation, value.get_slice(",", 0), Vector2(numbers[1], numbers[2]))
 		"do":
 			_battle.play(JSON.parse_string(value))
 		"shot":

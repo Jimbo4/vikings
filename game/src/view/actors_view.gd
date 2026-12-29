@@ -158,15 +158,24 @@ static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector
 
 func _draw_enemy(enemy: Enemy) -> void:
 	var pos: Vector2 = _between(enemy.id, enemy.pos)
-	var sheet: SpriteSheet = SpriteSheet.find("enemies/" + enemy.type)
+	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
 	if sheet == null:
-		draw_circle(pos, 9.0 * enemy.size, Palette.RED)
+		Placeholders.enemy(self, enemy.type, enemy.part, pos, clock + enemy.id)
+		_draw_statuses(enemy, pos)
 		return
 	var animation: String = "side"
 	if enemy.heading.y != 0:
 		animation = "down" if enemy.heading.y > 0 else "up"
 	var seconds: float = 0.0 if enemy.frozen_ticks > 0 else clock
 	sheet.draw(self, sheet.frame_at(sheet.pick([animation]), seconds, enemy.id), pos, enemy.heading.x < 0)
+	_draw_statuses(enemy, pos)
+
+
+static func _enemy_sprite(enemy: Enemy) -> String:
+	return "enemies/" + (enemy.type if enemy.part == "" else enemy.type + "_" + enemy.part)
+
+
+func _draw_statuses(enemy: Enemy, pos: Vector2) -> void:
 	for status: String in enemy.statuses():
 		var overlay: SpriteSheet = SpriteSheet.find("effects/status_" + status)
 		if overlay != null:
@@ -178,9 +187,11 @@ func _draw_enemy(enemy: Enemy) -> void:
 func _draw_health(enemy: Enemy) -> void:
 	if enemy.hp >= enemy.max_hp:
 		return
-	var sheet: SpriteSheet = SpriteSheet.find("enemies/" + enemy.type)
+	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
 	var height: float = sheet.pivot.y if sheet != null else 12.0
 	var width: float = BAR_WIDTH + (6.0 if enemy.armor > 0.0 else 0.0)
+	if enemy.part in [Serpent.BODY, Serpent.TAIL]:
+		width = BAR_WIDTH * 0.6
 	var corner: Vector2 = (_between(enemy.id, enemy.pos) - Vector2(width / 2.0, height + 3.0)).round()
 	draw_rect(Rect2(corner, Vector2(width, 4.0)), Palette.INK)
 	draw_rect(Rect2(corner + Vector2.ONE, Vector2(maxf(1.0, roundf((width - 2.0) * enemy.hp / enemy.max_hp)), 2.0)),

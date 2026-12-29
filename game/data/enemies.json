@@ -1,5 +1,10 @@
 {
   "skiff": { "layer": "floating", "size": 1, "hp": 30, "armor": 0, "speed": 1.1, "gold": 5, "vikings": 1, "freeze_threshold": 3 },
   "shield_ship": { "layer": "floating", "size": 1, "hp": 150, "armor": 3, "speed": 0.55, "gold": 14, "vikings": 2, "freeze_threshold": 6 },
+  "sea_serpent": {
+    "layer": "floating", "size": 1, "hp": 90, "armor": 0, "speed": 0.7, "gold": 30, "vikings": 3, "freeze_threshold": 4,
+    "segments": { "body_count": 3, "body_hp": 60, "tail_hp": 45, "spacing": 0.8, "haste": 0.15, "head_guard": 0.5 }
+  },
+  "hel_drake": { "layer": "flying", "size": 1, "radius": 0.6, "hp": 170, "armor": 1, "speed": 0.55, "gold": 24, "vikings": 3, "freeze_threshold": 6 },
   "hel_raven": { "layer": "flying", "size": 1, "hp": 24, "armor": 0, "speed": 1.3, "gold": 6, "vikings": 1, "freeze_threshold": 3 }
 }

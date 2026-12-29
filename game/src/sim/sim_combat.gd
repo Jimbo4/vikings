@@ -4,6 +4,8 @@ extends RefCounted
 
 const HIT_DISTANCE := 0.15
 const SHARD_SPEED := 7.0 / SimState.TICK_RATE
+## Towers do not aim at who is still out of sight.
+const TOP_EDGE := -0.6
 const STRAY_SHARD_TICKS := 6
 ## Secondary effects reach every altitude.
 const ALL_LAYERS := Enemy.LAYER_FLOATING | Enemy.LAYER_SUBMERGED | Enemy.LAYER_FLYING
@@ -31,7 +33,7 @@ static func pick_target(s: SimState, pos: Vector2, reach: float, targets: int, p
 			return preferred
 	var best: Enemy = null
 	for enemy: Enemy in s.enemies:
-		if enemy.alive and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
+		if enemy.alive and enemy.pos.y > TOP_EDGE and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
 				and enemy.pos.distance_to(pos) <= reach:
 			best = enemy
 	return best

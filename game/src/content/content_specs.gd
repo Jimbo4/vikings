@@ -92,6 +92,16 @@ static func _enemy() -> Dictionary:
 		"gold": S.integer(),
 		"vikings": S.integer(1, 10),
 		"freeze_threshold": S.integer(1, 100),
+	}, {
+		"radius": [S.num(0.1, 3.0), 0.0],
+		"segments": [S.object({
+			"body_count": S.integer(1, 20),
+			"body_hp": S.num(1.0),
+			"tail_hp": S.num(1.0),
+			"spacing": S.num(0.3, 2.0),
+			"haste": S.num(0.0, 2.0),
+			"head_guard": S.num(0.0, 1.0),
+		}), {}],
 	})
 
 

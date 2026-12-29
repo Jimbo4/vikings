@@ -26,18 +26,22 @@
       { "enemy": "shield_ship", "count": 4, "interval": 3.5 },
       { "enemy": "skiff", "count": 8, "interval": 1.0, "delay": 5.0 }
     ] },
-    { "bonus": 35, "hp_factor": 2.1, "groups": [
-      { "enemy": "hel_raven", "count": 10, "interval": 1.0 },
-      { "enemy": "skiff", "count": 14, "interval": 0.8, "delay": 3.0 }
+    { "bonus": 35, "hp_factor": 1.9, "groups": [
+      { "enemy": "sea_serpent", "count": 1, "interval": 1.0 },
+      { "enemy": "hel_raven", "count": 8, "interval": 0.6, "delay": 6.0 },
+      { "enemy": "skiff", "count": 8, "interval": 0.9, "delay": 10.0 }
     ] },
-    { "bonus": 40, "hp_factor": 2.7, "groups": [
-      { "enemy": "shield_ship", "count": 8, "interval": 2.2 },
-      { "enemy": "hel_raven", "count": 6, "interval": 1.2, "delay": 8.0 }
+    { "bonus": 40, "hp_factor": 2.4, "groups": [
+      { "enemy": "shield_ship", "count": 7, "interval": 2.2 },
+      { "enemy": "hel_drake", "count": 1, "interval": 1.0, "delay": 5.0 },
+      { "enemy": "hel_raven", "count": 8, "interval": 0.6, "delay": 12.0 }
     ] },
-    { "bonus": 0, "hp_factor": 3.4, "groups": [
-      { "enemy": "skiff", "count": 24, "interval": 0.6 },
-      { "enemy": "shield_ship", "count": 10, "interval": 1.8, "delay": 4.0 },
-      { "enemy": "hel_raven", "count": 12, "interval": 0.9, "delay": 10.0 }
+    { "bonus": 0, "hp_factor": 3.0, "groups": [
+      { "enemy": "skiff", "count": 18, "interval": 0.7 },
+      { "enemy": "sea_serpent", "count": 2, "interval": 12.0, "delay": 4.0 },
+      { "enemy": "shield_ship", "count": 7, "interval": 2.0, "delay": 8.0 },
+      { "enemy": "hel_raven", "count": 10, "interval": 0.5, "delay": 12.0 },
+      { "enemy": "hel_drake", "count": 2, "interval": 6.0, "delay": 16.0 }
     ] }
   ]
 }

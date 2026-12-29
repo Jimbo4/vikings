@@ -39,18 +39,19 @@ static func add_tower(simulation: Simulation, type: String, cell: Vector2i, rune
 
 
 ## Puts an enemy anywhere on the grid. `changes` replaces "hp", "armor", "speed"
-## (tiles per second) or "freeze_threshold".
+## (tiles per second) or "freeze_threshold". For a serpent `pos` and the result
+## are those of the head, `changes` apply to every piece.
 static func add_enemy(simulation: Simulation, type: String, pos: Vector2, changes: Dictionary = {}) -> Enemy:
 	var s: SimState = simulation.state
 	var enemy: Enemy = SimWaves.create_enemy(s, type)
-	enemy.max_hp = changes.get("hp", enemy.max_hp)
-	enemy.hp = enemy.max_hp
-	enemy.armor = changes.get("armor", enemy.armor)
-	enemy.speed = changes.get("speed", enemy.speed * SimState.TICK_RATE) / SimState.TICK_RATE
-	enemy.freeze_threshold = changes.get("freeze_threshold", enemy.freeze_threshold)
+	for piece: Enemy in SimWaves.pieces_of(enemy):
+		piece.max_hp = changes.get("hp", piece.max_hp)
+		piece.hp = piece.max_hp
+		piece.armor = changes.get("armor", piece.armor)
+		piece.speed = changes.get("speed", piece.speed * SimState.TICK_RATE) / SimState.TICK_RATE
+		piece.freeze_threshold = changes.get("freeze_threshold", piece.freeze_threshold)
 	enemy.pos = pos
 	enemy.cell = Vector2i(pos)
 	enemy.next = enemy.cell
-	SimMovement.update_remaining(s, enemy)
-	s.enemies.append(enemy)
+	SimWaves.enter(s, enemy)
 	return enemy

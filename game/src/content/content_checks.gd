@@ -5,6 +5,7 @@ extends RefCounted
 
 static func run(content: Content, errors: PackedStringArray) -> void:
 	_check_towers(content, errors)
+	_check_enemies(content, errors)
 	_check_zones(content, errors)
 	_check_reactions(content, errors)
 	_check_bindrunes(content, errors)
@@ -27,6 +28,13 @@ static func _check_towers(content: Content, errors: PackedStringArray) -> void:
 			for field: String in ["damage", "range", "cooldown"]:
 				if tower["grades"][i][field] <= 0.0:
 					errors.append("towers.%s.grades[%d].%s: must be above 0 for a tower that attacks" % [id, i, field])
+
+
+static func _check_enemies(content: Content, errors: PackedStringArray) -> void:
+	for id: String in content.enemies:
+		var enemy: Dictionary = content.enemies[id]
+		if not enemy["segments"].is_empty() and (enemy["layer"] == "flying" or enemy["size"] > 1):
+			errors.append("enemies.%s.segments: only for boats of size 1" % id)
 
 
 static func _check_reactions(content: Content, errors: PackedStringArray) -> void:

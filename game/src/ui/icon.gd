@@ -93,5 +93,12 @@ func _draw_symbol() -> void:
 				draw_rect(Rect2(corner + Vector2(0.5, 3.0), Vector2(6.0, 1.0)), Palette.WOOD * tint)
 		"towers/eagle_peak":
 			Placeholders.peak(self, Vector2(0, 9), 1, tint)
+		"enemies/sea_serpent":
+			for i: int in 3:
+				draw_circle(Vector2(-5 + i * 4, 2 - i * 2), 3.0 + i, Palette.INK)
+				draw_circle(Vector2(-5 + i * 4, 2 - i * 2), 2.0 + i, Palette.GREEN)
+		"enemies/hel_drake":
+			draw_colored_polygon([Vector2(-8, -5), Vector2(8, -5), Vector2(0, 5)], Palette.INK)
+			draw_circle(Vector2.ZERO, 4.0, Palette.RED)
 		_:
 			draw_circle(Vector2.ZERO, 4.0, Palette.STONE_LIGHT)

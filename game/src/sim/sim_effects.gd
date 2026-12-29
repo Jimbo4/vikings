@@ -18,6 +18,8 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 		chain: HitChain = null, generation: int = 0, was_frozen: bool = false) -> void:
 	if not enemy.alive or amount <= 0.0:
 		return
+	if enemy.serpent != null:
+		amount *= enemy.serpent.damage_factor(enemy)
 	var dealt: float = minf(amount, enemy.hp)
 	enemy.hp -= amount
 	s.stats.count_damage(dealt, source, profile, generation)
@@ -29,16 +31,32 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 	if enemy.hp > 0.0:
 		return
 	SimStats.add(s.stats.kills_by_tower, profile.tower, 1)
+	var frozen: bool = was_frozen or enemy.frozen_ticks > 0
+	_kill(s, enemy, source, profile)
+	if enemy.serpent != null:
+		_lose_piece(s, enemy, source, profile)
+	if frozen and chain != null and profile.specials.has("frozen_burst"):
+		SimCombat.frozen_burst(s, profile, enemy, chain, generation)
+
+
+static func _kill(s: SimState, enemy: Enemy, source: String, profile: ShotProfile) -> void:
 	s.gold += enemy.gold
 	s.stats.gold_earned += enemy.gold
 	s.emit("enemy_killed", {
-		"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos, "gold": enemy.gold,
+		"enemy": enemy.id, "enemy_type": enemy.type, "part": enemy.part, "pos": enemy.pos, "gold": enemy.gold,
 		"source": source, "tower_type": profile.tower,
 	})
-	var frozen: bool = was_frozen or enemy.frozen_ticks > 0
 	SimWaves.enemy_gone(s, enemy)
-	if frozen and chain != null and profile.specials.has("frozen_burst"):
-		SimCombat.frozen_burst(s, profile, enemy, chain, generation)
+
+
+## Without its head the whole serpent dies.
+static func _lose_piece(s: SimState, piece: Enemy, source: String, profile: ShotProfile) -> void:
+	piece.serpent.pieces.erase(piece)
+	if piece.part != Serpent.HEAD:
+		return
+	for other: Enemy in piece.serpent.pieces:
+		_kill(s, other, source, profile)
+	piece.serpent.pieces.clear()
 
 
 ## One hit of a chain: armor, direct damage, then the elements it carries.

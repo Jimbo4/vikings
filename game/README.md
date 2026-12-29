@@ -73,10 +73,10 @@ var simulation := Simulation.new(content, "fjord_01", seed)
 | `legal_moves()` | Tutte le mosse accettate in questo momento |
 | `step(n)` | Avanza di n passi da 1/20 di secondo. Pausa e velocità si ottengono chiamandolo di meno o di più |
 | `take_events()` | Eventi dall'ultima chiamata |
-| `routes()` | Percorso attuale, un elenco di caselle per ogni ingresso |
+| `routes()` | Percorso attuale, un elenco di caselle per ogni ingresso. Serve ai bot: al giocatore non si mostra (G-22) |
 | `preview_raft(zattera, casella, rotazione)` | `error`, `cells` e nuovo percorso `routes` |
 | `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
-| `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `early_bonus()`, `next_wave()` | Informazioni per decidere |
+| `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `early_bonus()`, `next_wave()` | Informazioni per decidere |
 | `is_over()`, `is_won()`, `summary()` | Esito e statistiche |
 | `state_hash()` | Impronta dello stato, per confrontare due esecuzioni |
 | `history`, `Simulation.replay(...)` | Mosse accettate e loro ripetizione |
@@ -89,7 +89,7 @@ Le caselle sono `Vector2i` oppure `[x, y]`, con `[0, 0]` in alto a sinistra.
 |---|---|
 | `{"type": "build"}` | `tower`, `cell` |
 | `{"type": "upgrade"}`, `{"type": "sell"}` | `cell` |
-| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro) |
+| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro). Costa oro: la forma comprata lascia il posto a un'altra e tutte rincarano |
 | `{"type": "choose_rune"}` | `choice` (0 o 1, dalla prima offerta in attesa) |
 | `{"type": "inscribe"}` | `rune` e `tower`; con `rune_target: "tower"` si usa `cell` al posto di `tower`. `slot` è facoltativo e sostituisce la runa già presente, che va persa |
 | `{"type": "start_wave"}` | nessuno |
@@ -98,7 +98,7 @@ I codici di errore sono in `SimCommands.ERRORS`, con il testo per il giocatore i
 
 ### Stato
 
-`simulation.state` si legge e non si modifica. Campi principali: `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (`type`, `placed`, `cells`), `runes` (in mano), `inscriptions` (per tipo di torre), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
+`simulation.state` si legge e non si modifica. Campi principali: `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id), `rafts_bought`, `runes` (in mano), `inscriptions` (per tipo di torre), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
 
 Le posizioni sono in caselle: il centro di `[4, 0]` è `(4.5, 0.5)`.
 
@@ -109,7 +109,7 @@ Ogni evento ha `type` e `tick`.
 | Evento | Campi |
 |---|---|
 | `wave_started`, `wave_cleared`, `early_call` | `wave`, `gold` |
-| `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; la morte aggiunge `gold`, `source`, `tower_type` |
+| `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; la morte aggiunge `part`, `gold`, `source`, `tower_type` |
 | `enemy_leaked` | `enemy`, `enemy_type`, `pos`, `vikings` (id partiti), `left` |
 | `shot_fired` | `tower`, `projectiles` (più di uno con Berkano), `target` |
 | `impact` | `projectile`, `kind`, `generation`, `pos`, `hits` |
@@ -119,11 +119,12 @@ Ogni evento ha `type` e `tick`.
 | `reaction` | `reaction`, `pos` |
 | `frozen_burst` | `pos` |
 | `zone_added`, `zone_removed` | `zone`, `kind`, `cell` |
-| `tower_built`, `tower_upgraded`, `tower_sold`, `raft_placed` | dati della mossa |
+| `tower_built`, `tower_upgraded`, `tower_sold` | dati della mossa |
+| `raft_placed` | `raft` (id della forma), `cells`, `gold` |
 | `rune_offered`, `rune_chosen`, `rune_inscribed`, `bindrune_discovered` | dati della runa |
 | `match_ended` | `won`, `vikings` |
 
-`source` vale `shot`, `shard`, `lightning`, `burning`, `boiling_steam` oppure l'id della reazione (`conduct`, `shatter`). La generazione è 1 per il colpo, 2 e 3 per ciò che ne deriva, 0 per il danno nel tempo. In `stats`, `damage_by_rune` somma il danno di tutto ciò che portava quella runa: un colpo con due rune conta per entrambe.
+`source` vale `shot`, `shard`, `lightning`, `burning`, `bleeding`, `boiling_steam` oppure l'id della reazione (`conduct`, `shatter`). La generazione è 1 per il colpo, 2 e 3 per ciò che ne deriva, 0 per il danno nel tempo. In `stats`, `damage_by_rune` somma il danno di tutto ciò che portava quella runa: un colpo con due rune conta per entrambe.
 
 ### Laboratorio
 
@@ -139,9 +140,13 @@ lab.step(200)
 ## Regole della simulazione
 
 - 20 passi al secondo. La grafica interpola le posizioni.
-- **Catene:** ogni colpo di torre apre una `HitChain`. Il colpo è la generazione 1; schegge, salti, scariche e frantumi sono la successiva, fino a 3. Ogni generazione colpisce un nemico al massimo una volta. A 300 colpi attivi si scartano prima le generazioni più alte (`stats.dropped_projectiles`).
+- **Catene:** ogni colpo di torre apre una `HitChain`. Il colpo è la generazione 1; schegge, salti, scariche e frantumi sono la successiva, fino a 3. In ogni generazione ciascun tipo di effetto colpisce un nemico al massimo una volta, quindi salti e schegge non si ostacolano (D-020). A 300 colpi attivi si scartano prima le generazioni più alte (`stats.dropped_projectiles`).
 - **Armatura:** si toglie a ogni colpo. I colpi di una raffica di Berkano se la dividono, altrimenti tre colpi deboli varrebbero meno di uno.
 - **Colpi `guided`** (Vedetta, schegge): raggiungono sempre il bersaglio, ma si perdono se muore prima. I colpi `lob` cadono dove il bersaglio era al momento del lancio.
+- **Colpi `swoop`** (Picco dell'aquila): sono le picchiate delle aquile in `tower.eagles`, una per colpo della raffica. La torre riattacca quando sono tornate tutte. Con `prefers` sceglie prima i nemici di quel livello.
+- **Sanguinamento:** ignora l'armatura e si somma fino a `max_stacks` ferite piene. Lo apre solo la picchiata, non schegge e salti.
+- **Serpente:** con `segments` un nemico è fatto di pezzi, ognuno un `Enemy` in `state.enemies` con `part` (`head`, `body`, `tail`) e `serpent` in comune. I pezzi seguono la scia della testa; la velocità è la media di quella che gli stati lasciano a ciascuno, più `haste` per ogni pezzo perso. L'arrivo della testa conta per tutto il serpente.
+- **Mira:** le torri non mirano a chi è ancora fuori dallo schermo.
 - **Reazioni:** sono in `data/reactions.json`. Quelle con `consume` sostituiscono l'effetto normale dell'elemento, le altre si aggiungono.
 - **Terza copia di una runa:** incisa a mano è rifiutata (`rune_at_max`). Se arriva da un Menhir non ha effetto e compare in `tower.ignored_runes`.
 

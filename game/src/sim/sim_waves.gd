@@ -102,12 +102,17 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 static func reach_shore(s: SimState, enemy: Enemy) -> void:
 	SimStats.add(s.stats.leaks_by_enemy, enemy.type, 1)
 	var leaving: Array[String] = []
-	for i: int in mini(enemy.vikings, s.vikings.size()):
+	for i: int in mini(enemy.vikings if enemy.serpent == null else enemy.serpent.vikings_taken(), s.vikings.size()):
 		leaving.append(s.vikings.pop_at(s.rng.randi_range(0, s.vikings.size() - 1)))
 	s.emit("enemy_leaked", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos, "vikings": leaving, "left": s.vikings.size()})
 	if s.vikings.is_empty() and s.phase != SimState.PHASE_LAB:
 		_finish(s, SimState.PHASE_LOST)
-	enemy_gone(s, enemy)
+	if enemy.serpent == null:
+		enemy_gone(s, enemy)
+		return
+	for piece: Enemy in enemy.serpent.pieces:
+		enemy_gone(s, piece)
+	enemy.serpent.pieces.clear()
 
 
 ## End of tick: opens the intermission or ends the match when nobody is left.
@@ -138,23 +143,66 @@ static func _finish(s: SimState, phase: String) -> void:
 
 static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	var enemy: Enemy = create_enemy(s, spawn["enemy"])
-	enemy.wave = spawn["wave"]
-	enemy.max_hp *= s.level["waves"][enemy.wave]["hp_factor"]
-	enemy.hp = enemy.max_hp
 	var flying: bool = enemy.layer == Enemy.LAYER_FLYING
 	var entries: Array[Vector2i] = s.grid.entries if flying else s.grid.open_entries(enemy.size)
 	enemy.cell = entries[spawn["entry"] % entries.size()]
 	enemy.next = enemy.cell
 	# Enemies come into view from one tile above their entry.
 	enemy.pos = SimGrid.center(enemy.cell, enemy.size) + Vector2.UP
-	SimMovement.update_remaining(s, enemy)
-	s.enemies.append(enemy)
+	enter(s, enemy)
+	for piece: Enemy in pieces_of(enemy):
+		piece.wave = spawn["wave"]
+		piece.max_hp *= s.level["waves"][piece.wave]["hp_factor"]
+		piece.hp = piece.max_hp
+	s.wave_enemies[enemy.wave] += pieces_of(enemy).size() - 1
 	s.emit("enemy_spawned", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos})
 
 
-## An enemy with the values of its type, not placed yet.
+## The enemy itself, or every piece of a serpent.
+static func pieces_of(enemy: Enemy) -> Array[Enemy]:
+	return [enemy] if enemy.serpent == null else enemy.serpent.pieces
+
+
+## Puts on the field an enemy whose position is already set.
+static func enter(s: SimState, enemy: Enemy) -> void:
+	SimMovement.update_remaining(s, enemy)
+	if enemy.serpent != null:
+		enemy.serpent.start_wake()
+	s.enemies.append_array(pieces_of(enemy))
+
+
+## An enemy with the values of its type, not placed yet. For a serpent it is the
+## head, already joined to the other pieces.
 static func create_enemy(s: SimState, type: String) -> Enemy:
 	var data: Dictionary = s.content.enemies[type]
+	var head: Enemy = _create_piece(s, type, data)
+	if data["segments"].is_empty():
+		return head
+	var segments: Dictionary = data["segments"]
+	var serpent := Serpent.new()
+	serpent.spacing = segments["spacing"]
+	serpent.haste = segments["haste"]
+	serpent.head_guard = segments["head_guard"]
+	serpent.pieces.append(head)
+	for i: int in segments["body_count"] + 1:
+		serpent.pieces.append(_create_piece(s, type, data))
+		serpent.pieces[-1].max_hp = segments["body_hp"]
+	serpent.pieces[-1].max_hp = segments["tail_hp"]
+	serpent.length = serpent.pieces.size()
+	@warning_ignore("integer_division")
+	var share: int = data["gold"] / serpent.length
+	for piece: Enemy in serpent.pieces:
+		piece.serpent = serpent
+		piece.part = Serpent.BODY
+		piece.hp = piece.max_hp
+		piece.gold = share
+	serpent.pieces[-1].part = Serpent.TAIL
+	head.part = Serpent.HEAD
+	head.gold = data["gold"] - share * (serpent.length - 1)
+	return head
+
+
+static func _create_piece(s: SimState, type: String, data: Dictionary) -> Enemy:
 	var enemy := Enemy.new()
 	enemy.id = s.new_id()
 	enemy.type = type
@@ -164,7 +212,7 @@ static func create_enemy(s: SimState, type: String) -> Enemy:
 	enemy.speed = data["speed"] / SimState.TICK_RATE
 	enemy.layer = Enemy.LAYER_BITS[data["layer"]]
 	enemy.size = data["size"]
-	enemy.radius = 0.3 * enemy.size
+	enemy.radius = data["radius"] if data["radius"] > 0.0 else 0.3 * enemy.size
 	enemy.gold = data["gold"]
 	enemy.vikings = data["vikings"]
 	enemy.freeze_threshold = data["freeze_threshold"]

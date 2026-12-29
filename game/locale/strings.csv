@@ -38,6 +38,10 @@ enemy.shield_ship.name,Shield Ship,Nave scudata
 enemy.shield_ship.desc,Slow. Its armor weakens every hit: use heavy ones. Takes two vikings.,"Lenta. L'armatura indebolisce ogni colpo: servono colpi pesanti. Porta via due vichinghi."
 enemy.hel_raven.name,Raven of Hel,Corvo di Hel
 enemy.hel_raven.desc,Flies straight to the shore and ignores the rafts.,Vola dritto verso la riva e ignora le zattere.
+enemy.hel_drake.name,Hel Drake,Drago di Hel
+enemy.hel_drake.desc,"Large flier. Covering the sky is not enough, it takes real damage. Takes three vikings.","Grande volante. Coprire il cielo non basta, serve danno vero. Porta via tre vichinghi."
+enemy.sea_serpent.name,Fjord Serpent,Serpente del fiordo
+enemy.sea_serpent.desc,"Its body shields the head. Every lost piece makes it shorter and faster. Without the head it dies.","Il corpo protegge la testa. A ogni pezzo perso si accorcia e accelera. Senza testa muore."
 status.burning.name,Burning,In fiamme
 status.chilled.name,Chilled,Raffreddato
 status.frozen.name,Frozen,Congelato

@@ -76,9 +76,9 @@ func _show_forecast(groups: Array) -> void:
 	var counts: Dictionary[String, int] = {}
 	for group: Dictionary in groups:
 		counts[group["enemy"]] = counts.get(group["enemy"], 0) + group["count"]
-	var x: float = 0.0
+	var pos := Vector2.ZERO
 	for enemy: String in counts:
 		var icon: String = "ui/enemy_" + enemy
-		Icon.create(_forecast, Rect2(x, 0, 16, 16), icon if SpriteSheet.find(icon) != null else "enemies/" + enemy, "down")
-		UiKit.label(_forecast, Rect2(x + 15, 3, 14, 12), str(counts[enemy]), HORIZONTAL_ALIGNMENT_LEFT, UiKit.SMALL)
-		x += 28.0
+		Icon.create(_forecast, Rect2(pos, Vector2(16, 16)), icon if SpriteSheet.find(icon) != null else "enemies/" + enemy, "down")
+		UiKit.label(_forecast, Rect2(pos + Vector2(15, 3), Vector2(14, 12)), str(counts[enemy]), HORIZONTAL_ALIGNMENT_LEFT, UiKit.SMALL)
+		pos = pos + Vector2(28, 0) if pos.x < 84.0 else Vector2(0, 17)

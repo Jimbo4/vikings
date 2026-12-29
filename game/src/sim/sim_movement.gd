@@ -7,20 +7,43 @@ static func step(s: SimState) -> void:
 	if s.zones_changed:
 		_refresh_slow(s)
 	for enemy: Enemy in s.enemies:
-		if not enemy.alive or enemy.frozen_ticks > 0:
+		if not enemy.alive or (enemy.serpent != null and enemy.part != Serpent.HEAD):
 			continue
-		var distance: float = enemy.speed
-		if enemy.chill_ticks > 0:
-			distance *= 1.0 - enemy.chill_slow
-		var cell_index: int = SimGrid.index_at(enemy.pos)
-		if cell_index >= 0:
-			distance *= 1.0 - s.zone_slow[enemy.current_layer()][cell_index]
-		if enemy.layer == Enemy.LAYER_FLYING:
+		var distance: float = enemy.speed * _freedom(s, enemy)
+		if enemy.serpent != null:
+			_slither(s, enemy.serpent)
+		elif enemy.layer == Enemy.LAYER_FLYING:
 			_fly(s, enemy, distance)
 		else:
 			_sail(s, enemy, distance)
 		if s.is_over():
 			return
+
+
+## Share of its speed that an enemy keeps with its statuses and those of the sea.
+static func _freedom(s: SimState, enemy: Enemy) -> float:
+	if enemy.frozen_ticks > 0:
+		return 0.0
+	var share: float = 1.0 - enemy.chill_slow if enemy.chill_ticks > 0 else 1.0
+	var cell_index: int = SimGrid.index_at(enemy.pos)
+	if cell_index >= 0:
+		share *= 1.0 - s.zone_slow[enemy.current_layer()][cell_index]
+	return share
+
+
+## A serpent moves at the average pace of its pieces: slowing one helps, stopping
+## it takes all of them.
+static func _slither(s: SimState, serpent: Serpent) -> void:
+	var share: float = 0.0
+	for piece: Enemy in serpent.pieces:
+		share += _freedom(s, piece) / serpent.pieces.size()
+	var distance: float = serpent.head().speed * serpent.speed_factor() * share
+	_sail(s, serpent.head(), distance)
+	if serpent.pieces.is_empty():
+		return
+	serpent.extend_wake()
+	serpent.close_gaps(distance)
+	serpent.place_pieces()
 
 
 static func update_remaining(s: SimState, enemy: Enemy) -> void:
