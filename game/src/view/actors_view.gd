@@ -23,6 +23,8 @@ const LIT := Color(2.2, 2.2, 2.2)
 ## Towers stand a little below the centre of their cell, so they fill it.
 const TOWER_DROP := Vector2(0.0, 5.0)
 
+## The tower of this cell is still in the air: see DraggedPiece.
+var falling_cell := SimGrid.NO_CELL
 var layout: BattleLayout
 var simulation: Simulation
 var effects := EffectQueue.new()
@@ -152,6 +154,8 @@ func _draw_links() -> void:
 
 
 func _draw_tower(tower: Tower) -> void:
+	if tower.cell == falling_cell:
+		return
 	draw_tower(self, tower.type, tower.grade, layout.to_canvas(tower.pos), clock,
 			clock - _attack_times.get(tower.id, -INF), _facing_left.get(tower.id, false), tower.id)
 

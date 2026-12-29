@@ -19,6 +19,8 @@ var voices: VikingVoices
 var sounds := SoundPlayer.new(SoundBank.load_default())
 var layout: BattleLayout
 var placement: Placement
+## What the player sees in hand, also while it falls or goes back.
+var dragged := DraggedPiece.new()
 var selected: Tower
 ## Quarter turns of the rafts in the hand, by position.
 var raft_turns: Dictionary[int, int] = {}
@@ -65,6 +67,7 @@ func _init() -> void:
 	_interface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_interface)
+	add_child(dragged)
 	add_child(sounds)
 	add_child(_touches)
 
@@ -81,6 +84,7 @@ func start(content: Content, level_id: String, match_seed: int, difficulty: Stri
 func open_match(new_simulation: Simulation) -> void:
 	simulation = new_simulation
 	placement = null
+	dragged.stop()
 	selected = null
 	raft_turns.clear()
 	paused = false
@@ -154,6 +158,7 @@ func _arrange() -> void:
 	var margins: Vector2 = _safe_margins()
 	layout = BattleLayout.new(size, Vector2i(simulation.state.grid.width, simulation.state.grid.height), margins.x, margins.y)
 	_field.arrange(layout)
+	dragged.layout = layout
 	_hud.position = Vector2(layout.left, layout.hud_top)
 	UiKit.place(_band, Rect2(0.0, 0.0, layout.size.x, _hud.position.y + Hud.HEIGHT - UiKit.PLANE_MARGIN))
 	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
@@ -200,6 +205,8 @@ func advance(delta: float) -> void:
 			_handle_events()
 	_veil.color.a = _field.actors.feel.veil()
 	_field.planning.placement = placement
+	dragged.advance(real_clock)
+	_field.actors.falling_cell = dragged.falling_cell()
 	_field.planning.selected = selected
 	_field.advance(_clock, real_clock, _pending)
 	_shouts.advance(real_clock)
@@ -366,20 +373,25 @@ func pick_up(piece: Placement) -> void:
 		_refuse(error)
 		return
 	placement = piece
+	dragged.follow(piece)
 	sounds.play("ui_open")
 
 
-## Pays and builds, or the piece goes back to the panel for free.
+## Pays and builds, or the piece goes back to its card for free.
 func drop() -> void:
 	var piece: Placement = placement
 	cancel()
 	if not piece.has_cell():
 		sounds.play("ui_close")
-	elif play(piece.command()) and piece.is_raft():
-		raft_turns.erase(piece.raft)
+	elif play(piece.command()):
+		dragged.fall(layout.to_canvas(Vector2(piece.cell) + (piece.middle() if piece.is_raft() else Vector2.ONE / 2.0)))
+		if piece.is_raft():
+			raft_turns.erase(piece.raft)
 
 
 func cancel() -> void:
+	if placement != null:
+		dragged.go_home(_home.place_of(placement))
 	placement = null
 	selected = null
 	_notice.dismiss()

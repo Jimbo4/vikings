@@ -1,8 +1,8 @@
 class_name PlanningView
 extends Node2D
-## What helps to decide: free cells, range of the towers and preview of what is
-## being placed. The route of the enemies is never shown: guessing it is part of
-## the game (G-22).
+## What helps to decide: free cells, range of the towers and the cell where the
+## tower in hand would fall. A raft would hide its own lights: see DraggedPiece. The
+## route of the enemies is never shown: guessing it is part of the game (G-22).
 
 ## Distance between two dots of a range, in canvas units.
 const DOT_STEP := 8.0
@@ -12,12 +12,9 @@ var simulation: Simulation
 var placement: Placement
 var selected: Tower
 
-var _clock: float = 0.0
-
 
 ## `seconds` is real time: the hints also move while the game is paused.
-func advance(seconds: float) -> void:
-	_clock = seconds
+func advance(_seconds: float) -> void:
 	queue_redraw()
 
 
@@ -29,9 +26,7 @@ func _draw() -> void:
 		_draw_mark(selected.cell, "cell_mark", Palette.GOLD)
 	if placement == null:
 		return
-	if placement.is_raft():
-		_draw_raft()
-	else:
+	if not placement.is_raft():
 		_draw_tower()
 
 
@@ -70,18 +65,5 @@ func _draw_tower() -> void:
 			_draw_mark(cell, "cell_mark")
 	if not placement.has_cell():
 		return
-	var pos: Vector2 = SimGrid.center(placement.cell)
-	_draw_range(pos, _reach(placement.tower_type, 1), Palette.SNOW)
+	_draw_range(SimGrid.center(placement.cell), _reach(placement.tower_type, 1), Palette.SNOW)
 	_draw_mark(placement.cell, "cell_ok" if placement.can_confirm() else "cell_no")
-	ActorsView.draw_tower(self, placement.tower_type, 1, layout.to_canvas(pos), _clock, INF, false, 0)
-
-
-func _draw_raft() -> void:
-	if not placement.has_cell():
-		return
-	var sheet: SpriteSheet = SpriteSheet.find("tiles/raft")
-	var tint := Color(1.0, 1.0, 1.0, 1.0 if placement.can_confirm() else 0.6)
-	for cell: Vector2i in placement.cells:
-		TerrainView.draw_raft_cell(self, layout, sheet, cell, func(other: Vector2i) -> bool: return placement.cells.has(other), tint)
-		var problem: String = "cell_no" if placement.blocked.has(cell) else "cell_mark"
-		_draw_mark(cell, "cell_ok" if placement.can_confirm() else problem)

@@ -60,16 +60,65 @@ func test_tower_dragged_from_its_card() -> void:
 	_close()
 
 
-## The finger must not cover the piece: it stays two cells higher.
-func test_piece_stays_above_the_finger() -> void:
-	_open()
+## Moves a finger that is already down.
+func _slide(pos: Vector2) -> void:
 	var touch := InputEventMouseMotion.new()
 	touch.device = InputEvent.DEVICE_ID_EMULATION
 	touch.button_mask = MOUSE_BUTTON_MASK_LEFT
-	touch.position = _cell(ROCK + Vector2i(0, 2))
-	_player.press(_card("towers/lookout"), true)
+	touch.position = pos
 	_screen.push_input(touch, true)
-	equal(_battle.placement.cell, ROCK, "cell")
+	_battle.advance(ScreenPlayer.FRAME)
+
+
+## D-032: the piece is always in sight, one cell above the finger, wherever it goes.
+func test_piece_follows_the_finger_everywhere() -> void:
+	_open()
+	_battle.simulation.state.rafts.assign(["single", "duo", "square"])
+	_battle.advance(0.0)
+	var panel: Rect2 = _battle.layout.panel
+	# Panel, shore, rock, open water, between two cells, cliff, above the field.
+	var places: Array[Vector2] = [
+		panel.position + Vector2(100, 50), panel.position + Vector2(200, 20), panel.position - Vector2(-90, 10), _cell(ROCK), _cell(Vector2i(4, 6)),
+		_cell(Vector2i(4, 6)) + Vector2(7, 11), _cell(Vector2i(0, 4)), Vector2(3, 3), panel.position + Vector2(20, 90),
+	]
+	for card: String in ["towers/lookout", "raft_duo", "raft_square"]:
+		_player.press(_card(card), true)
+		for place: Vector2 in places:
+			_slide(place)
+			check(_battle.dragged.piece != null and _battle.dragged.is_visible_in_tree(), "%s in sight at %s" % [card, place])
+			var above: float = BattleLayout.CELL * (1.5 if card == "raft_square" else 1.0)
+			check(_battle.dragged.point.distance_to(place - Vector2(0, above)) < 0.01, "%s at %s, finger at %s" % [card, _battle.dragged.point, place])
+		check(ScreenPlayer._find_button(_battle, card).get_children().any(func(child: Node) -> bool: return child is Icon and not child.visible), "empty card")
+		_player.press(places[-1], false)
+		_play(0.3)
+		check(_battle.dragged.piece == null, "back on its card")
+	equal(_battle.simulation.state.gold, 15, "nothing spent")
+	_close()
+
+
+func test_light_shows_where_the_piece_falls() -> void:
+	_open()
+	var finger := Vector2(0, BattleLayout.CELL)
+	_player.press(_card("towers/lookout"), true)
+	_slide(_cell(ROCK) + finger + Vector2(9, 6))
+	equal(_battle.placement.cell, ROCK, "the closest rock")
+	check(_battle.placement.can_confirm(), "green")
+	_slide(_cell(Vector2i(4, 5)) + finger)
+	equal(_battle.placement.cell, Vector2i(4, 5), "far from the rocks, the cell below")
+	check(not _battle.placement.can_confirm(), "red")
+	_player.press(_cell(Vector2i(4, 5)) + finger, false)
+	equal(_battle.simulation.state.gold, 15, "a wrong drop costs nothing")
+	check(_battle.simulation.state.towers.is_empty() and _battle.placement == null, "nothing is built")
+	check(_battle.dragged.piece != null, "it flies back")
+	_play(0.3)
+	check(_battle.dragged.piece == null and ScreenPlayer._find_button(_battle, "towers/lookout").get_child(0).visible, "to its card")
+	_player.press(_card("towers/lookout"), true)
+	_slide(_cell(ROCK) + finger + Vector2(9, 6))
+	_player.press(_cell(ROCK) + finger, false)
+	equal(_battle.simulation.state.towers.size(), 1, "built")
+	equal(_battle.dragged.falling_cell(), ROCK, "it falls into its cell")
+	_play(0.2)
+	check(_battle.dragged.piece == null, "and stays there")
 	_close()
 
 
@@ -166,10 +215,10 @@ func test_raft_turned_and_dragged() -> void:
 	_battle.advance(0.0)
 	_tap_button("raft_duo")
 	equal(_battle.raft_turns, {1: 1} as Dictionary[int, int], "a touch turns it")
-	_player.hold(_card("raft_duo"), _cell(Vector2i(4, 4)))
+	_player.hold(_card("raft_duo"), _cell(Vector2i(5, 4)))
 	check(_battle.placement.can_confirm(), "the raft fits: " + _battle.placement.error)
 	equal(_battle.placement.cells[0].x, _battle.placement.cells[1].x, "upright")
-	_player.press(_cell(Vector2i(4, 4)), false)
+	_player.press(_cell(Vector2i(5, 4)), false)
 	equal(_battle.simulation.state.rafts_bought, 1, "rafts bought")
 	equal(_battle.simulation.state.gold, 13, "gold")
 	equal(_battle.raft_turns.size(), 0, "the next one starts straight")

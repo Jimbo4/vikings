@@ -3,8 +3,9 @@ extends Node
 ## Touches of the player: dragging towers and rafts from the panel to the field,
 ## and choosing a tower already built.
 
-## A finger hides what is under it: the piece stays two cells above. A mouse does not.
-const FINGER_OFFSET := Vector2(0.0, -2.0 * BattleLayout.CELL)
+## A finger hides what is under it: the piece stands on its tip, one cell above. A
+## mouse does not.
+const FINGER_OFFSET := Vector2(0.0, -BattleLayout.CELL)
 const DRAG_START := 5.0
 
 var _battle: Battle
@@ -39,10 +40,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		if _held != null and event.position.distance_to(_press_pos) >= DRAG_START:
+			_hold_at(_held, event)
 			_battle.pick_up(_held)
 			_held = null
 		if _battle.placement != null:
-			_drag(event.position, event.device == InputEvent.DEVICE_ID_EMULATION)
+			_drag(event)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_press_pos = event.position
@@ -56,13 +58,26 @@ func _input(event: InputEvent) -> void:
 		_held = null
 
 
-func _drag(pos: Vector2, by_finger: bool) -> void:
-	var aimed: Vector2 = pos + FINGER_OFFSET if by_finger else pos
+## Where the centre of a piece is from the finger that holds it.
+static func finger_offset(piece: Placement) -> Vector2:
+	return FINGER_OFFSET - Vector2(0.0, piece.drop_height() * BattleLayout.CELL)
+
+
+func _drag(event: InputEventMouse) -> void:
+	var piece: Placement = _battle.placement
+	_hold_at(piece, event)
 	# Going back to the panel is the way to change idea.
-	if _battle.layout.in_field(aimed) and pos.y < _battle.layout.panel.position.y:
-		_battle.placement.aim((aimed - _battle.layout.field) / BattleLayout.CELL)
+	if _battle.layout.in_field(_battle.layout.to_canvas(piece.held_at)) and event.position.y < _battle.layout.panel.position.y:
+		piece.aim(piece.held_at)
 	else:
-		_battle.placement.clear()
+		piece.clear()
+	_battle.dragged.follow(piece)
+
+
+func _hold_at(piece: Placement, event: InputEventMouse) -> void:
+	var by_finger: bool = event.device == InputEvent.DEVICE_ID_EMULATION
+	var centre: Vector2 = event.position + (finger_offset(piece) if by_finger else Vector2.ZERO)
+	piece.held_at = (centre - _battle.layout.field) / BattleLayout.CELL
 
 
 func _press(pos: Vector2) -> void:

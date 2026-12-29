@@ -19,7 +19,9 @@
 - [x] 2) difficoltà nei dati del livello e nella simulazione; `play.gd --difficulty`
 - [x] 3) salvataggio (T-05) e rubini, con i test su file rovinati e premi dati una volta sola
 - [x] 4) scelta del livello, fine livello, pulsanti da 33 px; segnaposto senza la grafica di ART
-- [ ] 4b) D-032: il pezzo trascinato segue sempre il dito, un movimento breve quando cade o torna alla carta
+- [x] 4b) D-032: il pezzo trascinato segue sempre il dito (`src/app/dragged_piece.gd`)
+- [ ] 4c) D-034: nemico visibile finché l'ultimo vichingo atterra, poi impatto, poi raggio; nemici grandi a 2 vichinghi
+- [ ] 4d) D-035: `tower_type_max` 3, `shield_ship.armor` 12, scintilla e suono per i colpi fermati dall'armatura
 - [ ] 5) serie completa, un avvio vero, una prova nel browser; avvisare GM (t6) e QA (t7)
 
 **Prossimo passo:** il primo non spuntato qui sopra.

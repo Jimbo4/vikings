@@ -34,6 +34,16 @@ func add_figure(feet: float) -> void:
 	_figure = Icon.create(self, Vector2(middle(), feet), "towers/" + type, "idle_1")
 
 
+## Where the figure stands, on the canvas.
+func feet() -> Vector2:
+	return _figure.global_position
+
+
+## While the tower is in the hand of the player.
+func show_figure(is_there: bool) -> void:
+	_figure.visible = is_there
+
+
 ## Shadow of the figure with a lock on it.
 func lock() -> void:
 	_figure.symbol = "ui/locked_" + type

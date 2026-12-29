@@ -1,16 +1,21 @@
 class_name Placement
 extends RefCounted
-## A tower or a raft being dragged. It snaps to the closest valid cell, shows the
-## result and becomes a command only when it is dropped.
+## A tower or a raft being dragged. The piece itself is wherever the finger holds it;
+## `cell` is only where it would fall: the closest valid cell, or the one below it when
+## none is near. It becomes a command only when it is dropped.
 
-const SNAP_DISTANCE := 1.6
+const SNAP_DISTANCE := 1.0
 
 var simulation: Simulation
 ## One of the two is set.
 var tower_type: String = ""
 var raft: int = -1
 var rotation: int = 0
+## Cells of the raft from its origin.
+var shape: Array[Vector2i] = []
 
+## Centre of the piece in cells, also outside the field.
+var held_at := Vector2.ZERO
 ## Cell of the tower or origin of the raft; NO_CELL while it is over nothing.
 var cell := SimGrid.NO_CELL
 var error: String = ""
@@ -31,7 +36,24 @@ static func for_raft(new_simulation: Simulation, index: int, turns: int = 0) -> 
 	placement.simulation = new_simulation
 	placement.raft = index
 	placement.rotation = turns
+	placement.shape = SimCommands.raft_cells(new_simulation.state, index, Vector2i.ZERO, turns)
 	return placement
+
+
+## Centre of the raft from its origin, in cells.
+func middle() -> Vector2:
+	var sum := Vector2.ZERO
+	for offset: Vector2i in shape:
+		sum += SimGrid.center(offset)
+	return sum / maxf(shape.size(), 1.0)
+
+
+## Height of the piece below its centre, in cells, without its last row.
+func drop_height() -> float:
+	var lowest: float = 0.0
+	for offset: Vector2i in shape:
+		lowest = maxf(lowest, SimGrid.center(offset).y - middle().y)
+	return lowest
 
 
 func is_raft() -> bool:
@@ -108,6 +130,8 @@ func _aim_tower(pos: Vector2) -> void:
 			best = candidate
 			best_distance = distance
 	clear()
+	if best == SimGrid.NO_CELL and simulation.state.grid.inside(Vector2i(pos.floor())):
+		best = Vector2i(pos.floor())
 	if best != SimGrid.NO_CELL:
 		cell = best
 		cells = [best]
@@ -116,11 +140,7 @@ func _aim_tower(pos: Vector2) -> void:
 
 ## Tries the pointed position first, then the closest ones around it.
 func _aim_raft(pos: Vector2) -> void:
-	var shape: Array[Vector2i] = SimCommands.raft_cells(simulation.state, raft, Vector2i.ZERO, rotation)
-	var middle := Vector2.ZERO
-	for offset: Vector2i in shape:
-		middle += SimGrid.center(offset) / shape.size()
-	var wanted: Vector2 = pos - middle
+	var wanted: Vector2 = pos - middle()
 	var candidates: Array[Vector2i] = []
 	for y: int in range(-1, 2):
 		for x: int in range(-1, 2):

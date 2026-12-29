@@ -68,14 +68,14 @@ func setup(battle: Battle) -> void:
 func refresh() -> void:
 	var simulation: Simulation = _battle.simulation
 	var s: SimState = simulation.state
-	var dragged: Placement = _battle.placement
 	_undo.visible = simulation.check({"type": "undo"}) == ""
 	for i: int in _rafts.size():
 		var cost: int = simulation.raft_cost(i)
 		_rafts[i].get_child(0).symbol = "raft_" + s.rafts[i]
 		_rafts[i].get_child(1).text = str(cost)
 		_rafts[i].get_child(0).rotation_degrees = 90.0 * _battle.raft_turns.get(i, 0)
-		UiKit.dim(_rafts[i], s.has_enemies() or s.gold < cost or (dragged != null and dragged.raft == i))
+		UiKit.dim(_rafts[i], s.has_enemies() or s.gold < cost)
+		_rafts[i].get_child(0).visible = not _battle.dragged.is_from_card("", i)
 	for i: int in _towers.size():
 		var type: String = _towers[i].type
 		var cost: int = simulation.build_cost(type)
@@ -88,8 +88,19 @@ func refresh() -> void:
 		if _shown[i] != shown:
 			_shown[i] = shown
 			_towers[i].show_price(_prices[i], PRICE_Y, cost, s.inscriptions[type], owned)
-		UiKit.dim(_towers[i], count >= limit or s.gold < cost or (dragged != null and dragged.tower_type == type))
+		UiKit.dim(_towers[i], count >= limit or s.gold < cost)
+		_towers[i].show_figure(not _battle.dragged.is_from_card(type, -1))
 	_refresh_wave(s)
+
+
+## Where the card of a piece is, for the piece that goes back to it.
+func place_of(piece: Placement) -> Vector2:
+	if piece.is_raft():
+		return _rafts[piece.raft].get_child(0).global_position
+	for column: TowerColumn in _towers:
+		if column.type == piece.tower_type:
+			return column.feet() - ActorsView.TOWER_DROP
+	return position
 
 
 ## Called when a guardian leaves its tower.
