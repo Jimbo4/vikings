@@ -28,7 +28,7 @@
 **Prossimo passo:** aspettare GM. Le prove sono in pausa (D-037): il passo 6 riparte solo con un nuovo via.
 
 **Da provare quando le prove ripartono:**
-- Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`): nell'ultima corsa 20 controlli su 21; fallito "new match from the map" (dopo la vittoria, tocco su Medio). Il test con tocchi simulati dello stesso percorso passa; causa non trovata, forse un tocco perso.
+- Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`): nell'ultima corsa 23 controlli su 24; fallito "new match from the map" (dopo la vittoria, tocco su Medio). Il test con tocchi simulati dello stesso percorso passa; causa non trovata, forse un tocco perso.
 - Browser a 390x844: mai provato con il gruppo B.
 - Mai visti a schermo: lastre incrinate e cambio del ghiaccio, Braciere che scioglie, cura dello sciamano, esplosione della nave incendiaria, runa cambiata con Ripensamento, zattera tolta, sedi larghe (tablet) per albero e mano. Suoni nuovi mai ascoltati.
 - Bilanciamento di nodi, Quercia, Corno, Laguz e livello 2: valori miei, da misurare da QA. Durata delle partite vinte con il bot di esempio a medio (40 semi, velocità normale): 8,8 minuti il livello 1, 9,5 il livello 2; G-27 ne chiede 4-6.
