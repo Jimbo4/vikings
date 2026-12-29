@@ -22,15 +22,18 @@
 - [x] 4b) D-032: il pezzo trascinato segue sempre il dito (`src/app/dragged_piece.gd`)
 - [x] 4c) D-034: nemico visibile finché l'ultimo vichingo atterra, poi impatto, poi raggio; nemici grandi a 2 vichinghi
 - [x] 4d) D-035: `tower_type_max` 3, `shield_ship.armor` 12, scintilla e suono per i colpi fermati dall'armatura
-- [ ] 5) serie completa, un avvio vero, una prova nel browser; avvisare GM (t6) e QA (t7)
+- [x] 5) serie completa, un avvio vero, una prova nel browser; avvisati GM (t6) e QA (t7)
 
-**Prossimo passo:** il primo non spuntato qui sopra.
+**Prossimo passo:** aspettare l'esito di GM e QA sul gruppo A. La pubblicazione la lancia GM.
 
 **Da sapere:**
+- Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.
+- A riva la simulazione toglie subito nemico e vichinghi; `src/view/arrivals.gd` li mostra ancora. Notizie che rovinerebbero il salto passano da `VikingVoices.holds_back`.
+- Da riordinare a fine M2: `src/app/battle.gd` supera le 400 righe.
 - La griglia legge le misure dalla mappa (`grid.width`, `grid.height`); in memoria le righe sono lunghe 16.
 - Torri di partenza e Guardiani sono dati del livello (`towers`, `guardian`). Si può incidere una runa su una torre ancora bloccata.
 - I test usano il livello fisso `TEST_LEVEL`: i valori veri si cambiano liberamente.
-- `tests/qa/real_launch.gd` va lanciato con `--max-fps 60`.
+- `tests/qa/real_launch.gd` (di QA) va lanciato con `--max-fps 60`; dal gruppo A va adattato: `SaveGame.file` prima di aprire la scena, tocco su `level_easy` nella mappa, `FieldTouches.finger_offset(piece)` per le zattere, `ui.next` o `ui.map` alla fine, `is_visible_in_tree()` in `_open_window`.
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
 - Il conto alla rovescia tra le ondate si ferma mentre si posa una zattera, come durante la scelta delle rune.
 - La pesca delle zattere ha un generatore casuale proprio: dipende dal seme e dagli acquisti, non dai combattimenti.
