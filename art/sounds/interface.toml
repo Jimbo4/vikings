@@ -213,3 +213,46 @@ wave = "noise"
 high = 3500
 decay = 0.02
 volume = 0.25
+
+[node_bought]
+about = "A node of Yggdrasil lights up: leaves open, a warm rising chord"
+kind = "event"
+level = -19
+[[node_bought.layer]]
+wave = "noise"
+low = [1400, 3200]
+high = 600
+attack = 0.06
+decay = 0.16
+volume = 0.6
+[[node_bought.layer]]
+wave = "sine"
+notes = ["G4", "B4", "D5", "G5"]
+at = 0.08
+step = 0.08
+fm = [2.0, 0.5]
+decay = 0.3
+[[node_bought.layer]]
+wave = "triangle"
+notes = ["G5"]
+at = 0.32
+attack = 0.02
+decay = 0.5
+volume = 0.35
+
+[tree_reset]
+about = "All the rubies come back: the leaves fall, soft and quick"
+kind = "event"
+level = -21
+[[tree_reset.layer]]
+wave = "noise"
+low = [3000, 1200]
+high = 500
+attack = 0.05
+decay = 0.4
+[[tree_reset.layer]]
+wave = "sine"
+notes = ["D5", "B4", "G4", "D4"]
+step = 0.09
+decay = 0.16
+volume = 0.6

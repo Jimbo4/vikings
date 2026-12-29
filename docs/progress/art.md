@@ -14,10 +14,11 @@
 
 **In corso:** M2, gruppo B, compiti ART di `docs/m2.md`.
 1. [x] Torri `sacred_oak` e `war_horn` in 3 gradi, colpi `leaf` e onda `effects/horn_wave`, suoni. Scena: `new_towers`.
-2. [x] Schermate finte `yggdrasil` e `hand` (più le `_compact`) mandate a GM: aspettare il via. Bozze in `art/sprites/tree`, categoria `tree` in `hold`.
+2. [x] Schermate finte `yggdrasil` e `hand` (più le `_compact`) approvate da GM.
 3. [x] Runa Laguz in tre misure, `layer_laguz`, bindrune Marea di Thor (Thurisaz + Laguz): in `hold` finché QA non approva i simboli (chiesto). Anche `effects/surge` e suono `push`. Scena: `laguz`.
 4. [x] Tappa del Mare di ghiaccio a colori: `stops/fjord_02` è già esportata.
-5. [ ] Dopo il via di GM: elementi di Yggdrasil e della mano, avvisare DEV.
+5. [x] Elementi di Yggdrasil e della mano esportati (`tree/*`, suoni `node_bought` e `tree_reset`), DEV avvisato. `tree/node_laguz` è in `hold` con Laguz.
+6. [ ] Abitanti, uno per ramo completato: aquila (Asgard), cervo (Midgard), drago (Niflheim), in `tree/`.
 
 **Prossimo passo:** il primo punto senza segno di spunta.
 

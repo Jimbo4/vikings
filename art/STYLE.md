@@ -107,6 +107,9 @@ Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune
 - **Fine livello** (`end_win`, `end_loss`): fascia con titolo `saga` a scala 2, la riva resta visibile con i vichinghi salvi in `cheer`. I `ui/ruby_large` arrivano uno alla volta (`shine`) accanto al loro motivo.
 - **Annulla:** `ui/undo` tra zattere e pulsante d'oro, visibile solo quando c'è qualcosa da annullare.
 - **Scelta della runa:** `runes_large` e, sotto le torri, `runes` con `ui/slot`. Il nome di una fusione compare solo se già scoperta, altrimenti "???".
+- **Yggdrasil** (`yggdrasil`, `yggdrasil_compact`): `tree/yggdrasil` è un quadro fisso 270x352, i centri dei nodi sono in `sprites/tree/yggdrasil.toml` (`params.nodes`). Sopra si continua con `U`, sotto con `L`. Un nodo, dal fondo: `leaves_<regno>` se comprato (`grow` all'acquisto), `chosen` se scelto, `node` (`idle`, `owned`, `closed`), `node_<id>`, `ui/lock` in basso a destra (+10, +8) se chiuso. Prezzo 18 px sotto il centro, 24 se ci sono le foglie; spento se mancano rubini. Due puntini in alto per i nodi a 2 gradi.
+- **Ratatoskr:** `tree/ratatoskr`, `talk` mentre appare il testo. Effetto in `6`, battuta in `q`.
+- **Mano** (`hand`, `hand_compact`): le torri scelte stanno sulle zattere sotto `ui/enemy_<guardiano>` e l'ondata, le altre a riva. Si trascinano come in partita.
 - **Caratteri:** `fonts/saga` per titoli e numeri (solo maiuscole: passare il testo in maiuscolo), `fonts/skald` per le frasi. Sempre a dimensione 12 o multipli interi. `_outline` ha già il contorno `ink`; la versione liscia serve sul bianco del fumetto.
 - **Fumetto:** `ui/plane` senza tinta, `ui/tail` sotto, testo `skald` color `K`.
 - Aree da toccare di almeno 31x31 px (base 270 px) anche quando il simbolo è più piccolo.

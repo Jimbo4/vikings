@@ -1,4 +1,4 @@
-# Who owns more than five towers chooses the four that the guardians carry; the others wait on the shore. One has been touched: the four it can replace are marked.
+# Who owns more than five towers chooses the four that the guardians carry; the others wait on the shore. One is being dragged: the rafts are marked, the nearest is lit.
 fjord = [
   "XX.......XX",
   "X.........X",
@@ -29,7 +29,7 @@ panel = [0, 470]
 sprite = "cell_mark"
 cell = [3, 6]
 [[ground]]
-sprite = "cell_mark"
+sprite = "cell_ok"
 cell = [5, 6]
 [[ground]]
 sprite = "cell_mark"
@@ -37,9 +37,6 @@ cell = [7, 6]
 [[ground]]
 sprite = "cell_mark"
 cell = [9, 6]
-[[ground]]
-sprite = "cell_ok"
-cell = [7, 12]
 [[object]]
 sprite = "towers/lookout"
 animation = "idle_1"
@@ -71,11 +68,6 @@ animation = "idle_1"
 cell = [3, 12]
 offset = [0, 5]
 [[object]]
-sprite = "towers/war_horn"
-animation = "idle_1"
-cell = [7, 12]
-offset = [0, 5]
-[[object]]
 sprite = "viking_09"
 animation = "idle"
 frame = 0
@@ -95,7 +87,7 @@ sprite = "back"
 at = [14, 9]
 [[ui]]
 anchor = "hud"
-text = "CHI PORTANO I GUARDIANI?"
+text = "COSA PORTANO I GUARDIANI?"
 at = [139, 6]
 align = "centre"
 [[ui]]
@@ -139,6 +131,13 @@ at = [225, 165]
 text = "8"
 at = [235, 162]
 [[ui]]
+sprite = "towers/war_horn"
+animation = "idle_1"
+at = [152, 240]
+[[ui]]
+touch = true
+at = [152, 256]
+[[ui]]
 anchor = "panel"
 plane = "k"
 rect = [0, 0, 270, 160]
@@ -154,7 +153,7 @@ width = 250
 at = [12, 23]
 [[ui]]
 anchor = "panel"
-text = "Tocca la torre da lasciare a riva al suo posto."
+text = "Trascinala sulla zattera che preferisci."
 font = "skald"
 colour = "q"
 width = 250

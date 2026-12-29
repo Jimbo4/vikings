@@ -56,13 +56,18 @@ def yggdrasil(nodes: dict[str, list[list[int]]], size: list[int], sky: int, grou
 
 
 def foliage(size: list[int], puffs: list[list[float]], light: str, dark: str):
-    """Leaves behind a node that has been bought."""
+    """Leaves behind a node that has been bought; `grow` plays once at that moment."""
     w, h = size
-    def on(x, y):
-        return any(math.hypot(x - a, y - b) < r for a, b, r in puffs)
-    c = Canvas(w, h)
-    for y in range(h):
-        for x in range(w):
-            if on(x + .5, y + .5):
-                c.set(x, y, light if on(x + 3.5, y + 4.5) else dark)
-    return [c.cleaned().outlined()], {"idle": {"from": 0, "count": 1, "fps": 0, "loop": False}}
+
+    def leaves(k: float) -> Canvas:
+        def on(x, y):
+            return any(math.hypot(x - w / 2 - (a - w / 2) * k, y - h / 2 - (b - h / 2) * k) < r * k for a, b, r in puffs)
+        c = Canvas(w, h)
+        for y in range(h):
+            for x in range(w):
+                if on(x + .5, y + .5):
+                    c.set(x, y, light if on(x + 3.5, y + 4.5) else dark)
+        return c.cleaned().outlined()
+
+    return [leaves(k) for k in (1, .55, .8, 1.08, 1)], {
+        "idle": {"from": 0, "count": 1, "fps": 0, "loop": False}, "grow": {"from": 1, "count": 4, "fps": 12, "loop": False}}

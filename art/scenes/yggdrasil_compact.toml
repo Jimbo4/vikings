@@ -28,7 +28,7 @@ sprite = "tree/node"
 animation = "idle"
 at = [135, 48]
 [[ui]]
-sprite = "tree/node_odin_eye"
+sprite = "tree/node_odins_eye"
 at = [135, 48]
 [[ui]]
 text = "4"
@@ -46,14 +46,14 @@ sprite = "tree/node"
 animation = "owned"
 at = [192, 58]
 [[ui]]
-sprite = "tree/node_second_thought"
+sprite = "tree/node_second_thoughts"
 at = [192, 58]
 [[ui]]
 sprite = "tree/node"
 animation = "idle"
 at = [44, 112]
 [[ui]]
-sprite = "tree/node_heirloom"
+sprite = "tree/node_heritage"
 at = [44, 112]
 [[ui]]
 text = "4"
@@ -161,7 +161,7 @@ sprite = "tree/node"
 animation = "idle"
 at = [96, 232]
 [[ui]]
-sprite = "tree/node_axe_master"
+sprite = "tree/node_master_axeman"
 at = [96, 232]
 [[ui]]
 text = "2"
@@ -183,12 +183,12 @@ sprite = "tree/node_aim"
 at = [174, 232]
 [[ui]]
 text = "2"
-at = [171, 250]
+at = [171, 256]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [179, 254]
+at = [179, 260]
 [[ui]]
 plane = "y"
 rect = [167, 213, 6, 6]
@@ -200,7 +200,7 @@ sprite = "tree/node"
 animation = "idle"
 at = [226, 226]
 [[ui]]
-sprite = "tree/node_large_clan"
+sprite = "tree/node_big_clan"
 at = [226, 226]
 [[ui]]
 text = "4"
@@ -218,16 +218,16 @@ sprite = "tree/node"
 animation = "owned"
 at = [30, 306]
 [[ui]]
-sprite = "tree/node_treasure"
+sprite = "tree/node_nest_egg"
 at = [30, 306]
 [[ui]]
 text = "2"
-at = [27, 324]
+at = [27, 330]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [35, 328]
+at = [35, 334]
 [[ui]]
 plane = "y"
 rect = [23, 287, 6, 6]
@@ -239,7 +239,7 @@ sprite = "tree/node"
 animation = "idle"
 at = [82, 322]
 [[ui]]
-sprite = "tree/node_carpenter_eye"
+sprite = "tree/node_carpenters_eye"
 at = [82, 322]
 [[ui]]
 text = "3"
@@ -254,7 +254,7 @@ sprite = "tree/node"
 animation = "idle"
 at = [135, 326]
 [[ui]]
-sprite = "tree/node_njord_beard"
+sprite = "tree/node_njords_beard"
 at = [135, 326]
 [[ui]]
 text = "2"

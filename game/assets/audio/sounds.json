@@ -231,6 +231,20 @@
     "gap": 0.08,
     "voices": 3
   },
+  "node_bought": {
+    "files": [
+      "node_bought.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "tree_reset": {
+    "files": [
+      "tree_reset.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
   "fire_lookout": {
     "files": [
       "fire_lookout_1.wav",
