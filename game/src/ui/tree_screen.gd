@@ -8,9 +8,9 @@ signal closed
 ## Centres of the nodes in the picture, from art/sprites/tree/yggdrasil.toml.
 const PLACES: Dictionary[String, Vector2] = {
 	"laguz": Vector2(78, 36), "odins_eye": Vector2(135, 26), "second_thoughts": Vector2(192, 36),
-	"heritage": Vector2(44, 90), "raidho": Vector2(135, 86), "uruz": Vector2(226, 90),
-	"stone_idol": Vector2(27, 150), "sacred_oak": Vector2(81, 142), "harpoon": Vector2(135, 148),
-	"war_horn": Vector2(189, 142), "storm_totem": Vector2(243, 150), "foundations": Vector2(44, 204),
+	"heritage": Vector2(44, 90), "wandering_rune": Vector2(135, 86), "rich_prey": Vector2(226, 90),
+	"heavy_gaze": Vector2(27, 150), "sacred_oak": Vector2(81, 142), "harpoon": Vector2(135, 148),
+	"war_horn": Vector2(189, 142), "extra_spark": Vector2(243, 150), "foundations": Vector2(44, 204),
 	"master_axeman": Vector2(96, 210), "aim": Vector2(174, 210), "big_clan": Vector2(226, 204),
 	"nest_egg": Vector2(30, 284), "carpenters_eye": Vector2(82, 300), "njords_beard": Vector2(135, 304),
 	"last_farewell": Vector2(188, 300), "restless_waters": Vector2(240, 284),

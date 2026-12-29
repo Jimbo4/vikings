@@ -50,7 +50,7 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			return "ice_form"
 		"raft_removed":
 			return "tower_sold"
-		"rune_found":
+		"rune_found", "rune_taken":
 			return "rune_chosen"
 		"rune_rerolled":
 			return "ui_rotate"

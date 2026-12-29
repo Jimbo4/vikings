@@ -5,6 +5,8 @@ extends RefCounted
 ## that cannot be trusted is set aside and the game starts from zero.
 
 const VERSION := 1
+## Raised when the nodes of the tree change: all the rubies spent come back once.
+const TREE_SEASON := 2
 const MAX_BYTES := 4 * 1024 * 1024
 
 ## Where the player's file is. Empty for tests and tools, which leave no trace.
@@ -34,6 +36,9 @@ static func open(path: String = file) -> SaveGame:
 	save.progress = Progress.from_data(data.get("progress"))
 	save.settings = Settings.from_data(data.get("settings"))
 	save.tree = WorldTree.new(save.progress, Loadout.from_data(data.get("tree")))
+	# The value can be of any type: the file is not trusted.
+	if not is_same(data.get("tree_season"), float(TREE_SEASON)):
+		save.tree.reset()
 	if data.get("match") is Dictionary:
 		save.match_data = data["match"]
 	return save
@@ -72,7 +77,7 @@ func open_match(content: Content) -> Simulation:
 func write() -> void:
 	if _path == "":
 		return
-	var text: String = JSON.stringify({"progress": progress.to_data(), "settings": settings.values, "tree": tree.loadout.to_data(), "match": match_data})
+	var text: String = JSON.stringify({"progress": progress.to_data(), "settings": settings.values, "tree": tree.loadout.to_data(), "tree_season": TREE_SEASON, "match": match_data})
 	var draft: String = _path + ".tmp"
 	var output := FileAccess.open(draft, FileAccess.WRITE)
 	if output == null:

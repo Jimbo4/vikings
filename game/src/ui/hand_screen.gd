@@ -8,7 +8,7 @@ signal started
 signal closed
 
 const COLUMNS := 11
-## Columns of the rafts; the first is a rock with the tower of the start.
+## Columns of the rafts; the towers of the start stand on rocks before the second.
 const PLACES: Array[int] = [1, 3, 5, 7, 9]
 ## Rows of water below the rafts.
 const ROWS_BELOW := 4
@@ -73,7 +73,7 @@ func arrange(layout: BattleLayout) -> void:
 	_row = rows - ROWS_BELOW
 	var map: Array[String] = []
 	for y: int in rows:
-		map.append("XX.......XX" if y == 0 else ("X.........X" if y == 1 else ("." + "R" + ".........") if y == _row else "..........."))
+		map.append("XX.......XX" if y == 0 else ("X.........X" if y == 1 else "R".repeat(_first.size()).lpad(2, ".").rpad(COLUMNS, ".") if y == _row else "..........."))
 	_layout = BattleLayout.new(layout.size, Vector2i(COLUMNS, rows))
 	_layout.field = Vector2(layout.left + 3.0, layout.hud_top + Hud.HEIGHT)
 	_layout.hud_top = layout.hud_top
@@ -102,7 +102,9 @@ static func _panel_top(layout: BattleLayout) -> float:
 
 
 func _cell(place: int) -> Vector2i:
-	return Vector2i(PLACES[place], _row)
+	if place < _first.size():
+		return Vector2i(2 - _first.size() + place, _row)
+	return Vector2i(PLACES[place - _first.size() + 1], _row)
 
 
 ## Where a tower stands when nobody holds it.
@@ -130,9 +132,8 @@ func _build() -> void:
 	UiKit.clear(self)
 	add_child(_sea)
 	add_child(_pieces)
-	for i: int in _first.size():
-		var at: Vector2 = _layout.to_canvas(SimGrid.center(_cell(i)))
-		UiKit.title(self, at + Vector2(0, -50), tr("ui.at_once"), UiKit.CENTER)
+	var first: Vector2 = _layout.to_canvas((SimGrid.center(_cell(0)) + SimGrid.center(_cell(_first.size() - 1))) / 2.0)
+	UiKit.title(self, first + Vector2(0, -50), tr("ui.at_once"), UiKit.CENTER)
 	for i: int in _guardians.size():
 		var at: Vector2 = _layout.to_canvas(SimGrid.center(_cell(i + _first.size())))
 		Icon.create(self, at + Vector2(0, -68), "enemy_" + _guardians[i]["enemy"])

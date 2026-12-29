@@ -3,7 +3,10 @@ extends RefCounted
 ## Drawings and sounds of other towers, used by the new ones until ART delivers theirs:
 ## as soon as the real file exists it is the one that counts.
 
-const SPRITES: Dictionary = {"spearman": "lookout", "archer": "lookout", "stone_idol": "menhir", "storm_totem": "sacred_oak"}
+const SPRITES: Dictionary = {
+	"spearman": "lookout", "archer": "lookout", "stone_idol": "menhir", "storm_totem": "sacred_oak",
+	"heavy_gaze": "stone_idol", "extra_spark": "storm_totem", "wandering_rune": "raidho", "rich_prey": "uruz",
+}
 const SOUNDS: Dictionary = {
 	"fire_spearman": "fire_lookout", "fire_archer": "fire_lookout", "fire_stone_idol": "fire_lookout", "fire_storm_totem": "fire_lookout",
 	"hit_spearman": "hit_lookout", "hit_archer": "hit_lookout", "hit_stone_idol": "hit_lookout", "hit_storm_totem": "hit_lookout",

@@ -166,3 +166,52 @@ func test_guardians_bring_the_chosen_hand() -> void:
 	equal(content_with().level("fjord_01", Difficulty.MEDIUM)["waves"][1]["guardian"]["unlocks"], "catapult", "the data stay as they are")
 	for wrong: Array in [["eagle_peak"], ["eagle_peak", "eagle_peak", "stone_idol", "catapult"], ["spearman", "storm_totem", "stone_idol", "catapult"], ["ghost", "storm_totem", "stone_idol", "catapult"]]:
 		equal(_simulation({"hand": wrong}, "fjord_01").guardian_of("catapult")["wave"], 2, "wrong hand %s" % [wrong])
+
+
+func test_rubies_come_back_when_the_nodes_change() -> void:
+	DirAccess.remove_absolute(FILE)
+	var content: Content = content_with()
+	var save: SaveGame = SaveGame.open(FILE)
+	save.progress.rubies = 10
+	save.tree.buy(content, "aim")
+	save.write()
+	var text: String = JSON.parse_string(FileAccess.get_file_as_string(FILE))["data"].replace('"tree_season":2', '"tree_season":1')
+	var output := FileAccess.open(FILE, FileAccess.WRITE)
+	output.store_string(JSON.stringify({"version": 1, "checksum": text.sha256_text(), "data": text}))
+	output.close()
+	equal(SaveGame.open(FILE).tree.available(content), 10, "all of them")
+	DirAccess.remove_absolute(FILE)
+
+
+func test_idol_totem_and_rich_prey() -> void:
+	var plain: Simulation = _simulation({})
+	var lit: Simulation = _simulation({"nodes": {"heavy_gaze": 1, "extra_spark": 1, "rich_prey": 1}})
+	var values: Array = [plain, lit].map(func(simulation: Simulation) -> Array:
+		var idol: Tower = Laboratory.add_tower(simulation, "stone_idol", Vector2i(3, 3))
+		var totem: Tower = Laboratory.add_tower(simulation, "storm_totem", Vector2i(4, 2))
+		var gold: int = simulation.state.gold
+		var enemy: Enemy = Laboratory.add_enemy(simulation, "skiff", Vector2(4.5, 4.5))
+		enemy.wave = 0
+		enemy.elite = "uruz"
+		SimElites.gone(simulation.state, enemy)
+		return [idol.profile.slow, totem.profile.chain_jumps, simulation.state.gold - gold])
+	check(values[1][0] > values[0][0], "slower: %s" % [values])
+	equal([values[1][1] - values[0][1], values[1][2] - values[0][2]], [1, 2], "a jump and two coins")
+
+
+func test_a_rune_goes_back_between_waves() -> void:
+	var command: Dictionary = {"type": "take_rune", "cell": Vector2i(3, 3), "slot": 0}
+	for data: Dictionary in [{}, {"nodes": {"wandering_rune": 1}}]:
+		var simulation: Simulation = _simulation(data)
+		simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
+		simulation.state.runes.assign(["isa"])
+		simulation.apply({"type": "inscribe", "rune": "isa", "cell": [3, 3]})
+		if data.is_empty():
+			equal(simulation.apply(command), "rune_stays", "without the node")
+			continue
+		equal(simulation.apply(command), "", "taken")
+		equal([simulation.state.runes, simulation.state.towers[0].runes], [["isa"], []], "in the bag")
+		simulation.apply({"type": "inscribe", "rune": "isa", "cell": [3, 3]})
+		equal(simulation.apply(command), "rune_stays", "once")
+		simulation.apply({"type": "start_wave"})
+		equal(simulation.apply(command), "rune_stays", "not during a wave")

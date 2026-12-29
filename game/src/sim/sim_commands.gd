@@ -11,6 +11,7 @@ const FIELDS: Dictionary = {
 	"sell": {"cell": "cell"},
 	"place_raft": {"raft": "int", "cell": "cell", "rotation": "int"},
 	"inscribe": {"rune": "text", "cell": "cell", "slot": "int?"},
+	"take_rune": {"cell": "cell", "slot": "int"},
 	"choose_rune": {"choice": "int"},
 	"start_wave": {},
 	"undo": {},
@@ -24,6 +25,7 @@ const ERRORS: Array[String] = [
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
 	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_floe",
 	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
+	"rune_stays",
 ]
 
 
@@ -77,6 +79,8 @@ static func check(s: SimState, command: Dictionary) -> String:
 			return _check_raft(s, command["raft"], command["cell"], command["rotation"])
 		"inscribe":
 			return SimRunes.check_inscribe(s, command)
+		"take_rune":
+			return SimRunes.check_take(s, command)
 		"choose_rune":
 			if s.offers.is_empty():
 				return "no_offer"
@@ -122,6 +126,8 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.emit("raft_placed", {"raft": command["raft"], "cells": cells, "gold": cost})
 		"inscribe":
 			SimRunes.inscribe(s, command)
+		"take_rune":
+			SimRunes.take(s, command)
 		"choose_rune":
 			var offer: Array = s.offers.pop_front()
 			s.runes.append(offer[command["choice"]])
@@ -237,7 +243,7 @@ static func raft_cells(s: SimState, raft: int, origin: Vector2i, rotation: int) 
 ## Recomputes what each tower shoots.
 static func refresh_profiles(s: SimState) -> void:
 	for tower: Tower in s.towers:
-		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons.reach)
+		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons)
 		SimRunes.discover(s, tower.runes, tower.type)
 	SimIce.refresh(s)
 

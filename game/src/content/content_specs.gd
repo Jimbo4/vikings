@@ -290,6 +290,10 @@ static func _node() -> Dictionary:
 		"offer": amount,
 		"reroll": amount,
 		"start_rune": {},
+		"take_rune": {},
+		"elite_gold": amount,
+		"gaze": {"slow": S.num(0.0, 0.5)},
+		"spark": amount,
 		"raft_hand": amount,
 		"raft_refund": {"share": S.num(0.0, 1.0)},
 		# "share" of the health at the start for each viking, "delay" as long as the leap.

@@ -12,6 +12,11 @@ var elite_gold: int = 0
 ## Multiplies the range of the towers.
 var reach: float = 1.0
 var clan := false
+## More slowdown from the stare of the idols, more jumps of the bolts of the totems.
+var gaze: float = 0.0
+var sparks: int = 0
+## Between two waves one rune can go back from a tower into the bag.
+var take_rune := false
 ## Runes on offer beyond two, and how many times the offer can be changed.
 var offer_extra: int = 0
 var rerolls: int = 0
@@ -50,6 +55,14 @@ func _add(content: Content, loadout: Loadout, node: Dictionary, grade: int) -> v
 			offer_extra += node["amount"]
 		"reroll":
 			rerolls += node["amount"]
+		"take_rune":
+			take_rune = true
+		"elite_gold":
+			elite_gold += node["amount"]
+		"gaze":
+			gaze += node["slow"]
+		"spark":
+			sparks += node["amount"]
 		"start_rune":
 			first_rune = loadout.rune_choice(content)
 		"raft_hand":

@@ -135,6 +135,7 @@ error.nothing_to_undo,There is nothing to undo.,Non c'è niente da annullare.
 error.no_reroll,The rune cannot be changed any more.,Non puoi più cambiare la runa.
 error.no_raft,There is no raft here.,Qui non c'è nessuna zattera.
 error.raft_fixed,Rafts cannot be removed without Njörðr's Beard.,Senza la Barba di Njörðr le zattere non si tolgono.
+error.rune_stays,The runes stay where they are for now.,Per ora le rune restano dove sono.
 error.raft_in_use,There is a tower on this raft. Sell it first.,Su questa zattera c'è una torre. Prima vendila.
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
@@ -158,6 +159,8 @@ ui.defeat_text,"The shore is empty. They are having a great time, the fjord is n
 ui.play,Play,Gioca
 ui.replace,Which one goes?,Quale togli?
 ui.replace_note,The rune you replace is lost.,La runa sostituita va persa.
+ui.take_rune,Back into the bag,Torna nella sacca
+ui.take_rune_note,Once between two waves.,Una volta tra due ondate.
 ui.victory,Victory!,Vittoria!
 ui.defeat,Fjord fallen,Fiordo caduto
 ui.again,Try again,Riprova

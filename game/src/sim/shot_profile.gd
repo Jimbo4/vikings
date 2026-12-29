@@ -66,7 +66,7 @@ var bindrunes: Array[String] = []
 var specials: Dictionary = {}
 
 
-static func build(content: Content, type: String, grade: int, rune_list: Array[String], reach: float = 1.0) -> ShotProfile:
+static func build(content: Content, type: String, grade: int, rune_list: Array[String], boons: Boons = Boons.new()) -> ShotProfile:
 	var tower_data: Dictionary = content.towers[type]
 	var attack: Dictionary = tower_data["attack"]
 	var stats: Dictionary = tower_data["grades"][grade - 1]
@@ -84,7 +84,7 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 		profile.speed = INSTANT
 	profile.flight_ticks = SimState.ticks(attack["flight_time"])
 	profile.damage = stats["damage"]
-	profile.attack_range = stats["range"] * reach
+	profile.attack_range = stats["range"] * boons.reach
 	profile.cooldown_ticks = SimState.ticks(stats["cooldown"])
 	profile.area = attack["area"]
 	profile.wave = attack["delivery"] == "wave"
@@ -94,10 +94,10 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	profile.heavy = attack["heavy"]
 	profile.seeks = attack["seeks"]
 	profile.spreads = attack["spreads"]
-	profile.slow = stats["slow"]
+	profile.slow = stats["slow"] + (boons.gaze if profile.gaze else 0.0)
 	profile.slow_ticks = SimState.ticks(attack["slow_duration"])
 	if stats["jumps"] > 0:
-		profile.chain_jumps = stats["jumps"]
+		profile.chain_jumps = stats["jumps"] + boons.sparks
 		profile.chain_factor = attack["jump_factor"]
 		profile.chain_range = attack["jump_range"]
 	if stats["burn_dps"] > 0.0:

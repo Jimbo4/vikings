@@ -13,6 +13,8 @@ var _runes: Array[Icon] = []
 ## Value name -> [icon, value now, value of the next grade].
 var _values: Dictionary[String, Array] = {}
 var _layers: LayerMarks
+## Behind the runes, when one of them can go back into the bag.
+var _take: Button
 var _price: Label
 var _upgrade: Button
 var _cost: Label
@@ -35,6 +37,8 @@ func setup(battle: Battle) -> void:
 		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(part)
 	_name = UiKit.title(_details, Vector2(54, 8))
+	_take = UiKit.button(_details, Rect2(222, 0, 46, UiKit.TOUCH), func() -> void: battle.taking = true, "SoftButton")
+	UiKit.lower_top(_take, 1.0)
 	for i: int in _grades.size():
 		_runes.append(Icon.create(_details, Vector2(231 + i * 13, 11), "slot"))
 	for value: String in VALUES:
@@ -63,12 +67,13 @@ func refresh() -> void:
 		_figure.queue_redraw()
 	for i: int in _grades.size():
 		_grades[i].self_modulate = Palette.SNOW if i < tower.grade else Palette.STONE_DARK
-	_exchange.visible = _battle.replacing != ""
+	_exchange.visible = _battle.replacing != "" or _battle.taking
 	_details.visible = not _exchange.visible
 	if _exchange.visible:
 		_show_exchange(tower)
 		return
 	_layers.layers = simulation.state.content.towers[tower.type]["attack"]["targets"]
+	_take.visible = simulation.check({"type": "take_rune", "cell": tower.cell, "slot": 0}) == ""
 	_name.text = tr("tower.%s.name" % tower.type)
 	for i: int in _runes.size():
 		_runes[i].visible = i < tower.grade
@@ -84,21 +89,26 @@ func refresh() -> void:
 		UiKit.dim(part, _upgrade.disabled)
 
 
-## One button for each rune of the tower: the one touched is lost.
+## One button for each rune of the tower: the one touched is lost, or goes back into
+## the bag.
 func _show_exchange(tower: Tower) -> void:
 	var shown: Array = [tower.id, _battle.replacing, tower.runes.duplicate()]
 	if shown == _exchange_shown:
 		return
 	_exchange_shown = shown
 	UiKit.clear(_exchange)
-	UiKit.title(_exchange, Vector2(54, 8), tr("ui.replace"))
-	UiKit.line(_exchange, Vector2(54, 20), tr("ui.replace_note")).modulate = Palette.STONE_LIGHT
-	Icon.create(_exchange, Vector2(252, 14), "runes/" + _battle.replacing)
+	var taking: bool = _battle.replacing == ""
+	UiKit.title(_exchange, Vector2(54, 8), tr("ui.take_rune" if taking else "ui.replace"))
+	UiKit.line(_exchange, Vector2(54, 20), tr("ui.take_rune_note" if taking else "ui.replace_note")).modulate = Palette.STONE_LIGHT
+	if not taking:
+		Icon.create(_exchange, Vector2(252, 14), "runes/" + _battle.replacing)
 	for i: int in tower.runes.size():
 		var place := Rect2(54 + i * 72, 36, 70, 56)
-		var button: Button = UiKit.button(_exchange, place, _battle.replace_rune.bind(i), "SoftButton")
+		var button: Button = UiKit.button(_exchange, place, (_battle.take_rune if taking else _battle.replace_rune).bind(i), "SoftButton")
 		Icon.create(button, Vector2(35, 21), "runes_large/" + tower.runes[i])
 		UiKit.line(button, Vector2(35, 42), tr("rune.%s.name" % tower.runes[i]), UiKit.CENTER)
+		if taking:
+			continue
 		var command: Dictionary = {"type": "inscribe", "rune": _battle.replacing, "cell": tower.cell, "slot": i}
 		button.disabled = tower.runes[i] == _battle.replacing or _battle.simulation.check(command) != ""
 		UiKit.dim(button, button.disabled)

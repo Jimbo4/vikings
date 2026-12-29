@@ -26,6 +26,8 @@ var selected: Tower
 var selected_raft := SimGrid.NO_CELL
 ## Rune waiting for the player to choose which one of the selected tower it replaces.
 var replacing: String = ""
+## The player is choosing which rune goes back into the bag.
+var taking := false
 ## Quarter turns of the rafts in the hand, by position.
 var raft_turns: Dictionary[int, int] = {}
 var speed: int = 1
@@ -79,6 +81,7 @@ func open_match(new_simulation: Simulation) -> void:
 	dragged.stop()
 	selected = null
 	replacing = ""
+	taking = false
 	selected_raft = SimGrid.NO_CELL
 	raft_turns.clear()
 	paused = false
@@ -259,7 +262,7 @@ func _show_event(event: Dictionary) -> void:
 		"tower_unlocked":
 			_panels.home.celebrate(event["tower_type"])
 			notify(tr("ui.tower_unlocked").format({"tower": tr("tower.%s.name" % event["tower_type"])}))
-		"rune_found":
+		"rune_found", "rune_taken":
 			_panels.flight.launch(event["rune"], layout.to_canvas(event["pos"]), real_clock)
 		"rune_offered":
 			# It may have waited for a jump that ended the match.
@@ -390,6 +393,7 @@ func cancel() -> void:
 	placement = null
 	selected = null
 	replacing = ""
+	taking = false
 	selected_raft = SimGrid.NO_CELL
 	_panels.notice.dismiss()
 
@@ -417,6 +421,12 @@ func upgrade_selected() -> void:
 func replace_rune(slot: int) -> void:
 	play({"type": "inscribe", "rune": replacing, "cell": selected.cell, "slot": slot})
 	replacing = ""
+
+
+## The rune goes back into the bag.
+func take_rune(slot: int) -> void:
+	play({"type": "take_rune", "cell": selected.cell, "slot": slot})
+	taking = false
 
 
 func reroll() -> void:

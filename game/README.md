@@ -132,6 +132,7 @@ Ogni evento ha `type` e `tick`.
 | `dived`, `surfaced` | `enemy` (la testa, per un serpente), `pos` |
 | `dodged`, `crust_hit` | `enemy`, `pos`; la crosta aggiunge `left` |
 | `tower_struck`, `carried` | `from`, `to`, `enemy`: fulmine del Tonante contro una torre, danno in eccesso di Caccia selvaggia |
+| `rune_taken` | `rune`, `tower`, `pos`: runa tornata nella sacca (Runa errante) |
 | `rune_rerolled` | `rune` |
 | `rune_found` | `rune`, `pos`: entra nella sacca |
 | `pushed` | `enemy`, `pos`, `way` (verso), `by_water` (true con Laguz) |

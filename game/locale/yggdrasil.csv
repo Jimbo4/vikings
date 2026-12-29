@@ -5,12 +5,12 @@ node.sacred_oak.line,A tree on a tree. I approve.,Un albero sull'albero. Approvo
 node.war_horn.name,War Horn,Corno di guerra
 node.war_horn.effect,A sound wave hits and pushes back everyone in range.,Un'onda di suono colpisce e respinge tutti nel raggio.
 node.war_horn.line,"It shouts, so you can rest your voice.","Grida lui, così tu puoi riposare la voce."
-node.stone_idol.name,Stone Idol,Idolo di pietra
-node.stone_idol.effect,Its stare slows everyone in range.,Il suo sguardo rallenta chi è nel raggio.
-node.stone_idol.line,I once won a staring contest. Not with him.,Ho vinto una gara di sguardi. Non con lui.
-node.storm_totem.name,Storm Totem,Totem della tempesta
-node.storm_totem.effect,Quick sparks; every fifth is a huge bolt.,Scariche veloci; ogni quinta è un fulmine enorme.
-node.storm_totem.line,My tail has been like this ever since.,La mia coda è così da quel giorno.
+node.heavy_gaze.name,Heavy Gaze,Sguardo pesante
+node.heavy_gaze.effect,The stare of the Stone Idol slows even more.,Lo sguardo dell'Idolo di pietra rallenta ancora di più.
+node.heavy_gaze.line,I once won a staring contest. Not with him.,Ho vinto una gara di sguardi. Non con lui.
+node.extra_spark.name,Extra Spark,Scintilla in più
+node.extra_spark.effect,The shock of the Storm Totem reaches one more enemy.,La scossa del Totem della tempesta raggiunge un nemico in più.
+node.extra_spark.line,My tail has been like this ever since.,La mia coda è così da quel giorno.
 node.harpoon.name,Harpoon,Arpione
 node.harpoon.effect,Pierces in a line and drags enemies back.,Trafigge in linea retta e trascina indietro.
 node.harpoon.line,For those who hate goodbyes.,Per chi non sopporta gli addii.
@@ -27,19 +27,19 @@ node.big_clan.name,Big Clan,Clan numeroso
 node.big_clan.effect,The second copy of every tower costs as much as the first.,La seconda copia di ogni torre costa quanto la prima.
 node.big_clan.line,I have 43 cousins. Ask me about dinner.,Ho 43 cugini. Chiedimi delle cene.
 node.laguz.name,Laguz,Laguz
-node.laguz.effect,The water rune can be offered to you.,Tra le rune offerte può uscire quella dell'acqua.
+node.laguz.effect,Elites can also carry the water rune.,Gli élite possono portare anche la runa dell'acqua.
 node.laguz.line,Wet enemies complain more. Worth it.,I nemici bagnati si lamentano di più. Ne vale la pena.
-node.raidho.name,Raidho,Raidho
-node.raidho.effect,The journey rune can be offered to you: shots chase their target.,Può uscire la runa del viaggio: i colpi inseguono il bersaglio.
-node.raidho.line,I run up and down all day. Nobody made me a rune.,Corro su e giù tutto il giorno. A me nessuna runa.
-node.uruz.name,Uruz,Uruz
-node.uruz.effect,The strength rune can be offered to you: shots go through enemies.,Può uscire la runa della forza: i colpi trapassano i nemici.
-node.uruz.line,"Strength is overrated, says who has none. Me.","La forza è sopravvalutata, dice chi non ne ha. Io."
+node.wandering_rune.name,Wandering Rune,Runa errante
+node.wandering_rune.effect,"Between waves, one rune can go back from a tower into the bag.","Tra un'ondata e l'altra, una runa può tornare da una torre alla sacca."
+node.wandering_rune.line,I run up and down all day. Nobody made me a rune.,Corro su e giù tutto il giorno. A me nessuna runa.
+node.rich_prey.name,Rich Prey,Preda ricca
+node.rich_prey.effect,Every elite leaves 2 more coins.,Ogni élite lascia 2 monete in più.
+node.rich_prey.line,The bigger they are the more pockets they have.,"Più sono grossi, più tasche hanno."
 node.odins_eye.name,Odin's Eye,Occhio di Odino
-node.odins_eye.effect,Choose among three runes instead of two.,Scegli tra tre rune invece di due.
+node.odins_eye.effect,When a rune falls you choose one of two.,Quando cade una runa ne scegli una tra due.
 node.odins_eye.line,He gave an eye for it. You only need rubies.,Lui ci ha rimesso un occhio. A te bastano i rubini.
 node.second_thoughts.name,Second Thoughts,Ripensamento
-node.second_thoughts.effect,Change the offered runes once per level.,Cambia le rune offerte una volta per livello.
+node.second_thoughts.effect,Once per level you change the rune of the next elite.,Una volta per livello cambi la runa del prossimo élite.
 node.second_thoughts.line,"No, wait. Yes. No. Yes, buy it.","No, aspetta. Sì. No. Sì, compralo."
 node.heritage.name,Heritage,Eredità
 node.heritage.effect,Start every level with a rune of your choice.,Inizi ogni livello con una runa a tua scelta.

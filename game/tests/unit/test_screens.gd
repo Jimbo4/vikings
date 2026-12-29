@@ -56,6 +56,9 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	check(_battle._cover is MapScreen, "back to the map")
 	_tap("stops/fjord_02")
 	_tap("level_easy")
+	# There are five towers for its four guardians.
+	check(_battle._cover is HandScreen, "the hand")
+	_tap(tr("ui.set_sail"))
 	equal(_battle.simulation.state.level_id, "fjord_02", "the second level is open too")
 	_finish(0)
 	_tap(tr("ui.map"))

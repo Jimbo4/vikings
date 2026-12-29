@@ -80,6 +80,25 @@ static func inscribe(s: SimState, command: Dictionary) -> void:
 	SimCommands.refresh_profiles(s)
 
 
+## Wandering rune: between two waves one rune goes back into the bag.
+static func check_take(s: SimState, command: Dictionary) -> String:
+	var tower: Tower = s.tower_at.get(command["cell"])
+	if tower == null:
+		return "no_tower"
+	if not s.boons.take_rune or not s.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] or s.rune_taken_at == s.waves_started:
+		return "rune_stays"
+	return "" if command["slot"] >= 0 and command["slot"] < tower.runes.size() else "bad_arguments"
+
+
+static func take(s: SimState, command: Dictionary) -> void:
+	var tower: Tower = s.tower_at[command["cell"]]
+	var rune: String = tower.runes.pop_at(command["slot"])
+	s.runes.append(rune)
+	s.rune_taken_at = s.waves_started
+	s.emit("rune_taken", {"rune": rune, "tower": tower.id, "pos": tower.pos})
+	SimCommands.refresh_profiles(s)
+
+
 static func discover(s: SimState, rune_list: Array[String], type: String) -> void:
 	for id: String in ShotProfile.bindrunes_of(s.content, rune_list):
 		if not s.known_bindrunes.has(id):

@@ -103,6 +103,8 @@ func legal_moves() -> Array[Dictionary]:
 		for rune: String in state.rune_pool:
 			for slot: int in tower.grade:
 				candidates.append({"type": "inscribe", "rune": rune, "cell": tower.cell, "slot": slot})
+		for slot: int in tower.runes.size():
+			candidates.append({"type": "take_rune", "cell": tower.cell, "slot": slot})
 	if not state.offers.is_empty():
 		for choice: int in state.offers[0].size():
 			candidates.append({"type": "choose_rune", "choice": choice})
@@ -267,6 +269,8 @@ func state_hash() -> int:
 	for tower: Tower in s.towers:
 		if tower.disabled_ticks > 0:
 			parts.append([tower.id, tower.disabled_ticks])
+	if s.rune_taken_at >= 0:
+		parts.append(s.rune_taken_at)
 	if not s.farewells.is_empty() or s.rerolls > 0:
 		parts.append([s.farewells, s.rerolls])
 	if s.grid.has_floes():
