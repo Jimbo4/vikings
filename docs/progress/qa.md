@@ -5,12 +5,14 @@
 - Simboli e leggibilità: `qa/reports/m1-symbols.md`. 10 simboli su 10 approvati dopo le correzioni di ART (91a8e20).
 
 ## In corso
-Niente. In attesa che DEV pubblichi l'interfaccia per il bot (M1-D1 f).
+M1-Q2, un commit e un push per passo:
+- [x] a) `game/tests/qa/style_bot.gd`: un solo bot guidato da parametri, che completa un livello; test di ripetibilità.
+- [ ] b) `game/tests/qa/styles.json` con gli stili e `qa/balance.py`, che li gioca e confronta le soglie di `qa/plan.md`.
+- [ ] c) `game/tests/qa/rune_lab.gd`: tutti gli insiemi di rune in laboratorio (regola della somma, limiti).
+- [ ] d) ricerca di strategie rotte e rapporto `qa/reports/m1-balance.md`.
 
 ## Prossimo passo
-M1-Q2 a): leggere `game/README.md`, confrontarlo con "Cosa serve da DEV per M1-Q2" in `qa/plan.md`, segnalare ciò che manca, poi scrivere in `game/tests/qa/` un bot `random` che completa un livello.
-
-Passi successivi di Q2: b) stili di gioco; c) combinazioni di rune in laboratorio; d) rapporto `qa/reports/m1-balance.md`. Un commit e un push per ciascuno.
+Il primo passo non spuntato. I numeri in `game/data` stanno ancora cambiando: gli strumenti si rilanciano, i risultati no.
 
 ## Da sapere
 - I simboli vanno guardati anche piccoli: il difetto della prima `loyly` non si notava nella tavola ingrandita.
