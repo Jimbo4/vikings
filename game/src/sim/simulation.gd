@@ -196,9 +196,11 @@ func state_hash() -> int:
 	var s: SimState = state
 	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.inscriptions, s.grid.raft, s.rafts, s.rafts_bought, s.raft_rng.state]
 	for enemy: Enemy in s.enemies:
-		parts.append([enemy.id, enemy.pos, enemy.hp, enemy.statuses(), enemy.chill_stacks, enemy.freeze_count])
+		parts.append([enemy.id, enemy.pos, enemy.hp, enemy.statuses(), enemy.chill_stacks, enemy.freeze_count, enemy.bleed_dps])
 	for tower: Tower in s.towers:
 		parts.append([tower.id, tower.type, tower.cell, tower.grade, tower.cooldown, tower.runes])
+		for eagle: Eagle in tower.eagles:
+			parts.append([eagle.pos, eagle.returning])
 	for shot: Projectile in s.projectiles:
 		parts.append([shot.id, shot.pos, shot.ticks_left])
 	for zone: Zone in s.zones:

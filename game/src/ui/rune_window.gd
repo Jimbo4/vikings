@@ -84,7 +84,7 @@ func _show_towers() -> void:
 		_show_slots(row, Vector2(46, 20), held)
 		var error: String = _refusal(type)
 		var note: String = tr("error." + error) if error != "" else ", ".join(_new_fusions(held))
-		if type == "menhir" and error == "":
+		if s.content.towers[type]["attack"].is_empty() and error == "":
 			note = tr("ui.menhir_note")
 		var label: Label = UiKit.paragraph(row, Rect2(100, 15, 97, 22), note)
 		label.add_theme_color_override("font_color", Palette.RED_LIGHT if error != "" else Palette.GOLD)

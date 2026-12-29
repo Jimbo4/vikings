@@ -3,7 +3,7 @@ extends RefCounted
 ## Damage, statuses and elemental reactions on enemies. Reactions come from data
 ## and work in the same way for every source.
 
-## Burning hurts every this many ticks.
+## Burning and bleeding hurt every this many ticks.
 const BURN_INTERVAL := 5
 
 
@@ -51,6 +51,8 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 		return
 	var after_armor: float = maxf(amount - enemy.armor * chain.armor_scale, s.content.rules["min_damage"] * chain.armor_scale)
 	deal_damage(s, enemy, after_armor, source, profile, chain, generation)
+	if profile.bleed_ratio > 0.0 and generation == 1:
+		wound(s, enemy, profile, amount)
 	if profile.heavy and generation == 1:
 		apply_element(s, enemy, "heavy", profile, amount, chain, generation)
 	if profile.burn_dps > 0.0:
@@ -111,6 +113,18 @@ static func freeze(s: SimState, enemy: Enemy) -> void:
 	enemy.freeze_count += 1
 	enemy.frozen_since = s.tick
 	s.emit("status_applied", {"enemy": enemy.id, "status": "frozen"})
+
+
+## Wounds ignore armor and add up, until they are worth a few full hits.
+static func wound(s: SimState, enemy: Enemy, profile: ShotProfile, amount: float) -> void:
+	if not enemy.alive:
+		return
+	if enemy.bleed_ticks == 0:
+		s.emit("status_applied", {"enemy": enemy.id, "status": "bleeding"})
+	var most: float = profile.damage * profile.bleed_ratio * s.content.statuses["bleeding"]["max_stacks"]
+	enemy.bleed_ticks = maxi(enemy.bleed_ticks, profile.bleed_ticks)
+	enemy.bleed_dps = maxf(enemy.bleed_dps, minf(enemy.bleed_dps + amount * profile.bleed_ratio, most))
+	enemy.bleed_profile = profile
 
 
 static func soak(s: SimState, enemy: Enemy) -> void:
@@ -181,3 +195,9 @@ static func _step_statuses(s: SimState, enemy: Enemy) -> void:
 			deal_damage(s, enemy, enemy.burn_dps * BURN_INTERVAL / SimState.TICK_RATE, "burning", enemy.burn_profile)
 		if enemy.burn_ticks == 0:
 			enemy.burn_dps = 0.0
+	if enemy.bleed_ticks > 0:
+		enemy.bleed_ticks -= 1
+		if (s.tick + enemy.id) % BURN_INTERVAL == 0:
+			deal_damage(s, enemy, enemy.bleed_dps * BURN_INTERVAL / SimState.TICK_RATE, "bleeding", enemy.bleed_profile)
+		if enemy.bleed_ticks == 0:
+			enemy.bleed_dps = 0.0

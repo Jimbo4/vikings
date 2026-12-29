@@ -31,9 +31,8 @@ func setup(battle: Battle) -> void:
 	for type: String in s.content.towers:
 		_add_card(type, Rect2(Vector2(x, 30), CARD))
 		x += CARD.x + 1.0
-	_hand = UiKit.button(self, Rect2(Vector2(x, 30), CARD), battle.open_runes, "", "", "GoldButton")
-	Icon.create(_hand, Rect2(14, 8, 13, 13), "")
-	UiKit.label(_hand, Rect2(1, 26, 39, 14), tr("ui.runes"), HORIZONTAL_ALIGNMENT_CENTER, UiKit.SMALL)
+	_hand = UiKit.button(self, Rect2(213 - UiKit.TOUCH, 1, UiKit.TOUCH, UiKit.TOUCH), battle.open_runes, "", "", "GoldButton")
+	Icon.create(_hand, Rect2(7, 7, 13, 13), "")
 
 
 func refresh() -> void:
@@ -47,6 +46,7 @@ func refresh() -> void:
 		_raft_costs[i].text = str(simulation.raft_cost(i))
 		_raft_costs[i].modulate = Color.WHITE if s.gold >= simulation.raft_cost(i) else Palette.RED_LIGHT
 	_hand.visible = not s.runes.is_empty()
+	_wave.size.x = (_hand.position.x - 1.0 if _hand.visible else 213.0) - _wave.position.x
 	if _hand.visible:
 		_hand.get_child(0).symbol = "runes/" + s.runes[0]
 	_wave.disabled = simulation.check({"type": "start_wave"}) != ""

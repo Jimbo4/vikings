@@ -91,5 +91,7 @@ func _draw_symbol() -> void:
 				draw_rect(Rect2(corner, Vector2.ONE * 7.0), Palette.INK)
 				draw_rect(Rect2(corner + Vector2.ONE * 0.5, Vector2(6.0, 6.0)), Color("d08d50") * tint)
 				draw_rect(Rect2(corner + Vector2(0.5, 3.0), Vector2(6.0, 1.0)), Palette.WOOD * tint)
+		"towers/eagle_peak":
+			Placeholders.peak(self, Vector2(0, 9), 1, tint)
 		_:
 			draw_circle(Vector2.ZERO, 4.0, Palette.STONE_LIGHT)

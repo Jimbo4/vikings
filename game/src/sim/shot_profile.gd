@@ -7,6 +7,11 @@ var tower: String
 var targets: int
 ## The shot always reaches its target, instead of landing where it was.
 var guided: bool
+## Shots are the dives of eagles that circle at `orbit` tiles from the tower.
+var swoop: bool
+var orbit: float
+## Layer to attack first, 0 for none.
+var prefers: int
 var speed: float
 var flight_ticks: int
 var damage: float
@@ -17,6 +22,9 @@ var heavy: bool
 
 var burn_dps: float
 var burn_ticks: int
+## Damage per second of a wound, as a share of the hit that opens it.
+var bleed_ratio: float
+var bleed_ticks: int
 var chill: int
 var chill_slow: float
 var chain_jumps: int
@@ -46,7 +54,10 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	var profile := ShotProfile.new()
 	profile.tower = type
 	profile.targets = layer_mask(attack["targets"])
-	profile.guided = attack["delivery"] == "guided"
+	profile.swoop = attack["delivery"] == "swoop"
+	profile.guided = profile.swoop or attack["delivery"] == "guided"
+	profile.orbit = attack["orbit"]
+	profile.prefers = Enemy.LAYER_BITS.get(attack["prefers"], 0)
 	profile.speed = attack["speed"] / SimState.TICK_RATE
 	profile.flight_ticks = SimState.ticks(attack["flight_time"])
 	profile.damage = stats["damage"]
@@ -57,6 +68,8 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	if stats["burn_dps"] > 0.0:
 		profile.burn_dps = stats["burn_dps"]
 		profile.burn_ticks = SimState.ticks(attack["burn_duration"])
+	profile.bleed_ratio = attack["bleed_ratio"]
+	profile.bleed_ticks = SimState.ticks(attack["bleed_duration"])
 	profile._add_runes(content, rune_list)
 	return profile
 

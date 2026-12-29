@@ -7,6 +7,8 @@ tower.catapult.name,Catapult,Catapulta
 tower.catapult.desc,"Slow and heavy. Hits an area on or under the water, but fast boats slip away. Shatters frozen enemies.","Lenta e pesante. Colpisce un'area sopra e sott'acqua, ma le barche veloci le sfuggono. Manda in frantumi i nemici congelati."
 tower.brazier.name,Brazier,Braciere
 tower.brazier.desc,Short range. Throws embers that set boats and water on fire.,Portata corta. Lancia braci che incendiano barche e acqua.
+tower.eagle_peak.name,Eagle Peak,Picco dell'aquila
+tower.eagle_peak.desc,"Its eagle dives on an enemy, fliers first, and leaves it bleeding: armor does not help.","L'aquila piomba su un nemico, prima i volanti, e lo lascia sanguinante: l'armatura non serve."
 tower.menhir.name,Menhir,Menhir
 tower.menhir.desc,"Does not attack. Sends its runes to the towers around it, one for each grade.","Non attacca. Trasmette le sue rune alle torri intorno, una per grado."
 rune.kenaz.name,Kenaz,Kenaz
@@ -40,6 +42,7 @@ status.burning.name,Burning,In fiamme
 status.chilled.name,Chilled,Raffreddato
 status.frozen.name,Frozen,Congelato
 status.wet.name,Wet,Bagnato
+status.bleeding.name,Bleeding,Sanguinante
 viking.viking_01.name,Astrid Half-Helmet,Astrid Mezzelmo
 viking.viking_01.farewell,Finally! Keep my soup warm!,Finalmente! Tenetemi in caldo la zuppa!
 viking.viking_02.name,Bjarni the Punctual,Bjarni il Puntuale
@@ -103,7 +106,6 @@ ui.replace_note,Full: replaces a rune,Piena: sostituisce una runa
 ui.menhir_note,Passes it to the towers around,La passa alle torri intorno
 ui.later,Later,Più tardi
 ui.back,Back,Indietro
-ui.runes,Inscribe,Incidi
 ui.new_bindrune,New bindrune!,Nuova bindrune!
 ui.continue,Continue,Continua
 ui.victory,The fjord holds!,Il fiordo resiste!

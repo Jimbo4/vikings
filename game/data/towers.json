@@ -26,6 +26,18 @@
       { "cost": 125, "damage": 22, "range": 2.4, "cooldown": 1.1, "burn_dps": 26 }
     ]
   },
+  "eagle_peak": {
+    "cost": 90,
+    "attack": {
+      "targets": ["flying", "floating"], "prefers": "flying", "delivery": "swoop", "speed": 8.0, "orbit": 0.9,
+      "bleed_ratio": 0.25, "bleed_duration": 3.0
+    },
+    "grades": [
+      { "cost": 0, "damage": 14, "range": 3.2, "cooldown": 1.6 },
+      { "cost": 90, "damage": 25, "range": 3.5, "cooldown": 1.4 },
+      { "cost": 155, "damage": 42, "range": 3.8, "cooldown": 1.2 }
+    ]
+  },
   "menhir": {
     "cost": 60,
     "grades": [

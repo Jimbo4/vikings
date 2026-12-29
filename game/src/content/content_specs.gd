@@ -58,13 +58,17 @@ static func _rules() -> Dictionary:
 static func _tower() -> Dictionary:
 	var attack: Dictionary = S.object({
 		"targets": S.list(S.text(LAYERS), 1, 3),
-		"delivery": S.text(["guided", "lob"]),
+		"delivery": S.text(["guided", "lob", "swoop"]),
 	}, {
 		"speed": [S.num(1.0, 19.0), 9.0],
 		"flight_time": [_seconds(), 0.5],
 		"area": [S.num(0.0, 5.0), 0.0],
 		"heavy": [S.flag(), false],
 		"burn_duration": [_seconds(), 1.0],
+		"prefers": [S.text(LAYERS), ""],
+		"orbit": [S.num(0.1, 5.0), 1.0],
+		"bleed_ratio": [_factor(), 0.0],
+		"bleed_duration": [_seconds(), 1.0],
 	})
 	var grade: Dictionary = S.object({"cost": S.integer()}, {
 		"damage": [S.num(), 0.0],
@@ -102,6 +106,7 @@ static func _statuses() -> Dictionary:
 			"immunity": S.num(0.0, 60.0),
 		}),
 		"wet": S.object({"duration": _seconds()}),
+		"bleeding": S.object({"max_stacks": S.integer(1, 20)}),
 	})
 
 

@@ -8,6 +8,7 @@ const LAYERS_UNDER: Array[String] = ["kenaz", "isa", "thurisaz"]
 const LAYERS_OVER: Array[String] = ["hagalaz"]
 const LOB_HEIGHT := 26.0
 const FAN_WIDTH := 9.0
+const EAGLE_HEIGHT := 30.0
 const BAR_WIDTH := 18.0
 ## Towers stand a little below the centre of their cell, so they fill it.
 const TOWER_DROP := Vector2(0.0, 5.0)
@@ -39,6 +40,9 @@ func remember_positions() -> void:
 		_previous[enemy.id] = enemy.pos
 	for shot: Projectile in simulation.state.projectiles:
 		_previous[shot.id] = shot.pos
+	for tower: Tower in simulation.state.towers:
+		for eagle: Eagle in tower.eagles:
+			_previous[eagle.id] = eagle.pos
 
 
 func advance(seconds: float, blend: float) -> void:
@@ -91,6 +95,10 @@ func _draw() -> void:
 	for enemy: Enemy in s.enemies:
 		if enemy.layer == Enemy.LAYER_FLYING:
 			_draw_enemy(enemy)
+	for tower: Tower in s.towers:
+		for eagle: Eagle in tower.eagles:
+			if eagle.dive == null:
+				_draw_eagle(tower, eagle)
 	# After the end nothing moves any more: shots would hang in the air.
 	if not simulation.is_over():
 		for shot: Projectile in s.projectiles:
@@ -135,6 +143,9 @@ static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector
 		since_attack: float = INF, flip: bool = false, offset: int = 0, tint: Color = Color.WHITE) -> void:
 	pos += TOWER_DROP
 	var sheet: SpriteSheet = SpriteSheet.find("towers/" + type)
+	if sheet == null and type == "eagle_peak":
+		Placeholders.peak(canvas, pos, grade, tint)
+		return
 	if sheet == null:
 		canvas.draw_rect(Rect2(pos - Vector2(8.0, 16.0), Vector2(16.0, 22.0)), Palette.WOOD * tint)
 		return
@@ -160,6 +171,8 @@ func _draw_enemy(enemy: Enemy) -> void:
 		var overlay: SpriteSheet = SpriteSheet.find("effects/status_" + status)
 		if overlay != null:
 			overlay.draw(self, overlay.frame_at(overlay.pick(["loop"]), clock, enemy.id), pos)
+		elif status == "bleeding":
+			Placeholders.blood(self, pos, clock + enemy.id * 0.37)
 
 
 func _draw_health(enemy: Enemy) -> void:
@@ -174,6 +187,39 @@ func _draw_health(enemy: Enemy) -> void:
 			Palette.GREEN_LIGHT if enemy.hp > enemy.max_hp * 0.35 else Palette.RED_LIGHT)
 
 
+func _draw_eagle(tower: Tower, eagle: Eagle) -> void:
+	var before: Vector2 = _previous.get(eagle.id, eagle.pos)
+	var ground: Vector2 = layout.to_canvas(before.lerp(eagle.pos, _blend))
+	_draw_flying_eagle(ground, eagle.altitude, eagle.pos.x < before.x, "circle", tower.profile, tower.id)
+
+
+## Eagles never turn: they face left or right (art/STYLE.md).
+func _draw_flying_eagle(ground: Vector2, altitude: float, flip: bool, animation: String, profile: ShotProfile, offset: int) -> void:
+	_draw_shadow(ground)
+	var pos: Vector2 = ground - Vector2(0.0, altitude * EAGLE_HEIGHT)
+	var angle: float = PI if flip else 0.0
+	_draw_rune_layers(LAYERS_UNDER, profile, pos, angle, offset)
+	var sheet: SpriteSheet = SpriteSheet.find("projectiles/eagle")
+	if sheet != null:
+		sheet.draw(self, sheet.frame_at(sheet.pick([animation]), clock, offset), pos, flip)
+	else:
+		Placeholders.eagle(self, pos, flip, clock + offset * 0.13)
+
+
+func _draw_shadow(ground: Vector2) -> void:
+	var shadow: SpriteSheet = SpriteSheet.find("effects/shot_shadow")
+	if shadow != null:
+		shadow.draw(self, shadow.frame_at(shadow.pick(["idle"]), 0.0), ground)
+
+
+## The first frame depends on the shot: two shots never show the same bolt (D-006).
+func _draw_rune_layers(runes: Array[String], profile: ShotProfile, pos: Vector2, angle: float, offset: int) -> void:
+	for rune: String in runes:
+		var sheet: SpriteSheet = SpriteSheet.find("projectiles/layer_" + rune)
+		if sheet != null and profile.runes.has(rune):
+			sheet.draw(self, sheet.frame_at(sheet.pick(["idle"]), clock, offset), pos, false, angle)
+
+
 func _draw_shot(shot: Projectile) -> void:
 	var before: Vector2 = _previous.get(shot.id, shot.origin)
 	var ground: Vector2 = layout.to_canvas(before.lerp(shot.pos, _blend))
@@ -185,26 +231,20 @@ func _draw_shot(shot: Projectile) -> void:
 		var side: Vector2 = direction.orthogonal() / length
 		drawn += side * sin(progress * PI) * shot.fan * FAN_WIDTH
 		direction += side * cos(progress * PI) * shot.fan * 0.8
+		if shot.profile.swoop and shot.generation == 1:
+			_draw_flying_eagle(drawn, 1.0 - progress, direction.x < 0.0, "dive", shot.profile, shot.id)
+			return
 	else:
 		var progress: float = clampf(1.0 - (shot.ticks_left + 1.0 - _blend) / shot.ticks_total, 0.0, 1.0)
 		var height: float = LOB_HEIGHT if shot.generation == 1 else 8.0
 		drawn.y -= sin(progress * PI) * height
 		direction = direction * BattleLayout.CELL + Vector2(0.0, -cos(progress * PI) * height * PI)
-		var shadow: SpriteSheet = SpriteSheet.find("effects/shot_shadow")
-		if shadow != null:
-			shadow.draw(self, shadow.frame_at(shadow.pick(["idle"]), 0.0), ground)
-	var layers: Array[String] = []
-	for rune: String in LAYERS_UNDER:
-		if shot.profile.runes.has(rune):
-			layers.append("projectiles/layer_" + rune)
-	layers.append("projectiles/" + SHOT_BODIES.get(shot.kind, "arrow"))
-	for rune: String in LAYERS_OVER:
-		if shot.profile.runes.has(rune) and shot.generation == 1:
-			layers.append("projectiles/layer_" + rune)
-	for path: String in layers:
-		var sheet: SpriteSheet = SpriteSheet.find(path)
-		if sheet != null:
-			# The first frame depends on the shot: two shots never show the same bolt (D-006).
-			sheet.draw(self, sheet.frame_at(sheet.pick(["idle"]), clock, shot.id), drawn, false, direction.angle())
-		else:
-			draw_circle(drawn, 2.0, Palette.SNOW)
+		_draw_shadow(ground)
+	_draw_rune_layers(LAYERS_UNDER, shot.profile, drawn, direction.angle(), shot.id)
+	var body: SpriteSheet = SpriteSheet.find("projectiles/" + SHOT_BODIES.get(shot.kind, "arrow"))
+	if body != null:
+		body.draw(self, body.frame_at(body.pick(["idle"]), clock, shot.id), drawn, false, direction.angle())
+	else:
+		draw_circle(drawn, 2.0, Palette.SNOW)
+	if shot.generation == 1:
+		_draw_rune_layers(LAYERS_OVER, shot.profile, drawn, direction.angle(), shot.id)

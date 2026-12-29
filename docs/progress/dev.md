@@ -6,7 +6,7 @@
 
 **In corso:** secondo giro (D-019, D-020), un commit per passo:
 - [x] 1) percorso nascosto, zattere a pagamento con pesca; un colpo per generazione e per tipo di effetto
-- [ ] 2) torre `eagle_peak` e stato `bleeding`
+- [x] 2) torre `eagle_peak` e stato `bleeding`
 - [ ] 3) `hel_drake` e `sea_serpent` a pezzi; livello 1 con le cinque classi; `game/README.md`; avvisare QA (t7) e GM (t6)
 - [ ] 4) nuova interfaccia, solo dopo l'approvazione delle schermate di ART. Non rifinire quella attuale
 

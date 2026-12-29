@@ -52,7 +52,7 @@ func test_each_rune_does_what_it_says() -> void:
 func test_pairs_add_up() -> void:
 	var content: Content = content_with()
 	var scenes: Array[Array] = [[AHEAD], _group(), _row()]
-	for tower: String in ["lookout", "catapult", "brazier"]:
+	for tower: String in ["lookout", "catapult", "brazier", "eagle_peak"]:
 		var single: Dictionary = {}
 		for rune: String in content.runes:
 			single[rune] = scenes.map(func(scene: Array) -> Dictionary: return _measure(content, tower, [rune], scene))

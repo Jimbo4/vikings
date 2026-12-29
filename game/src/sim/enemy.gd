@@ -45,6 +45,9 @@ var frozen_since: int = -1
 var freeze_count: int
 var freeze_immunity: int
 var wet_ticks: int
+var bleed_ticks: int
+var bleed_dps: float
+var bleed_profile: ShotProfile
 var surfaced_ticks: int
 
 
@@ -63,6 +66,8 @@ func has_status(status: String) -> bool:
 			return frozen_ticks > 0
 		"wet":
 			return wet_ticks > 0
+		"bleeding":
+			return bleed_ticks > 0
 	return false
 
 
@@ -79,11 +84,14 @@ func clear_status(status: String) -> void:
 			frozen_ticks = 0
 		"wet":
 			wet_ticks = 0
+		"bleeding":
+			bleed_ticks = 0
+			bleed_dps = 0.0
 
 
 func statuses() -> PackedStringArray:
 	var active: PackedStringArray = []
-	for status: String in ["burning", "chilled", "frozen", "wet"]:
+	for status: String in ["burning", "chilled", "frozen", "wet", "bleeding"]:
 		if has_status(status):
 			active.append(status)
 	return active

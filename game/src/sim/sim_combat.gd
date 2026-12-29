@@ -18,10 +18,17 @@ static func step(s: SimState) -> void:
 		if shot.ticks_left > 0:
 			_step_projectile(s, shot)
 	s.projectiles = s.projectiles.filter(func(shot: Projectile) -> bool: return shot.ticks_left > 0)
+	for tower: Tower in s.towers:
+		if tower.profile != null and tower.profile.swoop:
+			SimEagles.step(s, tower)
 
 
-## The enemy closest to the shore among those in range.
-static func pick_target(s: SimState, pos: Vector2, reach: float, targets: int) -> Enemy:
+## The enemy closest to the shore among those in range, first on the `prefers` layer.
+static func pick_target(s: SimState, pos: Vector2, reach: float, targets: int, prefers: int = 0) -> Enemy:
+	if targets & prefers:
+		var preferred: Enemy = pick_target(s, pos, reach, prefers)
+		if preferred != null:
+			return preferred
 	var best: Enemy = null
 	for enemy: Enemy in s.enemies:
 		if enemy.alive and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
@@ -45,7 +52,9 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 	if tower.cooldown > 0:
 		return
 	var profile: ShotProfile = tower.profile
-	var target: Enemy = pick_target(s, tower.pos, profile.attack_range, profile.targets)
+	if profile.swoop and not SimEagles.are_ready(tower):
+		return
+	var target: Enemy = pick_target(s, tower.pos, profile.attack_range, profile.targets, profile.prefers)
 	if target == null:
 		return
 	tower.cooldown = profile.cooldown_ticks
@@ -53,10 +62,13 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 	for i: int in profile.volley:
 		var chain := HitChain.new()
 		chain.armor_scale = profile.volley_factor
-		var shot: Projectile = _spawn(s, tower.type, profile, tower.pos, target.pos, profile.damage * profile.volley_factor, chain, 1)
+		var origin: Vector2 = tower.eagles[i].pos if profile.swoop else tower.pos
+		var shot: Projectile = _spawn(s, tower.type, profile, origin, target.pos, profile.damage * profile.volley_factor, chain, 1)
 		if shot == null:
 			break
 		ids.append(shot.id)
+		if profile.swoop:
+			tower.eagles[i].dive = shot
 		shot.area = profile.area
 		@warning_ignore("integer_division")
 		shot.fan = (i + 1) / 2 * (-1 if i % 2 == 1 else 1)

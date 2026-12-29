@@ -22,3 +22,5 @@ var linked_from: Array[int] = []
 ## enough copies are already there.
 var received_runes: Array[String] = []
 var ignored_runes: Array[String] = []
+## Only for towers with the "swoop" delivery.
+var eagles: Array[Eagle] = []
