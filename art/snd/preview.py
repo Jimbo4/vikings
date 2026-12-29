@@ -7,10 +7,10 @@ from PIL import Image, ImageDraw
 from . import RATE
 
 # Seconds between two plays of each sound with about ten towers in the field.
-BATTLE = {"fire_lookout": .2, "hit_arrow": .2, "fire_catapult": 1.1, "hit_boulder": 1.1, "fire_brazier": .6, "hit_ember": .6,
-          "fire_eagle_peak": .8, "hit_eagle": .8, "lightning": .35, "hit_shard": .3, "frozen": 1.2, "shatter": 2.5,
+BATTLE = {"fire_lookout": .2, "hit_lookout": .2, "fire_catapult": 1.1, "hit_catapult": 1.1, "fire_brazier": .6, "hit_brazier": .6,
+          "fire_eagle_peak": .8, "hit_eagle_peak": .8, "lightning": .35, "hit_shard": .3, "status_frozen": 1.2, "shatter": 2.5,
           "kill_skiff": 1.0, "kill_shield_ship": 5, "kill_hel_raven": 1.5, "kill_sea_serpent_part": 3, "viking_leap": 6,
-          "steam": 2, "sea_fire": 2, "conduct": 2}
+          "zone_steam": 2, "zone_burning": 2, "conduct": 2}
 SECOND, TOP, HIGH, BANDS = 260, 40, 96, 48
 
 

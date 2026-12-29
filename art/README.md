@@ -34,19 +34,19 @@ uv run snd build --verify
 Un file di `sounds/` è un gruppo, ogni tabella è un suono:
 
 ```toml
-[hit_arrow]
+[hit_lookout]
 about = "Blade into wood"             # a cosa serve e come deve sembrare
 kind = "often"                        # famiglia di _kinds.toml: volume, durata, pause
-variants = 3                          # hit_arrow_1.wav, _2, _3
+variants = 3                          # hit_lookout_1.wav, _2, _3
 jitter = 2                            # quanto cambia l'altezza tra le varianti, in semitoni
-[[hit_arrow.layer]]                   # gli strati si sommano
+[[hit_lookout.layer]]                   # gli strati si sommano
 wave = "sine"                         # sine, triangle, square, noise
 freq = [620, 300]                     # Hz o note ("A4"); due valori = scivola dal primo al secondo
 fm = [1.4, 1.2]                       # rapporto e quantità: legno, vetro, metallo
 decay = 0.09                          # anche attack, hold, at, volume, low, high, vibrato, curve
 ```
 
-`notes` e `step` fanno una melodia, `echo = [secondi, quantità]` la coda, `like` copia un altro suono del gruppo. I nomi seguono gli eventi di `game/README.md`: `fire_<torre>`, `hit_<colpo>`, `kill_<nemico>` (`kill_sea_serpent_part` per corpo e coda), poi il nome dell'evento o della reazione. `game/assets/audio/sounds.json` dice al gioco quali file usare a caso, la pausa minima (`gap`) e quante voci insieme (`voices`).
+`notes` e `step` fanno una melodia, `echo = [secondi, quantità]` la coda, `like` copia un altro suono del gruppo. I nomi seguono gli eventi di `game/README.md`: `fire_<torre>`, `hit_<kind>`, `status_<stato>`, `zone_<kind>`, `kill_<nemico>` (`kill_sea_serpent_part` per corpo e coda), poi il nome dell'evento o della reazione. `game/assets/audio/sounds.json` dice al gioco quali file usare a caso, la pausa minima (`gap`) e quante voci insieme (`voices`).
 
 ## Struttura
 

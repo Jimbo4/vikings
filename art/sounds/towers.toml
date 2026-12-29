@@ -1,4 +1,4 @@
-# Towers and shots. Names: fire_<tower>, hit_<body of the shot>, and the reactions of the simulation.
+# Towers and shots. Names: fire_<tower>, hit_<kind of the impact>, status_<status>, zone_<kind>, <reaction>.
 
 [fire_lookout]
 about = "An axe leaves the hand: a short, airy whoosh"
@@ -17,17 +17,17 @@ freq = [330, 520]
 volume = 0.18
 decay = 0.07
 
-[hit_arrow]
+[hit_lookout]
 about = "Blade into wood: a dry little tock"
 kind = "often"
 variants = 3
 jitter = 2
-[[hit_arrow.layer]]
+[[hit_lookout.layer]]
 wave = "sine"
 freq = [620, 300]
 fm = [1.4, 1.2]
 decay = 0.09
-[[hit_arrow.layer]]
+[[hit_lookout.layer]]
 wave = "noise"
 low = 1800
 volume = 0.35
@@ -52,26 +52,26 @@ volume = 1.0
 attack = 0.03
 decay = 0.14
 
-[hit_boulder]
+[hit_catapult]
 about = "A rock in the fjord: thud, then a bubble"
 kind = "act"
 level = -21
 longest = 0.6
 variants = 2
 jitter = 1.5
-[[hit_boulder.layer]]
+[[hit_catapult.layer]]
 wave = "sine"
 freq = [280, 110]
 volume = 0.7
 decay = 0.2
-[[hit_boulder.layer]]
+[[hit_catapult.layer]]
 wave = "noise"
 low = [3000, 900]
 high = 300
 volume = 1.8
 attack = 0.006
 decay = 0.3
-[[hit_boulder.layer]]
+[[hit_catapult.layer]]
 wave = "sine"
 freq = [260, 620]
 at = 0.17
@@ -95,18 +95,18 @@ freq = [340, 500]
 volume = 0.15
 decay = 0.1
 
-[hit_ember]
+[hit_brazier]
 about = "Fire on the water: whoomp and a short crackle"
 kind = "often"
 variants = 2
 jitter = 1.5
-[[hit_ember.layer]]
+[[hit_brazier.layer]]
 wave = "noise"
 low = [2200, 700]
 high = 350
 attack = 0.01
 decay = 0.28
-[[hit_ember.layer]]
+[[hit_brazier.layer]]
 wave = "sine"
 freq = [300, 150]
 volume = 0.2
@@ -132,17 +132,17 @@ volume = 0.5
 attack = 0.05
 decay = 0.16
 
-[hit_eagle]
+[hit_eagle_peak]
 about = "Claws: two quick scratches"
 kind = "often"
 variants = 2
 jitter = 1.5
-[[hit_eagle.layer]]
+[[hit_eagle_peak.layer]]
 wave = "noise"
 low = [2600, 1100]
 high = 500
 decay = 0.05
-[[hit_eagle.layer]]
+[[hit_eagle_peak.layer]]
 wave = "noise"
 low = [2300, 900]
 high = 450
@@ -180,12 +180,12 @@ high = 500
 volume = 0.6
 decay = 0.08
 
-[frozen]
+[status_frozen]
 about = "An enemy freezes: three rising crystals"
 kind = "act"
 level = -23
 longest = 0.5
-[[frozen.layer]]
+[[status_frozen.layer]]
 wave = "sine"
 notes = ["E6", "G6", "B6"]
 step = 0.05
@@ -224,13 +224,13 @@ vibrato = [38, 0.2]
 attack = 0.02
 decay = 0.34
 
-[steam]
+[zone_steam]
 about = "Fire meets ice: a long, soft pssh. For zones of steam"
 kind = "act"
 level = -25
 gap = 0.4
 voices = 1
-[[steam.layer]]
+[[zone_steam.layer]]
 wave = "noise"
 low = [2800, 1200]
 high = 700
@@ -238,13 +238,13 @@ attack = 0.05
 decay = 0.6
 curve = 3
 
-[sea_fire]
+[zone_burning]
 about = "The water catches fire: a low whoosh. For zones of fire"
 kind = "act"
 level = -24
 gap = 0.4
 voices = 1
-[[sea_fire.layer]]
+[[zone_burning.layer]]
 wave = "noise"
 low = [260, 900]
 attack = 0.12
@@ -302,3 +302,22 @@ at = 0.22
 low = 3200
 volume = 0.45
 decay = 0.2
+
+[zone_boiling_steam]
+about = "Steam that burns: the same pssh, sharper and a little louder"
+like = "zone_steam"
+level = -23
+[[zone_boiling_steam.layer]]
+wave = "noise"
+low = [3200, 1700]
+high = 800
+attack = 0.03
+decay = 0.6
+curve = 3
+[[zone_boiling_steam.layer]]
+wave = "sine"
+notes = [[420, 640], [500, 760], [380, 600]]
+at = 0.08
+step = 0.11
+volume = 0.25
+decay = 0.07

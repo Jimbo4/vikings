@@ -189,11 +189,11 @@
     "gap": 0.06,
     "voices": 3
   },
-  "hit_arrow": {
+  "hit_lookout": {
     "files": [
-      "hit_arrow_1.wav",
-      "hit_arrow_2.wav",
-      "hit_arrow_3.wav"
+      "hit_lookout_1.wav",
+      "hit_lookout_2.wav",
+      "hit_lookout_3.wav"
     ],
     "gap": 0.06,
     "voices": 3
@@ -206,10 +206,10 @@
     "gap": 0.06,
     "voices": 3
   },
-  "hit_boulder": {
+  "hit_catapult": {
     "files": [
-      "hit_boulder_1.wav",
-      "hit_boulder_2.wav"
+      "hit_catapult_1.wav",
+      "hit_catapult_2.wav"
     ],
     "gap": 0.08,
     "voices": 3
@@ -222,10 +222,10 @@
     "gap": 0.06,
     "voices": 3
   },
-  "hit_ember": {
+  "hit_brazier": {
     "files": [
-      "hit_ember_1.wav",
-      "hit_ember_2.wav"
+      "hit_brazier_1.wav",
+      "hit_brazier_2.wav"
     ],
     "gap": 0.06,
     "voices": 3
@@ -238,10 +238,10 @@
     "gap": 0.06,
     "voices": 3
   },
-  "hit_eagle": {
+  "hit_eagle_peak": {
     "files": [
-      "hit_eagle_1.wav",
-      "hit_eagle_2.wav"
+      "hit_eagle_peak_1.wav",
+      "hit_eagle_peak_2.wav"
     ],
     "gap": 0.06,
     "voices": 3
@@ -264,9 +264,9 @@
     "gap": 0.06,
     "voices": 3
   },
-  "frozen": {
+  "status_frozen": {
     "files": [
-      "frozen.wav"
+      "status_frozen.wav"
     ],
     "gap": 0.08,
     "voices": 3
@@ -286,16 +286,16 @@
     "gap": 0.08,
     "voices": 3
   },
-  "steam": {
+  "zone_steam": {
     "files": [
-      "steam.wav"
+      "zone_steam.wav"
     ],
     "gap": 0.4,
     "voices": 1
   },
-  "sea_fire": {
+  "zone_burning": {
     "files": [
-      "sea_fire.wav"
+      "zone_burning.wav"
     ],
     "gap": 0.4,
     "voices": 1
@@ -320,5 +320,12 @@
     ],
     "gap": 0.08,
     "voices": 3
+  },
+  "zone_boiling_steam": {
+    "files": [
+      "zone_boiling_steam.wav"
+    ],
+    "gap": 0.4,
+    "voices": 1
   }
 }
