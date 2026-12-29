@@ -26,8 +26,10 @@ Una voce per decisione, con motivo e conseguenze. Per cambiarne una se ne aggiun
 ## D-006: rune e simboli esclusi
 Othala, Sowilo, Tiwaz, Algiz ed Eihwaz non si usano per l'associazione con simboli neonazisti. Vedi `research.md`. Le bindrune sono **disegni fissi approvati uno per uno**, mai segni sovrapposti in automatico: Kenaz + Isa può ricreare Algiz, Laguz doppia Tiwaz. Di Hagalaz si usa solo la forma `ᚺ`. Mai due saette parallele. QA controlla la tavola dei simboli dritti, specchiati e ruotati prima della produzione.
 
-## D-007: il progetto si chiama "vikings"
-Cartella e repository si chiamano `vikings`, su richiesta dell'utente, che ha scartato "Runefjord". Il nome commerciale del gioco è da scegliere (riserve dell'utente: "Valhalla Later" e "Kraken Season"): nel codice compare solo come chiave di traduzione `app.title`, così cambiarlo costa una riga. Prima di M4 servono un controllo su Google Play e nei registri dei marchi.
+## D-007: il gioco si chiama "Next Stop Valhalla", il progetto "vikings"
+**Nome commerciale:** `Next Stop Valhalla`, scelto dall'utente il 29/12/2026. Si scrive così, senza due punti né virgola, in tutte le lingue. Riserve: "Valhalla Later" e "Kraken Season".
+**Nome del progetto:** cartella e repository restano `vikings`, come chiesto dall'utente.
+**Conseguenze:** nel codice il nome compare solo nella chiave `app.title`. Le ricerche del 29/12/2026 su App Store, Google Play, Steam, itch.io e web non hanno trovato giochi omonimi; esiste un episodio della serie TV "Oz" intitolato "Next Stop, Valhalla". Prima di M4 serve una ricerca nei registri dei marchi (EUIPO, USPTO, UIBM), che non è stata fatta.
 
 ## D-008: codice riservato fino a nuova decisione
 Nessuna licenza open source per ora: senza licenza restano validi tutti i diritti d'autore. Il repository è pubblico (D-009), quindi chiunque può leggere il codice ma non riutilizzarlo. L'utente può cambiare questa scelta quando vuole.
@@ -50,3 +52,11 @@ Accolti i punti 1-8 e 10 di `qa/reports/m1-design-review.md`, comprese le soglie
 
 ## D-012: Berkano anticipata a M1
 **Motivo:** triplicare i colpi è l'esempio più chiaro della regola della somma, richiesta dall'utente.
+
+## D-013: dipendenze dello strumento grafico
+Pillow 12.0.0 (licenza MIT-CMU) per leggere e scrivere immagini, hatchling 1.28.0 solo per installare lo strumento. Versioni bloccate in `art/uv.lock`; nessuna delle due finisce nel gioco.
+
+## D-014: stile grafico approvato
+La schermata `art/scenes/battle.toml` e `art/STYLE.md` sono il riferimento per la produzione. Condizioni:
+- serve una disposizione compatta per schermi 16:9 (216x384): quella attuale occupa 468 px in altezza;
+- i simboli entrano nel gioco dopo il controllo di QA (D-006).

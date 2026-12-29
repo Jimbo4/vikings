@@ -1,11 +1,11 @@
 # Avanzamento: GM
 
-**Fatto:** ruoli, ricerca, vision, requisiti e piano M1; risposta alla revisione di QA (D-011); feedback dell'utente su regola della somma, dieci vichinghi, checkpoint e repository.
+**Fatto:** ruoli, ricerca, vision, requisiti, piano M1; revisione di QA recepita (D-011); nome scelto dall'utente (D-007); strumento e stile di ART approvati (D-014).
 
-**In corso:** M1. DEV su D1, ART su A1 e A2, QA in attesa dell'interfaccia per il bot.
+**In corso:** M1. DEV su D1, ART su A3, QA sul controllo dei simboli e poi in attesa dell'interfaccia per il bot.
 
-**Prossimo passo:** guardare la schermata finta di ART (`art/build/`) e approvarla o correggerla, poi assegnare A3. Quando DEV consegna D1, assegnare D2 e far partire Q2.
+**Prossimo passo:** quando DEV consegna D1, provarla, assegnare D2 e far partire Q2. Guardare gli asset di A3 man mano che arrivano.
 
 **Da sapere:**
-- Nome commerciale: l'utente tiene di riserva "Valhalla Later" e "Kraken Season" e valuta altre 10 proposte legate a difesa e battaglia.
-- Nella cartella madre c'è un collegamento temporaneo `runefjord` verso `vikings`: va tolto quando DEV e ART hanno finito il compito in corso.
+- Nella cartella madre c'è un collegamento temporaneo `runefjord` verso `vikings`: va tolto quando DEV ha finito D1.
+- Prima di M4: ricerca nei registri dei marchi per "Next Stop Valhalla".

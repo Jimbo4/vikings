@@ -1,6 +1,6 @@
 # AGENTS.md: come lavora il team di Vikings
 
-Vikings (nome di lavoro) è un tower defense roguelike in pixel art, a tema vichingo, per iOS e Android. È gratuito, con pubblicità a fine livello e un acquisto unico da 2,99 € che la toglie per sempre.
+**Next Stop Valhalla** (nome del progetto: `vikings`) è un tower defense roguelike in pixel art, a tema vichingo, per iOS e Android. È gratuito, con pubblicità a fine livello e un acquisto unico da 2,99 € che la toglie per sempre.
 
 **Se riprendi un lavoro interrotto, parti da `docs/progress/<ruolo>.md`.** Altrimenti leggi nell'ordine: questo file, `docs/vision.md`, `docs/requirements.md`, `docs/decisions.md` e il piano della milestone in corso (`docs/m1.md`). Gli altri documenti servono solo se riguardano il tuo compito.
 

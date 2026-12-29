@@ -1,8 +1,8 @@
-# Vikings
+# Next Stop Valhalla
 
 Tower defense roguelike in pixel art per iOS e Android. Difendi il fiordo fondendo rune in armi assurde, con dieci vichinghi alle spalle che non vedono l'ora di buttarsi nella mischia.
 
-**Stato:** M1, prototipo. "Vikings" è il nome di lavoro: quello commerciale è da scegliere.
+**Stato:** M1, prototipo. `vikings` è il nome del progetto.
 
 ## Struttura
 

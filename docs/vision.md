@@ -1,4 +1,4 @@
-# Vision
+# Next Stop Valhalla: vision
 
 > **Il mare è la tua arma.** Difendi il fiordo fondendo rune in armi assurde, mentre dieci vichinghi dietro di te non vedono l'ora di buttarsi nella mischia.
 
@@ -35,6 +35,7 @@ I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla 
 
 - Finché aspettano, reagiscono: esultano, si annoiano, affilano le asce, litigano per chi va prima.
 - Ognuno ha una propria battuta d'addio.
+- Sulla riva c'è un cartello di legno, come a una fermata: "Prossima fermata: Valhalla". Loro aspettano il passaggio; tu fai di tutto perché lo perdano. È il gioco racchiuso nel titolo.
 - Dopo ogni boss due vichinghi tornano dal Valhalla, controvoglia. Una nuova saga riparte da dieci.
 
 ## Torri
