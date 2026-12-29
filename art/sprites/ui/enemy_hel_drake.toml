@@ -1,0 +1,47 @@
+# In the strip of the next wave, at field size. Horns, head and the start of the wings.
+size = [26, 17]
+pivot = [13, 8]
+[parts.face]
+grid = """
+...rrrrrrrrrr...
+...rrrrrrrrrr...
+...rrrrrrrrrr...
+..rrrrrrrrrrrr..
+..rrrrrrrrrrrr..
+..rrrrrrrrrrrr..
+..rrrrrrrrrrrr..
+.rrrrrrrrrrrrrr.
+.rrrrrrrrrrrrrr.
+.rrrrrrrrrrrrrr.
+.rrrrrrrrrrrrrr.
+"""
+[parts.horns]
+grid = """
+66............66
+666..........666
+.666........666.
+..666......666..
+..666......666..
+"""
+[parts.eyes]
+outline = "K"
+grid = """
+FF......FF
+FF......FF
+"""
+[parts.wing]
+grid = """
+rrrrrrrr
+rrrrrrrr
+rrrrrrrr
+xxxxxxxx
+xxxxxxxx
+xxxxxxxx
+xx..xxxx
+xx..xxxx
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["wing", 1, 6], ["wing", 17, 6, "flip"], ["face", 5, 5], ["horns", 5, 1], ["eyes", 8, 9]],
+]

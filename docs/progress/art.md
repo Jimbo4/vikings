@@ -8,8 +8,9 @@
 
 **In corso:** nuovo logo con le ali (D-025).
 - [x] tre proposte in `art/sprites/logos/` (`pix/gen/wordmark.py`), in `hold`
+- [x] controllo di QA: A e C approvate; la B va corretta se scelta (V più larga, punta piatta, colore pieno, fondo blu)
 - [ ] GM ne approva una: diventa `ui/logo`, più `ui/mark` per l'icona; via le altre e `pix/gen/logo.py`
-- [ ] `ui/enemy_<id>` per i cinque nemici, al massimo 26x17 (richiesta di DEV; `sea_serpent` è la testa)
+- [x] icone per DEV: `ui/enemy_<id>` (al massimo 26x17), `ui/sound_on`, `sound_off`, `shake_on`, `shake_off`
 
 **Prossimo passo:** il primo punto non spuntato.
 
@@ -20,3 +21,4 @@
 - I simboli nuovi vanno in `hold` dentro `art/export.toml` finché QA non li approva. Per `discharge`: mai 4, 6 o 12 bracci, mai un anello, mai pieghe tutte nello stesso verso.
 - I pezzi del serpente sono gobbe tonde: a 0,8 caselle si toccano a qualsiasi angolo, quindi le curve non hanno disegni propri.
 - Suoni: ART non può ascoltarli. `snd` misura durata, volume, scatti, asprezza e resa sul telefono; il giudizio all'ascolto serve da una persona, con `art/build/sounds.wav` e `battle.wav`.
+- Logo (QA): mai una V bianca senza ali, mai strisce arancioni e nere, niente al centro delle ali. La somiglianza con marchi registrati non è verificata.

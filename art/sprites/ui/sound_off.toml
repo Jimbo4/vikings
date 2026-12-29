@@ -1,0 +1,30 @@
+# No sound: the speaker with a cross.
+size = [15, 12]
+pivot = [7, 6]
+[parts.speaker]
+grid = """
+....66
+...666
+666666
+666666
+666666
+666666
+666666
+666666
+...666
+....66
+"""
+[parts.cross]
+grid = """
+66..66
+.6666.
+..66..
+..66..
+.6666.
+66..66
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["speaker", 1, 1], ["cross", 8, 3]],
+]

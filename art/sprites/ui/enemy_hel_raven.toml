@@ -1,0 +1,40 @@
+# In the strip of the next wave, at field size. The whole raven, from the side.
+size = [26, 17]
+pivot = [13, 8]
+[parts.torso]
+grid = """
+............VVVVVV..
+...........VVVVVVVV.
+...........VVVFFVVVV
+...........VVVFFVVVV
+UUU.......VVVVVVVVV.
+UUUUUU.VVVVVVVVVVV..
+UUUUUVVVVVVVVVVVV...
+.UUUVVVVVVVVVVVVV...
+..UUUUVVVVVVVVVV....
+...UUUUUUUUUUUU.....
+.....UUUUUUUU.......
+"""
+[parts.beak]
+grid = """
+jj..
+jjjj
+jjj.
+jj..
+"""
+[parts.wing]
+grid = """
+VVVVVVVV
+VVVVVVVV
+VVVVVVV.
+VVVVVVV.
+UUVVVV..
+UUUVVV..
+UUUUU...
+.UUUU...
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["beak", 21, 4], ["torso", 1, 1], ["wing", 7, 7]],
+]

@@ -1,0 +1,45 @@
+# In the strip of the next wave, at field size. The sail with the skull over three shields.
+size = [26, 17]
+pivot = [13, 8]
+[parts.sail]
+grid = """
+pppppppppppppppppppppp
+pppppppppppppppppppppp
+xxrrrrrrrrrrrrrrrrrrxx
+xxrrrrrrrrrrrrrrrrrrxx
+xxrrrrrrrrrrrrrrrrrrxx
+xxrrrrrrrrrrrrrrrrrrxx
+xxrrrrrrrrrrrrrrrrrrxx
+xxrrrrrrrrrrrrrrrrrrxx
+xxrrrrrrrrrrrrrrrrrrxx
+xxrrrrrrrrrrrrrrrrrrxx
+xxrrrrrrrrrrrrrrrrrrxx
+"""
+[parts.skull]
+grid = """
+.666666666666.
+66666666666666
+66KKK6666KKK66
+66KKK6666KKK66
+66666666666666
+.666666666666.
+..6666666666..
+..6666KK6666..
+..6666KK6666..
+"""
+[parts.shield]
+grid = """
+..3333..
+.333333.
+33333322
+33333322
+33333322
+33332222
+.332222.
+..2222..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["sail", 2, 1], ["skull", 6, 2], ["shield", 1, 8], ["shield", 9, 8], ["shield", 17, 8]],
+]

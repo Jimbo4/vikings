@@ -1,0 +1,31 @@
+# In the strip of the next wave, at field size. The head, facing us.
+size = [24, 17]
+pivot = [12, 8]
+[parts.skull]
+grid = """
+j....................j
+jjj................jjj
+.jjj..............jjj.
+.jjjj....CCCC....jjjj.
+.jjjjCCCCCCCCCCCCjjjj.
+..jCCCCCCCCCCCCCCCCj..
+..jCCCCCCCCCCCCCCCCj..
+..jCCCCCCCCCCCCCCCCj..
+..CCCCCCCCCCCCCCCCCC..
+..CCCCCCCCCCCCCCCCCC..
+..CCCCCCCCCCCCCCCCCC..
+..CCCCCCCCCCCCCCCCCC..
+..CCCCCCCCCCCCCCCCCC..
+...CCCCCCCCCCCCCCCC...
+"""
+[parts.eyes]
+outline = "K"
+grid = """
+FF......FF
+FF......FF
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["skull", 1, 1], ["eyes", 7, 9]],
+]

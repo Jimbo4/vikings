@@ -1,0 +1,30 @@
+# No shakes or flashes: a still phone with a cross.
+size = [16, 12]
+pivot = [8, 6]
+[parts.phone]
+grid = """
+666666
+66KK66
+66KK66
+66KK66
+66KK66
+66KK66
+66KK66
+666666
+666666
+666666
+"""
+[parts.cross]
+grid = """
+66..66
+.6666.
+..66..
+..66..
+.6666.
+66..66
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["phone", 1, 1], ["cross", 9, 3]],
+]

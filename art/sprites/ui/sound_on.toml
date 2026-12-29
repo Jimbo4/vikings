@@ -1,0 +1,39 @@
+# Sound: a speaker with its waves.
+size = [15, 12]
+pivot = [7, 6]
+[parts.speaker]
+grid = """
+....66
+...666
+666666
+666666
+666666
+666666
+666666
+666666
+...666
+....66
+"""
+[parts.near]
+grid = """
+66
+66
+66
+66
+"""
+[parts.far]
+grid = """
+66.
+.66
+.66
+.66
+.66
+.66
+.66
+66.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["speaker", 1, 1], ["near", 8, 4], ["far", 11, 2]],
+]
