@@ -80,7 +80,7 @@ Confermate: i colpi di Berkano si dividono l'armatura, perché una fusione non d
 ## D-018: stile semplificato approvato
 La schermata in `art/scenes/battle.toml` del commit 2ee1412 e le classi in `art/sizes.toml` sono il riferimento e sostituiscono D-014. Correzioni da fare durante la produzione, senza una nuova approvazione:
 - **Scogliere:** ora sembrano pannelli grigi. Servono una sagoma da montagna e una sola macchia di neve piatta, senza trama.
-- **Colori riservati:** nessun vichingo con la pelle o gli occhi verdi, che indicano i nemici.
-- **Volti:** ogni vichingo ha occhi ben visibili e una sagoma propria anche durante il salto.
+- **Colori riservati:** gli occhi verdi luminosi restano solo dei nemici. Helga Maldimare tiene la faccia verde, perché è la sua battuta, ma in un verde spento diverso da quello di Hel.
+- **Volti:** occhi ben visibili anche durante il salto, tranne Astrid Mezzelmo, che ha l'elmo sugli occhi per scelta.
 - **Fuoco sull'acqua:** una chiazza unita, non tre fiammelle separate.
 - **Interfaccia:** torna il simbolo accanto al numero dell'ondata.

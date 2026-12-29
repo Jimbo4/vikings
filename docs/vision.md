@@ -54,7 +54,7 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla riva e impazienti di combattere. Quando un nemico supera le difese, uno di loro (o più, se il nemico è grosso) gli salta addosso gridando qualcosa di assurdo, lo porta via con sé e parte per il Valhalla. Per loro è una bella notizia; per te no, perché quando la riva resta vuota il fiordo cade.
 
 - Finché aspettano, reagiscono: esultano, si annoiano, affilano le asce, litigano per chi va prima.
-- **Il grido del salto:** appare in un fumetto, senza fermare il gioco. Ognuno ne ha almeno tre, coerenti con il suo carattere, e non si ripetono finché non sono finiti. Per esempio: "Tenetemi la birra!" (il bevitore), "Ai miei tempi si affogava meglio!" (la nonna), "Questa la metto in rima!" (lo scaldo), "Prossima fermata: Valhalla!" (il capo, solo se è l'ultimo rimasto).
+- **Il grido del salto:** appare in un fumetto, senza fermare il gioco. Ognuno ne ha almeno tre, coerenti con il suo carattere, e non si ripetono finché non sono finiti. Per esempio: "Tutto, purché non sia un'altra barca!" (Helga Maldimare), "Settant'anni di fila!" (Ketil il Vecchio), "AAAAAAAAAAH!" (Eskil il Silenzioso). L'ultimo rimasto, chiunque sia, grida "Prossima fermata: Valhalla!". Nomi e testi sono in `game/locale/strings.csv`.
 - Ogni livello riparte da dieci.
 
 ## Torri
