@@ -233,3 +233,24 @@ func test_mountains_cover_each_cliff_once() -> void:
 class IdleBot extends Bot:
 	func act(simulation: Simulation) -> void:
 		simulation.apply({"type": "start_wave"})
+
+
+## The other tests open the battle alone: here touches cross the real main scene.
+func test_touches_reach_the_field_in_the_main_scene() -> void:
+	_screen = SubViewport.new()
+	_screen.size = PHONE
+	(Engine.get_main_loop() as SceneTree).root.add_child(_screen)
+	var main: Node = load("res://src/app/main.tscn").instantiate()
+	_screen.add_child(main)
+	var battle: Battle = main.get_children().filter(func(child: Node) -> bool: return child is Battle)[0]
+	battle.set_process(false)
+	battle.advance(0.0)
+	battle.begin_tower("lookout")
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = true
+	event.position = battle.layout.to_canvas(SimGrid.center(ROCK))
+	event.global_position = event.position
+	_screen.push_input(event, true)
+	equal(battle.placement.cell, ROCK, "cell of the tower")
+	_close()
