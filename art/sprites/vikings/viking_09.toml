@@ -1,34 +1,34 @@
-# Drinker: topknot, black braided beard, club and mug.
+# Ketil the Elder: horned helmet, long white beard, axe.
 extends = "_base"
 
 [parts.head]
 grid = """
-......kk......
-.....k11k.....
-....TZTTTS....
-...TZTTTTTS...
-..TTTTTTTTSS..
-..TkkTTTTkkS..
-.TTTTKTTKTSSS.
-.TTTTKTTKTSSS.
-..kkTTTTTSkk..
-..k11TTTT1kk..
-..kk11111kkk..
-...kyk..kyk...
+s............s
+ss...4554...ss
+qs..455443..sq
+.qs45544433sq.
+..q45444433q..
+...jjjjjjjj...
+...TTKTTKTS...
+...TTKTTKTS...
+...65TTTT54...
+...66555554...
+....665554....
+....566554....
 """
 [parts.torso]
 like = "body"
-swap = { N = "d", M = "c", L = "b" }
+swap = { N = "t", M = "r", L = "x" }
 [parts.weapon]
 grid = """
-..qpo..
-.qppoo.
-.4ppo4.
-.qppoo.
-.4ppo4.
-.qppoo.
-..ppo..
-..ppo..
+...po..
+455po..
+5554o..
+5544o..
+455po..
+.34po..
+...po..
+...po..
 ...po..
 .TTpT..
 ...po..
@@ -37,12 +37,4 @@ grid = """
 ...no..
 """
 [parts.offhand]
-grid = """
-66666..
-5yjj5o.
-.qppo.o
-.q4p3.o
-.qppo.o
-.qppoo.
-TT.....
-"""
+like = "none"

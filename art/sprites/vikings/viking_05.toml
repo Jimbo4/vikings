@@ -1,38 +1,40 @@
-# Tiny one: helmet too big, sword too long.
+# Frida Bearhugger: bear pelt, red braids, club.
 extends = "_base"
 
 [parts.head]
 grid = """
-..............
-..............
-....455444....
-...45544433...
-..4554444333..
-..4554444332..
-..4544444332..
-..jjKKjjKKji..
-...iTTTTTTr...
-...jiTTTTir...
-....jiiiir....
-....jjiiir....
+..on......no..
+..oooooooonn..
+..opoooooonn..
+..oKooooKonn..
+..ossssssson..
+..oTTTTTTSno..
+..oTTKTTKTSn..
+..oTTKTTKTSn..
+..otTTTTTtSn..
+..oiTTTTTSin..
+..ji.TTTS.ij..
+..j........j..
 """
 [parts.torso]
 like = "body"
-swap = { N = "D", M = "C", L = "B" }
+swap = { N = "q", M = "o", L = "n" }
 [parts.weapon]
 grid = """
-...5...
-..554..
-..554..
-..554..
-..554..
-..554..
-..554..
-..554..
-jjjjjjj
-.TTnT..
-...o...
-..yjy..
+..qpo..
+.qppoo.
+.4ppo4.
+.qppoo.
+.4ppo4.
+.qppoo.
+..ppo..
+..ppo..
+...po..
+.TTpT..
+...po..
+...po..
+...po..
+...no..
 """
 [parts.offhand]
 like = "none"

@@ -1,32 +1,32 @@
-# Berserker: bear pelt, bare chest, two axes.
+# Eskil the Quiet: bald, huge red beard, hammer. Quiet until he leaves.
 extends = "_base"
 
 [parts.head]
 grid = """
-..on......no..
-..oooooooonn..
-..opoooooonn..
-..oKooooKonn..
-..ossssssson..
-..oTTTTTTSno..
-..oTTKTTKTSn..
-..orTKTTKTrn..
-..omTTTTTSmn..
-..ommmTTmmmn..
-...mmmmmmmm...
-....mmmmmm....
+......TT......
+....TZZTTT....
+...TZZTTTTS...
+...TZTTTTTS...
+...TTTTTTTS...
+...iiTTTTir...
+..TTTKTTKTSS..
+...iTKTTKTr...
+...iitTTtir...
+..iiittttirr..
+..iiiiiiirrr..
+...iitiirr....
 """
 [parts.torso]
 like = "body"
-swap = { N = "Z", M = "T", L = "S" }
+swap = { N = "q", M = "p", L = "o" }
 [parts.weapon]
 grid = """
+4555554
+4444433
+3444432
+2333322
 ...po..
-455po..
-5554o..
-5544o..
-455po..
-.34po..
+...po..
 ...po..
 ...po..
 ...po..
@@ -37,12 +37,4 @@ grid = """
 ...no..
 """
 [parts.offhand]
-grid = """
-..po455
-..po555
-..po455
-..po.4.
-.TpTT..
-..po...
-..no...
-"""
+like = "none"

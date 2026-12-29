@@ -1,32 +1,33 @@
-# Shieldmaiden: blonde braids, spear and shield.
+# Bjarni the Punctual: pointed helmet, halberd, yellow shield, always first in line.
 extends = "_base"
 
 [parts.head]
 grid = """
-......jj......
-....jyyjjj....
-...jyyjjjji...
-..jyyjjjjjji..
-..jyNNNNNNji..
-..jTTTTTTTSi..
-..jTTKTTKTSi..
-..jTTKTTKTSi..
-..yTtTTTTtSi..
-.jyjTTTTTSiji.
-.yj..TTTS..ji.
-.j..........i.
+......5.......
+......54......
+.....554......
+.....5443.....
+....554433....
+...jjjjjjjj...
+...TTKjjKTS...
+...TTKjjKTS...
+...TTTjTTTS...
+...yyyTTjjj...
+....jyyjj.....
+.....jyj......
 """
 [parts.torso]
 like = "body"
+swap = { N = "y", M = "j", L = "i" }
 [parts.weapon]
 grid = """
 ...5...
-..454..
-..454..
-..443..
-..rjr..
-...po..
-...po..
+...4...
+554po..
+5554o45
+5544o4.
+454po..
+.4.po..
 ...po..
 ...po..
 .TTpT..
@@ -37,11 +38,11 @@ grid = """
 """
 [parts.offhand]
 grid = """
-..qqq..
-.qNMMo.
-qMMsMMo
-qMsqpMo
-qMMpMLo
-.qMMLo.
-..ooo..
+..444..
+.4yjj3.
+4yj5jj3
+4j543j3
+4jj3ji3
+.4jii3.
+..333..
 """

@@ -1,40 +1,38 @@
-# Chief: horned helmet, long white beard, axe.
+# Astrid Half-Helmet: a helmet that hides her eyes, blonde braids, a long sword.
 extends = "_base"
 
 [parts.head]
 grid = """
-s............s
-ss...4554...ss
-qs..455443..sq
-.qs45544433sq.
-..q45444433q..
-...jjjjjjjj...
-...TTKTTKTS...
-...TTKTTKTS...
-...65TTTT54...
-...66555554...
-....665554....
-....566554....
+..............
+..............
+....455444....
+...45544433...
+..4554444333..
+..4554444332..
+..4544444332..
+..jjKKjjKKji..
+...jTTTTTTj...
+..jyTTTTTSji..
+..j..TTTS..i..
+..y........j..
 """
 [parts.torso]
 like = "body"
-swap = { N = "t", M = "r", L = "x" }
+swap = { N = "D", M = "C", L = "B" }
 [parts.weapon]
 grid = """
-...po..
-455po..
-5554o..
-5544o..
-455po..
-.34po..
-...po..
-...po..
-...po..
-.TTpT..
-...po..
-...po..
-...po..
-...no..
+...5...
+..554..
+..554..
+..554..
+..554..
+..554..
+..554..
+..554..
+jjjjjjj
+.TTnT..
+...o...
+..yjy..
 """
 [parts.offhand]
 like = "none"

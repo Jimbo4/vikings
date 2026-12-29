@@ -1,32 +1,31 @@
-# Smith: bald, huge red beard, hammer.
+# Dagny Two-Axes: blonde braids, blue tunic, two axes.
 extends = "_base"
 
 [parts.head]
 grid = """
-......TT......
-....TZZTTT....
-...TZZTTTTS...
-...TZTTTTTS...
-...TTTTTTTS...
-...iiTTTTir...
-..TTTKTTKTSS..
-...iTKTTKTr...
-...iitTTtir...
-..iiittttirr..
-..iiiiiiirrr..
-...iitiirr....
+......jj......
+....jyyjjj....
+...jyyjjjji...
+..jyyjjjjjji..
+..jyNNNNNNji..
+..jTTTTTTTSi..
+..jTTKTTKTSi..
+..jTTKTTKTSi..
+..yTtTTTTtSi..
+.jyjTTTTTSiji.
+.yj..TTTS..ji.
+.j..........i.
 """
 [parts.torso]
 like = "body"
-swap = { N = "q", M = "p", L = "o" }
 [parts.weapon]
 grid = """
-4555554
-4444433
-3444432
-2333322
 ...po..
-...po..
+455po..
+5554o..
+5544o..
+455po..
+.34po..
 ...po..
 ...po..
 ...po..
@@ -37,4 +36,12 @@ grid = """
 ...no..
 """
 [parts.offhand]
-like = "none"
+grid = """
+..po455
+..po555
+..po455
+..po.4.
+.TpTT..
+..po...
+..no...
+"""

@@ -1,33 +1,33 @@
-# Grandmother: white bun, purple dress, frying pan.
+# Helga Seasick: green in the face, red hair, spear and shield.
 extends = "_base"
 
 [parts.head]
 grid = """
-......55......
-.....5654.....
-....665544....
-...66655544...
-..6655555544..
-..65TTTTTT44..
-..5TTKTTKTS4..
-..5TTKTTKTS4..
-..5TtTTTTtS4..
-...TTTTTTTS...
-....VTTTTU....
-.....VVUU.....
+......rr......
+....rttrrr....
+...rttrrrrx...
+..rttrrrrrrx..
+..rtqqqqqqrx..
+..rDDDDDDDCx..
+..rDDKDDKDCx..
+..rDDKDDKDCx..
+..tDCDDDDCCx..
+.rtrDDDDDCxrx.
+.tr..DDDC..rx.
+.r..........x.
 """
 [parts.torso]
 like = "body"
-swap = { N = "W", M = "V", L = "U" }
+swap = { N = "e", M = "d", L = "b" }
 [parts.weapon]
 grid = """
-.22222.
-2111112
-21kkk12
-21kkk12
-2111112
-.22222.
-...1...
+...5...
+..454..
+..454..
+..443..
+..rjr..
+...po..
+...po..
 ...po..
 ...po..
 .TTpT..
@@ -37,4 +37,12 @@ grid = """
 ...no..
 """
 [parts.offhand]
-like = "none"
+grid = """
+..qqq..
+.qNMMo.
+qMMsMMo
+qMsqpMo
+qMMpMLo
+.qMMLo.
+..ooo..
+"""
