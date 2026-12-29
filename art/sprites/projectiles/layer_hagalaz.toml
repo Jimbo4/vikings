@@ -1,0 +1,20 @@
+# Drawn in front of the body: hailstones that orbit it, ready to burst on impact.
+size = [32, 17]
+pivot = [22, 8]
+[parts.big]
+grid = """
+.65
+655
+54.
+"""
+[parts.small]
+grid = """
+65
+54
+"""
+[animations.idle]
+fps = 8
+frames = [
+  [["big", 14, 1], ["small", 27, 3], ["big", 20, 13]],
+  [["small", 12, 4], ["big", 22, 1], ["small", 25, 13]],
+]

@@ -1,0 +1,38 @@
+# Tiny one: helmet too big, sword too long.
+extends = "_base"
+
+[parts.head]
+grid = """
+..............
+..............
+....455444....
+...45544433...
+..4554444333..
+..4554444332..
+..4544444332..
+..jjKKjjKKji..
+...iTTTTTTr...
+...jiTTTTir...
+....jiiiir....
+....jjiiir....
+"""
+[parts.torso]
+like = "body"
+swap = { N = "D", M = "C", L = "B" }
+[parts.weapon]
+grid = """
+...5...
+..554..
+..554..
+..554..
+..554..
+..554..
+..554..
+..554..
+jjjjjjj
+.TTnT..
+...o...
+..yjy..
+"""
+[parts.offhand]
+like = "none"

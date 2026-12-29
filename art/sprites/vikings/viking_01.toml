@@ -1,0 +1,40 @@
+# Chief: horned helmet, long white beard, axe.
+extends = "_base"
+
+[parts.head]
+grid = """
+s............s
+ss...4554...ss
+qs..455443..sq
+.qs45544433sq.
+..q45444433q..
+...jjjjjjjj...
+...TTKTTKTS...
+...TTKTTKTS...
+...65TTTT54...
+...66555554...
+....665554....
+....566554....
+"""
+[parts.torso]
+like = "body"
+swap = { N = "t", M = "r", L = "x" }
+[parts.weapon]
+grid = """
+...po..
+455po..
+5554o..
+5544o..
+455po..
+.34po..
+...po..
+...po..
+...po..
+.TTpT..
+...po..
+...po..
+...po..
+...no..
+"""
+[parts.offhand]
+like = "none"

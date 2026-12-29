@@ -1,0 +1,31 @@
+# Bindrunes are fixed pictures, never overlapped runes (D-006). Gold octagon = fusion, square = single rune.
+size = [21, 21]
+pivot = [10, 10]
+base = [["medal", 1, 1]]
+[parts.medal]
+grid = """
+.....yyyyyyyyy.....
+....yjjjjjjjjji....
+...yjkkkkkkkkkji...
+..yjkkkkkkkkkkkji..
+.yjkkkkkkkkkkkkkji.
+yjkkkkkkkkkkkkkkkji
+yjkkkkkkkkkkkkkkkji
+yjkkkkkkkkkkkkkkkji
+yjkkkkkkkkkkkkkkkji
+yjkkkkkkkkkkkkkkkji
+yjkkkkkkkkkkkkkkkji
+yjkkkkkkkkkkkkkkkji
+yjkkkkkkkkkkkkkkkji
+yjkkkkkkkkkkkkkkkji
+.yjkkkkkkkkkkkkkji.
+..yjkkkkkkkkkkkji..
+...yjkkkkkkkkkji...
+....yjjjjjjjjji....
+.....iiiiiiiii.....
+"""
+[parts.art]
+outline = ""
+grid = "."
+[animations.idle]
+frames = [[["art", 4, 4]]]

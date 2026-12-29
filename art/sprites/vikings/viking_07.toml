@@ -1,0 +1,40 @@
+# Grandmother: white bun, purple dress, frying pan.
+extends = "_base"
+
+[parts.head]
+grid = """
+......55......
+.....5654.....
+....665544....
+...66655544...
+..6655555544..
+..65TTTTTT44..
+..5TTKTTKTS4..
+..5TTKTTKTS4..
+..5TtTTTTtS4..
+...TTTTTTTS...
+....VTTTTU....
+.....VVUU.....
+"""
+[parts.torso]
+like = "body"
+swap = { N = "W", M = "V", L = "U" }
+[parts.weapon]
+grid = """
+.22222.
+2111112
+21kkk12
+21kkk12
+2111112
+.22222.
+...1...
+...po..
+...po..
+.TTpT..
+...po..
+...po..
+...po..
+...no..
+"""
+[parts.offhand]
+like = "none"

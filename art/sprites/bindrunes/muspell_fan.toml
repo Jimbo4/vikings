@@ -1,0 +1,19 @@
+# Kenaz + Berkano: three flames opening side by side, never joined at the base.
+extends = "_base"
+[parts.art]
+outline = ""
+grid = """
+......i......
+.....ij......
+.....ijj.....
+....ijyji....
+.i..ijYyi..i.
+.ij.ijYyi.ij.
+ijj..iyi..jji
+ijyi.....ijyi
+ijYi.....ijYi
+.iyi.....iyi.
+.............
+.r.rr.r.rr.r.
+.............
+"""

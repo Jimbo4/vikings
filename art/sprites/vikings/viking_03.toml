@@ -1,0 +1,40 @@
+# Smith: bald, huge red beard, hammer.
+extends = "_base"
+
+[parts.head]
+grid = """
+......TT......
+....TZZTTT....
+...TZZTTTTS...
+...TZTTTTTS...
+...TTTTTTTS...
+...iiTTTTir...
+..TTTKTTKTSS..
+...iTKTTKTr...
+...iitTTtir...
+..iiittttirr..
+..iiiiiiirrr..
+...iitiirr....
+"""
+[parts.torso]
+like = "body"
+swap = { N = "q", M = "p", L = "o" }
+[parts.weapon]
+grid = """
+4555554
+4444433
+3444432
+2333322
+...po..
+...po..
+...po..
+...po..
+...po..
+.TTpT..
+...po..
+...po..
+...po..
+...no..
+"""
+[parts.offhand]
+like = "none"

@@ -1,0 +1,199 @@
+# How shots add up. Columns: arrow, boulder, ember. Rows: plain, then one or two runes.
+# Layer order: kenaz, isa, body, hagalaz, thurisaz. Berkano adds bodies, not a layer.
+size = [216, 300]
+origin = [0, 0]
+map = "........."
+[[ui]]
+layers = ["arrow"]
+at = [76, 13]
+[[ui]]
+layers = ["boulder"]
+at = [132, 13]
+[[ui]]
+layers = ["ember"]
+at = [188, 13]
+
+[[ui]]
+sprite = "kenaz"
+at = [10, 39]
+[[ui]]
+layers = ["layer_kenaz", "arrow"]
+at = [76, 39]
+[[ui]]
+layers = ["layer_kenaz", "boulder"]
+at = [132, 39]
+[[ui]]
+layers = ["layer_kenaz", "ember"]
+at = [188, 39]
+
+[[ui]]
+sprite = "isa"
+at = [10, 65]
+[[ui]]
+layers = ["layer_isa", "arrow"]
+at = [76, 65]
+[[ui]]
+layers = ["layer_isa", "boulder"]
+at = [132, 65]
+[[ui]]
+layers = ["layer_isa", "ember"]
+at = [188, 65]
+
+[[ui]]
+sprite = "thurisaz"
+at = [10, 91]
+[[ui]]
+layers = ["arrow", "layer_thurisaz"]
+at = [76, 91]
+[[ui]]
+layers = ["boulder", "layer_thurisaz"]
+at = [132, 91]
+[[ui]]
+layers = ["ember", "layer_thurisaz"]
+at = [188, 91]
+
+[[ui]]
+sprite = "hagalaz"
+at = [10, 117]
+[[ui]]
+layers = ["arrow", "layer_hagalaz"]
+at = [76, 117]
+[[ui]]
+layers = ["boulder", "layer_hagalaz"]
+at = [132, 117]
+[[ui]]
+layers = ["ember", "layer_hagalaz"]
+at = [188, 117]
+
+[[ui]]
+sprite = "kenaz"
+at = [10, 143]
+
+[[ui]]
+sprite = "isa"
+at = [24, 143]
+[[ui]]
+layers = ["layer_kenaz", "layer_isa", "arrow"]
+at = [76, 143]
+[[ui]]
+layers = ["layer_kenaz", "layer_isa", "boulder"]
+at = [132, 143]
+[[ui]]
+layers = ["layer_kenaz", "layer_isa", "ember"]
+at = [188, 143]
+
+[[ui]]
+sprite = "kenaz"
+at = [10, 169]
+
+[[ui]]
+sprite = "hagalaz"
+at = [24, 169]
+[[ui]]
+layers = ["layer_kenaz", "arrow", "layer_hagalaz"]
+at = [76, 169]
+[[ui]]
+layers = ["layer_kenaz", "boulder", "layer_hagalaz"]
+at = [132, 169]
+[[ui]]
+layers = ["layer_kenaz", "ember", "layer_hagalaz"]
+at = [188, 169]
+
+[[ui]]
+sprite = "thurisaz"
+at = [10, 195]
+
+[[ui]]
+sprite = "isa"
+at = [24, 195]
+[[ui]]
+layers = ["layer_isa", "arrow", "layer_thurisaz"]
+at = [76, 195]
+[[ui]]
+layers = ["layer_isa", "boulder", "layer_thurisaz"]
+at = [132, 195]
+[[ui]]
+layers = ["layer_isa", "ember", "layer_thurisaz"]
+at = [188, 195]
+
+[[ui]]
+sprite = "kenaz"
+at = [10, 229]
+
+[[ui]]
+sprite = "berkano"
+at = [24, 229]
+[[ui]]
+layers = ["layer_kenaz", "arrow"]
+at = [76, 216]
+angle = -22
+[[ui]]
+layers = ["layer_kenaz", "arrow"]
+at = [81, 229]
+[[ui]]
+layers = ["layer_kenaz", "arrow"]
+at = [76, 242]
+angle = 22
+[[ui]]
+layers = ["layer_kenaz", "boulder"]
+at = [132, 216]
+angle = -22
+[[ui]]
+layers = ["layer_kenaz", "boulder"]
+at = [137, 229]
+[[ui]]
+layers = ["layer_kenaz", "boulder"]
+at = [132, 242]
+angle = 22
+[[ui]]
+layers = ["layer_kenaz", "ember"]
+at = [188, 216]
+angle = -22
+[[ui]]
+layers = ["layer_kenaz", "ember"]
+at = [193, 229]
+[[ui]]
+layers = ["layer_kenaz", "ember"]
+at = [188, 242]
+angle = 22
+
+[[ui]]
+sprite = "isa"
+at = [10, 271]
+
+[[ui]]
+sprite = "berkano"
+at = [24, 271]
+[[ui]]
+layers = ["layer_isa", "arrow"]
+at = [76, 258]
+angle = -22
+[[ui]]
+layers = ["layer_isa", "arrow"]
+at = [81, 271]
+[[ui]]
+layers = ["layer_isa", "arrow"]
+at = [76, 284]
+angle = 22
+[[ui]]
+layers = ["layer_isa", "boulder"]
+at = [132, 258]
+angle = -22
+[[ui]]
+layers = ["layer_isa", "boulder"]
+at = [137, 271]
+[[ui]]
+layers = ["layer_isa", "boulder"]
+at = [132, 284]
+angle = 22
+[[ui]]
+layers = ["layer_isa", "ember"]
+at = [188, 258]
+angle = -22
+[[ui]]
+layers = ["layer_isa", "ember"]
+at = [193, 271]
+[[ui]]
+layers = ["layer_isa", "ember"]
+at = [188, 284]
+angle = 22

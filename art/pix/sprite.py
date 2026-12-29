@@ -62,8 +62,19 @@ def load(path: Path) -> Sprite:
         raise ValueError(f"{path.relative_to(SPRITES) if path.is_relative_to(SPRITES) else path}: {e}") from e
 
 
-def _load(path: Path) -> Sprite:
+def _read(path: Path) -> dict:
+    """Read a source. `extends = "_base"` starts from another file: tables are merged, the rest is replaced."""
     raw = tomllib.loads(path.read_text())
+    if parent := raw.pop("extends", None):
+        base = _read(path.with_name(f"{parent}.toml"))
+        for key, value in raw.items():
+            base[key] = {**base[key], **value} if isinstance(value, dict) and key in base else value
+        return base
+    return raw
+
+
+def _load(path: Path) -> Sprite:
+    raw = _read(path)
     if unknown := set(raw) - KNOWN:
         raise ValueError(f"unknown fields {sorted(unknown)}")
     common = dict(id=path.stem, category=path.parent.name, margins=raw.get("margins"), lint=raw.get("lint", {}))
@@ -95,11 +106,12 @@ def _load(path: Path) -> Sprite:
 
 def find(sprite_id: str) -> Path:
     """Accept "lookout" or "towers/lookout"."""
-    hits = [p for p in SPRITES.rglob("*.toml") if sprite_id in (p.stem, f"{p.parent.name}/{p.stem}")]
+    hits = [p for p in all_paths() if sprite_id in (p.stem, f"{p.parent.name}/{p.stem}")]
     if len(hits) != 1:
         raise ValueError(f"{sprite_id}: {'not found' if not hits else 'ambiguous, use category/id'}")
     return hits[0]
 
 
 def all_paths() -> list[Path]:
-    return sorted(SPRITES.rglob("*.toml"))
+    """Every sprite source. Files starting with "_" are shared bases, not sprites."""
+    return sorted(p for p in SPRITES.rglob("*.toml") if not p.name.startswith("_"))

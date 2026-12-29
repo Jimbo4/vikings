@@ -8,22 +8,20 @@ def _single(c: Canvas):
     return [c], {"idle": {"from": 0, "count": 1, "fps": 0, "loop": False}}
 
 
-def rune(glyph: str, colours: str, ink: str = "6"):
-    """Rune stone, 11x11. colours = light edge, body, dark edge."""
+def rune(glyph: str, colours: str, ink: str = "6", size: int = 11):
+    """Rune stone, 13x13 with the outline. colours = light edge, body, dark edge."""
     light, body, dark = colours
-    c = Canvas(9, 9)
-    for y in range(9):
-        for x in range(9):
-            if (x in (0, 8)) and (y in (0, 8)):
+    c, last = Canvas(size, size), size - 1
+    for y in range(size):
+        for x in range(size):
+            if x in (0, last) and y in (0, last):
                 continue
-            key = light if y == 0 or x == 0 else dark if y == 8 or x == 8 else body
-            c.set(x, y, key)
+            c.set(x, y, light if y == 0 or x == 0 else dark if y == last or x == last else body)
     rows = glyph.split()
-    ox, oy = (9 - len(rows[0])) // 2, (9 - len(rows)) // 2
+    ox, oy = (size - len(rows[0])) // 2, (size - len(rows)) // 2
     marks = [(ox + x, oy + y) for y, row in enumerate(rows) for x, bit in enumerate(row) if bit == "#"]
-    for x, y in marks:
-        if y + 1 < 8:
-            c.set(x, y + 1, dark)
+    for x, y in marks:  # engraved shadow, then the sign itself
+        c.set(min(x + 1, last), y, dark)
     for x, y in marks:
         c.set(x, y, ink)
     return _single(c.outlined())

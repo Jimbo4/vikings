@@ -1,0 +1,48 @@
+# Berserker: bear pelt, bare chest, two axes.
+extends = "_base"
+
+[parts.head]
+grid = """
+..on......no..
+..oooooooonn..
+..opoooooonn..
+..oKooooKonn..
+..ossssssson..
+..oTTTTTTSno..
+..oTTKTTKTSn..
+..orTKTTKTrn..
+..omTTTTTSmn..
+..ommmTTmmmn..
+...mmmmmmmm...
+....mmmmmm....
+"""
+[parts.torso]
+like = "body"
+swap = { N = "Z", M = "T", L = "S" }
+[parts.weapon]
+grid = """
+...po..
+455po..
+5554o..
+5544o..
+455po..
+.34po..
+...po..
+...po..
+...po..
+.TTpT..
+...po..
+...po..
+...po..
+...no..
+"""
+[parts.offhand]
+grid = """
+..po455
+..po555
+..po455
+..po.4.
+.TpTT..
+..po...
+..no...
+"""

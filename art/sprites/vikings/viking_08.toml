@@ -1,0 +1,48 @@
+# Guard: pointed helmet, halberd, yellow shield.
+extends = "_base"
+
+[parts.head]
+grid = """
+......5.......
+......54......
+.....554......
+.....5443.....
+....554433....
+...jjjjjjjj...
+...TTKjjKTS...
+...TTKjjKTS...
+...TTTjTTTS...
+...yyyTTjjj...
+....jyyjj.....
+.....jyj......
+"""
+[parts.torso]
+like = "body"
+swap = { N = "y", M = "j", L = "i" }
+[parts.weapon]
+grid = """
+...5...
+...4...
+554po..
+5554o45
+5544o4.
+454po..
+.4.po..
+...po..
+...po..
+.TTpT..
+...po..
+...po..
+...po..
+...no..
+"""
+[parts.offhand]
+grid = """
+..444..
+.4yjj3.
+4yj5jj3
+4j543j3
+4jj3ji3
+.4jii3.
+..333..
+"""

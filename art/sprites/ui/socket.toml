@@ -1,19 +1,22 @@
-size = [11, 11]
-pivot = [5, 5]
+# Empty rune slot, same size as a rune.
+size = [13, 13]
+pivot = [6, 6]
 outline = ""
 [parts.p]
 grid = """
-.KKKKKKKKK.
-KkkkkkkkkkK
-KkKKKKKKKkK
-KkKKKKKKKkK
-KkKKKKKKKkK
-KkKKK2KKKkK
-KkKKKKKKKkK
-KkKKKKKKKkK
-KkKKKKKKKkK
-K222222222K
-.KKKKKKKKK.
+.KKKKKKKKKKK.
+KkkkkkkkkkkkK
+KkKKKKKKKKKkK
+KkKKKKKKKKKkK
+KkKKKKKKKKKkK
+KkKKKKKKKKKkK
+KkKKKK2KKKKkK
+KkKKKKKKKKKkK
+KkKKKKKKKKKkK
+KkKKKKKKKKKkK
+KkKKKKKKKKKkK
+K22222222222K
+.KKKKKKKKKKK.
 """
 [animations.idle]
 frames = [[["p", 0, 0]]]

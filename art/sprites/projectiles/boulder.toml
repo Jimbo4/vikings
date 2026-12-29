@@ -1,5 +1,5 @@
-size = [12, 12]
-pivot = [6, 6]
+size = [32, 17]
+pivot = [22, 8]
 [parts.p]
 grid = """
 ..4554..
@@ -12,4 +12,4 @@ grid = """
 ..2211..
 """
 [animations.idle]
-frames = [[["p", 2, 2]]]
+frames = [[["p", 18, 4]]]

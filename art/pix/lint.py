@@ -5,7 +5,7 @@ from .sprite import Sprite
 
 MAX_COLOURS = 24
 # Categories whose silhouette must be closed by the ink outline.
-OUTLINED = {"towers", "enemies", "villagers"}
+OUTLINED = {"towers", "enemies", "vikings"}
 
 
 def check(s: Sprite) -> list[str]:

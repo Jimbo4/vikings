@@ -1,0 +1,48 @@
+# Drinker: topknot, black braided beard, club and mug.
+extends = "_base"
+
+[parts.head]
+grid = """
+......kk......
+.....k11k.....
+....TZTTTS....
+...TZTTTTTS...
+..TTTTTTTTSS..
+..TkkTTTTkkS..
+.TTTTKTTKTSSS.
+.TTTTKTTKTSSS.
+..kkTTTTTSkk..
+..k11TTTT1kk..
+..kk11111kkk..
+...kyk..kyk...
+"""
+[parts.torso]
+like = "body"
+swap = { N = "d", M = "c", L = "b" }
+[parts.weapon]
+grid = """
+..qpo..
+.qppoo.
+.4ppo4.
+.qppoo.
+.4ppo4.
+.qppoo.
+..ppo..
+..ppo..
+...po..
+.TTpT..
+...po..
+...po..
+...po..
+...no..
+"""
+[parts.offhand]
+grid = """
+66666..
+5yjj5o.
+.qppo.o
+.q4p3.o
+.qppo.o
+.qppoo.
+TT.....
+"""

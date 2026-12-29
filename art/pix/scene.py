@@ -26,7 +26,7 @@ class Scene:
         self.img = Image.new("RGBA", tuple(spec["size"]), palette.rgba("K"))
         self.ox, self.oy = spec["origin"]
         self.first = spec.get("first_row", 0)
-        self.rows = spec["map"].split()
+        self.rows = spec.get("map", ".").split()
         self.rafts = {tuple(cell): i for i, cells in enumerate(spec.get("rafts", [])) for cell in cells}
 
     def cell(self, c: int, r: int) -> str:
@@ -35,8 +35,11 @@ class Scene:
         return row[min(max(c, 0), len(row) - 1)]
 
     def draw(self, c: Canvas, x: int, y: int) -> None:
+        self.paste(c.to_image(), x, y)
+
+    def paste(self, img: Image.Image, x: int, y: int) -> None:
         layer = Image.new("RGBA", self.img.size)
-        layer.paste(c.to_image(), (x, y))
+        layer.paste(img, (x, y))
         self.img.alpha_composite(layer)
 
     def centre(self, c: float, r: float) -> tuple[int, int]:
@@ -48,9 +51,21 @@ class Scene:
         return s, c.flipped() if spec.get("flip") else c
 
     def put(self, spec: dict) -> None:
+        """`layers` stacks sprites sharing one pivot; `angle` turns them clockwise, on the low-res grid."""
+        for name in spec.get("layers", []):
+            self.put({**{k: v for k, v in spec.items() if k != "layers"}, "sprite": name})
+        if "layers" in spec:
+            return
         s, c = self.frame(spec)
         x, y = self.centre(*spec["cell"]) if "cell" in spec else spec["at"]
         dx, dy = spec.get("offset", (0, 0))
+        if angle := spec.get("angle"):
+            side = 2 * max(c.w, c.h)
+            img = Image.new("RGBA", (side + 1, side + 1))
+            img.paste(c.to_image(), (side // 2 - s.pivot[0], side // 2 - s.pivot[1]))
+            img = img.rotate(-angle, Image.NEAREST, center=(side / 2 + .5, side / 2 + .5))
+            self.paste(img, x + dx - side // 2, y + dy - side // 2)
+            return
         px = c.w - s.pivot[0] if spec.get("flip") else s.pivot[0]
         self.draw(c, x + dx - px, y + dy - s.pivot[1])
 

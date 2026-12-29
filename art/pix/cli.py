@@ -66,6 +66,12 @@ def cmd_scene(a) -> int:
     return 0
 
 
+def cmd_symbols(a) -> int:
+    found = [sprite.load(p) for p in sprite.all_paths() if p.parent.name in ("runes", "bindrunes")]
+    _save(preview.symbols(found), BUILD / "symbols.png")
+    return 0
+
+
 def cmd_palette(a) -> int:
     _save(preview.swatches(), BUILD / "palette.png")
     return 0
@@ -97,6 +103,7 @@ def main() -> None:
     q.add_argument("--crop", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     q.add_argument("--grey", action="store_true")
     q.add_argument("--out", help="also save at 1x to this path")
+    add("symbols", cmd_symbols, "runes and bindrunes upright, mirrored and rotated", ids=False)
     add("palette", cmd_palette, "palette swatches", ids=False)
 
     a = p.parse_args()

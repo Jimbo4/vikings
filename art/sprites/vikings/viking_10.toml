@@ -1,0 +1,37 @@
+# Skald: feathered hat, moustache, war horn.
+extends = "_base"
+
+[parts.head]
+grid = """
+...........tt.
+....DBBB..tr..
+...DCBBBBtr...
+..DCCBBBBrA...
+.CCCBBBBBBBA..
+.jjjjjjjjjji..
+..oTTKTTKTSn..
+..oTTKTTKTSn..
+..oTTTTTTTSn..
+...oToooSTn...
+....ToTToS....
+.....TTTS.....
+"""
+[parts.torso]
+like = "body"
+swap = { N = "F", M = "E", L = "B" }
+[parts.weapon]
+grid = """
+.......
+sq.....
+sss....
+jjqq...
+.sqqp..
+..qppo.
+..jjpo.
+...ppo.
+...ooo.
+.TToT..
+....o..
+"""
+[parts.offhand]
+like = "none"

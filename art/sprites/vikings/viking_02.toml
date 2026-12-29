@@ -1,0 +1,47 @@
+# Shieldmaiden: blonde braids, spear and shield.
+extends = "_base"
+
+[parts.head]
+grid = """
+......jj......
+....jyyjjj....
+...jyyjjjji...
+..jyyjjjjjji..
+..jyNNNNNNji..
+..jTTTTTTTSi..
+..jTTKTTKTSi..
+..jTTKTTKTSi..
+..yTtTTTTtSi..
+.jyjTTTTTSiji.
+.yj..TTTS..ji.
+.j..........i.
+"""
+[parts.torso]
+like = "body"
+[parts.weapon]
+grid = """
+...5...
+..454..
+..454..
+..443..
+..rjr..
+...po..
+...po..
+...po..
+...po..
+.TTpT..
+...po..
+...po..
+...po..
+...no..
+"""
+[parts.offhand]
+grid = """
+..qqq..
+.qNMMo.
+qMMsMMo
+qMsqpMo
+qMMpMLo
+.qMMLo.
+..ooo..
+"""

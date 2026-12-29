@@ -1,0 +1,80 @@
+# Shared skeleton of the ten vikings. Each one supplies head, weapon, offhand and colours.
+# Faces keep eyes on rows 6-7 and the mouth on rows 8-9 of a 14x12 head, so `mouth` fits everyone.
+size = [30, 34]
+pivot = [15, 30]
+base = [["shadow", 8, 28]]
+
+[parts.none]
+outline = ""
+grid = "."
+[parts.shadow]
+outline = ""
+grid = """
+.~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~.
+"""
+[parts.mouth]
+outline = ""
+grid = """
+KKKK
+xrrx
+.xx.
+"""
+[parts.legs]
+grid = """
+nn....nn
+nn....nm
+mm....mm
+"""
+[parts.legs_tap]
+grid = """
+nn....nn
+mm....nm
+......mm
+"""
+[parts.legs_a]
+grid = """
+.nn..nn.
+mn....nn
+m......m
+"""
+[parts.legs_b]
+grid = """
+..nnnn..
+..nmnm..
+..m..m..
+"""
+[parts.body]
+grid = """
+.MNMMMMML.
+TMMMMMMMLS
+TMMMMMMMLS
+.nnnyjnnn.
+.MMMMMMLL.
+"""
+
+[animations.idle]
+fps = 4
+frames = [
+  [["legs", 11, 26], ["weapon", 20, 12], ["torso", 10, 21], ["head", 8, 10], ["offhand", 3, 19]],
+  [["legs", 11, 26], ["weapon", 20, 13], ["torso", 10, 21], ["head", 8, 11], ["offhand", 3, 20]],
+  [["legs", 11, 26], ["weapon", 20, 12], ["torso", 10, 21], ["head", 8, 10], ["offhand", 3, 19]],
+  [["legs_tap", 11, 26], ["weapon", 20, 11], ["torso", 10, 21], ["head", 8, 10], ["offhand", 3, 19]],
+]
+[animations.cheer]
+fps = 8
+frames = [
+  [["legs", 11, 26], ["weapon", 20, 13], ["torso", 10, 22], ["head", 8, 12], ["offhand", 3, 21]],
+  [["legs", 11, 23], ["weapon", 20, 5], ["torso", 10, 18], ["head", 8, 7], ["mouth", 13, 16], ["offhand", 3, 13]],
+  [["legs_a", 11, 22], ["weapon", 20, 3], ["torso", 10, 17], ["head", 8, 6], ["mouth", 13, 15], ["offhand", 3, 11]],
+  [["legs", 11, 24], ["weapon", 20, 7], ["torso", 10, 19], ["head", 8, 8], ["mouth", 13, 17], ["offhand", 3, 15]],
+]
+[animations.charge]
+fps = 10
+frames = [
+  [["legs_a", 11, 26], ["weapon", 21, 7], ["torso", 11, 21], ["head", 10, 10], ["mouth", 15, 19], ["offhand", 4, 17]],
+  [["legs_b", 11, 25], ["weapon", 21, 5], ["torso", 11, 20], ["head", 10, 9], ["mouth", 15, 18], ["offhand", 4, 16]],
+  [["legs_a", 11, 26], ["weapon", 21, 7], ["torso", 11, 21], ["head", 10, 10], ["mouth", 15, 19], ["offhand", 4, 17]],
+  [["legs_b", 11, 25], ["weapon", 21, 6], ["torso", 11, 20], ["head", 10, 9], ["mouth", 15, 18], ["offhand", 4, 15]],
+]

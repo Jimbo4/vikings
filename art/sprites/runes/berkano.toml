@@ -1,0 +1,16 @@
+generator = "icons.rune"
+pivot = [6, 6]
+[params]
+colours = "DCB"
+ink = "Y"
+glyph = """
+####..
+##.##.
+##..##
+##.##.
+####..
+##.##.
+##..##
+##.##.
+####..
+"""
