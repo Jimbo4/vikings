@@ -1,0 +1,87 @@
+"""Run with: uv run python -m unittest discover tests"""
+import tempfile
+import unittest
+from pathlib import Path
+
+from pix import SCENES, export, font, lint, palette, scene, sprite
+from pix.canvas import Canvas
+from pix.gen import terrain
+
+
+class CanvasTest(unittest.TestCase):
+    def test_mirror_and_outline(self):
+        self.assertEqual(Canvas.from_text("ab", "even").px, [list("abba")])
+        self.assertEqual(Canvas.from_text("ab", "odd").px, [list("aba")])
+        self.assertEqual(["".join(r) for r in Canvas.from_text("a").outlined().px], [".K.", "KaK", ".K."])
+
+    def test_bad_grids_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "row 2 is 1 wide"):
+            Canvas.from_text("ab\na")
+        with self.assertRaisesRegex(ValueError, "unknown palette key"):
+            Canvas.from_text("?")
+
+    def test_part_outside_frame_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "outside"):
+            Canvas(1, 1).blit(Canvas.from_text("ab"), 0, 0)
+
+
+class SourceTest(unittest.TestCase):
+    def setUp(self):
+        self.sprites = [sprite.load(p) for p in sprite.all_paths()]
+
+    def test_every_source_passes_the_checks(self):
+        self.assertEqual({s.id: p for s in self.sprites if (p := lint.check(s))}, {})
+
+    def test_export_is_repeatable(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            for s in self.sprites:
+                one = export.write(s, Path(a))
+                two = export.write(sprite.load(sprite.find(f"{s.category}/{s.id}")), Path(b))
+                for ext in (".png", ".json"):
+                    self.assertEqual(one.with_suffix(ext).read_bytes(), two.with_suffix(ext).read_bytes(), s.id)
+
+    def test_vikings_share_animations_and_differ(self):
+        vikings = [s for s in self.sprites if s.category == "vikings"]
+        self.assertEqual(len(vikings), 10)
+        self.assertTrue(all(set(v.animations) == {"idle", "cheer", "charge"} for v in vikings))
+        self.assertEqual(len({str(v.frames[0].px) for v in vikings}), 10)
+
+    def test_shot_layers_share_frame_and_pivot(self):
+        shots = [s for s in self.sprites if s.category == "projectiles"]
+        self.assertEqual(len({(tuple(s.size), tuple(s.pivot)) for s in shots}), 1)
+
+    def test_scenes_render(self):
+        for path in SCENES.glob("*.toml"):
+            self.assertEqual({p[3] for p in scene.render(path).getdata()}, {255}, path.name)
+
+
+class LintTest(unittest.TestCase):
+    def test_open_outline_and_pivot_are_reported(self):
+        s = sprite.Sprite("x", "towers", (2, 1), (9, 0), [Canvas.from_text("aa")], {})
+        self.assertEqual(len(lint.check(s)), 2)
+
+
+class TerrainTest(unittest.TestCase):
+    def test_neighbouring_tiles_meet(self):
+        """Where two tiles share the same two cells, land must start on the same row."""
+        frames, _ = terrain.land()
+        coast = lambda col, x: [frames[col].solid(x, y) for y in range(24)]
+        for right in range(16):
+            for left in range(16):
+                shared = (left >> 1 & 1, left >> 3 & 1) == (right & 1, right >> 2 & 1)
+                if shared:
+                    a, b = sum(coast(left, 23)), sum(coast(right, 0))
+                    self.assertLessEqual(abs(a - b), 2, (left, right))
+
+
+class PaletteTest(unittest.TestCase):
+    def test_only_the_shadow_is_translucent(self):
+        self.assertEqual([k for k, (_, c) in palette.load().items() if c[3] != 255], [palette.SHADOW])
+
+    def test_missing_glyph_is_reported(self):
+        with self.assertRaisesRegex(ValueError, "no glyph"):
+            font.text("€")
+
+
+if __name__ == "__main__":
+    unittest.main()

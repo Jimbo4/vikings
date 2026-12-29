@@ -137,7 +137,7 @@ class Scene:
                 for j in range(h):
                     for i in range(w):
                         edge = i in (0, w - 1) or j in (0, h - 1)
-                        c.set(i, j, "K" if edge else (u["colours"][min(j - 1, 1)] if i <= full else "1"))
+                        c.set(i, j, "K" if edge else (u["colours"][min(j - 1, 1)] if i <= full else "k"))
                 self.draw(c, x, y)
             else:
                 self.put(u)

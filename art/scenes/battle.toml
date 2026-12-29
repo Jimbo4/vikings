@@ -33,52 +33,52 @@ at = [208, 308]
 sprite = "viking_02"
 animation = "idle"
 frame = 0
-at = [33, 321]
+at = [33, 326]
 [[object]]
 sprite = "viking_08"
 animation = "idle"
 frame = 0
-at = [75, 321]
+at = [75, 326]
 [[object]]
 sprite = "viking_01"
 animation = "cheer"
 frame = 2
-at = [117, 321]
+at = [117, 326]
 [[object]]
 sprite = "viking_10"
 animation = "idle"
 frame = 1
-at = [159, 321]
+at = [159, 326]
 [[object]]
 sprite = "viking_04"
 animation = "cheer"
 frame = 2
-at = [201, 321]
+at = [201, 326]
 [[object]]
 sprite = "viking_07"
 animation = "idle"
 frame = 0
-at = [14, 340]
+at = [14, 342]
 [[object]]
 sprite = "viking_03"
 animation = "idle"
 frame = 3
-at = [56, 340]
+at = [56, 342]
 [[object]]
 sprite = "viking_05"
 animation = "idle"
 frame = 0
-at = [98, 340]
+at = [98, 342]
 [[object]]
 sprite = "viking_09"
 animation = "idle"
 frame = 1
-at = [140, 340]
+at = [140, 342]
 [[object]]
 sprite = "viking_06"
 animation = "cheer"
 frame = 1
-at = [182, 340]
+at = [182, 342]
 
 # Lookout is selected: free cells are marked.
 [[ground]]
@@ -280,65 +280,65 @@ at = [200, 369]
 [[ui]]
 panel = "card"
 frame = 1
-rect = [4, 387, 40, 62]
+rect = [1, 387, 42, 62]
 [[ui]]
 panel = "card"
-rect = [46, 387, 40, 62]
+rect = [44, 387, 42, 62]
 [[ui]]
 panel = "card"
-rect = [88, 387, 40, 62]
+rect = [87, 387, 42, 62]
 [[ui]]
 panel = "card"
-rect = [130, 387, 40, 62]
+rect = [130, 387, 42, 62]
 [[ui]]
 panel = "card"
 frame = 2
-rect = [172, 387, 40, 62]
+rect = [173, 387, 42, 62]
 [[ui]]
 sprite = "lookout"
-at = [24, 424]
+at = [22, 424]
 [[ui]]
 sprite = "catapult"
-at = [66, 422]
+at = [65, 422]
 [[ui]]
 sprite = "brazier"
 at = [108, 424]
 [[ui]]
 sprite = "menhir"
 frame = 1
-at = [150, 424]
+at = [151, 424]
 [[ui]]
 sprite = "coin"
-at = [16, 430]
+at = [14, 430]
 [[ui]]
 text = "30"
-at = [22, 425]
+at = [20, 425]
 colour = "y"
 [[ui]]
 sprite = "kenaz"
-at = [12, 440]
+at = [10, 440]
 [[ui]]
 sprite = "berkano"
-at = [24, 440]
+at = [22, 440]
 [[ui]]
 sprite = "socket"
-at = [36, 440]
+at = [34, 440]
 [[ui]]
 sprite = "coin"
-at = [58, 430]
+at = [57, 430]
 [[ui]]
 text = "55"
-at = [64, 425]
+at = [63, 425]
 colour = "y"
 [[ui]]
 sprite = "isa"
-at = [54, 440]
+at = [53, 440]
 [[ui]]
 sprite = "socket"
-at = [66, 440]
+at = [65, 440]
 [[ui]]
 sprite = "socket"
-at = [78, 440]
+at = [77, 440]
 [[ui]]
 sprite = "coin"
 at = [100, 430]
@@ -357,17 +357,17 @@ sprite = "socket"
 at = [120, 440]
 [[ui]]
 sprite = "coin"
-at = [142, 430]
+at = [143, 430]
 [[ui]]
 text = "40"
-at = [148, 425]
+at = [149, 425]
 colour = "y"
 [[ui]]
 sprite = "thurisaz"
-at = [138, 440]
+at = [139, 440]
 [[ui]]
 sprite = "socket"
-at = [150, 440]
+at = [151, 440]
 [[ui]]
 sprite = "socket"
-at = [162, 440]
+at = [163, 440]

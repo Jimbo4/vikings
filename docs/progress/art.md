@@ -1,16 +1,20 @@
 # Avanzamento: ART
 
 **Fatto:**
-- A1a e A1b: strumento `pix` in `art/` (sprite in TOML con griglie di testo, parti, contorno automatico, controlli, esportazione, anteprime, scene).
-- Tavolozza `art/palette.toml`; primi sprite di caselle, 4 torri, 3 nemici, rune, interfaccia.
+- A1: strumento `pix` in `art/`, con controlli, esportazione ripetibile, anteprime, scene, test e guida (`art/README.md`).
+- A2a: tavolozza e regole in `art/STYLE.md`.
+- A2b: schermata finta `art/scenes/battle.toml` con dieci vichinghi, 4 torri, 3 nemici, zattere e tre frecce infuocate (Kenaz + Berkano).
+- Tavola dei simboli per D-006: 5 rune e 5 bindrune, `uv run pix symbols`.
+- Colpi a strati: `art/scenes/shots.toml`.
 
-**In corso:**
-- A1c: `art/README.md` e test in `art/tests/`.
-- A2: dieci vichinghi sulla riva (attesa, esultanza, partenza) al posto del villaggio, runa `berkano`, colpi a strati, `art/STYLE.md`, schermata `art/scenes/battle.toml`.
-- Tavola dei simboli dritti, specchiati e ruotati (D-006), prima di A3.
+**In corso:** A2c, in attesa della revisione di GM sulla schermata e di QA sui simboli.
 
-**Prossimo passo:** `cd art && uv run pix scene battle`, poi guardare `art/build/scene_battle@5x.png`.
+**Prossimo passo:** applicare le correzioni, poi A3a: esportare le caselle con `cd art && uv run pix build`.
 
 **Da sapere:**
-- Niente è ancora esportato in `game/assets/`: la produzione in serie (A3) parte dopo l'approvazione di GM.
-- Terreno a griglia doppia: le caselle di terra sono sfalsate di mezza casella, 16 per tipo.
+- Niente è ancora in `game/assets/`: si esporta dopo l'approvazione.
+- Mancano per A3: nemici `side`/`down`/`up` completi (ora barchino solo `side`, nave e corvo solo `down`), torri di grado 2 e 3, attacco del braciere, effetti di impatto e stati, minuscole e accenti nel font.
+- DEV deve sapere che il terreno usa una griglia doppia e che i colpi sono strati sovrapposti con lo stesso pivot: regole in `art/STYLE.md`.
+- Hagalaz ruotata di 90 gradi somiglia a una Z: le rune non si ruotano mai nel gioco. Da confermare con QA.
+- Thurisaz + Berkano mostra tre scariche insieme: partono da fotogrammi diversi per non sembrare saette parallele. Da confermare con QA.
+- Pillow 12.0.0 (licenza MIT-CMU) è l'unica dipendenza dello strumento; hatchling 1.28.0 serve solo a installarlo. Da registrare in `docs/decisions.md`.
