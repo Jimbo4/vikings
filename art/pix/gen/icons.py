@@ -7,7 +7,7 @@ def _single(c: Canvas):
     return [c], {"idle": {"from": 0, "count": 1, "fps": 0, "loop": False}}
 
 
-def rune(glyph: str, colour: str, ink: str = "6", size: int = 11):
+def rune(glyph: str, colour: str, ink: str = "6", size: int = 11, outline: bool = True):
     """Rune stone, 13x13 with the outline: one flat colour and the sign."""
     c, last = Canvas(size, size), size - 1
     for y in range(size):
@@ -20,7 +20,7 @@ def rune(glyph: str, colour: str, ink: str = "6", size: int = 11):
         for x, bit in enumerate(row):
             if bit == "#":
                 c.set(ox + x, oy + y, ink)
-    return _single(c.outlined())
+    return _single(c.outlined() if outline else c)
 
 
 def rune_large(strokes: list[list[list[float]]], colour: str, ink: str = "6", size: int = 27, pen: int = 4):

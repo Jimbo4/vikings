@@ -33,28 +33,28 @@ cell = [5, 8]
 offset = [0, 5]
 [[object]]
 sprite = "skiff"
-animation = "down"
-cell = [7, 3]
+animation = "side"
+cell = [5, 2]
+flip = true
 [[object]]
 sprite = "skiff"
 animation = "down"
-cell = [7, 2]
-frame = 1
+cell = [7, 4]
 [[object]]
 sprite = "shield_ship"
 animation = "side"
-cell = [1, 4]
-offset = [12, 0]
+cell = [6.5, 9]
 [[object]]
 sprite = "hel_raven"
 animation = "down"
-cell = [7, 8]
+cell = [3, 7]
+offset = [4, 10]
 z = 60
 [[object]]
 sprite = "eagle"
 animation = "dive"
 cell = [6, 7]
-offset = [4, -24]
+offset = [6, -6]
 z = 90
 [[ground]]
 sprite = "zone_burning"

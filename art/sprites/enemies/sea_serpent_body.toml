@@ -1,0 +1,78 @@
+# One hump of the fjord serpent. Round, so that pieces 19 px apart join at any angle: curves need no drawing of their own.
+size = [30, 28]
+pivot = [15, 16]
+size_class = "segment"
+body = ["hump"]
+
+[parts.foam]
+outline = ""
+grid = """
+..ffffffffffffffffffff..
+ffffffffffffffffffffffff
+.ffffffffffffffffffffff.
+"""
+[parts.foam_low]
+outline = ""
+grid = """
+...ffffffffffffffffff...
+.ffffffffffffffffffffff.
+...ffffffffffffffffff...
+"""
+[parts.hump]
+grid = """
+........CCCCCC........
+.....CCCCCCCCCCCC.....
+....CCCCCCCCCCCCCC....
+...CCCCCCCCCCCCCCCC...
+..CCCCCCCCCCCCCCCCCC..
+.CCCCCCCCCCCCCCCCCCCC.
+.CCCCCCCCCCCCCCCCCCCC.
+.CCCCCCCCCCCCCCCCCCCC.
+CCCCCCCCCCCCCCCCCCCCCC
+BBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBB
+.BBBBBBBBBBBBBBBBBBBB.
+"""
+[parts.crest]
+grid = """
+...j........
+..jjj.......
+..jjjj......
+.jjjjjj.....
+.jjjjjjjj...
+.jjjjjjjjj..
+jjjjjjjjjjj.
+"""
+[parts.crest_front]
+grid = """
+jj
+jj
+jj
+jj
+jj
+jj
+"""
+[animations.side]
+fps = 3
+frames = [
+  [["foam", 3, 22], ["crest", 9, 3], ["hump", 4, 8]],
+  [["foam_low", 3, 22], ["crest", 9, 4], ["hump", 4, 9]],
+]
+[animations.down]
+fps = 3
+frames = [
+  [["foam", 3, 22], ["crest_front", 14, 4], ["hump", 4, 8]],
+  [["foam_low", 3, 22], ["crest_front", 14, 5], ["hump", 4, 9]],
+]
+[animations.up]
+fps = 3
+frames = [
+  [["foam", 3, 22], ["hump", 4, 8], ["crest_front", 14, 5]],
+  [["foam_low", 3, 22], ["hump", 4, 9], ["crest_front", 14, 6]],
+]
+
+[lint]
+outline = "the wake has no ink edge"

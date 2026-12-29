@@ -1,0 +1,88 @@
+# Tail of the fjord serpent.
+size = [30, 28]
+pivot = [15, 16]
+size_class = "segment"
+body = ["tail", "tail_front"]
+
+[parts.foam]
+outline = ""
+grid = """
+..ffffffffffffffffffff..
+ffffffffffffffffffffffff
+.ffffffffffffffffffffff.
+"""
+[parts.foam_low]
+outline = ""
+grid = """
+...ffffffffffffffffff...
+.ffffffffffffffffffffff.
+...ffffffffffffffffff...
+"""
+[parts.tail]
+grid = """
+............j.......
+jj........jj........
+.jjjj...jjjj........
+.jjjjjjjjjjj........
+..jjjjjjjjj.........
+...jjjjjjjj.........
+...jjjjjjjj.........
+....jjjjjj..........
+.....CCCCC..........
+.....CCCCC..........
+.....CCCCCC.........
+.....CCCCCCCC.......
+......CCCCCCCCCCCCCC
+......CCCCCCCCCCCCCC
+.......CCCCCCCCCCCCC
+.......BBBBBBCCCCCCC
+........BBBBBBBBBBBB
+........BBBBBBBBBBBB
+.........BBBBBBBBBBB
+....................
+"""
+[parts.tail_front]
+mirror = "even"
+grid = """
+j.......
+jjj.....
+jjjjj...
+.jjjjjj.
+.jjjjjjj
+.jjjjjjj
+..jjjjjj
+...jjjjj
+.....Cjj
+.....CCC
+....CCCC
+....CCCC
+....CCCC
+....CCCC
+...CCCCC
+...CCCCC
+..BBBBBB
+.BBBBBBB
+.BBBBBBB
+........
+"""
+[animations.side]
+fps = 3
+frames = [
+  [["foam", 3, 22], ["tail", 6, 3]],
+  [["foam_low", 3, 22], ["tail", 6, 4]],
+]
+[animations.down]
+fps = 3
+frames = [
+  [["foam", 3, 22], ["tail_front", 7, 3]],
+  [["foam_low", 3, 22], ["tail_front", 7, 4]],
+]
+[animations.up]
+fps = 3
+frames = [
+  [["foam", 3, 22], ["tail_front", 7, 3]],
+  [["foam_low", 3, 22], ["tail_front", 7, 4]],
+]
+
+[lint]
+outline = "the wake has no ink edge"

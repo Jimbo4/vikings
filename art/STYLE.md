@@ -26,6 +26,8 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 | `small` | 20-28 x 24-36 | Torri, barchino |
 | `flyer` | 24-32 x 12-24 | Corvo |
 | `large` | 32-40 x 32-40 | Nave scudata |
+| `large_flyer` | 42-58 x 20-40 | Drago di Hel |
+| `segment` | 18-30 x 15-26 | Un pezzo del serpente, circa una casella |
 | `boss` | 56-96 x 56-96 | Boss |
 
 - ✓ Torri, nemici e vichinghi dichiarano `size_class` e devono starci dentro.
@@ -87,10 +89,17 @@ Ordine dal fondo: `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arro
 
 ## Interfaccia
 
-- Lastra blu notte, trave di legno liscia, pannelli piatti. La carta scelta è più alta di 3 px, chiara e con bordo giallo: si distingue anche in grigio. Pulsanti blu, oro per l'azione che conta.
-- Pulsanti almeno 26x26 px, cioè circa 47 pt su un telefono largo 390 pt.
-- Primi 31 px liberi per notch e barra di stato, ultimi 19 per la barra di sistema.
-- Testo con contorno `ink`, alto almeno 7 px.
+Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune`, `battle_rune_odin` e `battle_tower`.
+
+- **Piani:** uno solo, scuro (`k`), sopra e sotto il campo. `ui/plane` è bianco e si tinge: `k` fondo, `1` scelta corrente e azioni secondarie, `j` azione principale. Mai bordi, mai un riquadro dentro un altro.
+- **Oro** solo per l'azione che conta: prossima ondata, potenziamento, slot dove posare la runa scelta.
+- **Zattere:** `ui/raft_<id>`, un quadretto per casella, mai ridimensionate.
+- **Torri:** lo sprite del gioco in piedi sul pannello. Prezzo e `runes_small` sotto la torre. Se costa troppo si attenua tutto: opacità 35%.
+- **Scelta della runa:** `runes_large` e, sotto le torri, `runes` con `ui/slot`. Il nome di una fusione compare solo se già scoperta, altrimenti "???".
+- **Caratteri:** `fonts/saga` per titoli e numeri (solo maiuscole: passare il testo in maiuscolo), `fonts/skald` per le frasi. Sempre a dimensione 12 o multipli interi. `_outline` ha già il contorno `ink`; la versione liscia serve sul bianco del fumetto.
+- **Fumetto:** `ui/plane` senza tinta, `ui/tail` sotto, testo `skald` color `K`.
+- Aree da toccare di almeno 27x27 px anche quando il simbolo è più piccolo.
+- I tre colpi di Berkano partono già aperti: 22 gradi e almeno 34 px dalla torre, così si contano.
 
 ## I dieci vichinghi
 

@@ -84,24 +84,29 @@ font = "skald"
 [[ui]]
 anchor = "panel"
 plane = "1"
-rect = [42, 46, 58, 27]
+rect = [42, 46, 72, 27]
 [[ui]]
 anchor = "panel"
-sprite = "coin"
-at = [58, 59]
+text = "Vendi"
+at = [50, 56]
+font = "skald"
 [[ui]]
 anchor = "panel"
 text = "+55"
-at = [66, 56]
+at = [77, 56]
+[[ui]]
+anchor = "panel"
+sprite = "coin"
+at = [104, 60]
 [[ui]]
 anchor = "panel"
 plane = "j"
-rect = [104, 46, 108, 27]
+rect = [118, 46, 94, 27]
 [[ui]]
 anchor = "panel"
 sprite = "up"
-at = [142, 59]
+at = [150, 59]
 [[ui]]
 anchor = "panel"
 text = "110"
-at = [153, 56]
+at = [161, 56]

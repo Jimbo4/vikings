@@ -31,13 +31,13 @@ def symbols(sprites: list[Sprite], scale: int = 6) -> Image.Image:
     """Every symbol upright, mirrored and rotated, to spot look-alikes of banned signs (D-006)."""
     turns = [("upright", None), ("mirrored", Image.FLIP_LEFT_RIGHT), ("rot 90", Image.ROTATE_270),
              ("rot 180", Image.ROTATE_180), ("rot 270", Image.ROTATE_90)]
-    box, label = 24 * scale, 90
+    box, label = (max(max(s.size) for s in sprites) + 3) * scale, 130
     out = Image.new("RGBA", (label + box * len(turns), 20 + box * len(sprites)), palette.rgba("2"))
     draw = ImageDraw.Draw(out)
     for col, (name, _) in enumerate(turns):
         draw.text((label + col * box + 8, 4), name, fill="white")
     for row, s in enumerate(sprites):
-        draw.text((6, 20 + row * box + box // 2 - 6), s.id, fill="white")
+        draw.text((6, 20 + row * box + box // 2 - 6), f"{s.category}/{s.id}", fill="white")
         for col, (_, turn) in enumerate(turns):
             img = enlarge(s.frames[0].to_image(), scale)
             img = img if turn is None else img.transpose(turn)

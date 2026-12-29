@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://ccljrrox4bjcb"
+path="res://.godot/imported/saga.fnt-e9e75f6899a8ba04248455c84b01d653.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/saga.fnt"
+dest_files=["res://.godot/imported/saga.fnt-e9e75f6899a8ba04248455c84b01d653.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

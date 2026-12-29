@@ -1,68 +1,69 @@
-# The hand: figures standing on the panel, price below, runes of the type beside. No frames.
+# The hand: figures standing on the panel, price and runes of the type below. No frames.
 [[ui]]
 anchor = "panel"
 sprite = "lookout"
 animation = "idle_1"
-at = [15, 62]
+at = [21, 61]
 [[ui]]
 anchor = "panel"
 text = "50"
-at = [16, 66]
-align = "centre"
+at = [4, 66]
 colour = "6"
 [[ui]]
 anchor = "panel"
-sprite = "runes/kenaz"
-at = [35, 34]
+sprite = "runes_small/kenaz"
+at = [24, 69]
+[[ui]]
+anchor = "panel"
+sprite = "runes_small/berkano"
+at = [34, 69]
 [[ui]]
 anchor = "panel"
 sprite = "catapult"
 animation = "idle_1"
-at = [58, 62]
+at = [64, 61]
+dim = true
 [[ui]]
 anchor = "panel"
 text = "80"
-at = [59, 66]
-align = "centre"
-colour = "3"
+at = [52, 66]
+colour = "2"
 [[ui]]
 anchor = "panel"
-sprite = "runes/isa"
-at = [78, 34]
+sprite = "runes_small/isa"
+at = [72, 69]
+dim = true
 [[ui]]
 anchor = "panel"
 sprite = "brazier"
 animation = "idle_1"
-at = [101, 62]
+at = [107, 61]
 [[ui]]
 anchor = "panel"
 text = "60"
-at = [102, 66]
-align = "centre"
+at = [100, 66]
 colour = "6"
 [[ui]]
 anchor = "panel"
 sprite = "eagle_peak"
 animation = "idle_1"
-at = [144, 62]
+at = [150, 61]
 [[ui]]
 anchor = "panel"
 text = "70"
-at = [145, 66]
-align = "centre"
+at = [143, 66]
 colour = "6"
 [[ui]]
 anchor = "panel"
 sprite = "menhir"
 animation = "idle_1"
-at = [187, 62]
+at = [193, 61]
 [[ui]]
 anchor = "panel"
 text = "60"
-at = [188, 66]
-align = "centre"
+at = [181, 66]
 colour = "6"
 [[ui]]
 anchor = "panel"
-sprite = "runes/thurisaz"
-at = [207, 34]
+sprite = "runes_small/thurisaz"
+at = [201, 69]

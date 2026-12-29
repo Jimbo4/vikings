@@ -1,9 +1,9 @@
-# Choice of a rune between two waves.
+# Choice of a rune between two waves: a known fusion has its name, the others only ???.
 extends = ["_match", "_hud", "_rune"]
 size = [216, 384]
 origin = [0, 0]
 [anchors]
-hud = [0, 2]
+hud = [0, 1]
 panel = [0, 305]
 [[object]]
 sprite = "viking_02"
@@ -58,18 +58,18 @@ at = [203, 302]
 [[effect]]
 shot = "arrow"
 runes = ["kenaz", "berkano"]
-angle = -22
-reach = 16
-at = [128, 76]
+angle = 16
+reach = 34
+at = [114, 78]
 seed = 1
 [[effect]]
 shot = "boulder"
 runes = ["isa"]
-angle = -80
-at = [56, 146]
+angle = 12
+at = [104, 190]
 [[ui]]
 bar = 0.7
-rect = [36, 66, 24, 4]
+rect = [155, 184, 24, 4]
 [[ui]]
 bar = 0.4
-rect = [171, 168, 18, 4]
+rect = [79, 150, 18, 4]

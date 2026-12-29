@@ -23,40 +23,40 @@ def _save(img, path: Path) -> None:
     print(path)
 
 
+def _report(sprites: list[sprite.Sprite]) -> int:
+    problems = [f"{s.category}/{s.id}: {problem}" for s in sprites for problem in lint.check(s)]
+    print("\n".join([*problems, f"{len(sprites)} sprites, {len(problems)} problems"]))
+    return 1 if problems else 0
+
+
 def cmd_check(a) -> int:
-    bad = 0
-    sprites = _load(a.ids)
-    for s in sprites:
-        for problem in lint.check(s):
-            print(f"{s.category}/{s.id}: {problem}")
-            bad += 1
-    print(f"{len(sprites)} sprites, {bad} problems")
-    return 1 if bad else 0
+    return _report(_load(a.ids))
 
 
 def cmd_build(a) -> int:
-    if cmd_check(a):
-        return 1
     root = Path(a.out) if a.out else ASSETS
-    held = [s for s in _load(a.ids) if {s.id, s.category} & set(sprite.held())]
-    ready = [s for s in _load(a.ids) if s not in held]
+    names = [i for i in a.ids if i != "fonts"]
+    fonts = not a.ids or "fonts" in a.ids
+    sprites = _load(names) if names or not a.ids else []
+    if _report(sprites):
+        return 1
+    held = [s for s in sprites if {s.id, s.category} & set(sprite.held())]
     if held:
-        print(f"held back, see export.toml: {', '.join(s.id for s in held)}")
-    if a.verify:
-        stale = []
-        with tempfile.TemporaryDirectory() as tmp:
-            for s in ready:
-                png = export.write(s, Path(tmp))
-                for made in (png, png.with_suffix(".json")):
-                    ref = root / made.relative_to(tmp)
-                    if not ref.exists() or ref.read_bytes() != made.read_bytes():
-                        stale.append(str(ref))
-        print("\n".join(stale) or "exported files match the sources")
-        return 1 if stale else 0
-    for s in ready:
-        export.write(s, root)
-    print(f"exported to {root}")
-    return 0
+        print(f"held back, see export.toml: {', '.join(f'{s.category}/{s.id}' for s in held)}")
+
+    def write(where: Path) -> list[Path]:
+        made = [export.write(s, where) for s in sprites if s not in held]
+        return [f for png in made for f in (png, png.with_suffix(".json"))] + (export.fonts(where) if fonts else [])
+
+    if not a.verify:
+        write(root)
+        print(f"exported to {root}")
+        return 0
+    with tempfile.TemporaryDirectory() as tmp:
+        pairs = [(root / made.relative_to(tmp), made) for made in write(Path(tmp))]
+        stale = [str(ref) for ref, made in pairs if not ref.exists() or ref.read_bytes() != made.read_bytes()]
+    print("\n".join(stale) or "exported files match the sources")
+    return 1 if stale else 0
 
 
 def cmd_preview(a) -> int:
@@ -92,7 +92,7 @@ def cmd_compare(a) -> int:
 
 
 def cmd_symbols(a) -> int:
-    found = [sprite.load(p) for p in sprite.all_paths() if p.parent.name in ("runes", "bindrunes")]
+    found = [sprite.load(p) for p in sprite.all_paths() if p.parent.name.startswith("runes") or p.parent.name == "bindrunes"]
     _save(preview.symbols(found), BUILD / "symbols.png")
     return 0
 
@@ -114,7 +114,7 @@ def main() -> None:
         return q
 
     add("check", cmd_check, "check palette, size, pivot and outlines")
-    q = add("build", cmd_build, "check, then export PNG strips and JSON to game/assets")
+    q = add("build", cmd_build, "check, then export PNG strips, JSON and fonts to game/assets (`fonts` is a category too)")
     q.add_argument("--out", help="another output folder")
     q.add_argument("--verify", action="store_true", help="write nothing; fail if exported files are out of date")
     q = add("preview", cmd_preview, "enlarged sheet of all frames, in art/build")

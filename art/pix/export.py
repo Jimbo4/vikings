@@ -4,6 +4,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from . import font
 from .sprite import Sprite
 
 
@@ -24,3 +25,36 @@ def write(s: Sprite, root: Path) -> Path:
         meta["margins"] = s.margins
     (folder / f"{s.id}.json").write_text(json.dumps(meta, indent=2) + "\n")
     return png
+
+
+def fonts(root: Path) -> list[Path]:
+    """BMFont files. `<name>` is plain and takes any colour; `<name>_outline` has the ink outline baked in."""
+    folder, out = root / "fonts", []
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in font.NAMES:
+        for suffix, edge in (("", 0), ("_outline", 1)):
+            out += _font(folder / f"{name}{suffix}", name, edge)
+    return out
+
+
+def _font(path: Path, name: str, edge: int, width: int = 128) -> list[Path]:
+    x = y = 0
+    drawn, rows = [], []
+    for ch in sorted(font.glyphs(name)):
+        img = font.text(ch, outline="K" if edge else None, name=name).to_image()
+        if x + img.width > width:
+            x, y = 0, y + img.height + 1
+        drawn.append((img, x, y))
+        advance = img.width - 2 * edge + 1
+        rows.append(f"char id={ord(ch)} x={x} y={y} width={img.width} height={img.height} "
+                    f"xoffset={-edge} yoffset={-edge} xadvance={advance} page=0 chnl=15")
+        x += img.width + 1
+    page = Image.new("RGBA", (width, y + drawn[-1][0].height))
+    for img, left, top in drawn:
+        page.paste(img, (left, top))
+    page.save(path.with_suffix(".png"), optimize=True)
+    head = [f'info face="{name}" size={font.HEIGHT} bold=0 italic=0 unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=0,0',
+            f"common lineHeight={font.HEIGHT} base={font.ABOVE + font.CAP} scaleW={page.width} scaleH={page.height} pages=1 packed=0",
+            f'page id=0 file="{path.name}.png"', f"chars count={len(rows)}"]
+    path.with_suffix(".fnt").write_text("\n".join(head + rows) + "\n")
+    return [path.with_suffix(".png"), path.with_suffix(".fnt")]

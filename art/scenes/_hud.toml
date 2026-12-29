@@ -1,4 +1,8 @@
-# Top line: symbols and numbers only. Touch areas (27x27) are wider than the symbols.
+# Top band: the same dark plane as the panel, symbols and numbers only. Touch areas (27x27) are wider than the symbols.
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [0, -60, 216, 79]
 [[ui]]
 anchor = "hud"
 sprite = "viking"

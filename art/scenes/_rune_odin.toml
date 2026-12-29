@@ -1,0 +1,203 @@
+# Choice of a rune: a sheet slides up, the towers stay. Tap a rune, then the gold slot of a tower.
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, -108, 216, 300]
+[[ui]]
+anchor = "panel"
+text = "SCEGLI UNA RUNA"
+at = [108, -100]
+align = "centre"
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [4, -88, 68, 50]
+[[ui]]
+anchor = "panel"
+sprite = "runes_large/isa"
+at = [38, -68]
+[[ui]]
+anchor = "panel"
+text = "Isa"
+at = [38, -49]
+align = "centre"
+font = "skald"
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "runes_large/berkano"
+at = [108, -68]
+[[ui]]
+anchor = "panel"
+text = "Berkano"
+at = [108, -49]
+align = "centre"
+font = "skald"
+colour = "3"
+[[ui]]
+anchor = "panel"
+sprite = "runes_large/hagalaz"
+at = [178, -68]
+[[ui]]
+anchor = "panel"
+text = "Hagalaz"
+at = [178, -49]
+align = "centre"
+font = "skald"
+colour = "3"
+[[ui]]
+anchor = "panel"
+text = "Il colpo raffredda, poi congela."
+at = [108, -32]
+align = "centre"
+font = "skald"
+[[ui]]
+anchor = "panel"
+sprite = "runes/isa"
+at = [32, -9]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [45, -12]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "runes/kenaz"
+at = [58, -9]
+[[ui]]
+anchor = "panel"
+sprite = "loyly"
+at = [82, -9]
+[[ui]]
+anchor = "panel"
+text = "Löyly"
+at = [96, -12]
+font = "skald"
+[[ui]]
+anchor = "panel"
+sprite = "runes/isa"
+at = [136, -9]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [149, -12]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "runes/thurisaz"
+at = [162, -9]
+[[ui]]
+anchor = "panel"
+text = "???"
+at = [174, -12]
+colour = "3"
+[[ui]]
+anchor = "panel"
+sprite = "lookout"
+animation = "idle_1"
+at = [21, 53]
+[[ui]]
+anchor = "panel"
+sprite = "runes/kenaz"
+at = [9, 63]
+[[ui]]
+anchor = "panel"
+sprite = "runes/berkano"
+at = [22, 63]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [29, 57, 13, 13]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [36, 60]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "catapult"
+animation = "idle_1"
+at = [64, 53]
+[[ui]]
+anchor = "panel"
+sprite = "runes/isa"
+at = [52, 63]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [59, 57, 13, 13]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [66, 60]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+at = [78, 63]
+[[ui]]
+anchor = "panel"
+sprite = "brazier"
+animation = "idle_1"
+at = [107, 53]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [89, 57, 13, 13]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [96, 60]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+at = [108, 63]
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+at = [121, 63]
+[[ui]]
+anchor = "panel"
+sprite = "eagle_peak"
+animation = "idle_1"
+at = [150, 53]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [132, 57, 13, 13]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [139, 60]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+at = [151, 63]
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+at = [164, 63]
+[[ui]]
+anchor = "panel"
+sprite = "menhir"
+animation = "idle_1"
+at = [193, 53]
+[[ui]]
+anchor = "panel"
+sprite = "runes/thurisaz"
+at = [181, 63]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [188, 57, 13, 13]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [195, 60]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+at = [207, 63]

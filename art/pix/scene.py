@@ -18,6 +18,7 @@ LISTS = {"object", "ground", "effect", "ui", "rafts"}
 # Shot layers from back to front; Berkano fans out three complete shots instead of adding a layer.
 SHOT_ORDER = ["kenaz", "isa", "thurisaz", "body", "hagalaz"]
 FAN = 22  # degrees
+DIM = .35  # opacity of a tower that costs too much
 # Sizes in cells of the mountains, largest first.
 BLOCKS = [(3, 2), (2, 2), (2, 1), (1, 1)]
 LAND = {"C": "scree", "R": "skerry", "V": "shore"}
@@ -90,7 +91,10 @@ class Scene:
             self.paste(img, x + dx - side // 2, y + dy - side // 2)
             return
         px = c.w - s.pivot[0] if spec.get("flip") else s.pivot[0]
-        self.draw(c, x + dx - px, y + dy - s.pivot[1])
+        img = c.to_image()
+        if spec.get("dim"):
+            img.putalpha(img.getchannel("A").point(lambda a: int(a * DIM)))
+        self.paste(img, x + dx - px, y + dy - s.pivot[1])
 
     def shot(self, spec: dict) -> None:
         """A shot from its body and runes: the reference for how the game must stack them."""

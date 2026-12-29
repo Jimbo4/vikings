@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://ddiaq4bs1ov15"
+path="res://.godot/imported/saga_outline.fnt-619413c90fa64defba3e33e0e803a526.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/saga_outline.fnt"
+dest_files=["res://.godot/imported/saga_outline.fnt-619413c90fa64defba3e33e0e803a526.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

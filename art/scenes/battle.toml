@@ -3,7 +3,7 @@ extends = ["_match", "_hud", "_home", "_towers"]
 size = [216, 468]
 origin = [0, 36]
 [anchors]
-hud = [0, 34]
+hud = [0, 26]
 panel = [0, 366]
 [[object]]
 sprite = "viking_02"
@@ -64,18 +64,18 @@ at = [210, 330]
 [[effect]]
 shot = "arrow"
 runes = ["kenaz", "berkano"]
-angle = -22
-reach = 16
-at = [128, 112]
+angle = 16
+reach = 34
+at = [114, 114]
 seed = 1
 [[effect]]
 shot = "boulder"
 runes = ["isa"]
-angle = -80
-at = [56, 182]
+angle = 12
+at = [104, 226]
 [[ui]]
 bar = 0.7
-rect = [36, 102, 24, 4]
+rect = [155, 220, 24, 4]
 [[ui]]
 bar = 0.4
-rect = [171, 204, 18, 4]
+rect = [79, 186, 18, 4]

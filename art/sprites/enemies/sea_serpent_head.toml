@@ -1,0 +1,150 @@
+# Head of the fjord serpent: it leads, the other pieces follow its trail.
+size = [36, 34]
+pivot = [17, 22]
+size_class = "segment"
+body = ["skull", "skull_front", "skull_back"]
+
+[parts.foam]
+outline = ""
+grid = """
+..ffffffffffffffffffff..
+ffffffffffffffffffffffff
+.ffffffffffffffffffffff.
+"""
+[parts.foam_low]
+outline = ""
+grid = """
+...ffffffffffffffffff...
+.ffffffffffffffffffffff.
+...ffffffffffffffffff...
+"""
+[parts.skull]
+grid = """
+............................
+............................
+............................
+jjjjjjjjj....CCCC...........
+.jjjjjjjjjCCCCCCCC..........
+..jjjjjjjjCCCCCCCC..........
+...jjjjjjjjCCCCCCCC.........
+....jjjjjjjjCCCCCCCC........
+.....jjjjCCCCCCCCCCCCC......
+.....CCCCCCCCCCCCCCCCCCCCC..
+.....CCCCCCCCCCCCCCCCCCCCCCC
+.....CCCCCCCCCCCCCCCCCCCCCCC
+.....CCCCCCCCCCCCCCCCCCCCCCC
+.....CCCCCCCCCCCCCCCCCCCCCCC
+.....CCCCCCCCCBBBBBBBBBBBBB.
+.....CCCCCCCCCBBBBBBBBBBBB..
+.....CCCCCCCCCCBBBBBBBBBB...
+....CBBCCCCCCCCBBBBBBBBB....
+....CBBBBCCCCCCC............
+....CBBBBCCCCCCC............
+....BBBBBCCCCCCC............
+....BBBBBBCCCCCCC...........
+....BBBBBBCCCCCCC...........
+....BBBBBBCCCCCCC...........
+"""
+[parts.skull_front]
+mirror = "even"
+grid = """
+j..........
+jjj........
+.jjj.......
+.jjjj....CC
+.jjjjCCCCCC
+..jCCCCCCCC
+..jCCCCCCCC
+..jCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+...CCCCCCCC
+...CBBBBBBB
+....CBBBBBB
+....BBBBBBB
+....BBBBBBB
+....BBBBBBB
+....BBBBBBB
+...BBBBBBBB
+...BBBBBBBB
+...BBBBBBBB
+...BBBBBBBB
+"""
+[parts.skull_back]
+mirror = "even"
+grid = """
+j..........
+jjj........
+.jjj.......
+.jjjj....CC
+.jjjjCCCCCC
+..jCCCCCCCC
+..jCCCCCCCC
+..jCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+..CCCCCCCCC
+...BBBBBBBB
+...BBBBBBBB
+...BBBBBBBB
+...BBBBBBBB
+...BBBBBBBB
+...BBBBBBBB
+"""
+[parts.eye]
+outline = "K"
+grid = """
+FF
+FF
+"""
+[parts.eyes]
+outline = "K"
+grid = """
+FF......FF
+FF......FF
+"""
+[parts.nose]
+outline = ""
+grid = """
+KK..KK
+"""
+[parts.crest_front]
+grid = """
+jj
+jj
+jj
+jj
+jj
+jj
+"""
+[animations.side]
+fps = 3
+frames = [
+  [["foam", 5, 27], ["skull", 4, 4], ["eye", 18, 10]],
+  [["foam_low", 5, 27], ["skull", 4, 5], ["eye", 18, 11]],
+]
+[animations.down]
+fps = 3
+frames = [
+  [["foam", 5, 27], ["skull_front", 6, 4], ["eyes", 12, 12], ["nose", 14, 19]],
+  [["foam_low", 5, 27], ["skull_front", 6, 5], ["eyes", 12, 13], ["nose", 14, 20]],
+]
+[animations.up]
+fps = 3
+frames = [
+  [["foam", 5, 27], ["skull_back", 6, 4], ["crest_front", 16, 6]],
+  [["foam_low", 5, 27], ["skull_back", 6, 5], ["crest_front", 16, 7]],
+]
+
+[lint]
+outline = "the wake has no ink edge"

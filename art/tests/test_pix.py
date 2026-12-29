@@ -1,9 +1,10 @@
 """Run with: uv run python -m unittest discover tests"""
+import csv
 import tempfile
 import unittest
 from pathlib import Path
 
-from pix import SCENES, export, font, lint, palette, scene, sprite
+from pix import ART, SCENES, export, font, lint, palette, scene, sprite
 from pix.canvas import Canvas
 from pix.gen import terrain
 
@@ -56,6 +57,19 @@ class SourceTest(unittest.TestCase):
     def test_scenes_render(self):
         for path in SCENES.glob("[!_]*.toml"):
             self.assertEqual({p[3] for p in scene.render(path).getdata()}, {255}, path.name)
+
+
+class FontTest(unittest.TestCase):
+    def test_fonts_cover_the_texts_of_the_game(self):
+        with open(ART.parent / "game/locale/strings.csv", newline="") as table:
+            used = {ch for row in csv.reader(table) for cell in row[1:] for ch in cell} - set("{}\n")
+        self.assertEqual(used - set(font.glyphs("skald")), set())
+        self.assertEqual({ch.upper() for ch in used} - set(font.glyphs("saga")), set())
+
+    def test_exported_fonts_are_reproducible(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            for one, two in zip(export.fonts(Path(a)), export.fonts(Path(b))):
+                self.assertEqual(one.read_bytes(), two.read_bytes(), one.name)
 
 
 class LintTest(unittest.TestCase):

@@ -1,5 +1,6 @@
-# A bare light rock with a nest. The eagle is a separate sprite (towers/eagle), always in flight.
-# Grades: 1 rock, 2 a second rock, 3 gold round the nest.
+# A nest on a wooden scaffold round a rock: wood says it is ours, not one more mountain.
+# The eagle is a separate sprite (projectiles/eagle), always in flight.
+# Grades: 1 scaffold, 2 crossed beams, 3 gold round the nest.
 size = [32, 40]
 pivot = [16, 34]
 size_class = "small"
@@ -7,109 +8,130 @@ size_class = "small"
 [parts.shadow]
 outline = ""
 grid = """
-.~~~~~~~~~~~~~~~~~~~~~~~~~~.
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+.~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
 """
 [parts.rock]
 grid = """
-.........333332.........
-.........333332.........
-........33333332........
-........333333322.......
-.......3333333322.......
-.......33333333222......
-......333333333222......
-......3333333333222.....
-.....33333333333222.....
-.....333333333332222....
-....33333333333322222...
-....33333333333322222...
-...3333333333333322222..
-...3333333333333322222..
-..333333333333333222222.
-..333333333333333222222.
-.33333333333333332222222
-.33333333333333332222222
-.33333333333333332222222
-.33333333333333332222222
-.33333333333333332222222
-.33333333333333332222222
+...3333332222...
+...33333322222..
+...33333322222..
+...33333322222..
+..333333322222..
+..3333333222222.
+..3333333222222.
+..3333333222222.
+.33333333222222.
+.333333332222222
+.333333332222222
+.333333332222222
+3333333332222222
+3333333332222222
+3333333332222222
+3333333332222222
+3333333332222222
+3333333332222222
+3333333332222222
 """
-[parts.side]
+[parts.leg]
 grid = """
-.....33.....
-....3332....
-...333322...
-..33333222..
-.3333332222.
-333333322222
-333333322222
-333333322222
-333333322222
-333333322222
-333333322222
-333333322222
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+ppoo
+"""
+[parts.platform]
+grid = """
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+"""
+[parts.cross]
+grid = """
+pp..............oo
+pppp..........oooo
+..ppp........ooo..
+...pppp....oooo...
+.....ppp..ooo.....
+......ppppoo......
+.......oppp.......
+.....oooopppp.....
+....ooo....ppp....
+..oooo......pppp..
+.ooo..........ppp.
+ooo............ppp
 """
 [parts.nest]
 grid = """
-pp..pppp..pp
-pppppppppppp
-oooooooooooo
-.oooooooooo.
-..oooooooo..
+oo..oooooooooooo..oo
+oooooooooooooooooooo
+oooooooooooooooooooo
+.nnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnn..
 """
 [parts.egg]
 grid = """
 .66.
 6666
 6666
+6666
 """
 [parts.nest_3]
 like = "nest"
-swap = { p = "j", o = "i" }
+swap = { o = "j", n = "i" }
 [animations.idle_1]
 fps = 2
-base = [["shadow", 2, 33], ["rock", 4, 12]]
-over = [["nest", 10, 8]]
+base = [["shadow", 1, 33], ["rock", 8, 14], ["leg", 4, 17], ["leg", 24, 17], ["platform", 3, 12]]
 frames = [
-  [["egg", 14, 5]],
+  [["egg", 10, 3], ["egg", 17, 3], ["nest", 6, 6]],
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 2, 33], ["rock", 4, 12]]
-over = [["side", 3, 22], ["nest", 10, 8]]
+base = [["shadow", 1, 33], ["rock", 8, 14], ["leg", 4, 17], ["leg", 24, 17], ["cross", 7, 19], ["platform", 3, 12]]
 frames = [
-  [["egg", 14, 5]],
+  [["egg", 10, 3], ["egg", 17, 3], ["nest", 6, 6]],
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 2, 33], ["rock", 4, 12]]
-over = [["side", 3, 22], ["side", 17, 22], ["nest_3", 10, 8]]
+base = [["shadow", 1, 33], ["rock", 8, 14], ["leg", 4, 17], ["leg", 24, 17], ["cross", 7, 19], ["platform", 3, 12]]
 frames = [
-  [["egg", 14, 5]],
+  [["egg", 10, 3], ["egg", 17, 3], ["nest_3", 6, 6]],
 ]
 [animations.attack_1]
 fps = 10
 loop = false
-base = [["shadow", 2, 33], ["rock", 4, 12]]
+base = [["shadow", 1, 33], ["rock", 8, 14], ["leg", 4, 17], ["leg", 24, 17], ["platform", 3, 12]]
 frames = [
-  [["nest", 10, 9]],
-  [["nest", 10, 8]],
+  [["egg", 10, 4], ["egg", 17, 4], ["nest", 6, 7]],
+  [["egg", 10, 3], ["egg", 17, 3], ["nest", 6, 6]],
 ]
 [animations.attack_2]
 fps = 10
 loop = false
-base = [["shadow", 2, 33], ["rock", 4, 12], ["side", 3, 22]]
+base = [["shadow", 1, 33], ["rock", 8, 14], ["leg", 4, 17], ["leg", 24, 17], ["cross", 7, 19], ["platform", 3, 12]]
 frames = [
-  [["nest", 10, 9]],
-  [["nest", 10, 8]],
+  [["egg", 10, 4], ["egg", 17, 4], ["nest", 6, 7]],
+  [["egg", 10, 3], ["egg", 17, 3], ["nest", 6, 6]],
 ]
 [animations.attack_3]
 fps = 10
 loop = false
-base = [["shadow", 2, 33], ["rock", 4, 12], ["side", 3, 22], ["side", 17, 22]]
+base = [["shadow", 1, 33], ["rock", 8, 14], ["leg", 4, 17], ["leg", 24, 17], ["cross", 7, 19], ["platform", 3, 12]]
 frames = [
-  [["nest_3", 10, 9]],
-  [["nest_3", 10, 8]],
+  [["egg", 10, 4], ["egg", 17, 4], ["nest_3", 6, 7]],
+  [["egg", 10, 3], ["egg", 17, 3], ["nest_3", 6, 6]],
 ]

@@ -4,6 +4,7 @@ from functools import cache
 from . import ART
 from .canvas import Canvas
 
+NAMES = ("saga", "skald")
 ABOVE = 3  # rows over the cap line, for accents on capitals
 BELOW = 2  # rows under the baseline
 CAP = 7

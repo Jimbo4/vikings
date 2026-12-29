@@ -1,0 +1,21 @@
+# Hagalaz beside a price: 9 px, no outline, only on the dark plane of the interface.
+generator = "icons.rune"
+pivot = [4, 4]
+outline = ""
+[params]
+size = 9
+outline = false
+colour = "2"
+ink = "6"
+glyph = """
+#...#
+#...#
+##..#
+#.#.#
+#..##
+#...#
+#...#
+"""
+[lint]
+detail = "the sign is fixed by D-006"
+outline = "always drawn on the dark plane"
