@@ -1,0 +1,162 @@
+# Interface, victory and defeat.
+
+[ui_tap]
+about = "Any button: a round wooden tick"
+kind = "touch"
+variants = 2
+jitter = 1
+[[ui_tap.layer]]
+wave = "sine"
+freq = [620, 470]
+fm = [1.4, 0.8]
+decay = 0.06
+
+[ui_open]
+about = "A sheet slides up"
+kind = "touch"
+[[ui_open.layer]]
+wave = "noise"
+low = [700, 2200]
+decay = 0.1
+high = 400
+attack = 0.02
+[[ui_open.layer]]
+wave = "sine"
+freq = [420, 640]
+volume = 0.25
+decay = 0.09
+
+[ui_close]
+about = "A sheet slides down, or a choice is cancelled"
+kind = "touch"
+[[ui_close.layer]]
+wave = "noise"
+low = [2000, 700]
+decay = 0.1
+high = 400
+attack = 0.015
+[[ui_close.layer]]
+wave = "sine"
+freq = [600, 400]
+volume = 0.25
+decay = 0.09
+
+[ui_error]
+about = "Not possible: two short, dull knocks, never a buzzer"
+kind = "touch"
+[[ui_error.layer]]
+wave = "triangle"
+notes = [[360, 300], [320, 260]]
+step = 0.075
+low = 1500
+decay = 0.09
+
+[ui_rotate]
+about = "The raft turns: a quick wooden creak"
+kind = "touch"
+[[ui_rotate.layer]]
+wave = "triangle"
+freq = [380, 560]
+vibrato = [34, 0.08]
+low = 2000
+decay = 0.1
+
+[pause_on]
+about = "Time stops: two notes down"
+kind = "touch"
+[[pause_on.layer]]
+wave = "triangle"
+notes = ["A5", "E5"]
+step = 0.06
+low = 2600
+decay = 0.11
+
+[pause_off]
+about = "Time starts again: two notes up"
+kind = "touch"
+[[pause_off.layer]]
+wave = "triangle"
+notes = ["E5", "A5"]
+step = 0.06
+low = 2600
+decay = 0.11
+
+[victory]
+about = "The fjord is safe: horns, then a cheerful run"
+kind = "finale"
+echo = [0.17, 0.25]
+[[victory.layer]]
+wave = "sine"
+fm = [1.0, 2.0]
+vibrato = [5, 0.008]
+attack = 0.03
+notes = ["C5", "E5", "G5", "-", "E5", "G5", "C6"]
+step = 0.14
+hold = 0.05
+decay = 0.36
+[[victory.layer]]
+wave = "triangle"
+notes = ["C4", "-", "G4", "-", "C5"]
+step = 0.14
+low = 1600
+volume = 0.4
+hold = 0.1
+decay = 0.3
+[[victory.layer]]
+wave = "triangle"
+freq = "E5"
+at = 1.0
+attack = 0.03
+hold = 0.3
+decay = 0.9
+low = 2600
+volume = 0.35
+[[victory.layer]]
+wave = "triangle"
+freq = "G5"
+at = 1.0
+attack = 0.03
+hold = 0.3
+decay = 0.9
+low = 2600
+volume = 0.35
+[[victory.layer]]
+wave = "triangle"
+freq = "C6"
+at = 1.0
+attack = 0.03
+hold = 0.3
+decay = 0.9
+low = 2600
+volume = 0.35
+
+[defeat]
+about = "The shore is empty, but Valhalla is a party: a horn that droops, then a wink"
+kind = "finale"
+echo = [0.18, 0.2]
+[[defeat.layer]]
+wave = "sine"
+fm = [1.0, 1.8]
+vibrato = [5, 0.012]
+attack = 0.04
+notes = ["G4", "F#4", "F4"]
+step = 0.3
+hold = 0.08
+decay = 0.34
+[[defeat.layer]]
+wave = "sine"
+fm = [1.0, 1.8]
+vibrato = [6, 0.03]
+attack = 0.04
+freq = ["E4", "B3"]
+at = 0.9
+hold = 0.1
+decay = 0.75
+[[defeat.layer]]
+wave = "triangle"
+notes = ["E5", "A5"]
+step = 0.1
+at = 1.75
+low = 2600
+volume = 0.4
+decay = 0.3

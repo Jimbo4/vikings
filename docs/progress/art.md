@@ -8,9 +8,9 @@
 - [x] a) strumento `snd`: sintesi da testo, controlli su volume, durata e tagli, anteprima
 - [x] b) torri e colpi (`art/sounds/towers.toml`)
 - [x] c) nemici, vichinghi, ondate, zattere, rune (`art/sounds/battle.toml`)
-- [ ] d) interfaccia, vittoria, sconfitta
+- [x] d) interfaccia, vittoria, sconfitta (`art/sounds/interface.toml`)
 
-**Prossimo passo:** il primo punto non spuntato. I nomi seguono gli eventi di `game/README.md`.
+**Prossimo passo:** M1-A4 finita: correggere i suoni dopo l'ascolto di una persona, poi il prossimo compito da GM. I nomi seguono gli eventi di `game/README.md`.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa viene da `game/data/levels/fjord_01.json`.

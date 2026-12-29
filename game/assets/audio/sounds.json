@@ -116,6 +116,70 @@
     "gap": 0.3,
     "voices": 1
   },
+  "ui_tap": {
+    "files": [
+      "ui_tap_1.wav",
+      "ui_tap_2.wav"
+    ],
+    "gap": 0.03,
+    "voices": 2
+  },
+  "ui_open": {
+    "files": [
+      "ui_open.wav"
+    ],
+    "gap": 0.03,
+    "voices": 2
+  },
+  "ui_close": {
+    "files": [
+      "ui_close.wav"
+    ],
+    "gap": 0.03,
+    "voices": 2
+  },
+  "ui_error": {
+    "files": [
+      "ui_error.wav"
+    ],
+    "gap": 0.03,
+    "voices": 2
+  },
+  "ui_rotate": {
+    "files": [
+      "ui_rotate.wav"
+    ],
+    "gap": 0.03,
+    "voices": 2
+  },
+  "pause_on": {
+    "files": [
+      "pause_on.wav"
+    ],
+    "gap": 0.03,
+    "voices": 2
+  },
+  "pause_off": {
+    "files": [
+      "pause_off.wav"
+    ],
+    "gap": 0.03,
+    "voices": 2
+  },
+  "victory": {
+    "files": [
+      "victory.wav"
+    ],
+    "gap": 1.0,
+    "voices": 1
+  },
+  "defeat": {
+    "files": [
+      "defeat.wav"
+    ],
+    "gap": 1.0,
+    "voices": 1
+  },
   "fire_lookout": {
     "files": [
       "fire_lookout_1.wav",

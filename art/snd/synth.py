@@ -87,6 +87,10 @@ def render(spec: dict, variant: int = 0) -> list[float]:
                 mix[first + j] += v
     if echo := spec.get("echo"):
         mix = _echo(mix, *echo)
+    drift, k = 0.0, 1 - math.exp(-math.tau * 25 / RATE)
+    for i, v in enumerate(mix):  # under 25 Hz there is nothing to hear, only an offset that wastes room
+        drift += k * (v - drift)
+        mix[i] = v - drift
     gain = 10 ** (spec["level"] / 20) / max(loudest(mix), 1e-9)
     return _trimmed([math.tanh(v * gain * 1.1) / 1.1 for v in mix])  # rounds off the rare peak instead of cutting it
 

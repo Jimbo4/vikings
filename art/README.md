@@ -46,7 +46,7 @@ fm = [1.4, 1.2]                       # rapporto e quantità: legno, vetro, meta
 decay = 0.09                          # anche attack, hold, at, volume, low, high, vibrato, curve
 ```
 
-`notes` e `step` fanno una melodia, `echo = [secondi, quantità]` la coda, `like` copia un altro suono del gruppo. `game/assets/audio/sounds.json` dice al gioco quali file usare a caso, la pausa minima (`gap`) e quante voci insieme (`voices`).
+`notes` e `step` fanno una melodia, `echo = [secondi, quantità]` la coda, `like` copia un altro suono del gruppo. I nomi seguono gli eventi di `game/README.md`: `fire_<torre>`, `hit_<colpo>`, `kill_<nemico>` (`kill_sea_serpent_part` per corpo e coda), poi il nome dell'evento o della reazione. `game/assets/audio/sounds.json` dice al gioco quali file usare a caso, la pausa minima (`gap`) e quante voci insieme (`voices`).
 
 ## Struttura
 
