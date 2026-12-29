@@ -64,9 +64,9 @@ at = [210, 330]
 [[effect]]
 shot = "arrow"
 runes = ["kenaz", "berkano"]
-angle = 16
+angle = 0
 reach = 34
-at = [114, 114]
+at = [104, 116]
 seed = 1
 [[effect]]
 shot = "boulder"

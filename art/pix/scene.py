@@ -102,10 +102,10 @@ class Scene:
         layers = [spec["shot"] if name == "body" else f"layer_{name}"
                   for name in SHOT_ORDER if name == "body" or name in runes]
         x, y = spec["at"]
-        for i, turn in enumerate((-FAN, 0, FAN) if "berkano" in runes else (0,)):
+        for turn in (-FAN, 0, FAN) if "berkano" in runes else (0,):
             way = math.radians(angle + turn)
             reach = spec.get("reach", 0)
-            self.put({"layers": layers, "angle": angle + turn, "frame": seed + i,
+            self.put({"layers": layers, "angle": angle + turn, "frame": seed + (turn != 0),
                       "at": [round(x + reach * math.cos(way)), round(y + reach * math.sin(way))]})
 
     def terrain(self) -> None:
@@ -209,12 +209,15 @@ class Scene:
             self.draw(dot, round(x + math.cos(way) * spec["ring"] * CELL), round(y + math.sin(way) * spec["ring"] * CELL))
 
     def interface(self) -> None:
-        for u in self.spec.get("ui", []):
-            u = self.anchored(u)
+        entries = [self.anchored(u) for u in self.spec.get("ui", [])]
+        for u in entries:  # the range belongs to the field: under every panel
+            if "ring" in u:
+                self.ring(u)
+        for u in entries:
+            if "ring" in u:
+                continue
             if "plane" in u:
                 self.plane(u)
-            elif "ring" in u:
-                self.ring(u)
             elif "shot" in u:
                 self.shot(u)
             elif "panel" in u:

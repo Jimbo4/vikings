@@ -39,7 +39,7 @@ flip = true
 [[object]]
 sprite = "skiff"
 animation = "down"
-cell = [7, 4]
+cell = [7, 3]
 [[object]]
 sprite = "shield_ship"
 animation = "side"

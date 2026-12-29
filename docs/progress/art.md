@@ -5,10 +5,10 @@
 **In corso:** secondo giro di feedback (D-019, D-021), in quest'ordine:
 - [x] 1. interfaccia minimale approvata, correzioni D-021, `ui`, `runes_large` e `fonts` esportati
 - [x] 2. zattere con un quadretto per casella
-- [x] 3. `towers/eagle_peak` (impalcatura di legno) e `projectiles/eagle`
+- [x] 3. `towers/eagle_peak` (montagna con nido e trespolo) e `projectiles/eagle`
 - [x] 4. `effects/status_bleeding`, `enemies/hel_drake`, `enemies/sea_serpent_head`, `_body`, `_tail`
-- [ ] 5. `runes_small`: in `hold`, aspetta QA (stessi segni a 9 px)
-- [ ] 6. logo "Next Stop Valhalla", leggibile anche piccolo
+- [x] 5. `runes_small` (approvate da QA) e verifica di GM su 3072c7c: Picco a montagna, ventaglio simmetrico, cerchio sotto la barra
+- [x] 6. logo: `ui/logo`, scena `title`
 - [ ] 7. riordino finale: README, STYLE, CREDITS
 
 **Prossimo passo:** il primo punto non spuntato. Esportare con `uv run pix build <categoria>`; `fonts` è una categoria.

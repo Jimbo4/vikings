@@ -1,0 +1,7 @@
+# The logo over the fjord and beside sprites, to judge it at real size.
+level = "fjord_01"
+size = [216, 200]
+origin = [0, 0]
+[[ui]]
+sprite = "logo"
+at = [108, 90]
