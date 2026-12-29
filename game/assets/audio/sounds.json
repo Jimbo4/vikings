@@ -1,0 +1,143 @@
+{
+  "fire_lookout": {
+    "files": [
+      "fire_lookout_1.wav",
+      "fire_lookout_2.wav",
+      "fire_lookout_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_arrow": {
+    "files": [
+      "hit_arrow_1.wav",
+      "hit_arrow_2.wav",
+      "hit_arrow_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "fire_catapult": {
+    "files": [
+      "fire_catapult_1.wav",
+      "fire_catapult_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_boulder": {
+    "files": [
+      "hit_boulder_1.wav",
+      "hit_boulder_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "fire_brazier": {
+    "files": [
+      "fire_brazier_1.wav",
+      "fire_brazier_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_ember": {
+    "files": [
+      "hit_ember_1.wav",
+      "hit_ember_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "fire_eagle_peak": {
+    "files": [
+      "fire_eagle_peak_1.wav",
+      "fire_eagle_peak_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_eagle": {
+    "files": [
+      "hit_eagle_1.wav",
+      "hit_eagle_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_shard": {
+    "files": [
+      "hit_shard_1.wav",
+      "hit_shard_2.wav",
+      "hit_shard_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "lightning": {
+    "files": [
+      "lightning_1.wav",
+      "lightning_2.wav",
+      "lightning_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "frozen": {
+    "files": [
+      "frozen.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "shatter": {
+    "files": [
+      "shatter_1.wav",
+      "shatter_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "conduct": {
+    "files": [
+      "conduct.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "steam": {
+    "files": [
+      "steam.wav"
+    ],
+    "gap": 0.4,
+    "voices": 1
+  },
+  "sea_fire": {
+    "files": [
+      "sea_fire.wav"
+    ],
+    "gap": 0.4,
+    "voices": 1
+  },
+  "tower_built": {
+    "files": [
+      "tower_built.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "tower_upgraded": {
+    "files": [
+      "tower_upgraded.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "tower_sold": {
+    "files": [
+      "tower_sold.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  }
+}

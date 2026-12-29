@@ -5,8 +5,8 @@
 **Fatto anche:** A3 (approvata da GM): interfaccia, font, logo, drago, serpente, rune in tre misure.
 
 **In corso:** M1-A4, i suoni (D-024). File in `game/assets/audio/<id>.wav`.
-- [ ] a) strumento `snd`: sintesi da testo, controlli su volume, durata e tagli, anteprima
-- [ ] b) torri e colpi
+- [x] a) strumento `snd`: sintesi da testo, controlli su volume, durata e tagli, anteprima
+- [x] b) torri e colpi (`art/sounds/towers.toml`)
 - [ ] c) nemici, vichinghi, zattere, rune
 - [ ] d) interfaccia, vittoria, sconfitta
 
@@ -18,3 +18,4 @@
 - L'aquila guarda a destra e non ha ombra: DEV la specchia e disegna l'ombra.
 - I simboli nuovi vanno in `hold` dentro `art/export.toml` finché QA non li approva. Per `discharge`: mai 4, 6 o 12 bracci, mai un anello, mai pieghe tutte nello stesso verso.
 - I pezzi del serpente sono gobbe tonde: a 0,8 caselle si toccano a qualsiasi angolo, quindi le curve non hanno disegni propri.
+- Suoni: ART non può ascoltarli. `snd` misura durata, volume, scatti, asprezza e resa sul telefono; il giudizio all'ascolto serve da una persona, con `art/build/sounds.wav` e `battle.wav`.

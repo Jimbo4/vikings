@@ -1,0 +1,33 @@
+# Families of sounds. level: loudness of the loudest 50 ms, in dB. longest: seconds.
+# gap: shortest pause before the same sound starts again. voices: how many at once.
+# The more often a sound is heard, the quieter and shorter it is.
+
+[often]      # shots and hits, many per second
+level = -25
+longest = 0.35
+gap = 0.06
+voices = 3
+
+[act]        # an enemy sinks, a tower is built
+level = -20
+longest = 0.8
+gap = 0.08
+voices = 3
+
+[event]      # a wave, a jump, a fusion
+level = -17
+longest = 1.6
+gap = 0.3
+voices = 1
+
+[touch]      # the interface answers
+level = -24
+longest = 0.2
+gap = 0.03
+voices = 2
+
+[finale]     # victory and defeat
+level = -16
+longest = 3.5
+gap = 1.0
+voices = 1

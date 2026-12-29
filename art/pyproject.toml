@@ -1,16 +1,17 @@
 [project]
 name = "vikings-pix"
 version = "0.1.0"
-description = "Text-based pixel art pipeline for Next Stop Valhalla"
+description = "Text-based pixel art and sound pipeline for Next Stop Valhalla"
 requires-python = ">=3.13,<3.14"
 dependencies = ["pillow==12.0.0"]
 
 [project.scripts]
 pix = "pix.cli:main"
+snd = "snd.cli:main"
 
 [build-system]
 requires = ["hatchling==1.28.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["pix"]
+packages = ["pix", "snd"]

@@ -1,0 +1,304 @@
+# Towers and shots. Names: fire_<tower>, hit_<body of the shot>, and the reactions of the simulation.
+
+[fire_lookout]
+about = "An axe leaves the hand: a short, airy whoosh"
+kind = "often"
+variants = 3
+jitter = 1.5
+[[fire_lookout.layer]]
+wave = "noise"
+low = [900, 2200]
+high = 300
+attack = 0.02
+decay = 0.09
+[[fire_lookout.layer]]
+wave = "triangle"
+freq = [330, 520]
+volume = 0.18
+decay = 0.07
+
+[hit_arrow]
+about = "Blade into wood: a dry little tock"
+kind = "often"
+variants = 3
+jitter = 2
+[[hit_arrow.layer]]
+wave = "sine"
+freq = [620, 300]
+fm = [1.4, 1.2]
+decay = 0.09
+[[hit_arrow.layer]]
+wave = "noise"
+low = 1800
+volume = 0.35
+decay = 0.025
+
+[fire_catapult]
+about = "Rope and arm: a creak, then a rubbery twang"
+kind = "often"
+level = -23
+variants = 2
+jitter = 1
+[[fire_catapult.layer]]
+wave = "triangle"
+freq = [440, 290]
+vibrato = [26, 0.12]
+decay = 0.3
+[[fire_catapult.layer]]
+wave = "noise"
+low = [900, 2000]
+high = 300
+volume = 1.0
+attack = 0.03
+decay = 0.14
+
+[hit_boulder]
+about = "A rock in the fjord: thud, then a bubble"
+kind = "act"
+level = -21
+longest = 0.6
+variants = 2
+jitter = 1.5
+[[hit_boulder.layer]]
+wave = "sine"
+freq = [280, 110]
+volume = 0.7
+decay = 0.2
+[[hit_boulder.layer]]
+wave = "noise"
+low = [3000, 900]
+high = 300
+volume = 1.8
+attack = 0.006
+decay = 0.3
+[[hit_boulder.layer]]
+wave = "sine"
+freq = [260, 620]
+at = 0.17
+volume = 0.35
+decay = 0.09
+
+[fire_brazier]
+about = "An ember is spat out: a soft puff"
+kind = "often"
+variants = 2
+jitter = 2
+[[fire_brazier.layer]]
+wave = "noise"
+low = [800, 2000]
+high = 350
+attack = 0.025
+decay = 0.13
+[[fire_brazier.layer]]
+wave = "sine"
+freq = [340, 500]
+volume = 0.15
+decay = 0.1
+
+[hit_ember]
+about = "Fire on the water: whoomp and a short crackle"
+kind = "often"
+variants = 2
+jitter = 1.5
+[[hit_ember.layer]]
+wave = "noise"
+low = [2200, 700]
+high = 350
+attack = 0.01
+decay = 0.28
+[[hit_ember.layer]]
+wave = "sine"
+freq = [300, 150]
+volume = 0.2
+decay = 0.16
+
+[fire_eagle_peak]
+about = "The eagle dives: a tiny falling whistle, not a scream"
+kind = "often"
+variants = 2
+jitter = 1.5
+[[fire_eagle_peak.layer]]
+wave = "triangle"
+freq = [1350, 820]
+low = 2600
+vibrato = [22, 0.025]
+attack = 0.02
+decay = 0.22
+[[fire_eagle_peak.layer]]
+wave = "noise"
+low = [700, 1500]
+high = 300
+volume = 0.5
+attack = 0.05
+decay = 0.16
+
+[hit_eagle]
+about = "Claws: two quick scratches"
+kind = "often"
+variants = 2
+jitter = 1.5
+[[hit_eagle.layer]]
+wave = "noise"
+low = [2600, 1100]
+high = 500
+decay = 0.05
+[[hit_eagle.layer]]
+wave = "noise"
+low = [2300, 900]
+high = 450
+at = 0.055
+volume = 0.8
+decay = 0.07
+
+[hit_shard]
+about = "Hail: a glassy tick"
+kind = "often"
+level = -28
+variants = 3
+jitter = 3
+[[hit_shard.layer]]
+wave = "sine"
+freq = [1500, 1320]
+fm = [2.7, 0.6]
+decay = 0.07
+
+[lightning]
+about = "A small spark, more zip than thunder"
+kind = "often"
+variants = 3
+jitter = 2
+[[lightning.layer]]
+wave = "square"
+freq = [900, 190]
+low = [2400, 900]
+vibrato = [55, 0.25]
+decay = 0.13
+[[lightning.layer]]
+wave = "noise"
+low = [3000, 900]
+high = 500
+volume = 0.6
+decay = 0.08
+
+[frozen]
+about = "An enemy freezes: three rising crystals"
+kind = "act"
+level = -23
+longest = 0.5
+[[frozen.layer]]
+wave = "sine"
+notes = ["E6", "G6", "B6"]
+step = 0.05
+fm = [2.0, 0.4]
+decay = 0.24
+
+[shatter]
+about = "Ice breaks: crack and falling pieces. Also for frozen_burst"
+kind = "act"
+level = -21
+variants = 2
+jitter = 1.5
+[[shatter.layer]]
+wave = "noise"
+low = [3200, 900]
+high = 400
+decay = 0.16
+[[shatter.layer]]
+wave = "sine"
+notes = ["B6", "F#6", "D6", "A5"]
+step = 0.045
+fm = [2.7, 0.7]
+volume = 0.4
+decay = 0.16
+
+[conduct]
+about = "Lightning spreads on the water: a buzzing sweep"
+kind = "act"
+level = -22
+longest = 0.6
+[[conduct.layer]]
+wave = "square"
+freq = [310, 760]
+low = [1200, 2600]
+vibrato = [38, 0.2]
+attack = 0.02
+decay = 0.34
+
+[steam]
+about = "Fire meets ice: a long, soft pssh. For zones of steam"
+kind = "act"
+level = -25
+gap = 0.4
+voices = 1
+[[steam.layer]]
+wave = "noise"
+low = [2800, 1200]
+high = 700
+attack = 0.05
+decay = 0.6
+curve = 3
+
+[sea_fire]
+about = "The water catches fire: a low whoosh. For zones of fire"
+kind = "act"
+level = -24
+gap = 0.4
+voices = 1
+[[sea_fire.layer]]
+wave = "noise"
+low = [260, 900]
+attack = 0.12
+decay = 0.45
+curve = 3
+
+[tower_built]
+about = "Two hammer blows and it stands"
+kind = "act"
+[[tower_built.layer]]
+wave = "sine"
+notes = [[300, 190], [390, 240]]
+step = 0.11
+fm = [1.6, 1.4]
+decay = 0.16
+[[tower_built.layer]]
+wave = "noise"
+low = 900
+notes = [1, 1]
+step = 0.11
+volume = 0.5
+decay = 0.05
+
+[tower_upgraded]
+about = "Hammer, then a proud little rise"
+kind = "act"
+[[tower_upgraded.layer]]
+wave = "sine"
+freq = [300, 190]
+fm = [1.6, 1.4]
+decay = 0.12
+[[tower_upgraded.layer]]
+wave = "triangle"
+notes = ["G4", "C5", "E5"]
+step = 0.08
+at = 0.1
+low = 2600
+volume = 0.6
+decay = 0.24
+
+[tower_sold]
+about = "It comes apart, a coin drops"
+kind = "act"
+[[tower_sold.layer]]
+wave = "sine"
+notes = [[300, 180], [230, 130]]
+step = 0.09
+fm = [1.6, 1.4]
+decay = 0.12
+[[tower_sold.layer]]
+wave = "triangle"
+notes = ["B5", "E6"]
+step = 0.07
+at = 0.22
+low = 3200
+volume = 0.45
+decay = 0.2

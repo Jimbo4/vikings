@@ -1,4 +1,4 @@
-# Grafica di Vikings
+# Grafica e suoni di Vikings
 
 `pix` trasforma file di testo in sprite, animazioni e scene di prova. Serve solo [uv](https://docs.astral.sh/uv/); la prima esecuzione prepara da sola l'ambiente locale.
 
@@ -18,6 +18,35 @@ uv run python -m unittest discover tests
 ```
 
 Le anteprime finiscono in `art/build/`, fuori da git. `--grey` mostra la scala di grigi. `uv run pix <comando> --help` elenca le opzioni.
+
+## Suoni
+
+`snd` genera i suoni da testo, solo con la libreria standard di Python.
+
+```sh
+uv run snd check                      # durata, volume, scatti, asprezza, resa sul telefono
+uv run snd preview towers             # onde e spettri in build/sounds.png, ascolto in build/sounds.wav
+uv run snd battle                     # dieci torri insieme, in build/battle.wav
+uv run snd build                      # esporta i WAV e sounds.json in game/assets/audio
+uv run snd build --verify
+```
+
+Un file di `sounds/` è un gruppo, ogni tabella è un suono:
+
+```toml
+[hit_arrow]
+about = "Blade into wood"             # a cosa serve e come deve sembrare
+kind = "often"                        # famiglia di _kinds.toml: volume, durata, pause
+variants = 3                          # hit_arrow_1.wav, _2, _3
+jitter = 2                            # quanto cambia l'altezza tra le varianti, in semitoni
+[[hit_arrow.layer]]                   # gli strati si sommano
+wave = "sine"                         # sine, triangle, square, noise
+freq = [620, 300]                     # Hz o note ("A4"); due valori = scivola dal primo al secondo
+fm = [1.4, 1.2]                       # rapporto e quantità: legno, vetro, metallo
+decay = 0.09                          # anche attack, hold, at, volume, low, high, vibrato, curve
+```
+
+`notes` e `step` fanno una melodia, `echo = [secondi, quantità]` la coda, `like` copia un altro suono del gruppo. `game/assets/audio/sounds.json` dice al gioco quali file usare a caso, la pausa minima (`gap`) e quante voci insieme (`voices`).
 
 ## Struttura
 
