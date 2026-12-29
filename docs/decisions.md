@@ -136,3 +136,10 @@ Fino a e6125af, avviando il gioco normalmente i tocchi sul campo non arrivavano:
 
 ## D-024: suoni anticipati (M1-A4)
 ART ha finito A3 e i suoni non dipendono dal feedback sul gioco: si anticipano da M2. La musica resta in M2 (A-05).
+
+## D-025: nuovo logo con le ali
+Richiesta dell'utente: al posto delle corna, la V porta **due ali da elmo vichingo**; il titolo dev'essere più d'impatto e stiloso.
+- Le ali partono dai due bracci della V, si aprono verso l'alto e all'indietro, con 3-4 penne grandi e leggibili. La V resta la prima cosa che si legge.
+- "Valhalla" domina: lettere più grandi, massicce e spigolose, come intagliate, con spessore e luce. "Next Stop" è più piccolo ma ben agganciato, parte dello stesso blocco.
+- Deve reggere da solo su qualsiasi sfondo, e la sola V alata deve funzionare come icona dell'app.
+- Le ali non devono ricordare aquile araldiche o emblemi militari: niente ali tese in orizzontale né simboli al centro. Controllo di QA come per i simboli (D-006).
