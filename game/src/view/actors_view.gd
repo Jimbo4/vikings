@@ -209,11 +209,33 @@ func _draw_enemy(enemy: Enemy) -> void:
 	if enemy.heading.y != 0:
 		animation = "down" if enemy.heading.y > 0 else "up"
 	var seconds: float = 0.0 if enemy.frozen_ticks > 0 else clock
-	sheet.draw(self, sheet.frame_at(sheet.pick([animation]), seconds, enemy.id), pos, enemy.heading.x < 0, 0.0, LIT if feel.is_lit(enemy.id) else Color.WHITE)
+	var frame: int = sheet.frame_at(sheet.pick([animation]), seconds, enemy.id)
+	var tint: Color = LIT if feel.is_lit(enemy.id) else Color.WHITE
+	sheet.draw(self, frame, pos, enemy.heading.x < 0, 0.0, tint)
+	if not sheet.mounts.is_empty():
+		_draw_cargo(enemy, sheet, frame, pos, tint)
 	_draw_statuses(enemy, pos)
 
 
+## A guardian is drawn in two halves with the tower that it brings between them.
+func _draw_cargo(enemy: Enemy, back: SpriteSheet, frame: int, pos: Vector2, tint: Color) -> void:
+	var is_left: bool = enemy.heading.x < 0
+	var cargo: SpriteSheet = SpriteSheet.find("carried/" + enemy.unlocks) if enemy.unlocks != "" else null
+	if cargo != null:
+		cargo.draw(self, cargo.frame_at("idle", clock), pos.round() + mount_of(back, frame, is_left), is_left, 0.0, tint)
+	var front: SpriteSheet = SpriteSheet.find("enemies/%s_front" % enemy.type)
+	if front != null:
+		front.draw(self, frame, pos, is_left, 0.0, tint)
+
+
+static func mount_of(sheet: SpriteSheet, frame: int, flip: bool) -> Vector2:
+	return sheet.mounts[frame] * Vector2(-1.0 if flip else 1.0, 1.0)
+
+
 static func _enemy_sprite(enemy: Enemy) -> String:
+	var back: String = "enemies/%s_back" % enemy.type
+	if SpriteSheet.find(back) != null:
+		return back
 	return "enemies/" + (enemy.type if enemy.part == "" else enemy.type + "_" + enemy.part)
 
 

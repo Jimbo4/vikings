@@ -13,6 +13,8 @@ var texture: Texture2D
 var frame_size: Vector2
 var pivot: Vector2
 var animations: Dictionary
+## Where a carried tower stands, from the pivot, for each frame. Only on guardians.
+var mounts: Array[Vector2] = []
 
 ## Place of each frame in the texture.
 var _regions: Array[Rect2] = []
@@ -57,6 +59,8 @@ static func _load(path: String) -> SpriteSheet:
 	sheet.frame_size = Vector2(data["frame"][0], data["frame"][1])
 	sheet.pivot = Vector2(data["pivot"][0], data["pivot"][1])
 	sheet.animations = data["animations"]
+	for mount: Array in data.get("mounts", []):
+		sheet.mounts.append(Vector2(mount[0], mount[1]) - sheet.pivot)
 	sheet._regions.assign(_atlas.frames_of(path))
 	if sheet._regions.is_empty():
 		push_error("%s.png cannot be read" % path)

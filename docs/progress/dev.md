@@ -30,13 +30,13 @@
 **Da provare quando le prove ripartono:**
 - Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`): nell'ultima corsa 23 controlli su 24; fallito "new match from the map" (dopo la vittoria, tocco su Medio). Il test con tocchi simulati dello stesso percorso passa; causa non trovata, forse un tocco perso.
 - Browser a 390x844: mai provato con il gruppo B.
-- Mai visti a schermo: lastre incrinate e cambio del ghiaccio, Braciere che scioglie, cura dello sciamano, esplosione della nave incendiaria, runa cambiata con Ripensamento, zattera tolta, sedi larghe (tablet) per albero e mano. Suoni nuovi mai ascoltati.
+- Mai visti a schermo: lastre incrinate e cambio del ghiaccio, Braciere che scioglie, cura dello sciamano, esplosione della nave incendiaria, runa cambiata con Ripensamento, zattera tolta, schermi larghi (tablet) per albero e mano, Guardiani con la torre scelta a bordo (anche girati a sinistra). Suoni nuovi mai ascoltati.
 - Bilanciamento di nodi, Quercia, Corno, Laguz e livello 2: valori miei, da misurare da QA. Durata delle partite vinte con il bot di esempio a medio (40 semi, velocità normale): 8,8 minuti il livello 1, 9,5 il livello 2; G-27 ne chiede 4-6.
 
 **Da sapere:**
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.
 - A riva la simulazione toglie subito nemico e vichinghi; `src/view/arrivals.gd` li mostra ancora. Notizie che rovinerebbero il salto passano da `VikingVoices.holds_back`.
-- Il Guardiano porta la torre dipinta nel suo sprite: con la mano scelta dal giocatore può non corrispondere (segnalato a GM e ART).
+- I Guardiani si disegnano in tre strati, `enemies/<id>_back`, `carried/<torre>`, `enemies/<id>_front`, con la torre scelta nella mano. `enemies/<id>` con la torre dipinta non serve più.
 - Il clan (`big_clan`) e la runa di Eredità si scelgono nel pannello di Yggdrasil, dopo l'acquisto: ogni tocco passa al successivo.
 - La griglia legge le misure dalla mappa (`grid.width`, `grid.height`); in memoria le righe sono lunghe 16.
 - Torri di partenza e Guardiani sono dati del livello (`towers`, `guardian`). Si può incidere una runa su una torre ancora bloccata.

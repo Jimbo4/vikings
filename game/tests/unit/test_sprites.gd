@@ -25,3 +25,28 @@ func test_every_sheet_is_in_the_atlas_unchanged() -> void:
 	for path: String in ["bindrunes/aurora", "runes_large/isa", "runes_small/isa", "ui/logo"]:
 		check(SpriteSheet.find(path) != null, path)
 	check(SpriteSheet.find("towers/missing") == null, "a missing sheet")
+
+
+## Any tower of the hand can be on board, whatever the guardian and its direction.
+func test_guardians_carry_the_tower_of_the_hand() -> void:
+	var content: Content = Content.load_default()
+	for type: String in content.towers:
+		check(SpriteSheet.find("carried/" + type) != null, "carried/" + type)
+	for level: String in content.levels:
+		for wave: Dictionary in content.levels[level]["waves"]:
+			if wave["guardian"].is_empty():
+				continue
+			var id: String = wave["guardian"]["enemy"]
+			var enemy := Enemy.new()
+			enemy.type = id
+			equal(ActorsView._enemy_sprite(enemy), "enemies/%s_back" % id, "first half")
+			var back: SpriteSheet = SpriteSheet.find("enemies/%s_back" % id)
+			var front: SpriteSheet = SpriteSheet.find("enemies/%s_front" % id)
+			if back == null or front == null:
+				continue
+			equal([front.pivot, front.frame_size, front.animations], [back.pivot, back.frame_size, back.animations], id + ": the halves match")
+			equal(back.mounts.size(), back._regions.size(), id + ": a mount for each frame")
+			for frame: int in back.mounts.size():
+				var right: Vector2 = ActorsView.mount_of(back, frame, false)
+				equal(ActorsView.mount_of(back, frame, true), Vector2(-right.x, right.y), id + ": mirrored")
+				check(Rect2(-back.pivot, back.frame_size).has_point(right), "%s: mount %s out of the frame" % [id, right])
