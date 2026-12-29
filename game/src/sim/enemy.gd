@@ -1,0 +1,83 @@
+class_name Enemy
+extends RefCounted
+## State of one enemy. Durations are in ticks.
+
+const LAYER_FLOATING := 1
+const LAYER_SUBMERGED := 2
+const LAYER_FLYING := 4
+const LAYER_BITS: Dictionary = {"floating": LAYER_FLOATING, "submerged": LAYER_SUBMERGED, "flying": LAYER_FLYING}
+
+var id: int
+var type: String
+var wave: int
+var alive := true
+
+var max_hp: float
+var hp: float
+var armor: float
+## Tiles per tick before slowdowns.
+var speed: float
+var layer: int
+var size: int
+var radius: float
+var gold: int
+var villagers: int
+var freeze_threshold: int
+
+var pos: Vector2
+var cell: Vector2i
+var next: Vector2i
+var heading := Vector2i.DOWN
+## Tiles left to the village. Towers aim at the lowest value.
+var remaining: float
+
+var burn_ticks: int
+var burn_dps: float
+var burn_tower: String
+var chill_ticks: int
+var chill_stacks: int
+var frozen_ticks: int
+var freeze_count: int
+var freeze_immunity: int
+var wet_ticks: int
+var surfaced_ticks: int
+
+
+## Layer that counts for targeting: surfaced enemies are treated as floating.
+func current_layer() -> int:
+	return LAYER_FLOATING if surfaced_ticks > 0 and layer == LAYER_SUBMERGED else layer
+
+
+func has_status(status: String) -> bool:
+	match status:
+		"burning":
+			return burn_ticks > 0
+		"chilled":
+			return chill_ticks > 0
+		"frozen":
+			return frozen_ticks > 0
+		"wet":
+			return wet_ticks > 0
+	return false
+
+
+func clear_status(status: String) -> void:
+	match status:
+		"burning":
+			burn_ticks = 0
+			burn_dps = 0.0
+		"chilled":
+			chill_ticks = 0
+			chill_stacks = 0
+		"frozen":
+			frozen_ticks = 0
+		"wet":
+			wet_ticks = 0
+
+
+func statuses() -> PackedStringArray:
+	var active: PackedStringArray = []
+	for status: String in ["burning", "chilled", "frozen", "wet"]:
+		if has_status(status):
+			active.append(status)
+	return active

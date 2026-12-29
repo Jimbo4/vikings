@@ -1,0 +1,81 @@
+class_name SimState
+extends RefCounted
+## Complete state of a match. Plain data: the rules live in the Sim* systems,
+## which only use static functions. Nothing here depends on nodes or real time.
+
+const TICK_RATE := 20
+
+const PHASE_READY := "ready"
+const PHASE_SPAWNING := "spawning"
+const PHASE_CLEARING := "clearing"
+const PHASE_INTERMISSION := "intermission"
+const PHASE_WON := "won"
+const PHASE_LOST := "lost"
+
+var content: Content
+var level_id: String
+var level: Dictionary
+var match_seed: int
+var rng := RandomNumberGenerator.new()
+var grid: SimGrid
+var enemy_sizes: Array[int]
+
+var tick: int = 0
+var phase: String = PHASE_READY
+var gold: int
+var villagers: Array[String] = []
+
+## Waves started so far; the next one has this index.
+var waves_started: int = 0
+var intermission_ticks: int = 0
+## Pending spawns: {tick, enemy, wave, entry}, sorted by tick.
+var spawn_queue: Array[Dictionary] = []
+## Enemies still to spawn or alive, for each started wave.
+var wave_enemies: Array[int] = []
+
+var enemies: Array[Enemy] = []
+var towers: Array[Tower] = []
+var tower_at: Dictionary[Vector2i, Tower] = {}
+var projectiles: Array[Projectile] = []
+var zones: Array[Zone] = []
+## Slowdown of each cell by layer bit, refreshed when the zones change.
+var zone_slow: Dictionary[int, PackedFloat32Array] = {}
+var zones_changed := true
+
+## Rafts of the level: {type, placed, cells}.
+var rafts: Array[Dictionary] = []
+## Runes held and not yet inscribed.
+var runes: Array[String] = []
+## Tower type -> inscribed runes.
+var inscriptions: Dictionary[String, Array] = {}
+## Rune pairs waiting for a choice, oldest first.
+var offers: Array[Array] = []
+## Pair prepared for each wave that gives one: wave number -> [rune, rune].
+var planned_offers: Dictionary[int, Array] = {}
+var known_bindrunes: Array[String] = []
+
+var next_id: int = 1
+var hits_this_tick: int = 0
+var record_events := true
+var events: Array[Dictionary] = []
+var stats: SimStats
+
+
+static func ticks(seconds: float) -> int:
+	return maxi(1, roundi(seconds * TICK_RATE))
+
+
+func new_id() -> int:
+	next_id += 1
+	return next_id - 1
+
+
+func is_over() -> bool:
+	return phase == PHASE_WON or phase == PHASE_LOST
+
+
+func emit(type: String, data: Dictionary = {}) -> void:
+	if record_events:
+		data["type"] = type
+		data["tick"] = tick
+		events.append(data)

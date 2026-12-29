@@ -1,0 +1,178 @@
+class_name ContentSpecs
+extends RefCounted
+## Shape of every data file. Cross references are verified by ContentChecks.
+
+const LAYERS: Array[String] = ["floating", "submerged", "flying"]
+const ELEMENTS: Array[String] = ["fire", "cold", "lightning", "heavy"]
+const S := preload("res://src/content/data_schema.gd")
+
+
+static func all() -> Dictionary:
+	return {
+		"rules": _rules(),
+		"towers": S.table(_tower()),
+		"enemies": S.table(_enemy()),
+		"statuses": _statuses(),
+		"zones": S.table(_zone()),
+		"reactions": S.table(_reaction()),
+		"runes": S.table(_rune()),
+		"bindrunes": S.table(_bindrune()),
+		"rafts": S.table(S.object({"cells": S.list(_cell(), 1, 4)})),
+		"villagers": S.list(S.text(), 1, 10),
+		"levels": S.table(_level()),
+	}
+
+
+static func _cell() -> Dictionary:
+	return S.list(S.integer(0, 3), 2, 2)
+
+
+static func _seconds() -> Dictionary:
+	return S.num(0.05, 60.0)
+
+
+static func _factor() -> Dictionary:
+	return S.num(0.0, 10.0)
+
+
+static func _rules() -> Dictionary:
+	return S.object({
+		"rune_slots": S.integer(1, 5),
+		"sell_refund": S.num(0.0, 1.0),
+		"copy_cost_growth": S.num(0.0, 1.0),
+		"intermission": S.num(1.0, 120.0),
+		"early_call_gold_per_second": S.num(0.0, 100.0),
+		"max_active_waves": S.integer(1, 20),
+		"rafts_during_waves": S.flag(),
+		"min_damage": S.num(0.0, 100.0),
+		"max_projectiles": S.integer(1, 300),
+		"max_hits_per_tick": S.integer(1, 5000),
+		"max_chain_depth": S.integer(1, 5),
+	})
+
+
+static func _tower() -> Dictionary:
+	var attack: Dictionary = S.object({
+		"targets": S.list(S.text(LAYERS), 1, 3),
+		"delivery": S.text(["homing", "lob"]),
+	}, {
+		"speed": [S.num(1.0, 19.0), 9.0],
+		"flight_time": [_seconds(), 0.5],
+		"area": [S.num(0.0, 5.0), 0.0],
+		"heavy": [S.flag(), false],
+		"burn_duration": [_seconds(), 1.0],
+	})
+	var grade: Dictionary = S.object({"cost": S.integer()}, {
+		"damage": [S.num(), 0.0],
+		"range": [S.num(0.5, 12.0), 0.0],
+		"cooldown": [_seconds(), 0.0],
+		"burn_dps": [S.num(), 0.0],
+		"runes_transmitted": [S.integer(0, 5), 0],
+	})
+	return S.object({"cost": S.integer(1), "grades": S.list(grade, 3, 3)}, {
+		"attack": [attack, {}],
+	})
+
+
+static func _enemy() -> Dictionary:
+	return S.object({
+		"layer": S.text(LAYERS),
+		"size": S.integer(1, 2),
+		"hp": S.num(1.0),
+		"armor": S.num(),
+		"speed": S.num(0.05, 5.0),
+		"gold": S.integer(),
+		"villagers": S.integer(1, 10),
+		"freeze_threshold": S.integer(1, 100),
+	})
+
+
+static func _statuses() -> Dictionary:
+	return S.object({
+		"burning": S.object({}),
+		"chilled": S.object({"duration": _seconds(), "slow": S.num(0.0, 0.95)}),
+		"frozen": S.object({
+			"duration": _seconds(),
+			"repeat_factor": S.num(0.0, 1.0),
+			"min_duration": _seconds(),
+			"immunity": S.num(0.0, 60.0),
+		}),
+		"wet": S.object({"duration": _seconds()}),
+	})
+
+
+static func _zone() -> Dictionary:
+	return S.object({"duration": _seconds(), "layers": S.list(S.text(LAYERS), 1, 3)}, {
+		"slow": [S.num(0.0, 0.95), 0.0],
+		"element": [S.text(["fire", "cold"]), ""],
+		"surfaces": [S.flag(), false],
+		"wets": [S.flag(), false],
+	})
+
+
+## A reaction starts from an element meeting either an enemy status or the ground.
+## When it consumes no status, the element also has its normal effect.
+static func _reaction() -> Dictionary:
+	var common: Dictionary = {"on": S.text(ELEMENTS)}
+	var optional: Dictionary = {
+		"status": [S.list(S.text(["burning", "chilled", "frozen", "wet"]), 1, 4), []],
+		"consume": [S.list(S.text(["burning", "chilled", "frozen", "wet"])), []],
+		"ground": [S.text(), ""],
+	}
+	var effects: Dictionary = {
+		"extra_jumps": {"jumps": S.integer(1, 20)},
+		"freeze": {"zone": S.text()},
+		"burst": {"damage_factor": _factor(), "splash_factor": _factor(), "radius": S.num(0.1, 5.0)},
+		"zone": {"zone": S.text()},
+	}
+	return _effects(common, effects, optional)
+
+
+static func _rune() -> Dictionary:
+	return _effects({}, {
+		"burn": {"levels": _levels({"dps": S.num(), "damage_ratio": _factor(), "duration": _seconds()})},
+		"chill": {"levels": _levels({"stacks": S.integer(1, 100)})},
+		"chain": {"levels": _levels({"jumps": S.integer(1, 20), "damage_factor": _factor(), "range": S.num(0.1, 12.0)})},
+		"shards": {"levels": _levels({"count": S.integer(1, 20), "damage_factor": _factor(), "range": S.num(0.1, 12.0)})},
+	})
+
+
+static func _bindrune() -> Dictionary:
+	return _effects({"runes": S.list(S.text(), 2, 2)}, {
+		"meteors": {"fall_time": _seconds(), "area": S.num(0.1, 5.0), "damage_factor": _factor(), "range_bonus": S.num(0.0, 12.0)},
+		"frozen_burst": {"count": S.integer(1, 20), "damage_factor": _factor()},
+		"impact_zone": {"zone": S.text(), "dps": S.num(), "damage_ratio": _factor()},
+		"frozen_arc": {"extra_jumps": S.integer(0, 20)},
+	})
+
+
+static func _level() -> Dictionary:
+	var group: Dictionary = S.object({
+		"enemy": S.text(),
+		"count": S.integer(1, 200),
+		"interval": _seconds(),
+	}, {
+		"delay": [S.num(0.0, 120.0), 0.0],
+		"entry": [S.integer(0, 8), -1],
+	})
+	return S.object({
+		"gold": S.integer(),
+		"map": S.list(S.text(), SimGrid.HEIGHT, SimGrid.HEIGHT),
+		"rafts": S.list(S.text(), 0, 5),
+		"rune_offers_after_waves": S.list(S.integer(1, 100)),
+		"waves": S.list(S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}), 1, 20),
+	})
+
+
+static func _levels(fields: Dictionary) -> Dictionary:
+	return S.list(S.object(fields), 1, 3)
+
+
+static func _effects(common: Dictionary, effects: Dictionary, optional: Dictionary = {}) -> Dictionary:
+	var variants: Dictionary = {}
+	for effect: String in effects:
+		var fields: Dictionary = common.duplicate()
+		fields["effect"] = S.text()
+		fields.merge(effects[effect])
+		variants[effect] = S.object(fields, optional)
+	return S.variant("effect", variants)

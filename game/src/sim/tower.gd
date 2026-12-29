@@ -1,0 +1,18 @@
+class_name Tower
+extends RefCounted
+## State of one tower.
+
+var id: int
+var type: String
+var cell: Vector2i
+var pos: Vector2
+## 1 to 3.
+var grade: int = 1
+## Gold paid so far, used for the sell refund.
+var invested: int
+## Ticks before the next shot.
+var cooldown: int
+## What a shot does, runes included. Null for towers that do not attack.
+var profile: ShotProfile
+## Ids of the towers whose runes reach this one.
+var linked_from: Array[int] = []

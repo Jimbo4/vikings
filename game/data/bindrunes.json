@@ -1,0 +1,6 @@
+{
+  "surtr_rain": { "runes": ["kenaz", "hagalaz"], "effect": "meteors", "fall_time": 0.6, "area": 0.5, "damage_factor": 1.2, "range_bonus": 0.6 },
+  "skadi_hail": { "runes": ["isa", "hagalaz"], "effect": "frozen_burst", "count": 4, "damage_factor": 0.6 },
+  "loyly": { "runes": ["kenaz", "isa"], "effect": "impact_zone", "zone": "boiling_steam", "dps": 5.0, "damage_ratio": 0.4 },
+  "aurora": { "runes": ["thurisaz", "isa"], "effect": "frozen_arc", "extra_jumps": 2 }
+}

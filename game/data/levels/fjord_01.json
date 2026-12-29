@@ -1,0 +1,43 @@
+{
+  "gold": 150,
+  "map": [
+    "XXX.E.XXX",
+    "XR.....RX",
+    "X..RR...X",
+    "X.XRR.R.X",
+    "X.......X",
+    "XR.XX.R.X",
+    "X..RX...X",
+    "X.R....RX",
+    "X.R.RR..X",
+    "X....R..X",
+    "XR.....RX",
+    "XXR.V.RXX"
+  ],
+  "rafts": ["single", "duo", "bend", "trio"],
+  "rune_offers_after_waves": [1, 2, 4, 5],
+  "waves": [
+    { "bonus": 20, "groups": [{ "enemy": "skiff", "count": 8, "interval": 1.6 }] },
+    { "bonus": 25, "groups": [
+      { "enemy": "skiff", "count": 10, "interval": 1.2 },
+      { "enemy": "hel_raven", "count": 3, "interval": 1.5, "delay": 6.0 }
+    ] },
+    { "bonus": 30, "groups": [
+      { "enemy": "shield_ship", "count": 4, "interval": 3.5 },
+      { "enemy": "skiff", "count": 8, "interval": 1.0, "delay": 5.0 }
+    ] },
+    { "bonus": 35, "groups": [
+      { "enemy": "hel_raven", "count": 10, "interval": 1.0 },
+      { "enemy": "skiff", "count": 14, "interval": 0.8, "delay": 3.0 }
+    ] },
+    { "bonus": 40, "groups": [
+      { "enemy": "shield_ship", "count": 8, "interval": 2.2 },
+      { "enemy": "hel_raven", "count": 6, "interval": 1.2, "delay": 8.0 }
+    ] },
+    { "bonus": 0, "groups": [
+      { "enemy": "skiff", "count": 24, "interval": 0.6 },
+      { "enemy": "shield_ship", "count": 10, "interval": 1.8, "delay": 4.0 },
+      { "enemy": "hel_raven", "count": 12, "interval": 0.9, "delay": 10.0 }
+    ] }
+  ]
+}

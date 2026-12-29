@@ -1,0 +1,30 @@
+{
+  "kenaz": {
+    "effect": "burn",
+    "levels": [
+      { "dps": 2.0, "damage_ratio": 0.2, "duration": 2.5 },
+      { "dps": 4.0, "damage_ratio": 0.35, "duration": 3.0 },
+      { "dps": 7.0, "damage_ratio": 0.5, "duration": 3.5 }
+    ]
+  },
+  "isa": {
+    "effect": "chill",
+    "levels": [{ "stacks": 1 }, { "stacks": 2 }, { "stacks": 3 }]
+  },
+  "thurisaz": {
+    "effect": "chain",
+    "levels": [
+      { "jumps": 1, "damage_factor": 0.55, "range": 1.8 },
+      { "jumps": 2, "damage_factor": 0.65, "range": 2.1 },
+      { "jumps": 4, "damage_factor": 0.75, "range": 2.4 }
+    ]
+  },
+  "hagalaz": {
+    "effect": "shards",
+    "levels": [
+      { "count": 3, "damage_factor": 0.35, "range": 1.8 },
+      { "count": 4, "damage_factor": 0.45, "range": 2.0 },
+      { "count": 6, "damage_factor": 0.55, "range": 2.2 }
+    ]
+  }
+}

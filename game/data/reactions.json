@@ -1,0 +1,10 @@
+{
+  "conduct": { "on": "lightning", "status": ["wet"], "consume": ["wet"], "effect": "extra_jumps", "jumps": 2 },
+  "flash_freeze": { "on": "cold", "status": ["wet"], "consume": ["wet"], "effect": "freeze", "zone": "ice" },
+  "shatter": { "on": "heavy", "status": ["frozen"], "consume": ["frozen"], "effect": "burst", "damage_factor": 1.0, "splash_factor": 0.6, "radius": 1.3 },
+  "steam": { "on": "cold", "status": ["burning"], "effect": "zone", "zone": "steam" },
+  "thaw_steam": { "on": "fire", "status": ["chilled", "frozen"], "effect": "zone", "zone": "steam" },
+  "sea_fire": { "on": "fire", "ground": "water", "effect": "zone", "zone": "fire_pool" },
+  "quench": { "on": "cold", "ground": "fire_pool", "effect": "zone", "zone": "steam" },
+  "melt": { "on": "fire", "ground": "ice", "effect": "zone", "zone": "steam" }
+}

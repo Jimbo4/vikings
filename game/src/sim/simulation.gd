@@ -1,0 +1,213 @@
+class_name Simulation
+extends RefCounted
+## Public interface of a match, shared by the game screen, the bots and the tests.
+## Send moves with `apply`, advance time with `step`, read `state` without
+## changing it. Same content, level, seed and moves always give the same result.
+
+var state: SimState
+## Accepted moves as JSON-ready data: {"tick": int, "command": Dictionary}.
+var history: Array[Dictionary] = []
+
+
+## Options: "known_bindrunes" (Array of ids already in the player's codex) and
+## "record_events" (false makes long batches of matches faster).
+func _init(content: Content, level_id: String, match_seed: int, options: Dictionary = {}) -> void:
+	assert(content.is_valid(), "Invalid content: " + "; ".join(content.errors))
+	var level: Dictionary = content.levels[level_id]
+	var s := SimState.new()
+	s.content = content
+	s.level_id = level_id
+	s.level = level
+	s.match_seed = match_seed
+	s.rng.seed = hash([match_seed, "combat"])
+	s.grid = SimGrid.new(level["map"])
+	s.enemy_sizes = SimGrid.sizes_in_level(content, level_id)
+	s.gold = level["gold"]
+	s.villagers.assign(content.villagers)
+	s.stats = SimStats.new()
+	s.record_events = options.get("record_events", true)
+	s.known_bindrunes.assign(options.get("known_bindrunes", []))
+	for type: String in content.towers:
+		s.inscriptions[type] = []
+	for raft: String in level["rafts"]:
+		s.rafts.append({"type": raft, "placed": false, "cells": [] as Array[Vector2i]})
+	SimWaves.plan_offers(s)
+	state = s
+
+
+## Tries a move. Returns "" when accepted, otherwise one of SimCommands.ERRORS.
+func apply(command: Dictionary) -> String:
+	var normalized: Dictionary = SimCommands.normalize(command)
+	var error: String = _check(command, normalized)
+	if error != "":
+		return error
+	history.append({"tick": state.tick, "command": _to_json(normalized)})
+	SimCommands.execute(state, normalized)
+	return ""
+
+
+## Same answer as `apply`, without making the move.
+func check(command: Dictionary) -> String:
+	return _check(command, SimCommands.normalize(command))
+
+
+## Advances by `count` fixed ticks of 1/20 s, stopping at the end of the match.
+func step(count: int = 1) -> void:
+	for i: int in count:
+		if state.is_over():
+			return
+		state.tick += 1
+		state.hits_this_tick = 0
+		SimWaves.step(state)
+		SimEffects.step(state)
+		SimMovement.step(state)
+		SimCombat.step(state)
+		state.enemies = state.enemies.filter(func(enemy: Enemy) -> bool: return enemy.alive)
+		if not state.is_over():
+			SimWaves.check_progress(state)
+
+
+## Every accepted move right now, as commands ready for `apply`.
+func legal_moves() -> Array[Dictionary]:
+	var candidates: Array[Dictionary] = [{"type": "start_wave"}]
+	for tower: Tower in state.towers:
+		candidates.append({"type": "upgrade", "cell": tower.cell})
+		candidates.append({"type": "sell", "cell": tower.cell})
+	for y: int in SimGrid.HEIGHT:
+		for x: int in SimGrid.WIDTH:
+			var cell := Vector2i(x, y)
+			if state.grid.is_buildable(cell):
+				for type: String in state.content.towers:
+					candidates.append({"type": "build", "tower": type, "cell": cell})
+			elif state.grid.is_open_water(SimGrid.index(cell)):
+				for raft: int in state.rafts.size():
+					for rotation: int in 4:
+						candidates.append({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
+	for rune: String in state.content.runes:
+		for type: String in state.content.towers:
+			candidates.append({"type": "inscribe", "rune": rune, "tower": type})
+	if not state.offers.is_empty():
+		for choice: int in state.offers[0].size():
+			candidates.append({"type": "choose_rune", "choice": choice})
+	return candidates.filter(func(command: Dictionary) -> bool: return check(command) == "")
+
+
+func is_over() -> bool:
+	return state.is_over()
+
+
+func is_won() -> bool:
+	return state.phase == SimState.PHASE_WON
+
+
+## Events since the last call, oldest first.
+func take_events() -> Array[Dictionary]:
+	var events: Array[Dictionary] = state.events
+	state.events = []
+	return events
+
+
+## Current route of single cell boats, one list of cells for each entry.
+func routes() -> Array[Array]:
+	return _routes(state.grid.field(1))
+
+
+## Preview for dragging a raft: {"error", "cells", "routes"}. `routes` is the
+## result after placing it, empty when the move is refused.
+func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
+	var error: String = check({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
+	var cells: Array[Vector2i] = []
+	if raft >= 0 and raft < state.rafts.size():
+		cells = SimCommands.raft_cells(state, raft, cell, rotation)
+	var after: Array[Array] = []
+	if error == "":
+		after = _routes(state.grid.compute_field(1, state.grid.with_raft(cells)))
+	return {"error": error, "cells": cells, "routes": after}
+
+
+func build_cost(tower_type: String) -> int:
+	return SimCommands.build_cost(state, tower_type)
+
+
+## Price of the next grade, or -1 at the top grade.
+func upgrade_cost(tower: Tower) -> int:
+	if tower.grade == state.content.towers[tower.type]["grades"].size():
+		return -1
+	return SimCommands.upgrade_cost(state, tower)
+
+
+func sell_value(tower: Tower) -> int:
+	return SimCommands.sell_value(state, tower)
+
+
+func early_bonus() -> int:
+	return SimWaves.early_bonus(state)
+
+
+## Groups of the next wave, empty after the last one.
+func next_wave() -> Array:
+	if state.waves_started >= state.level["waves"].size():
+		return []
+	return state.level["waves"][state.waves_started]["groups"]
+
+
+## JSON-ready outcome and statistics.
+func summary() -> Dictionary:
+	return {
+		"level": state.level_id,
+		"seed": state.match_seed,
+		"phase": state.phase,
+		"won": is_won(),
+		"seconds": float(state.tick) / SimState.TICK_RATE,
+		"waves_started": state.waves_started,
+		"villagers_left": state.villagers.size(),
+		"gold": state.gold,
+		"inscriptions": state.inscriptions.duplicate(true),
+		"bindrunes": state.known_bindrunes.duplicate(),
+		"stats": state.stats.to_dictionary(),
+	}
+
+
+## Fingerprint of everything that influences the rest of the match.
+func state_hash() -> int:
+	var s: SimState = state
+	var parts: Array = [s.tick, s.phase, s.gold, s.villagers, s.rng.state, s.waves_started, s.runes, s.inscriptions, s.grid.raft]
+	for enemy: Enemy in s.enemies:
+		parts.append([enemy.id, enemy.pos, enemy.hp, enemy.statuses(), enemy.chill_stacks, enemy.freeze_count])
+	for tower: Tower in s.towers:
+		parts.append([tower.id, tower.type, tower.cell, tower.grade, tower.cooldown])
+	for shot: Projectile in s.projectiles:
+		parts.append([shot.id, shot.pos, shot.ticks_left])
+	for zone: Zone in s.zones:
+		parts.append([zone.id, zone.kind, zone.cell_index, zone.ticks_left])
+	return hash(parts)
+
+
+## Rebuilds a match from its history and advances it to `until_tick`.
+static func replay(content: Content, level_id: String, match_seed: int, moves: Array, until_tick: int) -> Simulation:
+	var simulation := Simulation.new(content, level_id, match_seed)
+	for move: Dictionary in moves:
+		simulation.step(int(move["tick"]) - simulation.state.tick)
+		simulation.apply(move["command"])
+	simulation.step(until_tick - simulation.state.tick)
+	return simulation
+
+
+func _check(command: Dictionary, normalized: Dictionary) -> String:
+	if normalized.is_empty():
+		return "bad_arguments" if SimCommands.FIELDS.has(command.get("type")) else "unknown_command"
+	return SimCommands.check(state, normalized)
+
+
+func _routes(distance: PackedInt32Array) -> Array[Array]:
+	var result: Array[Array] = []
+	for entry: Vector2i in state.grid.entries:
+		result.append(SimGrid.route(distance, entry))
+	return result
+
+
+static func _to_json(command: Dictionary) -> Dictionary:
+	var result: Dictionary = command.duplicate()
+	if result.has("cell"):
+		result["cell"] = [command["cell"].x, command["cell"].y]
+	return result

@@ -1,0 +1,21 @@
+class_name Zone
+extends RefCounted
+## Lasting effect on one cell. There is at most one zone of each kind per cell.
+
+var id: int
+var kind: String
+var cell_index: int
+var ticks_left: int
+var dps: float
+## Element strength and owner, in the same form used by shots.
+var profile: ShotProfile
+var layers: int
+var element: String
+var slow: float
+var surfaces: bool
+var wets: bool
+
+
+func cell() -> Vector2i:
+	@warning_ignore("integer_division")
+	return Vector2i(cell_index % SimGrid.WIDTH, cell_index / SimGrid.WIDTH)

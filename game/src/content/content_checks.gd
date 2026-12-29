@@ -1,0 +1,110 @@
+class_name ContentChecks
+extends RefCounted
+## Cross reference checks that a per-file schema cannot express.
+
+
+static func run(content: Content, errors: PackedStringArray) -> void:
+	_check_towers(content, errors)
+	_check_reactions(content, errors)
+	_check_bindrunes(content, errors)
+	_check_rafts(content, errors)
+	_check_villagers(content, errors)
+	if content.levels.is_empty():
+		errors.append("levels: at least one level is needed")
+	for id: String in content.levels:
+		_check_level(content, id, errors)
+
+
+static func _check_towers(content: Content, errors: PackedStringArray) -> void:
+	for id: String in content.towers:
+		var tower: Dictionary = content.towers[id]
+		if tower["attack"].is_empty():
+			if tower["grades"][0]["runes_transmitted"] == 0:
+				errors.append("towers.%s: needs \"attack\" or grades with \"runes_transmitted\"" % id)
+			continue
+		for i: int in tower["grades"].size():
+			for field: String in ["damage", "range", "cooldown"]:
+				if tower["grades"][i][field] <= 0.0:
+					errors.append("towers.%s.grades[%d].%s: must be above 0 for a tower that attacks" % [id, i, field])
+
+
+static func _check_reactions(content: Content, errors: PackedStringArray) -> void:
+	for id: String in content.reactions:
+		var reaction: Dictionary = content.reactions[id]
+		var path: String = "reactions.%s" % id
+		var ground: String = reaction["ground"]
+		if reaction["status"].is_empty() == ground.is_empty():
+			errors.append("%s: needs exactly one of \"status\" and \"ground\"" % path)
+		if not ground.is_empty():
+			if ground != "water":
+				_reference(content.zones, ground, path + ".ground", "zone", errors)
+			if reaction["effect"] != "zone":
+				errors.append("%s.effect: a ground reaction can only create a zone" % path)
+		if reaction["effect"] == "extra_jumps" and reaction["on"] != "lightning":
+			errors.append("%s.on: extra_jumps needs lightning" % path)
+		if reaction.has("zone"):
+			_reference(content.zones, reaction["zone"], path + ".zone", "zone", errors)
+
+
+static func _check_bindrunes(content: Content, errors: PackedStringArray) -> void:
+	var pairs: Dictionary = {}
+	for id: String in content.bindrunes:
+		var bindrune: Dictionary = content.bindrunes[id]
+		var path: String = "bindrunes.%s" % id
+		var pair: Array = bindrune["runes"].duplicate()
+		pair.sort()
+		for rune: String in pair:
+			_reference(content.runes, rune, path + ".runes", "rune", errors)
+		if pair[0] == pair[1]:
+			errors.append("%s.runes: needs two different runes" % path)
+		if pairs.has(pair):
+			errors.append("%s.runes: same pair as \"%s\"" % [path, pairs[pair]])
+		pairs[pair] = id
+		if bindrune.has("zone"):
+			_reference(content.zones, bindrune["zone"], path + ".zone", "zone", errors)
+
+
+static func _check_rafts(content: Content, errors: PackedStringArray) -> void:
+	for id: String in content.rafts:
+		var cells: Array = content.rafts[id]["cells"]
+		var seen: Dictionary = {}
+		for cell: Array in cells:
+			seen[Vector2i(cell[0], cell[1])] = true
+		if seen.size() != cells.size():
+			errors.append("rafts.%s.cells: repeated cell" % id)
+
+
+static func _check_villagers(content: Content, errors: PackedStringArray) -> void:
+	var seen: Dictionary = {}
+	for id: String in content.villagers:
+		if seen.has(id):
+			errors.append("villagers: \"%s\" is repeated" % id)
+		seen[id] = true
+
+
+static func _check_level(content: Content, id: String, errors: PackedStringArray) -> void:
+	var level: Dictionary = content.levels[id]
+	var path: String = "levels.%s" % id
+	var count_before: int = errors.size()
+	for raft: String in level["rafts"]:
+		_reference(content.rafts, raft, path + ".rafts", "raft", errors)
+	for wave: int in level["rune_offers_after_waves"]:
+		if wave > level["waves"].size():
+			errors.append("%s.rune_offers_after_waves: wave %d does not exist" % [path, wave])
+	if not level["rune_offers_after_waves"].is_empty() and content.runes.size() < 2:
+		errors.append("%s.rune_offers_after_waves: needs at least two runes" % path)
+	for i: int in level["waves"].size():
+		for group: Dictionary in level["waves"][i]["groups"]:
+			_reference(content.enemies, group["enemy"], "%s.waves[%d]" % [path, i], "enemy", errors)
+	errors.append_array(SimGrid.map_errors(level["map"], path + ".map"))
+	if errors.size() > count_before:
+		return
+	var grid := SimGrid.new(level["map"])
+	for size: int in SimGrid.sizes_in_level(content, id):
+		if not grid.has_route(size, grid.raft):
+			errors.append("%s.map: enemies of size %d cannot reach the village" % [path, size])
+
+
+static func _reference(table: Dictionary, id: String, path: String, kind: String, errors: PackedStringArray) -> void:
+	if not table.has(id):
+		errors.append("%s: unknown %s \"%s\"" % [path, kind, id])
