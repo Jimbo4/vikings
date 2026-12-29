@@ -1,0 +1,7 @@
+# Laguz for the rune choice.
+generator = "icons.rune_large"
+pivot = [14, 14]
+[params]
+colour = "M"
+ink = "6"
+strokes = [[[11, 5], [11, 23]], [[11, 5], [19, 12]]]

@@ -1,0 +1,28 @@
+# Drawn first, behind everything: the wave the shot pushes in front of itself, open towards the back.
+size = [32, 17]
+pivot = [22, 8]
+outline = "L"
+[parts.a]
+grid = """
+66.........
+MM666......
+.MMMM66....
+...MMMM66..
+....MMMM66.
+.....MMMM66
+.....MMMM66
+.....MMMM66
+.....MMMM66
+.....MMMM66
+....MMMM66.
+...MMMM66..
+.MMMM66....
+MM666......
+66.........
+"""
+[animations.idle]
+fps = 8
+frames = [
+  [["a", 20, 1]],
+  [["a", 19, 1]],
+]

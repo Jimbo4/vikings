@@ -381,3 +381,22 @@ attack = 0.07
 hold = 0.18
 decay = 0.2
 volume = 0.35
+
+[push]
+about = "Laguz: a wave shoves the enemy back, a short splashing whoosh"
+kind = "often"
+variants = 2
+jitter = 2
+[[push.layer]]
+wave = "noise"
+low = [900, 2600]
+high = 350
+attack = 0.04
+decay = 0.13
+[[push.layer]]
+wave = "sine"
+notes = [[420, 640], [360, 560]]
+at = 0.08
+step = 0.05
+decay = 0.05
+volume = 0.45

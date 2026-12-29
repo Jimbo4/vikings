@@ -1,0 +1,118 @@
+# Laguz: its signs in three sizes, the tide of Thor, alone on every shot, then with each other rune.
+size = [270, 250]
+origin = [0, 0]
+map = "."
+[[ui]]
+sprite = "runes_large/laguz"
+at = [24, 24]
+[[ui]]
+sprite = "runes/laguz"
+at = [54, 24]
+[[ui]]
+plane = "k"
+rect = [66, 14, 24, 20]
+[[ui]]
+sprite = "runes_small/laguz"
+at = [78, 24]
+[[ui]]
+sprite = "bindrunes/thor_tide"
+at = [108, 24]
+[[ui]]
+sprite = "bindrunes/aurora"
+at = [134, 24]
+[[ui]]
+sprite = "runes/isa"
+at = [160, 24]
+[[ui]]
+sprite = "runes/thurisaz"
+at = [178, 24]
+[[ui]]
+sprite = "effects/surge"
+frame = 0
+at = [14, 68]
+[[ui]]
+sprite = "effects/surge"
+frame = 1
+at = [56, 68]
+[[ui]]
+sprite = "effects/surge"
+frame = 2
+at = [98, 68]
+[[ui]]
+sprite = "effects/surge"
+frame = 3
+at = [140, 68]
+[[ui]]
+sprite = "effects/surge"
+frame = 4
+at = [182, 68]
+[[ui]]
+shot = "arrow"
+runes = ["laguz"]
+angle = 0
+at = [40, 112]
+[[ui]]
+shot = "arrow"
+runes = ["laguz"]
+angle = -60
+at = [40, 146]
+[[ui]]
+shot = "boulder"
+runes = ["laguz"]
+angle = 0
+at = [102, 112]
+[[ui]]
+shot = "boulder"
+runes = ["laguz"]
+angle = -60
+at = [102, 146]
+[[ui]]
+shot = "ember"
+runes = ["laguz"]
+angle = 0
+at = [164, 112]
+[[ui]]
+shot = "ember"
+runes = ["laguz"]
+angle = -60
+at = [164, 146]
+[[ui]]
+shot = "leaf"
+runes = ["laguz"]
+angle = 0
+at = [226, 112]
+[[ui]]
+shot = "leaf"
+runes = ["laguz"]
+angle = -60
+at = [226, 146]
+[[ui]]
+shot = "arrow"
+runes = ["laguz", "kenaz"]
+angle = 0
+reach = 0
+at = [36, 200]
+[[ui]]
+shot = "arrow"
+runes = ["laguz", "isa"]
+angle = 0
+reach = 0
+at = [88, 200]
+[[ui]]
+shot = "arrow"
+runes = ["laguz", "thurisaz"]
+angle = 0
+reach = 0
+at = [140, 200]
+[[ui]]
+shot = "arrow"
+runes = ["laguz", "hagalaz"]
+angle = 0
+reach = 0
+at = [192, 200]
+[[ui]]
+shot = "arrow"
+runes = ["laguz", "berkano"]
+angle = 0
+reach = 22
+at = [232, 200]

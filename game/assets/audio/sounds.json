@@ -404,5 +404,13 @@
     ],
     "gap": 0.08,
     "voices": 3
+  },
+  "push": {
+    "files": [
+      "push_1.wav",
+      "push_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
   }
 }

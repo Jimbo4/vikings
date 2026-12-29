@@ -1,0 +1,19 @@
+# Thurisaz + Laguz: one tall wave with a crackling golden crest. Never a bolt: turned it reads as an S.
+extends = "_base"
+[parts.art]
+outline = ""
+grid = """
+....yyyyy....
+..yyyyyyyyy..
+.yyMMMMMMyyy.
+.yMMMMMMMMyy.
+yyMMMMM..yyy.
+yyMMMM...yy..
+yyMMMM.......
+yyMMMMM....yy
+yMMMMMMMMMMyy
+MMMMMMMMMMMMM
+MMMMMMMMMMMMM
+6666666666666
+6666666666666
+"""

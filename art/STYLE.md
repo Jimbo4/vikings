@@ -76,7 +76,7 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 
 `uv run pix scene shots` mostra le combinazioni. Tutti gli sprite in `projectiles` hanno stesso formato e stesso pivot, puntano a destra e si ruotano sulla griglia a bassa risoluzione.
 
-Ordine dal fondo: `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arrow`, `boulder`, `ember`), `layer_hagalaz`. Berkano non è uno strato: sono tre colpi completi, aperti di 22 gradi. Kenaz + Berkano mostra quindi tre colpi infuocati senza disegni nuovi. La funzione `Scene.shot` in `pix/scene.py` è il riferimento.
+Ordine dal fondo: `layer_laguz` (l'onda spinta davanti al colpo), `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arrow`, `boulder`, `ember`), `layer_hagalaz`. Berkano non è uno strato: sono tre colpi completi, aperti di 22 gradi. Kenaz + Berkano mostra quindi tre colpi infuocati senza disegni nuovi. La funzione `Scene.shot` in `pix/scene.py` è il riferimento.
 
 **Fotogramma iniziale:** ogni colpo parte da un fotogramma scelto dal proprio identificativo, non dal tempo. Così due colpi vicini non mostrano mai scariche parallele uguali (D-006).
 
