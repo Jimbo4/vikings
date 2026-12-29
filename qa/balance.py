@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Plays the QA bot styles and checks the balance thresholds of qa/plan.md.
+
+  qa/balance.py                          all the styles, 400 matches each
+  qa/balance.py --seeds 100 mixed rush   only some styles, quicker
+  qa/balance.py --pairs                  every rune pair on every attacking tower
+  qa/balance.py --search 150             looks for stronger styles by mutation
+  qa/balance.py --set towers.lookout.cost=60   tries a change of the data
+  qa/balance.py --difficulty hard --nodes a,b  other levels, difficulties and
+                                               Yggdrasil nodes, once play.gd has them
+
+Every style plays the same seeds. A style of styles.json without "main" is played in
+equal parts with the runes on each attacking tower, so that styles stay comparable. Needs Python 3.9 and Godot, nothing else."""
+import argparse
+import itertools
+import json
+import math
+import random
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+GAME = Path(__file__).resolve().parent.parent / "game"
+STYLES = json.loads((GAME / "tests/qa/styles.json").read_text())
+TOWERS = json.loads((GAME / "data/towers.json").read_text())
+RUNES = list(json.loads((GAME / "data/runes.json").read_text()))
+ATTACKERS = [t for t, data in TOWERS.items() if "attack" in data]
+BOT = "res://tests/qa/style_bot.gd"
+# Matches of one process do not fill all the cores: a few processes together do.
+PROCESSES = 4
+
+
+def play_all(styles, seeds, setup=(), first=1):
+    with ThreadPoolExecutor(PROCESSES) as pool:
+        return list(pool.map(lambda style: play(style, seeds, setup, first), styles))
+
+
+def play(style, seeds, setup=(), first=1):
+    """One dictionary per match, as written by play.gd."""
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder) / "out.jsonl"
+        command = ["godot", "--headless", "--no-header", "--path", str(GAME), "--script", "res://tools/play.gd", "--",
+                   f"--bot={BOT}", f"--bot-args={json.dumps(style)}", f"--seeds={first}-{first + seeds - 1}", f"--out={out}"]
+        command += setup
+        done = subprocess.run(command, capture_output=True, text=True)
+        if done.returncode or not out.exists() or "ERROR" in done.stderr:
+            sys.exit(f"play.gd failed:\n{done.stdout}{done.stderr}")
+        return [json.loads(line) for line in out.read_text().splitlines()]
+
+
+def share(part, whole):
+    return part / whole if whole else 0.0
+
+
+def mean(values):
+    values = list(values)
+    return share(sum(values), len(values))
+
+
+def win_rate(matches):
+    return mean(m["won"] for m in matches)
+
+
+def damage_share(match, tower):
+    damage = match["stats"]["damage_by_tower"]
+    return share(damage.get(tower, 0.0), sum(damage.values()))
+
+
+def main_tower(match):
+    damage = match["stats"]["damage_by_tower"]
+    return max(damage, key=damage.get) if damage else "-"
+
+
+def margin(rate, count):
+    """Half width of the 95% interval."""
+    return 1.96 * math.sqrt(max(rate * (1 - rate), 0.25 / count) / count)
+
+
+def table(header, rows):
+    print("\n| " + " | ".join(header) + " |\n|" + "---|" * len(header))
+    for row in rows:
+        print("| " + " | ".join(str(cell) for cell in row) + " |")
+
+
+def percent(value):
+    return f"{100 * value:.0f}%"
+
+
+def describe(name, matches):
+    won = [m for m in matches if m["won"]]
+    pool = won or matches
+    rate = win_rate(matches)
+    return [name, f"{percent(rate)} ±{100 * margin(rate, len(matches)):.0f}", f"{mean(m['vikings_left'] for m in won):.1f}",
+            f"{mean(m['waves_started'] for m in matches):.1f}", f"{mean(m['seconds'] for m in pool):.0f}"] \
+        + [percent(mean(damage_share(m, t) for m in pool)) for t in ATTACKERS] \
+        + [f"{mean(m['stats']['towers_built'].get('menhir', 0) for m in pool):.1f}",
+           max(m["stats"]["peak_projectiles"] for m in matches)]
+
+
+HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ATTACKERS] + ["Menhirs", "Peak shots"]
+
+
+def checks(results):
+    """Rows of the thresholds that the played styles allow to judge."""
+    rates = {name: win_rate(matches) for name, matches in results.items()}
+    rows = []
+
+    def add(names, text, value, passed):
+        if all(name in rates for name in names):
+            rows.append([text, value(), "ok" if passed() else "**FAIL**"])
+
+    mixes = [n for n in rates if n in ("mixed", "patient", "rush", "menhir_hub") or n.startswith("main_")]
+    monos = [n for n in rates if n.startswith("mono_")]
+    best = max((rates[n] for n in mixes), default=0.0)
+    builds = Counter()
+    played = Counter()
+    for name in rates:
+        if name == "random":
+            continue
+        for m in results[name]:
+            for bindrune in m["bindrunes"] or ["-"]:
+                build = (main_tower(m), bindrune)
+                played[build] += 1
+                builds[build] += m["won"]
+    strong = sorted((b for b in played if played[b] >= 50 and share(builds[b], played[b]) >= 0.6),
+                    key=lambda b: -share(builds[b], played[b]))
+    rows.append(["Builds (main tower + bindrune) winning 60%: at least 3",
+                 "; ".join(f"{b[0]}+{b[1]} {percent(share(builds[b], played[b]))}" for b in strong[:6]) or "none",
+                 "ok" if len(strong) >= 3 else "**FAIL**"])
+    add(["random"], "`random` wins less than 10%", lambda: percent(rates["random"]), lambda: rates["random"] < 0.1)
+    if monos and mixes:
+        top = max(monos, key=rates.get)
+        rows.append([f"Best mono (`{top}`) under 60% of the best mix", f"{percent(rates[top])} against {percent(best)}",
+                     "ok" if rates[top] < 0.6 * best else "**FAIL**"])
+    for tower in ATTACKERS:
+        won = [m for n in mixes for m in results[n] if m["won"]]
+        value = mean(damage_share(m, tower) for m in won)
+        rows.append([f"{tower} deals less than 50% of the damage in won mixes", percent(value), "ok" if value < 0.5 else "**FAIL**"])
+    for tower in TOWERS:
+        name = f"no_{tower}"
+        add([name, "mixed"], f"Without {tower}: at least half the wins of `mixed`",
+            lambda: f"{percent(rates[name])} against {percent(rates['mixed'])}", lambda: rates[name] >= 0.5 * rates["mixed"])
+    add(["no_runes", "mixed"], "`no_runes` at least 30 points under `mixed`",
+        lambda: f"{percent(rates['no_runes'])} against {percent(rates['mixed'])}", lambda: rates["mixed"] - rates["no_runes"] >= 0.3)
+    add(["rush", "patient"], "`rush` and `patient` within 20 points",
+        lambda: f"{percent(rates['rush'])} against {percent(rates['patient'])}", lambda: abs(rates["rush"] - rates["patient"]) < 0.2)
+    if "mixed" in results:
+        seen = Counter(r for m in results["mixed"] for r in m["stats"]["reactions"])
+        groups = {"lightning on water": ["conduct"], "wet + cold": ["flash_freeze", "sea_freeze"], "frozen + heavy": ["shatter"],
+                  "fire + cold": ["steam_quench", "steam_melt", "sea_quench", "sea_melt"], "fire on water": ["sea_fire"]}
+        rates_seen = {g: max(share(seen[i], len(results["mixed"])) for i in ids) for g, ids in groups.items()}
+        rows.append(["Each reaction in 20% of the `mixed` matches", "; ".join(f"{g} {percent(v)}" for g, v in rates_seen.items()),
+                     "ok" if min(rates_seen.values()) >= 0.2 else "**FAIL**"])
+    if "patient" in results:
+        won = [m for m in results["patient"] if m["won"]]
+        inside = mean(180 <= m["seconds"] <= 240 for m in won)
+        rows.append(["Won `patient` matches lasting 3-4 minutes: at least 80%",
+                     f"{percent(inside)}, mean {mean(m['seconds'] for m in won):.0f} s", "ok" if inside >= 0.8 else "**FAIL**"])
+    return rows
+
+
+def with_mains(style):
+    if "main" in style:
+        return [style]
+    return [dict(style, main=t) for t in ATTACKERS if style.get("weights", {t: 1}).get(t)]
+
+
+def run_styles(names, seeds, setup):
+    results = {}
+    parts = [(name, style, seeds // len(with_mains(STYLES[name]))) for name in names for style in with_mains(STYLES[name])]
+    with ThreadPoolExecutor(PROCESSES) as pool:
+        for (name, _, _), matches in zip(parts, pool.map(lambda part: play(part[1], part[2], setup), parts)):
+            results.setdefault(name, []).extend(matches)
+    table(HEADER, [describe(name, matches) for name, matches in results.items()])
+    table(["Threshold", "Measured", "Outcome"], checks(results))
+
+
+def run_pairs(seeds, setup):
+    """Win rate of the matches where the pair really ended up on that tower."""
+    pairs = list(itertools.combinations(RUNES, 2))
+    played = iter(play_all([{"main": t, "runes": list(pair)} for pair in pairs for t in ATTACKERS], seeds, setup))
+    rows = []
+    for pair in pairs:
+        row = ["+".join(pair)]
+        for tower in ATTACKERS:
+            matches = next(played)
+            got = [m for m in matches if set(pair) <= set(m["inscriptions"][tower])]
+            row.append(f"{percent(win_rate(got))} ({len(got)})")
+        rows.append(row)
+    table(["Pair"] + [f"on {t}: wins (matches)" for t in ATTACKERS], rows)
+
+
+def quality(matches):
+    """Wins first, then how far the match went, so that the search has a slope."""
+    return mean(m["won"] + 0.03 * m["vikings_left"] + 0.03 * m["waves_started"] for m in matches)
+
+
+def mutate(style, rng):
+    new = json.loads(json.dumps(style))
+    kind = rng.choice(["weight", "weight", "main", "second", "runes", "call", "max_towers", "save"])
+    if kind == "weight":
+        tower = rng.choice(list(TOWERS))
+        new["weights"][tower] = rng.choice([0, 0.3, 0.6, 1, 1.6, 2.5, 4])
+        if not any(new["weights"][t] for t in ATTACKERS):
+            new["weights"][rng.choice(ATTACKERS)] = 1
+    elif kind in ("main", "second"):
+        new[kind] = rng.choice(["", *TOWERS])
+    elif kind == "runes":
+        new["runes"] = rng.sample(RUNES, rng.randint(0, 3))
+    elif kind == "call":
+        new["call"] = rng.choice(["patient", "ready", "rush"])
+    elif kind == "max_towers":
+        new["max_towers"] = rng.randint(2, 18)
+    else:
+        new["save"] = rng.choice([1.0, 1.3, 1.8, 2.5, 4.0])
+    return new
+
+
+def run_search(steps, setup, search_seed):
+    """Hill climbing from different starts. The winners are judged on seeds that
+    the search never saw, otherwise they would look stronger than they are."""
+    starts = 4
+
+    def climb(start):
+        rng = random.Random(search_seed * 100 + start)
+        style = {"weights": {t: 1 for t in TOWERS}}
+        for _ in range(5 * start):
+            style = mutate(style, rng)
+        best = quality(play(style, 40, setup, 10001))
+        for _ in range(steps // starts):
+            candidate = mutate(style, rng)
+            value = quality(play(candidate, 40, setup, 10001))
+            if value >= best:
+                style, best = candidate, value
+        return style
+
+    with ThreadPoolExecutor(PROCESSES) as pool:
+        found = list(pool.map(climb, range(starts)))
+    for number, style in enumerate(found, 1):
+        print(f"search {number}: {json.dumps(style)}")
+    table(HEADER, [describe(f"search {i}", m) for i, m in enumerate(play_all(found, 400, setup), 1)])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("styles", nargs="*", metavar="style", help="names from game/tests/qa/styles.json")
+    parser.add_argument("--seeds", type=int, default=400, help="matches for each style (default 400)")
+    parser.add_argument("--set", action="append", default=[], metavar="PATH=JSON", help="passed to play.gd, repeatable")
+    for name in ("level", "difficulty", "nodes"):
+        parser.add_argument(f"--{name}", help="passed to play.gd")
+    parser.add_argument("--pairs", action="store_true")
+    parser.add_argument("--search", type=int, default=0, metavar="STEPS")
+    parser.add_argument("--search-seed", type=int, default=1)
+    options = parser.parse_args()
+    unknown = [name for name in options.styles if name not in STYLES]
+    if unknown:
+        parser.error(f"unknown styles: {', '.join(unknown)}")
+    setup = [f"--set={change}" for change in options.set]
+    setup += [f"--{name}={getattr(options, name)}" for name in ("level", "difficulty", "nodes") if getattr(options, name)]
+    if options.pairs:
+        run_pairs(options.seeds, setup)
+    elif options.search:
+        run_search(options.search, setup, options.search_seed)
+    else:
+        run_styles(options.styles or list(STYLES), options.seeds, setup)
+
+
+if __name__ == "__main__":
+    main()

@@ -2,7 +2,8 @@ extends Bot
 ## One player for every balance question: the style is only data (styles.json).
 ##
 ## Arguments, all optional:
-##   weights     tower type -> trust in it; missing or 0 means never built
+##   weights     tower type -> trust in it; missing or 0 means never built;
+##               empty means that all the towers are fine
 ##   main        type that gets the runes; "" picks the strongest one each time
 ##   second      type that gets the runes when `main` is full
 ##   runes       runes to prefer, best first
@@ -17,7 +18,7 @@ extends Bot
 
 const TowerValue := preload("res://tests/qa/tower_value.gd")
 const DEFAULTS: Dictionary = {
-	"weights": {"lookout": 1.0, "catapult": 1.0, "brazier": 1.0, "menhir": 1.0},
+	"weights": {},
 	"main": "", "second": "", "runes": [], "use_runes": true, "rafts": "maze", "call": "ready",
 	"max_towers": 14, "save": 1.3, "random": false,
 }

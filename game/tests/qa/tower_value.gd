@@ -13,7 +13,7 @@ const RUNE_BONUS := 0.45
 
 var _simulation: Simulation
 var _content: Content
-## Factor of each tower type: 0 forbids it, 1 trusts the estimate.
+## Factor of each tower type: 0 forbids it, 1 trusts the estimate. Empty allows all.
 var _weights: Dictionary
 ## Cells of the current route and of the straight flight.
 var _route: Array[Vector2] = []
@@ -78,7 +78,7 @@ func strength_by_type() -> Dictionary:
 	var towers: Array[Dictionary] = _current_towers()
 	for entry: Dictionary in towers:
 		for threat: Dictionary in _threats():
-			SimStats.add(result, entry["type"], _damage(entry, towers, threat) * threat["weight"])
+			SimStats.add(result, entry["type"], (_damage(entry, towers, threat) + _burn(entry, towers, threat)) * threat["weight"])
 	return result
 
 
@@ -90,7 +90,7 @@ func _better(best: Dictionary, command: Dictionary, cost: int, gain: float) -> D
 
 
 func _weight(type: String) -> float:
-	return _weights.get(type, 0.0)
+	return 1.0 if _weights.is_empty() else _weights.get(type, 0.0)
 
 
 func _current_towers() -> Array[Dictionary]:
@@ -133,13 +133,19 @@ func _score(towers: Array[Dictionary], threats: Array[Dictionary]) -> float:
 	var total: float = 0.0
 	for threat: Dictionary in threats:
 		var damage: float = 0.0
+		# Flames on the same enemy do not add up: at most the strongest burns all the way.
+		var burning: float = 0.0
+		var burning_limit: float = 0.0
 		for entry: Dictionary in towers:
 			damage += _damage(entry, towers, threat)
+			burning += _burn(entry, towers, threat)
+			burning_limit = maxf(burning_limit, _burn_limit(entry, towers, threat))
+		damage += minf(burning, burning_limit)
 		total += threat["weight"] * log(1.0 + 3.0 * damage / threat["hp"])
 	return total
 
 
-## Damage that one tower deals to one enemy of a type along its whole way.
+## Damage of the shots of one tower on one enemy of a type along its whole way.
 func _damage(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -> float:
 	var tower: Dictionary = _content.towers[entry["type"]]
 	var attack: Dictionary = tower["attack"]
@@ -153,10 +159,26 @@ func _damage(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -
 	var hit: float = maxf(grade["damage"] - enemy["armor"], _content.rules["min_damage"])
 	if attack["delivery"] == "lob":
 		hit *= (1.0 + CROWD * attack["area"]) * minf(1.0, LOB_REFERENCE_SPEED / (enemy["speed"] * attack["flight_time"] + 0.4))
-	var damage: float = hit * seconds / grade["cooldown"]
-	if grade["burn_dps"] > 0.0:
-		damage += grade["burn_dps"] * (seconds + attack["burn_duration"]) * (1.0 + CROWD * attack["area"])
-	return damage * (1.0 + RUNE_BONUS * _runes_in_effect(entry, towers)) * _weight(entry["type"])
+	return hit * seconds / grade["cooldown"] * _trust(entry, towers)
+
+
+## Same, for the flames that the tower leaves.
+func _burn(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -> float:
+	var tower: Dictionary = _content.towers[entry["type"]]
+	var grade: Dictionary = tower["grades"][entry["grade"] - 1]
+	if grade["burn_dps"] <= 0.0 or not tower["attack"]["targets"].has(threat["data"]["layer"]):
+		return 0.0
+	var seconds: float = _tiles_in_range(entry["cell"], grade["range"], threat["data"]["layer"]) / threat["data"]["speed"]
+	return 0.0 if seconds <= 0.0 else grade["burn_dps"] * (seconds + tower["attack"]["burn_duration"]) * _trust(entry, towers)
+
+
+func _burn_limit(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -> float:
+	var dps: float = _content.towers[entry["type"]]["grades"][entry["grade"] - 1]["burn_dps"]
+	return dps * _route.size() / threat["data"]["speed"] * _trust(entry, towers)
+
+
+func _trust(entry: Dictionary, towers: Array[Dictionary]) -> float:
+	return (1.0 + RUNE_BONUS * _runes_in_effect(entry, towers)) * _weight(entry["type"])
 
 
 func _runes_in_effect(entry: Dictionary, towers: Array[Dictionary]) -> int:

@@ -1,0 +1,20 @@
+{
+  "mixed": {},
+  "random": {"random": true, "main": ""},
+  "mono_lookout": {"weights": {"lookout": 1}, "main": "lookout"},
+  "mono_catapult": {"weights": {"catapult": 1}, "main": "catapult"},
+  "mono_brazier": {"weights": {"brazier": 1}, "main": "brazier"},
+  "mono_lookout_menhir": {"weights": {"lookout": 1, "menhir": 1}, "main": "lookout"},
+  "no_lookout": {"weights": {"catapult": 1, "brazier": 1, "menhir": 1}},
+  "no_catapult": {"weights": {"lookout": 1, "brazier": 1, "menhir": 1}},
+  "no_brazier": {"weights": {"lookout": 1, "catapult": 1, "menhir": 1}},
+  "no_menhir": {"weights": {"lookout": 1, "catapult": 1, "brazier": 1}},
+  "main_lookout": {"main": "lookout"},
+  "main_catapult": {"main": "catapult"},
+  "main_brazier": {"main": "brazier"},
+  "menhir_hub": {"main": "menhir", "weights": {"lookout": 1, "catapult": 1, "brazier": 1, "menhir": 3}},
+  "no_rafts": {"rafts": "none"},
+  "no_runes": {"use_runes": false, "main": ""},
+  "patient": {"call": "patient"},
+  "rush": {"call": "rush"}
+}

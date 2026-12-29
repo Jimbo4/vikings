@@ -1,0 +1,165 @@
+extends RefCounted
+## Laboratory measures for sets of runes, shared by rune_lab.gd and the tests.
+
+const SECONDS := 20
+const TOWER_CELL := Vector2i(4, 6)
+const AHEAD := Vector2(4.5, 5.0)
+const TOUGH: Dictionary = {"hp": 1000000.0}
+## A sum may lose this much to chance.
+const TOLERANCE := 0.95
+const DIFFERENCE := 0.1
+const MEASURES: Array[String] = ["damage", "struck", "control"]
+## Event that proves each effect: [type, field, value].
+const PROOFS: Dictionary = {
+	"kenaz": ["status_applied", "status", "burning"],
+	"isa": ["status_applied", "status", "chilled"],
+	"thurisaz": ["damage", "source", "lightning"],
+	"hagalaz": ["impact", "kind", "shard"],
+}
+
+var results: Dictionary = {}
+var _content: Content
+var _jobs: Array[Dictionary] = []
+
+
+func _init(content: Content) -> void:
+	_content = content
+
+
+static func attackers(content: Content) -> Array[String]:
+	var result: Array[String] = []
+	for tower: String in content.towers:
+		if not content.towers[tower]["attack"].is_empty():
+			result.append(tower)
+	return result
+
+
+## Every set up to `largest` runes with at most 2 equal ones, the empty one first.
+static func sets(content: Content, largest: int) -> Array[Array]:
+	var found: Array[Array] = [[]]
+	for rune: String in content.runes:
+		for base: Array in found.duplicate():
+			for copies: int in range(1, content.runes[rune]["levels"].size() + 1):
+				var bigger: Array = base.duplicate()
+				for i: int in copies:
+					bigger.append(rune)
+				if bigger.size() <= largest:
+					found.append(bigger)
+	return found
+
+
+static func key(tower: String, runes: Array) -> String:
+	return tower + ":" + "+".join(runes)
+
+
+func run(largest: int) -> void:
+	for tower: String in attackers(_content):
+		for runes: Array in sets(_content, largest):
+			_jobs.append({"tower": tower, "runes": runes})
+	var group: int = WorkerThreadPool.add_group_task(_work, _jobs.size())
+	WorkerThreadPool.wait_for_group_task_completion(group)
+	for job: Dictionary in _jobs:
+		results[key(job["tower"], job["runes"])] = job
+
+
+## One line for each broken condition of "Regola della somma" in qa/plan.md.
+func problems() -> PackedStringArray:
+	var found: PackedStringArray = []
+	for id: String in results:
+		var result: Dictionary = results[id]
+		var runes: Array = result["runes"]
+		for rune: String in runes:
+			if not result["effects"].has(rune) and runes.find(rune) >= 0:
+				found.append("%s: the effect of %s is missing" % [id, rune])
+		if result["peak"] > _content.rules["max_projectiles"] or result["generation"] > _content.rules["max_generations"]:
+			found.append("%s: %d shots, generation %d" % [id, result["peak"], result["generation"]])
+		if result["shots_left"] > 0:
+			found.append("%s: %d shots still flying 10 s after the last attack" % [id, result["shots_left"]])
+		if runes.size() < 2:
+			continue
+		for rune: String in _content.runes:
+			if runes.has(rune):
+				var without: Array = runes.duplicate()
+				without.erase(rune)
+				_compare(found, id, result, rune, results[key(result["tower"], without)])
+	return found
+
+
+## The set against the same set without one rune: never worse, somewhere different.
+func _compare(found: PackedStringArray, id: String, whole: Dictionary, rune: String, part: Dictionary) -> void:
+	var different := false
+	for scene: String in whole["scenes"]:
+		for measure: String in MEASURES:
+			var now: float = whole["scenes"][scene][measure]
+			var before: float = part["scenes"][scene][measure]
+			if now < before * TOLERANCE:
+				found.append("%s: %s in scene %s falls to %d%% by adding %s" % [id, measure, scene, roundi(100.0 * now / before), rune])
+			different = different or absf(now - before) > DIFFERENCE * before
+	if not different:
+		found.append("%s: adding %s changes nothing" % [id, rune])
+
+
+func _work(index: int) -> void:
+	var job: Dictionary = _jobs[index]
+	job["effects"] = []
+	job["scenes"] = {}
+	job["peak"] = 0
+	job["generation"] = 0
+	job["shots_left"] = 0
+	for scene: String in ["single", "group", "row", "armored", "stream"]:
+		_measure(job, scene)
+
+
+func _measure(job: Dictionary, scene: String) -> void:
+	var lab: Simulation = Laboratory.create(_content, 1)
+	Laboratory.add_tower(lab, job["tower"], TOWER_CELL, job["runes"])
+	_populate(lab, scene)
+	var control: float = 0.0
+	var volley: int = 0
+	var damage: float = 0.0
+	var struck: Dictionary = {}
+	var effects: Dictionary = {}
+	for tick: int in SECONDS * SimState.TICK_RATE:
+		lab.step()
+		for enemy: Enemy in lab.state.enemies:
+			control += 1.0 if enemy.has_status("frozen") else enemy.chill_slow
+		for event: Dictionary in lab.take_events():
+			match event["type"]:
+				"damage":
+					damage += event["amount"]
+					struck[event["enemy"]] = true
+				"shot_fired":
+					volley = maxi(volley, event["projectiles"].size())
+			for rune: String in PROOFS:
+				var proof: Array = PROOFS[rune]
+				if event["type"] == proof[0] and event[proof[1]] == proof[2]:
+					effects[rune] = true
+	if volley > 1:
+		effects["berkano"] = true
+	for rune: String in effects:
+		if not job["effects"].has(rune):
+			job["effects"].append(rune)
+	job["scenes"][scene] = {"damage": damage, "struck": struck.size(), "control": control}
+	job["peak"] = maxi(job["peak"], lab.state.stats.peak_projectiles)
+	job["generation"] = maxi(job["generation"], lab.state.stats.highest_generation)
+	# G-08: once the tower stops, everything must fade out.
+	lab.state.towers.clear()
+	lab.step(10 * SimState.TICK_RATE)
+	job["shots_left"] = maxi(job["shots_left"], lab.state.projectiles.size())
+
+
+func _populate(lab: Simulation, scene: String) -> void:
+	var still: Dictionary = TOUGH.merged({"speed": 0.0})
+	match scene:
+		"single":
+			Laboratory.add_enemy(lab, "skiff", AHEAD, still)
+		"group", "armored":
+			for offset: Vector2 in [Vector2.ZERO, Vector2(0.7, 0.2), Vector2(-0.8, 0.1), Vector2(0.2, -0.9)]:
+				Laboratory.add_enemy(lab, "skiff" if scene == "group" else "shield_ship", AHEAD + offset, still)
+		"row":
+			for i: int in 8:
+				Laboratory.add_enemy(lab, "skiff", AHEAD + Vector2(0.9 * (i - 3), 0.0), still)
+		"stream":
+			# Boats that sail past the tower: slowdowns and misses count here.
+			for i: int in 10:
+				Laboratory.add_enemy(lab, "skiff", Vector2(3.5, 0.5 - 0.9 * i), TOUGH)
