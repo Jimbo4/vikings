@@ -2,19 +2,22 @@
 
 **Fatto:** M1-D1 (simulazione, dati, test, interfaccia per il bot), approvata da GM.
 
-**In corso:** M1-D2, un commit per passo:
-- [x] a) campo e nemici a schermo: `src/view/` disegna lo stato, `src/app/battle.gd` fa scorrere il tempo
-- [x] b) costruzione con soli tocchi, miglioramento, vendita, ondata, pausa, velocità.
-- [x] c) zattere con anteprima del percorso e rotazione
-- [x] d) scelta e incisione delle rune, annuncio delle bindrune, "???"
-- [x] e) vichinghi sulla riva, grido nel fumetto (G-21), vittoria e sconfitta. Nomi e gridi in `strings.csv` restano come sono (GM); in più, l'ultimo rimasto, chiunque sia, grida `viking.last_farewell`
-- [ ] f) esportazione web servita solo sulla rete locale; template ufficiali di Godot 4.8
+**Fatto anche:** M1-D2 da a) a e): una partita si gioca dall'inizio alla fine.
 
-**Prossimo passo:** `godot --path game`, poi il primo passo non spuntato.
+**In corso:** secondo giro (D-019, D-020), un commit per passo:
+- [x] 1) percorso nascosto, zattere a pagamento con pesca; un colpo per generazione e per tipo di effetto
+- [ ] 2) torre `eagle_peak` e stato `bleeding`
+- [ ] 3) `hel_drake` e `sea_serpent` a pezzi; livello 1 con le cinque classi; `game/README.md`; avvisare QA (t7) e GM (t6)
+- [ ] 4) nuova interfaccia, solo dopo l'approvazione delle schermate di ART. Non rifinire quella attuale
+
+**In pausa:** f) versione web. `game/tools/web.sh` e `game/export_presets.cfg` sono scritti ma mai provati. Da verificare: se il browser del telefono accetta http semplice o serve https.
+
+**Prossimo passo:** il primo non spuntato.
 
 **Da sapere:**
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
 - Il conto alla rovescia tra le ondate si ferma mentre si posa una zattera, come durante la scelta delle rune.
+- La pesca delle zattere ha un generatore casuale proprio: dipende dal seme e dagli acquisti, non dai combattimenti.
 - La finestra di incisione supporta solo `rune_target = "type"`; con `"tower"` la simulazione funziona ma manca l'interfaccia.
 - `godot --path game --script res://tools/shoot.gd -- --help`: gioca una sequenza di tocchi e salva schermate. `tests/unit/test_battle_screen.gd` prova la schermata con tocchi simulati, senza finestra.
 - Gli elementi dell'interfaccia sono segnaposto disegnati in `src/ui/icon.gd`: un file `game/assets/ui/<nome>` con lo stesso nome li sostituisce da solo.

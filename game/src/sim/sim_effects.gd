@@ -43,7 +43,7 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 
 ## One hit of a chain: armor, direct damage, then the elements it carries.
 static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profile: ShotProfile, chain: HitChain, generation: int) -> void:
-	if not enemy.alive or not chain.claim(enemy, generation):
+	if not enemy.alive or not chain.claim(enemy, generation, source):
 		return
 	s.hits_this_tick += 1
 	if s.hits_this_tick > s.content.rules["max_hits_per_tick"]:
@@ -154,7 +154,7 @@ static func _burst(s: SimState, enemy: Enemy, reaction: Dictionary, profile: Sho
 		return
 	for other: Enemy in s.enemies:
 		if other != enemy and other.alive and other.pos.distance_to(center) <= reaction["radius"] + other.radius \
-				and chain.claim(other, generation + 1):
+				and chain.claim(other, generation + 1, reaction["id"]):
 			deal_damage(s, other, amount * reaction["splash_factor"], reaction["id"], profile, chain, generation + 1)
 
 

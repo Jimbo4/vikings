@@ -87,7 +87,7 @@ static func _discharge(s: SimState, pos: Vector2, reaction: Dictionary, profile:
 	s.count_reaction(reaction["id"], pos)
 	for enemy: Enemy in s.enemies:
 		if enemy.alive and enemy.layer != Enemy.LAYER_FLYING and enemy.pos.distance_to(pos) <= reaction["radius"] \
-				and enemy.pos != pos and chain.claim(enemy, generation):
+				and enemy.pos != pos and chain.claim(enemy, generation, reaction["id"]):
 			SimEffects.deal_damage(s, enemy, amount * reaction["damage_factor"], reaction["id"], profile, chain, generation)
 
 

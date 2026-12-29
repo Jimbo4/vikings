@@ -39,10 +39,27 @@ func test_chain_of_frozen_deaths_ends() -> void:
 		check(lab.state.stats.highest_generation <= 3, "a fourth generation")
 
 
-func test_an_enemy_is_struck_once_per_generation() -> void:
+func test_an_enemy_is_struck_once_per_generation_and_effect() -> void:
 	var chain := HitChain.new()
 	var enemy := Enemy.new()
 	enemy.id = 12
-	check(chain.claim(enemy, 1), "first")
-	check(not chain.claim(enemy, 1), "second")
-	check(chain.claim(enemy, 2), "next generation")
+	check(chain.claim(enemy, 1, "shot"), "first")
+	check(not chain.claim(enemy, 1, "shot"), "second")
+	check(chain.claim(enemy, 2, "shard"), "next generation")
+	check(chain.claim(enemy, 2, "lightning"), "another effect of the same generation")
+	check(not chain.claim(enemy, 2, "shard"), "the same effect again")
+
+
+## D-020: whoever gets the jump of Thurisaz also gets the shard of Hagalaz.
+func test_jumps_and_shards_do_not_compete() -> void:
+	var lab: Simulation = Laboratory.create(content_with(), 1)
+	Laboratory.add_tower(lab, "lookout", Vector2i(4, 6), ["thurisaz", "hagalaz"])
+	Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 5.0), {"speed": 0.0, "hp": 1000.0})
+	var other: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(5.2, 5.0), {"speed": 0.0, "hp": 1000.0})
+	while lab.state.projectiles.is_empty():
+		lab.step()
+	lab.state.towers.clear()
+	lab.step(40)
+	var events: Array[Dictionary] = lab.take_events()
+	for source: String in ["lightning", "shard"]:
+		check(count_events(events, "damage", {"enemy": other.id, "source": source}) > 0, "no %s on the second enemy" % source)

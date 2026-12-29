@@ -139,14 +139,13 @@ static func _land(s: SimState, shot: Projectile) -> void:
 	s.emit("impact", {
 		"projectile": shot.id, "kind": shot.kind, "generation": shot.generation, "pos": shot.pos, "hits": struck.size(),
 	})
-	var source: String = "shot" if shot.generation == 1 else "shard"
 	# Lightning goes first, so it can still use the statuses that the hit consumes.
 	if profile.chain_jumps > 0 and not struck.is_empty():
 		_lightning(s, struck[0], shot, profile)
 	var on_water: bool = not shot.guided and not shot.stray
 	for enemy: Enemy in struck:
 		on_water = on_water or enemy.layer != Enemy.LAYER_FLYING
-		SimEffects.hit(s, enemy, shot.damage, source, profile, shot.chain, shot.generation)
+		SimEffects.hit(s, enemy, shot.damage, _source(shot), profile, shot.chain, shot.generation)
 	if profile.burn_dps > 0.0 and (on_water or (shot.stray and profile.specials.has("shard_flames"))):
 		SimZones.strike(s, shot.pos, "fire", profile, shot.damage, shot.chain, shot.generation)
 	if profile.chill > 0 and on_water:
@@ -155,13 +154,17 @@ static func _land(s: SimState, shot: Projectile) -> void:
 		_scatter(s, profile, shot.pos, shot.chain, profile.shard_count, shot.damage * profile.shard_factor, 2)
 
 
+static func _source(shot: Projectile) -> String:
+	return "shot" if shot.generation == 1 else "shard"
+
+
 static func _struck_by(s: SimState, shot: Projectile) -> Array[Enemy]:
 	var struck: Array[Enemy] = []
 	if shot.stray:
 		return struck
 	if not shot.guided:
 		return _enemies_near(s, shot.pos, shot.area, shot.profile.targets)
-	if shot.target != null and not shot.chain.has_struck(shot.target, shot.generation):
+	if shot.target != null and not shot.chain.has_struck(shot.target, shot.generation, _source(shot)):
 		struck.append(shot.target)
 	return struck
 
@@ -207,7 +210,7 @@ static func _next_jump(s: SimState, from: Enemy, first: Enemy, chain: HitChain, 
 	var best: Enemy = null
 	var best_distance: float = INF
 	for enemy: Enemy in s.enemies:
-		if not enemy.alive or enemy == first or chain.has_struck(enemy, generation):
+		if not enemy.alive or enemy == first or chain.has_struck(enemy, generation, "lightning"):
 			continue
 		var distance: float = enemy.pos.distance_to(from.pos)
 		if distance < best_distance and distance <= (frozen_range if enemy.frozen_ticks > 0 else profile.chain_range):
@@ -224,7 +227,7 @@ static func _scatter(s: SimState, profile: ShotProfile, pos: Vector2, chain: Hit
 	for enemy: Enemy in _enemies_near(s, pos, profile.shard_range, ALL_LAYERS):
 		if chain.has_struck(enemy, generation - 1):
 			already_struck.append(enemy)
-		elif not chain.has_struck(enemy, generation):
+		elif not chain.has_struck(enemy, generation, "shard"):
 			targets.append(enemy)
 	targets.append_array(already_struck)
 	for i: int in count:
