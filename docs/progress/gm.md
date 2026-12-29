@@ -8,7 +8,9 @@
 
 **In corso:** M2, gruppo B (`docs/m2.md`), assegnato il 29/12/2026.
 
-**Prossimo passo:** approvare le schermate finte di ART (Yggdrasil, mano); alla consegna una prova breve, poi `gh workflow run pages.yml --ref main` e avviso all'utente. I pareri dell'utente e degli amici hanno la precedenza.
+**Prove in pausa** (D-037) finché l'utente non dà il via.
+
+**Prossimo passo:** grafica di ART approvata; dopo il via dell'utente, giro unico di QA e una prova breve di GM, poi `gh workflow run pages.yml --ref main` e avviso all'utente. I pareri dell'utente e degli amici hanno la precedenza.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.

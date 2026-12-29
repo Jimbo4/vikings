@@ -233,3 +233,9 @@ Rapporto di QA in `qa/reports/m2-group-a.md` (9e396e3), prova di GM dall'avvio v
 - **Facile:** vita dei nemici x0,6. Il bot di esempio passa dal 45% a 73 vittorie su 80. Medio e difficile restano come sono.
 - **Pubblicazione** appena DEV corregge i due difetti lievi di QA (errore nel registro con un salvataggio alterato, scintilla dell'armatura poco leggibile).
 - **Per il gruppo B:** il Braciere non è la torre migliore contro nessuna classe. Il ghiaccio del livello 2 può dargli un ruolo proprio: sciogliere le lastre.
+
+## D-037: prove in pausa
+**Data:** 30/12/2026. Richiesta dell'utente. Fino a un suo nuovo via:
+- Ferme le misure del bot, le partite di prova, le schermate di verifica, le prove nel browser e il giro di QA sul gruppo B, anche se DEV consegna.
+- DEV continua a sviluppare. Restano solo i test automatici brevi della parte modificata, per non salvare codice che non parte.
+- Nessuna nuova pubblicazione: online resta e65d6c1, perché si pubblica solo ciò che è stato provato (D-028).
