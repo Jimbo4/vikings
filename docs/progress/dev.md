@@ -14,17 +14,18 @@
 
 **Terzo giro finito** (D-026, D-027, D-028): oro intero e 10 ondate, mappa 11x15 su base 270x480, trascinamento e annullamento, Guardiani e torri da conquistare, battute dei vichinghi. Il passo 5 (GitHub Pages) l'ha scritto GM: provata la build con numero di versione e `noindex`.
 
-**In corso:** M2, gruppo A (`docs/m2.md`), un commit per passo:
-- [x] 1) limite di torri per tipo (`rules.json`: `tower_type_max`) e 5 rocce; avvisare QA (t7)
-- [x] 2) difficoltà nei dati del livello e nella simulazione; `play.gd --difficulty`
-- [x] 3) salvataggio (T-05) e rubini, con i test su file rovinati e premi dati una volta sola
-- [x] 4) scelta del livello, fine livello, pulsanti da 33 px; segnaposto senza la grafica di ART
-- [x] 4b) D-032: il pezzo trascinato segue sempre il dito (`src/app/dragged_piece.gd`)
-- [x] 4c) D-034: nemico visibile finché l'ultimo vichingo atterra, poi impatto, poi raggio; nemici grandi a 2 vichinghi
-- [x] 4d) D-035: `tower_type_max` 3, `shield_ship.armor` 12, scintilla e suono per i colpi fermati dall'armatura
-- [x] 5) serie completa, un avvio vero, una prova nel browser; avvisati GM (t6) e QA (t7)
+**Fatto anche:** M2, gruppo A, online (e65d6c1).
 
-**Prossimo passo:** gruppo A approvato da GM, corretti i due difetti lievi di QA; aspettare il prossimo compito. La pubblicazione la lancia GM.
+**In corso:** M2, gruppo B (`docs/m2.md`), un commit per passo:
+- [x] 1a) lastre nella mappa (`A`, `B`), cambio tra le ondate, percorso valido in ogni stato, Braciere che scioglie, disegno
+- [ ] 1b) barca dello sciamano (cura) e nave incendiaria (spegne le torri)
+- [ ] 2) livello 2 `fjord_02` con tre difficoltà, aperto da una vittoria nel livello 1
+- [ ] 3) nodi di Yggdrasil nei dati e nella simulazione, acquisto e riassegnazione nel salvataggio
+- [ ] 4) Quercia sacra, Corno di guerra, Laguz e bindrune
+- [ ] 5) schermate di Yggdrasil e della mano, su riferimento di ART
+- [ ] 6) serie completa, un avvio vero, browser; avvisare GM (t6) e QA (t7). In più riordino di `battle.gd`
+
+**Prossimo passo:** il primo non spuntato qui sopra.
 
 **Da sapere:**
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.

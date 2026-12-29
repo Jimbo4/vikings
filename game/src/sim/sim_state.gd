@@ -23,6 +23,8 @@ var match_seed: int
 var rng := RandomNumberGenerator.new()
 var grid: SimGrid
 var enemy_sizes: Array[int]
+## Group of floes that is solid now: see SimIce.
+var ice_group: int = 1
 
 var tick: int = 0
 var phase: String = PHASE_READY

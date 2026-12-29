@@ -275,6 +275,8 @@ func _show_event(event: Dictionary) -> void:
 		"placement_undone":
 			if event["raft"]:
 				_field.terrain.refresh()
+		"ice_cracking":
+			notify(tr("ui.ice_cracking"))
 		"guardian_coming":
 			notify(tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
 		"tower_unlocked":

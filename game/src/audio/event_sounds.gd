@@ -38,6 +38,10 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			return event["reaction"]
 		"frozen_burst":
 			return "shatter"
+		"ice_cracking", "ice_melted":
+			return "ice_crack"
+		"ice_formed":
+			return "ice_form"
 		"placement_undone":
 			return "ui_close"
 	return event["type"]

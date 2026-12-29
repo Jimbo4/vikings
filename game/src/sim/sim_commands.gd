@@ -21,7 +21,7 @@ const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
-	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "tower_limit",
+	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "tower_limit", "raft_on_floe",
 ]
 
 
@@ -255,6 +255,7 @@ static func refresh_profiles(s: SimState) -> void:
 				tower.ignored_runes.append(rune)
 		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, rune_list)
 		_discover(s, rune_list, tower.type)
+	SimIce.refresh(s)
 
 
 static func _discover(s: SimState, rune_list: Array[String], type: String) -> void:
@@ -284,6 +285,8 @@ static func raft_cell_error(s: SimState, cell: Vector2i) -> String:
 		return "outside_grid"
 	if s.grid.entries.has(cell) or s.grid.shore.has(cell):
 		return "raft_reserved_cell"
+	if s.grid.is_floe(cell):
+		return "raft_on_floe"
 	return "" if s.grid.is_open_water(SimGrid.index(cell)) else "raft_not_on_water"
 
 

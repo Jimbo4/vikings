@@ -39,15 +39,15 @@ enemy.shield_ship.desc,Slow. Its armor weakens every hit: use heavy ones. Takes 
 enemy.hel_raven.name,Raven of Hel,Corvo di Hel
 enemy.hel_raven.desc,Flies straight to the shore and ignores the rafts.,Vola dritto verso la riva e ignora le zattere.
 enemy.hel_drake.name,Hel Drake,Drago di Hel
-enemy.hel_drake.desc,"Large flier. Covering the sky is not enough, it takes real damage. Takes three vikings.","Grande volante. Coprire il cielo non basta, serve danno vero. Porta via tre vichinghi."
+enemy.hel_drake.desc,"Large flier. Covering the sky is not enough, it takes real damage. Takes two vikings.","Grande volante. Coprire il cielo non basta, serve danno vero. Porta via due vichinghi."
 enemy.smuggler.name,Smuggler's Barge,Barcone del contrabbandiere
-enemy.smuggler.desc,Slow and stubborn. It carries a catapult that fell off someone else's ship. Takes three vikings.,Lento e testardo. Trasporta una catapulta caduta da una nave altrui. Porta via tre vichinghi.
+enemy.smuggler.desc,Slow and stubborn. It carries a catapult that fell off someone else's ship. Takes two vikings.,Lento e testardo. Trasporta una catapulta caduta da una nave altrui. Porta via due vichinghi.
 enemy.flagship.name,Shield Flagship,Ammiraglia scudata
-enemy.flagship.desc,"More shields than crew. Heavy hits, or many of them. Takes three vikings.","Più scudi che equipaggio. Servono colpi pesanti, o tanti. Porta via tre vichinghi."
+enemy.flagship.desc,"More shields than crew. Heavy hits, or many of them. Takes two vikings.","Più scudi che equipaggio. Servono colpi pesanti, o tanti. Porta via due vichinghi."
 enemy.raven_chief.name,Hel's Flock Leader,Capostormo di Hel
-enemy.raven_chief.desc,Flies above every raft with a whole peak under its claws. Takes three vikings.,Vola sopra ogni zattera con un picco intero tra gli artigli. Porta via tre vichinghi.
+enemy.raven_chief.desc,Flies above every raft with a whole peak under its claws. Takes two vikings.,Vola sopra ogni zattera con un picco intero tra gli artigli. Porta via due vichinghi.
 enemy.elder_drake.name,Elder Drake,Drago anziano
-enemy.elder_drake.desc,"Old, golden and in no hurry. Takes three vikings.","Vecchio, dorato e senza fretta. Porta via tre vichinghi."
+enemy.elder_drake.desc,"Old, golden and in no hurry. Takes two vikings.","Vecchio, dorato e senza fretta. Porta via due vichinghi."
 enemy.sea_serpent.name,Fjord Serpent,Serpente del fiordo
 enemy.sea_serpent.desc,"Its body shields the head. Every lost piece makes it shorter and faster. Without the head it dies.","Il corpo protegge la testa. A ogni pezzo perso si accorcia e accelera. Senza testa muore."
 status.burning.name,Burning,In fiamme
@@ -80,6 +80,7 @@ error.unknown_raft,Unknown raft.,Zattera sconosciuta.
 error.raft_not_on_water,Rafts need open water.,Le zattere vanno posate su acqua libera.
 error.raft_reserved_cell,The entrance and the landing must stay free.,L'ingresso e l'approdo devono restare liberi.
 error.enemies_on_field,Rafts can be placed only when there are no enemies.,Le zattere si posano solo quando non ci sono nemici.
+error.raft_on_floe,The ice comes back here. No rafts.,Qui torna il ghiaccio: niente zattere.
 error.raft_blocks_path,Boats would have no way through. They must be able to reach the shore.,Le barche non avrebbero più un passaggio: devono poter raggiungere la riva.
 error.rune_not_owned,You do not have this rune.,Non hai questa runa.
 error.no_free_slot,No free slot: choose a rune to replace.,Nessun incavo libero: scegli una runa da sostituire.
@@ -92,6 +93,7 @@ error.tower_locked,A guardian must bring this tower first.,Questa torre deve anc
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
 ui.guardian_brings,"{tower}: {guardian} brings it, wave {wave}.","{tower}: la porta {guardian}, ondata {wave}."
 ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
+ui.ice_cracking,The ice is cracking. After this wave it changes.,Il ghiaccio scricchiola: dopo questa ondata cambia.
 ui.raft_hint,"Drag it onto the water, a touch turns it. It holds towers and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
 ui.sell,Sell,Vendi
 ui.runes_sent,Runes sent,Rune trasmesse

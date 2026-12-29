@@ -145,7 +145,7 @@ func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
 		cells = SimCommands.raft_cells(state, raft, cell, rotation)
 	var after: Array[Array] = []
 	if error == "":
-		after = _routes(state.grid.compute_field(1, state.grid.with_raft(cells)))
+		after = _routes(state.grid.compute_field(1, state.grid.with_raft(cells), state.grid.ice))
 	var blocked: Array[Vector2i] = cells.filter(func(covered: Vector2i) -> bool:
 		return error == "raft_blocks_path" or SimCommands.raft_cell_error(state, covered) != "")
 	return {"error": error, "cells": cells, "blocked": blocked, "routes": after}
@@ -233,6 +233,8 @@ func state_hash() -> int:
 		parts.append([shot.id, shot.pos, shot.ticks_left])
 	for zone: Zone in s.zones:
 		parts.append([zone.id, zone.kind, zone.cell_index, zone.ticks_left])
+	if s.grid.has_floes():
+		parts.append([s.grid.ice, s.ice_group])
 	return hash(parts)
 
 

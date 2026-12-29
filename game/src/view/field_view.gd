@@ -4,6 +4,7 @@ extends SubViewportContainer
 ## per canvas unit and enlarged without blur.
 
 var terrain := TerrainView.new()
+var ice := IceView.new()
 var planning := PlanningView.new()
 var actors := ActorsView.new()
 var shore := ShoreView.new()
@@ -19,19 +20,20 @@ func _init() -> void:
 	_viewport.gui_disable_input = true
 	_viewport.disable_3d = true
 	add_child(_viewport)
-	for view: Node2D in [terrain, planning, actors, shore]:
+	for view: Node2D in [terrain, ice, planning, actors, shore]:
 		_viewport.add_child(view)
 
 
 func show_match(simulation: Simulation) -> void:
 	actors.show_match(simulation)
 	shore.show_match(simulation)
+	ice.show_match(simulation)
 	planning.simulation = simulation
 	terrain.show_level(simulation.state.grid, simulation.state.level["map"])
 
 
 func arrange(layout: BattleLayout) -> void:
-	for view: Node2D in [terrain, planning, actors, shore]:
+	for view: Node2D in [terrain, ice, planning, actors, shore]:
 		view.set("layout", layout)
 
 
@@ -40,6 +42,7 @@ func arrange(layout: BattleLayout) -> void:
 func advance(clock: float, real_clock: float, blend: float) -> void:
 	_viewport.canvas_transform = Transform2D(0.0, actors.feel.offset())
 	terrain.advance(real_clock)
+	ice.advance(clock)
 	planning.advance(real_clock)
 	actors.advance(clock, blend)
 	shore.advance(clock)

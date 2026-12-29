@@ -125,6 +125,9 @@ static func _check_waves(content: Content, level: Dictionary, path: String, erro
 	for wave: int in level["rune_offers_after_waves"]:
 		if wave > level["waves"].size():
 			errors.append("%s.rune_offers_after_waves: wave %d does not exist" % [path, wave])
+	for wave: int in level["ice_turns_after_waves"]:
+		if wave >= level["waves"].size():
+			errors.append("%s.ice_turns_after_waves: nothing comes after wave %d" % [path, wave])
 	for i: int in level["waves"].size():
 		for group: Dictionary in level["waves"][i]["groups"]:
 			_reference(content.enemies, group["enemy"], "%s.waves[%d]" % [path, i], "enemy", errors)

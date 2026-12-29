@@ -87,6 +87,8 @@ static func _tower() -> Dictionary:
 	})
 	return S.object({"cost": S.integer(1), "grades": S.list(grade, 3, 3)}, {
 		"attack": [attack, {}],
+		# Ice floes in its range stay water: see SimIce.
+		"melts_ice": [S.flag(), false],
 	})
 
 
@@ -200,7 +202,10 @@ static func _level() -> Dictionary:
 		"rafts": S.list(S.text(), 0, 50),
 		"rune_offers_after_waves": S.list(S.integer(1, 100)),
 		"waves": S.list(wave, 1, 20),
-	}, {"difficulties": _difficulties(wave)})
+	}, {
+		"difficulties": _difficulties(wave),
+		"ice_turns_after_waves": [S.list(S.integer(1, 100)), []],
+	})
 
 
 ## See Difficulty.SAME for the meaning of the fields.

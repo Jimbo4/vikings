@@ -126,6 +126,7 @@ Ogni evento ha `type` e `tick`.
 | `tower_built`, `tower_upgraded`, `tower_sold` | dati della mossa |
 | `raft_placed` | `raft` (id della forma), `cells`, `gold` |
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
+| `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |
 | `guardian_coming` | `enemy_type`, `tower_type` |
 | `tower_unlocked` | `tower_type`, `pos` |
 | `rune_offered`, `rune_chosen`, `rune_inscribed`, `bindrune_discovered` | dati della runa |
@@ -175,4 +176,6 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 
 **Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera) e `final_waves` (sostituisce altrettante ondate alla fine). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
-Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera.
+Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `A` e `B` lastre di ghiaccio.
+
+**Ghiaccio:** i due gruppi di lastre si alternano, all'inizio è solido `A`. Cambiano alla fine delle ondate elencate in `ice_turns_after_waves`, quando il campo è vuoto; durante quelle ondate sono incrinate (`ice_cracking`). Le torri con `melts_ice` tengono sciolte le lastre nel loro raggio; se se ne vanno a ondata in corso, il ghiaccio torna solo a campo vuoto. Sulle lastre non si posano zattere, nemmeno quando sono acqua, e deve esistere un passaggio con ciascun gruppo solido (`SimIce`).
