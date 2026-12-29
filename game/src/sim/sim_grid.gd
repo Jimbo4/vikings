@@ -154,6 +154,15 @@ func remove_raft(cells: Array[Vector2i]) -> void:
 	_fields.clear()
 
 
+## Every cell of the raft that covers this one.
+func cells_of_raft(cell: Vector2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for i: int in CELLS:
+		if raft[i] >= 0 and raft[i] == raft[index(cell)]:
+			cells.append(cell_of(i))
+	return cells
+
+
 ## Copy of the raft layer with extra cells covered, for previews and checks.
 func with_raft(cells: Array[Vector2i]) -> PackedInt32Array:
 	var layer: PackedInt32Array = raft.duplicate()

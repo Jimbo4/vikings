@@ -45,7 +45,7 @@ var bindrunes: Array[String] = []
 var specials: Dictionary = {}
 
 
-static func build(content: Content, type: String, grade: int, rune_list: Array[String]) -> ShotProfile:
+static func build(content: Content, type: String, grade: int, rune_list: Array[String], reach: float = 1.0) -> ShotProfile:
 	var tower_data: Dictionary = content.towers[type]
 	var attack: Dictionary = tower_data["attack"]
 	if attack.is_empty():
@@ -61,7 +61,7 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	profile.speed = attack["speed"] / SimState.TICK_RATE
 	profile.flight_ticks = SimState.ticks(attack["flight_time"])
 	profile.damage = stats["damage"]
-	profile.attack_range = stats["range"]
+	profile.attack_range = stats["range"] * reach
 	profile.cooldown_ticks = SimState.ticks(stats["cooldown"])
 	profile.area = attack["area"]
 	profile.heavy = attack["heavy"]

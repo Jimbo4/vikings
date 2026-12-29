@@ -11,6 +11,7 @@ static func run(content: Content, errors: PackedStringArray) -> void:
 	_check_bindrunes(content, errors)
 	_check_rafts(content, errors)
 	_check_vikings(content, errors)
+	_check_nodes(content, errors)
 	if content.levels.is_empty():
 		errors.append("levels: at least one level is needed")
 	elif not content.levels.has(content.voyage[0]):
@@ -105,6 +106,15 @@ static func _check_vikings(content: Content, errors: PackedStringArray) -> void:
 		seen[id] = true
 
 
+static func _check_nodes(content: Content, errors: PackedStringArray) -> void:
+	for id: String in content.yggdrasil:
+		var node: Dictionary = content.yggdrasil[id]
+		if node["effect"] == "tower":
+			_reference(content.towers, node["tower"], "yggdrasil.%s" % id, "tower", errors)
+		elif node["effect"] == "rune":
+			_reference(content.runes, node["rune"], "yggdrasil.%s" % id, "rune", errors)
+
+
 static func _check_level(content: Content, id: String, errors: PackedStringArray) -> void:
 	var level: Dictionary = content.levels[id]
 	var path: String = "levels.%s" % id
@@ -140,7 +150,8 @@ static func _check_waves(content: Content, level: Dictionary, path: String, erro
 			errors.append("%s.map: enemies of size %d cannot reach the shore" % [path, size])
 
 
-## Every tower is there from the start or comes with one guardian.
+## Every tower is there from the start or comes with one guardian, except those of
+## Yggdrasil, which take the place of others.
 static func _check_unlocks(content: Content, level: Dictionary, path: String, errors: PackedStringArray) -> void:
 	var found: Array = level["towers"].duplicate()
 	for i: int in level["waves"].size():
@@ -151,8 +162,8 @@ static func _check_unlocks(content: Content, level: Dictionary, path: String, er
 	for type: String in found:
 		_reference(content.towers, type, path + ".towers", "tower", errors)
 	for type: String in content.towers:
-		if found.count(type) != 1:
-			errors.append("%s.towers: \"%s\" must be there from the start or come with one guardian" % [path, type])
+		if found.count(type) != int(content.node_of("tower", type) == ""):
+			errors.append("%s.towers: \"%s\" must be there from the start or come with one guardian, unless a node gives it" % [path, type])
 
 
 static func _reference(table: Dictionary, id: String, path: String, kind: String, errors: PackedStringArray) -> void:

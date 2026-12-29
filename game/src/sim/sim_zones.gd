@@ -53,7 +53,7 @@ static func add(s: SimState, kind: String, cell_index: int, source: ShotProfile)
 		s.zones_at.get_or_add(cell_index, []).append(zone)
 		s.zones_changed = true
 		s.emit("zone_added", {"zone": zone.id, "kind": kind, "cell": zone.cell(), "tower_type": source.tower})
-	zone.ticks_left = SimState.ticks(data["duration"])
+	zone.ticks_left = SimState.ticks(data["duration"] * s.boons.zone_time)
 	if zone.profile == null or dps > zone.dps:
 		zone.dps = dps
 		zone.profile = source.for_zone(dps, INTERVAL * 2)

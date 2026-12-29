@@ -31,7 +31,7 @@ func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var s: SimState = battle.simulation.state
-	var types: Array = s.content.towers.keys()
+	var types: Array[String] = s.hand
 	for i: int in types.size():
 		var column: TowerColumn = TowerColumn.create(self, types[i], i, types.size(), 0.0)
 		column.button_down.connect(battle.hold_tower.bind(types[i]))

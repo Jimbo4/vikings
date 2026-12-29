@@ -1,10 +1,13 @@
 class_name SimAbilities
 extends RefCounted
 ## What some enemies do besides sailing: the shaman heals who is around, the fire ship
-## blows up when it sinks and puts the closest towers out of action for a while.
+## blows up when it sinks and puts the closest towers out of action for a while. And
+## the last farewell of the vikings, for who has lit its node.
 
 
 static func step(s: SimState) -> void:
+	while not s.farewells.is_empty() and s.farewells[0]["tick"] <= s.tick:
+		_say_farewell(s, s.farewells.pop_front())
 	for tower: Tower in s.towers:
 		if tower.disabled_ticks > 0:
 			tower.disabled_ticks -= 1
@@ -28,6 +31,15 @@ static func sunk(s: SimState, enemy: Enemy) -> void:
 			tower.disabled_ticks = maxi(tower.disabled_ticks, SimState.ticks(data["duration"]))
 			hit.append(tower.id)
 	s.emit("blast", {"enemy": enemy.id, "pos": enemy.pos, "range": data["range"], "towers": hit})
+
+
+## The blow of a leap also hurts who is close to the enemy that is gone.
+static func _say_farewell(s: SimState, leap: Dictionary) -> void:
+	var profile := ShotProfile.new()
+	profile.tower = "vikings"
+	for enemy: Enemy in s.enemies.duplicate():
+		if enemy.alive and enemy.pos.distance_to(leap["pos"]) <= s.boons.farewell["radius"]:
+			SimEffects.deal_damage(s, enemy, enemy.max_hp * s.boons.farewell["share"] * leap["vikings"], "farewell", profile)
 
 
 ## Everybody around but not itself. False when nobody needs it: the healer keeps it ready.

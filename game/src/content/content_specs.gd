@@ -4,6 +4,7 @@ extends RefCounted
 
 const LAYERS: Array[String] = ["floating", "submerged", "flying"]
 const ELEMENTS: Array[String] = ["fire", "cold", "lightning", "heavy"]
+const BRANCHES: Array[String] = ["midgard", "asgard", "niflheim"]
 const S := preload("res://src/content/data_schema.gd")
 
 
@@ -22,6 +23,7 @@ static func all() -> Dictionary:
 		"levels": S.table(_level()),
 		# Order of the levels on the map. Those without a file are still to come.
 		"voyage": S.list(S.text(), 1, 9),
+		"yggdrasil": S.table(_node()),
 	}
 
 
@@ -226,6 +228,29 @@ static func _difficulties(wave: Dictionary) -> Array:
 		fields[id] = [changes, Difficulty.SAME]
 		unchanged[id] = Difficulty.SAME
 	return [S.object({}, fields), unchanged]
+
+
+## "costs" has the price of each grade. A node that is "coming" can only be seen.
+static func _node() -> Dictionary:
+	var amount: Dictionary = {"amount": S.integer(1, 10)}
+	return _effects({"branch": S.text(BRANCHES), "costs": S.list(S.integer(1, 100), 1, 3)}, {
+		"coming": {},
+		"tower": {"tower": S.text()},
+		"rune": {"rune": S.text()},
+		"gold": amount,
+		"first_tower": {"discount": S.integer(1, 10)},
+		"full_refund": {},
+		"reach": {"share": S.num(0.0, 1.0)},
+		"clan": amount,
+		"offer": amount,
+		"reroll": amount,
+		"start_rune": {},
+		"raft_hand": amount,
+		"raft_refund": {"share": S.num(0.0, 1.0)},
+		# "share" of the health at the start for each viking, "delay" as long as the leap.
+		"farewell": {"share": S.num(0.0, 1.0), "radius": S.num(0.1, 12.0), "delay": _seconds()},
+		"zone_time": {"factor": S.num(1.0, 10.0)},
+	})
 
 
 ## One entry per copy of the rune: at most two copies count.

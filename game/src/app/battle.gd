@@ -77,7 +77,7 @@ func _ready() -> void:
 
 
 func start(content: Content, level_id: String, match_seed: int, difficulty: String = Difficulty.MEDIUM) -> void:
-	open_match(Simulation.new(content, level_id, match_seed, {"difficulty": difficulty}))
+	open_match(Simulation.new(content, level_id, match_seed, {"difficulty": difficulty, "loadout": save.tree.loadout}))
 
 
 ## Shows a match, new or already begun.

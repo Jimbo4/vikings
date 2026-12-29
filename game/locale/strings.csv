@@ -93,6 +93,10 @@ error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
 error.nothing_to_undo,There is nothing to undo.,Non c'è niente da annullare.
 error.tower_limit,You already have all the towers of this type. Sell one to move it.,Hai già tutte le torri di questo tipo. Vendine una per spostarla.
+error.no_reroll,The offer cannot be changed any more.,Non puoi più cambiare l'offerta.
+error.no_raft,There is no raft here.,Qui non c'è nessuna zattera.
+error.raft_fixed,Rafts cannot be removed without Njörðr's Beard.,Senza la Barba di Njörðr le zattere non si tolgono.
+error.raft_in_use,There is a tower on this raft. Sell it first.,Su questa zattera c'è una torre. Prima vendila.
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
 ui.guardian_brings,"{tower}: {guardian} brings it, wave {wave}.","{tower}: la porta {guardian}, ondata {wave}."

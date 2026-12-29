@@ -1,0 +1,77 @@
+class_name WorldTree
+extends RefCounted
+## Yggdrasil as the player grows it: rubies are earned once, lit nodes hold some of
+## them and taking everything back is free (G-16).
+
+const OK := ""
+const COMING := "coming"
+const COMPLETE := "complete"
+const POOR := "poor"
+
+var loadout := Loadout.new()
+
+var _progress: Progress
+
+
+func _init(progress: Progress, new_loadout: Loadout = Loadout.new()) -> void:
+	_progress = progress
+	loadout = new_loadout
+
+
+## To call once the content is known. Nodes that no longer exist give their rubies
+## back; a tree worth more than the rubies earned cannot be right and starts again.
+func repair(content: Content) -> void:
+	for id: String in loadout.nodes.keys():
+		var grade: int = loadout.grade(content, id)
+		if grade == 0:
+			loadout.nodes.erase(id)
+		else:
+			loadout.nodes[id] = grade
+	if available(content) < 0:
+		loadout.nodes.clear()
+
+
+func spent(content: Content) -> int:
+	var total: int = 0
+	for id: String in loadout.nodes:
+		for price: int in content.yggdrasil[id]["costs"].slice(0, loadout.nodes[id]):
+			total += price
+	return total
+
+
+## Rubies that can still be used.
+func available(content: Content) -> int:
+	return _progress.rubies - spent(content)
+
+
+## Price of the next grade of a node, -1 when it is complete.
+func price(content: Content, id: String) -> int:
+	var costs: Array = content.yggdrasil[id]["costs"]
+	var grade: int = loadout.nodes.get(id, 0)
+	return costs[grade] if grade < costs.size() else -1
+
+
+## OK or why the next grade cannot be bought.
+func refusal(content: Content, id: String) -> String:
+	if content.yggdrasil[id]["effect"] == "coming":
+		return COMING
+	if price(content, id) < 0:
+		return COMPLETE
+	return OK if price(content, id) <= available(content) else POOR
+
+
+func buy(content: Content, id: String) -> bool:
+	if refusal(content, id) != OK:
+		return false
+	loadout.nodes[id] = loadout.nodes.get(id, 0) + 1
+	return true
+
+
+## Every ruby comes back. The choices stay, for when their nodes are lit again.
+func reset() -> void:
+	loadout.nodes.clear()
+
+
+## More towers than the match can hold: the player has to choose the hand.
+func needs_hand(content: Content, level: Dictionary) -> bool:
+	return loadout.owned(content, "tower").size() > level["towers"].size() + loadout.guardian_towers(content, level).size()

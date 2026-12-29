@@ -8,6 +8,9 @@ const HELP := """Usage: godot --headless --path game --script res://tools/play.g
   --bot-args=JSON    Object given to the bot as `arguments`.
   --level=ID         Level (default fjord_01).
   --difficulty=ID    easy, medium or hard (default medium).
+  --loadout=JSON     Nodes of Yggdrasil and choices, for example
+                     {"nodes":{"aim":2,"heritage":1},"first_rune":"isa"}, or "all"
+                     for the whole tree (default empty). See src/sim/loadout.gd.
   --seeds=A-B        Seeds to play (default 1-10).
   --data=DIR         Alternative data folder (default res://data).
   --set=PATH=JSON    Change one value of the data, repeatable. PATH is the file
@@ -23,8 +26,9 @@ const ACT_EVERY_TICKS := 10
 var _content: Content
 var _bot_script: Script
 var _bot_arguments: Dictionary = {}
+var _loadout: Loadout
 var _options: Dictionary = {
-	"bot": "res://tools/example_bot.gd", "bot-args": "{}", "level": "fjord_01", "difficulty": Difficulty.MEDIUM, "seeds": "1-10",
+	"bot": "res://tools/example_bot.gd", "bot-args": "{}", "level": "fjord_01", "difficulty": Difficulty.MEDIUM, "loadout": "{}", "seeds": "1-10",
 	"data": Content.DATA_DIR, "out": "", "max-minutes": "20",
 }
 var _overrides: PackedStringArray = []
@@ -57,6 +61,10 @@ func _run() -> int:
 		return _fail("Unknown level: %s" % _options["level"])
 	if not Difficulty.ALL.has(_options["difficulty"]):
 		return _fail("--difficulty must be one of: %s" % ", ".join(Difficulty.ALL))
+	var nodes: Variant = {"nodes": _whole_tree()} if _options["loadout"] == "all" else JSON.parse_string(_options["loadout"])
+	if not nodes is Dictionary:
+		return _fail("--loadout must be a JSON object or \"all\"")
+	_loadout = Loadout.from_data(nodes)
 	var parsed: Variant = JSON.parse_string(_options["bot-args"])
 	if not parsed is Dictionary:
 		return _fail("--bot-args must be a JSON object")
@@ -72,6 +80,13 @@ func _run() -> int:
 	var group: int = WorkerThreadPool.add_group_task(_play, _results.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
 	return _write()
+
+
+func _whole_tree() -> Dictionary:
+	var nodes: Dictionary = {}
+	for id: String in _content.yggdrasil:
+		nodes[id] = _content.yggdrasil[id]["costs"].size()
+	return nodes
 
 
 func _load_content() -> Content:
@@ -90,7 +105,7 @@ func _load_content() -> Content:
 
 func _play(index: int) -> void:
 	var match_seed: int = _first_seed + index
-	var simulation := Simulation.new(_content, _options["level"], match_seed, {"record_events": false, "difficulty": _options["difficulty"]})
+	var simulation := Simulation.new(_content, _options["level"], match_seed, {"record_events": false, "difficulty": _options["difficulty"], "loadout": _loadout})
 	var bot: Bot = _bot_script.new()
 	bot.arguments = _bot_arguments.duplicate(true)
 	bot.rng.seed = match_seed

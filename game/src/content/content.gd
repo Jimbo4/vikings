@@ -4,7 +4,7 @@ extends RefCounted
 
 const DATA_DIR := "res://data"
 const FILES: Array[String] = [
-	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "rafts", "vikings", "voyage",
+	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "rafts", "vikings", "voyage", "yggdrasil",
 ]
 
 var rules: Dictionary
@@ -21,6 +21,11 @@ var levels: Dictionary
 ## Ids in the order of the map; a level that is not in `levels` is still to come.
 var voyage: Array
 
+## Nodes of the tree of permanent growth, in the order of their branches.
+var yggdrasil: Dictionary
+
+## "tower" or "rune" -> id -> node that gives it. The others are there from the start.
+var _givers: Dictionary[String, Dictionary] = {"tower": {}, "rune": {}}
 ## Level id -> difficulty -> the level as it is played.
 var _played: Dictionary[String, Dictionary] = {}
 
@@ -94,6 +99,10 @@ static func build(raw: Dictionary) -> Content:
 			content._played[id] = {}
 			for difficulty: String in Difficulty.ALL:
 				content._played[id][difficulty] = Difficulty.apply(content.levels[id], difficulty)
+		for id: String in content.yggdrasil:
+			var node: Dictionary = content.yggdrasil[id]
+			if content._givers.has(node["effect"]):
+				content._givers[node["effect"]][node[node["effect"]]] = id
 		ContentChecks.run(content, content.errors)
 		content._index_reactions()
 	return content
@@ -106,6 +115,11 @@ func is_valid() -> bool:
 ## The level as it is played at a difficulty.
 func level(id: String, difficulty: String) -> Dictionary:
 	return _played[id][difficulty]
+
+
+## Node that gives a "tower" or a "rune"; empty when it is there from the start.
+func node_of(kind: String, id: String) -> String:
+	return _givers[kind].get(id, "")
 
 
 func _index_reactions() -> void:

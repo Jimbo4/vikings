@@ -20,6 +20,7 @@ func _ready() -> void:
 		return
 	_status.hide()
 	_save = SaveGame.open()
+	_save.tree.repair(_content)
 	battle.save = _save
 	battle.left.connect(_leave_battle)
 	add_child(battle)

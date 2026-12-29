@@ -15,6 +15,8 @@ const FIELDS: Dictionary = {
 	"choose_rune": {"choice": "int"},
 	"start_wave": {},
 	"undo": {},
+	"reroll": {},
+	"remove_raft": {"cell": "cell"},
 }
 
 const ERRORS: Array[String] = [
@@ -22,6 +24,7 @@ const ERRORS: Array[String] = [
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
 	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "tower_limit", "raft_on_floe",
+	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
 ]
 
 
@@ -83,6 +86,12 @@ static func check(s: SimState, command: Dictionary) -> String:
 			return "" if SimWaves.can_start(s) else "wave_not_ready"
 		"undo":
 			return "nothing_to_undo" if s.last_placement.is_empty() else ""
+		"reroll":
+			if s.offers.is_empty():
+				return "no_offer"
+			return "" if s.rerolls > 0 and s.offers[0].size() > 1 and s.offers[0].size() < s.rune_pool.size() else "no_reroll"
+		"remove_raft":
+			return _check_remove_raft(s, command["cell"])
 	return "unknown_command"
 
 
@@ -112,6 +121,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.last_placement = {"raft": command["raft"], "cells": cells, "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost}
 			s.grid.place_raft(s.rafts_bought, cells)
 			s.rafts_bought += 1
+			s.raft_costs.append(cost)
 			s.rafts.remove_at(command["raft"])
 			fill_raft_hand(s, command["raft"])
 			s.emit("raft_placed", {"raft": command["raft"], "cells": cells, "gold": cost})
@@ -131,6 +141,15 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			SimWaves.start_next(s)
 		"undo":
 			_undo(s)
+		"reroll":
+			SimWaves.reroll(s)
+		"remove_raft":
+			var refund: int = raft_refund(s, command["cell"])
+			var cells: Array[Vector2i] = s.grid.cells_of_raft(command["cell"])
+			s.grid.remove_raft(cells)
+			s.gold += refund
+			s.last_placement = {}
+			s.emit("raft_removed", {"cells": cells, "gold": refund})
 
 
 static func _remove_tower(s: SimState, tower: Tower) -> void:
@@ -154,6 +173,7 @@ static func _undo(s: SimState) -> void:
 		gold = last["gold"]
 		s.grid.remove_raft(last["cells"])
 		s.rafts_bought -= 1
+		s.raft_costs.pop_back()
 		s.rafts.assign(last["hand"])
 		s.raft_rng.state = last["rng"]
 	s.gold += gold
@@ -163,7 +183,9 @@ static func _undo(s: SimState) -> void:
 
 
 static func build_cost(s: SimState, type: String) -> int:
-	return roundi(s.content.towers[type]["cost"] * pow(1.0 + s.content.rules["copy_cost_growth"], tower_count(s, type)))
+	var cost: int = roundi(s.content.towers[type]["cost"] * pow(1.0 + s.content.rules["copy_cost_growth"], tower_count(s, type)))
+	var is_first: bool = s.stats.towers_built.values().all(func(count: int) -> bool: return count == 0)
+	return maxi(cost - s.boons.first_tower, 1) if is_first else cost
 
 
 static func tower_count(s: SimState, type: String) -> int:
@@ -175,8 +197,8 @@ static func tower_count(s: SimState, type: String) -> int:
 
 
 ## Most towers of a type that can stand together.
-static func tower_limit(s: SimState, _type: String) -> int:
-	return s.content.rules["tower_type_max"]
+static func tower_limit(s: SimState, type: String) -> int:
+	return s.content.rules["tower_type_max"] + (s.boons.clan_extra if type == s.boons.clan else 0)
 
 
 static func upgrade_cost(s: SimState, tower: Tower) -> int:
@@ -184,6 +206,8 @@ static func upgrade_cost(s: SimState, tower: Tower) -> int:
 
 
 static func sell_value(s: SimState, tower: Tower) -> int:
+	if s.boons.full_refund and not s.has_enemies():
+		return tower.invested
 	return floori(tower.invested * s.content.rules["sell_refund"])
 
 
@@ -204,7 +228,7 @@ static func raft_cost(s: SimState, raft: int) -> int:
 
 ## Draws the missing shapes; new ones go to `position`, or to the end.
 static func fill_raft_hand(s: SimState, position: int = -1) -> void:
-	while s.rafts.size() < s.content.rules["raft_hand"]:
+	while s.rafts.size() < s.content.rules["raft_hand"] + s.boons.raft_hand:
 		var pool: Array = s.level["rafts"].filter(func(type: String) -> bool:
 			return s.rafts.count(type) < s.content.rules["raft_same_max"])
 		if pool.is_empty():
@@ -253,7 +277,7 @@ static func refresh_profiles(s: SimState) -> void:
 				rune_list.append(rune)
 			else:
 				tower.ignored_runes.append(rune)
-		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, rune_list)
+		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, rune_list, s.boons.reach)
 		_discover(s, rune_list, tower.type)
 	SimIce.refresh(s)
 
@@ -305,6 +329,20 @@ static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int)
 		if not s.grid.has_route(size, layer):
 			return "raft_blocks_path"
 	return "" if s.gold >= raft_cost(s, raft) else "not_enough_gold"
+
+
+static func raft_refund(s: SimState, cell: Vector2i) -> int:
+	return floori(s.raft_costs[s.grid.raft[SimGrid.index(cell)]] * s.boons.raft_refund)
+
+
+static func _check_remove_raft(s: SimState, cell: Vector2i) -> String:
+	if s.boons.raft_refund <= 0.0:
+		return "raft_fixed"
+	if not s.grid.inside(cell) or s.grid.raft[SimGrid.index(cell)] < 0:
+		return "no_raft"
+	if s.has_enemies():
+		return "enemies_on_field"
+	return "raft_in_use" if s.grid.cells_of_raft(cell).any(func(covered: Vector2i) -> bool: return s.tower_at.has(covered)) else ""
 
 
 static func _check_inscribe(s: SimState, command: Dictionary) -> String:

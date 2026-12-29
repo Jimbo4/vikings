@@ -20,6 +20,8 @@ var difficulty: String
 ## The level as it is played at that difficulty.
 var level: Dictionary
 var match_seed: int
+var loadout := Loadout.new()
+var boons := Boons.new()
 var rng := RandomNumberGenerator.new()
 var grid: SimGrid
 var enemy_sizes: Array[int]
@@ -42,6 +44,8 @@ var wave_enemies: Array[int] = []
 var enemies: Array[Enemy] = []
 var towers: Array[Tower] = []
 var tower_at: Dictionary[Vector2i, Tower] = {}
+## Leaps that will hurt who is around: {tick, pos, vikings}. See Boons.farewell.
+var farewells: Array[Dictionary] = []
 ## What the "undo" command takes back: {"tower": id} or {"raft": position, "cells",
 ## "hand", "rng", "gold"}. Empty when it is too late.
 var last_placement: Dictionary = {}
@@ -56,17 +60,23 @@ var zones_changed := true
 ## Shapes on sale; the one bought is replaced by another drawn at random.
 var rafts: Array[String] = []
 var rafts_bought: int = 0
+## Price paid for each raft, by its number.
+var raft_costs: Array[int] = []
 ## Draws the shapes: combat never changes what is on sale.
 var raft_rng := RandomNumberGenerator.new()
 ## Runes held and not yet inscribed.
 var runes: Array[String] = []
-## Tower types that can be built.
+## Tower types of this match, locked ones included, and those that can be built.
+var hand: Array[String] = []
 var unlocked: Array[String] = []
 ## Tower type -> inscribed runes. Unused when runes go on single towers.
 var inscriptions: Dictionary[String, Array] = {}
-## Rune pairs waiting for a choice, oldest first.
+## Runes waiting for a choice, oldest first.
 var offers: Array[Array] = []
-## Pair prepared for each wave that gives one: wave number -> [rune, rune].
+## Runes that can be offered, and changes of the offer still available.
+var rune_pool: Array[String] = []
+var rerolls: int = 0
+## Runes prepared for each wave that gives them: wave number -> two ids or more.
 var planned_offers: Dictionary[int, Array] = {}
 var known_bindrunes: Array[String] = []
 

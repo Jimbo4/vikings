@@ -90,6 +90,10 @@ func test_every_text_exists_in_both_languages() -> void:
 		var translation: Translation = load("res://locale/strings.%s.translation" % language)
 		for key: String in keys:
 			check(translation.get_message(key) != &"", "%s: missing %s" % [language, key])
+		var tree: Translation = load("res://locale/yggdrasil.%s.translation" % language)
+		for id: String in content.yggdrasil:
+			for field: String in ["name", "effect", "line"]:
+				check(tree.get_message("node.%s.%s" % [id, field]) != &"", "%s: missing %s of %s" % [language, field, id])
 
 
 func test_difficulties_change_only_what_they_say() -> void:

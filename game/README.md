@@ -102,7 +102,7 @@ I codici di errore sono in `SimCommands.ERRORS`, con il testo per il giocatore i
 
 ### Stato
 
-`simulation.state` si legge e non si modifica. Campi principali: `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id), `rafts_bought`, `unlocked` (torri acquistabili), `runes` (in mano), `inscriptions` (per tipo di torre), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
+`simulation.state` si legge e non si modifica. Campi principali: `hand` (torri di questa partita), `loadout`, `boons`, `rerolls`, `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id), `rafts_bought`, `unlocked` (torri acquistabili), `runes` (in mano), `inscriptions` (per tipo di torre), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
 
 Le posizioni sono in caselle: il centro di `[4, 0]` è `(4.5, 0.5)`.
 
@@ -128,6 +128,8 @@ Ogni evento ha `type` e `tick`.
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
 | `heal` | `enemy` (chi cura), `healed`, `places` |
 | `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
+| `rune_rerolled` | `runes` |
+| `raft_removed` | `cells`, `gold` |
 | `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |
 | `guardian_coming` | `enemy_type`, `tower_type` |
 | `tower_unlocked` | `tower_type`, `pos` |
@@ -180,5 +182,7 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 **Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera) e `final_waves` (sostituisce altrettante ondate alla fine). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `A` e `B` lastre di ghiaccio.
+
+**Yggdrasil:** i nodi sono in `data/yggdrasil.json`: ramo, prezzo di ogni grado ed effetto (tipi in `ContentSpecs._node`; `coming` si vede ma non si compra). Torri e rune nominate da un nodo non sono disponibili dall'inizio. `WorldTree` compra e riassegna, `Loadout` è ciò che la partita riceve (`nodes`, `clan`, `first_rune`, `hand`) e `Boons` gli effetti pronti per le regole. La partita in corso conserva la propria copia. Per le prove: `play.gd --loadout=all` oppure un oggetto JSON.
 
 **Ghiaccio:** i due gruppi di lastre si alternano, all'inizio è solido `A`. Cambiano alla fine delle ondate elencate in `ice_turns_after_waves`, quando il campo è vuoto; durante quelle ondate sono incrinate (`ice_cracking`). Le torri con `melts_ice` tengono sciolte le lastre nel loro raggio; se se ne vanno a ondata in corso, il ghiaccio torna solo a campo vuoto. Sulle lastre non si posano zattere, nemmeno quando sono acqua, e deve esistere un passaggio con ciascun gruppo solido (`SimIce`).

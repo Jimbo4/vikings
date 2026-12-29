@@ -48,4 +48,4 @@ static func _group_after(s: SimState, wave: int) -> int:
 static func _is_warm(s: SimState, cell: Vector2i) -> bool:
 	return s.towers.any(func(tower: Tower) -> bool:
 		var data: Dictionary = s.content.towers[tower.type]
-		return data["melts_ice"] and tower.pos.distance_to(SimGrid.center(cell)) <= data["grades"][tower.grade - 1]["range"])
+		return data["melts_ice"] and tower.pos.distance_to(SimGrid.center(cell)) <= tower.profile.attack_range)

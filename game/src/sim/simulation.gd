@@ -9,13 +9,16 @@ var state: SimState
 var history: Array[Dictionary] = []
 
 
-## Options: "difficulty" (medium when missing), "known_bindrunes" (Array of ids already in the player's codex) and
-## "record_events" (false makes long batches of matches faster).
+## Options: "difficulty" (medium when missing), "loadout" (a Loadout, empty when missing),
+## "known_bindrunes" (Array of ids already in the player's codex) and "record_events" (false makes long batches of matches faster).
 func _init(content: Content, level_id: String, match_seed: int, options: Dictionary = {}) -> void:
 	assert(content.is_valid(), "Invalid content: " + "; ".join(content.errors))
 	var difficulty: String = options.get("difficulty", Difficulty.MEDIUM)
-	var level: Dictionary = content.level(level_id, difficulty)
 	var s := SimState.new()
+	if options.has("loadout"):
+		s.loadout = options["loadout"].copy()
+	s.boons = Boons.of(content, s.loadout)
+	var level: Dictionary = s.loadout.entrust(content, content.level(level_id, difficulty))
 	s.content = content
 	s.level_id = level_id
 	s.difficulty = difficulty
@@ -24,14 +27,20 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	s.rng.seed = hash([match_seed, "combat"])
 	s.grid = SimGrid.new(level["map"])
 	s.enemy_sizes = SimGrid.sizes_in_level(content, level)
-	s.gold = level["gold"]
+	s.gold = level["gold"] + s.boons.gold
 	s.unlocked.assign(level["towers"])
 	s.vikings.assign(content.vikings)
 	s.stats = SimStats.new()
 	s.record_events = options.get("record_events", true)
 	s.known_bindrunes.assign(options.get("known_bindrunes", []))
-	for type: String in content.towers:
+	s.hand.assign(level["towers"])
+	s.hand.append_array(s.loadout.guardian_towers(content, level))
+	for type: String in s.hand:
 		s.inscriptions[type] = []
+	s.rune_pool = s.loadout.owned(content, "rune")
+	s.rerolls = s.boons.rerolls
+	if s.boons.first_rune != "":
+		s.offers.append([s.boons.first_rune])
 	s.raft_rng.seed = hash([match_seed, "rafts"])
 	SimCommands.fill_raft_hand(s)
 	SimWaves.plan_offers(s)
@@ -74,7 +83,7 @@ func step(count: int = 1) -> void:
 
 ## Every accepted move right now, as commands ready for `apply`.
 func legal_moves() -> Array[Dictionary]:
-	var candidates: Array[Dictionary] = [{"type": "start_wave"}, {"type": "undo"}]
+	var candidates: Array[Dictionary] = [{"type": "start_wave"}, {"type": "undo"}, {"type": "reroll"}]
 	for tower: Tower in state.towers:
 		candidates.append({"type": "upgrade", "cell": tower.cell})
 		candidates.append({"type": "sell", "cell": tower.cell})
@@ -82,16 +91,17 @@ func legal_moves() -> Array[Dictionary]:
 		for x: int in state.grid.width:
 			var cell := Vector2i(x, y)
 			if state.grid.is_buildable(cell):
-				for type: String in state.content.towers:
+				for type: String in state.hand:
 					candidates.append({"type": "build", "tower": type, "cell": cell})
+				candidates.append({"type": "remove_raft", "cell": cell})
 			elif state.grid.is_open_water(SimGrid.index(cell)):
 				for raft: int in state.rafts.size():
 					for rotation: int in 4:
 						candidates.append({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
-	for rune: String in state.content.runes:
+	for rune: String in state.rune_pool:
 		for slot: int in state.content.rules["rune_slots"]:
 			if state.content.rules["rune_target"] == "type":
-				for type: String in state.content.towers:
+				for type: String in state.hand:
 					candidates.append({"type": "inscribe", "rune": rune, "tower": type, "slot": slot})
 			else:
 				for tower: Tower in state.towers:
@@ -150,6 +160,11 @@ func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
 	var blocked: Array[Vector2i] = cells.filter(func(covered: Vector2i) -> bool:
 		return error == "raft_blocks_path" or SimCommands.raft_cell_error(state, covered) != "")
 	return {"error": error, "cells": cells, "blocked": blocked, "routes": after}
+
+
+## Gold that comes back by removing the raft on a cell.
+func raft_refund(cell: Vector2i) -> int:
+	return SimCommands.raft_refund(state, cell)
 
 
 func build_cost(tower_type: String) -> int:
@@ -240,6 +255,8 @@ func state_hash() -> int:
 	for tower: Tower in s.towers:
 		if tower.disabled_ticks > 0:
 			parts.append([tower.id, tower.disabled_ticks])
+	if not s.farewells.is_empty() or s.rerolls > 0:
+		parts.append([s.farewells, s.rerolls])
 	if s.grid.has_floes():
 		parts.append([s.grid.ice, s.ice_group])
 	return hash(parts)

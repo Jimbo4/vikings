@@ -11,7 +11,7 @@ const GUARDIAN_DELAY := 1.5
 static func plan_offers(s: SimState) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([s.match_seed, "offers"])
-	var ids: Array = s.content.runes.keys()
+	var ids: Array[String] = s.rune_pool
 	var pairs: Array[Array] = []
 	for first: String in ids:
 		for second: String in ids:
@@ -26,6 +26,34 @@ static func plan_offers(s: SimState) -> void:
 				allowed = pairs
 		previous = allowed[rng.randi_range(0, allowed.size() - 1)]
 		s.planned_offers[wave] = previous
+	var extra := RandomNumberGenerator.new()
+	extra.seed = hash([s.match_seed, "extra"])
+	for wave: int in s.planned_offers:
+		s.planned_offers[wave] = _widened(s, s.planned_offers[wave], extra, 2 + s.boons.offer_extra)
+
+
+## Other runes for the oldest offer, never the same set.
+static func reroll(s: SimState) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([s.match_seed, "reroll", s.rerolls])
+	var before: Array = s.offers[0].duplicate()
+	before.sort()
+	var after: Array = before
+	while after == before:
+		s.offers[0] = _widened(s, [], rng, before.size())
+		after = s.offers[0].duplicate()
+		after.sort()
+	s.rerolls -= 1
+	s.emit("rune_rerolled", {"runes": s.offers[0].duplicate()})
+
+
+## The offer with other runes, all different, up to the size that the player has earned.
+static func _widened(s: SimState, offer: Array, rng: RandomNumberGenerator, size: int) -> Array:
+	var result: Array = offer.duplicate()
+	while result.size() < mini(size, s.rune_pool.size()):
+		var others: Array = s.rune_pool.filter(func(id: String) -> bool: return not result.has(id))
+		result.append(others[rng.randi_range(0, others.size() - 1)])
+	return result
 
 
 static func can_start(s: SimState) -> bool:
@@ -127,6 +155,8 @@ static func reach_shore(s: SimState, enemy: Enemy) -> void:
 	for i: int in mini(enemy.vikings if enemy.serpent == null else enemy.serpent.vikings_taken(), s.vikings.size()):
 		leaving.append(s.vikings.pop_at(s.rng.randi_range(0, s.vikings.size() - 1)))
 	s.emit("enemy_leaked", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos, "vikings": leaving, "left": s.vikings.size()})
+	if not s.boons.farewell.is_empty():
+		s.farewells.append({"tick": s.tick + SimState.ticks(s.boons.farewell["delay"]), "pos": enemy.pos, "vikings": leaving.size()})
 	if s.vikings.is_empty() and s.phase != SimState.PHASE_LAB:
 		_finish(s, SimState.PHASE_LOST)
 	if enemy.serpent == null:
