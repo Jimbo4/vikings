@@ -120,9 +120,12 @@ func _measure(job: Dictionary, scene: String) -> void:
 	var struck: Dictionary = {}
 	var effects: Dictionary = {}
 	for tick: int in SECONDS * SimState.TICK_RATE:
+		var before: Dictionary = {}
+		for enemy: Enemy in lab.state.enemies:
+			before[enemy.id] = enemy.pos
 		lab.step()
 		for enemy: Enemy in lab.state.enemies:
-			control += 1.0 if enemy.has_status("frozen") else enemy.chill_slow
+			control += _slowdown(enemy, before[enemy.id])
 		for event: Dictionary in lab.take_events():
 			match event["type"]:
 				"damage":
@@ -146,6 +149,14 @@ func _measure(job: Dictionary, scene: String) -> void:
 	lab.state.towers.clear()
 	lab.step(10 * SimState.TICK_RATE)
 	job["shots_left"] = maxi(job["shots_left"], lab.state.projectiles.size())
+
+
+## Share of its movement that an enemy lost in this tick, whatever the cause. For
+## motionless ones only the statuses can tell.
+static func _slowdown(enemy: Enemy, before: Vector2) -> float:
+	if enemy.speed > 0.0:
+		return clampf(1.0 - enemy.pos.distance_to(before) / enemy.speed, 0.0, 1.0)
+	return 1.0 if enemy.has_status("frozen") else enemy.chill_slow
 
 
 func _populate(lab: Simulation, scene: String) -> void:
