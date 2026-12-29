@@ -12,14 +12,14 @@ func announce(bindrune: String) -> void:
 
 
 func _show_first() -> void:
-	open(116.0)
+	open(54.0)
 	var id: String = _waiting[0]
-	UiKit.label(body, Rect2(4, 5, 200, 12), tr("ui.new_bindrune"), HORIZONTAL_ALIGNMENT_CENTER, UiKit.SMALL)
-	Icon.create(body, Rect2(93, 20, 21, 21), "bindrunes/" + id)
-	var title: Label = UiKit.label(body, Rect2(4, 43, 200, 14), tr("bindrune.%s.name" % id), HORIZONTAL_ALIGNMENT_CENTER, 10)
-	title.add_theme_color_override("font_color", Palette.GOLD)
-	UiKit.paragraph(body, Rect2(8, 59, 192, 26), tr("bindrune.%s.desc" % id), HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.button(body, Rect2(54, 86, 100, UiKit.TOUCH), guarded(_next), tr("ui.continue"), "", "GoldButton")
+	UiKit.line(page, Vector2(108, 8), tr("ui.new_bindrune"), UiKit.CENTER).modulate = Palette.STONE_LIGHT
+	Icon.create(page, Vector2(108, 30), "bindrunes/" + id)
+	UiKit.title(page, Vector2(108, 47), tr("bindrune.%s.name" % id), UiKit.CENTER)
+	UiKit.paragraph(page, Rect2(8, 61, 200, 36), tr("bindrune.%s.desc" % id), UiKit.CENTER)
+	var next: Button = UiKit.button(page, Rect2(61, 101, 94, UiKit.TOUCH), guarded(_next), "GoldButton")
+	Icon.create(next, Vector2(47, 13), "confirm")
 
 
 func _next() -> void:

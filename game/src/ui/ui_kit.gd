@@ -1,96 +1,141 @@
 class_name UiKit
 extends RefCounted
-## Theme and small helpers to build the interface. Sizes are in canvas units:
-## 26 units are about 47 points on a 390 point wide phone.
+## Theme and small helpers to build the interface described in art/STYLE.md: one
+## dark plane, no borders, gold only for the action that matters. Sizes are in
+## canvas units: 27 units are about 49 points on a 390 point wide phone.
 
-const FONT_SIZE := 8
-const SMALL := 7
+## Titles and numbers, upper case only.
+const SAGA: Font = preload("res://assets/fonts/saga_outline.fnt")
+## Sentences. The plain version is for white backgrounds.
+const SKALD: Font = preload("res://assets/fonts/skald_outline.fnt")
+const SKALD_PLAIN: Font = preload("res://assets/fonts/skald.fnt")
+const PLANE: Texture2D = preload("res://assets/ui/plane.png")
+const PLANE_MARGIN := 3.0
+
+## The fonts are drawn for this size or its multiples.
+const FONT_SIZE := 12
+## Rows of a line above the capitals.
+const ABOVE_CAPITALS := 3.0
 const TOUCH := 27.0
+## Opacity of what cannot be used now.
+const DIM := 0.35
+
+const LEFT := HORIZONTAL_ALIGNMENT_LEFT
+const CENTER := HORIZONTAL_ALIGNMENT_CENTER
+const RIGHT := HORIZONTAL_ALIGNMENT_RIGHT
 
 
 static func theme() -> Theme:
 	var result := Theme.new()
+	result.default_font = SKALD
 	result.default_font_size = FONT_SIZE
 	result.set_color("font_color", "Label", Palette.SNOW)
-	result.set_color("font_outline_color", "Label", Palette.INK)
-	result.set_constant("outline_size", "Label", 2)
-	result.set_constant("line_spacing", "Label", -1)
-	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
-		result.set_color(state, "Button", Palette.SNOW)
-	result.set_color("font_disabled_color", "Button", Palette.STONE_LIGHT)
-	result.set_color("font_outline_color", "Button", Palette.INK)
-	result.set_constant("outline_size", "Button", 2)
-	_button(result, "Button", Palette.BLUE_DARK, Palette.BLUE_LIGHT)
-	for variation: Array in [["GoldButton", Color("a85f45"), Palette.GOLD], ["CardButton", Palette.INK_SOFT, Palette.STONE], ["ChosenCard", Palette.INK_SOFT, Palette.GOLD]]:
-		result.set_type_variation(variation[0], "Button")
-		_button(result, variation[0], variation[1], variation[2])
-	result.set_stylebox("panel", "Panel", box(Palette.INK, Palette.GOLD))
+	result.set_constant("line_spacing", "Label", 0)
+	result.set_stylebox("panel", "Panel", plane(Palette.INK_SOFT))
+	_button(result, "Button", StyleBoxEmpty.new(), StyleBoxEmpty.new(), StyleBoxEmpty.new())
+	_button(result, "SoftButton", plane(Palette.STONE_DARK), plane(Palette.STONE), plane(Palette.STONE_DARK))
+	_button(result, "GoldButton", plane(Palette.GOLD), plane(Palette.FIRE), plane(Palette.STONE_DARK))
 	return result
 
 
-static func box(fill: Color, border: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.border_color = border
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(2)
-	style.anti_aliasing = false
+## `bleed` widens the plane beyond its rectangle, to hide the corners at the edges
+## of the screen.
+static func plane(tint: Color, bleed: float = 0.0) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = PLANE
+	style.modulate_color = tint
+	style.set_texture_margin_all(PLANE_MARGIN)
+	style.set_expand_margin_all(bleed)
 	return style
 
 
-static func _button(result: Theme, type: String, fill: Color, border: Color) -> void:
-	result.set_stylebox("normal", type, box(fill, border))
-	result.set_stylebox("hover", type, box(fill.lightened(0.08), border))
-	result.set_stylebox("pressed", type, box(fill.darkened(0.25), Palette.SNOW))
-	result.set_stylebox("disabled", type, box(Palette.INK_SOFT, Palette.STONE))
+static func _button(result: Theme, type: String, normal: StyleBox, pressed: StyleBox, disabled: StyleBox) -> void:
+	if type != "Button":
+		result.set_type_variation(type, "Button")
+	result.set_stylebox("normal", type, normal)
+	result.set_stylebox("hover", type, normal)
+	result.set_stylebox("pressed", type, pressed)
+	result.set_stylebox("hover_pressed", type, pressed)
+	result.set_stylebox("disabled", type, disabled)
 	result.set_stylebox("focus", type, StyleBoxEmpty.new())
 
 
-static func button(parent: Control, rect: Rect2, action: Callable, text: String = "", icon: String = "", variation: String = "") -> Button:
+## Shows a button lower than the area that can be touched.
+static func lower_top(target: Button, pixels: float) -> void:
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var style: StyleBox = target.get_theme_stylebox(state).duplicate()
+		style.expand_margin_top = -pixels
+		target.add_theme_stylebox_override(state, style)
+
+
+## A touch area. What it shows is added as children: icons, texts, planes.
+static func button(parent: Control, rect: Rect2, action: Callable, variation: String = "") -> Button:
 	var result := Button.new()
 	result.theme_type_variation = variation
-	result.text = text
-	result.clip_text = true
 	result.focus_mode = Control.FOCUS_NONE
 	parent.add_child(result)
 	place(result, rect)
 	if action.is_valid():
 		result.pressed.connect(action)
-	if icon != "":
-		Icon.create(result, Rect2(Vector2.ZERO, rect.size), icon)
 	return result
 
 
-## Dark square that holds a rune; returns the icon to fill.
-static func slot(parent: Control, pos: Vector2) -> Icon:
-	var back := ColorRect.new()
-	back.color = Palette.INK
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(back)
-	place(back, Rect2(pos + Vector2.ONE, Vector2(11.0, 11.0)))
-	return Icon.create(back, Rect2(-1, -1, 13, 13), "")
-
-
-static func label(parent: Control, rect: Rect2, text: String = "", align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT, font_size: int = FONT_SIZE) -> Label:
-	var result := Label.new()
-	result.text = text
-	result.horizontal_alignment = align
-	result.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+static func panel(parent: Control, rect: Rect2, tint: Color, bleed: float = 0.0) -> Panel:
+	var result := Panel.new()
+	result.add_theme_stylebox_override("panel", plane(tint, bleed))
 	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	result.add_theme_font_size_override("font_size", font_size)
 	parent.add_child(result)
 	place(result, rect)
 	return result
 
 
-## Label for sentences: wraps from the top and never grows over what is below.
-static func paragraph(parent: Control, rect: Rect2, text: String = "", align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var result: Label = label(parent, rect, text, align, SMALL)
-	result.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+## One line of SAGA. `at` is the top of the capitals on the left, in the middle or
+## on the right of the text, depending on the alignment.
+static func title(parent: Control, at: Vector2, text: String = "", align: HorizontalAlignment = LEFT) -> Label:
+	var result: Label = line(parent, at, text, align)
+	result.add_theme_font_override("font", SAGA)
+	result.uppercase = true
+	return result
+
+
+## One line of SKALD.
+static func line(parent: Control, at: Vector2, text: String = "", align: HorizontalAlignment = LEFT) -> Label:
+	const WIDTH := 216.0
+	var shift: float = {LEFT: 0.0, CENTER: WIDTH / 2.0, RIGHT: WIDTH}[align]
+	var result := Label.new()
+	result.text = text
+	result.horizontal_alignment = align
+	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(result)
+	place(result, Rect2(at.x - shift, at.y - ABOVE_CAPITALS, WIDTH, FONT_SIZE))
+	return result
+
+
+## Sentences: they wrap from the top and never grow over what is below.
+static func paragraph(parent: Control, rect: Rect2, text: String = "", align: HorizontalAlignment = LEFT) -> Label:
+	var result: Label = line(parent, rect.position, text, align)
 	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	result.clip_text = true
-	place(result, rect)
+	place(result, Rect2(rect.position - Vector2(0.0, ABOVE_CAPITALS), rect.size))
 	return result
+
+
+static func text_width(text: String, font: Font = SKALD) -> float:
+	return font.get_string_size(text, LEFT, -1, FONT_SIZE).x
+
+
+static func line_count(text: String, width: float) -> int:
+	return roundi(SKALD.get_multiline_string_size(text, LEFT, width, FONT_SIZE).y / SKALD.get_height(FONT_SIZE))
+
+
+## Column of the tower `index` out of `count`, the same in every panel.
+static func column(index: int, count: int) -> Rect2:
+	var width: float = floorf(BattleLayout.WIDTH / count)
+	return Rect2(index * width, 0.0, width, BattleLayout.PANEL_HEIGHT)
+
+
+static func dim(control: Control, dimmed: bool) -> void:
+	control.modulate.a = DIM if dimmed else 1.0
 
 
 static func place(control: Control, rect: Rect2) -> void:

@@ -1,15 +1,21 @@
 class_name Shouts
 extends Control
-## Speech bubbles of the vikings that jump. They never stop the game.
+## Speech bubbles of the vikings that jump, one at a time. They never stop the game.
 
 const SECONDS := 2.8
-const LIMIT := 3
+## When someone else is waiting to speak.
+const SHORT_SECONDS := 1.4
+## Waiting lines; when too many jump together the oldest stay silent.
+const LIMIT := 2
 ## Longer lines wrap.
-const WIDTH := 104.0
-const MARGIN := 3.0
+const TEXT_WIDTH := 100.0
+const MARGIN := Vector2(5.0, 4.0)
+const TAIL := 5.0
 
-## Bubbles from the oldest: {panel, until}.
-var _bubbles: Array[Dictionary] = []
+## {text, anchor, bounds}
+var _waiting: Array[Dictionary] = []
+var _bubble: Panel
+var _since: float = -INF
 
 
 ## The line of a viking; the last one left always has the same.
@@ -17,34 +23,33 @@ static func line_key(viking: String, is_last: bool) -> String:
 	return "viking.last_farewell" if is_last else "viking.%s.farewell" % viking
 
 
-## `anchor` is the head of the viking, `now` real time in seconds.
-func say(viking: String, is_last: bool, anchor: Vector2, bounds: Rect2, now: float) -> void:
-	if _bubbles.size() >= LIMIT:
-		_remove_first()
-	var text: String = tr(line_key(viking, is_last))
-	var panel := Panel.new()
-	panel.add_theme_stylebox_override("panel", UiKit.box(Palette.SNOW, Palette.INK))
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(panel)
-	var label: Label = UiKit.paragraph(panel, Rect2(MARGIN, 1.0, WIDTH - 2.0 * MARGIN, 40.0), text, HORIZONTAL_ALIGNMENT_CENTER)
-	label.add_theme_color_override("font_color", Palette.INK)
-	label.add_theme_constant_override("outline_size", 0)
-	var height: float = label.get_line_count() * (label.get_line_height() - 1.0) + 4.0
-	var width: float = WIDTH
-	if label.get_line_count() == 1:
-		width = ceilf(label.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SMALL).x) + 4.0 * MARGIN
-	label.size = Vector2(width - 2.0 * MARGIN, height)
-	var corner := Vector2(clampf(anchor.x - width / 2.0, bounds.position.x + 2.0, bounds.end.x - width - 2.0), anchor.y - height)
-	UiKit.place(panel, Rect2(corner, Vector2(width, height)))
-	for bubble: Dictionary in _bubbles:
-		bubble["panel"].position.y -= height + 2.0
-	_bubbles.append({"panel": panel, "until": now + SECONDS})
+## `anchor` is the head of the viking; the bubble stays inside `bounds`.
+func say(viking: String, is_last: bool, anchor: Vector2, bounds: Rect2) -> void:
+	_waiting.append({"text": tr(line_key(viking, is_last)), "anchor": anchor, "bounds": bounds})
+	if _waiting.size() > LIMIT:
+		_waiting.pop_front()
 
 
+## `now` is real time in seconds.
 func advance(now: float) -> void:
-	while not _bubbles.is_empty() and now >= _bubbles[0]["until"]:
-		_remove_first()
+	if _bubble != null and now - _since >= (SECONDS if _waiting.is_empty() else SHORT_SECONDS):
+		_bubble.queue_free()
+		_bubble = null
+	if _bubble == null and not _waiting.is_empty():
+		_since = now
+		_show(_waiting.pop_front())
 
 
-func _remove_first() -> void:
-	_bubbles.pop_front()["panel"].queue_free()
+func _show(line: Dictionary) -> void:
+	var text: String = line["text"]
+	var bounds: Rect2 = line["bounds"]
+	var width: float = minf(ceilf(UiKit.text_width(text)) + 1.0, TEXT_WIDTH)
+	var height: float = UiKit.line_count(text, width) * UiKit.FONT_SIZE
+	var box: Vector2 = Vector2(width, height) + MARGIN * 2.0
+	var corner: Vector2 = line["anchor"] - Vector2(box.x / 2.0, box.y + TAIL)
+	corner = corner.clamp(bounds.position, bounds.end - box - Vector2(0.0, TAIL)).round()
+	_bubble = UiKit.panel(self, Rect2(corner, box), Color.WHITE)
+	var label: Label = UiKit.paragraph(_bubble, Rect2(MARGIN + Vector2(0.0, 2.0), Vector2(width, height)), text, UiKit.CENTER)
+	label.add_theme_font_override("font", UiKit.SKALD_PLAIN)
+	label.add_theme_color_override("font_color", Palette.INK)
+	Icon.create(_bubble, Vector2(clampf(line["anchor"].x - corner.x, 8.0, box.x - 8.0), box.y + 2.0).round(), "tail")

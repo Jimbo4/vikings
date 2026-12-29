@@ -1,128 +1,182 @@
 class_name RuneWindow
 extends Modal
-## Choice of a rune, then of the tower type that receives it.
+## Choice of a rune and of the towers that receive it, on one sheet: touch a rune,
+## then a tower. With no free slot the sheet asks which rune to replace.
 
-const ROW := Vector2(200.0, 38.0)
-const OFFER := Vector2(200.0, 62.0)
+const OPTION := Vector2(68, 50)
+const OPTION_STEP := 70.0
+const TEXT_WIDTH := 204.0
+const TEXT_Y := 76.0
+const LINE := 12.0
+const FUSION_ROW := 22.0
+const FUSION_GAP := 10.0
+const FEET := 53.0
+const SLOTS_Y := 63.0
 
 ## Rune being inscribed, empty while choosing.
 var rune: String = ""
-var _type: String = ""
+
+var _options: Array = []
+## True while `_options` is an offer, false when the runes are already in hand.
+var _is_offer := false
+## Tower type whose rune is being replaced.
+var _full_type: String = ""
 
 
 ## Opens on whatever is waiting: an offer first, then the runes in hand.
 func open_next() -> void:
 	var s: SimState = _battle.simulation.state
-	_type = ""
-	rune = ""
-	if not s.offers.is_empty():
-		_show_offer(s.offers[0])
-	elif not s.runes.is_empty():
-		rune = s.runes[0]
-		_show_towers()
-	else:
+	_is_offer = not s.offers.is_empty()
+	_options = []
+	for id: String in s.offers[0] if _is_offer else s.runes:
+		if not _options.has(id):
+			_options.append(id)
+	_full_type = ""
+	rune = _options[0] if _options.size() == 1 else ""
+	if _options.is_empty():
 		hide()
+	else:
+		_show()
 
 
-## Named fusions that `rune_list` makes: known names, or "???".
-func fusion_names(rune_list: Array) -> PackedStringArray:
+## Named fusions that `rune_list` makes, "" for the ones still to discover.
+func fusions(rune_list: Array) -> Array[String]:
 	var s: SimState = _battle.simulation.state
-	var names: PackedStringArray = []
+	var found: Array[String] = []
 	for id: String in ShotProfile.bindrunes_of(s.content, Array(rune_list, TYPE_STRING, "", null)):
-		names.append(tr("bindrune.%s.name" % (id if s.known_bindrunes.has(id) else "unknown")))
-	return names
+		found.append(id if s.known_bindrunes.has(id) else "")
+	return found
 
 
-func _show_offer(offer: Array) -> void:
-	open(20.0 + offer.size() * (OFFER.y + 4.0))
-	UiKit.label(body, Rect2(4, 3, 200, 12), tr("ui.choose_rune"), HORIZONTAL_ALIGNMENT_CENTER)
-	for i: int in offer.size():
-		var id: String = offer[i]
-		var card: Button = UiKit.button(body, Rect2(Vector2(4, 18 + i * (OFFER.y + 4.0)), OFFER), guarded(_choose.bind(i)), "", "", "CardButton")
-		Icon.create(card, Rect2(5, 4, 13, 13), "runes/" + id)
-		UiKit.label(card, Rect2(23, 4, 170, 13), tr("rune.%s.name" % id))
-		UiKit.paragraph(card, Rect2(5, 20, 190, 24), tr("rune.%s.desc" % id))
-		var hint: Label = UiKit.label(card, Rect2(5, 47, 190, 12), _hint(id), HORIZONTAL_ALIGNMENT_LEFT, UiKit.SMALL)
-		hint.add_theme_color_override("font_color", Palette.GOLD)
+func _show() -> void:
+	var replacing: bool = _full_type != ""
+	var shown: Array = _battle.simulation.state.inscriptions[_full_type] if replacing else _options
+	# As tall as the longest option, so that it does not move under the finger.
+	var lines: int = 1
+	var rows: int = 0
+	for id: String in _options:
+		lines = maxi(lines, UiKit.line_count(tr("rune.%s.desc" % id), TEXT_WIDTH))
+		rows = maxi(rows, _fusion_rows(id).size())
+	var rise: float = TEXT_Y + lines * LINE + rows * FUSION_ROW - 2.0
+	open(rise)
+	var key: String = "ui.replace" if replacing else ("ui.choose_rune" if _is_offer else "ui.inscribe")
+	UiKit.title(page, Vector2(108, 8), tr(key), UiKit.CENTER)
+	Icon.create(UiKit.button(page, Rect2(189, 0, UiKit.TOUCH, UiKit.TOUCH), guarded(_close)), Vector2(14, 12), "close")
+	for i: int in shown.size():
+		_add_option(shown, i, replacing)
+	var text: String = tr("ui.touch_rune")
+	if replacing:
+		text = tr("ui.replace_note")
+	elif rune != "":
+		text = tr("rune.%s.desc" % rune)
+	UiKit.paragraph(page, Rect2(108 - TEXT_WIDTH / 2.0, TEXT_Y, TEXT_WIDTH, lines * LINE), text, UiKit.CENTER)
+	if rune != "" and not replacing:
+		_show_fusions(TEXT_Y + lines * LINE + 11.0)
+	_show_towers(rise)
 
 
-## "+ Kenaz = ???" for each rune already owned that fuses with this one.
-func _hint(id: String) -> String:
+func _add_option(shown: Array, index: int, replacing: bool) -> void:
+	var id: String = shown[index]
+	var middle: float = 108.0 + OPTION_STEP * (index - (shown.size() - 1) / 2.0)
+	var chosen: bool = id == rune and not replacing
+	var action: Callable = _inscribe.bind(_full_type, index) if replacing else _choose.bind(id)
+	var button: Button = UiKit.button(page, Rect2(Vector2(middle - OPTION.x / 2.0, 20), OPTION), guarded(action), "SoftButton" if chosen else "")
+	Icon.create(button, Vector2(34, 20), "runes_large/" + id)
+	UiKit.line(button, Vector2(34, 39), tr("rune.%s.name" % id), UiKit.CENTER).modulate = Color.WHITE if chosen else Palette.STONE_LIGHT
+	if replacing:
+		button.disabled = _battle.simulation.check(_command(_full_type, index)) != ""
+		UiKit.dim(button, button.disabled)
+
+
+func _choose(id: String) -> void:
+	rune = id
+	_show()
+
+
+## Runes on the towers or in hand that change with this one, packed in rows of
+## {other, name, icon, width}.
+func _fusion_rows(id: String) -> Array[Array]:
 	var s: SimState = _battle.simulation.state
 	var owned: Array = s.runes.duplicate()
+	if not _is_offer:
+		owned.erase(id)
 	for type: String in s.inscriptions:
 		owned.append_array(s.inscriptions[type])
-	var parts: PackedStringArray = []
-	if owned.has(id):
-		parts.append(tr("ui.second_copy"))
-	var seen: Array = []
-	for other: String in owned:
-		if other == id or seen.has(other):
+	var rows: Array[Array] = []
+	var left: float = 0.0
+	for other: String in s.content.runes:
+		if not owned.has(other):
 			continue
-		seen.append(other)
-		for fusion: String in fusion_names([id, other]):
-			parts.append("+ %s = %s" % [tr("rune.%s.name" % other), fusion])
-	return "   ".join(parts)
+		var entries: Array[Dictionary] = []
+		if other == id:
+			entries.append({"name": tr("ui.second_copy"), "icon": ""})
+		for fusion: String in fusions([id, other]):
+			entries.append({"name": tr("bindrune.%s.name" % (fusion if fusion != "" else "unknown")), "icon": fusion})
+		for entry: Dictionary in entries:
+			entry["other"] = other
+			entry["width"] = (70.0 if entry["icon"] != "" else 44.0) + UiKit.text_width(entry["name"])
+			if rows.is_empty() or entry["width"] > left:
+				rows.append([])
+				left = BattleLayout.WIDTH - 8.0
+			rows[-1].append(entry)
+			left -= entry["width"] + FUSION_GAP
+	return rows
 
 
-func _choose(choice: int) -> void:
-	if _battle.play({"type": "choose_rune", "choice": choice}):
-		rune = _battle.simulation.state.runes[-1]
-		_show_towers()
+func _show_fusions(y: float) -> void:
+	for row: Array in _fusion_rows(rune):
+		var width: float = -FUSION_GAP
+		for entry: Dictionary in row:
+			width += entry["width"] + FUSION_GAP
+		var x: float = floorf((BattleLayout.WIDTH - width) / 2.0)
+		for entry: Dictionary in row:
+			Icon.create(page, Vector2(x + 6, y), "runes/" + rune)
+			UiKit.title(page, Vector2(x + 19, y - 3), "+", UiKit.CENTER)
+			Icon.create(page, Vector2(x + 32, y), "runes/" + entry["other"])
+			if entry["icon"] != "":
+				Icon.create(page, Vector2(x + 56, y), "bindrunes/" + entry["icon"])
+			UiKit.line(page, Vector2(x + (70 if entry["icon"] != "" else 44), y - 3), entry["name"])
+			x += entry["width"] + FUSION_GAP
+		y += FUSION_ROW
 
 
-func _show_towers() -> void:
-	var s: SimState = _battle.simulation.state
-	open(56.0 + s.inscriptions.size() * (ROW.y + 2.0))
-	_show_title("ui.inscribe")
-	var y: float = 21.0
-	for type: String in s.inscriptions:
-		var held: Array = s.inscriptions[type]
-		var row: Button = UiKit.button(body, Rect2(Vector2(4, y), ROW), guarded(_pick_tower.bind(type)), "", "", "CardButton")
-		Icon.create(row, Rect2(2, 1, 40, 36), "towers/" + type, "idle_1")
-		UiKit.label(row, Rect2(46, 3, 90, 12), tr("tower.%s.name" % type))
-		_show_slots(row, Vector2(46, 20), held)
-		var error: String = _refusal(type)
-		var note: String = tr("error." + error) if error != "" else ", ".join(_new_fusions(held))
-		if s.content.towers[type]["attack"].is_empty() and error == "":
-			note = tr("ui.menhir_note")
-		var label: Label = UiKit.paragraph(row, Rect2(100, 15, 97, 22), note)
-		label.add_theme_color_override("font_color", Palette.RED_LIGHT if error != "" else Palette.GOLD)
-		row.disabled = error != ""
-		y += ROW.y + 2.0
-	UiKit.button(body, Rect2(64, y + 3, 80, UiKit.TOUCH), guarded(hide), tr("ui.later"))
+func _show_towers(top: float) -> void:
+	var types: Array = _battle.simulation.state.inscriptions.keys()
+	for i: int in types.size():
+		var column: TowerColumn = TowerColumn.create(page, types[i], i, types.size(), top)
+		column.pressed.connect(guarded(_pick_tower.bind(types[i])))
+		var refused: bool = rune != "" and _refusal(types[i]) != ""
+		column.disabled = rune == "" or refused
+		UiKit.dim(column, refused or (_full_type != "" and _full_type != types[i]))
+		column.add_figure(FEET)
+		_show_slots(column, _battle.simulation.state.inscriptions[types[i]], rune != "" and not refused)
 
 
-func _show_title(key: String) -> void:
-	Icon.create(body, Rect2(5, 4, 13, 13), "runes/" + rune)
-	UiKit.label(body, Rect2(23, 4, 180, 13), tr(key).format({"rune": tr("rune.%s.name" % rune)}))
-
-
-func _show_slots(parent: Control, pos: Vector2, held: Array) -> void:
-	for i: int in _battle.simulation.state.content.rules["rune_slots"]:
-		UiKit.slot(parent, pos + Vector2(i * 15.0, 0.0)).symbol = "runes/" + held[i] if i < held.size() else ""
-
-
-## Fusions that appear only with the new rune.
-func _new_fusions(held: Array) -> PackedStringArray:
-	var s: SimState = _battle.simulation.state
-	var names: PackedStringArray = []
-	for other: String in held:
-		for fusion: String in fusion_names([other, rune]):
-			if not names.has(fusion) or fusion == tr("bindrune.unknown.name"):
-				names.append(fusion)
-	return names if held.size() < s.content.rules["rune_slots"] else PackedStringArray([tr("ui.replace_note")])
+## Gold marks where the rune goes: the first free slot, or all of them when one has
+## to be replaced.
+func _show_slots(column: TowerColumn, held: Array, is_open: bool) -> void:
+	var count: int = _battle.simulation.state.content.rules["rune_slots"]
+	var first: float = column.middle() - 12.0
+	if is_open and held.size() == count:
+		UiKit.panel(column, Rect2(first - 8, SLOTS_Y - 8, count * 13 + 4, 17), Palette.GOLD)
+	for i: int in count:
+		var at := Vector2(first + i * 13, SLOTS_Y)
+		if i < held.size():
+			Icon.create(column, at, "runes/" + held[i])
+		elif i == held.size() and is_open:
+			UiKit.panel(column, Rect2(at - Vector2(6, 6), Vector2(13, 13)), Palette.GOLD)
+			UiKit.title(column, at + Vector2(1, -3), "+", UiKit.CENTER)
+		else:
+			Icon.create(column, at, "slot")
 
 
 ## Why the type cannot take the rune in any slot; empty when it can.
 func _refusal(type: String) -> String:
-	var held: Array = _battle.simulation.state.inscriptions[type]
-	var error: String = ""
-	for slot: int in _battle.simulation.state.content.rules["rune_slots"]:
-		error = _battle.simulation.check(_command(type, slot))
-		if error == "" or slot >= held.size():
-			return error
-	return error
+	var s: SimState = _battle.simulation.state
+	var held: Array = s.inscriptions[type]
+	if held.count(rune) >= s.content.runes[rune]["levels"].size():
+		return "rune_at_max"
+	return ""
 
 
 func _command(type: String, slot: int) -> Dictionary:
@@ -130,27 +184,34 @@ func _command(type: String, slot: int) -> Dictionary:
 
 
 func _pick_tower(type: String) -> void:
-	var held: Array = _battle.simulation.state.inscriptions[type]
-	if held.size() < _battle.simulation.state.content.rules["rune_slots"]:
-		_inscribe(type, held.size())
-	else:
-		_type = type
-		_show_replacements(held)
+	var s: SimState = _battle.simulation.state
+	if s.inscriptions[type].size() < s.content.rules["rune_slots"]:
+		_inscribe(type, s.inscriptions[type].size())
+	elif _take():
+		_full_type = type
+		_show()
 
 
-func _show_replacements(held: Array) -> void:
-	open(56.0 + held.size() * (UiKit.TOUCH + 2.0))
-	_show_title("ui.replace")
-	var y: float = 21.0
-	for slot: int in held.size():
-		var row: Button = UiKit.button(body, Rect2(4, y, ROW.x, UiKit.TOUCH), guarded(_inscribe.bind(_type, slot)), "", "", "CardButton")
-		Icon.create(row, Rect2(8, 7, 13, 13), "runes/" + held[slot])
-		UiKit.label(row, Rect2(28, 7, 160, 13), tr("rune.%s.name" % held[slot]))
-		row.disabled = _battle.simulation.check(_command(_type, slot)) != ""
-		y += UiKit.TOUCH + 2.0
-	UiKit.button(body, Rect2(64, y + 3, 80, UiKit.TOUCH), guarded(_show_towers), tr("ui.back"))
+## An offered rune is taken only when its place has been chosen.
+func _take() -> bool:
+	if not _is_offer:
+		return true
+	if not _battle.play({"type": "choose_rune", "choice": _battle.simulation.state.offers[0].find(rune)}):
+		return false
+	_is_offer = false
+	_options = [rune]
+	return true
 
 
 func _inscribe(type: String, slot: int) -> void:
-	if _battle.play(_command(type, slot)):
+	if _take() and _battle.play(_command(type, slot)):
 		open_next()
+
+
+## Closing keeps everything: the runes wait in the bottom panel.
+func _close() -> void:
+	if _full_type != "":
+		_full_type = ""
+		_show()
+	else:
+		hide()

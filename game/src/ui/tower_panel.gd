@@ -1,24 +1,45 @@
 class_name TowerPanel
 extends Control
-## Bottom panel for a tower already built: numbers, upgrade and sale.
+## Bottom panel for a tower already built: values with the next grade, sale and
+## upgrade. Touching the field elsewhere closes it.
+
+const VALUES: Dictionary = {"damage": 48.0, "range": 107.0, "cooldown": 166.0}
 
 var _battle: Battle
-var _title: Label
-var _values: Label
-var _text: Label
+var _figure: Icon
+var _grades: Array[Panel] = []
+var _name: Label
+var _runes: Array[Icon] = []
+## Value name -> [icon, value now, value of the next grade].
+var _values: Dictionary[String, Array] = {}
+var _note: Label
+var _price: Label
 var _upgrade: Button
-var _sell: Button
+var _cost: Label
+var _arrow: Icon
 
 
 func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_title = UiKit.label(self, Rect2(4, 0, 208, 11))
-	_values = UiKit.paragraph(self, Rect2(4, 13, 100, 36))
-	_text = UiKit.paragraph(self, Rect2(106, 13, 106, 36))
-	UiKit.button(self, Rect2(4, 50, 40, UiKit.TOUCH), battle.cancel, "", "close")
-	_sell = UiKit.button(self, Rect2(48, 50, 66, UiKit.TOUCH), battle.sell_selected)
-	_upgrade = UiKit.button(self, Rect2(118, 50, 94, UiKit.TOUCH), battle.upgrade_selected, "", "", "GoldButton")
+	_figure = Icon.create(self, Vector2(19, 50), "")
+	for i: int in 3:
+		_grades.append(UiKit.panel(self, Rect2(9 + i * 8, 58, 6, 6), Color.WHITE))
+	_name = UiKit.title(self, Vector2(42, 8))
+	for i: int in battle.simulation.state.content.rules["rune_slots"]:
+		_runes.append(Icon.create(self, Vector2(177 + i * 13, 11), "slot"))
+	for value: String in VALUES:
+		var now: Label = UiKit.line(self, Vector2(VALUES[value] + 9.0, 28))
+		now.modulate = Palette.STONE_LIGHT
+		_values[value] = [Icon.create(self, Vector2(VALUES[value], 31), value), now, UiKit.line(self, Vector2(0, 28))]
+	_note = UiKit.line(self, Vector2(42, 28))
+	var sell: Button = UiKit.button(self, Rect2(42, 46, 72, UiKit.TOUCH), battle.sell_selected, "SoftButton")
+	UiKit.line(sell, Vector2(8, 10), tr("ui.sell"))
+	_price = UiKit.title(sell, Vector2(56, 10), "", UiKit.RIGHT)
+	Icon.create(sell, Vector2(63, 14), "coin")
+	_upgrade = UiKit.button(self, Rect2(118, 46, 94, UiKit.TOUCH), battle.upgrade_selected, "GoldButton")
+	_arrow = Icon.create(_upgrade, Vector2(32, 13), "up")
+	_cost = UiKit.title(_upgrade, Vector2(43, 10))
 
 
 func refresh() -> void:
@@ -26,46 +47,43 @@ func refresh() -> void:
 	if tower == null:
 		return
 	var simulation: Simulation = _battle.simulation
-	_title.text = "%s  %s" % [tr("tower.%s.name" % tower.type), "I".repeat(tower.grade)]
-	_values.text = _numbers(tower)
-	_text.text = _runes(tower)
-	_sell.text = "%s\n+%d" % [tr("ui.sell"), simulation.sell_value(tower)]
+	_figure.symbol = "towers/" + tower.type
+	if _figure.animation != "idle_%d" % tower.grade:
+		_figure.animation = "idle_%d" % tower.grade
+		_figure.queue_redraw()
+	for i: int in _grades.size():
+		_grades[i].self_modulate = Palette.SNOW if i < tower.grade else Palette.STONE_DARK
+	_name.text = tr("tower.%s.name" % tower.type)
+	for i: int in _runes.size():
+		_runes[i].symbol = "runes/" + tower.runes[i] if i < tower.runes.size() else "slot"
+	_show_values(tower)
+	_price.text = "+%d" % simulation.sell_value(tower)
 	var cost: int = simulation.upgrade_cost(tower)
-	_upgrade.text = tr("ui.max_grade") if cost < 0 else "%s\n%d" % [tr("ui.upgrade"), cost]
+	_upgrade.visible = cost >= 0
 	_upgrade.disabled = simulation.check({"type": "upgrade", "cell": tower.cell}) != ""
+	_cost.text = str(cost)
+	for part: Control in [_arrow, _cost]:
+		UiKit.dim(part, _upgrade.disabled)
 
 
-## One value per line, with the one of the next grade.
-func _numbers(tower: Tower) -> String:
+func _show_values(tower: Tower) -> void:
 	var grades: Array = _battle.simulation.state.content.towers[tower.type]["grades"]
 	var now: Dictionary = grades[tower.grade - 1]
 	var next: Dictionary = grades[mini(tower.grade, grades.size() - 1)]
-	if tower.profile == null:
-		return tr("ui.runes_sent") + _change(now, next, "runes_transmitted")
-	return "\n".join([
-		tr("ui.damage") + _change(now, next, "damage"),
-		tr("ui.range") + _change(now, next, "range"),
-		tr("ui.cooldown") + _change(now, next, "cooldown") + " s",
-	])
+	var attacks: bool = tower.profile != null
+	_note.visible = not attacks
+	_note.text = "%s %s%s" % [tr("ui.runes_sent"), _short(now["runes_transmitted"]), _next(now, next, "runes_transmitted")]
+	for value: String in _values:
+		var parts: Array = _values[value]
+		for part: Control in parts:
+			part.visible = attacks
+		parts[1].text = _short(now[value])
+		parts[2].text = _next(now, next, value)
+		parts[2].position.x = parts[1].position.x + UiKit.text_width(parts[1].text) + 1.0
 
 
-func _runes(tower: Tower) -> String:
-	if tower.profile == null:
-		return tr("ui.menhir_note")
-	var names: PackedStringArray = []
-	for bindrune: String in tower.profile.bindrunes:
-		names.append(tr("bindrune.%s.name" % bindrune))
-	for rune: String in tower.profile.runes:
-		names.append(tr("rune.%s.name" % rune) + (" x%d" % tower.profile.runes[rune] if tower.profile.runes[rune] > 1 else ""))
-	if not tower.ignored_runes.is_empty():
-		names.append(tr("ui.ignored_rune").format({"rune": tr("rune.%s.name" % tower.ignored_runes[0])}))
-	return ", ".join(names)
-
-
-static func _change(now: Dictionary, next: Dictionary, field: String) -> String:
-	if now[field] == next[field]:
-		return "  " + _short(now[field])
-	return "  %s → %s" % [_short(now[field]), _short(next[field])]
+static func _next(now: Dictionary, next: Dictionary, value: String) -> String:
+	return "" if now[value] == next[value] else "→" + _short(next[value])
 
 
 static func _short(value: float) -> String:

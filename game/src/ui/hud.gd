@@ -1,37 +1,44 @@
 class_name Hud
 extends Control
-## Vikings, gold, wave, pause and speed, plus countdown and enemies of the next wave.
+## Top band: vikings, gold, wave, countdown, speed and pause. Between two waves a
+## tab below it shows who comes next.
 
+const HEIGHT := 19.0
 const HURRY_SECONDS := 5
+const PORTRAIT := Vector2(26.0, 17.0)
 
 var _battle: Battle
 var _vikings: Label
 var _gold: Label
 var _wave: Label
-var _countdown: Label
-var _speed: Button
+var _countdown: Control
+var _seconds: Label
+var _fast: Panel
 var _pause: Icon
-var _forecast: Control
+var _tab: Panel
 var _forecast_wave: int = -2
 
 
 func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_vikings = _chip(Rect2(3, 2, 36, 15), "viking")
-	_gold = _chip(Rect2(41, 2, 44, 15), "coin")
-	_wave = _chip(Rect2(3, 19, 36, 15), "wave")
-	_countdown = _chip(Rect2(87, 2, 69, 15), "")
-	_countdown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiKit.place(_countdown, Rect2(0, 0, 69, 15))
-	_speed = UiKit.button(self, Rect2(158, 2, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
-	_speed.add_theme_font_size_override("font_size", 11)
-	var pause: Button = UiKit.button(self, Rect2(187, 2, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
-	_pause = Icon.create(pause, Rect2(Vector2.ZERO, pause.size), "pause")
-	_forecast = Control.new()
-	_forecast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_forecast)
-	_forecast.position = Vector2(41, 19)
+	Icon.create(self, Vector2(11, 8), "viking")
+	_vikings = UiKit.title(self, Vector2(21, 5))
+	Icon.create(self, Vector2(45, 9), "coin")
+	_gold = UiKit.title(self, Vector2(53, 5))
+	Icon.create(self, Vector2(85, 8), "wave")
+	_wave = UiKit.title(self, Vector2(95, 5))
+	_countdown = Control.new()
+	_countdown.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_countdown)
+	Icon.create(_countdown, Vector2(133, 9), "cooldown")
+	_seconds = UiKit.title(_countdown, Vector2(142, 5))
+	_fast = UiKit.panel(self, Rect2(163, 0, 26, 17), Palette.STONE_DARK)
+	var speed: Button = UiKit.button(self, Rect2(162, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
+	Icon.create(speed, Vector2(14, 9), "speed")
+	var pause: Button = UiKit.button(self, Rect2(189, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
+	_pause = Icon.create(pause, Vector2(14, 9), "pause")
+	_tab = UiKit.panel(self, Rect2(), Palette.INK_SOFT)
 
 
 func refresh() -> void:
@@ -40,7 +47,7 @@ func refresh() -> void:
 	_gold.text = str(s.gold)
 	_wave.text = "%d/%d" % [s.waves_started, s.level["waves"].size()]
 	_show_countdown(s)
-	_speed.text = "x%d" % _battle.speed
+	_fast.visible = _battle.speed > 1
 	_pause.symbol = "play" if _battle.paused else "pause"
 	var wave: int = s.waves_started if s.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] else -1
 	if wave != _forecast_wave:
@@ -50,35 +57,45 @@ func refresh() -> void:
 
 ## Always in sight between two waves, whatever panel is open below.
 func _show_countdown(s: SimState) -> void:
-	var chip: Panel = _countdown.get_parent()
-	chip.visible = s.phase == SimState.PHASE_INTERMISSION
-	if not chip.visible:
+	_countdown.visible = s.phase == SimState.PHASE_INTERMISSION
+	if not _countdown.visible:
 		return
 	var seconds: int = ceili(float(s.intermission_ticks) / SimState.TICK_RATE)
-	_countdown.text = tr("ui.next_wave_in").format({"seconds": seconds})
-	var hurry: bool = seconds <= HURRY_SECONDS
-	_countdown.modulate = Palette.GOLD if hurry else Color.WHITE
-	chip.scale = Vector2.ONE * (1.04 if hurry and s.intermission_ticks % SimState.TICK_RATE > SimState.TICK_RATE / 2 else 1.0)
-	chip.pivot_offset = chip.size / 2.0
-
-
-func _chip(rect: Rect2, icon: String) -> Label:
-	var panel := Panel.new()
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(panel)
-	UiKit.place(panel, rect)
-	Icon.create(panel, Rect2(1, 0, 14, rect.size.y), icon)
-	return UiKit.label(panel, Rect2(15, 0, rect.size.x - 18, rect.size.y), "", HORIZONTAL_ALIGNMENT_RIGHT)
+	_seconds.text = str(seconds)
+	_seconds.modulate = Palette.GOLD if seconds <= HURRY_SECONDS else Color.WHITE
 
 
 func _show_forecast(groups: Array) -> void:
-	UiKit.clear(_forecast)
+	UiKit.clear(_tab)
+	_tab.visible = not groups.is_empty()
 	var counts: Dictionary[String, int] = {}
 	for group: Dictionary in groups:
 		counts[group["enemy"]] = counts.get(group["enemy"], 0) + group["count"]
-	var pos := Vector2.ZERO
+	var x: float = 3.0
 	for enemy: String in counts:
-		var icon: String = "ui/enemy_" + enemy
-		Icon.create(_forecast, Rect2(pos, Vector2(16, 16)), icon if SpriteSheet.find(icon) != null else "enemies/" + enemy, "down")
-		UiKit.label(_forecast, Rect2(pos + Vector2(15, 3), Vector2(14, 12)), str(counts[enemy]), HORIZONTAL_ALIGNMENT_LEFT, UiKit.SMALL)
-		pos = pos + Vector2(28, 0) if pos.x < 84.0 else Vector2(0, 17)
+		var portrait: Control = _portrait(enemy)
+		_tab.add_child(portrait)
+		portrait.position = Vector2(x, 1.0)
+		x += portrait.size.x + 2.0
+		UiKit.title(_tab, Vector2(x, 7.0), str(counts[enemy]))
+		x += UiKit.text_width(str(counts[enemy]), UiKit.SAGA) + 5.0
+	UiKit.place(_tab, Rect2(floorf((BattleLayout.WIDTH - x) / 2.0), HEIGHT, x, PORTRAIT.y + 3.0))
+
+
+## "ui/enemy_<id>" when ART has drawn it, otherwise the top of the sprite: the tab
+## must stay thin, because towers are built while it is there.
+func _portrait(enemy: String) -> Control:
+	var window := Control.new()
+	window.clip_contents = true
+	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sprite: String = "ui/enemy_" + enemy
+	for other: String in ["enemies/" + enemy, "enemies/%s_%s" % [enemy, Serpent.HEAD]]:
+		if SpriteSheet.find(sprite) == null:
+			sprite = other
+	var sheet: SpriteSheet = SpriteSheet.find(sprite)
+	var shown: Rect2 = sheet.visible_region(sheet.frame_at(sheet.pick(["down"]), 0.0))
+	window.size = shown.size.min(PORTRAIT)
+	var corner: Vector2 = shown.position.posmodv(sheet.frame_size) - sheet.pivot
+	corner.x += floorf((shown.size.x - window.size.x) / 2.0)
+	Icon.create(window, -corner, sprite, "down")
+	return window

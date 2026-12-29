@@ -8,6 +8,10 @@ const LAYERS_UNDER: Array[String] = ["kenaz", "isa", "thurisaz"]
 const LAYERS_OVER: Array[String] = ["hagalaz"]
 const LOB_HEIGHT := 26.0
 const FAN_WIDTH := 9.0
+## The shots of a volley start already open, far enough from the tower to be
+## counted (D-021).
+const FAN_ANGLE := deg_to_rad(22.0)
+const FAN_START := 34.0
 const EAGLE_HEIGHT := 30.0
 const BAR_WIDTH := 18.0
 ## Towers stand a little below the centre of their cell, so they fill it.
@@ -143,9 +147,6 @@ static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector
 		since_attack: float = INF, flip: bool = false, offset: int = 0, tint: Color = Color.WHITE) -> void:
 	pos += TOWER_DROP
 	var sheet: SpriteSheet = SpriteSheet.find("towers/" + type)
-	if sheet == null and type == "eagle_peak":
-		Placeholders.peak(canvas, pos, grade, tint)
-		return
 	if sheet == null:
 		canvas.draw_rect(Rect2(pos - Vector2(8.0, 16.0), Vector2(16.0, 22.0)), Palette.WOOD * tint)
 		return
@@ -160,8 +161,7 @@ func _draw_enemy(enemy: Enemy) -> void:
 	var pos: Vector2 = _between(enemy.id, enemy.pos)
 	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
 	if sheet == null:
-		Placeholders.enemy(self, enemy.type, enemy.part, pos, clock + enemy.id)
-		_draw_statuses(enemy, pos)
+		draw_circle(pos, 9.0 * enemy.size, Palette.RED)
 		return
 	var animation: String = "side"
 	if enemy.heading.y != 0:
@@ -180,8 +180,6 @@ func _draw_statuses(enemy: Enemy, pos: Vector2) -> void:
 		var overlay: SpriteSheet = SpriteSheet.find("effects/status_" + status)
 		if overlay != null:
 			overlay.draw(self, overlay.frame_at(overlay.pick(["loop"]), clock, enemy.id), pos)
-		elif status == "bleeding":
-			Placeholders.blood(self, pos, clock + enemy.id * 0.37)
 
 
 func _draw_health(enemy: Enemy) -> void:
@@ -213,8 +211,6 @@ func _draw_flying_eagle(ground: Vector2, altitude: float, flip: bool, animation:
 	var sheet: SpriteSheet = SpriteSheet.find("projectiles/eagle")
 	if sheet != null:
 		sheet.draw(self, sheet.frame_at(sheet.pick([animation]), clock, offset), pos, flip)
-	else:
-		Placeholders.eagle(self, pos, flip, clock + offset * 0.13)
 
 
 func _draw_shadow(ground: Vector2) -> void:
@@ -231,25 +227,50 @@ func _draw_rune_layers(runes: Array[String], profile: ShotProfile, pos: Vector2,
 			sheet.draw(self, sheet.frame_at(sheet.pick(["idle"]), clock, offset), pos, false, angle)
 
 
+## Position and direction of a shot of a volley: it leaves at its angle and bends
+## towards its destination, which is `spread` tiles away from the target for each
+## place in the fan.
+func _fan_path(shot: Projectile, progress: float, spread: float) -> Array[Vector2]:
+	var from: Vector2 = layout.to_canvas(shot.origin)
+	var to: Vector2 = layout.to_canvas(shot.destination)
+	var length: float = maxf(from.distance_to(to), 0.01)
+	var aside: float = asin(clampf(shot.fan * spread * BattleLayout.CELL / length, -1.0, 1.0))
+	var way: Vector2 = (to - from).rotated(aside - shot.fan * FAN_ANGLE) / length
+	var start: Vector2 = from + way * minf(FAN_START, length * 0.6)
+	var bend: Vector2 = start + way * start.distance_to(to) * 0.4
+	return [start.lerp(bend, progress).lerp(bend.lerp(to, progress), progress), 2.0 * (bend - start).lerp(to - bend, progress)]
+
+
 func _draw_shot(shot: Projectile) -> void:
 	var before: Vector2 = _previous.get(shot.id, shot.origin)
 	var ground: Vector2 = layout.to_canvas(before.lerp(shot.pos, _blend))
 	var direction: Vector2 = shot.destination - shot.origin
 	var drawn: Vector2 = ground
+	var in_fan: bool = shot.generation == 1 and shot.profile.volley > 1 and not shot.profile.swoop
 	if shot.guided:
 		var length: float = maxf(direction.length(), 0.01)
 		var progress: float = clampf((shot.pos - shot.origin).length() / length, 0.0, 1.0)
 		var side: Vector2 = direction.orthogonal() / length
-		drawn += side * sin(progress * PI) * shot.fan * FAN_WIDTH
-		direction += side * cos(progress * PI) * shot.fan * 0.8
+		if in_fan:
+			var path: Array[Vector2] = _fan_path(shot, progress, 0.0)
+			drawn = path[0]
+			direction = path[1]
+		else:
+			drawn += side * sin(progress * PI) * shot.fan * FAN_WIDTH
+			direction += side * cos(progress * PI) * shot.fan * 0.8
 		if shot.profile.swoop and shot.generation == 1:
 			_draw_flying_eagle(drawn, 1.0 - progress, direction.x < 0.0, "dive", shot.profile, shot.id)
 			return
 	else:
 		var progress: float = clampf(1.0 - (shot.ticks_left + 1.0 - _blend) / shot.ticks_total, 0.0, 1.0)
 		var height: float = LOB_HEIGHT if shot.generation == 1 else 8.0
-		drawn.y -= sin(progress * PI) * height
-		direction = direction * BattleLayout.CELL + Vector2(0.0, -cos(progress * PI) * height * PI)
+		direction *= BattleLayout.CELL
+		if in_fan:
+			var path: Array[Vector2] = _fan_path(shot, progress, shot.profile.volley_spread)
+			ground = path[0]
+			direction = path[1]
+		drawn = ground - Vector2(0.0, sin(progress * PI) * height)
+		direction += Vector2(0.0, -cos(progress * PI) * height * PI)
 		_draw_shadow(ground)
 	_draw_rune_layers(LAYERS_UNDER, shot.profile, drawn, direction.angle(), shot.id)
 	var body: SpriteSheet = SpriteSheet.find("projectiles/" + SHOT_BODIES.get(shot.kind, "arrow"))

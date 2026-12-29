@@ -38,6 +38,7 @@ var _planning := PlanningView.new()
 var _actors := ActorsView.new()
 var _shore := ShoreView.new()
 var _interface := Control.new()
+var _band: Panel
 var _back: Panel
 var _hud: Hud
 var _home: HomePanel
@@ -52,6 +53,7 @@ var _end: EndWindow
 
 func _init() -> void:
 	theme = UiKit.theme()
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	# The world is drawn at one pixel per canvas unit and enlarged without blur.
@@ -98,8 +100,8 @@ func restart() -> void:
 
 func _build_interface() -> void:
 	UiKit.clear(_interface)
-	_back = Panel.new()
-	_interface.add_child(_back)
+	_band = UiKit.panel(_interface, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
+	_back = UiKit.panel(_interface, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	_hud = Hud.new()
 	_home = HomePanel.new()
 	_placing = PlacementPanel.new()
@@ -107,7 +109,7 @@ func _build_interface() -> void:
 	for panel: Control in [_hud, _home, _placing, _tower]:
 		_interface.add_child(panel)
 		panel.call("setup", self)
-	_notice = UiKit.paragraph(_interface, Rect2(), "", HORIZONTAL_ALIGNMENT_CENTER)
+	_notice = UiKit.paragraph(_interface, Rect2(), "", UiKit.CENTER)
 	_notice.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_shouts = Shouts.new()
 	_shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -128,10 +130,13 @@ func _arrange() -> void:
 	for view: Node2D in [_terrain, _planning, _actors, _shore]:
 		view.set("layout", layout)
 	_terrain.queue_redraw()
-	_hud.position = Vector2(layout.left, layout.top)
-	UiKit.place(_back, Rect2(-2.0, layout.panel.position.y, layout.size.x + 4.0, layout.panel.size.y + 2.0))
+	_hud.position = Vector2(layout.left, layout.top + 1.0)
+	UiKit.place(_band, Rect2(0.0, 0.0, layout.size.x, _hud.position.y + Hud.HEIGHT - UiKit.PLANE_MARGIN))
+	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
 	for panel: Control in [_home, _placing, _tower]:
-		panel.position = layout.panel.position + Vector2(0.0, 1.0)
+		panel.position = layout.panel.position
+	for window: Modal in [_runes, _discovery, _end]:
+		window.arrange()
 	UiKit.place(_notice, Rect2(layout.left + 8.0, layout.shore.position.y - 40.0, BattleLayout.WIDTH - 16.0, 28.0))
 
 
@@ -205,11 +210,13 @@ func _handle_events() -> void:
 
 func _show_jumps(event: Dictionary) -> void:
 	var leaving: Array = event["vikings"]
+	var below_band: float = _hud.position.y + Hud.HEIGHT + 2.0
+	var bounds := Rect2(layout.left + 2.0, below_band, BattleLayout.WIDTH - 4.0, layout.panel.position.y - below_band)
 	for i: int in leaving.size():
 		var viking: String = leaving[i]
 		_shore.jump(viking, event["pos"])
 		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
-		_shouts.say(viking, is_last, _shore.above_jump(viking, event["pos"]), Rect2(layout.left, 0.0, BattleLayout.WIDTH, size.y), real_clock)
+		_shouts.say(viking, is_last, _shore.above_jump(viking, event["pos"]), bounds)
 
 
 func _refresh_panels() -> void:
@@ -327,9 +334,19 @@ func _press(pos: Vector2) -> void:
 	cancel()
 	if simulation.state.tower_at.has(cell):
 		selected = simulation.state.tower_at[cell]
+		_tell_received_runes()
 	elif simulation.state.grid.is_buildable(cell):
 		_planning.marked_cell = cell
 		notify(tr("ui.choose_tower"))
+
+
+## Runes that come from a menhir are not in the slots of the panel.
+func _tell_received_runes() -> void:
+	var names: Array = selected.received_runes.map(func(rune: String) -> String: return tr("rune.%s.name" % rune))
+	if not selected.ignored_runes.is_empty():
+		notify(tr("ui.ignored_rune").format({"rune": tr("rune.%s.name" % selected.ignored_runes[0])}))
+	elif not names.is_empty():
+		notify(tr("ui.received_runes").format({"runes": ", ".join(names)}))
 
 
 func _drag(pos: Vector2) -> void:

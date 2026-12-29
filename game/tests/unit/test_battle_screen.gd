@@ -70,7 +70,7 @@ func test_upgrade_and_sell() -> void:
 	_battle.simulation.state.gold = 1000
 	_battle.play({"type": "build", "tower": "catapult", "cell": ROCK})
 	_tap_cell(ROCK)
-	_tap_button(_battle.tr("ui.upgrade"))
+	_tap_button("up")
 	equal(_battle.simulation.state.towers[0].grade, 2, "grade")
 	_tap_button(_battle.tr("ui.sell"))
 	check(_battle.simulation.state.towers.is_empty(), "sold")
@@ -89,7 +89,7 @@ func test_wave_pause_and_speed() -> void:
 	_play(1.0)
 	equal(_battle.simulation.state.tick, tick, "paused")
 	_tap_button("play")
-	_tap_button("x1")
+	_tap_button("speed")
 	_play(1.0)
 	check(absi(_battle.simulation.state.tick - tick - 2 * SimState.TICK_RATE) <= 1, "double speed")
 	_close()
@@ -107,7 +107,7 @@ func test_layout_fits_every_shape() -> void:
 func test_raft_bought_and_rotated() -> void:
 	_open()
 	_battle.simulation.state.rafts.assign(["single", "duo", "bend"])
-	_player.tap(_battle._home.get_global_rect().position + Vector2(45, 14))
+	_player.tap(_battle._home.get_global_rect().position + Vector2(60, 14))
 	check(_battle.placement != null and _battle.placement.is_raft(), "touching a raft starts the placement")
 	_tap_cell(Vector2i(4, 4))
 	check(_battle.placement.can_confirm(), "the raft fits: " + _battle.placement.error)
@@ -145,7 +145,10 @@ func test_rune_choice_replacement_and_discovery() -> void:
 	var tick: int = s.tick
 	_play(0.5)
 	equal(s.tick, tick, "the battle waits for the choice")
-	_tap_button("runes/kenaz")
+	check(not _player.tap_button("towers/catapult"), "towers wait until a rune is chosen")
+	_tap_button("runes_large/isa")
+	_tap_button("runes_large/kenaz")
+	equal(s.offers.size(), 1, "looking at a rune does not take it")
 	_tap_button("towers/catapult")
 	equal(s.inscriptions["catapult"], ["kenaz"], "runes of the catapult")
 	check(_player.open_window() == null, "the window closes")
@@ -154,7 +157,7 @@ func test_rune_choice_replacement_and_discovery() -> void:
 	_battle.open_runes()
 	_play(0.5)
 	_tap_button("towers/catapult")
-	_tap_button("runes/isa")
+	_tap_button("runes_large/isa")
 	equal(s.inscriptions["catapult"], ["kenaz", "berkano", "isa"], "the second rune is replaced")
 	check(_player.open_window() is DiscoveryWindow, "new bindrunes are announced")
 	_close()
@@ -168,7 +171,7 @@ func test_windows_stay_inside_the_smallest_screen() -> void:
 		s.inscriptions[type].assign(["kenaz", "isa", "berkano"])
 	_battle.open_runes()
 	_play(0.5)
-	for mark: String in ["runes/kenaz", "towers/catapult", ""]:
+	for mark: String in ["runes_large/kenaz", "towers/catapult", ""]:
 		var window: Rect2 = _player.open_window().body.get_global_rect()
 		check(Rect2(Vector2.ZERO, _screen.size).encloses(window), "%s before %s" % [window, mark])
 		if mark != "":
@@ -176,12 +179,12 @@ func test_windows_stay_inside_the_smallest_screen() -> void:
 	_close()
 
 
-func test_later_keeps_the_rune() -> void:
+func test_closing_keeps_the_rune() -> void:
 	_open()
 	_battle.simulation.state.runes.append("isa")
 	_battle.open_runes()
 	_play(0.5)
-	_tap_button(_battle.tr("ui.later"))
+	_tap_button("close")
 	check(_player.open_window() == null, "closed")
 	_tap_button("runes/isa")
 	check(_player.open_window() is RuneWindow, "the rune in hand opens it again")

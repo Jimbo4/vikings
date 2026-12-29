@@ -4,6 +4,9 @@ extends Node2D
 ## being placed. The route of the enemies is never shown: guessing it is part of
 ## the game (G-22).
 
+## Distance between two dots of a range, in canvas units.
+const DOT_STEP := 8.0
+
 var layout: BattleLayout
 var simulation: Simulation
 var placement: Placement
@@ -40,24 +43,30 @@ func _reach(type: String, grade: int) -> float:
 	return simulation.state.content.towers[type]["grades"][grade - 1]["range"]
 
 
+## Dots around what the tower can reach.
 func _draw_range(pos: Vector2, reach: float, colour: Color) -> void:
-	if reach <= 0.0:
-		# A menhir reaches the eight cells around.
-		var corner: Vector2 = layout.to_canvas(pos - Vector2.ONE * 1.5)
-		draw_rect(Rect2(corner, Vector2.ONE * BattleLayout.CELL * 3.0), Color(colour, 0.15))
-		draw_rect(Rect2(corner, Vector2.ONE * BattleLayout.CELL * 3.0), Color(colour, 0.8), false, 1.0)
+	var center: Vector2 = layout.to_canvas(pos)
+	if reach > 0.0:
+		var radius: float = reach * BattleLayout.CELL
+		var count: int = roundi(TAU * radius / DOT_STEP)
+		for i: int in count:
+			_draw_dot(center + Vector2.from_angle(TAU * i / count) * radius, colour)
 		return
-	draw_circle(layout.to_canvas(pos), reach * BattleLayout.CELL, Color(colour, 0.12))
-	draw_arc(layout.to_canvas(pos), reach * BattleLayout.CELL, 0.0, TAU, 48, Color(colour, 0.8), 1.0)
+	# A menhir reaches the eight cells around.
+	var half: float = BattleLayout.CELL * 1.5
+	for i: int in roundi(2.0 * half / DOT_STEP):
+		var along: float = i * DOT_STEP - half
+		for dot: Vector2 in [Vector2(along, -half), Vector2(half, along), Vector2(-along, half), Vector2(-half, -along)]:
+			_draw_dot(center + dot, colour)
+
+
+func _draw_dot(pos: Vector2, colour: Color) -> void:
+	draw_rect(Rect2((pos - Vector2.ONE).round(), Vector2(2.0, 2.0)), colour)
 
 
 func _draw_corners(cell: Vector2i, colour: Color) -> void:
-	var from: Vector2 = layout.to_canvas(Vector2(cell)) + Vector2(2.0, 2.0)
-	var last: float = BattleLayout.CELL - 5.0
-	for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
-		var pos: Vector2 = from + corner * last
-		draw_rect(Rect2(pos - Vector2(corner.x * 4.0, 0.0), Vector2(5.0, 1.0)), colour)
-		draw_rect(Rect2(pos - Vector2(0.0, corner.y * 4.0), Vector2(1.0, 5.0)), colour)
+	var sheet: SpriteSheet = SpriteSheet.find("ui/cell_mark")
+	sheet.draw(self, 0, layout.to_canvas(SimGrid.center(cell)), false, 0.0, colour)
 
 
 func _draw_tower() -> void:

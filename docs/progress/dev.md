@@ -8,11 +8,11 @@
 - [x] 1) percorso nascosto, zattere a pagamento con pesca; un colpo per generazione e per tipo di effetto
 - [x] 2) torre `eagle_peak` e stato `bleeding`
 - [x] 3) `hel_drake` e `sea_serpent` a pezzi; livello 1 con le cinque classi; `game/README.md`; avvisare QA (t7) e GM (t6)
-- [ ] 4) nuova interfaccia (D-021), quando ci sono i file di ART. Non rifinire quella attuale
+- [x] 4) nuova interfaccia (D-021), una partita intera giocata a tocchi simulati e prova dall'avvio normale nel browser
 
 **Fatto anche:** f) versione web. `game/tools/web.sh build` e poi `serve`: basta http, il motore senza thread non chiede https. Provata in Chrome emulando un telefono (tocchi, 60 fps); manca la prova su un telefono vero. I template sono già in `game/build/templates` (fuori da git).
 
-**Prossimo passo:** passo 4, approvato da GM (D-021: scene `battle_rune` e `battle_tower`, con otto correzioni). Si parte quando ART avvisa che interfaccia e font sono in `game/assets/`. Quando ART consegna `enemies/hel_drake`, `enemies/sea_serpent_head`, `_body`, `_tail` ed `effects/status_bleeding` basta rifare l'import: i segnaposto in `game/src/view/placeholders.gd` spariscono da soli e, arrivati tutti, si toglie il file.
+**Prossimo passo:** attendere GM. Candidati: suoni di ART (`game/assets/audio/sounds.json`: `files`, `gap`, `voices`; serve un interruttore), poi D3.
 
 **Da sapere:**
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
@@ -28,3 +28,5 @@
 - Stato `chilled`: esiste sui nemici, non sulle caselle, perché nessuna reazione lo usa a terra.
 - Prima taratura con il bot di esempio, 40 semi: difese miste con rune sulla Vedetta 100%, sola Vedetta 75%, solo Braciere 0%, sola Catapulta 12%, rune incise sul Menhir isolato (cioè senza effetto) 0%. Da correggere con i dati di QA (M1-Q2): la Vedetta resta la torre migliore su cui concentrare le rune.
 - Scelte di DEV non scritte in `vision.md`: i tre colpi di Berkano si dividono l'armatura, altrimenti contro la Nave scudata varrebbero meno di uno; il ghiaccio appena formato non si frantuma nello stesso istante; con la runa sulla singola torre, vendere la torre restituisce le rune; `hp_factor` nelle ondate aumenta la vita dei nemici.
+- La striscia sotto la barra mostra la prossima ondata con gli sprite ritagliati; se esiste `ui/enemy_<id>` (al massimo 26x17 px) usa quello.
+- Le rune si scelgono e si incidono nello stesso foglio: la runa offerta è presa solo quando si tocca una torre. Chiudendo il foglio resta in attesa nel pannello.

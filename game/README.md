@@ -25,7 +25,7 @@ game/tools/web.sh --help                  # versione web, servita solo sulla ret
 | `src/content/` | Lettura e controllo dei dati. Errori del tipo `towers.lookout.cost: expected a value from 1 to 1000000, got -5` |
 | `src/sim/` | Simulazione, senza nodi né grafica |
 | `src/view/` | Disegno del campo, letto dallo stato della simulazione. Dimensioni e pivot degli sprite vengono dai loro JSON |
-| `src/ui/` | Barra in alto, pannelli in basso, finestre. Le icone sono segnaposto finché manca `assets/ui/<nome>` |
+| `src/ui/` | Barra in alto, pannelli in basso, fogli che salgono dal basso (`modal.gd`), secondo `art/STYLE.md`. `ui_kit.gd` ha tema, caratteri e piani |
 | `src/app/` | `battle.gd` fa scorrere il tempo e traduce i tocchi in mosse; `placement.gd` è ciò che si sta posando |
 | `tools/` | Partite automatiche, bot di esempio, giocatore a tocchi (`screen_player.gd`), schermate, versione web |
 | `tests/unit/` | Test di DEV |

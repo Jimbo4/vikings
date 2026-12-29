@@ -35,7 +35,7 @@ func tap_button(mark: String) -> bool:
 	var window: Modal = open_window()
 	for button: Button in _buttons(window if window != null else battle):
 		var icons: Array = button.get_children().filter(func(child: Node) -> bool: return child is Icon and child.symbol == mark)
-		if button.text.contains(mark) or not icons.is_empty():
+		if not icons.is_empty() or button.get_children().any(func(child: Node) -> bool: return child is Label and child.text == mark):
 			tap(button.get_global_rect().get_center())
 			return true
 	return false

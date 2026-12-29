@@ -88,35 +88,22 @@ error.no_free_slot,No free slot: choose a rune to replace.,Nessun incavo libero:
 error.rune_at_max,"Two copies of this rune are already here, a third has no effect.","Ci sono già due copie di questa runa, una terza non ha effetto."
 error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
-ui.start_wave,Start wave {wave}/{total},Avvia ondata {wave}/{total}
-ui.wave,Wave {wave}/{total},Ondata {wave}/{total}
-ui.call_wave,Call wave {wave}  +{gold},Chiama ondata {wave}  +{gold}
-ui.wave_timer,arrives in {seconds} s,arriva tra {seconds} s
 ui.choose_tower,Now choose a tower,Ora scegli una torre
 ui.raft,Raft,Zattera
 ui.raft_hint,"Touch the water to place it. It holds towers and the boats must go around it.","Tocca l'acqua per posarla. Regge le torri e le barche devono girarle attorno."
 ui.sell,Sell,Vendi
-ui.upgrade,Upgrade,Migliora
-ui.max_grade,Top grade,Grado massimo
-ui.damage,Damage,Danno
-ui.range,Range,Portata
-ui.cooldown,Reload,Ricarica
 ui.runes_sent,Runes sent,Rune trasmesse
 ui.ignored_rune,"{rune} from the menhir has no effect, there are already two.","{rune} dal Menhir non ha effetto, ce ne sono già due."
 ui.choose_rune,Choose a rune,Scegli una runa
-ui.inscribe,Inscribe {rune} on...,Incidi {rune} su...
-ui.replace,Replace with {rune}:,Sostituisci con {rune}:
-ui.replace_note,Full: replaces a rune,Piena: sostituisce una runa
-ui.menhir_note,Passes it to the towers around,La passa alle torri intorno
-ui.later,Later,Più tardi
-ui.back,Back,Indietro
 ui.new_bindrune,New bindrune!,Nuova bindrune!
-ui.continue,Continue,Continua
 ui.victory,The fjord holds!,Il fiordo resiste!
 ui.victory_text,The vikings celebrate. They were hoping for a turn.,I vichinghi festeggiano. Speravano toccasse a loro.
 ui.defeat,Everyone to Valhalla!,Tutti nel Valhalla!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
-ui.vikings_left,Vikings still here: {count}/{total},Vichinghi rimasti: {count}/{total}
 ui.play_again,Play again,Rigioca
-ui.next_wave_in,Wave in {seconds} s,Ondata tra {seconds} s
-ui.second_copy,Second copy: stronger,Seconda copia: più forte
+ui.inscribe,Choose a tower,Scegli una torre
+ui.touch_rune,Touch a rune to see what it does.,Tocca una runa per vedere cosa fa.
+ui.replace,Which one goes?,Quale togli?
+ui.replace_note,The rune you replace is lost.,La runa sostituita va persa.
+ui.second_copy,stronger,più forte
+ui.received_runes,From the menhir: {runes},Dal Menhir: {runes}

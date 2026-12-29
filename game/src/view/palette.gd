@@ -4,9 +4,10 @@ extends RefCounted
 
 const INK := Color("1a1438")
 const INK_SOFT := Color("2f2a55")
-const STONE := Color("676590")
-const STONE_LIGHT := Color("bfc1d3")
-const SNOW := Color("fbfdff")
+const STONE_DARK := Color("45426b")
+const STONE := Color("6f6d99")
+const STONE_LIGHT := Color("b4b6d0")
+const SNOW := Color("f6f9fd")
 const WATER := Color("1f568f")
 const FOAM := Color("c9f5f2")
 const WOOD := Color("a85f45")

@@ -4,15 +4,22 @@ extends Modal
 
 
 func open_result() -> void:
-	var result: Dictionary = _battle.simulation.summary()
-	var won: bool = _battle.simulation.is_won()
-	open(112.0)
-	var title: Label = UiKit.label(body, Rect2(4, 8, 200, 16), tr("ui.victory" if won else "ui.defeat"), HORIZONTAL_ALIGNMENT_CENTER, 13)
-	title.add_theme_color_override("font_color", Palette.GOLD if won else Palette.RED_LIGHT)
-	UiKit.paragraph(body, Rect2(8, 28, 192, 26), tr("ui.victory_text" if won else "ui.defeat_text"), HORIZONTAL_ALIGNMENT_CENTER)
 	var state: SimState = _battle.simulation.state
-	var numbers: String = tr("ui.vikings_left").format({"count": result["vikings_left"], "total": state.content.vikings.size()})
+	var won: bool = _battle.simulation.is_won()
+	var text: String = tr("ui.victory" if won else "ui.defeat")
+	const BIG := 2 * UiKit.FONT_SIZE
+	var lines: float = ceilf(UiKit.text_width(text.to_upper(), UiKit.SAGA) * 2.0 / 208.0)
+	var y: float = 14.0 + lines * BIG
+	open(y + 12.0)
+	var title: Label = UiKit.paragraph(page, Rect2(4, 14, 208, lines * BIG), text, UiKit.CENTER)
+	title.add_theme_font_override("font", UiKit.SAGA)
+	title.add_theme_font_size_override("font_size", BIG)
+	title.uppercase = true
+	UiKit.paragraph(page, Rect2(8, y + 4, 200, 24), tr("ui.victory_text" if won else "ui.defeat_text"), UiKit.CENTER)
+	Icon.create(page, Vector2(92, y + 39), "viking" if won else "wave")
+	var numbers: String = "%d/%d" % [state.vikings.size(), state.content.vikings.size()]
 	if not won:
-		numbers = tr("ui.wave").format({"wave": state.waves_started, "total": state.level["waves"].size()})
-	UiKit.label(body, Rect2(4, 56, 200, 12), numbers, HORIZONTAL_ALIGNMENT_CENTER)
-	UiKit.button(body, Rect2(44, 78, 120, UiKit.TOUCH), guarded(_battle.restart), tr("ui.play_again"), "", "GoldButton")
+		numbers = "%d/%d" % [state.waves_started, state.level["waves"].size()]
+	UiKit.title(page, Vector2(103, y + 36), numbers)
+	var again: Button = UiKit.button(page, Rect2(50, y + 57, 116, UiKit.TOUCH), guarded(_battle.restart), "GoldButton")
+	UiKit.title(again, Vector2(58, 10), tr("ui.play_again"), UiKit.CENTER)

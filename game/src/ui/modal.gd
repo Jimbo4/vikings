@@ -1,41 +1,43 @@
 class_name Modal
 extends Control
-## Window over the battle, which waits while it is open. Subclasses fill `body`.
+## Sheet that slides over the bottom panel; the battle waits while it is open.
+## Subclasses fill `page`, as wide as the game column, with 0 at its top.
 
-const WIDTH := 208.0
-## A window can open while the player is touching the field: ignore that touch.
+## A sheet can open while the player is touching the field: ignore that touch.
 const GUARD_SECONDS := 0.35
 
-var body := Panel.new()
+var body: Panel
+var page := Control.new()
 
 var _battle: Battle
 var _opened_at: float = 0.0
-var _height: float = 0.0
+## How far the sheet goes over the bottom panel.
+var _rise: float = 0.0
 
 
 func setup(battle: Battle) -> void:
 	_battle = battle
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var shade := ColorRect.new()
-	shade.color = Color(Palette.INK, 0.55)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-	add_child(body)
+	body = UiKit.panel(self, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(page)
 	hide()
-	resized.connect(_center)
 
 
-func open(height: float) -> void:
-	_height = height
-	UiKit.clear(body)
-	_center()
+func open(rise: float) -> void:
+	_rise = rise
+	UiKit.clear(page)
+	arrange()
 	if not visible:
 		_opened_at = _battle.real_clock
 	show()
 
 
-func _center() -> void:
-	UiKit.place(body, Rect2(((size - Vector2(WIDTH, _height)) / 2.0).floor(), Vector2(WIDTH, _height)))
+func arrange() -> void:
+	var panel: Rect2 = _battle.layout.panel
+	var top: float = panel.position.y - _rise
+	UiKit.place(body, Rect2(0.0, top, _battle.layout.size.x, _battle.layout.size.y - top))
+	UiKit.place(page, Rect2(panel.position.x, top, BattleLayout.WIDTH, _rise + BattleLayout.PANEL_HEIGHT))
 
 
 ## Wraps the action of a button.
