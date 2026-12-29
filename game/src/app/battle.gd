@@ -41,6 +41,8 @@ var _terrain := TerrainView.new()
 var _planning := PlanningView.new()
 var _actors := ActorsView.new()
 var _shore := ShoreView.new()
+## White veil of the flashes.
+var _veil := ColorRect.new()
 var _interface := Control.new()
 var _band: Panel
 var _back: Panel
@@ -71,6 +73,10 @@ func _init() -> void:
 	_screen.add_child(_viewport)
 	for view: Node2D in [_terrain, _planning, _actors, _shore]:
 		_viewport.add_child(view)
+	_veil.color = Color(Palette.SNOW, 0.0)
+	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_veil)
 	_interface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_interface)
@@ -89,7 +95,7 @@ func start(content: Content, level_id: String, match_seed: int) -> void:
 	selected = null
 	paused = false
 	sounds.stop_all()
-	sounds.enabled = settings.is_on("sound")
+	_apply_settings()
 	_clock = 0.0
 	_pending = 0.0
 	_ended_at = INF
@@ -167,6 +173,9 @@ func _process(delta: float) -> void:
 func advance(delta: float) -> void:
 	real_clock += delta
 	sounds.advance(real_clock)
+	_actors.feel.advance(real_clock)
+	if _actors.feel.is_holding():
+		delta = 0.0
 	if not is_stopped() or simulation.is_over():
 		_clock += delta * speed
 	if not is_stopped():
@@ -176,6 +185,8 @@ func advance(delta: float) -> void:
 			_actors.remember_positions()
 			simulation.step()
 			_handle_events()
+	_viewport.canvas_transform = Transform2D(0.0, _actors.feel.offset())
+	_veil.color.a = _actors.feel.veil()
 	_terrain.advance(real_clock)
 	_planning.placement = placement
 	_planning.selected = selected
@@ -230,6 +241,7 @@ func _show_jumps(event: Dictionary) -> void:
 		_shore.jump(viking, event["pos"])
 		sounds.play_later("viking_leap", i * LEAP_GAP)
 		sounds.play_later("valhalla", ShoreView.JUMP_SECONDS / speed)
+		_actors.feel.shake_later(ImpactFeel.SHAKE_MAX, ShoreView.JUMP_SECONDS / speed)
 		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
 		_shouts.say(viking, is_last, _shore.above_jump(viking, event["pos"]), bounds)
 
@@ -271,8 +283,13 @@ func toggle_speed() -> void:
 
 func toggle_setting(key: String) -> void:
 	settings.toggle(key)
-	sounds.enabled = settings.is_on("sound")
+	_apply_settings()
 	sounds.play("ui_tap")
+
+
+func _apply_settings() -> void:
+	sounds.enabled = settings.is_on("sound")
+	_actors.feel.enabled = settings.is_on("shake")
 
 
 func open_runes() -> void:

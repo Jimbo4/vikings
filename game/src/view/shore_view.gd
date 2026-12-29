@@ -3,6 +3,7 @@ extends Node2D
 ## The ten vikings waiting on the shore and the ones jumping on an enemy.
 
 const JUMP_SECONDS := 0.9
+const BEAM_SECONDS := 0.66
 const JUMP_HEIGHT := 22.0
 const BODY_HEIGHT := 24.0
 const MARGIN := 13.0
@@ -25,7 +26,7 @@ func show_match(new_simulation: Simulation) -> void:
 
 func advance(seconds: float) -> void:
 	_clock = seconds
-	_jumps = _jumps.filter(func(jump: Dictionary) -> bool: return _clock - jump["start"] < JUMP_SECONDS)
+	_jumps = _jumps.filter(func(jump: Dictionary) -> bool: return _clock - jump["start"] < JUMP_SECONDS + BEAM_SECONDS)
 	queue_redraw()
 
 
@@ -61,11 +62,21 @@ func _draw() -> void:
 		_draw_viking(viking, "cheer" if cheering else "idle", place_of(viking))
 	for item: Dictionary in _jumps:
 		var progress: float = (_clock - item["start"]) / JUMP_SECONDS
+		if progress >= 1.0:
+			_draw_beam(layout.to_canvas(item["to"]), _clock - item["start"] - JUMP_SECONDS)
+			continue
 		var ground: Vector2 = place_of(item["id"]).lerp(layout.to_canvas(item["to"]), progress)
 		var shadow: SpriteSheet = SpriteSheet.find("effects/shot_shadow")
 		if shadow != null:
 			shadow.draw(self, shadow.frame_at(shadow.pick(["idle"]), 0.0), ground)
 		_draw_leap(item["id"], progress, ground - Vector2(0.0, sin(progress * PI) * JUMP_HEIGHT))
+
+
+## Valhalla takes whoever has just landed on an enemy.
+func _draw_beam(pos: Vector2, seconds: float) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("effects/valhalla_beam")
+	if sheet != null:
+		sheet.draw(self, sheet.frame_at(sheet.pick(["play"]), seconds), pos)
 
 
 func _draw_viking(viking: String, animation: String, pos: Vector2) -> void:

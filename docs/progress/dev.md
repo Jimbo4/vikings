@@ -15,7 +15,8 @@
 **Poi, nell'ordine di GM:**
 - [x] suoni di ART con interruttore (si vede in pausa, sul bordo destro) e tre note di GM sull'interfaccia
 - [ ] schermata iniziale: logo sul fiordo e un pulsante; icona in `project.godot` e nella versione web. Dopo l'avviso di ART che `ui/logo` e icona sono esportati. Poi rigenerare la versione web e avvisare GM
-- [ ] D3: b) scosse, lampi (massimo 3 al secondo, interruttore `shake`: icone già in `ui/`), numeri, fermi immagine, raggio `effects/valhalla_beam` quando un vichingo arriva sul nemico; c) prestazioni; d) riordino
+- [x] D3 b) scosse, lampi, fermi immagine, numeri, raggio del Valhalla (`src/view/impact_feel.gd`, `damage_numbers.gd`); U-06 misurato in `test_impact_feel.gd`
+- [ ] D3 c) prestazioni; d) riordino (`battle.gd` supera le 400 righe)
 
 **Prossimo passo:** il primo non spuntato.
 

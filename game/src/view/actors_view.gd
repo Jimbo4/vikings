@@ -14,12 +14,16 @@ const FAN_ANGLE := deg_to_rad(22.0)
 const FAN_START := 34.0
 const EAGLE_HEIGHT := 30.0
 const BAR_WIDTH := 18.0
+## Colour multiplier of an enemy that has just been hit.
+const LIT := Color(2.2, 2.2, 2.2)
 ## Towers stand a little below the centre of their cell, so they fill it.
 const TOWER_DROP := Vector2(0.0, 5.0)
 
 var layout: BattleLayout
 var simulation: Simulation
 var effects := EffectQueue.new()
+var numbers := DamageNumbers.new()
+var feel := ImpactFeel.new()
 var clock: float = 0.0
 
 ## Progress between the last two simulation steps.
@@ -32,6 +36,7 @@ var _facing_left: Dictionary[int, bool] = {}
 func show_match(new_simulation: Simulation) -> void:
 	simulation = new_simulation
 	effects.clear()
+	numbers.clear()
 	_previous.clear()
 	_attack_times.clear()
 	_facing_left.clear()
@@ -63,6 +68,9 @@ func show_event(event: Dictionary) -> void:
 			if tower != null and enemy.id == event["target"]:
 				_facing_left[tower.id] = enemy.pos.x < tower.pos.x
 	effects.add_for_event(event, clock, simulation)
+	feel.show_event(event, simulation)
+	if event["type"] == "damage":
+		numbers.add(event, clock)
 
 
 func _tower(id: int) -> Tower:
@@ -110,6 +118,7 @@ func _draw() -> void:
 	effects.draw(self, layout, clock)
 	for enemy: Enemy in s.enemies:
 		_draw_health(enemy)
+	numbers.draw(self, layout, clock)
 
 
 func _draw_zone(zone: Zone) -> void:
@@ -167,7 +176,7 @@ func _draw_enemy(enemy: Enemy) -> void:
 	if enemy.heading.y != 0:
 		animation = "down" if enemy.heading.y > 0 else "up"
 	var seconds: float = 0.0 if enemy.frozen_ticks > 0 else clock
-	sheet.draw(self, sheet.frame_at(sheet.pick([animation]), seconds, enemy.id), pos, enemy.heading.x < 0)
+	sheet.draw(self, sheet.frame_at(sheet.pick([animation]), seconds, enemy.id), pos, enemy.heading.x < 0, 0.0, LIT if feel.is_lit(enemy.id) else Color.WHITE)
 	_draw_statuses(enemy, pos)
 
 

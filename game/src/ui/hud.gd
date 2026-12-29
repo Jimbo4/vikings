@@ -5,7 +5,7 @@ extends Control
 
 const HEIGHT := 19.0
 const HURRY_SECONDS := 5
-const SWITCHES: Array[String] = ["sound"]
+const SWITCHES: Array[String] = ["sound", "shake"]
 const PORTRAIT := Vector2(26.0, 17.0)
 
 var _battle: Battle
