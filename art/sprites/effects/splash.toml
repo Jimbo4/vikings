@@ -1,25 +1,6 @@
-size = [26, 22]
-pivot = [13, 16]
-outline = ""
-[parts.p]
-mirror = "even"
-grid = """
-............6
-..6.........6
-.....6.....f6
-......f....f6
-...f..f6...ff
-.......f6..fe
-..f....ff6.fe
-.......eff.fe
-....6...effee
-.....ff..eeed
-...ffffffeedd
-..ffeeeeffffd
-.ffe...eeeeff
-.fffee.....ee
-...fffffffff.
-......fffffff
-"""
-[animations.idle]
-frames = [[["p", 0, 3]]]
+# Boulder hitting the sea.
+generator = "effects.splash"
+pivot = [17, 34]
+[params]
+radius = 14
+height = 16

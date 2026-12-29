@@ -1,0 +1,68 @@
+# Over a burning enemy; pivot on its waterline.
+size = [30, 22]
+pivot = [15, 18]
+outline = ""
+[parts.f1]
+outline = "r"
+grid = """
+...i...
+..ij...
+..iji.i
+.ijjiii
+.ijyjji
+ijyyyji
+ijyYyji
+.jyYyj.
+"""
+[parts.f2]
+outline = "r"
+grid = """
+....i..
+.i.ii..
+.iiji..
+.ijjii.
+ijyjji.
+ijyyyji
+ijyYyji
+.jyYyj.
+"""
+[parts.f3]
+outline = "r"
+grid = """
+.i.....
+.ii.i..
+.ijii..
+iijjji.
+iijyjji
+ijyyyji
+ijyYyji
+.jyYyj.
+"""
+[parts.s1]
+outline = "r"
+grid = """
+..i..
+.ij.i
+.ijji
+ijyji
+ijYyi
+.jyj.
+"""
+[parts.s2]
+outline = "r"
+grid = """
+...i.
+i.ij.
+ijji.
+ijyji
+iyYji
+.jyj.
+"""
+
+[animations.loop]
+fps = 8
+frames = [
+  [["f1", 3, 10], ["s1", 20, 11], ["f2", 11, 8]],
+  [["f2", 3, 10], ["s2", 20, 11], ["f3", 11, 8]],
+  [["f3", 3, 10], ["s1", 20, 11], ["f1", 11, 8]],
+]

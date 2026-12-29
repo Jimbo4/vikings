@@ -1,0 +1,10 @@
+# Hel raven defeated.
+generator = "effects.burst"
+pivot = [21, 21]
+[params]
+radius = 14
+puff = 5
+seed = 9
+ramps = ["EF6", "UVW", "UVW", "kUV", "kUU"]
+sparks = "FFEE"
+rise = 4

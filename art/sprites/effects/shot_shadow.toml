@@ -1,0 +1,14 @@
+# Flat shadow under lobbed shots, drawn on the ground below them.
+size = [10, 5]
+pivot = [5, 2]
+outline = ""
+[parts.p]
+grid = """
+..~~~~~~..
+~~~~~~~~~~
+~~~~~~~~~~
+~~~~~~~~~~
+..~~~~~~..
+"""
+[animations.idle]
+frames = [[["p", 0, 0]]]

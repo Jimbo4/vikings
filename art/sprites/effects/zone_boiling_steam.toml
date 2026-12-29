@@ -1,0 +1,8 @@
+# Zone boiling_steam (loyly): warm steam with embers.
+generator = "effects.cloud"
+pivot = [15, 15]
+[params]
+ramp = "SZ6"
+puffs = [[7, 14, 3.5], [11, 10, 4.5], [17, 9, 5], [22, 13, 4.5], [18, 17, 4.5], [11, 18, 4], [24, 20, 2.5]]
+sparks = "Yjir"
+fps = 8

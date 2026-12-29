@@ -1,0 +1,10 @@
+# Arrow or shard landing.
+generator = "effects.burst"
+pivot = [11, 11]
+[params]
+radius = 6
+puff = 3
+puffs = 5
+ramps = ["YY6", "jyY", "ijy", "rij"]
+sparks = "Yyj"
+fps = 18

@@ -1,0 +1,10 @@
+# Building or selling a tower.
+generator = "effects.burst"
+pivot = [20, 20]
+[params]
+radius = 13
+puff = 5
+puffs = 8
+seed = 2
+ramps = ["q56", "456", "355", "344", "234"]
+rise = 3

@@ -1,0 +1,9 @@
+# Kenaz or ember impact.
+generator = "effects.burst"
+pivot = [21, 21]
+[params]
+radius = 13
+puff = 6
+seed = 4
+ramps = ["YY6", "jyY", "ijy", "rij", "xri", "kxr"]
+sparks = "Yyjir"

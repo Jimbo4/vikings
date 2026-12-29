@@ -1,0 +1,31 @@
+# Over a frozen enemy: ice crystals gripping the hull, the figure stays visible.
+size = [36, 26]
+pivot = [18, 22]
+outline = ""
+[parts.ice]
+outline = "a"
+grid = """
+...6.........................6..
+...66.......................66..
+..66f...................6...6fe.
+..6ff.....6............66..66fe.
+.66ffe....66....6......6f..6ffe.
+.6fffe...66f...66.....66fe.6ffe.
+.6fffe...6ffe..6fe....6ffe66ffee
+66ffffe.66ffe.66fe.6.66ffe6ffffe
+6ffffee.6fffe.6ffe6666fffe6ffffe
+6fffffe66ffffe6fffe6ff6ffffffffe
+6ffffffffffffffffffffffffffffffe
+.6ffff66ffffffff66ffffffff66fee.
+..eeffffffffffffffffffffffffee..
+....eeeeeeffffffffeeeeeeeeee....
+"""
+[parts.glint]
+grid = """
+.6.
+666
+.6.
+"""
+[animations.loop]
+fps = 3
+frames = [[["ice", 2, 9]], [["ice", 2, 9], ["glint", 8, 15]], [["ice", 2, 9], ["glint", 25, 13]]]

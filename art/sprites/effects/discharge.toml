@@ -1,0 +1,5 @@
+# Lightning spreading over water cells (reaction conduct).
+generator = "effects.discharge"
+pivot = [33, 33]
+[params]
+radius = 30

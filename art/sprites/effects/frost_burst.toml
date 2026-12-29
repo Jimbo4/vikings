@@ -1,0 +1,9 @@
+# Isa impact.
+generator = "effects.burst"
+pivot = [19, 19]
+[params]
+radius = 12
+puff = 5
+seed = 7
+ramps = ["ff6", "ef6", "def", "bde", "bdd"]
+sparks = "6fe"

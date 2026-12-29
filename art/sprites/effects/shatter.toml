@@ -1,0 +1,10 @@
+# Frozen enemy breaking into pieces.
+generator = "effects.burst"
+pivot = [28, 28]
+[params]
+radius = 20
+puff = 6
+puffs = 9
+seed = 11
+ramps = ["f66", "ef6", "ef6", "def", "bde", "bcd"]
+sparks = "66ffe"

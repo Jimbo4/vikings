@@ -1,0 +1,13 @@
+# Hailstone thrown by Hagalaz. Same frame as every shot, so rune layers fit it too.
+size = [32, 17]
+pivot = [22, 8]
+[parts.p]
+grid = """
+.55...
+4666f.
+.4565f
+4566f.
+.44...
+"""
+[animations.idle]
+frames = [[["p", 19, 6]]]

@@ -7,7 +7,7 @@
 - [x] b) torri: gradi 1-3, attesa e attacco
 - [x] c) nemici: `down`, `side`, `up`
 - [x] d) vichinghi
-- [ ] f) colpi ed effetti: zone, stati, impatti, reazioni
+- [x] f) colpi ed effetti: zone, stati, impatti, reazioni
 - [ ] schermate finte 216x468 e 216x384 sulla mappa vera `fjord_01`
 - [ ] g) interfaccia, font con minuscole e accenti, logo
 - [x] e) rune e bindrune (approvate da QA)

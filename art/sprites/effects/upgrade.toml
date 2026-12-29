@@ -1,0 +1,6 @@
+# Tower upgraded or rune engraved.
+generator = "effects.stars"
+pivot = [15, 34]
+[params]
+width = 30
+height = 40

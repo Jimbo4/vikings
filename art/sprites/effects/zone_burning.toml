@@ -1,0 +1,61 @@
+# Zone burning: sea on fire, one per cell.
+size = [28, 28]
+pivot = [14, 16]
+outline = ""
+[parts.f1]
+outline = "r"
+grid = """
+...i...
+..ij...
+..iji.i
+.ijjiii
+.ijyjji
+ijyyyji
+ijyYyji
+.jyYyj.
+"""
+[parts.f2]
+outline = "r"
+grid = """
+....i..
+.i.ii..
+.iiji..
+.ijjii.
+ijyjji.
+ijyyyji
+ijyYyji
+.jyYyj.
+"""
+[parts.f3]
+outline = "r"
+grid = """
+.i.....
+.ii.i..
+.ijii..
+iijjji.
+iijyjji
+ijyyyji
+ijyYyji
+.jyYyj.
+"""
+[parts.glow]
+grid = """
+.....iiii...iiiiiii.....
+..iiijjjjiiijjjjjjjii...
+.ijjjyyyjjjjjyyyyjjjjii.
+ijjyyyYyyyyyyyYYyyyyjjji
+ijyyYYyyyjjyyyyyyYYyyjji
+.ijjyyyyjjjjjyyyyyyjjji.
+ijjyyYYyyyjjyyyYYyyyjji.
+.ijjyyyyjjjjjjyyyjjjjii.
+..iijjjjjiiijjjjjjiii...
+....iiiii...iiiii.......
+"""
+[animations.loop]
+fps = 8
+frames = [
+  [["glow", 2, 14], ["f1", 4, 6], ["f2", 17, 6], ["f2", 10, 11]],
+  [["glow", 2, 14], ["f2", 4, 6], ["f3", 17, 6], ["f3", 10, 11]],
+  [["glow", 2, 14], ["f3", 4, 6], ["f1", 17, 6], ["f1", 10, 11]],
+  [["glow", 2, 14], ["f2", 4, 6], ["f3", 17, 6], ["f2", 10, 11]],
+]

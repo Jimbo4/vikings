@@ -1,0 +1,5 @@
+# Lightning jumping between enemies. Repeat along the line and turn it.
+generator = "effects.arc"
+pivot = [0, 6]
+[params]
+length = 24

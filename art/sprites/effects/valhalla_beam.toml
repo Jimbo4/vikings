@@ -1,0 +1,6 @@
+# A viking leaves for Valhalla. Pivot at the feet.
+generator = "effects.beam"
+pivot = [13, 70]
+[params]
+width = 26
+height = 72
