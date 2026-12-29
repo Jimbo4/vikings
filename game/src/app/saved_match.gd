@@ -34,7 +34,9 @@ static func restore(content: Content, data: Dictionary) -> Simulation:
 static func _is_sound(content: Content, data: Dictionary) -> bool:
 	if not data.get("level") is String or not content.levels.has(data["level"]):
 		return false
-	if not Difficulty.ALL.has(data.get("difficulty")) or not data.get("hash") is String or not data.get("moves") is Array:
+	if not data.get("difficulty") is String or not Difficulty.ALL.has(data["difficulty"]):
+		return false
+	if not data.get("hash") is String or not data.get("moves") is Array:
 		return false
 	if not _is_whole(data.get("seed"), 1 << 53) or not _is_whole(data.get("tick"), MAX_TICKS) or data["moves"].size() > MAX_MOVES:
 		return false

@@ -117,7 +117,7 @@ Ogni evento ha `type` e `tick`.
 | `enemy_leaked` | `enemy`, `enemy_type`, `pos`, `vikings` (id partiti), `left` |
 | `shot_fired` | `tower`, `projectiles` (più di uno con Berkano), `target` |
 | `impact` | `projectile`, `kind`, `generation`, `pos`, `hits`, `stopped` (l'armatura di tutti i colpiti toglie almeno metà del danno) |
-| `damage` | `enemy`, `amount`, `source`, `tower_type`, `runes`, `generation`, `pos` |
+| `damage` | `enemy`, `amount`, `source`, `tower_type`, `runes`, `generation`, `pos`, `stopped` (l'armatura toglie almeno metà del colpo) |
 | `lightning` | `from`, `to`, `enemy`, `generation` |
 | `status_applied` | `enemy`, `status` |
 | `reaction` | `reaction`, `pos` |

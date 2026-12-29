@@ -42,7 +42,7 @@ func show_event(event: Dictionary, simulation: Simulation) -> void:
 	var content: Content = simulation.state.content
 	match event["type"]:
 		"damage":
-			if event["generation"] > 0:
+			if event["generation"] > 0 and not event["stopped"]:
 				_light_up(event["enemy"])
 		"impact":
 			if event["hits"] > 0 and content.towers.has(event["kind"]) and content.towers[event["kind"]]["attack"]["heavy"]:

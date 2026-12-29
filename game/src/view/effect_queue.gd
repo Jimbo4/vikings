@@ -15,16 +15,17 @@ func clear() -> void:
 	_items.clear()
 
 
-func add(sprite: String, pos: Vector2, clock: float, tint: Color = Color.WHITE) -> void:
-	if _items.size() < LIMIT and SpriteSheet.find("effects/" + sprite) != null:
-		_items.append({"sheet": SpriteSheet.find("effects/" + sprite), "pos": pos, "start": clock, "tint": tint})
+func add(sprite: String, pos: Vector2, clock: float, is_grey: bool = false) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find_grey("effects/" + sprite) if is_grey else SpriteSheet.find("effects/" + sprite)
+	if _items.size() < LIMIT and sheet != null:
+		_items.append({"sheet": sheet, "pos": pos, "start": clock, "tint": SPARK if is_grey else Color.WHITE})
 
 
 func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> void:
 	match event["type"]:
 		"impact":
 			if event["stopped"]:
-				add("hit", event["pos"], clock, SPARK)
+				add("hit", event["pos"], clock, true)
 			match event["kind"]:
 				"catapult":
 					add("splash", event["pos"], clock)

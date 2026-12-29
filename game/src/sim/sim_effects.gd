@@ -15,7 +15,7 @@ static func step(s: SimState) -> void:
 
 ## Damage over time has no `chain`, so it cannot cause further effects.
 static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String, profile: ShotProfile,
-		chain: HitChain = null, generation: int = 0, was_frozen: bool = false) -> void:
+		chain: HitChain = null, generation: int = 0, was_frozen: bool = false, stopped: bool = false) -> void:
 	if not enemy.alive or amount <= 0.0:
 		return
 	if enemy.serpent != null:
@@ -26,7 +26,7 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 	if s.record_events:
 		s.emit("damage", {
 			"enemy": enemy.id, "amount": dealt, "source": source, "tower_type": profile.tower,
-			"runes": profile.runes.keys(), "generation": generation, "pos": enemy.pos,
+			"runes": profile.runes.keys(), "generation": generation, "pos": enemy.pos, "stopped": stopped,
 		})
 	if enemy.hp > 0.0:
 		return
@@ -77,7 +77,8 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 	if s.hits_this_tick > s.content.rules["max_hits_per_tick"]:
 		s.stats.dropped_hits += 1
 		return
-	deal_damage(s, enemy, after_armor(s, enemy, amount, chain), source, profile, chain, generation)
+	deal_damage(s, enemy, after_armor(s, enemy, amount, chain), source, profile, chain, generation, false,
+			s.record_events and is_stopped(s, [enemy], amount, chain))
 	if profile.bleed_ratio > 0.0 and generation == 1:
 		wound(s, enemy, profile, amount)
 	if profile.heavy and generation == 1:

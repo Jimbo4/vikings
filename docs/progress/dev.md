@@ -24,7 +24,7 @@
 - [x] 4d) D-035: `tower_type_max` 3, `shield_ship.armor` 12, scintilla e suono per i colpi fermati dall'armatura
 - [x] 5) serie completa, un avvio vero, una prova nel browser; avvisati GM (t6) e QA (t7)
 
-**Prossimo passo:** aspettare l'esito di GM e QA sul gruppo A. La pubblicazione la lancia GM.
+**Prossimo passo:** gruppo A approvato da GM, corretti i due difetti lievi di QA; aspettare il prossimo compito. La pubblicazione la lancia GM.
 
 **Da sapere:**
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.

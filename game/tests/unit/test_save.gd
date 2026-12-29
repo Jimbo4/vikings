@@ -106,7 +106,7 @@ func test_match_goes_on_as_it_was() -> void:
 func test_wrong_matches_are_forgotten() -> void:
 	var good: Dictionary = JSON.parse_string(JSON.stringify(SavedMatch.pack(_match_in_progress())))
 	for change: Array in [
-		["level", "atlantis"], ["difficulty", "epic"], ["seed", -1], ["seed", 1.5], ["tick", 1.0e12], ["moves", {}], ["moves", [3]],
+		["level", "atlantis"], ["difficulty", "epic"], ["difficulty", 3], ["seed", -1], ["seed", 1.5], ["tick", 1.0e12], ["moves", {}], ["moves", [3]],
 		["moves", [{"tick": 5, "command": {}}, {"tick": 2, "command": {}}]], ["moves", [{"tick": 0, "command": {"type": "win"}}]], ["hash", "0"], ["hash", null],
 	]:
 		var bad: Dictionary = good.duplicate(true)

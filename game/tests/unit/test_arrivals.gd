@@ -102,9 +102,30 @@ func test_armour_stops_light_hits() -> void:
 		var lab: Simulation = Laboratory.create(content_with(), 1)
 		Laboratory.add_tower(lab, case[0], Vector2i(4, 6), [], 1)
 		Laboratory.add_enemy(lab, case[1], Vector2(4.5, 5.0), {"speed": 0.0, "hp": 1000.0})
-		lab.step(100)
-		var hits: Array = lab.take_events().filter(func(event: Dictionary) -> bool: return event["type"] == "impact" and event["hits"] > 0)
+		var feel := ImpactFeel.new()
+		var was_lit := false
+		var events: Array = []
+		for i: int in 100:
+			feel.advance(i / 20.0)
+			lab.step()
+			for event: Dictionary in lab.take_events():
+				feel.show_event(event, lab)
+				was_lit = was_lit or event["type"] == "damage" and feel.is_lit(event["enemy"])
+				events.append(event)
+		equal(was_lit, not case[2], "%s lights up %s" % [case[0], case[1]])
+		var hits: Array = events.filter(func(event: Dictionary) -> bool: return event["type"] == "impact" and event["hits"] > 0)
 		check(not hits.is_empty() and hits.all(func(event: Dictionary) -> bool: return event["stopped"] == case[2]), "%s on %s" % [case[0], case[1]])
+
+
+func test_spark_has_no_colour() -> void:
+	var image: Image = SpriteSheet.find_grey("effects/hit").texture.get_image()
+	var seen: int = 0
+	for y: int in image.get_height():
+		for x: int in image.get_width():
+			var color: Color = image.get_pixel(x, y)
+			seen += 1 if color.a > 0.0 else 0
+			check(color.a == 0.0 or color.s < 0.02, "grey at %d, %d" % [x, y])
+	check(seen > 20, "%d pixels to see" % seen)
 
 
 func _close() -> void:

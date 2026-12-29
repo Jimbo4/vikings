@@ -6,6 +6,7 @@ extends RefCounted
 const FOLDER := "res://assets"
 
 static var _cache: Dictionary[String, SpriteSheet] = {}
+static var _grey_cache: Dictionary[String, SpriteSheet] = {}
 static var _atlas: SpriteAtlas
 
 var texture: Texture2D
@@ -23,6 +24,14 @@ static func find(path: String) -> SpriteSheet:
 	if not _cache.has(path):
 		_cache[path] = _load(path)
 	return _cache[path]
+
+
+## The same sheet without colours. A tint alone would turn yellow into brown.
+static func find_grey(path: String) -> SpriteSheet:
+	if not _grey_cache.has(path):
+		var sheet: SpriteSheet = find(path)
+		_grey_cache[path] = sheet._to_grey() if sheet != null else null
+	return _grey_cache[path]
 
 
 ## The description of a sheet, empty when it is missing or wrong.
@@ -52,6 +61,23 @@ static func _load(path: String) -> SpriteSheet:
 	if sheet._regions.is_empty():
 		push_error("%s.png cannot be read" % path)
 		return null
+	return sheet
+
+
+func _to_grey() -> SpriteSheet:
+	var frame := Vector2i(frame_size)
+	var image := Image.create_empty(frame.x * _regions.size(), frame.y, false, Image.FORMAT_RGBA8)
+	var sheet := SpriteSheet.new()
+	for i: int in _regions.size():
+		var part: Image = _atlas.image.get_region(Rect2i(_regions[i]))
+		part.convert(Image.FORMAT_RGBA8)
+		image.blit_rect(part, Rect2i(Vector2i.ZERO, frame), Vector2i(frame.x * i, 0))
+		sheet._regions.append(Rect2(Vector2(frame.x * i, 0.0), frame_size))
+	image.adjust_bcs(1.0, 1.0, 0.0)
+	sheet.texture = ImageTexture.create_from_image(image)
+	sheet.frame_size = frame_size
+	sheet.pivot = pivot
+	sheet.animations = animations
 	return sheet
 
 
