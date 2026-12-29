@@ -9,9 +9,9 @@
 - [x] 4. `effects/status_bleeding`, `enemies/hel_drake`, `enemies/sea_serpent_head`, `_body`, `_tail`
 - [x] 5. `runes_small` (approvate da QA) e verifica di GM su 3072c7c: Picco a montagna, ventaglio simmetrico, cerchio sotto la barra
 - [x] 6. logo: `ui/logo`, scena `title`
-- [ ] 7. riordino finale: README, STYLE, CREDITS
+- [x] 7. riordino finale: README, STYLE, CREDITS
 
-**Prossimo passo:** il primo punto non spuntato. Esportare con `uv run pix build <categoria>`; `fonts` è una categoria.
+**Prossimo passo:** A3 finita. Aspettare il prossimo compito da GM. Esportare con `uv run pix build <categoria>`; `fonts` è una categoria.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa viene da `game/data/levels/fjord_01.json`.

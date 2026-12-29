@@ -8,10 +8,11 @@ uv run pix check                      # controlla tutti gli sprite
 uv run pix preview lookout skiff      # fotogrammi ingranditi
 uv run pix scene battle               # schermata finta, 5x
 uv run pix scene battle --scale 8 --crop 0 285 216 455
-uv run pix scene shots                # come si sommano i colpi
+uv run pix scene shots                # come si sommano i colpi; `beasts` drago e serpente, `title` logo
 uv run pix compare battle             # la scena com'era (--rev) accanto a com'è
 uv run pix symbols                    # simboli dritti, specchiati e ruotati (D-006)
-uv run pix build                      # controlla ed esporta in game/assets
+uv run pix build                      # controlla ed esporta in game/assets, font compresi
+uv run pix build ui fonts             # solo alcune categorie
 uv run pix build --verify             # fallisce se game/assets non corrisponde ai sorgenti
 uv run python -m unittest discover tests
 ```
@@ -24,8 +25,10 @@ Le anteprime finiscono in `art/build/`, fuori da git. `--grey` mostra la scala d
 |---|---|
 | `palette.toml` | Tutti i colori, ognuno con una lettera |
 | `sprites/<categoria>/<id>.toml` | Un file per sprite; il nome è l'ID usato dal gioco |
-| `scenes/*.toml` | Schermate finte composte con gli sprite veri |
-| `fonts/saga.txt` | Font disegnato a griglia (per ora solo i segni usati nella schermata) |
+| `scenes/*.toml` | Schermate finte composte con gli sprite veri. `extends` unisce le parti condivise (`_*.toml`), `level` prende la mappa dal gioco |
+| `fonts/*.txt` | Caratteri disegnati a griglia: `saga` (titoli e numeri), `skald` (frasi). `~ à a grave` compone una lettera accentata |
+| `sizes.toml` | Classi di grandezza |
+| `export.toml` | `hold`: simboli da non esportare finché QA non li controlla |
 | `pix/` | Lo strumento; `pix/gen/` contiene terreno, rune e altri pezzi generati |
 
 ## Scrivere uno sprite
@@ -43,7 +46,7 @@ qpo
 """
 [parts.body_blue]
 like = "body"                     # stessa parte, altri colori
-swap = { q = "N", p = "M" }
+swap = { q = "L", p = "M" }
 
 [animations.idle]
 fps = 4
