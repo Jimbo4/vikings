@@ -173,3 +173,15 @@ Per qualsiasi versione: mai la V bianca senza ali, mai strisce arancioni e nere,
 - La costruisce un workflow di GitHub Actions dal codice di `main`: nessun file generato entra nel repository, nessun `--force`.
 - Azioni esterne bloccate all'hash del commit, permessi minimi, Godot e template verificati con la loro impronta.
 - Numero di versione visibile nella schermata iniziale, così chi scrive un parere dice quale ha provato. Pagina con `noindex`. Nessuna raccolta di dati, nessuna pubblicità.
+
+## D-029: valori più morbidi per la prova degli amici
+Misura di GM, bot di esempio, 40 partite per caso, su 07d68fe. Il bot conosce la rotta, una persona no: per gli amici il livello dev'essere più clemente.
+
+| | Vittorie | Sconfitte all'ondata 4 |
+|---|---|---|
+| Prima | 16 | 16 |
+| Ora | 22 | 2 |
+
+- Oro iniziale 15 invece di 12; Ammiraglia 200 di vita e armatura 1; vita dei nemici x1,0 all'ondata 4 e x2,2, x2,4, x2,6 alle ultime tre. Modifica ai dati fatta da GM per risparmiare token, da ricontrollare nel giro unico di QA.
+- **Pulsanti da 31 px:** accettati in M1 anche se sono 41 pt sui telefoni larghi 360 pt. Da portare a 44 pt in M2 (U-02).
+- **Confermate le scelte di DEV** del terzo giro, compresa la runa su una torre ancora bloccata.

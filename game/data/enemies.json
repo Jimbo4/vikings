@@ -29,7 +29,7 @@
     "gold": 5, "vikings": 3, "freeze_threshold": 6, "kin": "skiff"
   },
   "flagship": {
-    "layer": "floating", "size": 1, "radius": 0.7, "hp": 300, "armor": 2, "speed": 0.5,
+    "layer": "floating", "size": 1, "radius": 0.7, "hp": 200, "armor": 1, "speed": 0.5,
     "gold": 5, "vikings": 3, "freeze_threshold": 8, "kin": "shield_ship"
   },
   "raven_chief": {

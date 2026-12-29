@@ -1,5 +1,5 @@
 {
-  "gold": 12,
+  "gold": 15,
   "towers": ["lookout"],
   "map": [
     "XXXX.E.XXXX",
@@ -46,7 +46,7 @@
     },
     {
       "bonus": 3,
-      "hp_factor": 1.25,
+      "hp_factor": 1.0,
       "groups": [
         { "enemy": "skiff", "count": 3, "interval": 2.0 },
         { "enemy": "shield_ship", "count": 1, "interval": 1, "delay": 3 }
@@ -82,7 +82,7 @@
     },
     {
       "bonus": 4,
-      "hp_factor": 2.6,
+      "hp_factor": 2.2,
       "groups": [
         { "enemy": "shield_ship", "count": 3, "interval": 3.5 },
         { "enemy": "hel_raven", "count": 5, "interval": 0.9, "delay": 6 }
@@ -91,7 +91,7 @@
     },
     {
       "bonus": 5,
-      "hp_factor": 3.0,
+      "hp_factor": 2.4,
       "groups": [
         { "enemy": "sea_serpent", "count": 1, "interval": 1 },
         { "enemy": "shield_ship", "count": 3, "interval": 3.0, "delay": 4 },
@@ -101,7 +101,7 @@
     },
     {
       "bonus": 0,
-      "hp_factor": 3.5,
+      "hp_factor": 2.6,
       "groups": [
         { "enemy": "shield_ship", "count": 4, "interval": 3.0 },
         { "enemy": "skiff", "count": 4, "interval": 1.4, "delay": 3 },
