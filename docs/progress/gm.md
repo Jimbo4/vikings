@@ -2,11 +2,9 @@
 
 **Fatto:** ruoli, vision, requisiti, piano M1; revisione di QA (D-011); nome (D-007); struttura a 3 livelli, 3 difficoltà, rubini e Yggdrasil (D-015); M1-D1 verificata (45 test verdi).
 
-**In corso:** terzo giro di M1 (D-026), interrotto per esaurimento dei token. Fatto e pubblicato: passo 1 (oro intero, zattere a una moneta per quadretto, 10 ondate) e passo 5 (workflow di GitHub Pages, scritto da GM). Mancano i passi 2, 3 e 4 di `docs/m1.md`.
+**In corso:** terzo giro di M1 (D-026). Fatti: passo 1 e passo 5 (online: c2bd66f), passo 2 di DEV (cad5579, non ancora provato da GM), tutta la parte di ART (215e502, Guardiani approvati). Mancano i passi 3 e 4 di DEV. Il ramo `wip/round-3` e' superato da questi commit.
 
-**Il lavoro a meta' e' al sicuro nel ramo `wip/round-3`** (30ef4a8): mappa 11x15 e annullamento (DEV, non si avvia ancora), bozze dei Guardiani (ART). Gli stessi file sono ancora modificati nella cartella di lavoro condivisa: si riparte da li'.
-
-**Prossimo passo:** quando l'utente fa ripartire il team, DEV finisce il passo 2, poi 3 e 4 in un'unica consegna. Per pubblicare: `gh workflow run pages.yml`, solo dopo una prova dall'avvio vero (D-028).
+**Prossimo passo:** alla consegna unica di DEV, una prova dall'avvio vero, poi `gh workflow run pages.yml` (D-028), controllo del sito e avviso all'utente. Infine un solo giro di QA.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
