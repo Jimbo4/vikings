@@ -1,0 +1,6 @@
+# The call of the war horn, seen from above: a wave of sound that opens on every side.
+# White: the game tints it with the runes of the tower. Frames grow by 9 px; the last to show depends on the range.
+generator = "effects.sound_wave"
+pivot = [80, 80]
+[lint]
+outline = "sound has no ink edge"

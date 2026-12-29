@@ -13,7 +13,7 @@
 **Fatto anche:** M2, gruppo A (approvato da GM): carta nautica, fine livello, rubini, lastre `tiles/floe`, sciamano, nave incendiaria e i loro suoni. Scene: `levels`, `end_win`, `end_loss`, `ice`.
 
 **In corso:** M2, gruppo B, compiti ART di `docs/m2.md`.
-1. [ ] Torri `sacred_oak` e `war_horn` in 3 gradi, colpi `leaf` e onda `effects/horn_wave`, suoni.
+1. [x] Torri `sacred_oak` e `war_horn` in 3 gradi, colpi `leaf` e onda `effects/horn_wave`, suoni. Scena: `new_towers`.
 2. [ ] Schermate finte `yggdrasil` e `hand`, con bozze in `hold`; mandarle a GM e aspettare il via per quegli elementi.
 3. [ ] Runa Laguz in tre misure, `layer_laguz`, bindrune Marea di Thor (Thurisaz + Laguz): in `hold` finché QA non approva i simboli.
 4. [x] Tappa del Mare di ghiaccio a colori: `stops/fjord_02` è già esportata.

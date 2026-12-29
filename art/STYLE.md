@@ -80,6 +80,8 @@ Ordine dal fondo: `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arro
 
 **Fotogramma iniziale:** ogni colpo parte da un fotogramma scelto dal proprio identificativo, non dal tempo. Così due colpi vicini non mostrano mai scariche parallele uguali (D-006).
 
+**Corno di guerra:** non lancia colpi. `effects/horn_wave` (160x160, scena `new_towers`) è bianca e si apre di 9 px a fotogramma, da 16 a 70 px di raggio: il gioco si ferma al fotogramma della portata e la tinge con la prima runa (Kenaz `i`, Isa `e`, Thurisaz `y`, Hagalaz `3`, Laguz `M`). Mai ingrandirla.
+
 ## Rune e bindrune (D-006)
 
 - Una runa è un segno su pietra quadrata. Non si ruota, non si specchia e non si sovrappone mai a un'altra.

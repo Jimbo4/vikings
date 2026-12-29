@@ -1,0 +1,60 @@
+# The two towers of the second level at work, in every grade, with leaves carrying each rune.
+size = [270, 300]
+origin = [3, 0]
+fjord = ["...........", "...........", "..R..R..R..", "...........", "...........", "...........", "...R...R...", "...........", "...........", "...........", "...........", "..........."]
+[[object]]
+sprite = "sacred_oak"
+animation = "idle_1"
+cell = [2, 2]
+offset = [0, 5]
+[[object]]
+sprite = "sacred_oak"
+animation = "attack_2"
+frame = 1
+cell = [5, 2]
+offset = [0, 5]
+[[object]]
+sprite = "sacred_oak"
+animation = "idle_3"
+cell = [8, 2]
+offset = [0, 5]
+[[object]]
+sprite = "war_horn"
+animation = "attack_1"
+frame = 1
+cell = [3, 6]
+offset = [0, 5]
+[[object]]
+sprite = "war_horn"
+animation = "idle_3"
+cell = [7, 6]
+offset = [0, 5]
+[[object]]
+sprite = "skiff"
+animation = "down"
+cell = [1, 8]
+[[effect]]
+sprite = "horn_wave"
+frame = 5
+cell = [3, 6]
+[[effect]]
+shot = "leaf"
+angle = -20
+at = [170, 40]
+[[effect]]
+shot = "leaf"
+runes = ["kenaz"]
+angle = 15
+at = [175, 70]
+seed = 1
+[[effect]]
+shot = "leaf"
+runes = ["isa", "thurisaz"]
+angle = 0
+at = [60, 105]
+[[effect]]
+shot = "leaf"
+runes = ["berkano", "hagalaz"]
+angle = -10
+reach = 14
+at = [200, 105]

@@ -321,3 +321,63 @@ at = 0.08
 step = 0.11
 volume = 0.25
 decay = 0.07
+
+[fire_sacred_oak]
+about = "The crown shakes: a short rustle"
+kind = "often"
+variants = 3
+jitter = 2
+[[fire_sacred_oak.layer]]
+wave = "noise"
+low = [1600, 3200]
+high = 700
+attack = 0.03
+decay = 0.1
+[[fire_sacred_oak.layer]]
+wave = "noise"
+low = [2800, 1500]
+high = 700
+at = 0.07
+attack = 0.02
+decay = 0.08
+volume = 0.6
+
+[hit_sacred_oak]
+about = "A leaf slaps: small and dry"
+kind = "often"
+variants = 3
+jitter = 3
+[[hit_sacred_oak.layer]]
+wave = "noise"
+low = [2600, 1200]
+high = 500
+decay = 0.04
+[[hit_sacred_oak.layer]]
+wave = "sine"
+freq = [760, 520]
+decay = 0.05
+volume = 0.6
+
+[fire_war_horn]
+about = "The great horn: one long, proud note that starts a little flat"
+kind = "act"
+level = -21
+variants = 2
+jitter = 1
+[[fire_war_horn.layer]]
+wave = "triangle"
+freq = [349, 392]
+fm = [1.0, 1.4]
+vibrato = [6, 0.02]
+low = 2400
+attack = 0.05
+hold = 0.2
+decay = 0.25
+[[fire_war_horn.layer]]
+wave = "square"
+freq = [349, 392]
+low = 1800
+attack = 0.07
+hold = 0.18
+decay = 0.2
+volume = 0.35

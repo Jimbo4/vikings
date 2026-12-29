@@ -249,3 +249,19 @@ def confetti(size: list[int], colours: str, pieces: int = 22, steps: int = 11, f
                     c.set(round(x) + dx - 1, round(y) + dy - 1, colours[i % len(colours)])
         frames.append(c)
     return _strip(frames, fps)
+
+
+def sound_wave(size: int = 160, first: int = 16, growth: int = 9, steps: int = 7, arcs: int = 5, fps: int = 14):
+    """A ring of sound opening from the middle: broad arcs with gaps, and a thinner echo inside."""
+    frames, middle = [], size / 2
+    for step in range(steps):
+        r = first + growth * step
+        c = Canvas(size, size)
+        for y in range(size):
+            for x in range(size):
+                dx, dy = x + .5 - middle, y + .5 - middle
+                d, part = math.hypot(dx, dy), (math.atan2(dy, dx) / math.tau * arcs + .15) % 1
+                if r - 4 < d <= r and part < .8 or step > 1 and r - 12 < d <= r - 9 and .2 < part < .6:
+                    c.set(x, y, "6")
+        frames.append(c.cleaned())
+    return _strip(frames, fps, loop=False)

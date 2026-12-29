@@ -1,0 +1,24 @@
+# Points right. A light leaf of the sacred oak: it flutters while it chases. Same frame as every shot.
+size = [32, 17]
+pivot = [22, 8]
+[parts.a]
+grid = """
+.CCCCC...
+CCCCCCCoo
+CCCCCCCoo
+BBBBBBB..
+.BBBBB...
+"""
+[parts.b]
+grid = """
+..CCCC...
+CCCCCCCoo
+BBBBBBBoo
+..BBBB...
+"""
+[animations.idle]
+fps = 8
+frames = [
+  [["a", 16, 6]],
+  [["b", 16, 6]],
+]
