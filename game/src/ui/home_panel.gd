@@ -59,13 +59,7 @@ func setup(battle: Battle) -> void:
 	_bonus.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wave.add_child(_bonus)
 	_bonus_text = UiKit.title(_bonus, Vector2(38, 13))
-	_bonus_coin = Icon.create(_bonus, Vector2(66, 17), "coin")
-	# Dark like the text, with the slot of a coin.
-	var slot := ColorRect.new()
-	slot.color = Palette.GOLD
-	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_bonus_coin.add_child(slot)
-	UiKit.place(slot, Rect2(-1, -2, 2, 4))
+	_bonus_coin = UiKit.coin_on_gold(_bonus, Vector2(66, 17))
 	_hand = UiKit.button(self, Rect2(WAVE.position, Vector2.ONE * UiKit.TOUCH), battle.open_runes, "SoftButton")
 	UiKit.lower_top(_hand, 2.0)
 	_hand_icon = Icon.create(_hand, Vector2(15, 16), "")

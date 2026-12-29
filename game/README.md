@@ -21,15 +21,15 @@ game/tools/web.sh --help                  # versione web, servita solo sulla ret
 | Cartella | Contenuto |
 |---|---|
 | `data/` | Contenuti e regole in JSON. Un file in `data/levels/` è un livello |
-| `locale/strings.csv` | Testi in inglese e italiano. Chiavi: `tower.<id>.name`, `rune.<id>.desc`, `viking.<id>.farewell`, `error.<codice>`... |
+| `locale/` | Testi in inglese e italiano. `strings.csv`: `tower.<id>.name`, `rune.<id>.desc`, `error.<codice>`... `vikings.csv`: battute, `viking.<id>.tap.NN` e `viking.<id>.farewell.NN`, quante se ne vogliono |
 | `src/content/` | Lettura e controllo dei dati. Errori del tipo `towers.lookout.cost: expected a value from 1 to 1000000, got -5` |
 | `src/sim/` | Simulazione, senza nodi né grafica |
 | `src/view/` | Disegno del campo, letto dallo stato della simulazione. Dimensioni e pivot degli sprite vengono dai loro JSON |
 | `src/ui/` | Barra in alto, pannelli in basso, fogli che salgono dal basso (`modal.gd`), secondo `art/STYLE.md`. `ui_kit.gd` ha tema, caratteri e piani |
 | `src/audio/` | Suoni. `event_sounds.gd` ricava il nome dai campi dell'evento, `sound_player.gd` rispetta i limiti di `assets/audio/sounds.json`. Un nome assente è silenzio voluto |
-| `src/app/` | `battle.gd` fa scorrere il tempo e traduce i tocchi in mosse; `placement.gd` è ciò che si sta posando; `settings.gd` sono le scelte del giocatore, in `user://settings.json` |
-| `tools/` | Partite automatiche, bot di esempio, giocatore a tocchi (`screen_player.gd`), schermate, versione web |
-| `tests/unit/` | Test di DEV |
+| `src/app/` | `battle.gd` fa scorrere il tempo e esegue le mosse; `field_touches.gd` segue tocchi e trascinamenti; `placement.gd` è ciò che si sta trascinando; `settings.gd` sono le scelte del giocatore, in `user://settings.json` |
+| `tools/` | Partite automatiche, bot di esempio, giocatore a tocchi (`screen_player.gd`), schermate, misura delle prestazioni (`bench.gd`), versione web |
+| `tests/unit/` | Test di DEV. Usano il livello fisso `TEST_LEVEL` di `test_case.gd`: cambiare i valori dei livelli veri non li rompe |
 | `tests/qa/` | Bot e test di QA: i file `test_*.gd` vengono eseguiti da `run.sh` |
 
 ## Partite automatiche
@@ -40,7 +40,7 @@ godot --headless --path game --script res://tools/play.gd -- \
 ```
 
 - Una riga JSON per partita: esito, durata, vichinghi rimasti, rune, bindrune, statistiche e `state_hash`.
-- `--set=towers.lookout.cost=60` cambia un valore dei dati solo per quella esecuzione, e si può ripetere. `--set='rules.rune_target="tower"'` prova le rune sulla singola torre (D-003). `--data=CARTELLA` usa un'altra cartella di dati.
+- `--set=towers.lookout.cost=6` cambia un valore dei dati solo per quella esecuzione, e si può ripetere. `--set='rules.rune_target="tower"'` prova le rune sulla singola torre (D-003). `--data=CARTELLA` usa un'altra cartella di dati.
 - `--history` aggiunge le mosse, da ripetere con `Simulation.replay()`.
 - Codice di uscita 0 se le partite sono state giocate, 1 se opzioni, dati o bot non sono validi.
 - Le partite usano tutti i core. 100 livelli con il bot di esempio richiedono circa 7 secondi.
@@ -75,9 +75,9 @@ var simulation := Simulation.new(content, "fjord_01", seed)
 | `step(n)` | Avanza di n passi da 1/20 di secondo. Pausa e velocità si ottengono chiamandolo di meno o di più |
 | `take_events()` | Eventi dall'ultima chiamata |
 | `routes()` | Percorso attuale, un elenco di caselle per ogni ingresso. Serve ai bot: al giocatore non si mostra (G-22) |
-| `preview_raft(zattera, casella, rotazione)` | `error`, `cells` e nuovo percorso `routes` |
+| `preview_raft(zattera, casella, rotazione)` | `error`, `cells`, `blocked` (caselle che impediscono la posa) e nuovo percorso `routes` |
 | `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
-| `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `early_bonus()`, `next_wave()` | Informazioni per decidere |
+| `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `early_bonus()`, `next_wave()`, `guardian_of(tipo)` | Informazioni per decidere |
 | `is_over()`, `is_won()`, `summary()` | Esito e statistiche |
 | `state_hash()` | Impronta dello stato, per confrontare due esecuzioni |
 | `history`, `Simulation.replay(...)` | Mosse accettate e loro ripetizione |
@@ -90,16 +90,17 @@ Le caselle sono `Vector2i` oppure `[x, y]`, con `[0, 0]` in alto a sinistra.
 |---|---|
 | `{"type": "build"}` | `tower`, `cell` |
 | `{"type": "upgrade"}`, `{"type": "sell"}` | `cell` |
-| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro). Costa oro: la forma comprata lascia il posto a un'altra e tutte rincarano |
+| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro). Costa una moneta per quadretto (`raft_cell_cost`): la forma comprata lascia il posto a un'altra |
 | `{"type": "choose_rune"}` | `choice` (0 o 1, dalla prima offerta in attesa) |
 | `{"type": "inscribe"}` | `rune` e `tower`; con `rune_target: "tower"` si usa `cell` al posto di `tower`. `slot` è facoltativo e sostituisce la runa già presente, che va persa |
 | `{"type": "start_wave"}` | nessuno |
+| `{"type": "undo"}` | nessuno. Annulla l'ultima posa di torre o zattera, a costo zero. Non più possibile quando parte un'ondata, quando la torre ha già sparato o dopo un'altra posa |
 
 I codici di errore sono in `SimCommands.ERRORS`, con il testo per il giocatore in `error.<codice>`.
 
 ### Stato
 
-`simulation.state` si legge e non si modifica. Campi principali: `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id), `rafts_bought`, `runes` (in mano), `inscriptions` (per tipo di torre), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
+`simulation.state` si legge e non si modifica. Campi principali: `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id), `rafts_bought`, `unlocked` (torri acquistabili), `runes` (in mano), `inscriptions` (per tipo di torre), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
 
 Le posizioni sono in caselle: il centro di `[4, 0]` è `(4.5, 0.5)`.
 
@@ -122,6 +123,9 @@ Ogni evento ha `type` e `tick`.
 | `zone_added`, `zone_removed` | `zone`, `kind`, `cell` |
 | `tower_built`, `tower_upgraded`, `tower_sold` | dati della mossa |
 | `raft_placed` | `raft` (id della forma), `cells`, `gold` |
+| `placement_undone` | `raft` (vero se era una zattera), `gold` |
+| `guardian_coming` | `enemy_type`, `tower_type` |
+| `tower_unlocked` | `tower_type`, `pos` |
 | `rune_offered`, `rune_chosen`, `rune_inscribed`, `bindrune_discovered` | dati della runa |
 | `match_ended` | `won`, `vikings` |
 
@@ -147,6 +151,7 @@ lab.step(200)
 - **Colpi `swoop`** (Picco dell'aquila): sono le picchiate delle aquile in `tower.eagles`, una per colpo della raffica. La torre riattacca quando sono tornate tutte. Con `prefers` sceglie prima i nemici di quel livello.
 - **Sanguinamento:** ignora l'armatura e si somma fino a `max_stacks` ferite piene. Lo apre solo la picchiata, non schegge e salti.
 - **Serpente:** con `segments` un nemico è fatto di pezzi, ognuno un `Enemy` in `state.enemies` con `part` (`head`, `body`, `tail`) e `serpent` in comune. I pezzi seguono la scia della testa; la velocità è la media di quella che gli stati lasciano a ciascuno, più `haste` per ogni pezzo perso. L'arrivo della testa conta per tutto il serpente.
+- **Guardiani:** il campo `guardian` di un'ondata. Arriva quando il resto dell'ondata è finito; la torre in `unlocks` si sblocca quando muore o tocca riva. `kin` è il nemico comune di cui riprende il suono.
 - **Mira:** le torri non mirano a chi è ancora fuori dallo schermo.
 - **Reazioni:** sono in `data/reactions.json`. Quelle con `consume` sostituiscono l'effetto normale dell'elemento, le altre si aggiungono.
 - **Terza copia di una runa:** incisa a mano è rifiutata (`rune_at_max`). Se arriva da un Menhir non ha effetto e compare in `tower.ignored_runes`.
@@ -154,5 +159,7 @@ lab.step(200)
 ## Aggiungere contenuti
 
 Una torre, un nemico, una runa, una bindrune, una zattera o un livello con effetti già esistenti richiedono solo una voce nei dati e i testi in `strings.csv`. I tipi di effetto disponibili sono in `src/content/content_specs.gd`; un effetto nuovo va aggiunto anche in `src/sim/`.
+
+Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano le altre. La griglia prende le misure dalla mappa, fino a 16x24 caselle; l'interfaccia è pensata per 11x15.
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera.

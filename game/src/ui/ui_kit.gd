@@ -72,6 +72,17 @@ static func on_gold(parts: Array[Control], is_gold: bool = true) -> void:
 			part.self_modulate = Palette.INK if is_gold else Color.WHITE
 
 
+## A coin that `on_gold` can darken: its slot keeps the colour of the button.
+static func coin_on_gold(parent: Control, at: Vector2) -> Icon:
+	var coin: Icon = Icon.create(parent, at, "coin")
+	var slot := ColorRect.new()
+	slot.color = Palette.GOLD
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	coin.add_child(slot)
+	place(slot, Rect2(-1, -2, 2, 4))
+	return coin
+
+
 ## Shows a button lower than the area that can be touched.
 static func lower_top(target: Button, pixels: float) -> void:
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:

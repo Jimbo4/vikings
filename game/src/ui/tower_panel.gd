@@ -41,7 +41,7 @@ func setup(battle: Battle) -> void:
 	_upgrade = UiKit.button(self, Rect2(146, 48, 120, UiKit.TOUCH), battle.upgrade_selected, "GoldButton")
 	_arrow = Icon.create(_upgrade, Vector2(40, 15), "up")
 	_cost = UiKit.title(_upgrade, Vector2(53, 12))
-	_coin = Icon.create(_upgrade, Vector2(78, 16), "coin")
+	_coin = UiKit.coin_on_gold(_upgrade, Vector2(78, 16))
 
 
 func refresh() -> void:
