@@ -1,14 +1,10 @@
 class_name Battle
 extends Control
-## The game screen: runs the simulation in real time, turns touches into moves and
-## keeps views and panels up to date.
+## The game screen: runs the simulation in real time, turns the choices of the
+## player into moves and keeps views and panels up to date.
 
 ## Longest catch-up after a stall, in simulation steps.
 const MAX_STEPS := 6
-## While dragging with a finger the piece stays visible above it.
-const FINGER_OFFSET := Vector2(0.0, -30.0)
-const DRAG_START := 5.0
-const NOTICE_SECONDS := 2.5
 ## Time to see the last jump, or the party, before the result.
 const END_DELAY := 2.2
 ## Vikings that jump together do not shout together.
@@ -29,18 +25,9 @@ var _content: Content
 var _level_id: String
 var _clock: float = 0.0
 var _pending: float = 0.0
-var _notice_until: float = 0.0
-var _press_pos := Vector2.INF
-var _press_confirms := false
-var _dragging := false
 var _ended_at: float = INF
 
-var _viewport := SubViewport.new()
-var _screen := SubViewportContainer.new()
-var _terrain := TerrainView.new()
-var _planning := PlanningView.new()
-var _actors := ActorsView.new()
-var _shore := ShoreView.new()
+var _field := FieldView.new()
 ## White veil of the flashes.
 var _veil := ColorRect.new()
 var _interface := Control.new()
@@ -50,7 +37,7 @@ var _hud: Hud
 var _home: HomePanel
 var _placing: PlacementPanel
 var _tower: TowerPanel
-var _notice: Label
+var _notice: Notice
 var _shouts: Shouts
 var _runes: RuneWindow
 var _discovery: DiscoveryWindow
@@ -64,17 +51,7 @@ func _init() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	# The world is drawn at one pixel per canvas unit and enlarged without blur.
-	_screen.stretch = true
-	_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
-	_viewport.gui_disable_input = true
-	_viewport.disable_3d = true
-	add_child(_screen)
-	_screen.add_child(_viewport)
-	for view: Node2D in [_terrain, _planning, _actors, _shore]:
-		_viewport.add_child(view)
+	add_child(_field)
 	_veil.color = Color(Palette.SNOW, 0.0)
 	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -83,6 +60,7 @@ func _init() -> void:
 	_interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_interface)
 	add_child(sounds)
+	add_child(FieldTouches.new(self))
 
 
 func _ready() -> void:
@@ -101,12 +79,9 @@ func start(content: Content, level_id: String, match_seed: int) -> void:
 	_clock = 0.0
 	_pending = 0.0
 	_ended_at = INF
-	_actors.show_match(simulation)
-	_shore.show_match(simulation)
-	_planning.simulation = simulation
 	_build_interface()
 	_arrange()
-	_terrain.show_level(simulation.state.grid, simulation.state.level["map"])
+	_field.show_match(simulation)
 
 
 ## The fjord waits behind the logo until the player starts.
@@ -140,9 +115,8 @@ func _build_interface() -> void:
 	for panel: Control in [_hud, _home, _placing, _tower]:
 		_interface.add_child(panel)
 		panel.call("setup", self)
-	_notice = UiKit.paragraph(_interface, Rect2(), "", UiKit.CENTER)
-	_notice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_notice.add_theme_stylebox_override("normal", UiKit.plane(Palette.INK_SOFT))
+	_notice = Notice.new()
+	_interface.add_child(_notice)
 	_shouts = Shouts.new()
 	_shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_interface.add_child(_shouts)
@@ -159,8 +133,7 @@ func _arrange() -> void:
 		return
 	var margins: Vector2 = _safe_margins()
 	layout = BattleLayout.new(size, margins.x, margins.y)
-	for view: Node2D in [_terrain, _planning, _actors, _shore]:
-		view.set("layout", layout)
+	_field.arrange(layout)
 	_hud.position = Vector2(layout.left, layout.top + 1.0)
 	UiKit.place(_band, Rect2(0.0, 0.0, layout.size.x, _hud.position.y + Hud.HEIGHT - UiKit.PLANE_MARGIN))
 	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
@@ -170,7 +143,7 @@ func _arrange() -> void:
 		window.arrange()
 	if _title != null:
 		_title.arrange(layout)
-	_place_notice()
+	_notice.arrange(layout)
 
 
 ## Heights hidden by the notch and by the system bar, in canvas units.
@@ -193,8 +166,8 @@ func _process(delta: float) -> void:
 func advance(delta: float) -> void:
 	real_clock += delta
 	sounds.advance(real_clock)
-	_actors.feel.advance(real_clock)
-	if _actors.feel.is_holding():
+	_field.actors.feel.advance(real_clock)
+	if _field.actors.feel.is_holding():
 		delta = 0.0
 	if not is_stopped() or simulation.is_over() or _title != null:
 		_clock += delta * speed
@@ -202,17 +175,13 @@ func advance(delta: float) -> void:
 		_pending = minf(_pending + delta * speed * SimState.TICK_RATE, MAX_STEPS)
 		while _pending >= 1.0 and not is_stopped():
 			_pending -= 1.0
-			_actors.remember_positions()
+			_field.actors.remember_positions()
 			simulation.step()
 			_handle_events()
-	_viewport.canvas_transform = Transform2D(0.0, _actors.feel.offset())
-	_veil.color.a = _actors.feel.veil()
-	_terrain.advance(real_clock)
-	_planning.placement = placement
-	_planning.selected = selected
-	_planning.advance(real_clock)
-	_actors.advance(_clock, _pending)
-	_shore.advance(_clock)
+	_veil.color.a = _field.actors.feel.veil()
+	_field.planning.placement = placement
+	_field.planning.selected = selected
+	_field.advance(_clock, real_clock, _pending)
 	_shouts.advance(real_clock)
 	if real_clock - _ended_at >= END_DELAY:
 		_ended_at = INF
@@ -233,11 +202,11 @@ func _is_placing_raft() -> bool:
 
 func _handle_events() -> void:
 	for event: Dictionary in simulation.take_events():
-		_actors.show_event(event)
+		_field.actors.show_event(event)
 		sounds.play(EventSounds.id_for(event, simulation))
 		match event["type"]:
 			"raft_placed":
-				_terrain.refresh()
+				_field.terrain.refresh()
 			"rune_offered":
 				cancel()
 				_runes.open_next()
@@ -258,12 +227,12 @@ func _show_jumps(event: Dictionary) -> void:
 	var bounds := Rect2(layout.left + 2.0, below_band, BattleLayout.WIDTH - 4.0, layout.panel.position.y - below_band)
 	for i: int in leaving.size():
 		var viking: String = leaving[i]
-		_shore.jump(viking, event["pos"])
+		_field.shore.jump(viking, event["pos"])
 		sounds.play_later("viking_leap", i * LEAP_GAP)
 		sounds.play_later("valhalla", ShoreView.JUMP_SECONDS / speed)
-		_actors.feel.shake_later(ImpactFeel.SHAKE_MAX, ShoreView.JUMP_SECONDS / speed)
+		_field.actors.feel.shake_later(ImpactFeel.SHAKE_MAX, ShoreView.JUMP_SECONDS / speed)
 		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
-		_shouts.say(viking, is_last, _shore.above_jump(viking, event["pos"]), bounds)
+		_shouts.say(viking, is_last, _field.shore.above_jump(viking, event["pos"]), bounds)
 
 
 func _refresh_panels() -> void:
@@ -273,22 +242,11 @@ func _refresh_panels() -> void:
 	for panel: Control in [_hud, _home, _placing, _tower]:
 		if panel.visible:
 			panel.call("refresh")
-	_notice.visible = real_clock < _notice_until
+	_notice.advance(real_clock)
 
 
 func notify(text: String) -> void:
-	_notice.text = text
-	_notice_until = real_clock + NOTICE_SECONDS
-	_place_notice()
-
-
-## A dark plane as large as the text, right above the shore.
-func _place_notice() -> void:
-	const WIDEST := BattleLayout.WIDTH - 24.0
-	var lines: int = UiKit.line_count(_notice.text, WIDEST)
-	var width: float = WIDEST if lines > 1 else ceilf(UiKit.text_width(_notice.text))
-	var plane := Vector2(width + 10.0, lines * UiKit.FONT_SIZE + 6.0)
-	UiKit.place(_notice, Rect2(layout.left + floorf((BattleLayout.WIDTH - plane.x) / 2.0), layout.shore.position.y - 12.0 - plane.y, plane.x, plane.y))
+	_notice.say(text, real_clock)
 
 
 ## Sends a move and shows the reason when it is refused.
@@ -319,7 +277,7 @@ func toggle_setting(key: String) -> void:
 
 func _apply_settings() -> void:
 	sounds.enabled = settings.is_on("sound")
-	_actors.feel.enabled = settings.is_on("shake")
+	_field.actors.feel.enabled = settings.is_on("shake")
 
 
 func open_runes() -> void:
@@ -333,7 +291,7 @@ func call_wave() -> void:
 
 
 func begin_tower(type: String) -> void:
-	var marked: Vector2i = _planning.marked_cell
+	var marked: Vector2i = _field.planning.marked_cell
 	cancel()
 	placement = Placement.for_tower(simulation, type)
 	sounds.play("ui_open")
@@ -360,13 +318,22 @@ func confirm() -> void:
 func cancel() -> void:
 	placement = null
 	selected = null
-	_planning.marked_cell = SimGrid.NO_CELL
-	_notice_until = 0.0
+	_field.planning.marked_cell = SimGrid.NO_CELL
+	_notice.dismiss()
+
+
+func mark(cell: Vector2i) -> void:
+	_field.planning.marked_cell = cell
+
+
+## False behind the title and after the end.
+func is_playable() -> bool:
+	return simulation != null and not simulation.is_over() and _title == null
 
 
 ## True while the player is choosing or looking at a place on the field.
 func is_using_field() -> bool:
-	return placement != null or selected != null or _planning.marked_cell != SimGrid.NO_CELL
+	return placement != null or selected != null or _field.planning.marked_cell != SimGrid.NO_CELL
 
 
 ## The player gives up what is in the panel.
@@ -382,71 +349,3 @@ func upgrade_selected() -> void:
 func sell_selected() -> void:
 	if play({"type": "sell", "cell": selected.cell}):
 		cancel()
-
-
-## Touches on the field that no button used.
-func _unhandled_input(event: InputEvent) -> void:
-	if simulation == null or simulation.is_over() or _title != null:
-		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		_press(event.position)
-
-
-## Dragging may start on a card, so it is followed before the buttons see it.
-func _input(event: InputEvent) -> void:
-	if simulation == null:
-		return
-	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT and placement != null:
-		_drag(event.position)
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			_press_pos = event.position
-			_dragging = false
-		elif _press_confirms and not _dragging:
-			_press_confirms = false
-			confirm()
-
-
-func _press(pos: Vector2) -> void:
-	_press_confirms = false
-	if not layout.in_field(pos):
-		return
-	var cell: Vector2i = layout.cell_at(pos)
-	if placement != null:
-		if placement.can_confirm() and placement.cells.has(cell):
-			_press_confirms = true
-		else:
-			placement.aim((pos - layout.field) / BattleLayout.CELL)
-			sounds.play("ui_tap")
-		return
-	var was_open: bool = selected != null
-	cancel()
-	if simulation.state.tower_at.has(cell):
-		selected = simulation.state.tower_at[cell]
-		_tell_received_runes()
-		sounds.play("ui_open")
-	elif simulation.state.grid.is_buildable(cell):
-		_planning.marked_cell = cell
-		notify(tr("ui.choose_tower"))
-		sounds.play("ui_tap")
-	elif was_open:
-		sounds.play("ui_close")
-
-
-## Runes that come from a menhir are not in the slots of the panel.
-func _tell_received_runes() -> void:
-	var names: Array = selected.received_runes.map(func(rune: String) -> String: return tr("rune.%s.name" % rune))
-	if not selected.ignored_runes.is_empty():
-		notify(tr("ui.ignored_rune").format({"rune": tr("rune.%s.name" % selected.ignored_runes[0])}))
-	elif not names.is_empty():
-		notify(tr("ui.received_runes").format({"runes": ", ".join(names)}))
-
-
-func _drag(pos: Vector2) -> void:
-	if not _dragging and pos.distance_to(_press_pos) < DRAG_START:
-		return
-	_dragging = true
-	if DisplayServer.is_touchscreen_available():
-		pos += FINGER_OFFSET
-	if layout.in_field(pos):
-		placement.aim((pos - layout.field) / BattleLayout.CELL)

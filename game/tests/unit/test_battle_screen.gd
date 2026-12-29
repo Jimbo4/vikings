@@ -303,7 +303,7 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	check(battle.is_stopped() and not battle._interface.visible, "the title screen waits")
 	var field: Vector2 = battle.layout.to_canvas(SimGrid.center(ROCK))
 	_touch(field)
-	equal(battle._planning.marked_cell, SimGrid.NO_CELL, "the field cannot be used yet")
+	equal(battle._field.planning.marked_cell, SimGrid.NO_CELL, "the field cannot be used yet")
 	_touch(battle.layout.panel.position + Vector2(BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT) / 2.0)
 	battle.advance(0.0)
 	check(not battle.is_stopped() and battle._interface.visible, "the match starts")

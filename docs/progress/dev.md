@@ -18,10 +18,10 @@
 - [x] D3 b) scosse, lampi, fermi immagine, numeri, raggio del Valhalla (`src/view/impact_feel.gd`, `damage_numbers.gd`); U-06 misurato in `test_impact_feel.gd`
 - [x] D3 c1) atlante unico degli sprite (`src/view/sprite_atlas.gd`): da 1336 a 34 chiamate di disegno; numeri dei danni senza scansioni
 - [x] sei problemi di QA (`qa/reports/m1-interface.md`)
-- [ ] D3 c2) `SimCombat.step` (circa 3,5 ms con 80 nemici e 250 colpi) e disegno in GDScript. Misura: `godot --path game --script res://tools/bench.gd`, a macchina scarica. La simulazione deve restare identica: confrontare gli esiti di `play.gd` prima e dopo
-- [ ] D3 d) riordino (`battle.gd` supera le 400 righe)
+- [x] D3 c2) terreno ridisegnato solo quando cambia, zone cercate per casella. Scena peggiore (80 nemici, 260 colpi) da 22,8 a 12,6 ms per fotogramma sul Mac, versione di sviluppo; scena tipica da 4,8 a 3,5. Il traguardo T-04 va misurato su un telefono (M2). Resta il costo di `SimCombat.step` (circa 3 ms) e del disegno in GDScript (7 ms)
+- [x] D3 d) riordino: `battle.gd` diviso in `field_touches.gd`, `field_view.gd`, `notice.gd`
 
-**Prossimo passo:** il primo non spuntato.
+**Prossimo passo:** attendere le nuove regole di GM (feedback dell'utente su oro, dimensione della mappa, ondate, posa a trascinamento, sblocco delle torri). La versione in `game/build/web` è precedente alle correzioni di QA: rigenerarla con le nuove regole.
 
 **Da sapere:**
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
@@ -42,3 +42,5 @@
 - `game/build/web` è la versione condivisa: per le prove usare `game/tools/web.sh build CARTELLA` e `serve CARTELLA`.
 - `shoot.gd --title=1` parte dalla schermata iniziale. Il nome in `project.godot` ora è Next Stop Valhalla: `user://` ha cambiato cartella.
 - Icona adattiva di Android (M3): chiedere ad ART il primo piano trasparente, `app_1024` verrebbe tagliata.
+- Misurare la velocità: `godot --path game --script res://tools/bench.gd`, a macchina scarica. Se si tocca la simulazione solo per velocizzarla, `play.gd --history --out=FILE` deve dare un file identico a prima.
+- `play.gd` è andato in crash una volta su centinaia dentro il motore, in un thread di lavoro: causa non trovata, il rapporto non ha simboli.
