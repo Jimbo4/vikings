@@ -1,0 +1,15 @@
+# The world tree: Asgard above, Midgard in the middle, the roots in Niflheim. The nodes stand on the ends of the branches.
+generator = "tree.yggdrasil"
+pivot = [135, 0]
+[params]
+size = [270, 352]
+sky = 112
+ground = 246
+[params.nodes]
+asgard = [[78, 36], [135, 26], [192, 36], [44, 90], [135, 86], [226, 90]]
+midgard = [[27, 150], [81, 142], [135, 148], [189, 142], [243, 150], [44, 204], [96, 210], [174, 210], [226, 204]]
+niflheim = [[30, 284], [82, 300], [135, 304], [188, 300], [240, 284]]
+[lint]
+outline = "a whole screen"
+detail = "the trunk cuts the ground behind it"
+colours = "a whole screen"

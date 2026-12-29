@@ -1,0 +1,32 @@
+# Node: heirloom. Start with a rune.
+size = [21, 21]
+pivot = [10, 10]
+[parts.lid]
+grid = """
+.ppppppppppppppp.
+ppppppppppppppppp
+ppppppppppppppppp
+ooooooooooooooooo
+ooooooooooooooooo
+"""
+[parts.box]
+grid = """
+ppppppppppppppppp
+ppppppppppppppppp
+ppppppppppppppppp
+ppppppppppppppppp
+ooooooooooooooooo
+ooooooooooooooooo
+"""
+[parts.lock]
+grid = """
+jjjj
+jjjj
+jjjj
+jjjj
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["lid", 2, 4], ["box", 2, 10], ["lock", 8, 8]],
+]

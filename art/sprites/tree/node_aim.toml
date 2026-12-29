@@ -1,0 +1,28 @@
+# Node: aim. Longer range.
+size = [21, 21]
+pivot = [10, 10]
+[parts.t]
+grid = """
+......rrrrr......
+....rrrrrrrrr....
+...rrrrrrrrrrr...
+..rrrr66666rrrr..
+.rrr666666666rrr.
+.rrr6666r6666rrr.
+rrr666rrrrr666rrr
+rrr666rrrrr666rrr
+rrr66rrrrrrr66rrr
+rrr666rrrrr666rrr
+rrr666rrrrr666rrr
+.rrr6666r6666rrr.
+.rrr666666666rrr.
+..rrrr66666rrrr..
+...rrrrrrrrrrr...
+....rrrrrrrrr....
+......rrrrr......
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["t", 2, 2]],
+]

@@ -1,0 +1,24 @@
+# Node: second thought. Another offer of runes, once.
+size = [21, 21]
+pivot = [10, 10]
+[parts.a]
+grid = """
+..iiiiiii.....
+.iiiiiiiii.ii.
+iii.....iiiii.
+ii.......iiii.
+ii......iiiii.
+"""
+[parts.b]
+grid = """
+.jjjjj......jj
+.jjjj.......jj
+.jjjjj.....jjj
+.jj.jjjjjjjjj.
+.....jjjjjjj..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["a", 3, 3], ["b", 3, 12]],
+]

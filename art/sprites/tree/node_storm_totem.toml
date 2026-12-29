@@ -1,0 +1,40 @@
+# Node: the totem of the storm.
+size = [21, 21]
+pivot = [10, 10]
+[parts.pole]
+grid = """
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+pppoo
+"""
+[parts.wings]
+grid = """
+rrr....rrr
+rrrr..rrrr
+.rrrrrrrr.
+"""
+[parts.bolt]
+grid = """
+..yyy
+.yyy.
+yyyyy
+.yyy.
+.yy..
+.yy..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["pole", 3, 5], ["wings", 1, 7], ["bolt", 13, 3]],
+]

@@ -1,0 +1,47 @@
+# Node: master of the axe. Selling gives everything back.
+size = [21, 21]
+pivot = [10, 10]
+[parts.handle]
+grid = """
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+ooo
+"""
+[parts.l]
+grid = """
+..3333
+.33333
+333333
+333333
+333333
+.33333
+..3333
+"""
+[parts.r]
+grid = """
+2222..
+22222.
+222222
+222222
+222222
+22222.
+2222..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["handle", 9, 3], ["l", 2, 4], ["r", 13, 4]],
+]

@@ -1,0 +1,32 @@
+# Node: small treasure. One more coin at the start.
+size = [21, 21]
+pivot = [10, 10]
+[parts.a]
+grid = """
+.jjjjj.
+jjjjjii
+jjjjjii
+jjjjjii
+.iiiii.
+"""
+[parts.b]
+grid = """
+.jjjjj.
+jjjjjii
+jjjjjii
+jjjjjii
+.iiiii.
+"""
+[parts.c]
+grid = """
+.jjjjj.
+jjjjjii
+jjjjjii
+jjjjjii
+.iiiii.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["a", 7, 3], ["b", 2, 11], ["c", 11, 11]],
+]

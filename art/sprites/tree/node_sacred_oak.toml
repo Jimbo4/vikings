@@ -1,0 +1,32 @@
+# Node: the sacred oak.
+size = [21, 21]
+pivot = [10, 10]
+[parts.trunk]
+grid = """
+pppooo
+pppooo
+pppooo
+pppooo
+pppooo
+"""
+[parts.crown]
+grid = """
+.......CCC.......
+.....CCCCCCC.....
+....CCCCCCCCC....
+...CCCCCCCCCCC...
+..CCCCCCCCCCCCC..
+.CCCCCCCCCCCCCC..
+CCCCCCCCCCCCCCBB.
+CCCCCCCCCCCCCCBBB
+CCCCCCCCCCCCCBBBB
+.CCCCBBCCCCCBBBB.
+..BBBBBBBBBBBBBB.
+..BBBBBBBBBBBBB..
+...BBBB..BBBBB...
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["trunk", 7, 14], ["crown", 2, 2]],
+]

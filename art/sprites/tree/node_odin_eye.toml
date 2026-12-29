@@ -1,0 +1,35 @@
+# Node: the eye of Odin. Three runes to choose from.
+size = [21, 21]
+pivot = [10, 10]
+[parts.w]
+grid = """
+......666666......
+...666666666666...
+.6666666666666666.
+666666666666666666
+666666666666666666
+.6666666666666666.
+...666666666666...
+......666666......
+"""
+[parts.i]
+outline = ""
+grid = """
+.MMMM.
+MMMMMM
+MMKKMM
+MMKKMM
+MMMMMM
+.MMMM.
+"""
+[parts.brow]
+grid = """
+......jjjjjjj......
+jjjjjjjjjjjjjjjjjjj
+jjjjj.........jjjjj
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["w", 1, 8], ["i", 7, 9], ["brow", 1, 3]],
+]

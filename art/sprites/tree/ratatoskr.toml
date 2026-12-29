@@ -1,0 +1,103 @@
+# The squirrel that carries insults up and down the tree, and explains the nodes.
+size = [36, 36]
+pivot = [17, 33]
+[lint]
+detail = "round shapes"
+[parts.tail]
+grid = """
+.......oo.......
+....oooooooo....
+...oooooooooo...
+..oooooooooooo..
+.oooooooooooooo.
+.oooooooppooooo.
+.oooooppppppooo.
+ooooooppppppoooo
+oooooppppppppooo
+.ooooppppppppoo.
+.oooooppppppooo.
+.oooooppppppooo.
+.oooooooppoooo..
+.oooooooooooo...
+.ooooooooooo....
+oooooooooooo....
+oooooooooooo....
+oooooooooooo....
+oooooooooooo....
+oooooooooooo....
+oooooooooooo....
+.oooooooooo.....
+.oooooooooo.....
+.oooooooooo.....
+.oooooooooo.....
+..oooooooo......
+..oooooooo......
+...oooooo.......
+....oooo........
+................
+"""
+[parts.torso]
+grid = """
+......ii......
+....iiiiii....
+..iiiiiiiiii..
+..iiiiiiiiii..
+.iiiiiiiqqqq..
+.iiiiiiqqqqqq.
+.iiiiiqqqqqqq.
+iiiiiiqqqqqqq.
+iiiiiiqqqqqqq.
+.iiiiiqqqqqqq.
+.iiiiiqqqqqqq.
+.iiiiiqqqqqqq.
+..iiiiiqqqqq..
+..iiiiiiqqq...
+....iiii......
+......ii......
+"""
+[parts.muzzle]
+grid = """
+..ii...ii....
+..ii...ii....
+.iiiiiiiii...
+iiiiiiiiiii..
+iiiiiKKiiii..
+iiiiiKKiiiiii
+iiiiiiiiiiiKK
+iiiiiiqqqqqKK
+.iiiiiqqqqqq.
+..iiiiiiii...
+"""
+[parts.mouth]
+outline = ""
+grid = """
+nnn
+nnn
+"""
+[parts.acorn]
+grid = """
+oooo
+oooo
+jjjj
+jjjj
+.jj.
+"""
+[parts.foot]
+grid = """
+iiiii
+iiiii
+"""
+[animations.idle]
+fps = 2
+frames = [
+  [["tail", 1, 3], ["torso", 14, 17], ["foot", 19, 31], ["acorn", 26, 20], ["muzzle", 15, 7]],
+  [["tail", 1, 3], ["torso", 14, 17], ["foot", 19, 31], ["acorn", 26, 21], ["muzzle", 15, 8]],
+]
+[animations.talk]
+fps = 8
+frames = [
+  [["tail", 1, 3], ["torso", 14, 17], ["foot", 19, 31], ["acorn", 26, 20], ["muzzle", 15, 7], ["mouth", 22, 16]],
+  [["tail", 1, 4], ["torso", 14, 17], ["foot", 19, 31], ["acorn", 26, 19], ["muzzle", 15, 6]],
+  [["tail", 1, 3], ["torso", 14, 17], ["foot", 19, 31], ["acorn", 26, 20], ["muzzle", 15, 7], ["mouth", 22, 16]],
+  [["tail", 1, 4], ["torso", 14, 17], ["foot", 19, 31], ["acorn", 26, 20], ["muzzle", 15, 7]],
+]

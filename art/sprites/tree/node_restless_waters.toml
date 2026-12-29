@@ -1,0 +1,22 @@
+# Node: restless waters. Reactions on the water last longer.
+size = [21, 21]
+pivot = [10, 10]
+[parts.a]
+grid = """
+....ffffff.......
+..ffffffffff.....
+.ffffddddffff....
+.fffdddddddffff..
+ffffdddd..ddfff..
+fffddddd....fff..
+fffddddddd.......
+fffdddddddddd....
+dddddddddddddddd.
+ddddddddddddddddd
+ddddddddddddddddd
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["a", 2, 5]],
+]

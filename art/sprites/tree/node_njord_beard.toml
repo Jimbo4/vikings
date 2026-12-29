@@ -1,0 +1,31 @@
+# Node: the beard of Njord. A raft can be taken away.
+size = [21, 21]
+pivot = [10, 10]
+[parts.face]
+outline = ""
+grid = """
+TTTTTTTTTT
+TTTTTTTTTT
+TTKKTTKKTT
+TTKKTTKKTT
+TTTTTTTTTT
+"""
+[parts.beard]
+grid = """
+MM..........MM
+MMM........MMM
+MMMMMMMMMMMMMM
+MMMMMnnnnMMMMM
+MMMMMnnnnMMMMM
+MMMMMMMMMMMMMM
+.MMMMMMMMMMMM.
+.LLLLLLLLLLLL.
+..LLLLLLLLLL..
+....LLLLLL....
+.....LLLL.....
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["face", 5, 2], ["beard", 3, 6]],
+]

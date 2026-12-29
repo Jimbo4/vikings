@@ -1,0 +1,32 @@
+# Node: the harpoon.
+size = [21, 21]
+pivot = [10, 10]
+[parts.shaft]
+grid = """
+..........oo
+.........ooo
+........ooo.
+.......ooo..
+......ooo...
+.....ooo....
+....ooo.....
+...ooo......
+..ooo.......
+.ooo........
+ooo.........
+oo..........
+"""
+[parts.barbs]
+grid = """
+..333333
+...33333
+..333333
+.3333333
+33333.33
+33.33.33
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["shaft", 2, 7], ["barbs", 11, 2]],
+]

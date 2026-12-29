@@ -1,0 +1,41 @@
+# Node: the rune Laguz.
+size = [21, 21]
+pivot = [10, 10]
+[parts.s]
+grid = """
+.MMMMMMMMMMMMM.
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM
+.MMMMMMMMMMMMM.
+"""
+[parts.g]
+outline = ""
+grid = """
+66...
+66...
+6666.
+66666
+66.66
+66...
+66...
+66...
+66...
+66...
+66...
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["s", 3, 3], ["g", 8, 5]],
+]

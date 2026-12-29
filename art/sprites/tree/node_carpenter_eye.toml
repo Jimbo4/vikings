@@ -1,0 +1,49 @@
+# Node: eye of the carpenter. Four rafts to choose from.
+size = [21, 21]
+pivot = [10, 10]
+[parts.s0]
+grid = """
+ppppp
+ppppp
+ppppp
+ooooo
+ooooo
+"""
+[parts.s1]
+grid = """
+ppppp
+ppppp
+ppppp
+ooooo
+ooooo
+"""
+[parts.s2]
+grid = """
+ppppp
+ppppp
+ppppp
+ooooo
+ooooo
+"""
+[parts.s3]
+grid = """
+ppppp
+ppppp
+ppppp
+ooooo
+ooooo
+"""
+[parts.p]
+grid = """
+..yy..
+..yy..
+yyyyyy
+yyyyyy
+..yy..
+..yy..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["s0", 2, 8], ["s1", 8, 8], ["s2", 14, 8], ["s3", 8, 14], ["p", 8, 1]],
+]

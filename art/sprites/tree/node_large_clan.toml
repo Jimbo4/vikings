@@ -1,0 +1,42 @@
+# Node: large clan. One more tower of a kind.
+size = [21, 21]
+pivot = [10, 10]
+[parts.head]
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.horns]
+grid = """
+66........66
+66........66
+666......666
+.66......66.
+"""
+[parts.helmet]
+grid = """
+..333333..
+.33333322.
+3333333322
+3333333322
+3333333322
+"""
+[parts.p]
+grid = """
+..yy..
+..yy..
+yyyyyy
+yyyyyy
+..yy..
+..yy..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["head", 3, 11], ["horns", 1, 4], ["helmet", 2, 7], ["p", 14, 12]],
+]
