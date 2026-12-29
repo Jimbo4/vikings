@@ -1,8 +1,0 @@
-# C. Poster on two lines, red enamel. Proposal for D-025.
-generator = "wordmark.title"
-pivot = [0, 0]
-[params]
-design = "red"
-[lint]
-tones = "carved letters need light, middle and shade (D-025)"
-detail = "edges of carved letters, seen large"

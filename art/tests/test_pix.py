@@ -4,6 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from PIL import Image
+
 from pix import ART, SCENES, export, font, lint, palette, scene, sprite
 from pix.canvas import Canvas
 from pix.gen import terrain
@@ -59,10 +61,20 @@ class SourceTest(unittest.TestCase):
             self.assertEqual({p[3] for p in scene.render(path).getdata()}, {255}, path.name)
 
 
+class IconTest(unittest.TestCase):
+    def test_icon_is_square_opaque_and_in_every_size(self):
+        icon = sprite.load(sprite.find("icon/app"))
+        with tempfile.TemporaryDirectory() as tmp:
+            for path, side in zip(export.squares(icon, Path(tmp)), (1024, 192), strict=True):
+                with Image.open(path) as image:
+                    self.assertEqual((image.mode, image.size), ("RGB", (side, side)))
+
+
 class FontTest(unittest.TestCase):
     def test_fonts_cover_the_texts_of_the_game(self):
         with open(ART.parent / "game/locale/strings.csv", newline="") as table:
-            used = {ch for row in csv.reader(table) for cell in row[1:] for ch in cell} - set("{}\n")
+            cells = [cell.replace("\\n", "\n") for row in csv.reader(table) for cell in row[1:]]  # as Godot reads them
+        used = {ch for cell in cells for ch in cell} - set("{}\n")
         self.assertEqual(used - set(font.glyphs("skald")), set())
         self.assertEqual({ch.upper() for ch in used} - set(font.glyphs("saga")), set())
 

@@ -1,5 +1,3 @@
 # Ids or categories kept out of game/assets, each with the reason as a comment.
 # New symbols go here until QA has checked them (D-006).
-hold = [
-  "logos",  # three proposals for D-025: one will replace ui/logo
-]
+hold = []

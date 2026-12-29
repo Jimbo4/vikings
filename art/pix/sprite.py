@@ -8,7 +8,7 @@ from . import SPRITES
 from .canvas import Canvas
 
 KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint",
-         "size_class", "body"}
+         "size_class", "body", "squares"}
 
 
 @dataclass
@@ -23,6 +23,7 @@ class Sprite:
     lint: dict = field(default_factory=dict)
     parts: dict[str, Canvas] = field(default_factory=dict)  # as drawn, before the outline
     size_class: str = ""
+    squares: list[int] = field(default_factory=list)  # sides of the PNG files, for icons outside the game
     extent: dict[str, tuple[int, int]] = field(default_factory=dict)  # animation -> size of the body
 
     def frame(self, animation: str | None = None, index: int = 0) -> Canvas:
@@ -87,7 +88,8 @@ def _load(path: Path) -> Sprite:
     raw = _read(path)
     if unknown := set(raw) - KNOWN:
         raise ValueError(f"unknown fields {sorted(unknown)}")
-    common = dict(id=path.stem, category=path.parent.name, margins=raw.get("margins"), lint=raw.get("lint", {}))
+    common = dict(id=path.stem, category=path.parent.name, margins=raw.get("margins"), lint=raw.get("lint", {}),
+                  squares=raw.get("squares", []))
     if "generator" in raw:
         module, func = raw["generator"].rsplit(".", 1)
         frames, animations = getattr(importlib.import_module(f"pix.gen.{module}"), func)(**raw.get("params", {}))

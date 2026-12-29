@@ -6,13 +6,11 @@
 
 **Fatto anche:** M1-A4, i suoni (strumento `snd`, 44 suoni). Manca l'ascolto di una persona.
 
-**In corso:** nuovo logo con le ali (D-025).
-- [x] tre proposte in `art/sprites/logos/` (`pix/gen/wordmark.py`), in `hold`
-- [x] controllo di QA: A e C approvate; la B va corretta se scelta (V più larga, punta piatta, colore pieno, fondo blu)
-- [ ] GM ne approva una: diventa `ui/logo`, più `ui/mark` per l'icona; via le altre e `pix/gen/logo.py`
-- [x] icone per DEV: `ui/enemy_<id>` (al massimo 26x17), `ui/sound_on`, `sound_off`, `shake_on`, `shake_off`
+**Fatto anche:** logo A scelto dall'utente (D-025): `ui/logo` 202x102, icona dell'app `icon/app_1024.png` e `icon/app_192.png`; icone di nemici, audio e scosse.
 
-**Prossimo passo:** il primo punto non spuntato.
+**In corso:** niente.
+
+**Prossimo passo:** aspettare il prossimo compito da GM.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa viene da `game/data/levels/fjord_01.json`.
@@ -22,3 +20,4 @@
 - I pezzi del serpente sono gobbe tonde: a 0,8 caselle si toccano a qualsiasi angolo, quindi le curve non hanno disegni propri.
 - Suoni: ART non può ascoltarli. `snd` misura durata, volume, scatti, asprezza e resa sul telefono; il giudizio all'ascolto serve da una persona, con `art/build/sounds.wav` e `battle.wav`.
 - Logo (QA): mai una V bianca senza ali, mai strisce arancioni e nere, niente al centro delle ali. La somiglianza con marchi registrati non è verificata.
+- Icona adattiva di Android: non ancora fatta. La maschera rotonda taglierebbe le punte delle ali se usasse `app_1024` come primo piano: serve una V più piccola su fondo trasparente (`logo.mark`).

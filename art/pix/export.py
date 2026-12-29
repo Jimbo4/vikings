@@ -27,6 +27,23 @@ def write(s: Sprite, root: Path) -> Path:
     return png
 
 
+def squares(s: Sprite, root: Path) -> list[Path]:
+    """Icons for the stores and the browser: `<id>_<side>.png`, opaque, without metadata."""
+    out, image = [], s.frames[0].to_image()
+    if image.width != image.height or image.getextrema()[3][0] < 255:
+        raise ValueError(f"{s.id}: an icon must be square and without transparency")
+    for side in s.squares:
+        times = side // image.width if side % image.width == 0 else 2 * side // image.width  # whole pixels, then halved
+        if times * image.width not in (side, 2 * side):
+            raise ValueError(f"{s.id}: {side} is not a multiple of half of {image.width}")
+        big = image.convert("RGB").resize((image.width * times,) * 2, Image.NEAREST)
+        path = root / s.category / f"{s.id}_{side}.png"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        (big if big.width == side else big.resize((side, side), Image.BOX)).save(path, optimize=True)
+        out.append(path)
+    return out
+
+
 def fonts(root: Path) -> list[Path]:
     """BMFont files. `<name>` is plain and takes any colour; `<name>_outline` has the ink outline baked in."""
     folder, out = root / "fonts", []

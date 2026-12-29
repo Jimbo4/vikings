@@ -1,0 +1,7 @@
+# Icon of the app: a full square. The stores round the corners by themselves.
+generator = "logo.icon"
+pivot = [64, 64]
+squares = [1024, 192]
+[lint]
+tones = "carved letters need light, middle and shade (D-025)"
+detail = "edges of carved letters, seen large"

@@ -1,8 +1,0 @@
-# B. Longship: the word is the hull. Proposal for D-025.
-generator = "wordmark.title"
-pivot = [0, 0]
-[params]
-design = "ice"
-[lint]
-tones = "carved letters need light, middle and shade (D-025)"
-detail = "edges of carved letters, seen large"

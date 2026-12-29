@@ -1,3 +1,6 @@
-# The name of the game, for the first screen.
+# The name of the game, for the first screen (D-025).
 generator = "logo.title"
-pivot = [83, 27]
+pivot = [101, 51]
+[lint]
+tones = "carved letters need light, middle and shade (D-025)"
+detail = "edges of carved letters, seen large"

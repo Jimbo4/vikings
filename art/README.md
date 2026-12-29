@@ -86,5 +86,6 @@ frames = [[["body_blue", 4, 4]], [["body_blue", 4, 5]]]
 - `over` elenca le parti davanti a tutte. `["parte", x, y, "flip"]` la specchia.
 - `size_class` è la classe di `sizes.toml`; `body` elenca le parti da misurare.
 - `extends = "_base"` parte da un altro file, con percorso relativo. `sprites/_people.toml` contiene l'unica figura umana. I file che iniziano con `_` non sono sprite. I dieci vichinghi usano così lo stesso scheletro.
+- `squares = [1024, 192]` esporta icone quadrate e opache (`icon/app_1024.png`) al posto della striscia con il JSON.
 - `generator = "terrain.land"` con `[params]` usa una funzione di `pix/gen/` al posto delle griglie.
 - `[lint] outline = "motivo"` disattiva un controllo e spiega perché.

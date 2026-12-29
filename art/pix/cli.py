@@ -45,8 +45,14 @@ def cmd_build(a) -> int:
         print(f"held back, see export.toml: {', '.join(f'{s.category}/{s.id}' for s in held)}")
 
     def write(where: Path) -> list[Path]:
-        made = [export.write(s, where) for s in sprites if s not in held]
-        return [f for png in made for f in (png, png.with_suffix(".json"))] + (export.fonts(where) if fonts else [])
+        made = []
+        for s in (s for s in sprites if s not in held):
+            if s.squares:
+                made += export.squares(s, where)
+            else:
+                png = export.write(s, where)
+                made += [png, png.with_suffix(".json")]
+        return made + (export.fonts(where) if fonts else [])
 
     if not a.verify:
         write(root)
