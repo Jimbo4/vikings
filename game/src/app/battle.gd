@@ -11,8 +11,12 @@ const DRAG_START := 5.0
 const NOTICE_SECONDS := 2.5
 ## Time to see the last jump, or the party, before the result.
 const END_DELAY := 2.2
+## Vikings that jump together do not shout together.
+const LEAP_GAP := 0.15
 
 var simulation: Simulation
+var settings := Settings.new()
+var sounds := SoundPlayer.new(SoundBank.load_default())
 var layout: BattleLayout
 var placement: Placement
 var selected: Tower
@@ -70,6 +74,7 @@ func _init() -> void:
 	_interface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_interface)
+	add_child(sounds)
 
 
 func _ready() -> void:
@@ -83,6 +88,8 @@ func start(content: Content, level_id: String, match_seed: int) -> void:
 	placement = null
 	selected = null
 	paused = false
+	sounds.stop_all()
+	sounds.enabled = settings.is_on("sound")
 	_clock = 0.0
 	_pending = 0.0
 	_ended_at = INF
@@ -159,6 +166,7 @@ func _process(delta: float) -> void:
 ## One frame. Tests call it directly.
 func advance(delta: float) -> void:
 	real_clock += delta
+	sounds.advance(real_clock)
 	if not is_stopped() or simulation.is_over():
 		_clock += delta * speed
 	if not is_stopped():
@@ -178,6 +186,8 @@ func advance(delta: float) -> void:
 	if real_clock - _ended_at >= END_DELAY:
 		_ended_at = INF
 		_end.open_result()
+		if not simulation.is_won():
+			sounds.play("defeat")
 	_refresh_panels()
 
 
@@ -193,6 +203,7 @@ func _is_placing_raft() -> bool:
 func _handle_events() -> void:
 	for event: Dictionary in simulation.take_events():
 		_actors.show_event(event)
+		sounds.play(EventSounds.id_for(event, simulation))
 		match event["type"]:
 			"raft_placed":
 				_terrain.queue_redraw()
@@ -206,6 +217,8 @@ func _handle_events() -> void:
 			"match_ended":
 				cancel()
 				_ended_at = real_clock
+				if event["won"]:
+					sounds.play("victory")
 
 
 func _show_jumps(event: Dictionary) -> void:
@@ -215,6 +228,8 @@ func _show_jumps(event: Dictionary) -> void:
 	for i: int in leaving.size():
 		var viking: String = leaving[i]
 		_shore.jump(viking, event["pos"])
+		sounds.play_later("viking_leap", i * LEAP_GAP)
+		sounds.play_later("valhalla", ShoreView.JUMP_SECONDS / speed)
 		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
 		_shouts.say(viking, is_last, _shore.above_jump(viking, event["pos"]), bounds)
 
@@ -239,21 +254,31 @@ func play(command: Dictionary) -> bool:
 	var error: String = simulation.apply(command)
 	if error != "":
 		notify(tr("error." + error))
+		sounds.play("ui_error")
 	_handle_events()
 	return error == ""
 
 
 func toggle_pause() -> void:
 	paused = not paused
+	sounds.play("pause_on" if paused else "pause_off")
 
 
 func toggle_speed() -> void:
 	speed = 3 - speed
+	sounds.play("ui_tap")
+
+
+func toggle_setting(key: String) -> void:
+	settings.toggle(key)
+	sounds.enabled = settings.is_on("sound")
+	sounds.play("ui_tap")
 
 
 func open_runes() -> void:
 	cancel()
 	_runes.open_next()
+	sounds.play("ui_open")
 
 
 func call_wave() -> void:
@@ -264,6 +289,7 @@ func begin_tower(type: String) -> void:
 	var marked: Vector2i = _planning.marked_cell
 	cancel()
 	placement = Placement.for_tower(simulation, type)
+	sounds.play("ui_open")
 	if marked != SimGrid.NO_CELL:
 		placement.aim(SimGrid.center(marked))
 
@@ -271,10 +297,12 @@ func begin_tower(type: String) -> void:
 func begin_raft(index: int) -> void:
 	cancel()
 	placement = Placement.for_raft(simulation, index)
+	sounds.play("ui_open")
 
 
 func rotate_raft() -> void:
 	placement.rotate()
+	sounds.play("ui_rotate")
 
 
 func confirm() -> void:
@@ -286,6 +314,12 @@ func cancel() -> void:
 	placement = null
 	selected = null
 	_planning.marked_cell = SimGrid.NO_CELL
+
+
+## The player gives up what is in the panel.
+func close_panel() -> void:
+	cancel()
+	sounds.play("ui_close")
 
 
 func upgrade_selected() -> void:
@@ -330,14 +364,20 @@ func _press(pos: Vector2) -> void:
 			_press_confirms = true
 		else:
 			placement.aim((pos - layout.field) / BattleLayout.CELL)
+			sounds.play("ui_tap")
 		return
+	var was_open: bool = selected != null
 	cancel()
 	if simulation.state.tower_at.has(cell):
 		selected = simulation.state.tower_at[cell]
 		_tell_received_runes()
+		sounds.play("ui_open")
 	elif simulation.state.grid.is_buildable(cell):
 		_planning.marked_cell = cell
 		notify(tr("ui.choose_tower"))
+		sounds.play("ui_tap")
+	elif was_open:
+		sounds.play("ui_close")
 
 
 ## Runes that come from a menhir are not in the slots of the panel.

@@ -107,3 +107,4 @@ ui.replace,Which one goes?,Quale togli?
 ui.replace_note,The rune you replace is lost.,La runa sostituita va persa.
 ui.second_copy,stronger,più forte
 ui.received_runes,From the menhir: {runes},Dal Menhir: {runes}
+ui.touch_tower,Touch a tower:\nit works for every tower of that type.,Tocca una torre:\nvale per tutte le torri di quel tipo.

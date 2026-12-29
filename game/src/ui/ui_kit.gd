@@ -6,6 +6,7 @@ extends RefCounted
 
 ## Titles and numbers, upper case only.
 const SAGA: Font = preload("res://assets/fonts/saga_outline.fnt")
+const SAGA_PLAIN: Font = preload("res://assets/fonts/saga.fnt")
 ## Sentences. The plain version is for white backgrounds.
 const SKALD: Font = preload("res://assets/fonts/skald_outline.fnt")
 const SKALD_PLAIN: Font = preload("res://assets/fonts/skald.fnt")
@@ -33,6 +34,7 @@ static func theme() -> Theme:
 	result.set_constant("line_spacing", "Label", 0)
 	result.set_stylebox("panel", "Panel", plane(Palette.INK_SOFT))
 	_button(result, "Button", StyleBoxEmpty.new(), StyleBoxEmpty.new(), StyleBoxEmpty.new())
+	_button(result, "PlaneButton", plane(Palette.INK_SOFT), plane(Palette.STONE), plane(Palette.INK_SOFT))
 	_button(result, "SoftButton", plane(Palette.STONE_DARK), plane(Palette.STONE), plane(Palette.STONE_DARK))
 	_button(result, "GoldButton", plane(Palette.GOLD), plane(Palette.FIRE), plane(Palette.STONE_DARK))
 	return result
@@ -58,6 +60,16 @@ static func _button(result: Theme, type: String, normal: StyleBox, pressed: Styl
 	result.set_stylebox("hover_pressed", type, pressed)
 	result.set_stylebox("disabled", type, disabled)
 	result.set_stylebox("focus", type, StyleBoxEmpty.new())
+
+
+## Texts and symbols are dark on gold and white elsewhere.
+static func on_gold(parts: Array[Control], is_gold: bool = true) -> void:
+	for part: Control in parts:
+		if part is Label:
+			part.add_theme_font_override("font", SAGA_PLAIN if is_gold else SAGA)
+			part.add_theme_color_override("font_color", Palette.INK if is_gold else Palette.SNOW)
+		else:
+			part.self_modulate = Palette.INK if is_gold else Color.WHITE
 
 
 ## Shows a button lower than the area that can be touched.

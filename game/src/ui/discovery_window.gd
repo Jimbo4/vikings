@@ -19,11 +19,12 @@ func _show_first() -> void:
 	UiKit.title(page, Vector2(108, 47), tr("bindrune.%s.name" % id), UiKit.CENTER)
 	UiKit.paragraph(page, Rect2(8, 61, 200, 36), tr("bindrune.%s.desc" % id), UiKit.CENTER)
 	var next: Button = UiKit.button(page, Rect2(61, 101, 94, UiKit.TOUCH), guarded(_next), "GoldButton")
-	Icon.create(next, Vector2(47, 13), "confirm")
+	UiKit.on_gold([Icon.create(next, Vector2(47, 13), "confirm")])
 
 
 func _next() -> void:
 	_waiting.pop_front()
+	_battle.sounds.play("ui_close")
 	if _waiting.is_empty():
 		hide()
 	else:

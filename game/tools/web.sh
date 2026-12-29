@@ -14,14 +14,17 @@ Usage: game/tools/web.sh COMMAND
 
   templates [FILE]  Get the official web template of Godot ${VERSION} (1.3 GB
                     download, or FILE if already on disk), check it, keep 10 MB.
-  build             Export the game to game/build/web.
-  serve             Serve the last build on this computer's local address only.
+  build [FOLDER]    Export the game (default game/build/web).
+  serve [FOLDER]    Serve a build on this computer's local address only.
 
 PORT changes the port (default 8060). Nothing is published online.
 EOF
 }
 
+folder="${2:-}"
+[ -z "$folder" ] || [ "$1" = templates ] || { mkdir -p "$folder" && folder="$(cd "$folder" && pwd)"; }
 cd "$(dirname "$0")/.."
+folder="${folder:-$PWD/build/web}"
 case "${1:-}" in
 templates)
     mkdir -p build/templates
@@ -36,18 +39,18 @@ templates)
     ;;
 build)
     [ -f build/templates/web_nothreads_release.zip ] || { echo "Run '$0 templates' first" >&2; exit 1; }
-    mkdir -p build/web
+    mkdir -p "$folder" build
     touch build/.gdignore
     godot --headless --path . --import >/dev/null 2>&1
-    godot --headless --path . --quiet --export-release Web build/web/index.html
-    du -sh build/web
+    godot --headless --path . --quiet --export-release Web "$folder/index.html"
+    du -sh "$folder"
     ;;
 serve)
-    [ -f build/web/index.html ] || { echo "Run '$0 build' first" >&2; exit 1; }
+    [ -f "$folder/index.html" ] || { echo "Run '$0 build' first" >&2; exit 1; }
     address="$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || hostname -I 2>/dev/null | cut -d' ' -f1)"
     [ -n "$address" ] || { echo "No local network address found" >&2; exit 1; }
     echo "Open http://$address:$PORT on a phone connected to the same Wi-Fi. Ctrl+C stops."
-    exec python3 -I tools/web_serve.py "$address" "$PORT" build/web
+    exec python3 -I tools/web_serve.py "$address" "$PORT" "$folder"
     ;;
 *)
     usage

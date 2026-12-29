@@ -22,4 +22,4 @@ func open_result() -> void:
 		numbers = "%d/%d" % [state.waves_started, state.level["waves"].size()]
 	UiKit.title(page, Vector2(103, y + 36), numbers)
 	var again: Button = UiKit.button(page, Rect2(50, y + 57, 116, UiKit.TOUCH), guarded(_battle.restart), "GoldButton")
-	UiKit.title(again, Vector2(58, 10), tr("ui.play_again"), UiKit.CENTER)
+	UiKit.on_gold([UiKit.title(again, Vector2(58, 10), tr("ui.play_again"), UiKit.CENTER)])

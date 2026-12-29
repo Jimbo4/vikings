@@ -57,7 +57,8 @@ func _show() -> void:
 	for id: String in _options:
 		lines = maxi(lines, UiKit.line_count(tr("rune.%s.desc" % id), TEXT_WIDTH))
 		rows = maxi(rows, _fusion_rows(id).size())
-	var rise: float = TEXT_Y + lines * LINE + rows * FUSION_ROW - 2.0
+	var hint_lines: int = UiKit.line_count(tr("ui.touch_tower"), TEXT_WIDTH)
+	var rise: float = TEXT_Y + (lines + hint_lines) * LINE + rows * FUSION_ROW + 2.0
 	open(rise)
 	var key: String = "ui.replace" if replacing else ("ui.choose_rune" if _is_offer else "ui.inscribe")
 	UiKit.title(page, Vector2(108, 8), tr(key), UiKit.CENTER)
@@ -72,6 +73,8 @@ func _show() -> void:
 	UiKit.paragraph(page, Rect2(108 - TEXT_WIDTH / 2.0, TEXT_Y, TEXT_WIDTH, lines * LINE), text, UiKit.CENTER)
 	if rune != "" and not replacing:
 		_show_fusions(TEXT_Y + lines * LINE + 11.0)
+		var hint := Rect2(108 - TEXT_WIDTH / 2.0, rise - hint_lines * LINE, TEXT_WIDTH, hint_lines * LINE)
+		UiKit.paragraph(page, hint, tr("ui.touch_tower"), UiKit.CENTER).modulate = Palette.STONE_LIGHT
 	_show_towers(rise)
 
 
@@ -90,6 +93,7 @@ func _add_option(shown: Array, index: int, replacing: bool) -> void:
 
 func _choose(id: String) -> void:
 	rune = id
+	_battle.sounds.play("ui_tap")
 	_show()
 
 
@@ -165,7 +169,7 @@ func _show_slots(column: TowerColumn, held: Array, is_open: bool) -> void:
 			Icon.create(column, at, "runes/" + held[i])
 		elif i == held.size() and is_open:
 			UiKit.panel(column, Rect2(at - Vector2(6, 6), Vector2(13, 13)), Palette.GOLD)
-			UiKit.title(column, at + Vector2(1, -3), "+", UiKit.CENTER)
+			UiKit.on_gold([UiKit.title(column, at + Vector2(1, -3), "+", UiKit.CENTER)])
 		else:
 			Icon.create(column, at, "slot")
 
@@ -210,6 +214,7 @@ func _inscribe(type: String, slot: int) -> void:
 
 ## Closing keeps everything: the runes wait in the bottom panel.
 func _close() -> void:
+	_battle.sounds.play("ui_close")
 	if _full_type != "":
 		_full_type = ""
 		_show()

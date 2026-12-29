@@ -5,6 +5,7 @@ extends Control
 
 const HEIGHT := 19.0
 const HURRY_SECONDS := 5
+const SWITCHES: Array[String] = ["sound"]
 const PORTRAIT := Vector2(26.0, 17.0)
 
 var _battle: Battle
@@ -16,6 +17,8 @@ var _seconds: Label
 var _fast: Panel
 var _pause: Icon
 var _tab: Panel
+## Setting -> icon of its switch, shown while the game is paused.
+var _switches: Dictionary[String, Icon] = {}
 var _forecast_wave: int = -2
 
 
@@ -39,6 +42,11 @@ func setup(battle: Battle) -> void:
 	var pause: Button = UiKit.button(self, Rect2(189, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
 	_pause = Icon.create(pause, Vector2(14, 9), "pause")
 	_tab = UiKit.panel(self, Rect2(), Palette.INK_SOFT)
+	# On the right edge, over the cliffs: no free cell is covered.
+	for key: String in SWITCHES:
+		var place := Rect2(BattleLayout.WIDTH - UiKit.TOUCH, 41.0 + _switches.size() * (UiKit.TOUCH + 1.0), UiKit.TOUCH, UiKit.TOUCH)
+		var button: Button = UiKit.button(self, place, battle.toggle_setting.bind(key), "PlaneButton")
+		_switches[key] = Icon.create(button, Vector2(13, 13), "")
 
 
 func refresh() -> void:
@@ -49,6 +57,9 @@ func refresh() -> void:
 	_show_countdown(s)
 	_fast.visible = _battle.speed > 1
 	_pause.symbol = "play" if _battle.paused else "pause"
+	for key: String in _switches:
+		_switches[key].symbol = key + ("_on" if _battle.settings.is_on(key) else "_off")
+		_switches[key].get_parent().visible = _battle.paused
 	var wave: int = s.waves_started if s.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] else -1
 	if wave != _forecast_wave:
 		_forecast_wave = wave

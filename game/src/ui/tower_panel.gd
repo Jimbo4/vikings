@@ -62,6 +62,7 @@ func refresh() -> void:
 	_upgrade.visible = cost >= 0
 	_upgrade.disabled = simulation.check({"type": "upgrade", "cell": tower.cell}) != ""
 	_cost.text = str(cost)
+	UiKit.on_gold([_arrow, _cost], not _upgrade.disabled)
 	for part: Control in [_arrow, _cost]:
 		UiKit.dim(part, _upgrade.disabled)
 

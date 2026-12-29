@@ -11,7 +11,7 @@ func _texts(prefix: String, suffix: String, language: String) -> Dictionary[Stri
 	while not file.eof_reached():
 		var row: PackedStringArray = file.get_csv_line()
 		if row.size() > column and row[0].begins_with(prefix) and row[0].ends_with(suffix):
-			found[row[0]] = row[column]
+			found[row[0]] = row[column].c_unescape()
 	return found
 
 
@@ -21,7 +21,7 @@ func test_fonts_have_every_letter() -> void:
 		var texts: Dictionary[String, String] = _texts("", "", language)
 		check(texts.size() > 50, "texts found")
 		for key: String in texts:
-			for letter: String in blanks.sub(texts[key], "", true):
+			for letter: String in blanks.sub(texts[key].replace("\n", ""), "", true):
 				check(UiKit.SKALD.has_char(letter.unicode_at(0)), "skald has no %s (%s)" % [letter, key])
 			if key.ends_with(".name") or key in ["ui.choose_rune", "ui.inscribe", "ui.replace", "ui.victory", "ui.defeat", "ui.play_again", "ui.raft"]:
 				for letter: String in texts[key].to_upper():

@@ -16,5 +16,6 @@ func _ready() -> void:
 		return
 	_status.hide()
 	var battle := Battle.new()
+	battle.settings = Settings.open()
 	add_child(battle)
 	battle.start(content, FIRST_LEVEL, randi())

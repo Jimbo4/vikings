@@ -12,7 +12,12 @@
 
 **Fatto anche:** f) versione web. `game/tools/web.sh build` e poi `serve`: basta http, il motore senza thread non chiede https. Provata in Chrome emulando un telefono (tocchi, 60 fps); manca la prova su un telefono vero. I template sono già in `game/build/templates` (fuori da git).
 
-**Prossimo passo:** attendere GM. Candidati: suoni di ART (`game/assets/audio/sounds.json`: `files`, `gap`, `voices`; serve un interruttore), poi D3.
+**Poi, nell'ordine di GM:**
+- [x] suoni di ART con interruttore (si vede in pausa, sul bordo destro) e tre note di GM sull'interfaccia
+- [ ] schermata iniziale: logo sul fiordo e un pulsante; icona in `project.godot` e nella versione web. Dopo l'avviso di ART che `ui/logo` e icona sono esportati. Poi rigenerare la versione web e avvisare GM
+- [ ] D3: b) scosse, lampi (massimo 3 al secondo, interruttore `shake`: icone già in `ui/`), numeri, fermi immagine, raggio `effects/valhalla_beam` quando un vichingo arriva sul nemico; c) prestazioni; d) riordino
+
+**Prossimo passo:** il primo non spuntato.
 
 **Da sapere:**
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
@@ -30,3 +35,4 @@
 - Scelte di DEV non scritte in `vision.md`: i tre colpi di Berkano si dividono l'armatura, altrimenti contro la Nave scudata varrebbero meno di uno; il ghiaccio appena formato non si frantuma nello stesso istante; con la runa sulla singola torre, vendere la torre restituisce le rune; `hp_factor` nelle ondate aumenta la vita dei nemici.
 - La striscia sotto la barra mostra la prossima ondata con gli sprite ritagliati; se esiste `ui/enemy_<id>` (al massimo 26x17 px) usa quello.
 - Le rune si scelgono e si incidono nello stesso foglio: la runa offerta è presa solo quando si tocca una torre. Chiudendo il foglio resta in attesa nel pannello.
+- `game/build/web` è la versione condivisa: per le prove usare `game/tools/web.sh build CARTELLA` e `serve CARTELLA`.

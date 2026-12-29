@@ -20,7 +20,7 @@ func setup(battle: Battle) -> void:
 	Icon.create(self, Vector2(205, 11), "coin")
 	_text = UiKit.paragraph(self, TEXT)
 	const Y := 51.0
-	Icon.create(UiKit.button(self, Rect2(4, Y, 48, UiKit.TOUCH), battle.cancel, "SoftButton"), Vector2(24, 13), "close")
+	Icon.create(UiKit.button(self, Rect2(4, Y, 48, UiKit.TOUCH), battle.close_panel, "SoftButton"), Vector2(24, 13), "close")
 	_rotate = UiKit.button(self, Rect2(56, Y, 48, UiKit.TOUCH), battle.rotate_raft, "SoftButton")
 	Icon.create(_rotate, Vector2(24, 13), "rotate")
 	_confirm = UiKit.button(self, Rect2(118, Y, 94, UiKit.TOUCH), battle.confirm, "GoldButton")
@@ -35,6 +35,7 @@ func refresh() -> void:
 	_rotate.visible = placement.is_raft()
 	_confirm.disabled = not placement.can_confirm()
 	UiKit.dim(_confirm.get_child(0), _confirm.disabled)
+	UiKit.on_gold([_confirm.get_child(0)], not _confirm.disabled)
 	var key: String = "ui.raft" if placement.is_raft() else "tower.%s.name" % placement.tower_type
 	var cost: int = _battle.simulation.raft_cost(placement.raft) if placement.is_raft() else _battle.simulation.build_cost(placement.tower_type)
 	_name.text = tr(key)

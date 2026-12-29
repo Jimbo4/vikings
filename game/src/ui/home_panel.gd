@@ -13,6 +13,7 @@ var _wave: Button
 var _wave_icon: Icon
 var _bonus: Control
 var _bonus_text: Label
+var _bonus_coin: Icon
 var _towers: Array[TowerColumn] = []
 var _prices: Array[Control] = []
 ## What each price row shows, to rebuild it only when it changes.
@@ -50,7 +51,13 @@ func setup(battle: Battle) -> void:
 	_bonus.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wave.add_child(_bonus)
 	_bonus_text = UiKit.title(_bonus, Vector2(27, 11))
-	Icon.create(_bonus, Vector2(60, 15), "coin")
+	_bonus_coin = Icon.create(_bonus, Vector2(60, 15), "coin")
+	# Dark like the text, with the slot of a coin.
+	var slot := ColorRect.new()
+	slot.color = Palette.GOLD
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bonus_coin.add_child(slot)
+	UiKit.place(slot, Rect2(-1, -2, 2, 4))
 	_hand = UiKit.button(self, Rect2(WAVE.position, Vector2.ONE * UiKit.TOUCH), battle.open_runes, "SoftButton")
 	UiKit.lower_top(_hand, 2.0)
 	_hand_icon = Icon.create(_hand, Vector2(13, 14), "")
@@ -90,3 +97,4 @@ func _refresh_wave(s: SimState) -> void:
 	_bonus_text.text = "+%d" % bonus
 	_wave_icon.position.x = 16.0 if _bonus.visible else floorf(_wave.size.x / 2.0)
 	UiKit.dim(_wave_icon, _wave.disabled)
+	UiKit.on_gold([_wave_icon, _bonus_text, _bonus_coin], not _wave.disabled)

@@ -60,6 +60,8 @@ func _run() -> void:
 	await _frames(2)
 	for step: String in steps:
 		await _do(step.get_slice(":", 0), step.substr(step.find(":") + 1))
+	_device.free()
+	await SoundPlayer.let_go(self)
 	quit()
 
 

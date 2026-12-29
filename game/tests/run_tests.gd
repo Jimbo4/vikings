@@ -25,7 +25,13 @@ var _catcher := ErrorCatcher.new()
 func _initialize() -> void:
 	OS.add_logger(_catcher)
 	# Deferred: nodes enter the tree and receive input only after the start.
-	(func() -> void: quit(_run())).call_deferred()
+	_run_and_quit.call_deferred()
+
+
+func _run_and_quit() -> void:
+	var code: int = _run()
+	await SoundPlayer.let_go(self)
+	quit(code)
 
 
 func _run() -> int:

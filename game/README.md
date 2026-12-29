@@ -26,7 +26,8 @@ game/tools/web.sh --help                  # versione web, servita solo sulla ret
 | `src/sim/` | Simulazione, senza nodi né grafica |
 | `src/view/` | Disegno del campo, letto dallo stato della simulazione. Dimensioni e pivot degli sprite vengono dai loro JSON |
 | `src/ui/` | Barra in alto, pannelli in basso, fogli che salgono dal basso (`modal.gd`), secondo `art/STYLE.md`. `ui_kit.gd` ha tema, caratteri e piani |
-| `src/app/` | `battle.gd` fa scorrere il tempo e traduce i tocchi in mosse; `placement.gd` è ciò che si sta posando |
+| `src/audio/` | Suoni. `event_sounds.gd` ricava il nome dai campi dell'evento, `sound_player.gd` rispetta i limiti di `assets/audio/sounds.json`. Un nome assente è silenzio voluto |
+| `src/app/` | `battle.gd` fa scorrere il tempo e traduce i tocchi in mosse; `placement.gd` è ciò che si sta posando; `settings.gd` sono le scelte del giocatore, in `user://settings.json` |
 | `tools/` | Partite automatiche, bot di esempio, giocatore a tocchi (`screen_player.gd`), schermate, versione web |
 | `tests/unit/` | Test di DEV |
 | `tests/qa/` | Bot e test di QA: i file `test_*.gd` vengono eseguiti da `run.sh` |
