@@ -7,8 +7,8 @@ const LIMIT := 20 * 60 * SimState.TICK_RATE
 const STYLES: Array[Dictionary] = [{}, {"random": true}, {"call": "rush", "rafts": "random"}, {"rafts": "maze"}]
 
 
-func _play(style: Dictionary, match_seed: int) -> Simulation:
-	var simulation := Simulation.new(content_with(), LEVEL, match_seed)
+func _play(style: Dictionary, match_seed: int, level: String = LEVEL, options: Dictionary = {}) -> Simulation:
+	var simulation := Simulation.new(content_with(), level, match_seed, options)
 	var bot: Bot = StyleBot.new()
 	bot.arguments = style
 	bot.rng.seed = match_seed
@@ -27,6 +27,21 @@ func test_matches_end_and_can_be_repeated() -> void:
 		equal(played.is_won(), not played.state.vikings.is_empty(), "outcome and vikings left with %s" % [style])
 		var again: Simulation = Simulation.replay(content_with(), LEVEL, 7, played.history, played.state.tick)
 		equal(again.state_hash(), played.state_hash(), "replay with %s" % [style])
+
+
+## Moving ice, wider offers, a rune at the start and the towers of the tree.
+func test_the_second_level_with_the_whole_tree() -> void:
+	var content: Content = content_with()
+	var loadout := Loadout.new()
+	for id: String in content.yggdrasil:
+		loadout.nodes[id] = content.yggdrasil[id]["costs"].size()
+	loadout.hand.assign(["war_horn", "sacred_oak", "brazier", "menhir"])
+	var options: Dictionary = {"loadout": loadout}
+	var played: Simulation = _play({"main": "war_horn"}, 7, "fjord_02", options)
+	check(played.is_over() and played.state.stats.towers_built.get("war_horn", 0) > 0, "the match ends, with the towers of the tree")
+	check(not played.state.inscriptions["war_horn"].is_empty(), "runes on the main tower")
+	var again: Simulation = Simulation.replay(content, "fjord_02", 7, played.history, played.state.tick, options)
+	equal(again.state_hash(), played.state_hash(), "replay")
 
 
 ## G-04: gold is never negative and is always accounted for.

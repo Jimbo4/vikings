@@ -7,5 +7,7 @@
   "maze": {"rafts": "maze"},
   "no_runes": {"use_runes": false, "main": ""},
   "patient": {"call": "patient"},
-  "rush": {"call": "rush"}
+  "rush": {"call": "rush"},
+  "oak": {"main": "sacred_oak", "hand": ["catapult", "sacred_oak", "brazier", "menhir"]},
+  "horn": {"main": "war_horn", "hand": ["war_horn", "brazier", "eagle_peak", "menhir"]}
 }

@@ -17,12 +17,14 @@
 - M2 gruppo A, punto 1: il bot rispetta il limite per tipo (`tower_limit`), `balance.py --difficulty` controlla i traguardi di `docs/m2.md` e gioca anche il bot di esempio (`example`). Tolti gli stili `blind_`: G-23 è ridefinito.
 - M2 gruppo A, punto 2: `qa/reports/m2-balance.md`. Il limite 4 non ferma la Vedetta; proposta: limite 3 e armatura 12 alla Nave scudata.
 - M2 gruppo A, punto 3: `qa/reports/m2-group-a.md`. Nuovi: `test_save_chaos.gd`, `tower_lab.gd`; `real_launch.gd` passa dalla mappa.
+- M2 gruppo A approvato (088a6d7), difetti corretti (e65d6c1).
+- M2 gruppo B, punto 1: il bot gioca il livello 2 (valuta la rotta con entrambi i gruppi di lastre, sa che il Braciere scioglie), usa nodi, offerte di 1-3 rune e cambio d'offerta. `rune_measure.gd` prova Laguz, spinte e torri che colpiscono solo i volanti.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Gruppo A approvato (088a6d7), difetti corretti (e65d6c1). Aspettare la consegna del gruppo B.
+- [ ] Gruppo B, punto 2, quando DEV consegna: giro unico su livello 2, tre difficoltà, albero vuoto e pieno (G-20), G-16, salvataggi vecchi. Comandi: `qa/balance.py --seeds 40 --level fjord_02 --difficulty ... [--loadout all]`, `rune_lab.gd --max=3`.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere

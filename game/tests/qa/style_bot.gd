@@ -19,7 +19,7 @@ extends Bot
 ##   max_towers  stops building at this number and only upgrades
 ##   save        how much more than the gold in hand a purchase may cost before
 ##               the bot prefers a cheaper one
-##   random      true plays random accepted moves, never selling or undoing
+##   random      true plays random accepted moves, never taking anything back
 
 const TowerValue := preload("res://tests/qa/tower_value.gd")
 const DEFAULTS: Dictionary = {
@@ -32,7 +32,7 @@ var _style: Dictionary
 var _value: TowerValue
 var _gold_seen: int = -1
 ## Possible rafts for `_rafts_key`: finding them is slow, and they change only
-## with the grid. Each one is {"command", "cost", "route", "cells"}.
+## with the grid and its ice. Each one is {"command", "cost", "route", "cells"}.
 var _rafts: Array[Dictionary] = []
 var _rafts_key: Array = []
 var _raft_wave: int = -1
@@ -112,7 +112,7 @@ func _buy_raft(simulation: Simulation, raft: Dictionary) -> bool:
 
 func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
 	var state: SimState = simulation.state
-	var key: Array = [state.waves_started, state.rafts_bought]
+	var key: Array = [state.waves_started, state.rafts_bought, state.grid.ice]
 	if key != _rafts_key:
 		_rafts_key = key
 		_rafts.clear()
@@ -136,7 +136,11 @@ func _take_runes(simulation: Simulation) -> void:
 	while not simulation.state.offers.is_empty():
 		var types: Array[String] = _rune_types(simulation)
 		var offer: Array = simulation.state.offers[0]
-		var choice: int = 1 if _rune_score(simulation, offer[1], types[0]) > _rune_score(simulation, offer[0], types[0]) else 0
+		var scores: Array = offer.map(func(rune: String) -> float: return _rune_score(simulation, rune, types[0]))
+		# Nothing that makes a bindrune: worth another try, when a node allows it.
+		if scores.max() < 1.0 and simulation.apply({"type": "reroll"}) == "":
+			continue
+		var choice: int = scores.find(scores.max())
 		simulation.apply({"type": "choose_rune", "choice": choice})
 		for type: String in types:
 			if _inscribe(simulation, offer[choice], type):
@@ -148,11 +152,11 @@ func _take_runes(simulation: Simulation) -> void:
 func _rune_types(simulation: Simulation) -> Array[String]:
 	var strength: Dictionary = _value.strength_by_type()
 	var types: Array[String] = []
-	types.assign(simulation.state.content.towers.keys())
+	types.assign(simulation.state.hand)
 	types.sort_custom(func(a: String, b: String) -> bool:
 		return strength.get(a, 0.0) > strength.get(b, 0.0) if strength.get(a, 0.0) != strength.get(b, 0.0) else a < b)
 	for favourite: String in [_style["second"], _style["main"]]:
-		if favourite != "":
+		if types.has(favourite):
 			types.erase(favourite)
 			types.push_front(favourite)
 	return types
@@ -188,7 +192,7 @@ func _inscribe(simulation: Simulation, rune: String, type: String) -> bool:
 func _act_randomly(simulation: Simulation) -> void:
 	var by_kind: Dictionary = {}
 	for move: Dictionary in simulation.legal_moves():
-		if move["type"] not in ["sell", "undo"]:
+		if move["type"] not in ["sell", "undo", "remove_raft"]:
 			by_kind.get_or_add(move["type"], []).append(move)
 	if by_kind.is_empty():
 		return

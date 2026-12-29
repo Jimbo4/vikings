@@ -7,10 +7,12 @@
   qa/balance.py --search 150             looks for stronger styles by mutation
   qa/balance.py --set towers.lookout.cost=60   tries a change of the data
   qa/balance.py --difficulty hard example mixed   one difficulty, with its targets
-  qa/balance.py --nodes a,b              Yggdrasil nodes, once play.gd has them
+  qa/balance.py --level fjord_02 --loadout all mixed oak horn   a level, with the whole tree
+  qa/balance.py --loadout '{"nodes": {"aim": 2}}' mixed         or with some nodes
 
 Without --difficulty the level is played as it is and judged as medium.
-mono_, no_ and main_ styles exist for each tower of the data, example is the
+mono_, no_ and main_ styles exist for each tower that needs no node; a style with a
+"hand" chooses the towers of the guardians, so it needs --loadout. example is the
 inexperienced player of tools/example_bot.gd, the others are in styles.json. Every style plays the same seeds. A style of styles.json
 without "main" is played in equal parts with the runes on each attacking tower, so
 that styles stay comparable. Needs Python 3.9 and Godot, nothing else."""
@@ -28,11 +30,15 @@ from pathlib import Path
 
 GAME = Path(__file__).resolve().parent.parent / "game"
 TOWERS = json.loads((GAME / "data/towers.json").read_text())
-RUNES = list(json.loads((GAME / "data/runes.json").read_text()))
-ATTACKERS = [t for t, data in TOWERS.items() if "attack" in data]
+NODES = json.loads((GAME / "data/yggdrasil.json").read_text())
+GIVEN = {node[node["effect"]] for node in NODES.values() if node["effect"] in ("tower", "rune")}
+RUNES = [r for r in json.loads((GAME / "data/runes.json").read_text()) if r not in GIVEN]
+ALL_ATTACKERS = [t for t, data in TOWERS.items() if "attack" in data]
+ATTACKERS = [t for t in ALL_ATTACKERS if t not in GIVEN]
+WHOLE_TREE = {"nodes": {id: len(node["costs"]) for id, node in NODES.items()}}
 STYLES = {**json.loads((GAME / "tests/qa/styles.json").read_text()),
           **{f"mono_{t}": {"weights": {t: 1}, "main": t} for t in ATTACKERS},
-          **{f"no_{t}": {"weights": {"*": 1, t: 0}} for t in TOWERS},
+          **{f"no_{t}": {"weights": {"*": 1, t: 0}} for t in TOWERS if t not in GIVEN},
           **{f"main_{t}": {"main": t} for t in ATTACKERS},
           "example": {}}
 BOT = "res://tests/qa/style_bot.gd"
@@ -41,6 +47,9 @@ EXAMPLE_BOT = "res://tools/example_bot.gd"
 TARGETS = {"easy": {"example": (0.8, 1.0), "mixed": (0.95, 1.0)},
            "medium": {"example": (0.25, 0.5), "mixed": (0.8, 1.0)},
            "hard": {"example": (0.0, 0.05), "mixed": (0.4, 0.6)}}
+# The same with the whole tree (G-20, qa/plan.md).
+TREE_TARGETS = {"easy": {"random": (0.0, 0.5)}, "medium": {"random": (0.0, 0.5), "no_runes": (0.0, 0.5)},
+                "hard": {"mixed": (0.8, 0.95)}}
 # Matches of one process do not fill all the cores: a few processes together do.
 PROCESSES = 4
 
@@ -53,6 +62,9 @@ def play_all(styles, seeds, setup=(), first=1):
 def play(style, seeds, setup=(), first=1):
     """One dictionary per match, as written by play.gd."""
     bot = EXAMPLE_BOT if style is STYLES["example"] else BOT
+    if "hand" in style:
+        setup = [with_hand(option, style["hand"]) for option in setup]
+        style = {key: value for key, value in style.items() if key != "hand"}
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "out.jsonl"
         command = ["godot", "--headless", "--no-header", "--path", str(GAME), "--script", "res://tools/play.gd", "--",
@@ -66,6 +78,11 @@ def play(style, seeds, setup=(), first=1):
         if done.returncode or not out.exists() or "ERROR" in done.stderr:
             sys.exit(f"play.gd failed:\n{done.stdout}{done.stderr}")
         return [json.loads(line) for line in out.read_text().splitlines()]
+
+
+def with_hand(option, hand):
+    name, _, value = option.partition("=")
+    return f"--loadout={json.dumps(dict(json.loads(value), hand=hand))}" if name == "--loadout" else option
 
 
 def share(part, whole):
@@ -119,7 +136,7 @@ def describe(name, matches):
     rate = win_rate(matches)
     return [name, f"{percent(rate)} ±{100 * margin(rate, len(matches)):.0f}", f"{mean(m['vikings_left'] for m in won):.1f}",
             f"{mean(m['waves_started'] for m in matches):.1f}", f"{mean(m['seconds'] for m in pool):.0f}"] \
-        + [percent(mean(damage_share(m, t) for m in pool)) for t in ATTACKERS] \
+        + [percent(mean(damage_share(m, t) for m in pool)) for t in ALL_ATTACKERS] \
         + [f"{mean(m['stats']['towers_built'].get('menhir', 0) for m in pool):.1f}",
            f"{mean(m['rafts_bought'] for m in pool):.1f}", percent(mean(raft_share(m) for m in pool)), lost_waves(matches), leaks(matches)]
 
@@ -138,11 +155,12 @@ def leaks(matches):
     return ", ".join(f"{enemy} {count / len(matches):.1f}" for enemy, count in total.most_common(3)) or "-"
 
 
-HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ATTACKERS] + ["Menhirs", "Rafts", "On rafts", "Lost at wave", "Leaks per match"]
+HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ALL_ATTACKERS] + ["Menhirs", "Rafts", "On rafts", "Lost at wave", "Leaks per match"]
 
 
-def checks(results, difficulty):
-    """Rows of the thresholds that the played styles allow to judge."""
+def checks(results, difficulty, loadout):
+    """Rows of the thresholds that the played styles allow to judge. Those of the
+    difficulty are for the empty and for the whole tree."""
     rates = {name: win_rate(matches) for name, matches in results.items()}
     rows = []
 
@@ -151,10 +169,13 @@ def checks(results, difficulty):
             rows.append([text, value(), "ok" if passed() else "**FAIL**"])
 
     mixes = [n for n in rates if n in ("mixed", "patient", "rush", "menhir_hub", "maze") or n.startswith("main_")]
-    for name, (low, high) in TARGETS[difficulty].items():
+    targets = {} if loadout else TARGETS[difficulty]
+    if loadout == WHOLE_TREE:
+        targets = TREE_TARGETS[difficulty]
+    for name, (low, high) in targets.items():
         add([name], f"`{name}` at {difficulty}: wins from {percent(low)} to {percent(high)}",
             lambda: percent(rates[name]), lambda: low <= rates[name] <= high)
-    if difficulty == "medium":
+    if difficulty == "medium" and not loadout:
         for name in [n for n in rates if n.startswith("mono_")]:
             add([name], f"`{name}` wins less than 30%", lambda: percent(rates[name]), lambda: rates[name] < 0.3)
         add(["mixed", "no_rafts"], "`mixed` at least 20 points over `no_rafts`",
@@ -175,7 +196,8 @@ def checks(results, difficulty):
     rows.append(["Builds (main tower + bindrune) winning 60%: at least 3",
                  "; ".join(f"{b[0]}+{b[1]} {percent(share(builds[b], played[b]))}" for b in strong[:6]) or "none",
                  "ok" if len(strong) >= 3 else "**FAIL**"])
-    add(["random"], "`random` wins less than 10%", lambda: percent(rates["random"]), lambda: rates["random"] < 0.1)
+    if not loadout:
+        add(["random"], "`random` wins less than 10%", lambda: percent(rates["random"]), lambda: rates["random"] < 0.1)
     for tower in ATTACKERS:
         won = [m for n in mixes for m in results[n] if m["won"]]
         value = mean(damage_share(m, tower) for m in won)
@@ -213,14 +235,14 @@ def with_mains(style):
     return [dict(style, main=t) for t in ATTACKERS if weights.get(t, weights.get("*"))]
 
 
-def run_styles(names, seeds, setup, difficulty):
+def run_styles(names, seeds, setup, difficulty, loadout):
     results = {}
     parts = [(name, style, seeds // len(with_mains(STYLES[name]))) for name in names for style in with_mains(STYLES[name])]
     with ThreadPoolExecutor(PROCESSES) as pool:
         for (name, _, _), matches in zip(parts, pool.map(lambda part: play(part[1], part[2], setup), parts)):
             results.setdefault(name, []).extend(matches)
     table(HEADER, [describe(name, matches) for name, matches in results.items()])
-    table(["Threshold", "Measured", "Outcome"], checks(results, difficulty))
+    table(["Threshold", "Measured", "Outcome"], checks(results, difficulty, loadout))
 
 
 def run_pairs(seeds, setup):
@@ -295,8 +317,8 @@ def main():
     parser.add_argument("--seeds", type=int, default=400, help="matches for each style (default 400)")
     parser.add_argument("--set", action="append", default=[], metavar="PATH=JSON", help="passed to play.gd, repeatable")
     parser.add_argument("--difficulty", choices=TARGETS, help="passed to play.gd")
-    for name in ("level", "nodes"):
-        parser.add_argument(f"--{name}", help="passed to play.gd")
+    parser.add_argument("--level", help="passed to play.gd")
+    parser.add_argument("--loadout", default="{}", help="nodes of Yggdrasil as JSON, see play.gd, or \"all\"")
     parser.add_argument("--pairs", action="store_true")
     parser.add_argument("--search", type=int, default=0, metavar="STEPS")
     parser.add_argument("--search-seed", type=int, default=1)
@@ -305,13 +327,19 @@ def main():
     if unknown:
         parser.error(f"unknown styles: {', '.join(unknown)}")
     setup = [f"--set={change}" for change in options.set]
-    setup += [f"--{name}={getattr(options, name)}" for name in ("level", "difficulty", "nodes") if getattr(options, name)]
+    setup += [f"--{name}={getattr(options, name)}" for name in ("level", "difficulty") if getattr(options, name)]
+    loadout = WHOLE_TREE if options.loadout == "all" else json.loads(options.loadout)
+    if loadout:
+        setup.append(f"--loadout={json.dumps(loadout)}")
+    elif any("hand" in STYLES[name] for name in options.styles):
+        parser.error("styles with a hand need --loadout")
     if options.pairs:
         run_pairs(options.seeds, setup)
     elif options.search:
         run_search(options.search, setup, options.search_seed)
     else:
-        run_styles(options.styles or list(STYLES), options.seeds, setup, options.difficulty or "medium")
+        names = options.styles or [name for name in STYLES if loadout or "hand" not in STYLES[name]]
+        run_styles(names, options.seeds, setup, options.difficulty or "medium", loadout)
 
 
 if __name__ == "__main__":

@@ -44,7 +44,7 @@ Un comando che non risponde qui è di gravità bloccante, anche se tutti i test 
 | `game/tests/qa/rune_lab.gd` | Tutti gli insiemi fino a 6 rune, in laboratorio |
 | `game/tests/qa/tower_lab.gd` | Forza di ogni torre contro ogni classe di nemici, a parità di oro (G-23) |
 
-Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia mentre si misura. `balance.py --difficulty easy|medium|hard` gioca una difficoltà e ne controlla i traguardi; senza, il livello com'è vale come medio. Per il gruppo B serve in `play.gd` anche `--nodes=ID,ID`, che `balance.py` passa già.
+Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia mentre si misura. `balance.py --difficulty easy|medium|hard` gioca una difficoltà e ne controlla i traguardi; senza, il livello com'è vale come medio. Con `--level fjord_02` gioca il livello 2, con `--loadout all` l'albero intero (controlla le soglie "Completo" di G-20), con `--loadout JSON` solo alcuni nodi.
 
 ## Il bot
 
@@ -59,6 +59,7 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 | `no_rafts` / `maze` | Quanto valgono le zattere? Allungare sempre il percorso conviene troppo, o mai? |
 | `rush` / `patient` | Chiamare subito le ondate è sempre meglio, o mai? |
 | `no_runes` | Le rune contano davvero? |
+| `oak` / `horn` | Quercia sacra e Corno di guerra reggono una build? Vogliono `--loadout` |
 | `--pairs` | Ognuna delle 10 coppie di M1 ha almeno una build che vince? |
 | `--search` | Parte dalla partita migliore, la modifica e tiene ciò che migliora: cerca le strategie rotte che non abbiamo previsto |
 
