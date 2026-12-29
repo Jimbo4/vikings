@@ -2,13 +2,15 @@ extends Bot
 ## One player for every balance question: the style is only data (styles.json).
 ##
 ## Arguments, all optional:
-##   weights     tower type -> trust in it; missing or 0 means never built;
-##               empty means that all the towers are fine
+##   weights     tower type -> trust in it; 0 means never built; "*" is the
+##               value of the types not named, 0 without it; empty trusts all
 ##   main        type that gets the runes; "" picks the strongest one each time
 ##   second      type that gets the runes when `main` is full
 ##   runes       runes to prefer, best first
 ##   use_runes   false ignores the offers
-##   rafts       "maze" (longest route), "random" or "none"
+##   rafts       "worth" (when better than any tower for its price), "maze"
+##               (longest route first, once before each wave), "random" (one
+##               before each wave) or "none"
 ##   call        "patient" (waits for the timer), "ready" (as soon as the sea is
 ##               clear) or "rush" (as soon as the rules allow)
 ##   max_towers  stops building at this number and only upgrades
@@ -19,13 +21,18 @@ extends Bot
 const TowerValue := preload("res://tests/qa/tower_value.gd")
 const DEFAULTS: Dictionary = {
 	"weights": {},
-	"main": "", "second": "", "runes": [], "use_runes": true, "rafts": "maze", "call": "ready",
+	"main": "", "second": "", "runes": [], "use_runes": true, "rafts": "worth", "call": "ready",
 	"max_towers": 14, "save": 1.3, "random": false,
 }
 
 var _style: Dictionary
 var _value: TowerValue
 var _gold_seen: int = -1
+## Possible rafts for `_rafts_key`: finding them is slow, and they change only
+## with the grid. Each one is {"command", "cost", "route"}.
+var _rafts: Array[Dictionary] = []
+var _rafts_key: Array = []
+var _raft_wave: int = -1
 
 
 func start(simulation: Simulation) -> void:
@@ -34,8 +41,6 @@ func start(simulation: Simulation) -> void:
 	_style = DEFAULTS.merged(arguments, true)
 	if _style["random"]:
 		return
-	for raft: int in simulation.state.rafts.size():
-		_place_raft(simulation, raft)
 	_value = TowerValue.new(simulation, _style["weights"])
 
 
@@ -46,6 +51,11 @@ func act(simulation: Simulation) -> void:
 	if _style["use_runes"]:
 		_take_runes(simulation)
 	# Nothing new can be bought until the gold changes.
+	if not simulation.state.has_enemies() and _raft_wave != simulation.state.waves_started:
+		_raft_wave = simulation.state.waves_started
+		_gold_seen = -1
+		if _style["rafts"] in ["maze", "random"]:
+			_buy_first_raft(simulation)
 	if simulation.state.gold != _gold_seen:
 		_spend(simulation)
 		_gold_seen = simulation.state.gold
@@ -56,6 +66,12 @@ func _spend(simulation: Simulation) -> void:
 	while true:
 		var gold: int = simulation.state.gold
 		var wish: Dictionary = _value.best_purchase(int(gold * _style["save"]), _style["max_towers"])
+		if _style["rafts"] == "worth" and not simulation.state.has_enemies():
+			var raft: Dictionary = _value.best_raft(_affordable_rafts(simulation))
+			if not raft.is_empty() and raft["ratio"] > wish.get("ratio", 0.0):
+				if not _buy_raft(simulation, raft):
+					return
+				continue
 		if wish.is_empty() or wish["cost"] > gold or simulation.apply(wish["command"]) != "":
 			return
 
@@ -72,25 +88,51 @@ func _call_wave(simulation: Simulation) -> void:
 		simulation.apply({"type": "start_wave"})
 
 
-func _place_raft(simulation: Simulation, raft: int) -> void:
-	if _style["rafts"] == "none":
-		return
-	var options: Array[Dictionary] = []
-	var longest: int = 0
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
-			for rotation: int in 4:
-				var preview: Dictionary = simulation.preview_raft(raft, Vector2i(x, y), rotation)
-				if preview["error"] != "":
-					continue
-				var length: int = preview["routes"][0].size() if _style["rafts"] == "maze" else 0
-				if length > longest:
-					options.clear()
-					longest = length
-				if length == longest:
-					options.append({"type": "place_raft", "raft": raft, "cell": Vector2i(x, y), "rotation": rotation})
+func _buy_first_raft(simulation: Simulation) -> void:
+	var options: Array[Dictionary] = _affordable_rafts(simulation)
+	if _style["rafts"] == "maze":
+		var longest: int = _value.route_length()
+		for option: Dictionary in options:
+			longest = maxi(longest, option["route"].size())
+		options = options.filter(func(option: Dictionary) -> bool:
+			return option["route"].size() == longest and longest > _value.route_length())
 	if not options.is_empty():
-		simulation.apply(options[rng.randi_range(0, options.size() - 1)])
+		_buy_raft(simulation, options[rng.randi_range(0, options.size() - 1)])
+
+
+func _buy_raft(simulation: Simulation, raft: Dictionary) -> bool:
+	if simulation.apply(raft["command"]) != "":
+		return false
+	_value.refresh_route()
+	return true
+
+
+## The first position found for each raft and resulting route.
+func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
+	var state: SimState = simulation.state
+	var key: Array = [state.waves_started, state.rafts_bought]
+	if key != _rafts_key:
+		_rafts_key = key
+		_rafts.clear()
+		var seen: Dictionary = {}
+		for raft: int in state.rafts.size():
+			if state.rafts.find(state.rafts[raft]) < raft or simulation.raft_cost(raft) > state.gold:
+				continue
+			for y: int in SimGrid.HEIGHT:
+				for x: int in SimGrid.WIDTH:
+					for rotation: int in 4:
+						var preview: Dictionary = simulation.preview_raft(raft, Vector2i(x, y), rotation)
+						if preview["error"] != "":
+							continue
+						var route: Array[Vector2] = TowerValue.centers(preview["routes"])
+						if seen.has([raft, route]):
+							continue
+						seen[[raft, route]] = true
+						_rafts.append({
+							"command": {"type": "place_raft", "raft": raft, "cell": Vector2i(x, y), "rotation": rotation},
+							"cost": simulation.raft_cost(raft), "route": route,
+						})
+	return _rafts.filter(func(raft: Dictionary) -> bool: return raft["cost"] <= state.gold)
 
 
 func _take_runes(simulation: Simulation) -> void:

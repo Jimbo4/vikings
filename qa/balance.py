@@ -9,7 +9,8 @@
   qa/balance.py --difficulty hard --nodes a,b  other levels, difficulties and
                                                Yggdrasil nodes, once play.gd has them
 
-Every style plays the same seeds. A style of styles.json without "main" is played in
+mono_, no_ and main_ styles exist for each tower of the data, the others are in
+styles.json. Every style plays the same seeds. A style of styles.json without "main" is played in
 equal parts with the runes on each attacking tower, so that styles stay comparable. Needs Python 3.9 and Godot, nothing else."""
 import argparse
 import itertools
@@ -24,10 +25,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 GAME = Path(__file__).resolve().parent.parent / "game"
-STYLES = json.loads((GAME / "tests/qa/styles.json").read_text())
 TOWERS = json.loads((GAME / "data/towers.json").read_text())
 RUNES = list(json.loads((GAME / "data/runes.json").read_text()))
 ATTACKERS = [t for t, data in TOWERS.items() if "attack" in data]
+STYLES = {**json.loads((GAME / "tests/qa/styles.json").read_text()),
+          **{f"mono_{t}": {"weights": {t: 1}, "main": t} for t in ATTACKERS},
+          **{f"no_{t}": {"weights": {"*": 1, t: 0}} for t in TOWERS},
+          **{f"main_{t}": {"main": t} for t in ATTACKERS}}
 BOT = "res://tests/qa/style_bot.gd"
 # Matches of one process do not fill all the cores: a few processes together do.
 PROCESSES = 4
@@ -112,7 +116,7 @@ def checks(results):
         if all(name in rates for name in names):
             rows.append([text, value(), "ok" if passed() else "**FAIL**"])
 
-    mixes = [n for n in rates if n in ("mixed", "patient", "rush", "menhir_hub") or n.startswith("main_")]
+    mixes = [n for n in rates if n in ("mixed", "patient", "rush", "menhir_hub", "maze") or n.startswith("main_")]
     monos = [n for n in rates if n.startswith("mono_")]
     best = max((rates[n] for n in mixes), default=0.0)
     builds = Counter()
@@ -165,7 +169,8 @@ def checks(results):
 def with_mains(style):
     if "main" in style:
         return [style]
-    return [dict(style, main=t) for t in ATTACKERS if style.get("weights", {t: 1}).get(t)]
+    weights = style.get("weights", {"*": 1})
+    return [dict(style, main=t) for t in ATTACKERS if weights.get(t, weights.get("*"))]
 
 
 def run_styles(names, seeds, setup):
@@ -246,7 +251,7 @@ def run_search(steps, setup, search_seed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("styles", nargs="*", metavar="style", help="names from game/tests/qa/styles.json")
+    parser.add_argument("styles", nargs="*", metavar="style", help="names from styles.json, or mono_, no_, main_ and a tower")
     parser.add_argument("--seeds", type=int, default=400, help="matches for each style (default 400)")
     parser.add_argument("--set", action="append", default=[], metavar="PATH=JSON", help="passed to play.gd, repeatable")
     for name in ("level", "difficulty", "nodes"):

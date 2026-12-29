@@ -4,7 +4,7 @@ extends TestCase
 const StyleBot := preload("res://tests/qa/style_bot.gd")
 const LEVEL := "fjord_01"
 const LIMIT := 20 * 60 * SimState.TICK_RATE
-const STYLES: Array[Dictionary] = [{}, {"random": true}, {"call": "rush", "rafts": "random"}]
+const STYLES: Array[Dictionary] = [{}, {"random": true}, {"call": "rush", "rafts": "random"}, {"rafts": "maze"}]
 
 
 func _play(style: Dictionary, match_seed: int) -> Simulation:

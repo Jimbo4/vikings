@@ -6,8 +6,13 @@ const RuneMeasure := preload("res://tests/qa/rune_measure.gd")
 
 
 func test_single_runes_and_pairs_follow_the_sum_rule() -> void:
-	var measure := RuneMeasure.new(content_with())
+	var content: Content = content_with()
+	var measure := RuneMeasure.new(content)
 	measure.run(2)
-	equal(measure.results.size(), 63, "sets measured")
+	# Per tower: no rune, each rune, and each pair including two equal ones.
+	var runes: int = content.runes.size()
+	var expected: int = RuneMeasure.attackers(content).size() * (runes + 1) * (runes + 2) / 2
+	check(expected > 0, "nothing to measure")
+	equal(measure.results.size(), expected, "sets measured")
 	for problem: String in measure.problems():
 		check(false, problem)

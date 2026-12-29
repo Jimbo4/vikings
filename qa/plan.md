@@ -23,7 +23,7 @@ Come QA verifica Vikings. I requisiti sono in `docs/requirements.md`; qui c'è *
 | Comando | Cosa fa |
 |---|---|
 | `game/tests/run.sh qa` | Test di QA: partite ripetibili, oro, offerte di rune, regola della somma fino a 2 rune |
-| `qa/balance.py` | Gioca gli stili di `game/tests/qa/styles.json` e confronta le soglie qui sotto |
+| `qa/balance.py` | Gioca gli stili e confronta le soglie qui sotto. Gli stili `mono_`, `no_` e `main_` nascono dai dati, uno per torre; gli altri sono in `game/tests/qa/styles.json` |
 | `qa/balance.py --set PERCORSO=VALORE` | Prova una modifica dei dati senza toccare i file |
 | `qa/balance.py --search 120` | Cerca strategie più forti; le giudica su semi mai visti durante la ricerca |
 | `qa/balance.py --pairs` | Ogni coppia di rune su ogni torre |
@@ -40,7 +40,7 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 | `mixed` | Una difesa varia è competitiva? |
 | `menhir_hub` | Il Menhir è obbligatorio? |
 | `no_<torre>` | Ogni torre è utile ma non obbligatoria? |
-| `no_rafts` | Quanto valgono le zattere? |
+| `no_rafts` / `maze` | Quanto valgono le zattere? Allungare sempre il percorso conviene troppo, o mai? |
 | `rush` / `patient` | Chiamare subito le ondate è sempre meglio, o mai? |
 | `no_runes` | Le rune contano davvero? |
 | `--pairs` | Ognuna delle 10 coppie di M1 ha almeno una build che vince? |

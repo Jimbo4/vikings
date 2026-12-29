@@ -1,6 +1,6 @@
 # M1: controllo dei simboli e della leggibilità
 
-**Esito attuale: tutto approvato, anche nello stile semplificato (commit 0188598). ART può togliere `bindrunes` e `layer_thurisaz` da `hold` in `art/export.toml`.** Un difetto da correggere che non riguarda D-006: Kenaz + Isa.
+**Esito attuale: tutto approvato, anche nello stile semplificato e nelle rune grandi (commit f1a247f). Nessun punto aperto.**
 
 ## Stile semplificato (D-016), 29/12/2026
 
@@ -12,7 +12,9 @@
 | `effects/discharge` | **Approvato** | Sette bracci di lunghezza diversa, senza cerchio intorno e piegati in versi diversi. Regola per il futuro: mai 4, 6 o 12 bracci, mai un anello, mai pieghe tutte nello stesso verso, che ricorderebbero una ruota solare |
 | Segni delle rune singole | **Confermati** | Invariati; Hagalaz resta sempre dritta |
 
-**Da correggere, gravità alta (ART): Kenaz + Isa.** `layer_isa` sta sopra `layer_kenaz` nello stesso punto e lo copre: del fuoco resta solo un bordo rosso, su tutti e tre i colpi. La regola della somma chiede che entrambi gli effetti siano visibili. Proposta: ghiaccio più corto o ai lati, fuoco al centro. Si vede in `uv run pix scene shots`.
+**Corretto in f1a247f e ricontrollato: Kenaz + Isa.** Ora il fuoco è al centro e il ghiaccio ai lati, visibili su tutti e tre i colpi. Prima `layer_isa` stava sopra `layer_kenaz` nello stesso punto e del fuoco restava solo un bordo rosso.
+
+**Rune grandi per la scelta (`art/sprites/runes_large`, f1a247f): approvate.** Stessi cinque segni, provati dritti, specchiati e ruotati. Hagalaz resta sempre dritta, come nella versione piccola. Consiglio, gravità bassa: il foro di Thurisaz è di 2 px e il segno sembra quasi un triangolo pieno; un tratto più sottile lo aprirebbe.
 
 **Chiusi nella schermata finta:** la carta scelta ora si distingue bene in grigio, il masso ha l'ombra staccata. Da rivedere nel gioco vero in Q3.
 

@@ -13,7 +13,8 @@ const RUNE_BONUS := 0.45
 
 var _simulation: Simulation
 var _content: Content
-## Factor of each tower type: 0 forbids it, 1 trusts the estimate. Empty allows all.
+## Factor of each tower type: 0 forbids it, 1 trusts the estimate, "*"
+## stands for the types not named. Empty allows all.
 var _weights: Dictionary
 ## Cells of the current route and of the straight flight.
 var _route: Array[Vector2] = []
@@ -31,16 +32,45 @@ func _init(simulation: Simulation, weights: Dictionary) -> void:
 ## To be called after every raft.
 func refresh_route() -> void:
 	_exposure.clear()
-	_route.clear()
 	_flight.clear()
-	var routes: Array[Array] = _simulation.routes()
-	for route: Array in routes:
-		for cell: Vector2i in route:
-			_route.append(SimGrid.center(cell))
+	_route = centers(_simulation.routes())
 	var from: Vector2 = _route[0]
 	var to: Vector2 = SimGrid.center(_simulation.state.grid.shore[0])
 	for i: int in ceili(from.distance_to(to)) + 1:
 		_flight.append(from.move_toward(to, i))
+
+
+func route_length() -> int:
+	return _route.size()
+
+
+static func centers(routes: Array[Array]) -> Array[Vector2]:
+	var result: Array[Vector2] = []
+	for route: Array in routes:
+		for cell: Vector2i in route:
+			result.append(SimGrid.center(cell))
+	return result
+
+
+## The raft whose route helps the present towers most for its price, with its
+## "ratio", or empty. The value of the new building places is not counted.
+func best_raft(rafts: Array[Dictionary]) -> Dictionary:
+	var towers: Array[Dictionary] = _current_towers()
+	var threats: Array[Dictionary] = _threats()
+	var before: float = _score(towers, threats)
+	var best: Dictionary = {}
+	var present: Array[Vector2] = _route
+	for raft: Dictionary in rafts:
+		if raft["route"] == present:
+			continue
+		_route = raft["route"]
+		_exposure.clear()
+		var ratio: float = (_score(towers, threats) - before) / raft["cost"]
+		if ratio > best.get("ratio", 0.0):
+			best = raft.merged({"ratio": ratio})
+	_route = present
+	_exposure.clear()
+	return best
 
 
 ## The purchase with the best gain for its price, among those that cost at most
@@ -90,7 +120,7 @@ func _better(best: Dictionary, command: Dictionary, cost: int, gain: float) -> D
 
 
 func _weight(type: String) -> float:
-	return 1.0 if _weights.is_empty() else _weights.get(type, 0.0)
+	return 1.0 if _weights.is_empty() else _weights.get(type, _weights.get("*", 0.0))
 
 
 func _current_towers() -> Array[Dictionary]:
