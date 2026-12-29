@@ -22,6 +22,8 @@ var placement: Placement
 ## What the player sees in hand, also while it falls or goes back.
 var dragged := DraggedPiece.new()
 var selected: Tower
+## Cell of the raft being looked at, only when it could be removed.
+var selected_raft := SimGrid.NO_CELL
 ## Quarter turns of the rafts in the hand, by position.
 var raft_turns: Dictionary[int, int] = {}
 var speed: int = 1
@@ -74,6 +76,7 @@ func open_match(new_simulation: Simulation) -> void:
 	placement = null
 	dragged.stop()
 	selected = null
+	selected_raft = SimGrid.NO_CELL
 	raft_turns.clear()
 	paused = false
 	sounds.stop_all()
@@ -180,6 +183,7 @@ func advance(delta: float) -> void:
 	dragged.advance(real_clock)
 	_field.actors.falling_cell = dragged.falling_cell()
 	_field.planning.selected = selected
+	_field.planning.raft_cells = simulation.state.grid.cells_of_raft(selected_raft) if selected_raft != SimGrid.NO_CELL else ([] as Array[Vector2i])
 	_field.advance(_clock, real_clock, _pending)
 	_panels.shouts.advance(real_clock)
 	_field.shore.talking = _panels.shouts.talking
@@ -219,6 +223,8 @@ func _keep_match() -> void:
 
 
 func _handle_events() -> void:
+	if selected_raft != SimGrid.NO_CELL and simulation.check({"type": "remove_raft", "cell": selected_raft}) != "":
+		selected_raft = SimGrid.NO_CELL
 	var must_keep := false
 	for event: Dictionary in simulation.take_events():
 		must_keep = must_keep or event["type"] in KEPT_AFTER
@@ -238,7 +244,7 @@ func _show_event(event: Dictionary) -> void:
 	_field.actors.show_event(event)
 	sounds.play(EventSounds.id_for(event, simulation), EventSounds.pitch_for(event))
 	match event["type"]:
-		"raft_placed":
+		"raft_placed", "raft_removed":
 			_field.terrain.refresh()
 		"placement_undone":
 			if event["raft"]:
@@ -373,6 +379,7 @@ func cancel() -> void:
 		dragged.go_home(_panels.home.place_of(placement))
 	placement = null
 	selected = null
+	selected_raft = SimGrid.NO_CELL
 	_panels.notice.dismiss()
 
 
@@ -388,7 +395,7 @@ func is_playable() -> bool:
 
 ## True while the player is dragging something or looking at a tower.
 func is_using_field() -> bool:
-	return placement != null or selected != null
+	return placement != null or selected != null or selected_raft != SimGrid.NO_CELL
 
 
 func upgrade_selected() -> void:
@@ -397,4 +404,9 @@ func upgrade_selected() -> void:
 
 func sell_selected() -> void:
 	if play({"type": "sell", "cell": selected.cell}):
+		cancel()
+
+
+func remove_raft() -> void:
+	if play({"type": "remove_raft", "cell": selected_raft}):
 		cancel()

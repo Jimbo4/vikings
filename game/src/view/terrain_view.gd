@@ -15,6 +15,8 @@ var layout: BattleLayout:
 		refresh()
 var grid: SimGrid
 var map: Array
+## Rows of shore drawn below the map.
+var shore_rows: int = 2
 
 var _step: int = -1
 var _mountains: Array[Mountains] = []
@@ -103,7 +105,7 @@ func _draw_water() -> void:
 func _dual_tiles(belongs: Callable) -> Array[Array]:
 	var first := Vector2i((-layout.field / BattleLayout.CELL).floor()) - Vector2i.ONE
 	var last := Vector2i(((layout.size - layout.field) / BattleLayout.CELL).ceil())
-	last.y = mini(last.y, grid.height + 2)
+	last.y = mini(last.y, grid.height + shore_rows)
 	var tiles: Array[Array] = []
 	for y: int in range(first.y, last.y + 1):
 		for x: int in range(first.x, last.x + 1):

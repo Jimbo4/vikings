@@ -126,3 +126,75 @@ func _check_buttons(step: String) -> void:
 		var rect: Rect2 = button.get_global_rect()
 		check(screen.encloses(rect), "%s at %s: outside %s" % [step, _screen.size, rect])
 		check(minf(rect.size.x, rect.size.y) >= UiKit.TOUCH, "%s at %s: small %s" % [step, _screen.size, rect])
+
+
+## Rubies and nodes, without playing for them.
+func _grow(rubies: int, nodes: Array[String]) -> WorldTree:
+	_battle.save.progress.rubies = rubies
+	for id: String in nodes:
+		check(_battle.save.tree.buy(Content.load_default(), id), "cannot buy " + id)
+	return _battle.save.tree
+
+
+func test_yggdrasil_is_bought_and_given_back() -> void:
+	for size: Vector2i in SIZES:
+		_open(size)
+		var tree: WorldTree = _grow(5, [])
+		_tap(tr("ui.play"))
+		_tap(tr("ui.yggdrasil"))
+		check(_battle._cover is TreeScreen, "the tree")
+		_tap("tree/node_harpoon")
+		check(_player.has_text(tr("ratatoskr.soon")), "still growing")
+		_tap("tree/node_big_clan")
+		check(_player.has_text(tr("node.big_clan.effect")) and tree.loadout.nodes.is_empty(), "the first touch explains")
+		_tap("tree/node_big_clan")
+		equal(tree.loadout.nodes, {"big_clan": 1} as Dictionary[String, int], "the second one buys")
+		check(_player.has_text("1"), "one ruby left")
+		_tap(tr("tower.lookout.name"))
+		equal(tree.loadout.clan, "catapult", "the next tower")
+		_tap("tree/node_war_horn")
+		_tap("tree/node_war_horn")
+		check(_player.has_text(tr("ratatoskr.poor")), "too poor")
+		_tap(tr("ui.reassign"))
+		check(tree.loadout.nodes.is_empty() and _player.has_text("5"), "all back")
+		_tap("back")
+		check(_battle._cover is MapScreen, "back to the map")
+		_close()
+
+
+func test_hand_is_chosen_by_dragging_or_with_two_touches() -> void:
+	for size: Vector2i in SIZES:
+		_open(size)
+		var tree: WorldTree = _grow(8, ["sacred_oak", "war_horn"])
+		_tap(tr("ui.play"))
+		_tap("level_easy")
+		var hand: HandScreen = _battle._cover as HandScreen
+		if hand == null:
+			check(false, "the choice of the hand")
+			_close()
+			continue
+		equal(hand.hand(), ["catapult", "brazier", "eagle_peak", "menhir"] as Array[String], "the usual ones")
+		_player.drag(hand._place_of("war_horn") + HandScreen.BODY, hand._place_of("brazier"))
+		_player.drag(hand._place_of("menhir") + HandScreen.BODY, hand._place_of("catapult"))
+		equal(hand.hand(), ["menhir", "war_horn", "eagle_peak", "catapult"] as Array[String], "dragged")
+		_player.tap(hand._place_of("sacred_oak") + HandScreen.BODY)
+		_player.tap(hand._place_of("eagle_peak") + HandScreen.BODY)
+		_player.tap(hand._place_of("lookout") + HandScreen.BODY)
+		equal(hand.hand(), ["menhir", "war_horn", "sacred_oak", "catapult"] as Array[String], "two touches")
+		_tap(tr("ui.set_sail"))
+		equal(_battle.simulation.state.hand, ["lookout", "menhir", "war_horn", "sacred_oak", "catapult"] as Array[String], "in the match")
+		equal(tree.loadout.hand.size(), 4, "remembered")
+		_close()
+
+
+func test_texts_of_the_tree_and_of_the_hand_fit() -> void:
+	var content: Content = Content.load_default()
+	for language: String in ["it", "en"]:
+		TranslationServer.set_locale(language)
+		for id: String in content.yggdrasil:
+			var effect: int = UiKit.line_count(tr("node.%s.effect" % id), TreeScreen.TEXT.size.x)
+			for said: String in ["node.%s.line" % id, "ratatoskr.poor", "ratatoskr.reset", "ratatoskr.soon"]:
+				check(effect + UiKit.line_count(tr(said), TreeScreen.TEXT.size.x) <= 4, "%s: %s with %s" % [language, id, said])
+		for type: String in content.towers:
+			check(UiKit.line_count(tr("tower.%s.desc" % type), HandScreen.TEXT.size.x) <= 3, "%s: %s" % [language, type])
+	TranslationServer.set_locale("it")

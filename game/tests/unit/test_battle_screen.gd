@@ -459,3 +459,35 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	_touch(card, battle.layout.to_canvas(SimGrid.center(rock)))
 	equal(battle.simulation.state.towers.size(), 1, "a tower built by dragging")
 	_close()
+
+
+func test_empty_raft_is_removed_with_its_node() -> void:
+	_open()
+	_battle.save.tree.loadout.nodes["njords_beard"] = 1
+	_battle.start(content_with(), "fjord_01", 1)
+	var s: SimState = _battle.simulation.state
+	for cell: Vector2i in [Vector2i(4, 4), Vector2i(3, 4), Vector2i(5, 5)]:
+		if s.rafts.size() == 3:
+			_battle.play({"type": "place_raft", "raft": 0, "cell": cell, "rotation": 0})
+	var cell: Vector2i = SimGrid.cell_of(s.grid.raft.find(0))
+	var gold: int = s.gold
+	_player.tap_cell(cell)
+	check(_player.tap_button(tr("ui.remove")), "a panel for the raft")
+	check(s.grid.raft.find(0) < 0 and s.gold >= gold, "water again")
+	check(_battle.selected_raft == SimGrid.NO_CELL and _battle._panels.home.visible, "the panel closes")
+	_close()
+
+
+func test_offer_can_be_changed_with_its_node() -> void:
+	_open()
+	_battle.save.tree.loadout.nodes.assign({"second_thoughts": 1, "odins_eye": 1})
+	_battle.start(content_with(), "fjord_01", 1)
+	_battle.simulation.state.offers.append(["isa", "kenaz", "berkano"])
+	_battle.open_runes()
+	_battle.advance(1.0)
+	check(_player.tap_button("retry"), "the button")
+	equal(_battle.simulation.state.offers[0].size(), 3, "three other runes")
+	check(_battle.simulation.state.offers[0] != ["isa", "kenaz", "berkano"], "changed")
+	_battle.advance(1.0)
+	check(not _player.tap_button("retry"), "only once")
+	_close()

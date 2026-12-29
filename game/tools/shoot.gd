@@ -17,6 +17,7 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
   hold:X,Y,X,Y   Press and move, without releasing.
   run:S          Play S seconds, as fast as possible.
   gold:N         Set the gold (to reach a scene quickly).
+  unlock:1       Every tower of the match can be built.
   runes:A,B      Put runes in the player's hand.
   do:JSON        Send a command, for example {"type":"build","tower":"menhir","cell":[4,2]}.
   enemy:T,X,Y    Put an enemy of type T at a point given in cells.
@@ -25,6 +26,8 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
   press:MARK     Touch the button with that icon or text.
   marks:JSON     Set the progress (with --title), for example
                  {"rubies":4,"levels":{"fjord_01":{"easy":["won","feat"]}}}.
+  nodes:JSON     Light nodes of Yggdrasil without paying, for
+                 example {"aim":2}. With --title, before starting the match.
   end:N          Win with N vikings left; 0 is a defeat.
   shot:FILE      Save a PNG."""
 
@@ -104,6 +107,12 @@ func _do(action: String, value: String) -> void:
 			var progress: Progress = Progress.from_data(JSON.parse_string(value))
 			_battle.save.progress.rubies = progress.rubies
 			_battle.save.progress._marks = progress._marks
+			if _battle._cover is MapScreen:
+				_battle._cover._build()
+		"nodes":
+			_battle.save.tree.loadout.nodes = Loadout.from_data({"nodes": JSON.parse_string(value)}).nodes
+		"unlock":
+			_battle.simulation.state.unlocked = _battle.simulation.state.hand.duplicate()
 		"end":
 			var s: SimState = _battle.simulation.state
 			s.vikings.resize(int(numbers[0]))

@@ -37,12 +37,28 @@ func _open_title(note: String = "") -> void:
 
 
 func _open_map() -> void:
-	var level: String = battle.simulation.state.level_id
-	var map := MapScreen.new(_content, _save.progress, battle.sounds, level)
+	_show_map(battle.simulation.state.level_id)
+	battle.sounds.play("ui_open")
+
+
+func _show_map(level: String) -> void:
+	var map := MapScreen.new(_content, _save.progress, _save.tree, battle.sounds, level)
 	map.chosen.connect(_play)
 	map.closed.connect(_close_map)
+	map.tree_pressed.connect(func() -> void: _open_tree(map.level))
 	battle.cover(map)
+
+
+func _open_tree(level: String) -> void:
+	var tree := TreeScreen.new(_content, _save.tree, battle.sounds, _save.write)
+	tree.closed.connect(_go_back.bind(level))
+	battle.cover(tree)
 	battle.sounds.play("ui_open")
+
+
+func _go_back(level: String) -> void:
+	battle.sounds.play("ui_close")
+	_show_map(level)
 
 
 func _close_map() -> void:
@@ -50,7 +66,22 @@ func _close_map() -> void:
 	_open_title()
 
 
+## Who owns more towers than the guardians bring chooses them first.
 func _play(level: String, difficulty: String) -> void:
+	var data: Dictionary = _content.level(level, difficulty)
+	if not _save.tree.needs_hand(_content, data):
+		_start(level, difficulty)
+		return
+	var hand := HandScreen.new(_content, _save.tree, battle.sounds, data)
+	hand.closed.connect(_go_back.bind(level))
+	hand.started.connect(func() -> void:
+		_save.write()
+		battle.sounds.play("ui_open")
+		_start(level, difficulty))
+	battle.cover(hand)
+
+
+func _start(level: String, difficulty: String) -> void:
 	battle.start(_content, level, randi(), difficulty)
 	battle.uncover()
 

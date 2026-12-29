@@ -11,6 +11,8 @@ var layout: BattleLayout
 var simulation: Simulation
 var placement: Placement
 var selected: Tower
+## Cells of the raft being looked at.
+var raft_cells: Array[Vector2i] = []
 
 
 ## `seconds` is real time: the hints also move while the game is paused.
@@ -24,6 +26,8 @@ func _draw() -> void:
 	if selected != null:
 		_draw_range(selected.pos, _reach(selected.type, selected.grade), Palette.SNOW)
 		_draw_mark(selected.cell, "cell_mark", Palette.GOLD)
+	for cell: Vector2i in raft_cells:
+		_draw_mark(cell, "cell_mark", Palette.GOLD)
 	if placement == null:
 		return
 	if not placement.is_raft():
@@ -31,7 +35,7 @@ func _draw() -> void:
 
 
 func _reach(type: String, grade: int) -> float:
-	return simulation.state.content.towers[type]["grades"][grade - 1]["range"]
+	return simulation.state.content.towers[type]["grades"][grade - 1]["range"] * simulation.state.boons.reach
 
 
 ## Dots around what the tower can reach.

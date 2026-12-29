@@ -59,6 +59,22 @@ func owned(content: Content, kind: String) -> Array[String]:
 	return ids
 
 
+## The "tower" or the "rune" chosen for the nodes that ask for one.
+func choice(content: Content, kind: String) -> String:
+	var available: Array[String] = owned(content, kind)
+	var chosen: String = clan if kind == "tower" else first_rune
+	return chosen if available.has(chosen) else available[0]
+
+
+func choose_next(content: Content, kind: String) -> void:
+	var available: Array[String] = owned(content, kind)
+	var next: String = available[(available.find(choice(content, kind)) + 1) % available.size()]
+	if kind == "tower":
+		clan = next
+	else:
+		first_rune = next
+
+
 ## Towers of the guardians of a level, in order.
 func guardian_towers(content: Content, level: Dictionary) -> Array[String]:
 	var usual: Array[String] = []

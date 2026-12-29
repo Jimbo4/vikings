@@ -22,7 +22,7 @@
 - [x] 2) livello 2 `fjord_02` con tre difficoltà, aperto da una vittoria nel livello 1
 - [x] 3) nodi di Yggdrasil nei dati e nella simulazione, acquisto e riassegnazione nel salvataggio
 - [x] 4) Quercia sacra, Corno di guerra, Laguz e bindrune
-- [ ] 5) schermate di Yggdrasil e della mano, su riferimento di ART
+- [x] 5) schermate di Yggdrasil e della mano, su riferimento di ART
 - [ ] 6) serie completa, un avvio vero, browser; avvisare GM (t6) e QA (t7). In più riordino di `battle.gd`
 
 **Prossimo passo:** il primo non spuntato qui sopra.
@@ -30,7 +30,8 @@
 **Da sapere:**
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.
 - A riva la simulazione toglie subito nemico e vichinghi; `src/view/arrivals.gd` li mostra ancora. Notizie che rovinerebbero il salto passano da `VikingVoices.holds_back`.
-- Da riordinare a fine M2: `src/app/battle.gd` supera le 400 righe.
+- Il Guardiano porta la torre dipinta nel suo sprite: con la mano scelta dal giocatore può non corrispondere (segnalato a GM e ART).
+- Il clan (`big_clan`) e la runa di Eredità si scelgono nel pannello di Yggdrasil, dopo l'acquisto: ogni tocco passa al successivo.
 - La griglia legge le misure dalla mappa (`grid.width`, `grid.height`); in memoria le righe sono lunghe 16.
 - Torri di partenza e Guardiani sono dati del livello (`towers`, `guardian`). Si può incidere una runa su una torre ancora bloccata.
 - I test usano il livello fisso `TEST_LEVEL`: i valori veri si cambiano liberamente.

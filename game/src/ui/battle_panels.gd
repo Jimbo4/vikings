@@ -6,6 +6,7 @@ extends Control
 var hud := Hud.new()
 var home := HomePanel.new()
 var tower := TowerPanel.new()
+var raft := RaftPanel.new()
 var notice := Notice.new()
 var shouts := Shouts.new()
 var runes := RuneWindow.new()
@@ -24,9 +25,9 @@ func _init(battle: Battle) -> void:
 	_band = UiKit.panel(self, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	_back = UiKit.panel(self, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for part: Control in [hud, home, tower, notice, shouts, runes, discovery, end]:
+	for part: Control in [hud, home, tower, raft, notice, shouts, runes, discovery, end]:
 		add_child(part)
-	for part: Control in [hud, home, tower, runes, discovery, end]:
+	for part: Control in [hud, home, tower, raft, runes, discovery, end]:
 		part.call("setup", battle)
 
 
@@ -34,7 +35,7 @@ func arrange(layout: BattleLayout) -> void:
 	hud.position = Vector2(layout.left, layout.hud_top)
 	UiKit.place(_band, Rect2(0.0, 0.0, layout.size.x, hud.position.y + Hud.HEIGHT - UiKit.PLANE_MARGIN))
 	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
-	for panel: Control in [home, tower]:
+	for panel: Control in [home, tower, raft]:
 		panel.position = layout.panel.position
 	for window: Modal in [runes, discovery, end]:
 		window.arrange()
@@ -43,9 +44,10 @@ func arrange(layout: BattleLayout) -> void:
 
 ## `now` is real time in seconds.
 func refresh(now: float) -> void:
-	home.visible = _battle.selected == null
+	raft.visible = _battle.selected_raft != SimGrid.NO_CELL
+	home.visible = _battle.selected == null and not raft.visible
 	tower.visible = _battle.selected != null
-	for panel: Control in [hud, home, tower]:
+	for panel: Control in [hud, home, tower, raft]:
 		if panel.visible:
 			panel.call("refresh")
 	notice.advance(now)

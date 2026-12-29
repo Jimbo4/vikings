@@ -68,6 +68,8 @@ func _show() -> void:
 	var key: String = "ui.replace" if replacing else ("ui.choose_rune" if _is_offer else "ui.inscribe")
 	UiKit.title(page, Vector2(MIDDLE, 8), tr(key), UiKit.CENTER)
 	Icon.create(UiKit.button(page, Rect2(BattleLayout.WIDTH - UiKit.TOUCH, 0, UiKit.TOUCH, UiKit.TOUCH), guarded(_close)), Vector2(18, 12), "close")
+	if _is_offer and not replacing and _battle.simulation.check({"type": "reroll"}) == "":
+		Icon.create(UiKit.button(page, Rect2(0, 0, UiKit.TOUCH, UiKit.TOUCH), guarded(_reroll)), Vector2(16, 14), "retry")
 	for i: int in shown.size():
 		_add_option(shown, i, replacing)
 	var text: String = tr("ui.touch_rune")
@@ -222,6 +224,11 @@ func _take() -> bool:
 
 func _inscribe(type: String, slot: int) -> void:
 	if _take() and _battle.play(_command(type, slot)):
+		open_next()
+
+
+func _reroll() -> void:
+	if _battle.play({"type": "reroll"}):
 		open_next()
 
 

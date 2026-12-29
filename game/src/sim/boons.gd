@@ -44,14 +44,14 @@ func _add(content: Content, loadout: Loadout, node: Dictionary, grade: int) -> v
 		"reach":
 			reach += node["share"] * grade
 		"clan":
-			clan = _pick(loadout.clan, loadout.owned(content, "tower"))
+			clan = loadout.choice(content, "tower")
 			clan_extra = node["amount"]
 		"offer":
 			offer_extra += node["amount"]
 		"reroll":
 			rerolls += node["amount"]
 		"start_rune":
-			first_rune = _pick(loadout.first_rune, loadout.owned(content, "rune"))
+			first_rune = loadout.choice(content, "rune")
 		"raft_hand":
 			raft_hand += node["amount"]
 		"raft_refund":
@@ -60,7 +60,3 @@ func _add(content: Content, loadout: Loadout, node: Dictionary, grade: int) -> v
 			farewell = node
 		"zone_time":
 			zone_time = node["factor"]
-
-
-static func _pick(chosen: String, available: Array[String]) -> String:
-	return chosen if available.has(chosen) else available[0]

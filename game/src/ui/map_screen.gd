@@ -5,11 +5,14 @@ extends Screen
 
 signal chosen(level: String, difficulty: String)
 signal closed
+signal tree_pressed
 
 ## Centres of the stops: distance from the left side, share of the height of the chart.
 const STOPS: Array[Vector2] = [Vector2(155, 0.825), Vector2(90, 0.477), Vector2(182, 0.183)]
 const STOP_SIZE := Vector2(116, 88)
 const ROUTE_DOTS := 9
+## Way to Yggdrasil: distance from the left side, share of the height of the chart.
+const TREE := Vector2(42, 0.13)
 const PANEL_HEIGHT := 107.0
 ## Distance of the lock, of its text and of the flags from the centre of a stop.
 const LOCK_Y := 31.0
@@ -26,15 +29,17 @@ var level: String
 
 var _content: Content
 var _progress: Progress
+var _tree: WorldTree
 var _sounds: SoundPlayer
 var _layout: BattleLayout
 var _here: Icon
 var _title: Label
 
 
-func _init(content: Content, progress: Progress, sounds: SoundPlayer, start_level: String) -> void:
+func _init(content: Content, progress: Progress, tree: WorldTree, sounds: SoundPlayer, start_level: String) -> void:
 	_content = content
 	_progress = progress
+	_tree = tree
 	_sounds = sounds
 	level = start_level
 
@@ -55,11 +60,12 @@ func _build() -> void:
 	_add_route()
 	for i: int in mini(_content.voyage.size(), STOPS.size()):
 		_add_stop(i)
+	_add_tree()
 	var band: float = _layout.hud_top + Hud.HEIGHT
 	UiKit.panel(self, Rect2(0.0, 0.0, size.x, band - UiKit.PLANE_MARGIN), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	var back: Button = UiKit.button(self, Rect2(_layout.left, _layout.hud_top, UiKit.TOUCH, UiKit.TOUCH), closed.emit)
 	Icon.create(back, Vector2(14, 9), "back")
-	UiKit.title(self, Vector2(_layout.left + 246.0, _layout.hud_top + 6.0), str(_progress.rubies), UiKit.RIGHT)
+	UiKit.title(self, Vector2(_layout.left + 246.0, _layout.hud_top + 6.0), str(_tree.available(_content)), UiKit.RIGHT)
 	Icon.create(self, Vector2(_layout.left + 255.0, _layout.hud_top + 10.0), "ruby")
 	_add_panel()
 
@@ -88,8 +94,27 @@ func _panel_top() -> float:
 
 
 func _stop_at(index: int) -> Vector2:
+	return _on_chart(STOPS[index])
+
+
+func _on_chart(place: Vector2) -> Vector2:
 	var top: float = _layout.hud_top + Hud.HEIGHT
-	return Vector2(_layout.left + STOPS[index].x, top + STOPS[index].y * (_panel_top() - top)).round()
+	return Vector2(_layout.left + place.x, top + place.y * (_panel_top() - top)).round()
+
+
+## Lit by a gold ring when some node can be bought.
+func _add_tree() -> void:
+	const SIZE := Vector2(64, 60)
+	var button: Button = UiKit.button(self, Rect2(_on_chart(TREE) - Vector2(32, 26), SIZE), tree_pressed.emit)
+	var middle := Vector2(32, 26)
+	Icon.create(button, middle, "tree/leaves_midgard", "idle")
+	if _content.yggdrasil.keys().any(func(id: String) -> bool: return _tree.refusal(_content, id) == WorldTree.OK):
+		Icon.create(button, middle, "tree/chosen")
+	Icon.create(button, middle, "tree/node", "owned")
+	Icon.create(button, middle, "tree/node_sacred_oak")
+	var label: Label = UiKit.line(button, middle + Vector2(0, 26), tr("ui.yggdrasil"), UiKit.CENTER)
+	label.add_theme_font_override("font", UiKit.SKALD_PLAIN)
+	label.add_theme_color_override("font_color", Palette.WOOD_DARK)
 
 
 func _add_stop(index: int) -> void:
