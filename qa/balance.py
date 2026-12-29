@@ -10,7 +10,8 @@
                                                Yggdrasil nodes, once play.gd has them
 
 mono_, no_ and main_ styles exist for each tower of the data, blind_ ones for each
-enemy that the player does not prepare for, the others are in styles.json. Every style plays the same seeds. A style of styles.json without "main" is played in
+enemy that the player does not prepare for, no_air has nothing against fliers, the
+others are in styles.json. Every style plays the same seeds. A style of styles.json without "main" is played in
 equal parts with the runes on each attacking tower, so that styles stay comparable. Needs Python 3.9 and Godot, nothing else."""
 import argparse
 import itertools
@@ -33,7 +34,8 @@ STYLES = {**json.loads((GAME / "tests/qa/styles.json").read_text()),
           **{f"mono_{t}": {"weights": {t: 1}, "main": t} for t in ATTACKERS},
           **{f"no_{t}": {"weights": {"*": 1, t: 0}} for t in TOWERS},
           **{f"main_{t}": {"main": t} for t in ATTACKERS},
-          **{f"blind_{e}": {"ignore": [e]} for e in ENEMIES}}
+          **{f"blind_{e}": {"ignore": [e]} for e in ENEMIES},
+          "no_air": {"weights": {t: 1 for t in ATTACKERS if "flying" not in TOWERS[t]["attack"]["targets"]}}}
 BOT = "res://tests/qa/style_bot.gd"
 # Matches of one process do not fill all the cores: a few processes together do.
 PROCESSES = 4
@@ -52,6 +54,10 @@ def play(style, seeds, setup=(), first=1):
                    f"--bot={BOT}", f"--bot-args={json.dumps(style)}", f"--seeds={first}-{first + seeds - 1}", f"--out={out}"]
         command += setup
         done = subprocess.run(command, capture_output=True, text=True)
+        if "handle_crash" in done.stderr + done.stdout:
+            # Seen once in hundreds of runs, inside the engine. Matches are repeatable, so a second run is safe.
+            print(f"warning: Godot crashed, playing again {json.dumps(style)}", file=sys.stderr)
+            done = subprocess.run(command, capture_output=True, text=True)
         if done.returncode or not out.exists() or "ERROR" in done.stderr:
             sys.exit(f"play.gd failed:\n{done.stdout}{done.stderr}")
         return [json.loads(line) for line in out.read_text().splitlines()]

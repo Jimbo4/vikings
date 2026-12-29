@@ -27,6 +27,8 @@ Nessuna consegna si approva solo con test e schermate: aprono la battaglia diret
 3. **Versione web** (`game/tools/web.sh build`, poi `serve`): stessi passi in un browser con schermo da telefono e tocchi emulati, console senza errori.
 4. **Telefono vero**, con l'utente. Finché manca, il rapporto dice "non provato su telefono".
 
+I passi 1 e 2 si ripetono con `game/tests/qa/real_launch.gd` (telefono, 16:9 e tablet), il 3 con `qa/web_touch.py`. Le schermate vanno guardate. Si prova una copia esatta del commit, non la cartella in cui DEV sta lavorando.
+
 Un comando che non risponde qui è di gravità bloccante, anche se tutti i test passano.
 
 ## Strumenti
