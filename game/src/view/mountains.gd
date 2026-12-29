@@ -20,22 +20,22 @@ var variant: int
 ## From the bottom row up and from the middle columns outwards, each free cliff
 ## cell takes the largest block that fits, growing upwards and away from the
 ## middle. A block leaves the map by one column at most, to keep its peak in sight.
-## `is_cliff` takes a cell. The result goes from the back to the front.
-static func arrange(is_cliff: Callable) -> Array[Mountains]:
-	var middle: float = (SimGrid.WIDTH - 1) / 2.0
-	var columns: Array = range(-SIDE, SimGrid.WIDTH + SIDE)
+## `is_cliff` takes a cell, `map` is the size of the map. The result goes from the back to the front.
+static func arrange(is_cliff: Callable, map: Vector2i) -> Array[Mountains]:
+	var middle: float = (map.x - 1) / 2.0
+	var columns: Array = range(-SIDE, map.x + SIDE)
 	columns.sort_custom(func(a: int, b: int) -> bool:
 		return absf(a - middle) < absf(b - middle) if absf(a - middle) != absf(b - middle) else a < b)
 	var free: Dictionary[Vector2i, bool] = {}
-	for y: int in range(-ABOVE, SimGrid.HEIGHT):
+	for y: int in range(-ABOVE, map.y):
 		for x: int in columns:
 			if is_cliff.call(Vector2i(x, y)):
 				free[Vector2i(x, y)] = true
 	var result: Array[Mountains] = []
-	for y: int in range(SimGrid.HEIGHT - 1, -ABOVE - 1, -1):
+	for y: int in range(map.y - 1, -ABOVE - 1, -1):
 		for x: int in columns:
 			if free.has(Vector2i(x, y)):
-				var mountain: Mountains = _largest(Vector2i(x, y), -1 if x < middle else 1, free)
+				var mountain: Mountains = _largest(Vector2i(x, y), -1 if x < middle else 1, free, map.x)
 				mountain.variant = int(mountain.center.x - 0.5 > middle) + 2 * posmod(floori(y / 2.0), 2)
 				for cell: Vector2i in mountain.cells:
 					free.erase(cell)
@@ -45,13 +45,13 @@ static func arrange(is_cliff: Callable) -> Array[Mountains]:
 	return result
 
 
-static func _largest(corner: Vector2i, away: int, free: Dictionary[Vector2i, bool]) -> Mountains:
+static func _largest(corner: Vector2i, away: int, free: Dictionary[Vector2i, bool], width: int) -> Mountains:
 	for block: Vector2i in BLOCKS:
 		for step: int in [away, -away]:
 			var mountain: Mountains = _block(corner, block, step)
 			var inside: int = 0
 			for i: int in block.x:
-				inside += int(corner.x + step * i >= 0 and corner.x + step * i < SimGrid.WIDTH)
+				inside += int(corner.x + step * i >= 0 and corner.x + step * i < width)
 			if (inside == 0 or inside >= block.x - 1) and mountain.cells.all(func(cell: Vector2i) -> bool: return free.has(cell)):
 				return mountain
 	return _block(corner, Vector2i.ONE, 1)

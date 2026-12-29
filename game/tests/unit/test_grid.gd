@@ -12,9 +12,9 @@ func test_routes_are_the_shortest() -> void:
 	rng.seed = 7
 	for round_index: int in 60:
 		var map: Array[String] = []
-		for y: int in SimGrid.HEIGHT:
+		for y: int in 12:
 			var row: String = ""
-			for x: int in SimGrid.WIDTH:
+			for x: int in 9:
 				row += "X" if rng.randf() < 0.25 else "."
 			map.append(row)
 		map[0][4] = "E"
@@ -32,8 +32,8 @@ func test_routes_are_the_shortest() -> void:
 ## Repeated relaxation, on purpose different from the search used by the game.
 func _slow_distance(map: Array[String], start: Vector2i, size: int) -> int:
 	var distance: Dictionary[Vector2i, int] = {}
-	for y: int in SimGrid.HEIGHT - size + 1:
-		for x: int in SimGrid.WIDTH - size + 1:
+	for y: int in map.size() - size + 1:
+		for x: int in map[0].length() - size + 1:
 			var symbols: String = ""
 			for dy: int in size:
 				symbols += map[y + dy].substr(x, size)

@@ -95,8 +95,8 @@ func _time_systems(times: Dictionary[String, PackedFloat64Array]) -> void:
 
 func _fill() -> void:
 	var count: int = 0
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in _battle.simulation.state.grid.height:
+		for x: int in _battle.simulation.state.grid.width:
 			var cell := Vector2i(x, y)
 			if _battle.simulation.state.grid.is_buildable(cell):
 				Laboratory.add_tower(_battle.simulation, TYPES[count % TYPES.size()], cell, RUNES[count % RUNES.size()], 3)

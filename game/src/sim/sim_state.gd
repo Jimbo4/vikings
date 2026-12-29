@@ -38,6 +38,9 @@ var wave_enemies: Array[int] = []
 var enemies: Array[Enemy] = []
 var towers: Array[Tower] = []
 var tower_at: Dictionary[Vector2i, Tower] = {}
+## What the "undo" command takes back: {"tower": id} or {"raft": position, "cells",
+## "hand", "rng", "gold"}. Empty when it is too late.
+var last_placement: Dictionary = {}
 var projectiles: Array[Projectile] = []
 var zones: Array[Zone] = []
 ## Cell index -> its zones, in the same order. Kept up to date by SimZones.

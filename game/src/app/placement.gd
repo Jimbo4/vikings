@@ -74,8 +74,8 @@ func refresh() -> void:
 
 func free_cells() -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in simulation.state.grid.height:
+		for x: int in simulation.state.grid.width:
 			var candidate := Vector2i(x, y)
 			if simulation.state.grid.is_buildable(candidate) and not simulation.state.tower_at.has(candidate):
 				result.append(candidate)

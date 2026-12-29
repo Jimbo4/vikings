@@ -96,10 +96,9 @@ static func _discharge(s: SimState, pos: Vector2, reaction: Dictionary, profile:
 
 ## Muspell: flames that fall on burning water widen the patch by one cell.
 static func _join_flames(s: SimState, cell_index: int, profile: ShotProfile) -> void:
-	@warning_ignore("integer_division")
-	var cell := Vector2i(cell_index % SimGrid.WIDTH, cell_index / SimGrid.WIDTH)
+	var cell: Vector2i = SimGrid.cell_of(cell_index)
 	for side: Vector2i in SIDES:
-		if SimGrid.inside(cell + side) and s.grid.is_open_water(SimGrid.index(cell + side)):
+		if s.grid.inside(cell + side) and s.grid.is_open_water(SimGrid.index(cell + side)):
 			add(s, "burning", SimGrid.index(cell + side), profile)
 
 

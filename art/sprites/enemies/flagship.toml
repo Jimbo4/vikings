@@ -1,0 +1,301 @@
+# Guardian of wave 4: the golden flagship, with the brazier burning on board.
+size = [64, 64]
+pivot = [32, 50]
+size_class = "guardian"
+body = ["hull", "hull_side", "sail", "sail_side", "cargo"]
+[lint]
+outline = "wakes, shadows and the tower on board bring their own edges"
+detail = "the tower on board is the finished one"
+tones = "the tower on board is the finished one"
+colours = "guardian and tower together"
+[parts.cargo]
+sprite = "towers/brazier"
+animation = "idle_1"
+frame = 0
+outline = ""
+[parts.cargo_1]
+sprite = "towers/brazier"
+animation = "idle_1"
+frame = 1
+outline = ""
+[parts.cargo_2]
+sprite = "towers/brazier"
+animation = "idle_1"
+frame = 2
+outline = ""
+[parts.cargo_3]
+sprite = "towers/brazier"
+animation = "idle_1"
+frame = 3
+outline = ""
+[parts.hull]
+grid = """
+ooooo........................................ooooo
+oooo..........................................oooo
+ooo............................................ooo
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+oooooooooooooooooooooooooooooooooooooooooooooooooo
+.oooooooooooooooooooooooooooooooooooooooooooooooo.
+.oooooooooooooooooooooooooooooooooooooooooooooooo.
+..nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+.....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+.......nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.......
+........nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn........
+"""
+[parts.hull_side]
+grid = """
+oooooo............................................oooooo
+ooooo..............................................ooooo
+oooo................................................oooo
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+.oooooooooooooooooooooooooooooooooooooooooooooooooooooo.
+.oooooooooooooooooooooooooooooooooooooooooooooooooooooo.
+..oooooooooooooooooooooooooooooooooooooooooooooooooooo..
+...nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+......nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn......
+.......nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.......
+.........nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.........
+"""
+[parts.sail]
+grid = """
+.iiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiii.
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiiii
+.iiijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjiii.
+"""
+[parts.yard]
+grid = """
+pppppppppppppppppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppppppppppppppppp
+"""
+[parts.skull]
+outline = ""
+grid = """
+..66666666666666..
+.6666666666666666.
+666666666666666666
+666KKK666666KKK666
+666KKK666666KKK666
+666666666666666666
+.6666666666666666.
+..66666666666666..
+..66666666666666..
+...666666666666...
+...66666KK66666...
+...66666KK66666...
+"""
+[parts.shield]
+grid = """
+...rrrr...
+..rrrrrr..
+.rrrrrrrr.
+rrrrrrrrxx
+rrrrrrrxxx
+rrrrrrrxxx
+rrrrrrxxxx
+.rrrxxxxx.
+..rxxxxx..
+...xxxx...
+"""
+[parts.prow]
+grid = """
+.p......p.
+pppppppppp
+pppppppppp
+pppppppppp
+FFppppppFF
+FFppppppFF
+pppppppppp
+pppppppppp
+pppppppppp
+.pppppppp.
+.pppppppp.
+..pppppp..
+..pppppp..
+..ooooo...
+..ooooo...
+..ooooo...
+..ooooo...
+...oooo...
+"""
+[parts.neck]
+grid = """
+...ppppp..
+..ppppppp.
+.ppppppppp
+pppFFppppp
+pppFFppppp
+pppppppppp
+.ppppppppp
+..pppppppp
+....pppppp
+.....ppppp
+.....ppppp
+......oooo
+......oooo
+......oooo
+......oooo
+......oooo
+......oooo
+......ooo.
+"""
+[parts.tail]
+grid = """
+.p.....
+pppp...
+.pppp..
+.ppppp.
+...ooo.
+...oooo
+...oooo
+...oooo
+...oooo
+...ooo.
+"""
+[parts.mast]
+grid = """
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+nnn
+"""
+[parts.sail_side]
+grid = """
+.iiijjjjjjjjjjjjjjjjjjjjjjjjj.
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+iiiijjjjjjjjjjjjjjjjjjjjjjjjjj
+.iiijjjjjjjjjjjjjjjjjjjjjjjjj.
+"""
+[parts.yard_side]
+grid = """
+pppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppp
+"""
+[parts.skull_side]
+outline = ""
+grid = """
+..66666666..
+.6666666666.
+666KKK66KKK6
+666KKK66KKK6
+666666666666
+.6666666666.
+..66666666..
+..66666666..
+"""
+[parts.wake]
+outline = ""
+grid = """
+ff..........................................................ff
+ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+....ffffffffffffffffffff..............ffffffffffffffffffff....
+"""
+[parts.wake_front]
+outline = ""
+grid = """
+ff..................................................ff
+fffff............................................fffff
+...fffffff..................................fffffff...
+......fffffffff........................fffffffff......
+.........fffffffffff..............fffffffffff.........
+............fffffffffffff....fffffffffffff............
+"""
+[animations.side]
+fps = 6
+base = [["wake", 1, 53]]
+frames = [
+  [["mast", 16, 6], ["tail", 3, 33], ["neck", 51, 24], ["sail_side", 4, 9], ["yard_side", 3, 5], ["skull_side", 15, 14], ["cargo", 27, 18], ["hull_side", 4, 41], ["shield", 9, 40], ["shield", 21, 40], ["shield", 33, 40], ["shield", 45, 40]],
+  [["mast", 16, 6], ["tail", 3, 33], ["neck", 51, 24], ["sail_side", 4, 9], ["yard_side", 3, 5], ["skull_side", 15, 14], ["cargo_1", 27, 18], ["hull_side", 4, 41], ["shield", 9, 40], ["shield", 21, 40], ["shield", 33, 40], ["shield", 45, 40]],
+  [["mast", 16, 5], ["tail", 3, 32], ["neck", 51, 23], ["sail_side", 4, 8], ["yard_side", 3, 4], ["skull_side", 15, 13], ["cargo_2", 27, 17], ["hull_side", 4, 40], ["shield", 9, 39], ["shield", 21, 39], ["shield", 33, 39], ["shield", 45, 39]],
+  [["mast", 16, 5], ["tail", 3, 32], ["neck", 51, 23], ["sail_side", 4, 8], ["yard_side", 3, 4], ["skull_side", 15, 13], ["cargo_3", 27, 17], ["hull_side", 4, 40], ["shield", 9, 39], ["shield", 21, 39], ["shield", 33, 39], ["shield", 45, 39]],
+]
+[animations.down]
+fps = 6
+base = [["wake_front", 5, 52]]
+frames = [
+  [["sail", 12, 7], ["yard", 9, 4], ["skull", 23, 9], ["cargo", 22, 21], ["hull", 7, 40], ["shield", 9, 40], ["shield", 45, 40], ["prow", 27, 42]],
+  [["sail", 12, 7], ["yard", 9, 4], ["skull", 23, 9], ["cargo_1", 22, 21], ["hull", 7, 40], ["shield", 9, 40], ["shield", 45, 40], ["prow", 27, 42]],
+  [["sail", 12, 6], ["yard", 9, 3], ["skull", 23, 8], ["cargo_2", 22, 20], ["hull", 7, 39], ["shield", 9, 39], ["shield", 45, 39], ["prow", 27, 41]],
+  [["sail", 12, 6], ["yard", 9, 3], ["skull", 23, 8], ["cargo_3", 22, 20], ["hull", 7, 39], ["shield", 9, 39], ["shield", 45, 39], ["prow", 27, 41]],
+]
+[animations.up]
+fps = 6
+base = [["wake_front", 5, 52]]
+frames = [
+  [["prow", 27, 20], ["cargo", 22, 18], ["hull", 7, 40], ["shield", 9, 40], ["shield", 27, 41], ["shield", 45, 40], ["sail", 12, 9], ["yard", 9, 6]],
+  [["prow", 27, 20], ["cargo_1", 22, 18], ["hull", 7, 40], ["shield", 9, 40], ["shield", 27, 41], ["shield", 45, 40], ["sail", 12, 9], ["yard", 9, 6]],
+  [["prow", 27, 19], ["cargo_2", 22, 17], ["hull", 7, 39], ["shield", 9, 39], ["shield", 27, 40], ["shield", 45, 39], ["sail", 12, 8], ["yard", 9, 5]],
+  [["prow", 27, 19], ["cargo_3", 22, 17], ["hull", 7, 39], ["shield", 9, 39], ["shield", 27, 40], ["shield", 45, 39], ["sail", 12, 8], ["yard", 9, 5]],
+]

@@ -9,6 +9,7 @@ flyer = [24, 32, 12, 24]      # raven: as wide as a skiff, wings open
 large = [32, 40, 32, 40]      # shield ship
 large_flyer = [42, 58, 20, 40] # drake: twice a raven
 segment = [18, 30, 15, 26]     # one piece of the serpent, about a cell
+guardian = [48, 70, 44, 64]    # large golden enemy with a tower on board
 boss = [56, 96, 56, 96]
 
 [parts]

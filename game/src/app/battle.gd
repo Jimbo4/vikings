@@ -132,7 +132,7 @@ func _arrange() -> void:
 	if simulation == null:
 		return
 	var margins: Vector2 = _safe_margins()
-	layout = BattleLayout.new(size, margins.x, margins.y)
+	layout = BattleLayout.new(size, Vector2i(simulation.state.grid.width, simulation.state.grid.height), margins.x, margins.y)
 	_field.arrange(layout)
 	_hud.position = Vector2(layout.left, layout.top + 1.0)
 	UiKit.place(_band, Rect2(0.0, 0.0, layout.size.x, _hud.position.y + Hud.HEIGHT - UiKit.PLANE_MARGIN))

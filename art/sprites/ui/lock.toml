@@ -10,7 +10,7 @@ grid = """
 33....33
 33....33
 """
-[parts.body]
+[parts.case]
 grid = """
 6666666666
 6666666666
@@ -24,16 +24,16 @@ grid = """
 [animations.idle]
 fps = 6
 frames = [
-  [["shackle", 5, 6], ["body", 4, 12]],
+  [["shackle", 5, 6], ["case", 4, 12]],
 ]
 [animations.open]
 fps = 10
 loop = false
 frames = [
-  [["shackle", 4, 6], ["body", 3, 12]],
-  [["shackle", 6, 6], ["body", 5, 12]],
-  [["shackle", 4, 6], ["body", 3, 12]],
-  [["shackle", 5, 2], ["body", 4, 12]],
-  [["shackle", 5, 1], ["body", 4, 13]],
-  [["shackle", 5, 1], ["body", 4, 13]],
+  [["shackle", 4, 6], ["case", 3, 12]],
+  [["shackle", 6, 6], ["case", 5, 12]],
+  [["shackle", 4, 6], ["case", 3, 12]],
+  [["shackle", 5, 2], ["case", 4, 12]],
+  [["shackle", 5, 1], ["case", 4, 13]],
+  [["shackle", 5, 1], ["case", 4, 13]],
 ]

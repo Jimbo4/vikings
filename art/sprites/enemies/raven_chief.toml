@@ -1,0 +1,237 @@
+# Guardian of wave 6: chief of the ravens of Hel, crowned, with the eagle peak in its claws.
+size = [58, 72]
+pivot = [29, 64]
+size_class = "guardian"
+body = ["wings_up", "wings_mid", "wings_down", "torso", "torso_back", "torso_side", "cargo"]
+base = [["shadow", 14, 61]]
+[lint]
+outline = "wakes, shadows and the tower on board bring their own edges"
+detail = "the tower on board is the finished one"
+tones = "the tower on board is the finished one"
+colours = "guardian and tower together"
+[parts.shadow]
+outline = ""
+grid = """
+...~~~~~~~~~~~~~~~~~~~~~~~~...
+..~~~~~~~~~~~~~~~~~~~~~~~~~~..
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+..~~~~~~~~~~~~~~~~~~~~~~~~~~..
+...~~~~~~~~~~~~~~~~~~~~~~~~...
+"""
+[parts.cargo]
+sprite = "towers/eagle_peak"
+animation = "idle_1"
+frame = 0
+outline = ""
+[parts.wings_up]
+grid = """
+.VV....................................VV.
+VVVVV................................VVVVV
+VVVVVVV............................VVVVVVV
+VVVVVVVVV........................VVVVVVVVV
+VVVVVVVVVVV....................VVVVVVVVVVV
+VVVVVVVVVVVVV................VVVVVVVVVVVVV
+jjVVVVVVVVVVVVV............VVVVVVVVVVVVVjj
+jjjjVVVVVVVVVVVVV........VVVVVVVVVVVVVjjjj
+jjjjjjVVVVVVVVVVVVV....VVVVVVVVVVVVVjjjjjj
+.jjjjjjjVVVVVVVVVVVVVVVVVVVVVVVVVVjjjjjjj.
+..jjjjjjjjVVVVVVVVVVVVVVVVVVVVVVjjjjjjjj..
+....jjjjjjjjVVVVVVVVVVVVVVVVVVjjjjjjjj....
+......jjjjjjjjVVVVVVVVVVVVVVjjjjjjjj......
+........jjjjjjjjjjjjjjjjjjjjjjjjjj........
+..........jjjjjjjjjjjjjjjjjjjjjj..........
+............jjjjjjjjjjjjjjjjjj............
+"""
+[parts.wings_mid]
+grid = """
+.VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV.
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+UUUUUjjUUUUUUUUUUUUUUUUUUUUUUUUUUUUjjUUUUU
+jUUUjjjjjUUUUUUUUUUUUUUUUUUUUUUUUjjjjjUUUj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjj..jjjjjjjjjjjjjjjjjjjjjjjjjjjj..jjjjj
+jjjjj..jjjjjjjjjjjjjjjjjjjjjjjjjjjj..jjjjj
+.jjj.....jjjjjjjjjjjjjjjjjjjjjjjj.....jjj.
+"""
+[parts.wings_down]
+grid = """
+.......VVVVVVVVVVVVVVVVVVVVVVVVVVVV.......
+.....VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV.....
+...VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV...
+.VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV.
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+UUUjjjUUUUUjjjjUUUUjjjjUUUUjjjjUUUUUjjjUUU
+jUUjjjjUUUUjjjjUUjjjjjjjjUUjjjjUUUUjjjjUUj
+jjjjjjjjjjjjjjjjjjjj..jjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjj..jjjjjjjjjjjjjjjjjjjj
+jjjj..jjjjjj..jjjjj....jjjjj..jjjjjj..jjjj
+jjj...jjjjj....jjjj....jjjj....jjjjj...jjj
+.jj....jjjj....jj........jj....jjjj....jj.
+"""
+[parts.torso]
+grid = """
+..VVVVVVVVVVVV..
+.VVVVVVVVVVVVVV.
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+FFVVVVVVVVVVVVFF
+FFFVVVVVVVVVVFFF
+FFFVVVVVVVVVVFFF
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+UUUUUUUUUUUUUUUU
+UUUUUUUUUUUUUUUU
+UUUUUUUUUUUUUUUU
+.UUUUUUUUUUUUUU.
+..UUUUUUUUUUUU..
+...UUUUUUUUUU...
+...UUUUUUUUUU...
+....UUUUUUUU....
+"""
+[parts.torso_back]
+grid = """
+..VVVVVVVVVVVV..
+.VVVVVVVVVVVVVV.
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVV
+UUUUUUUUUUUUUUUU
+UUUUUUUUUUUUUUUU
+.UUUUUUUUUUUUUU.
+.UUUUUUUUUUUUUU.
+..UUUUUUUUUUUU..
+....UUUUUUUU....
+"""
+[parts.beak]
+grid = """
+.jjjj.
+jjjjjj
+jjjjj.
+.jjjj.
+.jjj..
+..jj..
+"""
+[parts.torso_side]
+grid = """
+.....................VVVVVVVVV....
+....................VVVVVVVVVVV...
+...................VVVVVVVVVVVVV..
+...................VVVVVVFVVVVVVV.
+...................VVVVVFFFVVVVVVV
+...................VVVVVFFFVVVVVVV
+..................VVVVVVVFVVVVVVV.
+.UUU..............VVVVVVVVVVVVVVV.
+UUUUUUU........VVVVVVVVVVVVVVVV...
+UUUUUUUUUU..VVVVVVVVVVVVVVVVVV....
+UUUUUUUUUUVVVVVVVVVVVVVVVVVVVV....
+.UUUUUUUVVVVVVVVVVVVVVVVVVVVV.....
+.UUUUUUVVVVVVVVVVVVVVVVVVVVVV.....
+..UUUUUVVVVVVVVVVVVVVVVVVVVV......
+...UUUUUUUVVVVVVVVVVVVVVVVV.......
+....UUUUUUUUVVVVVVVVVVVVVV........
+.....UUUUUUUUUUUUUUUUUUUU.........
+.......UUUUUUUUUUUUUUUU...........
+.........UUUUUUUUUUUU.............
+"""
+[parts.beak_side]
+grid = """
+.jj.....
+jjjjj...
+jjjjjjjj
+jjjjjjj.
+jjjjjj..
+jjjjj...
+.jj.....
+"""
+[parts.wing_side_up]
+grid = """
+.UU.............
+UUUUU...........
+UUUUUUU.........
+UUUUUUUUU.......
+jUUUUUUUU.......
+jUUUUUUUUUU.....
+VVVVUUUUUUUU....
+VVVVVUUUUUUUU...
+VVVVVVUUUUUUUU..
+.VVVVVVUUUUUUUU.
+.VVVVVVUUUUUUUU.
+..VVVVVVUUUUUUUU
+..VVVVVVUUUUUUUU
+...VVVVVVUUUUUUj
+....VVVVVVVjjjjj
+....VVVVVVVjjjjj
+.....VVVVVVVjjjj
+.....VVVVVVVjjjj
+.......VVVVVjjj.
+"""
+[parts.wing_side_down]
+grid = """
+.VVVVVVVVVVVV.
+VVVVVVVVVVVVVV
+VVVVVVVVVVVVVV
+VVVVVVVVVVVVV.
+VVVVVVVVVVVVV.
+VVVVVVVVVVVV..
+VVVVVVVVVVVV..
+jUUVVVVVVVV...
+jjUUVVVVVVV...
+jjjjjVVVVV....
+jjjjjjjjj.....
+jjjjjjjjj.....
+.jjjjjjjj.....
+..jjjjjj......
+"""
+[parts.crown]
+grid = """
+jj..jj..jj
+jjjjjjjjjj
+jjjjjjjjjj
+iiiiiiiiii
+"""
+[parts.claw]
+grid = """
+jj..jj
+jj..jj
+jjjjjj
+.jjjj.
+"""
+[animations.down]
+fps = 7
+frames = [
+  [["wings_up", 8, 4], ["cargo", 15, 26], ["torso", 21, 10], ["beak", 26, 18], ["crown", 23, 5], ["claw", 18, 29], ["claw", 32, 29]],
+  [["wings_mid", 8, 12], ["cargo", 15, 25], ["torso", 21, 9], ["beak", 26, 17], ["crown", 23, 4], ["claw", 18, 28], ["claw", 32, 28]],
+  [["wings_down", 8, 12], ["cargo", 15, 24], ["torso", 21, 8], ["beak", 26, 16], ["crown", 23, 3], ["claw", 18, 27], ["claw", 32, 27]],
+  [["wings_mid", 8, 12], ["cargo", 15, 25], ["torso", 21, 9], ["beak", 26, 17], ["crown", 23, 4], ["claw", 18, 28], ["claw", 32, 28]],
+]
+[animations.up]
+fps = 7
+frames = [
+  [["wings_up", 8, 4], ["cargo", 15, 26], ["torso_back", 21, 10], ["crown", 23, 5]],
+  [["wings_mid", 8, 12], ["cargo", 15, 25], ["torso_back", 21, 9], ["crown", 23, 4]],
+  [["wings_down", 8, 12], ["cargo", 15, 24], ["torso_back", 21, 8], ["crown", 23, 3]],
+  [["wings_mid", 8, 12], ["cargo", 15, 25], ["torso_back", 21, 9], ["crown", 23, 4]],
+]
+[animations.side]
+fps = 7
+frames = [
+  [["cargo", 14, 27], ["claw", 18, 28], ["claw", 28, 28], ["beak_side", 46, 16], ["torso_side", 12, 11], ["crown", 34, 6], ["wing_side_up", 18, 4]],
+  [["cargo", 14, 26], ["claw", 18, 27], ["claw", 28, 27], ["beak_side", 46, 15], ["torso_side", 12, 10], ["crown", 34, 5], ["wing_side_down", 20, 19]],
+  [["cargo", 14, 25], ["claw", 18, 26], ["claw", 28, 26], ["beak_side", 46, 14], ["torso_side", 12, 9], ["crown", 34, 4], ["wing_side_down", 20, 18]],
+  [["cargo", 14, 26], ["claw", 18, 27], ["claw", 28, 27], ["beak_side", 46, 15], ["torso_side", 12, 10], ["crown", 34, 5], ["wing_side_down", 20, 19]],
+]

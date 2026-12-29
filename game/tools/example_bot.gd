@@ -45,8 +45,8 @@ func _buy_raft(simulation: Simulation) -> void:
 	for raft: int in simulation.state.rafts.size():
 		if simulation.state.gold < simulation.raft_cost(raft):
 			continue
-		for y: int in SimGrid.HEIGHT:
-			for x: int in SimGrid.WIDTH:
+		for y: int in simulation.state.grid.height:
+			for x: int in simulation.state.grid.width:
 				for rotation: int in 4:
 					var preview: Dictionary = simulation.preview_raft(raft, Vector2i(x, y), rotation)
 					if preview["error"] == "" and preview["routes"][0].size() > best_length:
@@ -83,8 +83,8 @@ func _best_cell(simulation: Simulation, type: String) -> Vector2i:
 	var route: Array = simulation.routes()[0]
 	var best := SimGrid.NO_CELL
 	var best_score: int = -1
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in simulation.state.grid.height:
+		for x: int in simulation.state.grid.width:
 			var cell := Vector2i(x, y)
 			if not simulation.state.grid.is_buildable(cell) or simulation.state.tower_at.has(cell):
 				continue

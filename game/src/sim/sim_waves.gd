@@ -41,6 +41,7 @@ static func early_bonus(s: SimState) -> int:
 
 
 static func start_next(s: SimState) -> void:
+	s.last_placement = {}
 	var wave_index: int = s.waves_started
 	var total: int = 0
 	for group: Dictionary in s.level["waves"][wave_index]["groups"]:

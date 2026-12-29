@@ -70,12 +70,12 @@ func step(count: int = 1) -> void:
 
 ## Every accepted move right now, as commands ready for `apply`.
 func legal_moves() -> Array[Dictionary]:
-	var candidates: Array[Dictionary] = [{"type": "start_wave"}]
+	var candidates: Array[Dictionary] = [{"type": "start_wave"}, {"type": "undo"}]
 	for tower: Tower in state.towers:
 		candidates.append({"type": "upgrade", "cell": tower.cell})
 		candidates.append({"type": "sell", "cell": tower.cell})
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in state.grid.height:
+		for x: int in state.grid.width:
 			var cell := Vector2i(x, y)
 			if state.grid.is_buildable(cell):
 				for type: String in state.content.towers:
