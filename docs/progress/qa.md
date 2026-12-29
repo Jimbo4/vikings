@@ -1,26 +1,25 @@
 # Avanzamento QA
 
 ## Fatto
-- M1-Q1: `qa/reports/m1-design-review.md`, esito in D-011; `qa/plan.md` allineato.
-- Simboli e leggibilità: `qa/reports/m1-symbols.md`. 10 simboli su 10 approvati dopo le correzioni di ART (91a8e20).
+- M1-Q1: `qa/reports/m1-design-review.md`, esito in D-011.
+- Simboli e leggibilità: `qa/reports/m1-symbols.md`. Approvati anche nello stile semplificato (0188598).
+- M1-Q2, strumenti: bot `game/tests/qa/style_bot.gd` con stili in `styles.json`, `qa/balance.py`, laboratorio `rune_lab.gd`. Uso in `qa/plan.md`, sezione "Strumenti".
+- M1-Q2, prima misura: `qa/reports/m1-balance.md`. C1 è una proposta sospesa (D-019).
 
 ## In corso
-M1-Q2, un commit e un push per passo:
-- [x] a) `game/tests/qa/style_bot.gd`: un solo bot guidato da parametri, che completa un livello; test di ripetibilità.
-- [x] b) `game/tests/qa/styles.json` con gli stili e `qa/balance.py`, che li gioca e confronta le soglie di `qa/plan.md`.
-- [x] c) `game/tests/qa/rune_lab.gd`: tutti gli insiemi di rune in laboratorio (regola della somma, limiti).
-- [ ] d) ricerca di strategie rotte e rapporto `qa/reports/m1-balance.md`.
-
-Scoperte finora (dati del commit 4698d4d):
-- La Vedetta domina perché è l'unica contro i volanti: nelle sconfitte delle altre build passano solo Corvi.
-- Candidato C1, sola Vedetta dal 98% al 52%, tre build miste sopra l'80%:
-  `towers.lookout.grades.{0,1,2}.damage=4,7,11`, `enemies.hel_raven.hp=12`, `enemies.shield_ship.armor=10`.
+Niente. In attesa che DEV consegni D-019: zattere a pagamento, Picco dell'aquila, cinque classi di nemici.
 
 ## Prossimo passo
-Verifica di C1 con 400 partite per stile: `qa/balance.py --set ...` con i valori sopra, poi `--search 120` e `--pairs`. Lanciare da una copia di `game/` e `qa/`, perché DEV sta modificando il gioco. Poi il rapporto.
+Quando DEV avvisa, un commit per passo:
+- [ ] a) rileggere D-019, `docs/vision.md` e `game/README.md`; aggiornare `style_bot.gd` e `tower_value.gd`: comprare le zattere come ogni altra spesa, torre e nemici nuovi. Oggi il bot posa tutte le zattere in `start`.
+- [ ] b) aggiornare `qa/plan.md` e i test: G-03, G-19, G-22, G-23 (vittorie sotto il 30% se si ignora una classe), G-24 (nemici a pezzi), G-25 (ogni torre con ogni runa).
+- [ ] c) `qa/balance.py --seeds 100`, tarare, poi 400 partite sulla proposta, `--search 120` e `--pairs`.
+- [ ] d) confronto D-003 e rapporto `qa/reports/m1-balance.md` rifatto.
 
 ## Da sapere
-- I simboli vanno guardati anche piccoli: il difetto della prima `loyly` non si notava nella tavola ingrandita.
-- Aperti da ART, da rivedere con l'interfaccia: carta selezionata (alta), ombra del masso, barra della vita.
-- DEV sceglie il fotogramma iniziale delle saette dall'identificativo del colpo: da verificare in Q3 con due Vedette vicine.
-- Il bot gira su più processi: 100 livelli in circa un minuto (T-02). Un ciclo GDScript ingenuo con 80 nemici e 60 colpi costa circa 190 µs per passo su Apple M5 Pro.
+- La Vedetta domina perché è l'unica contro i volanti, non per il danno.
+- Le prove lunghe si fanno su una copia di `game/` e `qa/`: DEV modifica il gioco nel frattempo.
+- Uno stile senza `main` è giocato in parti uguali con le rune su ogni torre: senza questo, le varianti non sono confrontabili.
+- Da rivedere in Q3: carta selezionata, ombra del masso e barra della vita nel gioco vero; fotogramma iniziale dei fulmini con due Vedette vicine; A-07 e A-08.
+- Aperti da ART: in Kenaz + Isa il ghiaccio copre il fuoco (gravità alta).
+- Aperti da DEV: Thurisaz e Hagalaz si ostacolano nella generazione 2.
