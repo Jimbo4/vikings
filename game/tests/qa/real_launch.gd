@@ -7,8 +7,10 @@ extends SceneTree
 ## With PREFIX it saves PREFIX_<step>.png. Useful sizes: 432x936, 450x800, 768x1024.
 ## Without --max-fps a covered window runs too fast and touches get lost.
 ## Gold and the third set of runes are set by hand, to reach every panel.
+## The progress goes to a file of its own, never to the one of the player.
 
 const CALM_SECONDS := 0.6
+const SAVE := "user://real_launch.json"
 
 var _battle: Battle
 var _prefix: String = ""
@@ -22,6 +24,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	DirAccess.remove_absolute(SAVE)
+	SaveGame.file = SAVE
 	change_scene_to_file("res://src/app/main.tscn")
 	await _frames(10)
 	for node: Node in current_scene.find_children("*", "Control", true, false):
@@ -36,12 +40,17 @@ func _run() -> void:
 		if play != null:
 			await _touch(play.get_global_rect().get_center())
 			await _calm()
+			await _look("map")
+			await _press("level_easy")
+			await _calm()
+			_check(_battle.is_playable() and _battle.simulation.state.difficulty == Difficulty.EASY, "the map starts the easy level")
 		await _look("start")
 		await _build_and_buy()
 		await _play_controls()
 		await _play_waves()
 		await _finish()
 	print("%d failures" % _failures)
+	DirAccess.remove_absolute(SAVE)
 	quit(1 if _failures > 0 else 0)
 
 
@@ -160,10 +169,19 @@ func _take_rune(number: int) -> void:
 func _finish() -> void:
 	await create_timer(3.5).timeout
 	await _look("end")
-	var old: Simulation = _battle.simulation
-	await _touch(_buttons()[0].get_global_rect().get_center())
+	var won: bool = _battle.simulation.is_won()
+	var paid: int = SaveGame.open(SAVE).progress.rubies
+	_check(paid > 0 or not won, "%d rubies saved" % paid)
+	var leave: Button = _button_with_text(tr("ui.next" if won else "ui.map"))
+	_check(leave != null, "the result leads to the map")
+	if leave == null:
+		return
+	await _touch(leave.get_global_rect().get_center())
+	await _calm()
+	await _look("map_after")
+	await _press("level_medium" if won else "level_easy")
 	await _frames(5)
-	_check(_battle.simulation != old and _battle.simulation.state.waves_started == 0, "new match from the result")
+	_check(_battle.is_playable() and _battle.simulation.state.waves_started == 0, "new match from the map")
 
 
 func _check(condition: bool, message: String) -> void:
@@ -187,7 +205,7 @@ func _look(step: String) -> void:
 
 func _open_window() -> Modal:
 	for node: Node in _battle.find_children("*", "Control", true, false):
-		if node is Modal and node.visible:
+		if node is Modal and node.is_visible_in_tree():
 			return node
 	return null
 
@@ -247,6 +265,9 @@ func _drag(mark: String, goal: Vector2, step: String = "") -> void:
 	for i: int in 6:
 		_send_drag(from.lerp(to, (i + 1) / 6.0))
 		await _frames(1)
+		if i == 0 and _battle.placement != null:
+			# Tall rafts stay higher above the finger.
+			to = _battle.layout.to_canvas(goal) - FieldTouches.finger_offset(_battle.placement)
 	if step != "":
 		await _look(step)
 	_send_touch(to, false)

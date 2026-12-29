@@ -16,12 +16,13 @@
 
 - M2 gruppo A, punto 1: il bot rispetta il limite per tipo (`tower_limit`), `balance.py --difficulty` controlla i traguardi di `docs/m2.md` e gioca anche il bot di esempio (`example`). Tolti gli stili `blind_`: G-23 è ridefinito.
 - M2 gruppo A, punto 2: `qa/reports/m2-balance.md`. Il limite 4 non ferma la Vedetta; proposta: limite 3 e armatura 12 alla Nave scudata.
+- M2 gruppo A, punto 3: `qa/reports/m2-group-a.md`. Nuovi: `test_save_chaos.gd`, `tower_lab.gd`; `real_launch.gd` passa dalla mappa.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Punto 3, alla consegna di DEV: giro unico su G-12, G-13, T-05 e tre difficoltà, con i valori di D-034 e D-035. Comprende bilanciamento di facile, medio e difficile e resa di ogni torre per classe di nemici a parità di oro (G-23).
+- [ ] Aspettare GM sulla proposta di `m2-group-a.md` (facile, vita dei nemici x0,6). `test_save_chaos.gd` fallisce finché DEV non corregge `saved_match.gd:37`.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere
@@ -30,4 +31,4 @@ Niente.
 - Il bot può crollare per un cambio di apertura: un salto grande va controllato con le mosse (`--history`) prima di crederci.
 - Con pochi semi uno stile senza `main` è diviso in quattro parti, una per torre: guardarle separate.
 - Da rivedere in Q3: ombra del masso e barra della vita; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.
-- `no_rafts` con le rune sul Braciere perde sempre, perché il bot poi non lo costruisce: confrontare con `mixed` torre per torre, non solo il totale.
+- `no_rafts` può perdere per un difetto del bot, che incide le rune su una torre e poi non la costruisce: confrontare con `mixed` torre per torre, non solo il totale.

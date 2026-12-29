@@ -42,6 +42,7 @@ Un comando che non risponde qui è di gravità bloccante, anche se tutti i test 
 | `qa/balance.py --search 120` | Cerca strategie più forti; le giudica su semi mai visti durante la ricerca |
 | `qa/balance.py --pairs` | Ogni coppia di rune su ogni torre |
 | `game/tests/qa/rune_lab.gd` | Tutti gli insiemi fino a 6 rune, in laboratorio |
+| `game/tests/qa/tower_lab.gd` | Forza di ogni torre contro ogni classe di nemici, a parità di oro (G-23) |
 
 Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia mentre si misura. `balance.py --difficulty easy|medium|hard` gioca una difficoltà e ne controlla i traguardi; senza, il livello com'è vale come medio. Per il gruppo B serve in `play.gd` anche `--nodes=ID,ID`, che `balance.py` passa già.
 
