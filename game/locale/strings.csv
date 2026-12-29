@@ -72,7 +72,6 @@ error.not_enough_gold,Not enough gold.,Oro insufficiente.
 error.no_tower,There is no tower here.,Qui non c'è nessuna torre.
 error.max_grade,This tower is already at the highest grade.,Questa torre è già al grado massimo.
 error.unknown_raft,Unknown raft.,Zattera sconosciuta.
-error.raft_used,This raft is already in the water.,Questa zattera è già in acqua.
 error.raft_not_on_water,Rafts need open water.,Le zattere vanno posate su acqua libera.
 error.raft_reserved_cell,The entrance and the landing must stay free.,L'ingresso e l'approdo devono restare liberi.
 error.enemies_on_field,Rafts can be placed only when there are no enemies.,Le zattere si posano solo quando non ci sono nemici.
@@ -88,7 +87,7 @@ ui.call_wave,Call wave {wave}  +{gold},Chiama ondata {wave}  +{gold}
 ui.wave_timer,arrives in {seconds} s,arriva tra {seconds} s
 ui.choose_tower,Now choose a tower,Ora scegli una torre
 ui.raft,Raft,Zattera
-ui.raft_hint,"Touch the water to place it. It holds towers and changes the route of the boats, shown in gold.","Tocca l'acqua per posarla. Regge le torri e cambia il percorso delle barche, mostrato in oro."
+ui.raft_hint,"Touch the water to place it. It holds towers and the boats must go around it.","Tocca l'acqua per posarla. Regge le torri e le barche devono girarle attorno."
 ui.sell,Sell,Vendi
 ui.upgrade,Upgrade,Migliora
 ui.max_grade,Top grade,Grado massimo

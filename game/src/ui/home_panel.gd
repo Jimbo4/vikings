@@ -6,6 +6,7 @@ const CARD := Vector2(41.0, 48.0)
 
 var _battle: Battle
 var _rafts: Array[Button] = []
+var _raft_costs: Array[Label] = []
 var _wave: Button
 var _cards: Dictionary[String, Button] = {}
 var _costs: Dictionary[String, Label] = {}
@@ -21,8 +22,8 @@ func setup(battle: Battle) -> void:
 	for i: int in s.rafts.size():
 		var button: Button = UiKit.button(self, Rect2(3 + i * (UiKit.TOUCH + 1), 1, UiKit.TOUCH, UiKit.TOUCH), Callable(), "", "raft", "CardButton")
 		button.button_down.connect(battle.begin_raft.bind(i))
-		var icon: Icon = button.get_child(0)
-		icon.cells = SimCommands.raft_cells(s, i, Vector2i.ZERO, 0)
+		UiKit.place(button.get_child(0), Rect2(0, 0, UiKit.TOUCH, 17))
+		_raft_costs.append(UiKit.label(button, Rect2(0, 16, UiKit.TOUCH, 10), "", HORIZONTAL_ALIGNMENT_CENTER, UiKit.SMALL))
 		_rafts.append(button)
 	var wave_x: float = 5 + s.rafts.size() * (UiKit.TOUCH + 1)
 	_wave = UiKit.button(self, Rect2(wave_x, 1, 213 - wave_x, UiKit.TOUCH), battle.call_wave, "", "", "GoldButton")
@@ -39,8 +40,12 @@ func refresh() -> void:
 	var simulation: Simulation = _battle.simulation
 	var s: SimState = simulation.state
 	for i: int in _rafts.size():
-		_rafts[i].disabled = s.rafts[i]["placed"] or s.has_enemies()
-		_rafts[i].get_child(0).tint = Color(1, 1, 1, 0.25) if s.rafts[i]["placed"] else (Color(0.6, 0.6, 0.7) if s.has_enemies() else Color.WHITE)
+		var icon: Icon = _rafts[i].get_child(0)
+		icon.cells = SimCommands.raft_cells(s, i, Vector2i.ZERO, 0)
+		_rafts[i].disabled = s.has_enemies()
+		icon.tint = Color(0.6, 0.6, 0.7) if s.has_enemies() else Color.WHITE
+		_raft_costs[i].text = str(simulation.raft_cost(i))
+		_raft_costs[i].modulate = Color.WHITE if s.gold >= simulation.raft_cost(i) else Palette.RED_LIGHT
 	_hand.visible = not s.runes.is_empty()
 	if _hand.visible:
 		_hand.get_child(0).symbol = "runes/" + s.runes[0]

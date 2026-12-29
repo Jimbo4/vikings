@@ -14,7 +14,7 @@
     "XR.....RX",
     "XXR.S.RXX"
   ],
-  "rafts": ["single", "duo", "bend", "trio"],
+  "rafts": ["single", "duo", "trio", "bend", "square", "hook", "tee", "zigzag"],
   "rune_offers_after_waves": [1, 2, 4, 5],
   "waves": [
     { "bonus": 20, "groups": [{ "enemy": "skiff", "count": 8, "interval": 1.6 }] },

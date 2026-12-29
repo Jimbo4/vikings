@@ -6,11 +6,17 @@ extends Bot
 ## Arguments: "towers" (build order, repeated), "main" (type that gets the
 ## runes), "rafts" (bool), "early" (bool: calls waves as soon as possible).
 
+const RAFTS_AFTER := 2
+## Steps that a raft must add to the route to be worth its price.
+const RAFT_GAIN := 3
+
 var _order: Array = ["lookout", "brazier", "lookout", "catapult"]
 var _main: String = "lookout"
 var _use_rafts := true
 var _call_early := false
 var _built: int = 0
+## Waves already started at the last purchase of a raft: one for each pause.
+var _raft_wave: int = -1
 
 
 func start(simulation: Simulation) -> void:
@@ -18,31 +24,34 @@ func start(simulation: Simulation) -> void:
 	_main = arguments.get("main", _main)
 	_use_rafts = arguments.get("rafts", _use_rafts)
 	_call_early = arguments.get("early", _call_early)
-	if _use_rafts:
-		for raft: int in simulation.state.rafts.size():
-			_place_raft(simulation, raft)
 
 
 func act(simulation: Simulation) -> void:
 	if not simulation.state.offers.is_empty():
 		_pick_rune(simulation)
+	if _use_rafts and _built >= RAFTS_AFTER and not simulation.state.has_enemies() and _raft_wave != simulation.state.waves_started:
+		_raft_wave = simulation.state.waves_started
+		_buy_raft(simulation)
 	while _build_next(simulation) or _upgrade_one(simulation):
 		pass
 	if simulation.state.phase == SimState.PHASE_READY or _call_early:
 		simulation.apply({"type": "start_wave"})
 
 
-## Chooses the placement that makes the route longest.
-func _place_raft(simulation: Simulation, raft: int) -> void:
+## Buys the affordable raft that makes the route longest.
+func _buy_raft(simulation: Simulation) -> void:
 	var best: Dictionary = {}
-	var best_length: int = 0
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
-			for rotation: int in 4:
-				var preview: Dictionary = simulation.preview_raft(raft, Vector2i(x, y), rotation)
-				if preview["error"] == "" and preview["routes"][0].size() > best_length:
-					best_length = preview["routes"][0].size()
-					best = {"type": "place_raft", "raft": raft, "cell": Vector2i(x, y), "rotation": rotation}
+	var best_length: int = simulation.routes()[0].size() + RAFT_GAIN - 1
+	for raft: int in simulation.state.rafts.size():
+		if simulation.state.gold < simulation.raft_cost(raft):
+			continue
+		for y: int in SimGrid.HEIGHT:
+			for x: int in SimGrid.WIDTH:
+				for rotation: int in 4:
+					var preview: Dictionary = simulation.preview_raft(raft, Vector2i(x, y), rotation)
+					if preview["error"] == "" and preview["routes"][0].size() > best_length:
+						best_length = preview["routes"][0].size()
+						best = {"type": "place_raft", "raft": raft, "cell": Vector2i(x, y), "rotation": rotation}
 	if not best.is_empty():
 		simulation.apply(best)
 

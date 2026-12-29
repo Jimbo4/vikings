@@ -97,6 +97,11 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 	var count_before: int = errors.size()
 	for raft: String in level["rafts"]:
 		_reference(content.rafts, raft, path + ".rafts", "raft", errors)
+	var kinds: Dictionary = {}
+	for raft: String in level["rafts"]:
+		kinds[raft] = true
+	if not kinds.is_empty() and kinds.size() * content.rules["raft_same_max"] < content.rules["raft_hand"]:
+		errors.append("%s.rafts: too few shapes to fill a hand of %d" % [path, content.rules["raft_hand"]])
 	for wave: int in level["rune_offers_after_waves"]:
 		if wave > level["waves"].size():
 			errors.append("%s.rune_offers_after_waves: wave %d does not exist" % [path, wave])

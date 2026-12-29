@@ -18,7 +18,7 @@ const FIELDS: Dictionary = {
 
 const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
-	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_used", "raft_not_on_water",
+	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
 	"no_offer", "wave_not_ready",
 ]
@@ -105,10 +105,14 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.emit("tower_sold", {"tower": tower.id, "gold": refund})
 		"place_raft":
 			var cells: Array[Vector2i] = raft_cells(s, command["raft"], command["cell"], command["rotation"])
-			s.grid.place_raft(command["raft"], cells)
-			s.rafts[command["raft"]]["placed"] = true
-			s.rafts[command["raft"]]["cells"] = cells
-			s.emit("raft_placed", {"raft": command["raft"], "cells": cells})
+			var cost: int = raft_cost(s, command["raft"])
+			s.gold -= cost
+			s.stats.gold_spent += cost
+			s.grid.place_raft(s.rafts_bought, cells)
+			s.rafts_bought += 1
+			s.rafts.remove_at(command["raft"])
+			fill_raft_hand(s, command["raft"])
+			s.emit("raft_placed", {"raft": command["raft"], "cells": cells, "gold": cost})
 		"inscribe":
 			_inscribe(s, command)
 		"choose_rune":
@@ -150,11 +154,28 @@ static func rune_holder(s: SimState, command: Dictionary) -> Variant:
 	return tower.runes if tower != null else null
 
 
+## Price of a raft in the hand: by size, plus a bit for each one already bought.
+static func raft_cost(s: SimState, raft: int) -> int:
+	var size: int = s.content.rafts[s.rafts[raft]]["cells"].size()
+	return roundi(s.content.rules["raft_costs"][size - 1] * pow(1.0 + s.content.rules["raft_cost_growth"], s.rafts_bought))
+
+
+## Draws the missing shapes; new ones go to `position`, or to the end.
+static func fill_raft_hand(s: SimState, position: int = -1) -> void:
+	while s.rafts.size() < s.content.rules["raft_hand"]:
+		var pool: Array = s.level["rafts"].filter(func(type: String) -> bool:
+			return s.rafts.count(type) < s.content.rules["raft_same_max"])
+		if pool.is_empty():
+			return
+		var type: String = pool[s.raft_rng.randi_range(0, pool.size() - 1)]
+		s.rafts.insert(position if position >= 0 else s.rafts.size(), type)
+
+
 ## Cells covered by a raft whose first cell stays on `origin`; rotation counts
 ## clockwise quarter turns.
 static func raft_cells(s: SimState, raft: int, origin: Vector2i, rotation: int) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
-	for offset: Array in s.content.rafts[s.rafts[raft]["type"]]["cells"]:
+	for offset: Array in s.content.rafts[s.rafts[raft]]["cells"]:
 		var turned := Vector2i(offset[0], offset[1])
 		for turn: int in posmod(rotation, 4):
 			turned = Vector2i(-turned.y, turned.x)
@@ -214,8 +235,6 @@ static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
 static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int) -> String:
 	if raft < 0 or raft >= s.rafts.size():
 		return "unknown_raft"
-	if s.rafts[raft]["placed"]:
-		return "raft_used"
 	if s.has_enemies():
 		return "enemies_on_field"
 	var cells: Array[Vector2i] = raft_cells(s, raft, origin, rotation)
@@ -230,7 +249,7 @@ static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int)
 	for size: int in s.enemy_sizes:
 		if not s.grid.has_route(size, layer):
 			return "raft_blocks_path"
-	return ""
+	return "" if s.gold >= raft_cost(s, raft) else "not_enough_gold"
 
 
 static func _check_inscribe(s: SimState, command: Dictionary) -> String:

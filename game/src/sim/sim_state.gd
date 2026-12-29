@@ -44,8 +44,11 @@ var zones: Array[Zone] = []
 var zone_slow: Dictionary[int, PackedFloat32Array] = {}
 var zones_changed := true
 
-## Rafts of the level: {type, placed, cells}.
-var rafts: Array[Dictionary] = []
+## Shapes on sale; the one bought is replaced by another drawn at random.
+var rafts: Array[String] = []
+var rafts_bought: int = 0
+## Draws the shapes: combat never changes what is on sale.
+var raft_rng := RandomNumberGenerator.new()
 ## Runes held and not yet inscribed.
 var runes: Array[String] = []
 ## Tower type -> inscribed runes. Unused when runes go on single towers.

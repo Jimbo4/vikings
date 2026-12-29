@@ -27,7 +27,7 @@ func refresh() -> void:
 	_rotate.visible = placement.is_raft()
 	_confirm.disabled = not placement.can_confirm()
 	if placement.is_raft():
-		_title.text = tr("ui.raft")
+		_title.text = "%s  (%d)" % [tr("ui.raft"), _battle.simulation.raft_cost(placement.raft)]
 		_text.text = tr("ui.raft_hint")
 	else:
 		var type: String = placement.tower_type

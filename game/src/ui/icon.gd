@@ -12,7 +12,11 @@ var symbol: String:
 ## Animation of the sprite; empty for the first one.
 var animation: String = ""
 ## Shapes for "raft": cells of the piece.
-var cells: Array[Vector2i] = []
+var cells: Array[Vector2i] = []:
+	set(value):
+		if cells != value:
+			cells = value
+			queue_redraw()
 var tint := Color.WHITE:
 	set(value):
 		if tint != value:

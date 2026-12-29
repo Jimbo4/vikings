@@ -29,8 +29,8 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	s.known_bindrunes.assign(options.get("known_bindrunes", []))
 	for type: String in content.towers:
 		s.inscriptions[type] = []
-	for raft: String in level["rafts"]:
-		s.rafts.append({"type": raft, "placed": false, "cells": [] as Array[Vector2i]})
+	s.raft_rng.seed = hash([match_seed, "rafts"])
+	SimCommands.fill_raft_hand(s)
 	SimWaves.plan_offers(s)
 	state = s
 
@@ -127,6 +127,11 @@ func routes() -> Array[Array]:
 	return _routes(state.grid.field(1))
 
 
+## Price of a raft in the hand.
+func raft_cost(raft: int) -> int:
+	return SimCommands.raft_cost(state, raft)
+
+
 ## Preview for dragging a raft: {"error", "cells", "routes"}. `routes` is the
 ## result after placing it, empty when the move is refused.
 func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
@@ -180,6 +185,7 @@ func summary() -> Dictionary:
 		"vikings_left": state.vikings.size(),
 		"gold": state.gold,
 		"inscriptions": state.inscriptions.duplicate(true),
+		"rafts_bought": state.rafts_bought,
 		"bindrunes": state.known_bindrunes.duplicate(),
 		"stats": state.stats.to_dictionary(),
 	}
@@ -188,7 +194,7 @@ func summary() -> Dictionary:
 ## Fingerprint of everything that influences the rest of the match.
 func state_hash() -> int:
 	var s: SimState = state
-	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.inscriptions, s.grid.raft]
+	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.inscriptions, s.grid.raft, s.rafts, s.rafts_bought, s.raft_rng.state]
 	for enemy: Enemy in s.enemies:
 		parts.append([enemy.id, enemy.pos, enemy.hp, enemy.statuses(), enemy.chill_stacks, enemy.freeze_count])
 	for tower: Tower in s.towers:

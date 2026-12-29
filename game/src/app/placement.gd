@@ -15,8 +15,6 @@ var rotation: int = 0
 var cell := SimGrid.NO_CELL
 var error: String = ""
 var cells: Array[Vector2i] = []
-## Route after placing the raft.
-var routes: Array[Array] = []
 
 var _aimed_at: Vector2
 
@@ -122,5 +120,4 @@ func _try_raft(origin: Vector2i) -> bool:
 	cell = origin
 	error = preview["error"]
 	cells = preview["cells"]
-	routes = preview["routes"]
 	return error == ""

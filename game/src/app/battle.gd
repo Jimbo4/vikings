@@ -87,7 +87,6 @@ func start(content: Content, level_id: String, match_seed: int) -> void:
 	_actors.show_match(simulation)
 	_shore.show_match(simulation)
 	_planning.simulation = simulation
-	_planning.refresh_routes()
 	_build_interface()
 	_arrange()
 	_terrain.show_level(simulation.state.grid, simulation.state.level["map"])
@@ -191,7 +190,6 @@ func _handle_events() -> void:
 		_actors.show_event(event)
 		match event["type"]:
 			"raft_placed":
-				_planning.refresh_routes()
 				_terrain.queue_redraw()
 			"rune_offered":
 				cancel()

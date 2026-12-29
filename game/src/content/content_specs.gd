@@ -41,6 +41,10 @@ static func _rules() -> Dictionary:
 		"rune_slots": S.integer(1, 5),
 		"sell_refund": S.num(0.0, 1.0),
 		"copy_cost_growth": S.num(0.0, 1.0),
+		"raft_hand": S.integer(0, 5),
+		"raft_same_max": S.integer(1, 5),
+		"raft_costs": S.list(S.integer(), 4, 4),
+		"raft_cost_growth": S.num(0.0, 1.0),
 		"intermission": S.num(1.0, 120.0),
 		"early_call_max_share": S.num(0.0, 1.0),
 		"max_active_waves": S.integer(1, 20),
@@ -161,7 +165,7 @@ static func _level() -> Dictionary:
 	return S.object({
 		"gold": S.integer(),
 		"map": S.list(S.text(), SimGrid.HEIGHT, SimGrid.HEIGHT),
-		"rafts": S.list(S.text(), 0, 5),
+		"rafts": S.list(S.text(), 0, 50),
 		"rune_offers_after_waves": S.list(S.integer(1, 100)),
 		"waves": S.list(S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {"hp_factor": [S.num(0.1, 100.0), 1.0]}), 1, 20),
 	})

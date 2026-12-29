@@ -104,19 +104,19 @@ func test_layout_fits_every_shape() -> void:
 			check(layout.panel.size.y >= BattleLayout.PANEL_HEIGHT, "%s: panel complete" % size)
 
 
-func test_raft_with_preview_and_rotation() -> void:
+func test_raft_bought_and_rotated() -> void:
 	_open()
-	var before: Array = _battle.simulation.routes()[0]
+	_battle.simulation.state.rafts.assign(["single", "duo", "bend"])
 	_player.tap(_battle._home.get_global_rect().position + Vector2(45, 14))
 	check(_battle.placement != null and _battle.placement.is_raft(), "touching a raft starts the placement")
-	_tap_cell(before[4])
+	_tap_cell(Vector2i(4, 4))
 	check(_battle.placement.can_confirm(), "the raft fits: " + _battle.placement.error)
-	check(_battle.placement.routes[0] != before, "the preview shows the new route")
 	var cells: Array = _battle.placement.cells
 	_tap_button("rotate")
 	check(_battle.placement.cells != cells, "it turns")
 	_tap_button("confirm")
-	check(_battle.simulation.state.rafts[1]["placed"], "the raft is in the water")
+	equal(_battle.simulation.state.rafts_bought, 1, "rafts bought")
+	equal(_battle.simulation.state.gold, 115, "gold")
 	_close()
 
 
