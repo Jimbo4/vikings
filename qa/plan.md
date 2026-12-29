@@ -18,6 +18,17 @@ Come QA verifica Vikings. I requisiti sono in `docs/requirements.md`; qui c'è *
 | Completo | a ogni rapporto | fino a 15 minuti | Tutte le combinazioni di rune, 400 livelli per stile, zattere casuali |
 | Manuale | a fine milestone | una sessione | Schermate, accessibilità, sicurezza, prova di gioco |
 
+## Prova di ogni consegna giocabile (D-023)
+
+Nessuna consegna si approva solo con test e schermate: aprono la battaglia direttamente e il difetto corretto in e6125af è passato così.
+
+1. **Avvio normale**, dalla scena principale: nessuna scorciatoia alla battaglia.
+2. **Tocchi veri**, che passano dal sistema di input: comprare e posare una zattera, costruire e migliorare una torre, scegliere e incidere una runa, chiamare un'ondata, pausa, velocità, fine partita e nuova partita.
+3. **Versione web** (`game/tools/web.sh build`, poi `serve`): stessi passi in un browser con schermo da telefono e tocchi emulati, console senza errori.
+4. **Telefono vero**, con l'utente. Finché manca, il rapporto dice "non provato su telefono".
+
+Un comando che non risponde qui è di gravità bloccante, anche se tutti i test passano.
+
 ## Strumenti
 
 | Comando | Cosa fa |
@@ -64,6 +75,8 @@ Livello 1, difficoltà media, albero vuoto (D-015).
 | `no_runes` | almeno 30 punti sotto `mixed` | Le rune non contano |
 | Ogni runa (G-17) | almeno una build che la usa vince almeno il 60% | Runa inutile |
 | `rush` contro `patient` | differenza sotto 20 punti | Scelta finta |
+| `blind_<nemico>`: il bot non si prepara a quel nemico (G-23) | sotto il 30% | La classe non chiede una risposta propria |
+| `maze` contro `no_rafts` | differenza sotto 20 punti | Zattere inutili, o obbligatorie |
 | Reazioni di M1 (elenco sotto) | tutte presenti in almeno il 20% delle partite `mixed` | Il mare non reagisce |
 | Durata a velocità x1, pause escluse | 3-4 minuti in almeno l'80% dei casi | Ritmo sbagliato |
 
@@ -122,19 +135,23 @@ Da M2: vapore che fa emergere i sommersi, onda che sposta le fiamme.
 |---|---|---|
 | G-01 | Aggiungo un secondo livello solo con un file di dati | Serve toccare il codice |
 | G-02 | Percorso confrontato con una ricerca indipendente su 200 mappe casuali | Una lunghezza diversa, o un volante che devia |
-| G-03 | 2.000 posizionamenti casuali | Nessun percorso valido, anteprima diversa dal risultato, rifiuto senza spiegazione |
+| G-03 | 2.000 posizionamenti casuali; acquisto con oro appena sufficiente e appena insufficiente; mano dopo ogni acquisto | Nessun percorso valido, rifiuto senza spiegazione o che costa oro, tre forme uguali in mano |
 | G-04 | Costruisci, migliora, vendi in ogni stato, compresi pausa e oro insufficiente | Oro negativo, duplicato o speso senza effetto |
 | G-05 | Vedi "Regola della somma" | Una delle cinque condizioni non è rispettata |
 | G-06 | Menhir di grado 1, 2 e 3, agli angoli, ai bordi, sulle zattere; due vicini alla stessa torre o tra loro; vendita | Rune diverse da una per grado, fuori dalle 8 caselle, somma tra due Menhir, effetto che resta dopo la vendita |
 | G-07 | Vedi "Reazioni di M1" | Una reazione errata, o che non avviene mai in partita |
-| G-08 | Combinazioni peggiori con 80 nemici ravvicinati che non muoiono | Oltre 300 colpi, una quarta generazione, un nemico colpito due volte dalla stessa generazione di una catena, colpi ancora attivi 10 s dopo l'ultimo attacco, passo sempre più lento |
+| G-08 | Combinazioni peggiori con 80 nemici ravvicinati che non muoiono | Oltre 300 colpi, una quarta generazione, un nemico colpito due volte dallo stesso effetto nella stessa generazione di una catena (D-020), colpi ancora attivi 10 s dopo l'ultimo attacco, passo sempre più lento |
 | G-09 | Stesso seme e stesse mosse a x1, x2 e con pause; ondata anticipata subito e all'ultimo istante | Risultato diverso, premio oltre il 15% o non proporzionale all'attesa, terza ondata in campo |
-| G-10 | Fuga di ogni tipo di nemico (Barchino 1, Corvo 1, Nave scudata 2), anche con un solo vichingo rimasto; vittoria e sconfitta nello stesso passo | Vichinghi sulla riva diversi dal conteggio, numero negativo, due schermate insieme |
+| G-10 | Fuga di ogni tipo di nemico (i valori sono in `enemies.json`; per il Serpente dipende dai pezzi rimasti), anche con un solo vichingo rimasto; vittoria e sconfitta nello stesso passo | Vichinghi sulla riva diversi dal conteggio, numero negativo, due schermate insieme |
 | G-11 | Prima e seconda scoperta di ogni bindrune | Annuncio assente o ripetuto |
 | G-17 | Vedi "Soglie di bilanciamento" | Una soglia non è rispettata |
 | G-18 | Offerte su 1.000 semi, per ogni prima runa scelta | Meno di due rune diverse, o seconda offerta senza una bindrune con la prima |
 | G-19 | Posa con un nemico in campo, in pausa e nell'istante in cui ne entra uno; due zattere che si toccano per lo spigolo | Posa accettata, o barca che passa in diagonale |
 | G-21 | Fughe ripetute dello stesso vichingo, più fughe insieme, l'ultimo rimasto | Fumetto assente, ripetuto prima del tempo, fuori schermo o che ferma il gioco |
+| G-22 | Posa di zattere e torri, schermate comprese | Percorso mostrato, o un segnale che lo rivela |
+| G-23 | Stili `blind_<nemico>` | Vittorie sopra il 30% |
+| G-24 | Serpente su curve strette, zattera posata prima dell'ondata, morte di ogni pezzo in ogni ordine, due serpenti insieme, gelo su un solo pezzo | Pezzi staccati o sulla roccia, pezzo vivo dopo la morte della testa, ondata che non finisce, vichinghi persi diversi da quelli dei pezzi rimasti |
+| G-25 | Laboratorio con ogni torre e runa; `pix scene shots` | Una runa che non cambia nulla, o che non si vede |
 | U-01 | Schermate a 1080x1920, 1080x2340, 1080x2520, 1170x2532, 750x1334, 1640x2360 e 2048x2732 | Comandi tagliati, coperti dal notch o non raggiungibili |
 | U-02 | Misura dei bersagli in punti su larghezze da 360, 375 e 390 | Comandi sotto 44 pt; caselle sotto 40 pt |
 | U-06 | Fotogrammi registrati nella combinazione più rumorosa, con interruttore acceso e spento | Oltre 3 lampi in un secondo, o effetti che restano a interruttore spento |
