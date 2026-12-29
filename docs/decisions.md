@@ -209,3 +209,14 @@ Rapporto in `qa/reports/m1-balance.md` (350bcb4). I valori online (D-029) non ca
 
 ## D-033: sulle lastre di ghiaccio non si costruisce
 Come disegnate da ART: sono ostacoli che deviano le barche e cambiano la rotta quando si sciolgono. Così il livello 2 resta leggibile e lo spazio si compra con le zattere.
+
+## D-034: prima il salto, poi l'esplosione; al massimo due vichinghi
+**Data:** 29/12/2026. Parere dell'utente sulla versione e4bed65: il nemico sparisce appena tocca la riva e i vichinghi saltano nel vuoto. Ordine corretto:
+1. Il nemico arriva e **resta visibile**, fermo sul punto d'arrivo (continua a galleggiare o a battere le ali).
+2. I vichinghi saltano gridando; se sono due, uno subito dopo l'altro.
+3. Quando atterra l'ultimo, **impatto**: esplosione, scossa e suono insieme, e in quel momento il nemico sparisce. Per il Serpente esplodono tutti i pezzi rimasti.
+4. Solo dopo il raggio del Valhalla porta via i vichinghi. Annuncio della torre sbloccata e schermata finale aspettano l'impatto.
+
+È solo una questione di vista: la simulazione toglie il nemico e i vichinghi come adesso, quindi le partite restano ripetibili. I tempi seguono la velocità x1 o x2 e la pausa.
+
+**Vite:** i nemici grandi ne tolgono 2, non più 3. Vale per tutto ciò che ne toglieva 3: Guardiani, Drago di Hel e Serpente intero (da 1 a 2 secondo la lunghezza). Il Kraken, unico boss, si decide nel gruppo C.

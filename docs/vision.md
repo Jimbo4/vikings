@@ -197,9 +197,9 @@ I nemici si dividono in **classi**: grandezza e modo di muoversi dicono subito c
 |---|---|---|---|---|---|
 | Piccoli | Barchino | galleggiante | Hai abbastanza colpi? | 1 | M1 |
 | Grandi | Nave scudata | galleggiante | Hai colpi pesanti? L'armatura toglie danno a ogni colpo | 2 | M1 |
-| A pezzi | **Serpente del fiordo** | galleggiante | Sai colpire più punti insieme? | da 1 a 3 | M1 |
+| A pezzi | **Serpente del fiordo** | galleggiante | Sai colpire più punti insieme? | 1 o 2 | M1 |
 | Volanti piccoli | Corvo di Hel | volante | Copri l'aria? Arrivano a stormi | 1 | M1 |
-| Volanti grandi | **Drago di Hel** | volante | Hai danno contro l'aria, non solo copertura? | 3 | M1 |
+| Volanti grandi | **Drago di Hel** | volante | Hai danno contro l'aria, non solo copertura? | 2 | M1 |
 | Piccoli | Draugr nuotatore | sommerso | Sai colpire sott'acqua? | 1 | M2 |
 | Grandi | Barca dello sciamano | galleggiante | Sai chi eliminare prima? Cura i vicini | 2 | M2 |
 | Grandi | Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | 2 | M2 |
@@ -217,7 +217,7 @@ Chiudono le ondate 2, 4, 6 e 8. Sono versioni grandi e dorate di nemici che il g
 | 8 | Drago anziano | `elder_drake` | Menhir |
 
 - Arrivano per ultimi, da soli, con una breve presentazione che non ferma il gioco.
-- La torre si sblocca appena il Guardiano cade. Se arriva alla riva servono **tre vichinghi** per abbatterlo: la torre si sblocca lo stesso, ma è costata cara. Così un errore pesa senza rendere impossibile il resto del livello.
+- La torre si sblocca appena il Guardiano cade. Se arriva alla riva servono **due vichinghi** per abbatterlo: la torre si sblocca lo stesso, ma è costata cara. Così un errore pesa senza rendere impossibile il resto del livello.
 
 ### Il Serpente del fiordo
 

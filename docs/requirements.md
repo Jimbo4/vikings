@@ -33,7 +33,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-07 | M1 | Reazioni definite come regole generali, indipendenti dalla fonte | Test per ogni reazione, e ognuna avviene in partite normali del bot |
 | G-08 | M1 | Le catene di effetti hanno un limite: tre generazioni per colpo e 300 colpi attivi, scartando prima le generazioni più alte | Test con le combinazioni peggiori: nessun colpo attivo 10 s dopo l'ultimo attacco |
 | G-09 | M1 | Velocità x1 e x2, pausa, ondata anticipata con premio in oro proporzionale all'attesa saltata (massimo 15% dell'oro dell'ondata) e al massimo 2 ondate in campo | Prova manuale |
-| G-10 | M1 | 10 vichinghi visibili sulla riva come punti vita; chi supera le difese ne fa partire 1 o 2 secondo il nemico (3 per i Guardiani, 5 per i boss); schermate di vittoria e sconfitta | Prova manuale |
+| G-10 | M1 | 10 vichinghi visibili sulla riva come punti vita; chi supera le difese ne fa partire 1 o 2 secondo il nemico (mai più di 2, boss escluso); il nemico resta visibile finché il salto non lo colpisce (D-034); schermate di vittoria e sconfitta | Prova manuale |
 | G-11 | M1 | Bindrune con nome, simbolo e annuncio alla prima scoperta (almeno 3) | Prova manuale |
 | G-12 | M2 | 3 livelli, ognuno a facile, medio e difficile, definiti nei dati; sblocco progressivo; salvataggio a ogni inizio ondata | Chiudere e riaprire non annulla le perdite e non cambia le rune offerte |
 | G-13 | M2 | Rubini a fine livello secondo la tabella in `vision.md`; mai acquistabili | Test: premi di prima vittoria e imprese dati una sola volta |
