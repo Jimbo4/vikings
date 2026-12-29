@@ -109,3 +109,17 @@ Riferimento: scene `battle`, `battle_compact`, `battle_rune` e `battle_tower` in
 6. **Torre troppo cara:** si attenua tutta la torre, non solo il prezzo.
 7. **Picco dell'aquila:** deve distinguersi dalle montagne dello sfondo, con nido più grande e un elemento in legno, il colore delle nostre costruzioni.
 8. **Ventaglio di Berkano:** i tre colpi si aprono subito, così si contano.
+
+## D-022: le zattere devono convenire
+Prova di GM su c88ae49: bot di esempio, 24 partite per caso, stesse torri, al massimo una zattera comprata dopo 2 torri. Campione piccolo: contano solo le differenze grandi.
+
+| Torri (rune sulla prima) | Senza | Zattera pagata | Zattera gratis |
+|---|---|---|---|
+| Picco, Vedetta, Catapulta | 21 | 3 | 19 |
+| Picco, Braciere, Catapulta | 17 | 9 | 13 |
+| Braciere, Vedetta, Picco | 11 | 0 | 3 |
+| Catapulta, Vedetta, Picco, Braciere | 4 | 0 | 0 |
+
+- **L'oro speso presto pesa**, ma anche gratis la zattera non aiuta mai. Il bot cerca la rotta più lunga, non quella più coperta: in una partita osservata le navi sono finite lontano dalle torri già costruite.
+- **Obiettivo:** a parità di torri, chi usa le zattere con criterio vince almeno quanto chi non le usa, e almeno 10 punti in più in una build. Prima si corregge il criterio del bot, poi si toccano i prezzi.
+- **Volanti:** con rune su Braciere o Catapulta quasi tutti i vichinghi persi sono colpa dei Corvi, anche con il Picco dell'aquila. Le zattere non li deviano.
