@@ -22,7 +22,7 @@
 Niente.
 
 ## Prossimo passo
-- [ ] Aspettare GM sulla proposta di `m2-group-a.md` (facile, vita dei nemici x0,6). `test_save_chaos.gd` fallisce finché DEV non corregge `saved_match.gd:37`.
+- [ ] Gruppo A approvato (088a6d7), difetti corretti (e65d6c1). Aspettare la consegna del gruppo B.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere

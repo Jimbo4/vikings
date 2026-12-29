@@ -52,6 +52,8 @@ Per ogni classe una torre batte la Vedetta. Con 30 monete la Vedetta resta la mi
 
 ## Difetti lievi, per DEV
 
+**Corretti in e65d6c1 e riprovati:** test di QA tutti verdi, scintilla grigia e nessun lampo sui colpi fermati.
+
 1. **Difficoltà salvata che non è un testo:** il file è rifiutato, ma il motore scrive un errore nel registro (`src/app/saved_match.gd:37`). Basta controllare prima che sia `String`: provato su una copia. Fino ad allora `test_save_chaos.gd` fallisce.
 2. **Il colpo fermato dall'armatura si legge poco:** la scintilla è grigia per un istante, poi diventa marrone, e intanto la nave lampeggia di bianco come per un colpo pieno. Suggerisco niente lampo bianco sui colpi fermati e una scintilla che resti grigia.
 
