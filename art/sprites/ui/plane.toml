@@ -1,0 +1,22 @@
+# Nine-patch: the only surface of the interface. White, to be tinted with a palette colour.
+size = [9, 9]
+pivot = [4, 4]
+outline = ""
+margins = [3, 3, 3, 3]
+[parts.p]
+grid = """
+..66666..
+.6666666.
+666666666
+666666666
+666666666
+666666666
+666666666
+.6666666.
+..66666..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 0, 0]],
+]

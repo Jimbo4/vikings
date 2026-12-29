@@ -48,11 +48,13 @@ class SourceTest(unittest.TestCase):
         self.assertEqual(len({str(v.frames[0].px) for v in vikings}), 10)
 
     def test_shot_layers_share_frame_and_pivot(self):
-        shots = [s for s in self.sprites if s.category == "projectiles"]
+        # The eagle is a creature that flies by itself, not a body to be covered with rune layers of the same frame.
+        shots = [s for s in self.sprites if s.category == "projectiles" and s.id != "eagle"]
+        self.assertGreater(len(shots), 5)
         self.assertEqual(len({(tuple(s.size), tuple(s.pivot)) for s in shots}), 1)
 
     def test_scenes_render(self):
-        for path in SCENES.glob("*.toml"):
+        for path in SCENES.glob("[!_]*.toml"):
             self.assertEqual({p[3] for p in scene.render(path).getdata()}, {255}, path.name)
 
 

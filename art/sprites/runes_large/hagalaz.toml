@@ -1,0 +1,7 @@
+# Hagalaz for the rune choice.
+generator = "icons.rune_large"
+pivot = [14, 14]
+[params]
+colour = "2"
+ink = "6"
+strokes = [[[8, 5], [8, 23]], [[20, 5], [20, 23]], [[8, 11], [20, 17]]]

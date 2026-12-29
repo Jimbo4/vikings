@@ -1,0 +1,45 @@
+# Bottom panel at rest: one dark plane, three rafts with their price, the only gold button.
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 216, 110]
+[[ui]]
+anchor = "panel"
+sprite = "raft_bend"
+at = [16, 14]
+[[ui]]
+anchor = "panel"
+text = "50"
+at = [31, 11]
+[[ui]]
+anchor = "panel"
+sprite = "raft_duo"
+at = [61, 14]
+[[ui]]
+anchor = "panel"
+text = "35"
+at = [76, 11]
+[[ui]]
+anchor = "panel"
+sprite = "raft_square"
+at = [106, 14]
+[[ui]]
+anchor = "panel"
+text = "65"
+at = [121, 11]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [142, 2, 71, 25]
+[[ui]]
+anchor = "panel"
+sprite = "play"
+at = [158, 14]
+[[ui]]
+anchor = "panel"
+text = "+12"
+at = [169, 11]
+[[ui]]
+anchor = "panel"
+sprite = "coin"
+at = [202, 15]

@@ -1,0 +1,24 @@
+{
+  "frame": [
+    34,
+    28
+  ],
+  "pivot": [
+    17,
+    14
+  ],
+  "animations": {
+    "circle": {
+      "from": 0,
+      "count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "dive": {
+      "from": 4,
+      "count": 2,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

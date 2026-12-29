@@ -1,0 +1,7 @@
+# Thurisaz for the rune choice.
+generator = "icons.rune_large"
+pivot = [14, 14]
+[params]
+colour = "U"
+ink = "y"
+strokes = [[[9, 5], [9, 23]], [[9, 8], [18, 14], [9, 20]]]

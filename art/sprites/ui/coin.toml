@@ -1,17 +1,18 @@
 # Gold.
-size = [11, 11]
-pivot = [5, 5]
+size = [9, 9]
+pivot = [4, 4]
 [parts.p]
 grid = """
-..jjjjj..
-.jjjjjjj.
-jjjjjjjii
-jjjjjjjii
-jjjjjjjii
-jjjjjjjii
-jjjjjiiii
-.iiiiiii.
-..iiiii..
+..jjj..
+.jjjjj.
+jjjjjii
+jjjjjii
+jjjjjii
+.jjjii.
+..iii..
 """
 [animations.idle]
-frames = [[["p", 1, 1]]]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]

@@ -1,4 +1,4 @@
-; Saga: 7 px capitals with 2 px stems. '= X' starts glyph X. Lines starting with ; are comments.
+; Saga: 7 px capitals with 2 px stems. '= X' starts glyph X. '~ À A grave' adds an accent. Lines starting with ; are comments.
 = A
 .###.
 ##.##
@@ -351,3 +351,12 @@
 ...
 ...
 ...
+~ À A grave
+~ È E grave
+~ É E acute
+~ Ì I grave
+~ Ò O grave
+~ Ù U grave
+~ Ö O dots
+~ Ä A dots
+~ Ü U dots

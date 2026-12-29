@@ -1,0 +1,62 @@
+# The match shown by every screen: real map, towers and enemies. No interface.
+level = "fjord_01"
+rafts = [[[5, 5], [5, 6], [6, 6]], [[3, 9], [4, 9]]]
+[[object]]
+sprite = "menhir"
+animation = "idle_2"
+cell = [3, 2]
+offset = [0, 5]
+[[object]]
+sprite = "lookout"
+animation = "attack_2"
+cell = [4, 3]
+offset = [0, 5]
+[[object]]
+sprite = "eagle_peak"
+animation = "idle_1"
+cell = [6, 5]
+offset = [0, 5]
+[[object]]
+sprite = "catapult"
+animation = "idle_1"
+cell = [2, 7]
+offset = [0, 5]
+[[object]]
+sprite = "brazier"
+animation = "idle_1"
+cell = [4, 9]
+offset = [0, 5]
+[[object]]
+sprite = "lookout"
+animation = "idle_1"
+cell = [5, 8]
+offset = [0, 5]
+[[object]]
+sprite = "skiff"
+animation = "down"
+cell = [7, 3]
+[[object]]
+sprite = "skiff"
+animation = "down"
+cell = [7, 2]
+frame = 1
+[[object]]
+sprite = "shield_ship"
+animation = "side"
+cell = [1, 4]
+offset = [12, 0]
+[[object]]
+sprite = "hel_raven"
+animation = "down"
+cell = [7, 8]
+z = 60
+[[object]]
+sprite = "eagle"
+animation = "dive"
+cell = [6, 7]
+offset = [4, -24]
+z = 90
+[[ground]]
+sprite = "zone_burning"
+cell = [4, 10]
+offset = [0, 2]

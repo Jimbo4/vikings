@@ -1,0 +1,115 @@
+# A bare light rock with a nest. The eagle is a separate sprite (towers/eagle), always in flight.
+# Grades: 1 rock, 2 a second rock, 3 gold round the nest.
+size = [32, 40]
+pivot = [16, 34]
+size_class = "small"
+
+[parts.shadow]
+outline = ""
+grid = """
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+"""
+[parts.rock]
+grid = """
+.........333332.........
+.........333332.........
+........33333332........
+........333333322.......
+.......3333333322.......
+.......33333333222......
+......333333333222......
+......3333333333222.....
+.....33333333333222.....
+.....333333333332222....
+....33333333333322222...
+....33333333333322222...
+...3333333333333322222..
+...3333333333333322222..
+..333333333333333222222.
+..333333333333333222222.
+.33333333333333332222222
+.33333333333333332222222
+.33333333333333332222222
+.33333333333333332222222
+.33333333333333332222222
+.33333333333333332222222
+"""
+[parts.side]
+grid = """
+.....33.....
+....3332....
+...333322...
+..33333222..
+.3333332222.
+333333322222
+333333322222
+333333322222
+333333322222
+333333322222
+333333322222
+333333322222
+"""
+[parts.nest]
+grid = """
+pp..pppp..pp
+pppppppppppp
+oooooooooooo
+.oooooooooo.
+..oooooooo..
+"""
+[parts.egg]
+grid = """
+.66.
+6666
+6666
+"""
+[parts.nest_3]
+like = "nest"
+swap = { p = "j", o = "i" }
+[animations.idle_1]
+fps = 2
+base = [["shadow", 2, 33], ["rock", 4, 12]]
+over = [["nest", 10, 8]]
+frames = [
+  [["egg", 14, 5]],
+]
+[animations.idle_2]
+fps = 2
+base = [["shadow", 2, 33], ["rock", 4, 12]]
+over = [["side", 3, 22], ["nest", 10, 8]]
+frames = [
+  [["egg", 14, 5]],
+]
+[animations.idle_3]
+fps = 2
+base = [["shadow", 2, 33], ["rock", 4, 12]]
+over = [["side", 3, 22], ["side", 17, 22], ["nest_3", 10, 8]]
+frames = [
+  [["egg", 14, 5]],
+]
+[animations.attack_1]
+fps = 10
+loop = false
+base = [["shadow", 2, 33], ["rock", 4, 12]]
+frames = [
+  [["nest", 10, 9]],
+  [["nest", 10, 8]],
+]
+[animations.attack_2]
+fps = 10
+loop = false
+base = [["shadow", 2, 33], ["rock", 4, 12], ["side", 3, 22]]
+frames = [
+  [["nest", 10, 9]],
+  [["nest", 10, 8]],
+]
+[animations.attack_3]
+fps = 10
+loop = false
+base = [["shadow", 2, 33], ["rock", 4, 12], ["side", 3, 22], ["side", 17, 22]]
+frames = [
+  [["nest_3", 10, 9]],
+  [["nest_3", 10, 8]],
+]

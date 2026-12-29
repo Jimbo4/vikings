@@ -1,0 +1,25 @@
+# Empty rune slot, same size as a rune.
+size = [13, 13]
+pivot = [6, 6]
+outline = ""
+[parts.p]
+grid = """
+.KKKKKKKKKKK.
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+.KKKKKKKKKKK.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 0, 0]],
+]

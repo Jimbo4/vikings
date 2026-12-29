@@ -1,0 +1,23 @@
+# Waves: the flag of the enemy ships.
+size = [13, 14]
+pivot = [6, 7]
+[parts.p]
+grid = """
+pp.........
+pprrrrrrrrr
+pprrrrrrrrr
+pprr66666rr
+pprr6K6K6rr
+pprr66666rr
+pprrr666rrr
+pprrrrrrrrr
+pp.........
+pp.........
+pp.........
+pp.........
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]

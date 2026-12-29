@@ -137,24 +137,27 @@ def water(size: int = 72, steps: int = 4):
     return frames, {"idle": {"from": 0, "count": steps, "fps": 3, "loop": True}}
 
 
-def raft(board: int = 8):
-    """Raft cell: three broad boards. Index bits say where the same piece continues:
-    1 = up, 2 = right, 4 = down, 8 = left."""
-    frames = []
+def raft():
+    """Raft cell: one square platform per cell, tied to the next ones with rope, so cells can be counted.
+
+    Index bits say where the same piece continues: 1 = up, 2 = right, 4 = down, 8 = left.
+    """
+    frames, middle = [], (HALF - 3, HALF + 3)
     for mask in range(16):
         up, right, down, left = (bool(mask >> i & 1) for i in range(4))
-        x0, x1 = 0 if left else 2, TILE if right else TILE - 2
-        y0, y1 = 0 if up else 2, TILE if down else TILE - 1
-        c = Canvas(TILE, TILE)
+        x0, x1, y0, y1 = 1 if left else 2, TILE - 1 if right else TILE - 2, 1 if up else 2, TILE - 1
+        c = Canvas(TILE - 2, TILE - 2)
         for y in range(y0, y1):
             for x in range(x0, x1):
-                seam = y % board >= board - 2
-                front = not down and y >= y1 - 4
-                c.set(x, y, "o" if seam or front else "p")
-        out = Canvas(TILE, TILE)
-        for y in range(TILE):
-            for x in range(TILE):
-                edge = c.get(x, y) == CLEAR and any(c.solid(x + dx, y + dy) for dx, dy in NEIGHBOURS)
-                out.set(x, y, INK if edge else c.get(x, y))
+                corner = x in (x0, x1 - 1) and y in (y0, y1 - 1)
+                if not corner:
+                    c.set(x - 1, y - 1, "o" if y >= y1 - 5 else "p")
+        out = c.outlined()
+        for k in range(TILE):
+            if middle[0] <= k < middle[1]:
+                for tied, x, y in ((left, 0, k), (left, 1, k), (right, TILE - 1, k), (right, TILE - 2, k),
+                                   (up, k, 0), (up, k, 1), (down, k, TILE - 1), (down, k, TILE - 2)):
+                    if tied:
+                        out.set(x, y, "q")
         frames.append(out)
     return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}

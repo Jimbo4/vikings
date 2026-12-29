@@ -1,26 +1,26 @@
-# Drawn behind the body: a tail of ice, two broad shards.
+# Drawn behind the body: ice on both sides, so the flame of Kenaz stays visible in the middle.
 size = [32, 17]
 pivot = [22, 8]
-[parts.a]
 outline = "c"
+[parts.a]
 grid = """
-......ffffff
-...fffffffff
-ffffffffffff
-...eeeeeeeee
-......eeeeee
+......ffff
+...fffffff
+ffffffffff
+...eeeeeee
+...eeeeeee
 """
 [parts.b]
-outline = "c"
 grid = """
-ff.
-fff
-eee
-ee.
+...eeeeeee
+...eeeeeee
+ffffffffff
+...fffffff
+......ffff
 """
 [animations.idle]
 fps = 8
 frames = [
-  [["a", 6, 6], ["b", 10, 1], ["b", 14, 12]],
-  [["a", 5, 6], ["b", 13, 1], ["b", 9, 12]],
+  [["a", 8, 1], ["b", 6, 11]],
+  [["a", 6, 1], ["b", 8, 11]],
 ]

@@ -16,7 +16,7 @@ shot = "ember"
 runes = []
 at = [194, 20]
 [[ui]]
-sprite = "kenaz"
+sprite = "runes/kenaz"
 at = [10, 60]
 [[ui]]
 shot = "arrow"
@@ -31,7 +31,7 @@ shot = "ember"
 runes = ["kenaz"]
 at = [194, 60]
 [[ui]]
-sprite = "isa"
+sprite = "runes/isa"
 at = [10, 100]
 [[ui]]
 shot = "arrow"
@@ -46,7 +46,7 @@ shot = "ember"
 runes = ["isa"]
 at = [194, 100]
 [[ui]]
-sprite = "thurisaz"
+sprite = "runes/thurisaz"
 at = [10, 140]
 [[ui]]
 shot = "arrow"
@@ -61,7 +61,7 @@ shot = "ember"
 runes = ["thurisaz"]
 at = [194, 140]
 [[ui]]
-sprite = "hagalaz"
+sprite = "runes/hagalaz"
 at = [10, 180]
 [[ui]]
 shot = "arrow"
@@ -76,7 +76,7 @@ shot = "ember"
 runes = ["hagalaz"]
 at = [194, 180]
 [[ui]]
-sprite = "berkano"
+sprite = "runes/berkano"
 at = [10, 229]
 [[ui]]
 shot = "arrow"
@@ -94,10 +94,10 @@ runes = ["berkano"]
 at = [168, 229]
 reach = 32
 [[ui]]
-sprite = "kenaz"
+sprite = "runes/kenaz"
 at = [10, 278]
 [[ui]]
-sprite = "isa"
+sprite = "runes/isa"
 at = [24, 278]
 [[ui]]
 shot = "arrow"
@@ -112,10 +112,10 @@ shot = "ember"
 runes = ["kenaz", "isa"]
 at = [194, 278]
 [[ui]]
-sprite = "kenaz"
+sprite = "runes/kenaz"
 at = [10, 318]
 [[ui]]
-sprite = "thurisaz"
+sprite = "runes/thurisaz"
 at = [24, 318]
 [[ui]]
 shot = "arrow"
@@ -130,10 +130,10 @@ shot = "ember"
 runes = ["kenaz", "thurisaz"]
 at = [194, 318]
 [[ui]]
-sprite = "kenaz"
+sprite = "runes/kenaz"
 at = [226, 20]
 [[ui]]
-sprite = "hagalaz"
+sprite = "runes/hagalaz"
 at = [240, 20]
 [[ui]]
 shot = "arrow"
@@ -148,10 +148,10 @@ shot = "ember"
 runes = ["kenaz", "hagalaz"]
 at = [410, 20]
 [[ui]]
-sprite = "kenaz"
+sprite = "runes/kenaz"
 at = [226, 69]
 [[ui]]
-sprite = "berkano"
+sprite = "runes/berkano"
 at = [240, 69]
 [[ui]]
 shot = "arrow"
@@ -169,10 +169,10 @@ runes = ["kenaz", "berkano"]
 at = [384, 69]
 reach = 32
 [[ui]]
-sprite = "isa"
+sprite = "runes/isa"
 at = [226, 118]
 [[ui]]
-sprite = "thurisaz"
+sprite = "runes/thurisaz"
 at = [240, 118]
 [[ui]]
 shot = "arrow"
@@ -187,10 +187,10 @@ shot = "ember"
 runes = ["isa", "thurisaz"]
 at = [410, 118]
 [[ui]]
-sprite = "isa"
+sprite = "runes/isa"
 at = [226, 158]
 [[ui]]
-sprite = "hagalaz"
+sprite = "runes/hagalaz"
 at = [240, 158]
 [[ui]]
 shot = "arrow"
@@ -205,10 +205,10 @@ shot = "ember"
 runes = ["isa", "hagalaz"]
 at = [410, 158]
 [[ui]]
-sprite = "isa"
+sprite = "runes/isa"
 at = [226, 207]
 [[ui]]
-sprite = "berkano"
+sprite = "runes/berkano"
 at = [240, 207]
 [[ui]]
 shot = "arrow"
@@ -226,10 +226,10 @@ runes = ["isa", "berkano"]
 at = [384, 207]
 reach = 32
 [[ui]]
-sprite = "thurisaz"
+sprite = "runes/thurisaz"
 at = [226, 256]
 [[ui]]
-sprite = "hagalaz"
+sprite = "runes/hagalaz"
 at = [240, 256]
 [[ui]]
 shot = "arrow"
@@ -244,10 +244,10 @@ shot = "ember"
 runes = ["thurisaz", "hagalaz"]
 at = [410, 256]
 [[ui]]
-sprite = "thurisaz"
+sprite = "runes/thurisaz"
 at = [226, 305]
 [[ui]]
-sprite = "berkano"
+sprite = "runes/berkano"
 at = [240, 305]
 [[ui]]
 shot = "arrow"
@@ -265,10 +265,10 @@ runes = ["thurisaz", "berkano"]
 at = [384, 305]
 reach = 32
 [[ui]]
-sprite = "hagalaz"
+sprite = "runes/hagalaz"
 at = [226, 363]
 [[ui]]
-sprite = "berkano"
+sprite = "runes/berkano"
 at = [240, 363]
 [[ui]]
 shot = "arrow"

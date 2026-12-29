@@ -1,0 +1,68 @@
+# The hand: figures standing on the panel, price below, runes of the type beside. No frames.
+[[ui]]
+anchor = "panel"
+sprite = "lookout"
+animation = "idle_1"
+at = [15, 62]
+[[ui]]
+anchor = "panel"
+text = "50"
+at = [16, 66]
+align = "centre"
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "runes/kenaz"
+at = [35, 34]
+[[ui]]
+anchor = "panel"
+sprite = "catapult"
+animation = "idle_1"
+at = [58, 62]
+[[ui]]
+anchor = "panel"
+text = "80"
+at = [59, 66]
+align = "centre"
+colour = "3"
+[[ui]]
+anchor = "panel"
+sprite = "runes/isa"
+at = [78, 34]
+[[ui]]
+anchor = "panel"
+sprite = "brazier"
+animation = "idle_1"
+at = [101, 62]
+[[ui]]
+anchor = "panel"
+text = "60"
+at = [102, 66]
+align = "centre"
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "eagle_peak"
+animation = "idle_1"
+at = [144, 62]
+[[ui]]
+anchor = "panel"
+text = "70"
+at = [145, 66]
+align = "centre"
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "menhir"
+animation = "idle_1"
+at = [187, 62]
+[[ui]]
+anchor = "panel"
+text = "60"
+at = [188, 66]
+align = "centre"
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "runes/thurisaz"
+at = [207, 34]

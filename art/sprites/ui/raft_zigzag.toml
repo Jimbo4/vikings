@@ -1,0 +1,5 @@
+# Raft piece "zigzag" for the interface: one square per cell.
+generator = "icons.raft_piece"
+pivot = [12, 8]
+[params]
+cells = [[0, 0], [1, 0], [1, 1], [2, 1]]

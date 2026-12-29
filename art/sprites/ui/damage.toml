@@ -1,0 +1,21 @@
+# Damage: an axe.
+size = [12, 12]
+pivot = [6, 6]
+[parts.p]
+grid = """
+.33333.oo
+333333.oo
+3333333oo
+3333333oo
+333333.oo
+.3333..oo
+.......oo
+.......oo
+.......oo
+.......oo
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]

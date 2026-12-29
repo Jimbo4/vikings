@@ -1,0 +1,107 @@
+# A built tower: name and runes, three values with the next grade, two actions. Only one is gold.
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 216, 110]
+[[ui]]
+anchor = "panel"
+sprite = "lookout"
+animation = "idle_2"
+at = [19, 50]
+[[ui]]
+anchor = "panel"
+plane = "6"
+rect = [9, 58, 6, 6]
+[[ui]]
+anchor = "panel"
+plane = "6"
+rect = [17, 58, 6, 6]
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [25, 58, 6, 6]
+[[ui]]
+anchor = "panel"
+text = "VEDETTA"
+at = [42, 8]
+[[ui]]
+anchor = "panel"
+sprite = "runes/kenaz"
+at = [177, 11]
+[[ui]]
+anchor = "panel"
+sprite = "runes/berkano"
+at = [190, 11]
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+at = [203, 11]
+[[ui]]
+anchor = "panel"
+sprite = "damage"
+at = [48, 31]
+[[ui]]
+anchor = "panel"
+text = "9"
+at = [57, 28]
+font = "skald"
+colour = "3"
+[[ui]]
+anchor = "panel"
+text = "→15"
+at = [64, 28]
+font = "skald"
+[[ui]]
+anchor = "panel"
+sprite = "range"
+at = [107, 31]
+[[ui]]
+anchor = "panel"
+text = "2.8"
+at = [116, 28]
+font = "skald"
+colour = "3"
+[[ui]]
+anchor = "panel"
+text = "→3.1"
+at = [129, 28]
+font = "skald"
+[[ui]]
+anchor = "panel"
+sprite = "cooldown"
+at = [166, 31]
+[[ui]]
+anchor = "panel"
+text = "0.6"
+at = [175, 28]
+font = "skald"
+colour = "3"
+[[ui]]
+anchor = "panel"
+text = "→0.5"
+at = [188, 28]
+font = "skald"
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [42, 46, 58, 27]
+[[ui]]
+anchor = "panel"
+sprite = "coin"
+at = [58, 59]
+[[ui]]
+anchor = "panel"
+text = "+55"
+at = [66, 56]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [104, 46, 108, 27]
+[[ui]]
+anchor = "panel"
+sprite = "up"
+at = [142, 59]
+[[ui]]
+anchor = "panel"
+text = "110"
+at = [153, 56]

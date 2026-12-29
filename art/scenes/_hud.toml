@@ -1,0 +1,33 @@
+# Top line: symbols and numbers only. Touch areas (27x27) are wider than the symbols.
+[[ui]]
+anchor = "hud"
+sprite = "viking"
+at = [11, 8]
+[[ui]]
+anchor = "hud"
+text = "10"
+at = [21, 5]
+[[ui]]
+anchor = "hud"
+sprite = "coin"
+at = [45, 9]
+[[ui]]
+anchor = "hud"
+text = "145"
+at = [53, 5]
+[[ui]]
+anchor = "hud"
+sprite = "wave"
+at = [85, 8]
+[[ui]]
+anchor = "hud"
+text = "3/6"
+at = [95, 5]
+[[ui]]
+anchor = "hud"
+sprite = "speed"
+at = [176, 9]
+[[ui]]
+anchor = "hud"
+sprite = "pause"
+at = [203, 9]

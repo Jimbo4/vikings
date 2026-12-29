@@ -1,0 +1,73 @@
+# The eagle of the eagle peak: a companion, never an enemy (white head, dark eyes, no green).
+# Always turned right: the game mirrors it, never rotates it, and draws its shadow.
+# `circle` flies over the nest, `dive` falls on the target with its talons out.
+size = [34, 28]
+pivot = [17, 14]
+size_class = "flyer"
+body = ["torso_side", "beak_side", "wing_side_up", "wing_side_down"]
+
+[parts.torso_side]
+grid = """
+............666666..
+...........66666666.
+...........666KK6666
+...........666KK6666
+nnn.......o66666666.
+nnnnnn.oooooo66666..
+nnnnnoooooooooooo...
+.nnnooooooooooooo...
+..nnnnoooooooooo....
+...nnnnnnnnnnnn.....
+.....nnnnnnnn.......
+"""
+[parts.beak_side]
+grid = """
+jj..
+jjjj
+jjj.
+jj..
+"""
+[parts.talons]
+grid = """
+jj..jj
+jj..jj
+jj..jj
+"""
+[parts.wing_side_up]
+grid = """
+nn......
+nnnn....
+nnnnn...
+oonnnn..
+ooonnnn.
+.ooonnnn
+.ooonnnn
+..ooonnn
+..oooonn
+...ooonn
+"""
+[parts.wing_side_down]
+grid = """
+oooooooo
+oooooooo
+ooooooo.
+ooooooo.
+nnoooo..
+nnnooo..
+nnnnn...
+.nnnn...
+"""
+[animations.circle]
+fps = 8
+frames = [
+  [["beak_side", 26, 12], ["torso_side", 6, 9], ["wing_side_up", 11, 3]],
+  [["beak_side", 26, 11], ["torso_side", 6, 8], ["wing_side_down", 12, 14]],
+  [["beak_side", 26, 10], ["torso_side", 6, 7], ["wing_side_down", 12, 14]],
+  [["beak_side", 26, 11], ["torso_side", 6, 8], ["wing_side_down", 12, 14]],
+]
+[animations.dive]
+fps = 10
+frames = [
+  [["talons", 18, 18], ["beak_side", 26, 12], ["torso_side", 6, 9], ["wing_side_up", 9, 2]],
+  [["talons", 18, 19], ["beak_side", 26, 13], ["torso_side", 6, 10], ["wing_side_up", 9, 3]],
+]

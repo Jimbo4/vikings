@@ -1,0 +1,7 @@
+# Kenaz for the rune choice.
+generator = "icons.rune_large"
+pivot = [14, 14]
+[params]
+colour = "r"
+ink = "6"
+strokes = [[[18, 5], [9, 14], [18, 23]]]

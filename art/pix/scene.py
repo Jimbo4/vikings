@@ -2,6 +2,7 @@
 
 It draws the way the game is expected to, so an approved scene is a scene the game can reproduce.
 """
+import json
 import math
 import tomllib
 from functools import cache
@@ -9,10 +10,11 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import font, palette, sprite
+from . import ART, font, palette, sprite
 from .canvas import Canvas
 
 CELL = 24
+LISTS = {"object", "ground", "effect", "ui", "rafts"}
 # Shot layers from back to front; Berkano fans out three complete shots instead of adding a layer.
 SHOT_ORDER = ["kenaz", "isa", "thurisaz", "body", "hagalaz"]
 FAN = 22  # degrees
@@ -24,6 +26,21 @@ LAND = {"C": "scree", "R": "skerry", "V": "shore"}
 @cache
 def _sprite(sprite_id: str) -> sprite.Sprite:
     return sprite.load(sprite.find(sprite_id))
+
+
+def read(path: Path) -> dict:
+    """A scene file. `extends` names other files whose lists come first; `level` takes the map from the game."""
+    spec = tomllib.loads(path.read_text())
+    merged: dict = {}
+    for part in [read(path.parent / f"{name}.toml") for name in spec.pop("extends", [])] + [spec]:
+        for key, value in part.items():
+            both = isinstance(value, list) and key in LISTS
+            merged[key] = merged.get(key, []) + value if both else value
+    if level := merged.pop("level", None):
+        rows = json.loads((ART.parent / f"game/data/levels/{level}.json").read_text())["map"]
+        table = str.maketrans({"X": "C", "E": ".", "S": "."})
+        merged["map"] = "\n".join([row.translate(table) for row in rows] + ["V" * len(rows[0])] * 2)
+    return merged
 
 
 class Scene:
@@ -163,19 +180,49 @@ class Scene:
         for j in range(h):
             for i in range(w):
                 c.set(i, j, src.get(pick(i, w, src.w, left, right), pick(j, h, src.h, top, bottom)))
-        self.draw(c, x, y)
+        self.draw(c.swapped({"6": spec["tint"]}) if "tint" in spec else c, x, y)
+
+    def anchored(self, spec: dict) -> dict:
+        """Positions of the interface can be relative to a named point of the scene."""
+        if "anchor" not in spec:
+            return spec
+        dx, dy = self.spec["anchors"][spec["anchor"]]
+        moved = {key: [spec[key][0] + dx, spec[key][1] + dy, *spec[key][2:]] for key in ("at", "rect") if key in spec}
+        return {**spec, **moved}
+
+    def plane(self, spec: dict) -> None:
+        """The flat surface of the interface: `ui/plane` tinted with one colour."""
+        self.panel({"panel": "plane", "rect": spec["rect"], "tint": spec["plane"]})
+
+    def ring(self, spec: dict) -> None:
+        """Dotted circle: range of the selected tower."""
+        x, y = self.centre(*spec["cell"])
+        count = round(spec["ring"] * CELL * math.tau / 7)
+        for i in range(count):
+            way = i / count * math.tau
+            dot = Canvas(2, 2)
+            dot.px = [["6", "6"], ["6", "6"]]
+            self.draw(dot, round(x + math.cos(way) * spec["ring"] * CELL), round(y + math.sin(way) * spec["ring"] * CELL))
 
     def interface(self) -> None:
         for u in self.spec.get("ui", []):
-            if "shot" in u:
+            u = self.anchored(u)
+            if "plane" in u:
+                self.plane(u)
+            elif "ring" in u:
+                self.ring(u)
+            elif "shot" in u:
                 self.shot(u)
             elif "panel" in u:
                 self.panel(u)
             elif "text" in u:
-                c = font.text(u["text"], u.get("colour", "6"), u.get("outline", "K") or None)
-                x, y = u["at"]
-                x -= {"left": 0, "centre": c.w // 2, "right": c.w}[u.get("align", "left")]
-                self.draw(c, x, y)
+                name = u.get("font", "saga")
+                lines = font.wrapped(u["text"], u["width"], name) if "width" in u else [u["text"]]
+                for k, line in enumerate(lines):
+                    c = font.text(line, u.get("colour", "6"), u.get("outline", "K") or None, name=name)
+                    x, y = u["at"]
+                    x -= {"left": 0, "centre": c.w // 2, "right": c.w}[u.get("align", "left")]
+                    self.draw(c, x, y - font.ABOVE + k * 10)
             elif "bar" in u:
                 x, y, w, h = u["rect"]
                 c = Canvas(w, h)
@@ -190,7 +237,7 @@ class Scene:
 
 
 def render(path: Path, step: int = 0) -> Image.Image:
-    s = Scene(tomllib.loads(path.read_text()), step)
+    s = Scene(read(path), step)
     s.terrain()
     for o in s.spec.get("ground", []):
         s.put(o)

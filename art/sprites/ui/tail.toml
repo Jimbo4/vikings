@@ -1,0 +1,18 @@
+# Tail of the speech bubble, under a white plane.
+size = [8, 6]
+pivot = [4, 3]
+outline = ""
+[parts.p]
+grid = """
+66666666
+.666666.
+.66666..
+.6666...
+.666....
+.66.....
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 0, 0]],
+]

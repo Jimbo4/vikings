@@ -1,22 +1,21 @@
 # Avanzamento: ART
 
-**Fatto:** A1 e A2 (approvati, D-014).
+**Fatto:** A1, A2; nello stile D-018 caselle, torri, nemici, vichinghi, colpi, effetti, rune e bindrune (approvate da QA, `hold` vuoto).
 
-**In corso:** A3 nel nuovo stile (D-018, approvato). Un gruppo completo alla volta: `uv run pix build <categoria>`, import di Godot, commit, avviso a DEV.
-- [x] a) caselle
-- [x] b) torri: gradi 1-3, attesa e attacco
-- [x] c) nemici: `side`, `down`, `up`
-- [x] d) vichinghi: volti di Eskil e Gunnar nel salto, verde spento per Helga
-- [ ] e) colpi ed effetti: fuoco sull'acqua come chiazza unita
-- [x] f) rune e bindrune (bindrune in `hold`: aspettano QA)
-- [ ] g) schermata finta 216x384 sulla mappa vera
-- [ ] h) interfaccia, fumetto, font, logo
-- [ ] i) riordino finale (`legacy` e `old_style` già tolti)
+**In corso:** secondo giro di feedback (D-019), in quest'ordine:
+- [x] 1. interfaccia minimale: quattro schermate finte, **in attesa dell'approvazione di GM**
+- [x] 2. zattere con un quadretto per casella, sull'acqua e nell'interfaccia
+- [x] 3. `towers/eagle_peak` e `projectiles/eagle` (`circle`, `dive`)
+- [ ] 4. `effects/status_bleeding` (loop)
+- [ ] 5. `enemies/hel_drake` (`side`, `down`, `up`)
+- [ ] 6. `enemies/sea_serpent_head`, `_body`, `_tail` (`side`, `down`, `up`, curve; pivot al centro, circa un pezzo per casella); nuove classi in `art/sizes.toml` e `STYLE.md`
+- [ ] 7. dopo l'approvazione: esportare `ui`, `runes_large` e i font; fumetto, logo
+- [ ] 8. riordino finale: README, STYLE, CREDITS
 
-**Prossimo passo:** il primo punto non spuntato. Esportare solo le categorie finite, mai `pix build` senza argomenti prima del punto i).
+**Prossimo passo:** il primo punto non spuntato. Esportare con `uv run pix build <categoria>`; `ui` e `runes_large` solo dopo l'approvazione.
 
 **Da sapere:**
-- I gruppi non ancora spuntati in `game/assets/` sono nel vecchio stile. Nomi, animazioni e formato non cambiano.
-- I disegni dei vichinghi seguono i nomi in `game/locale/strings.csv`.
-- Regole per DEV in `art/STYLE.md`: griglia doppia del terreno, strati dei colpi, disposizione dello schermo.
-- I simboli nuovi restano in `hold` dentro `art/export.toml` finché QA non li approva.
+- Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_tower`. I file `_*.toml` sono le parti condivise; la mappa viene da `game/data/levels/fjord_01.json`.
+- Font: `saga` per titoli e numeri, `skald` (tratto di 1 px, minuscole e accenti) per le frasi.
+- L'aquila guarda a destra e non ha ombra: DEV la specchia e disegna l'ombra.
+- I simboli nuovi vanno in `hold` dentro `art/export.toml` finché QA non li approva. Per `discharge`: mai 4, 6 o 12 bracci, mai un anello, mai pieghe tutte nello stesso verso.
