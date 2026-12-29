@@ -125,8 +125,8 @@ func test_light_shows_where_the_piece_falls() -> void:
 func test_touch_on_a_tower_card_describes_it() -> void:
 	_open()
 	_tap_button("towers/lookout")
-	check(_battle.placement == null and _battle._notice.visible, "a description")
-	check(_battle._notice.text.contains(tr("tower.lookout.desc")), _battle._notice.text)
+	check(_battle.placement == null and _battle._panels.notice.visible, "a description")
+	check(_battle._panels.notice.text.contains(tr("tower.lookout.desc")), _battle._panels.notice.text)
 	_close()
 
 
@@ -143,7 +143,7 @@ func test_tower_limit_is_shown_and_explained() -> void:
 	equal(_battle.simulation.state.towers.size(), 3, "the fourth cannot be picked up")
 	_battle.cancel()
 	_tap_button("towers/lookout")
-	equal(_battle._notice.text, tr("error.tower_limit"), "reason")
+	equal(_battle._panels.notice.text, tr("error.tower_limit"), "reason")
 	_close()
 
 
@@ -231,7 +231,7 @@ func test_locked_tower_opens_with_a_party() -> void:
 	s.gold = 100
 	_battle.advance(0.0)
 	check(_player.tap_button("ui/locked_catapult"), "its shadow")
-	check(_battle._notice.text.contains(tr("enemy.smuggler.name")), _battle._notice.text)
+	check(_battle._panels.notice.text.contains(tr("enemy.smuggler.name")), _battle._panels.notice.text)
 	_player.hold(_card("ui/locked_catapult"), _cell(Vector2i(3, 3)))
 	check(_battle.placement == null, "it cannot be picked up")
 	_player.press(Vector2.ZERO, false)
@@ -322,13 +322,13 @@ func test_full_tower_keeps_the_offer_until_the_exchange() -> void:
 func test_next_wave_does_not_cover_the_field_while_building() -> void:
 	_open(Vector2i(270, 480))
 	_battle.advance(0.0)
-	check(_battle._hud._tab.visible, "shown at rest")
+	check(_battle._panels.hud._tab.visible, "shown at rest")
 	_battle.pick_up(Placement.for_raft(_battle.simulation, 0))
 	_battle.advance(0.0)
-	check(not _battle._hud._tab.visible, "hidden while dragging")
+	check(not _battle._panels.hud._tab.visible, "hidden while dragging")
 	_battle.cancel()
 	_battle.advance(0.0)
-	check(_battle._hud._tab.visible, "back at rest")
+	check(_battle._panels.hud._tab.visible, "back at rest")
 	_close()
 
 
@@ -376,7 +376,7 @@ func test_touched_viking_answers() -> void:
 	_player.tap(place)
 	equal(shore.talking, "", "and is not interrupted")
 	_play(10.0)
-	check(_battle._shouts._bubble == null, "bubbles end")
+	check(_battle._panels.shouts._bubble == null, "bubbles end")
 	_close()
 
 
@@ -442,7 +442,7 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	(Engine.get_main_loop() as SceneTree).root.add_child(_screen)
 	var battle: Battle = ScreenPlayer.new(_screen).battle
 	battle.advance(0.5)
-	check(battle.is_stopped() and not battle._interface.visible, "the title screen waits")
+	check(battle.is_stopped() and not battle._panels.visible, "the title screen waits")
 	var field: Vector2 = battle.layout.to_canvas(SimGrid.center(ROCK))
 	var rock: Vector2i = Placement.for_tower(battle.simulation, "lookout").free_cells()[0]
 	_touch(field, field)
@@ -454,7 +454,7 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	var easy: Vector2 = ScreenPlayer._find_button(battle, "level_easy").get_global_rect().get_center()
 	_touch(easy, easy)
 	battle.advance(0.0)
-	check(not battle.is_stopped() and battle._interface.visible, "the match starts")
+	check(not battle.is_stopped() and battle._panels.visible, "the match starts")
 	var card: Vector2 = ScreenPlayer._find_button(battle, "towers/lookout").get_global_rect().get_center()
 	_touch(card, battle.layout.to_canvas(SimGrid.center(rock)))
 	equal(battle.simulation.state.towers.size(), 1, "a tower built by dragging")

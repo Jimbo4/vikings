@@ -38,18 +38,9 @@ var awards: Array[Dictionary] = []
 var _field := FieldView.new()
 ## White veil of the flashes.
 var _veil := ColorRect.new()
-var _interface := Control.new()
-var _band: Panel
-var _back: Panel
-var _hud: Hud
-var _home: HomePanel
-var _tower: TowerPanel
-var _notice: Notice
-var _shouts: Shouts
+## Null until the first match.
+var _panels: BattlePanels
 var _touches := FieldTouches.new(self)
-var _runes: RuneWindow
-var _discovery: DiscoveryWindow
-var _end: EndWindow
 ## Title or map in front of the battle, null while playing.
 var _cover: Screen
 
@@ -64,9 +55,6 @@ func _init() -> void:
 	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_veil)
-	_interface.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_interface)
 	add_child(dragged)
 	add_child(sounds)
 	add_child(_touches)
@@ -97,7 +85,7 @@ func open_match(new_simulation: Simulation) -> void:
 	_arrange()
 	_field.show_match(simulation)
 	if not simulation.state.offers.is_empty():
-		_runes.open_next()
+		_panels.runes.open_next()
 
 
 ## Puts a screen in front of the battle, which waits, in place of the previous one.
@@ -105,7 +93,7 @@ func cover(screen: Screen) -> void:
 	uncover()
 	_cover = screen
 	add_child(screen)
-	_interface.hide()
+	_panels.hide()
 	_arrange()
 
 
@@ -114,7 +102,7 @@ func uncover() -> void:
 		remove_child(_cover)
 		_cover.queue_free()
 		_cover = null
-	_interface.show()
+	_panels.show()
 
 
 ## A match still going on can be continued later.
@@ -128,28 +116,17 @@ func restart() -> void:
 	start(simulation.state.content, simulation.state.level_id, randi(), simulation.state.difficulty)
 
 
+## New panels for each match, behind the piece in hand and the screens.
 func _build_interface() -> void:
-	UiKit.clear(_interface)
-	_band = UiKit.panel(_interface, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
-	_back = UiKit.panel(_interface, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
-	_hud = Hud.new()
-	_home = HomePanel.new()
-	_tower = TowerPanel.new()
-	for panel: Control in [_hud, _home, _tower]:
-		_interface.add_child(panel)
-		panel.call("setup", self)
-	_notice = Notice.new()
-	_interface.add_child(_notice)
-	_shouts = Shouts.new()
-	_shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_interface.add_child(_shouts)
-	voices = VikingVoices.new(self, _field, _shouts)
-	_runes = RuneWindow.new()
-	_discovery = DiscoveryWindow.new()
-	_end = EndWindow.new()
-	for window: Modal in [_runes, _discovery, _end]:
-		_interface.add_child(window)
-		window.setup(self)
+	var is_shown: bool = _cover == null
+	if _panels != null:
+		remove_child(_panels)
+		_panels.queue_free()
+	_panels = BattlePanels.new(self)
+	_panels.visible = is_shown
+	add_child(_panels)
+	move_child(_panels, dragged.get_index())
+	voices = VikingVoices.new(self, _field, _panels.shouts)
 
 
 func _arrange() -> void:
@@ -159,16 +136,9 @@ func _arrange() -> void:
 	layout = BattleLayout.new(size, Vector2i(simulation.state.grid.width, simulation.state.grid.height), margins.x, margins.y)
 	_field.arrange(layout)
 	dragged.layout = layout
-	_hud.position = Vector2(layout.left, layout.hud_top)
-	UiKit.place(_band, Rect2(0.0, 0.0, layout.size.x, _hud.position.y + Hud.HEIGHT - UiKit.PLANE_MARGIN))
-	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
-	for panel: Control in [_home, _tower]:
-		panel.position = layout.panel.position
-	for window: Modal in [_runes, _discovery, _end]:
-		window.arrange()
+	_panels.arrange(layout)
 	if _cover != null:
 		_cover.arrange(layout)
-	_notice.arrange(layout)
 
 
 ## Heights hidden by the notch and by the system bar, in canvas units.
@@ -211,22 +181,20 @@ func advance(delta: float) -> void:
 	_field.actors.falling_cell = dragged.falling_cell()
 	_field.planning.selected = selected
 	_field.advance(_clock, real_clock, _pending)
-	_shouts.advance(real_clock)
-	_field.shore.talking = _shouts.talking
+	_panels.shouts.advance(real_clock)
+	_field.shore.talking = _panels.shouts.talking
 	if real_clock - _ended_at >= END_DELAY:
 		_ended_at = INF
-		_end.open_result()
+		_panels.end.open_result()
 		if not simulation.is_won():
 			sounds.play("defeat")
-	if _end.visible:
-		_end.advance(real_clock)
 	if _cover != null:
 		_cover.advance(real_clock)
-	_refresh_panels()
+	_panels.refresh(real_clock)
 
 
 func is_stopped() -> bool:
-	return _cover != null or paused or simulation.is_over() or _runes.visible or _discovery.visible or _is_placing_raft()
+	return _cover != null or paused or simulation.is_over() or _panels.is_asking() or _is_placing_raft()
 
 
 ## Rafts go in the water only between two waves: the countdown waits for them.
@@ -236,7 +204,7 @@ func _is_placing_raft() -> bool:
 
 ## What moves on the field goes on, for example a viking in the middle of a jump.
 func _only_waits_for_raft() -> bool:
-	return _is_placing_raft() and not paused and not _runes.visible and not _discovery.visible
+	return _is_placing_raft() and not paused and not _panels.is_asking()
 
 
 ## Leaving the game is the last chance to save.
@@ -258,7 +226,7 @@ func _handle_events() -> void:
 			cancel()
 			awards = save.finish_match(simulation)
 		elif event["type"] == "tower_unlocked":
-			_home.await_party(event["tower_type"])
+			_panels.home.await_party(event["tower_type"])
 		if not voices.holds_back(event):
 			_show_event(event)
 	if must_keep:
@@ -280,15 +248,15 @@ func _show_event(event: Dictionary) -> void:
 		"guardian_coming":
 			notify(tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
 		"tower_unlocked":
-			_home.celebrate(event["tower_type"])
+			_panels.home.celebrate(event["tower_type"])
 			notify(tr("ui.tower_unlocked").format({"tower": tr("tower.%s.name" % event["tower_type"])}))
 		"rune_offered":
 			# It may have waited for a jump that ended the match.
-			if is_playable() and not _runes.visible:
+			if is_playable() and not _panels.runes.visible:
 				cancel()
-				_runes.open_next()
+				_panels.runes.open_next()
 		"bindrune_discovered":
-			_discovery.announce(event["bindrune"])
+			_panels.discovery.announce(event["bindrune"])
 		"enemy_leaked":
 			voices.jump(event)
 		"match_ended":
@@ -297,17 +265,8 @@ func _show_event(event: Dictionary) -> void:
 				sounds.play("victory")
 
 
-func _refresh_panels() -> void:
-	_home.visible = selected == null
-	_tower.visible = selected != null
-	for panel: Control in [_hud, _home, _tower]:
-		if panel.visible:
-			panel.call("refresh")
-	_notice.advance(real_clock)
-
-
 func notify(text: String) -> void:
-	_notice.say(text, real_clock)
+	_panels.notice.say(text, real_clock)
 
 
 ## Sends a move and shows the reason when it is refused.
@@ -348,7 +307,7 @@ func _apply_settings() -> void:
 
 func open_runes() -> void:
 	cancel()
-	_runes.open_next()
+	_panels.runes.open_next()
 	sounds.play("ui_open")
 
 
@@ -411,10 +370,10 @@ func drop() -> void:
 
 func cancel() -> void:
 	if placement != null:
-		dragged.go_home(_home.place_of(placement))
+		dragged.go_home(_panels.home.place_of(placement))
 	placement = null
 	selected = null
-	_notice.dismiss()
+	_panels.notice.dismiss()
 
 
 func undo() -> void:

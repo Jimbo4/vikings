@@ -110,7 +110,7 @@ func _keep_full() -> void:
 		var i: int = s.enemies.size()
 		Laboratory.add_enemy(_battle.simulation, ENEMIES[i % ENEMIES.size()], Vector2(3.5 + i % 3, 0.5 + i % 40 * 0.2), {"speed": 0.05, "hp": 1e6})
 	_battle.paused = false
-	for window: Modal in [_battle._runes, _battle._discovery]:
+	for window: Modal in [_battle._panels.runes, _battle._panels.discovery]:
 		window.hide()
 	for tower: Tower in s.towers:
 		if s.projectiles.size() < int(_options["shots"]):
