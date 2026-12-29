@@ -1,6 +1,5 @@
 extends TestCase
 
-const FOLDER := "user://test_settings.json"
 
 
 func _player() -> SoundPlayer:
@@ -68,18 +67,3 @@ func test_events_have_their_sound() -> void:
 		equal(EventSounds.id_for(expected[id], lab), id, "sound")
 		check(bank.sounds.has(id), id + " is in the index")
 	equal(EventSounds.id_for({"type": "impact", "kind": "shard", "hits": 0}, lab), "", "a stray shard")
-
-
-func test_settings_survive_and_ignore_bad_files() -> void:
-	DirAccess.remove_absolute(FOLDER)
-	var settings: Settings = Settings.open(FOLDER)
-	check(settings.is_on("sound"), "on by default")
-	settings.toggle("sound")
-	check(not Settings.open(FOLDER).is_on("sound"), "remembered")
-	for text: String in ["", "[1]", "{\"sound\": 3, \"other\": true}", "{broken"]:
-		var file := FileAccess.open(FOLDER, FileAccess.WRITE)
-		file.store_string(text)
-		file.close()
-		var read: Settings = Settings.open(FOLDER)
-		check(read.is_on("sound") and read.values.size() == Settings.DEFAULTS.size(), "bad file: " + text)
-	DirAccess.remove_absolute(FOLDER)

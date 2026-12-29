@@ -13,6 +13,8 @@ static func run(content: Content, errors: PackedStringArray) -> void:
 	_check_vikings(content, errors)
 	if content.levels.is_empty():
 		errors.append("levels: at least one level is needed")
+	elif not content.levels.has(content.voyage[0]):
+		errors.append("voyage[0]: unknown level \"%s\"" % content.voyage[0])
 	for id: String in content.levels:
 		_check_level(content, id, errors)
 		for difficulty: String in Difficulty.ALL:

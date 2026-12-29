@@ -60,7 +60,7 @@ func refresh() -> void:
 	_fast.visible = _battle.speed > 1
 	_pause.symbol = "play" if _battle.paused else "pause"
 	for key: String in _switches:
-		_switches[key].symbol = key + ("_on" if _battle.settings.is_on(key) else "_off")
+		_switches[key].symbol = key + ("_on" if _battle.save.settings.is_on(key) else "_off")
 		_switches[key].get_parent().visible = _battle.paused
 	var wave: int = s.waves_started if s.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] else -1
 	if wave != _forecast_wave:

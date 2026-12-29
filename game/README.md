@@ -27,7 +27,7 @@ game/tools/web.sh --help                  # versione web, servita solo sulla ret
 | `src/view/` | Disegno del campo, letto dallo stato della simulazione. Dimensioni e pivot degli sprite vengono dai loro JSON |
 | `src/ui/` | Barra in alto, pannelli in basso, fogli che salgono dal basso (`modal.gd`), secondo `art/STYLE.md`. `ui_kit.gd` ha tema, caratteri e piani |
 | `src/audio/` | Suoni. `event_sounds.gd` ricava il nome dai campi dell'evento, `sound_player.gd` rispetta i limiti di `assets/audio/sounds.json`. Un nome assente è silenzio voluto |
-| `src/app/` | `battle.gd` fa scorrere il tempo e esegue le mosse; `field_touches.gd` segue tocchi e trascinamenti; `placement.gd` è ciò che si sta trascinando; `settings.gd` sono le scelte del giocatore, in `user://settings.json` |
+| `src/app/` | `battle.gd` fa scorrere il tempo e esegue le mosse; `field_touches.gd` segue tocchi e trascinamenti; `placement.gd` è ciò che si sta trascinando; `save_game.gd` è l'unico file del giocatore (sotto) |
 | `tools/` | Partite automatiche, bot di esempio, giocatore a tocchi (`screen_player.gd`), schermate, misura delle prestazioni (`bench.gd`), versione web |
 | `tests/unit/` | Test di DEV. Usano il livello fisso `TEST_LEVEL` di `test_case.gd`: cambiare i valori dei livelli veri non li rompe |
 | `tests/qa/` | Bot e test di QA: i file `test_*.gd` vengono eseguiti da `run.sh` |
@@ -157,6 +157,15 @@ lab.step(200)
 - **Mira:** le torri non mirano a chi è ancora fuori dallo schermo.
 - **Reazioni:** sono in `data/reactions.json`. Quelle con `consume` sostituiscono l'effetto normale dell'elemento, le altre si aggiungono.
 - **Terza copia di una runa:** incisa a mano è rifiutata (`rune_at_max`). Se arriva da un Menhir non ha effetto e compare in `tower.ignored_runes`.
+
+## Salvataggio
+
+`user://save.json` contiene progressi e rubini (`progress.gd`), impostazioni (`settings.gd`) e partita in corso (`saved_match.gd`). Resta sul dispositivo.
+
+- Il contenuto è un testo JSON accompagnato da versione e SHA-256. Si scrive un file provvisorio e poi lo si rinomina. Un file che non si legge diventa `save_damaged.json` e si riparte da zero. Se cambia la struttura, alzare `SaveGame.VERSION` e convertire la precedente.
+- La partita in corso è seme più mosse: riaprendola si rigioca in silenzio (circa 0,2 s) e si confronta `state_hash`. Se i dati del gioco sono cambiati l'impronta non torna e la partita si scarta, mentre progressi e rubini restano.
+- Si salva a ogni inizio ondata, a ogni perdita, alle offerte di rune e quando il gioco va in secondo piano.
+- Premi in `rules.json`, voce `rubies`. Ordine dei livelli in `voyage.json`: quelli senza file compaiono come "in arrivo".
 
 ## Aggiungere contenuti
 

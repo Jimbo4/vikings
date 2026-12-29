@@ -9,9 +9,11 @@ const MAX_STEPS := 6
 const END_DELAY := 2.2
 ## Vikings that jump together do not shout together.
 const LEAP_GAP := 0.15
+## Events after which the match is saved: closing the game undoes no loss.
+const KEPT_AFTER: Array[String] = ["wave_started", "enemy_leaked", "rune_offered", "rune_chosen"]
 
 var simulation: Simulation
-var settings := Settings.new()
+var save := SaveGame.new()
 var lines := VikingLines.new()
 var sounds := SoundPlayer.new(SoundBank.load_default())
 var layout: BattleLayout
@@ -24,11 +26,11 @@ var paused := false
 ## Seconds since the start, also while the game is paused.
 var real_clock: float = 0.0
 
-var _content: Content
-var _level_id: String
 var _clock: float = 0.0
 var _pending: float = 0.0
 var _ended_at: float = INF
+## Rubies of the match just finished: see Progress.finish.
+var awards: Array[Dictionary] = []
 
 var _field := FieldView.new()
 ## White veil of the flashes.
@@ -70,10 +72,13 @@ func _ready() -> void:
 	resized.connect(_arrange)
 
 
-func start(content: Content, level_id: String, match_seed: int) -> void:
-	_content = content
-	_level_id = level_id
-	simulation = Simulation.new(content, level_id, match_seed)
+func start(content: Content, level_id: String, match_seed: int, difficulty: String = Difficulty.MEDIUM) -> void:
+	open_match(Simulation.new(content, level_id, match_seed, {"difficulty": difficulty}))
+
+
+## Shows a match, new or already begun.
+func open_match(new_simulation: Simulation) -> void:
+	simulation = new_simulation
 	placement = null
 	selected = null
 	raft_turns.clear()
@@ -105,7 +110,7 @@ func _close_title() -> void:
 
 
 func restart() -> void:
-	start(_content, _level_id, randi())
+	start(simulation.state.content, simulation.state.level_id, randi(), simulation.state.difficulty)
 
 
 func _build_interface() -> void:
@@ -204,10 +209,19 @@ func _is_placing_raft() -> bool:
 	return placement != null and placement.is_raft() and simulation.state.phase == SimState.PHASE_INTERMISSION
 
 
+## Leaving the game is the last chance to save.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST]:
+		if is_playable() and not simulation.history.is_empty():
+			save.keep_match(simulation)
+
+
 func _handle_events() -> void:
+	var must_keep := false
 	for event: Dictionary in simulation.take_events():
 		_field.actors.show_event(event)
 		sounds.play(EventSounds.id_for(event, simulation))
+		must_keep = must_keep or event["type"] in KEPT_AFTER
 		match event["type"]:
 			"raft_placed":
 				_field.terrain.refresh()
@@ -229,8 +243,11 @@ func _handle_events() -> void:
 			"match_ended":
 				cancel()
 				_ended_at = real_clock
+				awards = save.finish_match(simulation)
 				if event["won"]:
 					sounds.play("victory")
+	if must_keep and not simulation.is_over():
+		save.keep_match(simulation)
 
 
 func _show_jumps(event: Dictionary) -> void:
@@ -298,14 +315,15 @@ func toggle_speed() -> void:
 
 
 func toggle_setting(key: String) -> void:
-	settings.toggle(key)
+	save.settings.toggle(key)
+	save.write()
 	_apply_settings()
 	sounds.play("ui_tap")
 
 
 func _apply_settings() -> void:
-	sounds.enabled = settings.is_on("sound")
-	_field.actors.feel.enabled = settings.is_on("shake")
+	sounds.enabled = save.settings.is_on("sound")
+	_field.actors.feel.enabled = save.settings.is_on("shake")
 
 
 func open_runes() -> void:

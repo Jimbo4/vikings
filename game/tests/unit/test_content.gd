@@ -19,6 +19,7 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"rules.rune_target": "enemy",
 		"levels.test.waves.0.groups.0.enemy": "submarine",
 		"levels.test.rafts": ["titanic"],
+		"rules.rubies.easy": {"won": 3},
 		"levels.fjord_01.towers": ["lookout", "catapult"],
 		"levels.fjord_01.waves.1.guardian.enemy": "submarine",
 		"enemies.smuggler.kin": "submarine",

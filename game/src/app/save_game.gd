@@ -1,0 +1,102 @@
+class_name SaveGame
+extends RefCounted
+## Everything the game remembers, in one file on the device: progress, settings and
+## the match in progress. The content is wrapped with a version and a checksum. A file
+## that cannot be trusted is set aside and the game starts from zero.
+
+const FILE := "user://save.json"
+const VERSION := 1
+const MAX_BYTES := 4 * 1024 * 1024
+
+var progress := Progress.new()
+var settings := Settings.new()
+## See SavedMatch. Empty when there is none.
+var match_data: Dictionary = {}
+## The last file could not be read: a copy is next to it.
+var was_damaged := false
+
+## Empty for tests and tools, which leave no trace.
+var _path: String = ""
+
+
+static func open(path: String = FILE) -> SaveGame:
+	var save := SaveGame.new()
+	save._path = path
+	if not FileAccess.file_exists(path):
+		return save
+	var data: Variant = _read(path)
+	if not data is Dictionary:
+		save.was_damaged = true
+		DirAccess.rename_absolute(path, damaged_copy(path))
+		return save
+	save.progress = Progress.from_data(data.get("progress"))
+	save.settings = Settings.from_data(data.get("settings"))
+	if data.get("match") is Dictionary:
+		save.match_data = data["match"]
+	return save
+
+
+static func damaged_copy(path: String) -> String:
+	return path.get_basename() + "_damaged.json"
+
+
+## Remembers the match as it is now, to continue it after closing the game.
+func keep_match(simulation: Simulation) -> void:
+	match_data = SavedMatch.pack(simulation)
+	write()
+
+
+## Pays the finished match, which can no longer be continued. See Progress.finish.
+func finish_match(simulation: Simulation) -> Array[Dictionary]:
+	var awards: Array[Dictionary] = progress.finish(simulation)
+	match_data = {}
+	write()
+	return awards
+
+
+## The saved match ready to be played, or null. One that cannot be played is forgotten.
+func open_match(content: Content) -> Simulation:
+	if match_data.is_empty():
+		return null
+	var simulation: Simulation = SavedMatch.restore(content, match_data)
+	if simulation == null:
+		match_data = {}
+		write()
+	return simulation
+
+
+## The new file takes the place of the old one only when it is complete.
+func write() -> void:
+	if _path == "":
+		return
+	var text: String = JSON.stringify({"progress": progress.to_data(), "settings": settings.values, "match": match_data})
+	var draft: String = _path + ".tmp"
+	var file := FileAccess.open(draft, FileAccess.WRITE)
+	if file == null:
+		push_warning("%s: %s" % [draft, error_string(FileAccess.get_open_error())])
+		return
+	file.store_string(JSON.stringify({"version": VERSION, "checksum": text.sha256_text(), "data": text}))
+	var error: Error = file.get_error()
+	file.close()
+	if error == OK:
+		error = DirAccess.rename_absolute(draft, _path)
+	if error != OK:
+		push_warning("%s: %s" % [_path, error_string(error)])
+
+
+## The content of the file, or null if anything is wrong.
+static func _read(path: String) -> Variant:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null or file.get_length() > MAX_BYTES:
+		return null
+	var outer: Variant = _parse(file.get_buffer(file.get_length()).get_string_from_utf8())
+	if not outer is Dictionary or not outer.get("data") is String:
+		return null
+	if outer.get("version") != float(VERSION) or outer.get("checksum") != outer["data"].sha256_text():
+		return null
+	return _parse(outer["data"])
+
+
+static func _parse(text: String) -> Variant:
+	var json := JSON.new()
+	return json.data if json.parse(text) == OK else null

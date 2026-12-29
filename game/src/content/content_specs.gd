@@ -20,6 +20,8 @@ static func all() -> Dictionary:
 		"rafts": S.table(S.object({"cells": S.list(_cell(), 1, 4)})),
 		"vikings": S.list(S.text(), 1, 10),
 		"levels": S.table(_level()),
+		# Order of the levels on the map. Those without a file are still to come.
+		"voyage": S.list(S.text(), 1, 9),
 	}
 
 
@@ -36,6 +38,11 @@ static func _factor() -> Dictionary:
 
 
 static func _rules() -> Dictionary:
+	# See Progress: "won" and "feat" are paid once, "again" for every other victory.
+	var prizes: Dictionary = S.object({"won": S.integer(0, 100), "feat": S.integer(0, 100), "again": S.integer(0, 100)})
+	var rubies: Dictionary = {"defeat": S.integer(0, 100), "defeat_after_wave": S.integer(0, 100)}
+	for id: String in Difficulty.ALL:
+		rubies[id] = prizes
 	return S.object({
 		"rune_target": S.text(["type", "tower"]),
 		"rune_slots": S.integer(1, 5),
@@ -47,6 +54,7 @@ static func _rules() -> Dictionary:
 		"raft_cell_cost": S.integer(),
 		"intermission": S.num(1.0, 120.0),
 		"early_call_gold": S.integer(),
+		"rubies": S.object(rubies),
 		"max_active_waves": S.integer(1, 20),
 		"min_damage": S.num(0.0, 100.0),
 		"max_projectiles": S.integer(1, 300),

@@ -4,7 +4,7 @@ extends RefCounted
 
 const DATA_DIR := "res://data"
 const FILES: Array[String] = [
-	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "rafts", "vikings",
+	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "rafts", "vikings", "voyage",
 ]
 
 var rules: Dictionary
@@ -18,6 +18,8 @@ var bindrunes: Dictionary
 var rafts: Dictionary
 var vikings: Array
 var levels: Dictionary
+## Ids in the order of the map; a level that is not in `levels` is still to come.
+var voyage: Array
 
 ## Level id -> difficulty -> the level as it is played.
 var _played: Dictionary[String, Dictionary] = {}
