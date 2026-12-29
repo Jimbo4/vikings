@@ -2,111 +2,115 @@
 [[ui]]
 anchor = "panel"
 plane = "k"
-rect = [0, 0, 216, 110]
+rect = [0, 0, 270, 140]
 [[ui]]
 anchor = "panel"
 sprite = "lookout"
 animation = "idle_2"
-at = [19, 50]
+at = [25, 54]
 [[ui]]
 anchor = "panel"
 plane = "6"
-rect = [9, 58, 6, 6]
+rect = [14, 63, 6, 6]
 [[ui]]
 anchor = "panel"
 plane = "6"
-rect = [17, 58, 6, 6]
+rect = [22, 63, 6, 6]
 [[ui]]
 anchor = "panel"
 plane = "1"
-rect = [25, 58, 6, 6]
+rect = [30, 63, 6, 6]
 [[ui]]
 anchor = "panel"
 text = "VEDETTA"
-at = [42, 8]
+at = [54, 8]
 [[ui]]
 anchor = "panel"
 sprite = "runes/kenaz"
-at = [177, 11]
+at = [231, 11]
 [[ui]]
 anchor = "panel"
 sprite = "runes/berkano"
-at = [190, 11]
+at = [244, 11]
 [[ui]]
 anchor = "panel"
 sprite = "slot"
-at = [203, 11]
+at = [257, 11]
 [[ui]]
 anchor = "panel"
 sprite = "damage"
-at = [48, 31]
+at = [60, 31]
 [[ui]]
 anchor = "panel"
-text = "9"
-at = [57, 28]
+text = "2"
+at = [69, 28]
 font = "skald"
 colour = "3"
 [[ui]]
 anchor = "panel"
-text = "→15"
-at = [64, 28]
+text = "→4"
+at = [76, 28]
 font = "skald"
 [[ui]]
 anchor = "panel"
 sprite = "range"
-at = [107, 31]
+at = [128, 31]
 [[ui]]
 anchor = "panel"
 text = "2.8"
-at = [116, 28]
+at = [137, 28]
 font = "skald"
 colour = "3"
 [[ui]]
 anchor = "panel"
 text = "→3.1"
-at = [129, 28]
+at = [150, 28]
 font = "skald"
 [[ui]]
 anchor = "panel"
 sprite = "cooldown"
-at = [166, 31]
+at = [204, 31]
 [[ui]]
 anchor = "panel"
 text = "0.6"
-at = [175, 28]
+at = [213, 28]
 font = "skald"
 colour = "3"
 [[ui]]
 anchor = "panel"
 text = "→0.5"
-at = [188, 28]
+at = [226, 28]
 font = "skald"
 [[ui]]
 anchor = "panel"
 plane = "1"
-rect = [42, 46, 72, 27]
+rect = [54, 48, 88, 31]
 [[ui]]
 anchor = "panel"
 text = "Vendi"
-at = [50, 56]
+at = [66, 60]
 font = "skald"
 [[ui]]
 anchor = "panel"
-text = "+55"
-at = [77, 56]
+text = "+4"
+at = [95, 60]
 [[ui]]
 anchor = "panel"
 sprite = "coin"
-at = [104, 60]
+at = [120, 64]
 [[ui]]
 anchor = "panel"
 plane = "j"
-rect = [118, 46, 94, 27]
+rect = [146, 48, 120, 31]
 [[ui]]
 anchor = "panel"
 sprite = "up"
-at = [150, 59]
+at = [186, 63]
 [[ui]]
 anchor = "panel"
-text = "110"
-at = [161, 56]
+text = "11"
+at = [199, 60]
+[[ui]]
+anchor = "panel"
+sprite = "coin"
+at = [224, 64]

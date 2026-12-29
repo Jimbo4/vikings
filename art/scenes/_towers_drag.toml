@@ -1,0 +1,75 @@
+# The hand while the lookout is dragged.
+[[ui]]
+anchor = "panel"
+sprite = "lookout"
+animation = "idle_1"
+at = [27, 69]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "6"
+at = [18, 75]
+colour = "2"
+[[ui]]
+anchor = "panel"
+sprite = "runes_small/kenaz"
+at = [32, 78]
+dim = true
+[[ui]]
+anchor = "panel"
+sprite = "catapult"
+animation = "idle_1"
+at = [81, 69]
+[[ui]]
+anchor = "panel"
+text = "8"
+at = [78, 75]
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "locked_brazier"
+at = [135, 69]
+[[ui]]
+anchor = "panel"
+sprite = "lock"
+at = [148, 64]
+[[ui]]
+anchor = "panel"
+sprite = "wave"
+at = [129, 81]
+[[ui]]
+anchor = "panel"
+text = "4"
+at = [139, 78]
+[[ui]]
+anchor = "panel"
+sprite = "locked_eagle_peak"
+at = [189, 69]
+[[ui]]
+anchor = "panel"
+sprite = "lock"
+at = [202, 64]
+[[ui]]
+anchor = "panel"
+sprite = "wave"
+at = [183, 81]
+[[ui]]
+anchor = "panel"
+text = "6"
+at = [193, 78]
+[[ui]]
+anchor = "panel"
+sprite = "locked_menhir"
+at = [243, 69]
+[[ui]]
+anchor = "panel"
+sprite = "lock"
+at = [256, 64]
+[[ui]]
+anchor = "panel"
+sprite = "wave"
+at = [237, 81]
+[[ui]]
+anchor = "panel"
+text = "8"
+at = [247, 78]

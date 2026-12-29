@@ -95,10 +95,13 @@ Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune
 - **Oro** solo per l'azione che conta: prossima ondata, potenziamento, slot dove posare la runa scelta.
 - **Zattere:** `ui/raft_<id>`, un quadretto per casella, mai ridimensionate.
 - **Torri:** lo sprite del gioco in piedi sul pannello. Prezzo e `runes_small` sotto la torre. Se costa troppo si attenua tutto: opacità 35%.
+- **Trascinamento:** chi si trascina resta attenuato al suo posto. L'anteprima sta due caselle sopra il dito, agganciata alla casella valida più vicina. Torre: `cell_mark` sulle caselle libere, `cell_ok` su quella scelta, cerchio della portata. Zattera: `cell_ok` su ogni quadretto, oppure `cell_no` (rosso con croce) su tutti se non ci sta.
+- **Torri da conquistare:** `ui/locked_<torre>` sui piedi della torre vera, `ui/lock` in basso a destra (+13, -5), sotto `ui/wave` e il numero dell'ondata del Guardiano.
+- **Annulla:** `ui/undo` tra zattere e pulsante d'oro, visibile solo quando c'è qualcosa da annullare.
 - **Scelta della runa:** `runes_large` e, sotto le torri, `runes` con `ui/slot`. Il nome di una fusione compare solo se già scoperta, altrimenti "???".
 - **Caratteri:** `fonts/saga` per titoli e numeri (solo maiuscole: passare il testo in maiuscolo), `fonts/skald` per le frasi. Sempre a dimensione 12 o multipli interi. `_outline` ha già il contorno `ink`; la versione liscia serve sul bianco del fumetto.
 - **Fumetto:** `ui/plane` senza tinta, `ui/tail` sotto, testo `skald` color `K`.
-- Aree da toccare di almeno 27x27 px anche quando il simbolo è più piccolo.
+- Aree da toccare di almeno 31x31 px (base 270 px) anche quando il simbolo è più piccolo.
 - I tre colpi di Berkano partono già aperti: 22 gradi e almeno 34 px dalla torre, così si contano.
 
 ## I dieci vichinghi

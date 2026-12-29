@@ -1,37 +1,37 @@
-# Top band: the same dark plane as the panel, symbols and numbers only. Touch areas (27x27) are wider than the symbols.
+# Top band: symbols and numbers only. Touch areas (31x31) are wider than the symbols.
 [[ui]]
 anchor = "hud"
 plane = "k"
-rect = [0, -60, 216, 79]
+rect = [0, -60, 270, 80]
 [[ui]]
 anchor = "hud"
 sprite = "viking"
-at = [11, 8]
+at = [13, 9]
 [[ui]]
 anchor = "hud"
 text = "10"
-at = [21, 5]
+at = [23, 6]
 [[ui]]
 anchor = "hud"
 sprite = "coin"
-at = [45, 9]
+at = [54, 10]
 [[ui]]
 anchor = "hud"
-text = "145"
-at = [53, 5]
+text = "7"
+at = [62, 6]
 [[ui]]
 anchor = "hud"
 sprite = "wave"
-at = [85, 8]
+at = [95, 9]
 [[ui]]
 anchor = "hud"
-text = "3/6"
-at = [95, 5]
+text = "3/10"
+at = [105, 6]
 [[ui]]
 anchor = "hud"
 sprite = "speed"
-at = [176, 9]
+at = [222, 10]
 [[ui]]
 anchor = "hud"
 sprite = "pause"
-at = [203, 9]
+at = [253, 10]

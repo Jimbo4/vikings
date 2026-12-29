@@ -8,7 +8,7 @@ import tomllib
 from functools import cache
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from . import ART, font, palette, sprite
 from .canvas import Canvas
@@ -30,15 +30,17 @@ def _sprite(sprite_id: str) -> sprite.Sprite:
 
 
 def read(path: Path) -> dict:
-    """A scene file. `extends` names other files whose lists come first; `level` takes the map from the game."""
+    """A scene file. `extends` names other files whose lists come first; `level` takes the map from the game,
+    `fjord` gives one with the same letters."""
     spec = tomllib.loads(path.read_text())
     merged: dict = {}
     for part in [read(path.parent / f"{name}.toml") for name in spec.pop("extends", [])] + [spec]:
         for key, value in part.items():
             both = isinstance(value, list) and key in LISTS
             merged[key] = merged.get(key, []) + value if both else value
-    if level := merged.pop("level", None):
-        rows = json.loads((ART.parent / f"game/data/levels/{level}.json").read_text())["map"]
+    level, rows = merged.pop("level", None), merged.pop("fjord", None)
+    if level or rows:
+        rows = rows or json.loads((ART.parent / f"game/data/levels/{level}.json").read_text())["map"]
         table = str.maketrans({"X": "C", "E": ".", "S": "."})
         merged["map"] = "\n".join([row.translate(table) for row in rows] + ["V" * len(rows[0])] * 2)
     return merged
@@ -198,6 +200,13 @@ class Scene:
         """The flat surface of the interface: `ui/plane` tinted with one colour."""
         self.panel({"panel": "plane", "rect": spec["rect"], "tint": spec["plane"]})
 
+    def touch(self, spec: dict) -> None:
+        """Where the finger is: only in the mock scenes, never in the game."""
+        x, y = self.centre(*spec["cell"]) if "cell" in spec else spec["at"]
+        big = Image.new("RGBA", (31, 31))
+        ImageDraw.Draw(big).ellipse((0, 0, 30, 30), fill=(255, 255, 255, 110), outline=(255, 255, 255, 220), width=2)
+        self.paste(big, x - 15, y - 15)
+
     def ring(self, spec: dict) -> None:
         """Dotted circle: range of the selected tower."""
         x, y = self.centre(*spec["cell"])
@@ -216,7 +225,9 @@ class Scene:
         for u in entries:
             if "ring" in u:
                 continue
-            if "plane" in u:
+            if "touch" in u:
+                self.touch(u)
+            elif "plane" in u:
                 self.plane(u)
             elif "shot" in u:
                 self.shot(u)

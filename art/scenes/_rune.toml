@@ -2,191 +2,191 @@
 [[ui]]
 anchor = "panel"
 plane = "k"
-rect = [0, -108, 216, 300]
+rect = [0, -108, 270, 300]
 [[ui]]
 anchor = "panel"
 text = "SCEGLI UNA RUNA"
-at = [108, -100]
+at = [135, -100]
 align = "centre"
 [[ui]]
 anchor = "panel"
 plane = "1"
-rect = [39, -88, 68, 50]
+rect = [66, -88, 68, 50]
 [[ui]]
 anchor = "panel"
 sprite = "runes_large/isa"
-at = [73, -68]
+at = [100, -68]
 [[ui]]
 anchor = "panel"
 text = "Isa"
-at = [73, -49]
+at = [100, -49]
 align = "centre"
 font = "skald"
 colour = "6"
 [[ui]]
 anchor = "panel"
 sprite = "runes_large/berkano"
-at = [143, -68]
+at = [170, -68]
 [[ui]]
 anchor = "panel"
 text = "Berkano"
-at = [143, -49]
+at = [170, -49]
 align = "centre"
 font = "skald"
 colour = "3"
 [[ui]]
 anchor = "panel"
 text = "Il colpo raffredda, poi congela."
-at = [108, -32]
+at = [135, -32]
 align = "centre"
 font = "skald"
 [[ui]]
 anchor = "panel"
 sprite = "runes/isa"
-at = [32, -9]
+at = [59, -9]
 [[ui]]
 anchor = "panel"
 text = "+"
-at = [45, -12]
+at = [72, -12]
 align = "centre"
 [[ui]]
 anchor = "panel"
 sprite = "runes/kenaz"
-at = [58, -9]
+at = [85, -9]
 [[ui]]
 anchor = "panel"
 sprite = "loyly"
-at = [82, -9]
+at = [109, -9]
 [[ui]]
 anchor = "panel"
 text = "Löyly"
-at = [96, -12]
+at = [123, -12]
 font = "skald"
 [[ui]]
 anchor = "panel"
 sprite = "runes/isa"
-at = [136, -9]
+at = [163, -9]
 [[ui]]
 anchor = "panel"
 text = "+"
-at = [149, -12]
+at = [176, -12]
 align = "centre"
 [[ui]]
 anchor = "panel"
 sprite = "runes/thurisaz"
-at = [162, -9]
+at = [189, -9]
 [[ui]]
 anchor = "panel"
 text = "???"
-at = [174, -12]
+at = [201, -12]
 colour = "3"
 [[ui]]
 anchor = "panel"
 sprite = "lookout"
 animation = "idle_1"
-at = [21, 53]
+at = [27, 53]
 [[ui]]
 anchor = "panel"
 sprite = "runes/kenaz"
-at = [9, 63]
+at = [15, 63]
 [[ui]]
 anchor = "panel"
 sprite = "runes/berkano"
-at = [22, 63]
+at = [28, 63]
 [[ui]]
 anchor = "panel"
 plane = "j"
-rect = [29, 57, 13, 13]
+rect = [35, 57, 13, 13]
 [[ui]]
 anchor = "panel"
 text = "+"
-at = [36, 60]
+at = [42, 60]
 align = "centre"
 [[ui]]
 anchor = "panel"
 sprite = "catapult"
 animation = "idle_1"
-at = [64, 53]
+at = [81, 53]
 [[ui]]
 anchor = "panel"
 sprite = "runes/isa"
-at = [52, 63]
+at = [69, 63]
 [[ui]]
 anchor = "panel"
 plane = "j"
-rect = [59, 57, 13, 13]
+rect = [76, 57, 13, 13]
 [[ui]]
 anchor = "panel"
 text = "+"
-at = [66, 60]
+at = [83, 60]
 align = "centre"
 [[ui]]
 anchor = "panel"
 sprite = "slot"
-at = [78, 63]
+at = [95, 63]
 [[ui]]
 anchor = "panel"
 sprite = "brazier"
 animation = "idle_1"
-at = [107, 53]
+at = [135, 53]
 [[ui]]
 anchor = "panel"
 plane = "j"
-rect = [89, 57, 13, 13]
+rect = [117, 57, 13, 13]
 [[ui]]
 anchor = "panel"
 text = "+"
-at = [96, 60]
+at = [124, 60]
 align = "centre"
 [[ui]]
 anchor = "panel"
 sprite = "slot"
-at = [108, 63]
+at = [136, 63]
 [[ui]]
 anchor = "panel"
 sprite = "slot"
-at = [121, 63]
+at = [149, 63]
 [[ui]]
 anchor = "panel"
 sprite = "eagle_peak"
 animation = "idle_1"
-at = [150, 53]
+at = [189, 53]
 [[ui]]
 anchor = "panel"
 plane = "j"
-rect = [132, 57, 13, 13]
+rect = [171, 57, 13, 13]
 [[ui]]
 anchor = "panel"
 text = "+"
-at = [139, 60]
+at = [178, 60]
 align = "centre"
 [[ui]]
 anchor = "panel"
 sprite = "slot"
-at = [151, 63]
+at = [190, 63]
 [[ui]]
 anchor = "panel"
 sprite = "slot"
-at = [164, 63]
+at = [203, 63]
 [[ui]]
 anchor = "panel"
 sprite = "menhir"
 animation = "idle_1"
-at = [193, 53]
+at = [243, 53]
 [[ui]]
 anchor = "panel"
 sprite = "runes/thurisaz"
-at = [181, 63]
+at = [231, 63]
 [[ui]]
 anchor = "panel"
 plane = "j"
-rect = [188, 57, 13, 13]
+rect = [238, 57, 13, 13]
 [[ui]]
 anchor = "panel"
 text = "+"
-at = [195, 60]
+at = [245, 60]
 align = "centre"
 [[ui]]
 anchor = "panel"
 sprite = "slot"
-at = [207, 63]
+at = [257, 63]

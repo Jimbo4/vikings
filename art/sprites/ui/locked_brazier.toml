@@ -1,0 +1,5 @@
+# brazier, still to be won: flat shape on the feet of the real tower. `ui/lock` goes on top.
+generator = "icons.silhouette"
+pivot = [15, 34]
+[params]
+tower = "brazier"

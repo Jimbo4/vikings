@@ -1,0 +1,55 @@
+# In the strip of the next wave: the barge of the smuggler, a guardian.
+size = [20, 17]
+pivot = [10, 8]
+[parts.hull]
+swap = { o = "j", n = "i" }
+grid = """
+oo..............oo
+oooo..........oooo
+oooooooooooooooooo
+oooooooooooooooooo
+.nnnnnnnnnnnnnnnn.
+.nnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnn..
+...nnnnnnnnnnnn...
+.....nnnnnnnn.....
+"""
+[parts.stem]
+swap = { o = "j", n = "i" }
+grid = """
+oo
+oo
+oo
+oo
+oo
+oo
+"""
+[parts.hood]
+swap = { o = "j", n = "i" }
+grid = """
+.22222222.
+2222222222
+2222222222
+22......22
+22......22
+22......22
+22......22
+22......22
+22......22
+"""
+[parts.head]
+swap = { o = "j", n = "i" }
+grid = """
+11111111
+11111111
+11111111
+11F11F11
+11F11F11
+11111111
+11111111
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["head", 6, 3], ["hood", 5, 1], ["hull", 1, 7], ["stem", 9, 10]],
+]

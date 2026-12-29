@@ -1,0 +1,20 @@
+# Third wave: few enemies, two shots.
+[[object]]
+sprite = "skiff"
+animation = "side"
+cell = [5, 2]
+flip = true
+[[object]]
+sprite = "skiff"
+animation = "down"
+cell = [7, 4]
+[[object]]
+sprite = "skiff"
+animation = "down"
+cell = [1, 8]
+[[object]]
+sprite = "hel_raven"
+animation = "down"
+cell = [4, 9]
+offset = [0, 10]
+z = 60

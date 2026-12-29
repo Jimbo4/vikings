@@ -1,0 +1,25 @@
+# Between two waves: who comes next. The guardian is last and golden.
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [74, 20, 122, 20]
+[[ui]]
+anchor = "hud"
+sprite = "enemy_skiff"
+at = [88, 29]
+[[ui]]
+anchor = "hud"
+text = "3"
+at = [101, 26]
+[[ui]]
+anchor = "hud"
+sprite = "enemy_shield_ship"
+at = [126, 29]
+[[ui]]
+anchor = "hud"
+text = "1"
+at = [142, 26]
+[[ui]]
+anchor = "hud"
+sprite = "enemy_flagship"
+at = [172, 29]

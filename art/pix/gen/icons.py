@@ -1,6 +1,7 @@
 """Small generated interface pieces that share one construction."""
+from .. import sprite
 from ..canvas import Canvas
-from ..palette import INK
+from ..palette import CLEAR, INK, SHADOW
 
 
 def _single(c: Canvas):
@@ -39,6 +40,14 @@ def rune_large(strokes: list[list[list[float]]], colour: str, ink: str = "6", si
                     for dy in range(pen):
                         c.set(x + dx - pen // 2, y + dy - pen // 2, ink)
     return _single(c.outlined())
+
+
+def silhouette(tower: str, key: str = "2"):
+    """A tower not yet unlocked: its flat shape, on the feet of the real one."""
+    source = sprite.load(sprite.find(f"towers/{tower}"))
+    c = source.frame("idle_1").swapped({SHADOW: CLEAR})
+    c.px = [[CLEAR if k == CLEAR else key for k in row] for row in c.px]
+    return _single(c)
 
 
 def raft_piece(cells: list[list[int]], unit: int = 8):

@@ -1,62 +1,39 @@
-# The match shown by every screen: real map, towers and enemies. No interface.
-level = "fjord_01"
-rafts = [[[5, 5], [5, 6], [6, 6]], [[3, 9], [4, 9]]]
-[[object]]
-sprite = "menhir"
-animation = "idle_2"
-cell = [3, 2]
-offset = [0, 5]
+# The fjord shown by every screen: map and towers. No enemies, no interface.
+fjord = [
+  "XXXX.E.XXXX",
+  "XX.......XX",
+  "X.........X",
+  "X..RR.....X",
+  "X.....X...X",
+  "X.....X.R.X",
+  "X.........X",
+  "X.XR......X",
+  "X.X....RR.X",
+  "X.........X",
+  "X....X....X",
+  "X.R..XR...X",
+  "X.........X",
+  "XX.......XX",
+  "XXXX.S.XXXX",
+]
+rafts = [[[4, 6], [5, 6], [5, 7]], [[3, 10]]]
 [[object]]
 sprite = "lookout"
-animation = "attack_2"
-cell = [4, 3]
-offset = [0, 5]
-[[object]]
-sprite = "eagle_peak"
-animation = "idle_1"
-cell = [6, 5]
+animation = "idle_2"
+cell = [3, 3]
 offset = [0, 5]
 [[object]]
 sprite = "catapult"
 animation = "idle_1"
-cell = [2, 7]
-offset = [0, 5]
-[[object]]
-sprite = "brazier"
-animation = "idle_1"
-cell = [4, 9]
+cell = [8, 5]
 offset = [0, 5]
 [[object]]
 sprite = "lookout"
 animation = "idle_1"
-cell = [5, 8]
+cell = [5, 7]
 offset = [0, 5]
 [[object]]
-sprite = "skiff"
-animation = "side"
-cell = [5, 2]
-flip = true
-[[object]]
-sprite = "skiff"
-animation = "down"
-cell = [7, 3]
-[[object]]
-sprite = "shield_ship"
-animation = "side"
-cell = [6.5, 9]
-[[object]]
-sprite = "hel_raven"
-animation = "down"
-cell = [3, 7]
-offset = [4, 10]
-z = 60
-[[object]]
-sprite = "eagle"
-animation = "dive"
-cell = [6, 7]
-offset = [6, -6]
-z = 90
-[[ground]]
-sprite = "zone_burning"
-cell = [4, 10]
-offset = [0, 2]
+sprite = "catapult"
+animation = "idle_2"
+cell = [7, 8]
+offset = [0, 5]

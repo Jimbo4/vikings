@@ -1,0 +1,51 @@
+# In the strip of the next wave: the elder drake, a guardian.
+size = [26, 17]
+pivot = [13, 8]
+[parts.face]
+swap = { r = "j", x = "i" }
+grid = """
+...rrrrrrrrrr...
+...rrrrrrrrrr...
+...rrrrrrrrrr...
+..rrrrrrrrrrrr..
+..rrrrrrrrrrrr..
+..rrrrrrrrrrrr..
+..rrrrrrrrrrrr..
+.rrrrrrrrrrrrrr.
+.rrrrrrrrrrrrrr.
+.rrrrrrrrrrrrrr.
+.rrrrrrrrrrrrrr.
+"""
+[parts.horns]
+swap = { r = "j", x = "i" }
+grid = """
+66............66
+666..........666
+.666........666.
+..666......666..
+..666......666..
+"""
+[parts.eyes]
+outline = "K"
+swap = { r = "j", x = "i" }
+grid = """
+FF......FF
+FF......FF
+"""
+[parts.wing]
+swap = { r = "j", x = "i" }
+grid = """
+rrrrrrrr
+rrrrrrrr
+rrrrrrrr
+xxxxxxxx
+xxxxxxxx
+xxxxxxxx
+xx..xxxx
+xx..xxxx
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["wing", 1, 6], ["wing", 17, 6, "flip"], ["face", 5, 5], ["horns", 5, 1], ["eyes", 8, 9]],
+]

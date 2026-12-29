@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import SPRITES
 from .canvas import Canvas
+from .palette import CLEAR, SHADOW
 
 KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint",
          "size_class", "body", "squares"}
@@ -37,7 +38,10 @@ def _part(spec: dict, parts: dict) -> Canvas:
     """Build a part without outline. `like` derives it from another part, e.g. with other colours."""
     if "like" in spec:
         return _part({**parts[spec["like"]], **{k: v for k, v in spec.items() if k != "like"}}, parts)
-    c = Canvas.from_text(spec["grid"], spec.get("mirror", ""))
+    if "sprite" in spec:  # a frame of another sprite, for what an enemy carries; its shadow stays behind
+        c = load(find(spec["sprite"])).frame(spec.get("animation"), spec.get("frame", 0)).swapped({SHADOW: CLEAR}).trimmed()
+    else:
+        c = Canvas.from_text(spec["grid"], spec.get("mirror", ""))
     if spec.get("flip"):
         c = c.flipped()
     if "swap" in spec:

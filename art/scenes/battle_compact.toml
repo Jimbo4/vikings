@@ -1,75 +1,57 @@
-# Match on a 16:9 phone: the smallest canvas.
-extends = ["_match", "_hud", "_home", "_towers"]
-size = [216, 384]
-origin = [0, 0]
+# Between two waves on a 16:9 phone, the smallest canvas.
+extends = ["_match", "_hud", "_forecast", "_home", "_towers"]
+size = [270, 480]
+origin = [3, 0]
 [anchors]
-hud = [0, 1]
-panel = [0, 305]
+hud = [0, 0]
+panel = [0, 383]
 [[object]]
 sprite = "viking_02"
 animation = "idle"
 frame = 0
-at = [12, 302]
+at = [13, 380]
 [[object]]
 sprite = "viking_08"
 animation = "idle"
 frame = 1
-at = [33, 302]
+at = [40, 380]
 [[object]]
 sprite = "viking_01"
 animation = "idle"
 frame = 2
-at = [54, 302]
+at = [67, 380]
 [[object]]
 sprite = "viking_10"
 animation = "idle"
 frame = 3
-at = [75, 302]
+at = [94, 380]
 [[object]]
 sprite = "viking_04"
 animation = "idle"
 frame = 0
-at = [97, 302]
+at = [121, 380]
 [[object]]
 sprite = "viking_07"
 animation = "idle"
 frame = 1
-at = [118, 302]
+at = [148, 380]
 [[object]]
 sprite = "viking_03"
 animation = "idle"
 frame = 2
-at = [139, 302]
+at = [175, 380]
 [[object]]
 sprite = "viking_05"
 animation = "idle"
 frame = 3
-at = [161, 302]
+at = [202, 380]
 [[object]]
 sprite = "viking_09"
 animation = "idle"
 frame = 0
-at = [182, 302]
+at = [229, 380]
 [[object]]
 sprite = "viking_06"
 animation = "idle"
 frame = 1
-at = [203, 302]
-[[effect]]
-shot = "arrow"
-runes = ["kenaz", "berkano"]
-angle = 0
-reach = 34
-at = [104, 80]
-seed = 1
-[[effect]]
-shot = "boulder"
-runes = ["isa"]
-angle = 12
-at = [104, 190]
-[[ui]]
-bar = 0.7
-rect = [155, 184, 24, 4]
-[[ui]]
-bar = 0.4
-rect = [79, 150, 18, 4]
+at = [256, 380]

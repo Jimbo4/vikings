@@ -1,45 +1,52 @@
-# Bottom panel at rest: one dark plane, three rafts with their price, the only gold button.
+# Bottom panel: three rafts with their price, undo, the only gold button.
 [[ui]]
 anchor = "panel"
 plane = "k"
-rect = [0, 0, 216, 110]
+rect = [0, 0, 270, 140]
 [[ui]]
 anchor = "panel"
 sprite = "raft_bend"
-at = [16, 14]
+at = [15, 16]
 [[ui]]
 anchor = "panel"
-text = "50"
-at = [31, 11]
+text = "3"
+at = [29, 13]
+colour = "6"
 [[ui]]
 anchor = "panel"
 sprite = "raft_duo"
-at = [61, 14]
+at = [62, 16]
 [[ui]]
 anchor = "panel"
-text = "35"
-at = [76, 11]
+text = "2"
+at = [76, 13]
+colour = "6"
 [[ui]]
 anchor = "panel"
 sprite = "raft_square"
-at = [106, 14]
+at = [107, 16]
 [[ui]]
 anchor = "panel"
-text = "65"
-at = [121, 11]
+text = "4"
+at = [121, 13]
+colour = "6"
+[[ui]]
+anchor = "panel"
+sprite = "undo"
+at = [153, 16]
 [[ui]]
 anchor = "panel"
 plane = "j"
-rect = [142, 2, 71, 25]
+rect = [172, 2, 95, 29]
 [[ui]]
 anchor = "panel"
 sprite = "play"
-at = [158, 14]
+at = [197, 16]
 [[ui]]
 anchor = "panel"
-text = "+12"
-at = [169, 11]
+text = "+1"
+at = [210, 13]
 [[ui]]
 anchor = "panel"
 sprite = "coin"
-at = [202, 15]
+at = [238, 17]

@@ -1,0 +1,33 @@
+# The dragged piece can land here: a full gold frame.
+size = [24, 24]
+pivot = [12, 12]
+[parts.p]
+grid = """
+.jjjjjjjjjjjjjjjjjjjj.
+jjjjjjjjjjjjjjjjjjjjjj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jj..................jj
+jjjjjjjjjjjjjjjjjjjjjj
+.jjjjjjjjjjjjjjjjjjjj.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]

@@ -1,0 +1,43 @@
+# In the strip of the next wave: the chief of the ravens, a guardian.
+size = [26, 17]
+pivot = [13, 8]
+[parts.torso]
+swap = { U = "i" }
+grid = """
+............VVVVVV..
+...........VVVVVVVV.
+...........VVVFFVVVV
+...........VVVFFVVVV
+UUU.......VVVVVVVVV.
+UUUUUU.VVVVVVVVVVV..
+UUUUUVVVVVVVVVVVV...
+.UUUVVVVVVVVVVVVV...
+..UUUUVVVVVVVVVV....
+...UUUUUUUUUUUU.....
+.....UUUUUUUU.......
+"""
+[parts.beak]
+swap = { U = "i" }
+grid = """
+jj..
+jjjj
+jjj.
+jj..
+"""
+[parts.wing]
+swap = { U = "i" }
+grid = """
+VVVVVVVV
+VVVVVVVV
+VVVVVVV.
+VVVVVVV.
+UUVVVV..
+UUUVVV..
+UUUUU...
+.UUUU...
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["beak", 21, 4], ["torso", 1, 1], ["wing", 7, 7]],
+]

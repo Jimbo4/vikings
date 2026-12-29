@@ -1,81 +1,79 @@
 # Match on a tall phone, 19.5:9. Reference for the interface (U-11).
-extends = ["_match", "_hud", "_home", "_towers"]
-size = [216, 468]
-origin = [0, 36]
+extends = ["_match", "_fight", "_hud", "_home", "_towers"]
+size = [270, 585]
+origin = [3, 42]
 [anchors]
-hud = [0, 26]
-panel = [0, 366]
+hud = [0, 30]
+panel = [0, 456]
 [[object]]
 sprite = "viking_02"
 animation = "idle"
 frame = 0
-at = [33, 341]
+at = [42, 423]
 [[object]]
 sprite = "viking_08"
 animation = "idle"
 frame = 1
-at = [74, 341]
+at = [91, 423]
 [[object]]
 sprite = "viking_01"
 animation = "idle"
 frame = 2
-at = [115, 341]
+at = [140, 423]
 [[object]]
 sprite = "viking_10"
 animation = "idle"
 frame = 3
-at = [156, 341]
+at = [189, 423]
 [[object]]
 sprite = "viking_04"
 animation = "idle"
 frame = 0
-at = [197, 341]
+at = [238, 423]
 [[object]]
 sprite = "viking_07"
 animation = "idle"
 frame = 1
-at = [14, 357]
+at = [18, 443]
 [[object]]
 sprite = "viking_03"
 animation = "idle"
 frame = 2
-at = [56, 357]
+at = [67, 443]
 [[object]]
 sprite = "viking_05"
 animation = "idle"
 frame = 3
-at = [98, 357]
+at = [116, 443]
 [[object]]
 sprite = "viking_09"
 animation = "idle"
 frame = 0
-at = [140, 357]
+at = [165, 443]
 [[object]]
 sprite = "viking_06"
 animation = "idle"
 frame = 1
-at = [182, 357]
+at = [214, 443]
 [[object]]
 sprite = "pine"
-at = [6, 330]
+at = [8, 414]
 [[object]]
 sprite = "pine"
-at = [210, 330]
+at = [262, 414]
 [[effect]]
 shot = "arrow"
-runes = ["kenaz", "berkano"]
-angle = 0
-reach = 34
-at = [104, 116]
+runes = ["kenaz"]
+angle = -22
+at = [128, 118]
 seed = 1
 [[effect]]
 shot = "boulder"
-runes = ["isa"]
-angle = 12
-at = [104, 226]
+angle = 160
+at = [146, 238]
 [[ui]]
-bar = 0.7
-rect = [155, 220, 24, 4]
+bar = 0.6
+rect = [171, 116, 18, 4]
 [[ui]]
 bar = 0.4
-rect = [79, 186, 18, 4]
+rect = [102, 240, 18, 4]

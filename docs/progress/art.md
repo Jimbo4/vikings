@@ -8,12 +8,17 @@
 
 **Fatto anche:** logo A scelto dall'utente (D-025): `ui/logo` 202x102, icona dell'app `icon/app_1024.png` e `icon/app_192.png`; icone di nemici, audio e scosse.
 
-**In corso:** niente.
+**In corso:** terzo giro (D-026, `docs/m1.md`). Pochi controlli, tutti alla fine (D-027); due messaggi a GM: schermate e fine lavoro.
+- [x] scene a 270 px con mappa 11x15: `battle`, `battle_compact`, `drag_tower`, `drag_raft`; pezzi nuovi in `ui`: `cell_ok`, `cell_no`, `undo`, `lock`, `locked_<torre>`
+- [x] immagine unica per GM (in attesa di approvazione; i pezzi nuovi di `ui` si esportano a fine giro)
+- [ ] Guardiani `smuggler`, `flagship`, `raven_chief`, `elder_drake`, con la torre a bordo; icone `ui/enemy_<id>`
+- [ ] festa dello sblocco `effects/unlock`, animazione `open` del lucchetto, suono
+- [ ] animazione `talk` dei vichinghi
 
-**Prossimo passo:** aspettare il prossimo compito da GM.
+**Prossimo passo:** il primo punto non spuntato.
 
 **Da sapere:**
-- Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa viene da `game/data/levels/fjord_01.json`.
+- Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.
 - Font: `saga` per titoli e numeri, `skald` (tratto di 1 px, minuscole e accenti) per le frasi.
 - L'aquila guarda a destra e non ha ombra: DEV la specchia e disegna l'ombra.
 - I simboli nuovi vanno in `hold` dentro `art/export.toml` finché QA non li approva. Per `discharge`: mai 4, 6 o 12 bracci, mai un anello, mai pieghe tutte nello stesso verso.

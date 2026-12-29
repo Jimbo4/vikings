@@ -64,6 +64,14 @@ class Canvas:
         c.px = [[table.get(k, k) for k in row] for row in self.px]
         return c
 
+    def trimmed(self) -> "Canvas":
+        """Without the empty rows and columns around the drawing."""
+        cells = [(x, y) for y, row in enumerate(self.px) for x, key in enumerate(row) if key != CLEAR]
+        (x0, x1), (y0, y1) = ((min(v), max(v) + 1) for v in zip(*cells))
+        c = Canvas(x1 - x0, y1 - y0)
+        c.px = [row[x0:x1] for row in self.px[y0:y1]]
+        return c
+
     def flipped(self) -> "Canvas":
         c = Canvas(self.w, self.h)
         c.px = [row[::-1] for row in self.px]
