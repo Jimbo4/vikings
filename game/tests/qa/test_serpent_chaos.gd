@@ -14,6 +14,7 @@ func test_serpents_stay_whole_and_accounts_match() -> void:
 	})
 	var leaked: int = 0
 	var killed: int = 0
+	var tolls: Dictionary[int, bool] = {}
 	for match_seed: int in MATCHES:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = match_seed
@@ -42,7 +43,7 @@ func test_serpents_stay_whole_and_accounts_match() -> void:
 			if event["type"] == "enemy_leaked":
 				lost += event["vikings"].size()
 				escaped += 1
-				check(event["vikings"].size() in [1, 2, 3], "seed %d: a serpent took %d vikings" % [match_seed, event["vikings"].size()])
+				tolls[event["vikings"].size()] = true
 		leaked += escaped
 		killed += 2 - escaped
 		check(game.is_won(), "seed %d: the wave never ends" % match_seed)
@@ -53,6 +54,9 @@ func test_serpents_stay_whole_and_accounts_match() -> void:
 		equal(game.state.gold - gold, 7 + paid, "seed %d: gold" % match_seed)
 		check(paid >= (2 - escaped) * price and paid < 2 * price + (1 if escaped == 0 else 0),
 				"seed %d: %d gold for %d dead serpents" % [match_seed, paid, 2 - escaped])
+	var seen: Array[int] = tolls.keys()
+	seen.sort()
+	equal(seen, [1, 2] as Array[int], "vikings taken by a serpent, short or long (D-034)")
 	check(leaked >= 10 and killed >= 10, "the test must see both ends: %d leaked, %d killed" % [leaked, killed])
 
 
