@@ -116,6 +116,43 @@
     "gap": 0.3,
     "voices": 1
   },
+  "kill_shaman_boat": {
+    "files": [
+      "kill_shaman_boat.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_fire_ship": {
+    "files": [
+      "kill_fire_ship.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "heal": {
+    "files": [
+      "heal_1.wav",
+      "heal_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "ice_crack": {
+    "files": [
+      "ice_crack_1.wav",
+      "ice_crack_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "ice_form": {
+    "files": [
+      "ice_form.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
   "ui_tap": {
     "files": [
       "ui_tap_1.wav",

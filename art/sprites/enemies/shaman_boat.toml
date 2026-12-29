@@ -1,0 +1,179 @@
+# Heals the boats around with a pot of green soup. `side` faces right.
+extends = "../_people"
+size = [46, 50]
+pivot = [23, 40]
+size_class = "large"
+body = ["hull_side", "hull_front", "robe", "hood", "hood_back", "antlers", "pot"]
+[lint]
+outline = "wakes and glints have no ink edge"
+[parts.hull_side]
+grid = """
+oooo..............................oooo
+ooo................................ooo
+oooooooooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooooooooo
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+"""
+[parts.hull_front]
+grid = """
+oooo......................oooo
+ooo........................ooo
+oooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooo
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnnnnnnnn....
+"""
+[parts.stem]
+grid = """
+oo
+oo
+oo
+oo
+oo
+nn
+nn
+nn
+nn
+nn
+"""
+[parts.wake]
+outline = ""
+grid = """
+ff......................................ff
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+....ffffffffffff........ffffffffffffff....
+"""
+[parts.wake_front]
+outline = ""
+grid = """
+ff................................ff
+fffff..........................fffff
+...fffffff................fffffff...
+......fffffffff......fffffffff......
+.........ffffffffffffffffff.........
+............ffffffffffff............
+"""
+[parts.head]
+grid = """
+11111111
+11111111
+11111111
+11F11F11
+11F11F11
+11111111
+11111111
+"""
+[parts.robe]
+like = "body"
+swap = { M = "V", L = "U" }
+[parts.hood]
+grid = """
+.VVVVVVVV.
+VVVVVVVVVV
+VVVVVVVVVV
+VV......VV
+VV......VV
+VV......VV
+VV......VV
+VV......VV
+VV......VV
+"""
+[parts.hood_back]
+grid = """
+.VVVVVVVV.
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+"""
+[parts.antlers]
+mirror = "even"
+grid = """
+qq..qq...
+qq..qq...
+qqqqqq...
+.qqqqq...
+....qq...
+....qqqqq
+....qqqqq
+"""
+[parts.pot]
+grid = """
+.FFFFFFFFFFFF.
+.FFFFFFFFFFFF.
+11111111111111
+11111111111111
+.221111111111.
+.221111111111.
+.221111111111.
+..1111111111..
+...11111111...
+"""
+[parts.ladle]
+grid = """
+pp
+pp
+pp
+pp
+pp
+pp
+pp
+pp
+pp
+pp
+pp
+"""
+[parts.bubble]
+grid = """
+FFF
+FFF
+FFF
+"""
+[parts.puff]
+outline = ""
+grid = """
+FF
+FF
+"""
+[animations.side]
+fps = 4
+base = [["wake", 2, 38]]
+frames = [
+  [["antlers", 5, 6], ["robe", 10, 24], ["head", 10, 17], ["hood", 9, 15], ["ladle", 23, 11], ["puff", 24, 17], ["bubble", 28, 18], ["pot", 20, 21], ["hull_side", 4, 29]],
+  [["antlers", 5, 6], ["robe", 10, 24], ["head", 10, 17], ["hood", 9, 15], ["ladle", 25, 11], ["bubble", 23, 18], ["puff", 30, 15], ["pot", 20, 21], ["hull_side", 4, 29]],
+  [["antlers", 5, 5], ["robe", 10, 23], ["head", 10, 16], ["hood", 9, 14], ["ladle", 27, 10], ["bubble", 27, 16], ["puff", 23, 13], ["pot", 20, 20], ["hull_side", 4, 28]],
+  [["antlers", 5, 5], ["robe", 10, 23], ["head", 10, 16], ["hood", 9, 14], ["ladle", 25, 10], ["puff", 27, 12], ["bubble", 24, 17], ["pot", 20, 20], ["hull_side", 4, 28]],
+]
+[animations.down]
+fps = 4
+base = [["wake_front", 5, 36]]
+frames = [
+  [["antlers", 14, 4], ["robe", 19, 20], ["head", 19, 13], ["hood", 18, 11], ["ladle", 30, 13], ["bubble", 13, 19], ["pot", 16, 23], ["hull_front", 8, 29], ["stem", 22, 29]],
+  [["antlers", 14, 4], ["robe", 19, 20], ["head", 19, 13], ["hood", 18, 11], ["ladle", 31, 13], ["puff", 12, 16], ["pot", 16, 23], ["hull_front", 8, 29], ["stem", 22, 29]],
+  [["antlers", 14, 3], ["robe", 19, 19], ["head", 19, 12], ["hood", 18, 10], ["ladle", 32, 12], ["puff", 14, 11], ["bubble", 14, 19], ["pot", 16, 22], ["hull_front", 8, 28], ["stem", 22, 28]],
+  [["antlers", 14, 3], ["robe", 19, 19], ["head", 19, 12], ["hood", 18, 10], ["ladle", 31, 12], ["puff", 12, 8], ["pot", 16, 22], ["hull_front", 8, 28], ["stem", 22, 28]],
+]
+[animations.up]
+fps = 4
+base = [["wake_front", 5, 36]]
+frames = [
+  [["puff", 28, 16], ["bubble", 32, 17], ["ladle", 27, 12], ["pot", 22, 19], ["robe", 12, 24], ["antlers", 7, 8], ["hood_back", 11, 15], ["hull_front", 8, 29]],
+  [["bubble", 27, 17], ["puff", 34, 14], ["ladle", 28, 12], ["pot", 22, 19], ["robe", 12, 24], ["antlers", 7, 8], ["hood_back", 11, 15], ["hull_front", 8, 29]],
+  [["bubble", 31, 15], ["puff", 27, 12], ["ladle", 29, 11], ["pot", 22, 18], ["robe", 12, 23], ["antlers", 7, 7], ["hood_back", 11, 14], ["hull_front", 8, 28]],
+  [["puff", 31, 11], ["bubble", 28, 16], ["ladle", 28, 11], ["pot", 22, 18], ["robe", 12, 23], ["antlers", 7, 7], ["hood_back", 11, 14], ["hull_front", 8, 28]],
+]

@@ -121,6 +121,17 @@ class TerrainTest(unittest.TestCase):
                     self.assertLessEqual(abs(a - b), 2, (left, right))
 
 
+class FloeTest(unittest.TestCase):
+    def test_every_shape_goes_through_every_state(self):
+        frames, animations = terrain.floe()
+        for n in (1, 2, 3):
+            whole, trace = (frames[animations[f"{state}_{n}"]["from"]] for state in ("whole", "trace"))
+            form = animations[f"form_{n}"]
+            self.assertEqual(frames[form["from"] + form["count"] - 1].px, whole.px)
+            self.assertFalse(any("K" in row for row in trace.px), "what is under water is not solid")
+        self.assertEqual({(c.w, c.h) for c in frames}, {(24, 24)})
+
+
 class PaletteTest(unittest.TestCase):
     def test_only_the_shadow_is_translucent(self):
         self.assertEqual([k for k, (_, c) in palette.load().items() if c[3] != 255], [palette.SHADOW])

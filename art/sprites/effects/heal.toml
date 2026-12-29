@@ -1,0 +1,34 @@
+# Healed by the shaman: green crosses rise from the boat. Plays once over the enemy.
+size = [26, 32]
+pivot = [13, 24]
+[parts.plus]
+grid = """
+..FF..
+..FF..
+FFFFFF
+FFFFFF
+..FF..
+..FF..
+"""
+[parts.dot]
+grid = """
+FF
+FF
+"""
+[parts.none]
+outline = ""
+grid = """
+.
+"""
+[animations.play]
+fps = 10
+loop = false
+frames = [
+  [["plus", 3, 20]],
+  [["plus", 3, 16], ["plus", 17, 16]],
+  [["plus", 3, 12], ["plus", 17, 12], ["plus", 10, 24]],
+  [["plus", 3, 8], ["plus", 17, 8], ["plus", 10, 20]],
+  [["dot", 5, 6], ["plus", 17, 4], ["plus", 10, 16]],
+  [["dot", 19, 2], ["plus", 10, 12]],
+  [["dot", 12, 10]],
+]

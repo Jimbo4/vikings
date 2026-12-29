@@ -165,3 +165,53 @@ def raft():
                         out.set(x, y, "q")
         frames.append(out)
     return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}
+
+
+# Corner cuts (top left, top right, bottom left, bottom right) and the middles of the pieces it breaks into.
+FLOES = [((7, 2, 3, 5), [(6, 6), (17, 8), (7, 17), (17, 18)]),
+         ((2, 5, 6, 2), [(8, 5), (18, 11), (5, 14), (14, 19)]),
+         ((3, 7, 2, 4), [(5, 9), (15, 5), (18, 16), (8, 19)])]
+SLAB = TILE - 2
+
+
+def _slab(cuts, seeds, gap: float = 0, part: bool = False) -> Canvas:
+    """One slab, broken where two pieces are nearer than `gap`; `part` opens only the first crack."""
+    def inside(x, y, gap):
+        u, v = (x, SLAB - 1 - x), (y, SLAB - 1 - y)
+        if min(u + v) < 0 or any(u[i % 2] + v[i // 2] < cut for i, cut in enumerate(cuts)):
+            return False
+        (a, i), (b, j) = sorted((math.dist((x, y), s), i) for i, s in enumerate(seeds))[:2]
+        return part and i + j > 2 or (b * b - a * a) / (2 * math.dist(seeds[i], seeds[j])) >= gap
+
+    c, whole = Canvas(SLAB, SLAB), gap < 2  # a cracked slab still holds: water shows in the cracks
+    for y in range(SLAB):
+        for x in range(SLAB):
+            if inside(x, y, gap):
+                c.set(x, y, "f" if inside(x, y + (5 if whole else 3), 0 if whole else gap) else "e")
+            elif whole and inside(x, y, 0):
+                c.set(x, y, "c")
+    return c
+
+
+def floe():
+    """A slab of ice, one per cell, in three shapes. The ink outline says it is solid, unlike a frozen zone.
+
+    For each shape: `whole`, `crack` (one frame per warning), `melt`, `trace` (where it will be back), `form`.
+    """
+    def under(c: Canvas) -> Canvas:
+        out = Canvas(TILE, TILE)
+        out.blit(c.swapped({"f": "d", "e": "d"}), 1, 1)
+        return out
+
+    frames, animations = [], {}
+    for n, shape in enumerate(FLOES, 1):
+        whole, first, cracked, *apart = (_slab(*shape, *how).cleaned() for how in
+                                                ((), (1, True), (1,), (2,), (3,), (4,)))
+        whole, first, cracked, *apart = (c.outlined() for c in (whole, first, cracked, *apart))
+        trace = [under(_slab(*shape, gap).cleaned()) for gap in (2, 3)]
+        for name, group, fps, loop in (("whole", [whole], 0, False), ("crack", [first, cracked], 0, False),
+                                       ("melt", [*apart, trace[0]], 8, False), ("trace", trace, 2, True),
+                                       ("form", [*apart[::-1], cracked, whole], 8, False)):
+            animations[f"{name}_{n}"] = {"from": len(frames), "count": len(group), "fps": fps, "loop": loop}
+            frames += group
+    return frames, animations

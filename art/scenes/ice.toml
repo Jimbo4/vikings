@@ -1,0 +1,138 @@
+# Pieces of the second level: slabs in every state, the shaman's boat and the fire ship.
+fjord = [
+  "XXXX.E.XXXX",
+  "XX.......XX",
+  "X.........X",
+  "X..R......X",
+  "X.........X",
+  "X.......R.X",
+  "X.........X",
+  "X..R......X",
+  "XX.....R.XX",
+  "X.........X",
+  "X.........X",
+  "X.........X",
+]
+size = [270, 330]
+origin = [3, 10]
+[[ground]]
+sprite = "floe"
+animation = "whole_2"
+frame = 0
+cell = [4, 3]
+[[ground]]
+sprite = "floe"
+animation = "whole_3"
+frame = 0
+cell = [5, 3]
+[[ground]]
+sprite = "floe"
+animation = "whole_1"
+frame = 0
+cell = [6, 3]
+[[ground]]
+sprite = "floe"
+animation = "crack_3"
+frame = 0
+cell = [6, 4]
+[[ground]]
+sprite = "floe"
+animation = "whole_3"
+frame = 0
+cell = [1, 5]
+[[ground]]
+sprite = "floe"
+animation = "whole_1"
+frame = 0
+cell = [2, 5]
+[[ground]]
+sprite = "floe"
+animation = "crack_2"
+frame = 0
+cell = [3, 5]
+[[ground]]
+sprite = "floe"
+animation = "crack_1"
+frame = 1
+cell = [3, 6]
+[[ground]]
+sprite = "floe"
+animation = "melt_2"
+frame = 0
+cell = [5, 7]
+[[ground]]
+sprite = "floe"
+animation = "melt_3"
+frame = 2
+cell = [6, 7]
+[[ground]]
+sprite = "floe"
+animation = "trace_1"
+frame = 0
+cell = [7, 7]
+[[ground]]
+sprite = "floe"
+animation = "form_2"
+frame = 2
+cell = [8, 7]
+[[ground]]
+sprite = "floe"
+animation = "whole_2"
+frame = 0
+cell = [1, 9]
+[[ground]]
+sprite = "floe"
+animation = "whole_3"
+frame = 0
+cell = [2, 9]
+[[ground]]
+sprite = "floe"
+animation = "whole_1"
+frame = 0
+cell = [3, 9]
+[[ground]]
+sprite = "floe"
+animation = "whole_2"
+frame = 0
+cell = [4, 9]
+[[object]]
+sprite = "shaman_boat"
+animation = "side"
+cell = [3, 4]
+[[object]]
+sprite = "fire_ship"
+animation = "side"
+cell = [7, 2]
+flip = true
+[[object]]
+sprite = "shaman_boat"
+animation = "down"
+cell = [8, 4]
+[[object]]
+sprite = "fire_ship"
+animation = "down"
+cell = [5, 6]
+[[object]]
+sprite = "skiff"
+animation = "down"
+cell = [8, 9]
+[[object]]
+sprite = "shield_ship"
+animation = "down"
+cell = [6, 9]
+[[object]]
+sprite = "fire_ship"
+animation = "up"
+cell = [7, 11]
+[[object]]
+sprite = "shaman_boat"
+animation = "up"
+cell = [4, 11]
+[[object]]
+sprite = "lookout"
+animation = "idle_1"
+cell = [3, 7]
+[[object]]
+sprite = "viking_03"
+animation = "idle"
+cell = [1, 3]

@@ -10,12 +10,12 @@
 
 **Fatto anche:** terzo giro (D-026): schermate a 270 px approvate da GM, con i tre ritocchi (scuro sull'oro, croce solo dove serve, montagne varie); quattro Guardiani; `ui/lock` con `open`, `effects/unlock`, suono `tower_unlocked`; animazione `talk` dei vichinghi.
 
-**In corso:** M2, gruppo A, compiti ART di `docs/m2.md`.
+**In corso:** niente. Finiti i compiti ART del gruppo A di `docs/m2.md`:
 1. [x] Schermate finte `levels`, `levels_compact`, `end_win`, `end_loss`, approvate da GM, corrette (premi su due righe, nucleo chiaro sull'oro).
 2. [x] Esportati `stops/*`, `ui/ruby`, `ruby_large`, `level_*`, `won`, `feat`, `back`, `retry`, suono `ruby`; DEV avvisato.
-3. [ ] caselle di ghiaccio (intera, incrinata, che si riforma), barca dello sciamano, nave incendiaria, con icone `ui/enemy_*` e suoni.
+3. [x] `tiles/floe` (lastre), `enemies/shaman_boat`, `enemies/fire_ship`, `effects/heal`, `ui/enemy_shaman_boat`, `ui/enemy_fire_ship`; suoni `kill_shaman_boat`, `kill_fire_ship`, `heal`, `ice_crack`, `ice_form`. Scena: `ice`.
 
-**Prossimo passo:** da `art/`, `uv run pix scene levels`; poi il punto 3.
+**Prossimo passo:** aspettare il prossimo compito da GM.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.

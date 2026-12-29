@@ -1,0 +1,215 @@
+# Burns the rafts it reaches: barrels in flames and a rower with a bucket for a helmet. `side` faces right.
+extends = "../_people"
+size = [46, 50]
+pivot = [23, 40]
+size_class = "large"
+body = ["hull_side", "hull_front", "barrel", "bucket", "head", "fire_0", "fire_1", "fire_2", "fire_3"]
+[lint]
+outline = "wakes and glints have no ink edge"
+[parts.hull_side]
+grid = """
+1111..............................1111
+111................................111
+11111111111111111111111111111111111111
+11111111111111111111111111111111111111
+11111111111111111111111111111111111111
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.
+..kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk...
+....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk....
+"""
+[parts.hull_front]
+grid = """
+1111......................1111
+111........................111
+111111111111111111111111111111
+111111111111111111111111111111
+111111111111111111111111111111
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkk.
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkk.
+..kkkkkkkkkkkkkkkkkkkkkkkkkk..
+...kkkkkkkkkkkkkkkkkkkkkkkk...
+....kkkkkkkkkkkkkkkkkkkkkk....
+"""
+[parts.stem]
+grid = """
+11
+11
+11
+11
+11
+kk
+kk
+kk
+kk
+kk
+"""
+[parts.wake]
+outline = ""
+grid = """
+ff......................................ff
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+....ffffffffffff........ffffffffffffff....
+"""
+[parts.wake_front]
+outline = ""
+grid = """
+ff................................ff
+fffff..........................fffff
+...fffffff................fffffff...
+......fffffffff......fffffffff......
+.........ffffffffffffffffff.........
+............ffffffffffff............
+"""
+[parts.head]
+grid = """
+11111111
+11111111
+11111111
+11F11F11
+11F11F11
+11111111
+11111111
+"""
+[parts.coat]
+like = "body"
+swap = { M = "2", L = "1" }
+[parts.bucket]
+grid = """
+..333333..
+..333333..
+.33333322.
+.33333322.
+3333333322
+3333333322
+"""
+[parts.barrel]
+grid = """
+.pppppp.
+pppppppp
+nnnnnnnn
+nnnnnnnn
+pppppppp
+pppppppp
+nnnnnnnn
+nnnnnnnn
+.nnnnnn.
+"""
+[parts.fire_0]
+outline = "r"
+grid = """
+..........................
+.............ii...........
+.............ii...........
+............iiii..........
+............iiii..........
+...........iiiii..........
+...........iiiiii.........
+..........iiiiiii....ii...
+....ii....iiiiiii...iii...
+....iii...iiiiiii...iii...
+...iiii..iiiyyiiii.iiiii..
+...iiiii.iiiyyiiiiiiiiii..
+...iiiiiiiiyyyyiiiiiiiii..
+..iiiiiiiiiyyyyiiiiiiiii..
+..iiiiiiiiyyyyyyiiiiiiii..
+..iiiiiiiiyyyyyyiiiiiiii..
+..iiiiiiiiyyyyyyiiiiiiii..
+...iiiiiiiyyyyyyiiiiiii...
+"""
+[parts.fire_1]
+outline = "r"
+grid = """
+..........................
+..........................
+..........................
+...........ii.............
+...........iii............
+......ii..iiii............
+......ii..iiiii...........
+.....iii..iiiii...........
+.....iiiiiiiiiii..........
+....iiiiiiiiiiii...ii.....
+....iiiiiiiiiiii..iiii....
+...iiiiiiiiyyiiii.iiii....
+...iiiiiiiiyyiiiiiiiiii...
+...iiiiiiiyyyyiiiiiiiii...
+..iiiiiiiiyyyyiiiiiiiiii..
+..iiiiiiiyyyyyyiiiiiiiii..
+..iiiiiiiyyyyyyiiiiiiiii..
+...iiiiiiyyyyyyiiiiiiii...
+"""
+[parts.fire_2]
+outline = "r"
+grid = """
+..........ii..............
+..........ii..............
+..........iii.............
+.........iiii.............
+.........iiiii............
+.........iiiii......ii....
+.........iiiiii.....ii....
+.....ii.iiiiiii....iii....
+.....ii.iiiiiiii...iiii...
+....iiiiiiiiyyii..iiiii...
+....iiiiiiiiyyiii.iiiii...
+...iiiiiiiiyyyyiiiiiiiii..
+...iiiiiiiiyyyyiiiiiiiii..
+..iiiiiiiiiyyyyiiiiiiiii..
+..iiiiiiiiyyyyyyiiiiiiii..
+..iiiiiiiiyyyyyyiiiiiiii..
+..iiiiiiiiyyyyyyiiiiiiii..
+...iiiiiiiyyyyyyiiiiiii...
+"""
+[parts.fire_3]
+outline = "r"
+grid = """
+..........................
+..........................
+..............ii..........
+.............iii..........
+.............iii..........
+............iiiii.........
+............iiiii.........
+...........iiiiii.ii......
+...........iiiiii.iii.....
+......ii..iiiiiiiiiii.....
+.....iii..iiiiiiiiiiii....
+....iiiiiiiiiyyiiiiiii....
+....iiiiiiiiiyyiiiiiiii...
+...iiiiiiiiiyyyyiiiiiii...
+...iiiiiiiiiyyyyiiiiiiii..
+..iiiiiiiiiyyyyyyiiiiiii..
+..iiiiiiiiiyyyyyyiiiiiii..
+...iiiiiiiiyyyyyyiiiiii...
+"""
+[animations.side]
+fps = 6
+base = [["wake", 2, 38]]
+frames = [
+  [["fire_0", 3, 4], ["coat", 31, 24], ["head", 31, 17], ["bucket", 30, 12], ["barrel", 6, 21], ["barrel", 20, 21], ["barrel", 13, 14], ["barrel", 13, 23], ["hull_side", 4, 29]],
+  [["fire_1", 3, 4], ["coat", 31, 24], ["head", 31, 17], ["bucket", 30, 12], ["barrel", 6, 21], ["barrel", 20, 21], ["barrel", 13, 14], ["barrel", 13, 23], ["hull_side", 4, 29]],
+  [["fire_2", 3, 3], ["coat", 31, 23], ["head", 31, 16], ["bucket", 30, 11], ["barrel", 6, 20], ["barrel", 20, 20], ["barrel", 13, 13], ["barrel", 13, 22], ["hull_side", 4, 28]],
+  [["fire_3", 3, 3], ["coat", 31, 23], ["head", 31, 16], ["bucket", 30, 11], ["barrel", 6, 20], ["barrel", 20, 20], ["barrel", 13, 13], ["barrel", 13, 22], ["hull_side", 4, 28]],
+]
+[animations.down]
+fps = 6
+base = [["wake_front", 5, 36]]
+frames = [
+  [["fire_0", 10, 2], ["coat", 19, 22], ["head", 19, 15], ["bucket", 18, 10], ["barrel", 9, 23], ["barrel", 29, 23], ["hull_front", 8, 29], ["stem", 22, 29]],
+  [["fire_1", 10, 2], ["coat", 19, 22], ["head", 19, 15], ["bucket", 18, 10], ["barrel", 9, 23], ["barrel", 29, 23], ["hull_front", 8, 29], ["stem", 22, 29]],
+  [["fire_2", 10, 1], ["coat", 19, 21], ["head", 19, 14], ["bucket", 18, 9], ["barrel", 9, 22], ["barrel", 29, 22], ["hull_front", 8, 28], ["stem", 22, 28]],
+  [["fire_3", 10, 1], ["coat", 19, 21], ["head", 19, 14], ["bucket", 18, 9], ["barrel", 9, 22], ["barrel", 29, 22], ["hull_front", 8, 28], ["stem", 22, 28]],
+]
+[animations.up]
+fps = 6
+base = [["wake_front", 5, 36]]
+frames = [
+  [["coat", 19, 22], ["head", 19, 15], ["bucket", 18, 10], ["fire_0", 10, 8], ["barrel", 12, 22], ["barrel", 26, 22], ["barrel", 19, 16], ["barrel", 19, 25], ["hull_front", 8, 29]],
+  [["coat", 19, 22], ["head", 19, 15], ["bucket", 18, 10], ["fire_1", 10, 8], ["barrel", 12, 22], ["barrel", 26, 22], ["barrel", 19, 16], ["barrel", 19, 25], ["hull_front", 8, 29]],
+  [["coat", 19, 21], ["head", 19, 14], ["bucket", 18, 9], ["fire_2", 10, 7], ["barrel", 12, 21], ["barrel", 26, 21], ["barrel", 19, 15], ["barrel", 19, 24], ["hull_front", 8, 28]],
+  [["coat", 19, 21], ["head", 19, 14], ["bucket", 18, 9], ["fire_3", 10, 7], ["barrel", 12, 21], ["barrel", 26, 21], ["barrel", 19, 15], ["barrel", 19, 24], ["hull_front", 8, 28]],
+]

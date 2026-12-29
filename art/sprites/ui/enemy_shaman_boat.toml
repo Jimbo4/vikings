@@ -1,0 +1,40 @@
+# In the strip of the next wave: the antlers and the green eyes of the shaman.
+size = [20, 17]
+pivot = [10, 8]
+[parts.antlers]
+mirror = "even"
+grid = """
+qq..qq...
+qq..qq...
+qqqqqq...
+.qqqqq...
+....qqqqq
+....qqqqq
+"""
+[parts.hood]
+grid = """
+.VVVVVVVV.
+VVVVVVVVVV
+VVVVVVVVVV
+VV......VV
+VV......VV
+VV......VV
+VV......VV
+VV......VV
+VV......VV
+"""
+[parts.head]
+grid = """
+11111111
+11111111
+11111111
+11F11F11
+11F11F11
+11111111
+11111111
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["antlers", 1, 1], ["head", 6, 8], ["hood", 5, 6]],
+]
