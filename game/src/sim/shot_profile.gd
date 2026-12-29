@@ -21,6 +21,13 @@ var bolt: bool
 ## Share of the speed that the stare takes away, and for how long.
 var slow: float
 var slow_ticks: int
+## Nobody avoids its shots; each shot looks for a different enemy.
+var seeks: bool
+var spreads: bool
+## How far a shot looks for another enemy when its target dies, 0 when it does not.
+var seek_range: float
+## Share of the enemy armor that counts.
+var armor_share: float = 1.0
 ## Layer to attack first, 0 for none.
 var prefers: int
 var speed: float
@@ -85,6 +92,8 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 		profile.area = profile.attack_range
 	profile.push = stats["push"]
 	profile.heavy = attack["heavy"]
+	profile.seeks = attack["seeks"]
+	profile.spreads = attack["spreads"]
 	profile.slow = stats["slow"]
 	profile.slow_ticks = SimState.ticks(attack["slow_duration"])
 	if stats["jumps"] > 0:
@@ -128,9 +137,19 @@ func for_zone(dps: float, element_ticks: int) -> ShotProfile:
 	return copy
 
 
+## Strength first: the other runes work on the stronger shot, whatever their order.
+func _add_might(content: Content) -> void:
+	for rune: String in runes:
+		if content.runes[rune]["effect"] == "might":
+			var level: Dictionary = content.runes[rune]["levels"][runes[rune] - 1]
+			damage *= level["damage_factor"]
+			armor_share *= level["armor_factor"]
+
+
 func _add_runes(content: Content, rune_list: Array[String]) -> void:
 	for rune: String in rune_list:
 		runes[rune] = mini(runes.get(rune, 0) + 1, content.runes[rune]["levels"].size())
+	_add_might(content)
 	for rune: String in runes:
 		var data: Dictionary = content.runes[rune]
 		var level: Dictionary = data["levels"][runes[rune] - 1]
@@ -156,7 +175,15 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 			"surge":
 				push += level["push"]
 				soaks = true
+			"seek":
+				seeks = true
+				seek_range = level["range"]
+				attack_range *= 1.0 + level["reach"]
+				if wave:
+					area = attack_range
 	bindrunes = bindrunes_of(content, rune_list)
 	for id: String in bindrunes:
 		var data: Dictionary = content.bindrunes[id]
 		specials[data["effect"]] = data
+		if data["effect"] == "many_targets":
+			volley_factor *= data["damage_factor"]

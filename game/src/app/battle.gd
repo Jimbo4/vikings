@@ -259,6 +259,8 @@ func _show_event(event: Dictionary) -> void:
 		"tower_unlocked":
 			_panels.home.celebrate(event["tower_type"])
 			notify(tr("ui.tower_unlocked").format({"tower": tr("tower.%s.name" % event["tower_type"])}))
+		"rune_found":
+			_panels.flight.launch(event["rune"], layout.to_canvas(event["pos"]), real_clock)
 		"rune_offered":
 			# It may have waited for a jump that ended the match.
 			if is_playable() and not _panels.runes.visible:

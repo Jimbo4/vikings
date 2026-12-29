@@ -4,7 +4,7 @@ extends RefCounted
 
 const DATA_DIR := "res://data"
 const FILES: Array[String] = [
-	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "rafts", "vikings", "voyage", "yggdrasil",
+	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "elites", "rafts", "vikings", "voyage", "yggdrasil",
 ]
 
 var rules: Dictionary
@@ -15,6 +15,8 @@ var zones: Dictionary
 var reactions: Dictionary
 var runes: Dictionary
 var bindrunes: Dictionary
+## Rune -> what the enemy that carries it does.
+var elites: Dictionary
 var rafts: Dictionary
 var vikings: Array
 var levels: Dictionary

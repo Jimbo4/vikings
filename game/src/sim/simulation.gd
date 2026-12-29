@@ -72,9 +72,11 @@ func step(count: int = 1) -> void:
 		SimZones.step(state)
 		SimEffects.step(state)
 		SimAbilities.step(state)
+		SimElites.step(state)
 		SimMovement.step(state)
 		SimCombat.step(state)
 		state.enemies = state.enemies.filter(func(enemy: Enemy) -> bool: return enemy.alive)
+		SimElites.hatch(state)
 		if not state.is_over():
 			SimWaves.check_progress(state)
 
@@ -256,6 +258,9 @@ func state_hash() -> int:
 			parts.append([enemy.id, enemy.heal_ticks])
 		if enemy.push_count > 0:
 			parts.append([enemy.id, enemy.push_left, enemy.push_rest, enemy.push_count])
+	for enemy: Enemy in s.enemies:
+		if enemy.elite != "":
+			parts.append([enemy.id, enemy.elite, enemy.crust, enemy.elite_ticks])
 	for tower: Tower in s.towers:
 		if tower.disabled_ticks > 0:
 			parts.append([tower.id, tower.disabled_ticks])

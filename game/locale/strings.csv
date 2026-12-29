@@ -31,6 +31,26 @@ rune.berkano.name,Berkano,Berkano
 rune.berkano.desc,"Three shots in a fan, each one weaker.","Tre colpi a ventaglio, ciascuno più debole."
 rune.laguz.name,Laguz,Laguz
 rune.laguz.desc,The shot wets and pushes back.,Il colpo bagna e spinge indietro.
+rune.raidho.name,Raidho,Raidho
+rune.raidho.desc,"The shot chases its target from farther and, if it dies, finds another.","Il colpo insegue il bersaglio, anche più lontano, e se muore ne cerca un altro."
+rune.uruz.name,Uruz,Uruz
+rune.uruz.desc,The shot hurts much more and minds armor less.,Il colpo fa molto più danno e sente meno le armature.
+elite.kenaz.name,Ardent,Ardente
+elite.kenaz.desc,"Fire does nothing to it. Below half of its health it runs.","Immune al fuoco. Sotto metà vita divampa e accelera."
+elite.isa.name,Glacial,Glaciale
+elite.isa.desc,A crust of ice absorbs the first hits. Fire melts it sooner.,Una crosta di ghiaccio assorbe i primi colpi. Il fuoco la scioglie prima.
+elite.thurisaz.name,Thundering,Tonante
+elite.thurisaz.desc,Every few seconds a bolt puts the closest tower out.,Ogni pochi secondi una scarica spegne la torre più vicina.
+elite.hagalaz.name,Brittle,Fragile
+elite.hagalaz.desc,When it dies it breaks into two small enemies.,Quando muore si spezza in due nemici piccoli.
+elite.berkano.name,Threefold,Trigemino
+elite.berkano.desc,Three weaker copies. The last one leaves the rune.,Tre copie più deboli. La runa cade dall'ultima.
+elite.laguz.name,Sunken,Sommerso
+elite.laguz.desc,It dives and comes back up all the time.,Si immerge e riemerge di continuo.
+elite.raidho.name,Elusive,Sfuggente
+elite.raidho.desc,"It swerves: shots that do not chase it often miss.","Scarta di lato: i colpi che non inseguono spesso lo mancano."
+elite.uruz.name,Mighty,Possente
+elite.uruz.desc,"Much more health and armor, but slow.","Molta più vita e armatura, ma lento."
 bindrune.unknown.name,???,???
 bindrune.muspell_fan.name,Muspell's Fan,Ventaglio di Muspell
 bindrune.muspell_fan.desc,Three burning shots. Flames that fall close together join into a large patch.,Tre colpi infuocati. Le fiamme che cadono vicine si uniscono in una chiazza grande.
@@ -44,6 +64,12 @@ bindrune.aurora.name,Aurora,Aurora
 bindrune.aurora.desc,Lightning that chills. It jumps farther between frozen enemies.,Un fulmine che raffredda. Tra nemici congelati salta più lontano.
 bindrune.thor_tide.name,Tide of Thor,Marea di Thor
 bindrune.thor_tide.desc,Lightning that wets and pushes back. It runs farther on the water.,Un fulmine che bagna e spinge. Sull'acqua corre più lontano.
+bindrune.wild_hunt.name,Wild Hunt,Caccia selvaggia
+bindrune.wild_hunt.desc,"A strong shot that chases. If it kills, the damage left goes to the next one.","Un colpo potente che insegue. Se uccide, il danno in eccesso passa al bersaglio successivo."
+bindrune.flock.name,Flock,Stormo
+bindrune.flock.desc,"Three shots that chase, each one a different enemy.","Tre colpi che inseguono, ognuno un nemico diverso."
+bindrune.long_wave.name,Long Wave,Onda lunga
+bindrune.long_wave.desc,A strong shot that wets and pushes back also who comes right behind.,Un colpo potente che bagna e spinge. Travolge anche chi sta subito dietro.
 enemy.skiff.name,Skiff,Barchino
 enemy.skiff.desc,Fast and fragile. Never alone.,Veloce e fragile. Mai da solo.
 enemy.shield_ship.name,Shield Ship,Nave scudata

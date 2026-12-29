@@ -9,6 +9,7 @@ static func run(content: Content, errors: PackedStringArray) -> void:
 	_check_zones(content, errors)
 	_check_reactions(content, errors)
 	_check_bindrunes(content, errors)
+	_check_elites(content, errors)
 	_check_rafts(content, errors)
 	_check_vikings(content, errors)
 	_check_nodes(content, errors)
@@ -84,6 +85,17 @@ static func _check_bindrunes(content: Content, errors: PackedStringArray) -> voi
 				_reference(content.zones, bindrune[field], "%s.%s" % [path, field], "zone", errors)
 
 
+static func _check_elites(content: Content, errors: PackedStringArray) -> void:
+	for id: String in content.runes:
+		if not content.elites.has(id):
+			errors.append("elites: nobody carries \"%s\"" % id)
+	for id: String in content.elites:
+		_reference(content.runes, id, "elites", "rune", errors)
+		for layer: String in content.elites[id]["splits"]:
+			if layer != "count":
+				_reference(content.enemies, content.elites[id]["splits"][layer], "elites.%s.splits" % id, "enemy", errors)
+
+
 static func _check_rafts(content: Content, errors: PackedStringArray) -> void:
 	for id: String in content.rafts:
 		var cells: Array = content.rafts[id]["cells"]
@@ -130,6 +142,8 @@ static func _check_waves(content: Content, level: Dictionary, path: String, erro
 		if wave >= level["waves"].size():
 			errors.append("%s.ice_turns_after_waves: nothing comes after wave %d" % [path, wave])
 	for i: int in level["waves"].size():
+		if level["waves"][i]["elite"] != "":
+			_reference(content.enemies, level["waves"][i]["elite"], "%s.waves[%d].elite" % [path, i], "enemy", errors)
 		for group: Dictionary in level["waves"][i]["groups"]:
 			_reference(content.enemies, group["enemy"], "%s.waves[%d]" % [path, i], "enemy", errors)
 	_check_unlocks(content, level, path, errors)

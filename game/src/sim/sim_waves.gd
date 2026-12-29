@@ -25,16 +25,24 @@ static func start_next(s: SimState) -> void:
 	s.last_placement = {}
 	var wave_index: int = s.waves_started
 	var total: int = 0
-	for group: Dictionary in s.level["waves"][wave_index]["groups"]:
+	var rune: String = s.planned_runes[wave_index]
+	var elite_group: int = SimElites.group_of(s.content, s.level["waves"][wave_index], rune)
+	for number: int in s.level["waves"][wave_index]["groups"].size():
+		var group: Dictionary = s.level["waves"][wave_index]["groups"][number]
+		var spawns: Array[Dictionary] = []
 		for i: int in group["count"]:
-			s.spawn_queue.append({
+			spawns.append({
 				"tick": s.tick + 1 + roundi((group["delay"] + i * group["interval"]) * SimState.TICK_RATE),
 				"enemy": group["enemy"],
 				"wave": wave_index,
 				"entry": group["entry"] if group["entry"] >= 0 else i,
-				"order": total,
 			})
+		if number == elite_group:
+			SimElites.enlist(s, spawns, rune)
+		for spawn: Dictionary in spawns:
+			spawn["order"] = total
 			total += 1
+		s.spawn_queue.append_array(spawns)
 	_sort_queue(s)
 	# The guardian counts from the start: it is still to come when it is the only one left.
 	s.wave_enemies.append(total + int(not s.level["waves"][wave_index]["guardian"].is_empty()))
@@ -62,6 +70,8 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	if enemy.wave < 0:
 		return
 	s.wave_enemies[enemy.wave] -= 1
+	if enemy.elite != "" and not s.is_over():
+		s.wave_enemies[enemy.wave] += SimElites.gone(s, enemy)
 	var guardian: Dictionary = s.level["waves"][enemy.wave]["guardian"]
 	if enemy.unlocks != "" and not s.is_over():
 		_unlock(s, enemy)
@@ -74,7 +84,8 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	s.gold += bonus
 	s.stats.gold_earned += bonus
 	s.emit("wave_cleared", {"wave": number, "gold": bonus})
-	SimRunes.fall(s, enemy.wave, enemy.pos)
+	if SimElites.group_of(s.content, s.level["waves"][enemy.wave], s.planned_runes[enemy.wave]) < 0:
+		SimRunes.fall(s, enemy.wave, enemy.pos)
 
 
 static func _sort_queue(s: SimState) -> void:
@@ -150,8 +161,10 @@ static func _spawn(s: SimState, spawn: Dictionary) -> void:
 		piece.wave = spawn["wave"]
 		piece.max_hp *= s.level["waves"][piece.wave]["hp_factor"]
 		piece.hp = piece.max_hp
+	if spawn.get("elite", "") != "":
+		SimElites.crown(s, enemy, spawn["elite"])
 	s.wave_enemies[enemy.wave] += pieces_of(enemy).size() - 1
-	s.emit("enemy_spawned", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos})
+	s.emit("enemy_spawned", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos, "elite": enemy.elite})
 
 
 ## The enemy itself, or every piece of a serpent.

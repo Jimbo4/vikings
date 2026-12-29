@@ -1,0 +1,10 @@
+{
+  "kenaz": { "hp_factor": 2.0, "fireproof": true, "rage": 1.6 },
+  "isa": { "hp_factor": 1.6, "crust": 6, "crust_melt": 3 },
+  "thurisaz": { "hp_factor": 2.0, "strike": { "interval": 4.0, "range": 3.0, "duration": 1.2 } },
+  "hagalaz": { "hp_factor": 1.6, "splits": { "count": 2, "floating": "skiff", "flying": "hel_raven" } },
+  "berkano": { "hp_factor": 0.6, "copies": 3 },
+  "laguz": { "hp_factor": 1.6, "floats": true },
+  "raidho": { "hp_factor": 1.6, "dodge": 0.5 },
+  "uruz": { "hp_factor": 3.0, "armor": 6, "speed_factor": 0.7 }
+}

@@ -29,6 +29,7 @@ const TOWER_DROP := Vector2(0.0, 5.0)
 ## Top of the stone with the runes from the centre of the cell, and room of each rune.
 const RUNES_Y := 4.0
 const RUNE_STEP := 10.0
+const ELUSIVE_SWAY := 6.0
 
 ## The tower of this cell is still in the air: see DraggedPiece.
 var falling_cell := SimGrid.NO_CELL
@@ -146,6 +147,8 @@ func _draw() -> void:
 	for enemy: Enemy in s.enemies:
 		if enemy.hp < enemy.max_hp:
 			_draw_health(enemy)
+		if enemy.elite != "":
+			_draw_elite_rune(enemy)
 	numbers.draw(self, layout, clock)
 
 
@@ -198,7 +201,12 @@ static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector
 
 
 func _draw_enemy(enemy: Enemy) -> void:
-	var pos: Vector2 = _between(enemy.id, enemy.pos)
+	var pos: Vector2 = _place_of(enemy)
+	if enemy.elite != "":
+		# Until ART draws the signs of the elites.
+		draw_set_transform(pos + Vector2(0.0, 4.0), 0.0, Vector2(1.0, 0.6))
+		draw_arc(Vector2.ZERO, 15.0 + sin(clock * 4.0), 0.0, TAU, 24, Palette.GOLD, 2.0)
+		draw_set_transform(Vector2.ZERO)
 	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
 	if sheet == null:
 		draw_circle(pos, 9.0 * enemy.size, Palette.RED)
@@ -237,9 +245,25 @@ static func _enemy_sprite(enemy: Enemy) -> String:
 	return "enemies/" + (enemy.type if enemy.part == "" else enemy.type + "_" + enemy.part)
 
 
+## An elusive elite never goes straight.
+func _place_of(enemy: Enemy) -> Vector2:
+	var pos: Vector2 = _between(enemy.id, enemy.pos)
+	if enemy.elite != "" and simulation.state.content.elites[enemy.elite]["dodge"] > 0.0 and enemy.frozen_ticks == 0:
+		pos.x += sin(clock * 5.0 + enemy.id) * ELUSIVE_SWAY
+	return pos
+
+
+## The rune that it carries, over its head.
+func _draw_elite_rune(enemy: Enemy) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
+	var height: float = sheet.pivot.y if sheet != null else 12.0
+	SpriteSheet.find("runes/" + enemy.elite).draw(self, 0, _place_of(enemy) - Vector2(0.0, height + 11.0))
+
+
 func _draw_statuses(enemy: Enemy, pos: Vector2) -> void:
 	for status: String in STATUSES:
-		if not enemy.has_status(status):
+		var by_nature: bool = status == "frozen" and enemy.crust > 0 or status == "burning" and enemy.is_raging()
+		if not enemy.has_status(status) and not by_nature:
 			continue
 		var overlay: SpriteSheet = SpriteSheet.find("effects/status_" + status)
 		if overlay != null:
@@ -257,7 +281,7 @@ func _draw_health(enemy: Enemy) -> void:
 		width = GUARDIAN_BAR_WIDTH
 	if enemy.part in [Serpent.BODY, Serpent.TAIL]:
 		width = BAR_WIDTH * 0.6
-	var corner: Vector2 = (_between(enemy.id, enemy.pos) - Vector2(width / 2.0, height + 3.0)).round()
+	var corner: Vector2 = (_place_of(enemy) - Vector2(width / 2.0, height + 3.0)).round()
 	draw_rect(Rect2(corner, Vector2(width, 4.0)), Palette.INK)
 	draw_rect(Rect2(corner + Vector2.ONE, Vector2(maxf(1.0, roundf((width - 2.0) * enemy.hp / enemy.max_hp)), 2.0)),
 			Palette.GREEN_LIGHT if enemy.hp > enemy.max_hp * 0.35 else Palette.RED_LIGHT)

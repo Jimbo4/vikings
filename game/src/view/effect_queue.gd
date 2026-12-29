@@ -100,6 +100,11 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 		"lightning":
 			if _items.size() < LIMIT:
 				_items.append({"bolt": true, "from": event["from"], "to": event["to"], "start": clock, "id": event["enemy"]})
+		"tower_struck", "carried":
+			if _items.size() < LIMIT:
+				_items.append({"bolt": true, "from": event["from"], "to": event["to"], "start": clock, "id": event["enemy"]})
+		"crust_hit":
+			add("frost_burst" if event["left"] == 0 else "hit", event["pos"], clock, event["left"] > 0)
 		"enemy_killed":
 			var flying: bool = simulation.state.content.enemies[event["enemy_type"]]["layer"] == "flying"
 			add("feathers" if flying else "sink", event["pos"], clock)

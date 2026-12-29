@@ -28,6 +28,8 @@ static func find(path: String) -> SpriteSheet:
 		var other: String = StandIns.path_for(path, StandIns.SPRITES)
 		if _cache[path] == null and other != "":
 			_cache[path] = _load(other)
+		if _cache[path] == null and StandIns.glyph(path) != null:
+			_cache[path] = _from_image(StandIns.glyph(path))
 	return _cache[path]
 
 
@@ -68,6 +70,16 @@ static func _load(path: String) -> SpriteSheet:
 	if sheet._regions.is_empty():
 		push_error("%s.png cannot be read" % path)
 		return null
+	return sheet
+
+
+static func _from_image(image: Image) -> SpriteSheet:
+	var sheet := SpriteSheet.new()
+	sheet.texture = ImageTexture.create_from_image(image)
+	sheet.frame_size = image.get_size()
+	sheet.pivot = (sheet.frame_size / 2.0).floor()
+	sheet.animations = {"idle": {"from": 0, "count": 1, "fps": 0, "loop": false}}
+	sheet._regions.append(Rect2(Vector2.ZERO, sheet.frame_size))
 	return sheet
 
 

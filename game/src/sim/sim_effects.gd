@@ -35,6 +35,8 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 	_kill(s, enemy, source, profile)
 	if enemy.serpent != null:
 		_lose_piece(s, enemy, source, profile)
+	if chain != null and profile.specials.has("overkill"):
+		SimCombat.carry_on(s, profile, enemy, chain, generation, -enemy.hp)
 	if frozen and chain != null and profile.specials.has("frozen_burst"):
 		SimCombat.frozen_burst(s, profile, enemy, chain, generation)
 
@@ -61,7 +63,7 @@ static func _lose_piece(s: SimState, piece: Enemy, source: String, profile: Shot
 
 
 static func after_armor(s: SimState, enemy: Enemy, amount: float, chain: HitChain) -> float:
-	return maxf(amount - enemy.armor * chain.armor_scale, s.content.rules["min_damage"] * chain.armor_scale)
+	return maxf(amount - enemy.armor * chain.armor_scale * chain.armor_share, s.content.rules["min_damage"] * chain.armor_scale)
 
 
 ## True when the armor of everybody struck takes at least half of the damage.
@@ -77,6 +79,8 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 	s.hits_this_tick += 1
 	if s.hits_this_tick > s.content.rules["max_hits_per_tick"]:
 		s.stats.dropped_hits += 1
+		return
+	if SimElites.breaks_crust(s, enemy, profile.burn_dps > 0.0):
 		return
 	deal_damage(s, enemy, after_armor(s, enemy, amount, chain), source, profile, chain, generation, false,
 			s.record_events and is_stopped(s, [enemy], amount, chain))
@@ -94,6 +98,8 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 	if profile.soaks and enemy.alive:
 		soak(s, enemy)
 	SimMovement.push(s, enemy, profile.push, profile.soaks)
+	if profile.specials.has("sweep") and generation == 1:
+		SimCombat.sweep(s, enemy, profile)
 
 
 ## Reactions that consume a status replace the normal effect of the element; the
@@ -118,6 +124,8 @@ static func apply_element(s: SimState, enemy: Enemy, element: String, profile: S
 
 
 static func ignite(s: SimState, enemy: Enemy, profile: ShotProfile) -> void:
+	if enemy.fireproof:
+		return
 	if enemy.burn_ticks == 0:
 		s.emit("status_applied", {"enemy": enemy.id, "status": "burning"})
 	enemy.burn_ticks = maxi(enemy.burn_ticks, profile.burn_ticks)

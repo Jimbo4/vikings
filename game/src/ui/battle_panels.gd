@@ -8,6 +8,7 @@ var home := HomePanel.new()
 var tower := TowerPanel.new()
 var raft := RaftPanel.new()
 var notice := Notice.new()
+var flight := RuneFlight.new()
 var shouts := Shouts.new()
 var runes := RuneWindow.new()
 var discovery := DiscoveryWindow.new()
@@ -25,7 +26,7 @@ func _init(battle: Battle) -> void:
 	_band = UiKit.panel(self, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	_back = UiKit.panel(self, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for part: Control in [hud, home, tower, raft, notice, shouts, runes, discovery, end]:
+	for part: Control in [hud, home, tower, raft, flight, notice, shouts, runes, discovery, end]:
 		add_child(part)
 	for part: Control in [hud, home, tower, raft, runes, discovery, end]:
 		part.call("setup", battle)
@@ -51,6 +52,7 @@ func refresh(now: float) -> void:
 		if panel.visible:
 			panel.call("refresh")
 	notice.advance(now)
+	flight.advance(home.bag_place(), now)
 	if end.visible:
 		end.advance(now)
 

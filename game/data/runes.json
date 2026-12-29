@@ -34,5 +34,13 @@
   "laguz": {
     "effect": "surge",
     "levels": [{ "push": 0.3 }, { "push": 0.6 }]
+  },
+  "raidho": {
+    "effect": "seek",
+    "levels": [{ "range": 2.5, "reach": 0.15 }, { "range": 4.5, "reach": 0.3 }]
+  },
+  "uruz": {
+    "effect": "might",
+    "levels": [{ "damage_factor": 1.6, "armor_factor": 0.5 }, { "damage_factor": 2.2, "armor_factor": 0.25 }]
   }
 }

@@ -12,9 +12,9 @@ func _lab() -> Simulation:
 func test_towers_and_rune_come_only_with_their_nodes() -> void:
 	var content: Content = Content.load_default()
 	var plain := Loadout.new()
-	equal([plain.owned(content, "tower").size(), plain.owned(content, "rune").size()], [7, 5], "without nodes")
+	equal([plain.owned(content, "tower").size(), plain.owned(content, "rune").size()], [7, 7], "without nodes")
 	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1, "laguz": 1}, "hand": ["sacred_oak", "war_horn", "catapult", "eagle_peak"]})
-	equal([grown.owned(content, "tower").size(), grown.owned(content, "rune").size()], [9, 6], "with nodes")
+	equal([grown.owned(content, "tower").size(), grown.owned(content, "rune").size()], [9, 8], "with nodes")
 	var simulation := Simulation.new(content, "fjord_01", 1, {"loadout": grown})
 	equal(simulation.state.hand.slice(2, 4), ["sacred_oak", "war_horn"], "on the guardians")
 	check(simulation.state.rune_pool.has("laguz"), "laguz can be offered")

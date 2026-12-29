@@ -7,6 +7,8 @@ var gold: int = 0
 ## Coins off the first tower of the match.
 var first_tower: int = 0
 var full_refund := false
+## More coins from each elite.
+var elite_gold: int = 0
 ## Multiplies the range of the towers.
 var reach: float = 1.0
 var clan := false

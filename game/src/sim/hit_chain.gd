@@ -8,6 +8,8 @@ extends RefCounted
 ## Share of the enemy armor that applies: the shots of a volley split it, so that
 ## a volley is never worse than a single shot.
 var armor_scale := 1.0
+## Share of the armor that the strength of the shot leaves.
+var armor_share := 1.0
 
 ## Kind of effect -> enemy and generation already struck. Kinds are the damage
 ## sources: "shot", "shard", "lightning" or the id of a reaction.

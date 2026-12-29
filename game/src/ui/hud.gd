@@ -104,12 +104,18 @@ func _show_forecast(groups: Array) -> void:
 			UiKit.title(_tab, Vector2(x, 7.0), str(counts[enemy]))
 			x += UiKit.text_width(str(counts[enemy]), UiKit.SAGA) + 5.0
 	if not groups.is_empty() and _forecast[1] != "":
-		Icon.create(_tab, Vector2(x + 9.0, 10.0), "runes/" + _forecast[1])
-		x += 20.0
+		var rune: Button = UiKit.button(_tab, Rect2(x - 5.0, 0.0, UiKit.TOUCH, UiKit.TOUCH), _describe_elite.bind(_forecast[1]))
+		Icon.create(rune, Vector2(15.0, 10.0), "runes/" + _forecast[1])
+		x += 22.0
 		if _forecast[2]:
 			Icon.create(UiKit.button(_tab, Rect2(x, 0.0, UiKit.TOUCH, UiKit.TOUCH), _battle.reroll), Vector2(12, 10), "retry")
 			x += 24.0
 	UiKit.place(_tab, Rect2(floorf((BattleLayout.WIDTH - x) / 2.0), HEIGHT, x, PORTRAIT.y + 3.0))
+
+
+func _describe_elite(rune: String) -> void:
+	_battle.notify("%s: %s" % [tr("elite.%s.name" % rune), tr("elite.%s.desc" % rune)])
+	_battle.sounds.play("ui_tap")
 
 
 ## "ui/enemy_<id>" when ART has drawn it, otherwise the top of the sprite: the tab

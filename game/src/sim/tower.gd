@@ -14,6 +14,8 @@ var runes: Array[String] = []
 var invested: int
 ## Ticks before the next shot.
 var cooldown: int
+## Enemy of the last shot, for the towers that look for a different one.
+var last_target: int = -1
 ## Out of action after the blast of a fire ship.
 var disabled_ticks: int
 ## What a shot does, runes included.

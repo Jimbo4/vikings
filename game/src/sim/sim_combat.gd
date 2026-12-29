@@ -27,15 +27,16 @@ static func step(s: SimState) -> void:
 
 
 ## The enemy closest to the shore among those in range, first on the `prefers` layer.
-static func pick_target(s: SimState, pos: Vector2, reach: float, targets: int, prefers: int = 0) -> Enemy:
+static func pick_target(s: SimState, pos: Vector2, reach: float, targets: int, prefers: int = 0,
+		spared: Array[Enemy] = []) -> Enemy:
 	if targets & prefers:
-		var preferred: Enemy = pick_target(s, pos, reach, prefers)
+		var preferred: Enemy = pick_target(s, pos, reach, prefers, 0, spared)
 		if preferred != null:
 			return preferred
 	var best: Enemy = null
 	for enemy: Enemy in s.enemies:
 		if enemy.alive and enemy.pos.y > TOP_EDGE and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
-				and enemy.pos.distance_to(pos) <= reach:
+				and enemy.pos.distance_to(pos) <= reach and not spared.has(enemy):
 			best = enemy
 	return best
 
@@ -49,6 +50,58 @@ static func frozen_burst(s: SimState, profile: ShotProfile, enemy: Enemy, chain:
 	_scatter(s, profile, enemy.pos, chain, data["count"], profile.damage * data["damage_factor"], generation + 1)
 
 
+## Wild hunt: the damage beyond the health of who dies goes to the next enemy.
+static func carry_on(s: SimState, profile: ShotProfile, fallen: Enemy, chain: HitChain, generation: int, excess: float) -> void:
+	if excess <= 0.0 or generation >= s.content.rules["max_generations"]:
+		return
+	var next: Enemy = _closest(s, fallen.pos, profile.specials["overkill"]["range"], profile.targets, chain)
+	if next != null:
+		s.emit("carried", {"from": fallen.pos, "to": next.pos, "enemy": next.id})
+		SimEffects.hit(s, next, excess, "overkill", profile, chain, generation + 1)
+
+
+## Long wave: the push takes along who comes right behind.
+static func sweep(s: SimState, first: Enemy, profile: ShotProfile) -> void:
+	for enemy: Enemy in s.enemies:
+		if enemy != first and enemy.alive and enemy.remaining > first.remaining and enemy.layer != Enemy.LAYER_FLYING \
+				and enemy.pos.distance_to(first.pos) <= profile.specials["sweep"]["radius"]:
+			SimEffects.soak(s, enemy)
+			SimMovement.push(s, enemy, profile.push, true)
+
+
+## The closest enemy that this chain has not struck yet.
+static func _closest(s: SimState, pos: Vector2, reach: float, targets: int, chain: HitChain) -> Enemy:
+	var best: Enemy = null
+	for enemy: Enemy in s.enemies:
+		var distance: float = enemy.pos.distance_to(pos)
+		if enemy.alive and enemy.current_layer() & targets and distance <= reach and not chain.has_struck(enemy, 1) \
+				and (best == null or distance < best.pos.distance_to(pos)):
+			best = enemy
+	return best
+
+
+## Who each shot of a volley goes for: the same enemy, or one each with a flock.
+static func _pick_targets(s: SimState, tower: Tower) -> Array[Enemy]:
+	var profile: ShotProfile = tower.profile
+	var chosen: Array[Enemy] = []
+	if profile.spreads:
+		var last: Array[Enemy] = s.enemies.filter(func(enemy: Enemy) -> bool: return enemy.id == tower.last_target)
+		var other: Enemy = pick_target(s, tower.pos, profile.attack_range, profile.targets, profile.prefers, last)
+		if other != null:
+			chosen.append(other)
+	if chosen.is_empty():
+		var first: Enemy = pick_target(s, tower.pos, profile.attack_range, profile.targets, profile.prefers)
+		if first == null:
+			return chosen
+		chosen.append(first)
+	while profile.specials.has("many_targets") and chosen.size() < profile.volley:
+		var next: Enemy = pick_target(s, tower.pos, profile.attack_range, profile.targets, profile.prefers, chosen)
+		if next == null:
+			break
+		chosen.append(next)
+	return chosen
+
+
 static func _step_tower(s: SimState, tower: Tower) -> void:
 	if tower.disabled_ticks > 0:
 		return
@@ -59,16 +112,19 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 	var profile: ShotProfile = tower.profile
 	if profile.swoop and not SimEagles.are_ready(tower):
 		return
-	var target: Enemy = pick_target(s, tower.pos, profile.attack_range, profile.targets, profile.prefers)
-	if target == null:
+	var chosen: Array[Enemy] = _pick_targets(s, tower)
+	if chosen.is_empty():
 		return
+	tower.last_target = chosen[0].id
 	tower.cooldown = profile.cooldown_ticks
 	if s.last_placement.get("tower") == tower.id:
 		s.last_placement = {}
 	var ids: Array[int] = []
 	for i: int in profile.volley:
+		var target: Enemy = chosen[i % chosen.size()]
 		var chain := HitChain.new()
 		chain.armor_scale = profile.volley_factor
+		chain.armor_share = profile.armor_share
 		var origin: Vector2 = tower.eagles[i].pos if profile.swoop else tower.pos
 		var shot: Projectile = _spawn(s, tower.type, profile, origin, target.pos, profile.damage * profile.volley_factor, chain, 1)
 		if shot == null:
@@ -85,9 +141,13 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 			shot.destination = tower.pos
 			_set_flight(shot, profile.flight_ticks + i * WAVE_GAP)
 		else:
-			shot.destination += tower.pos.direction_to(target.pos).orthogonal() * shot.fan * profile.volley_spread
+			if chosen.size() == 1:
+				shot.aside = tower.pos.direction_to(target.pos).orthogonal() * shot.fan * profile.volley_spread
+			shot.destination += shot.aside
+			if profile.seek_range > 0.0:
+				shot.target = target
 			_set_flight(shot, profile.flight_ticks)
-	s.emit("shot_fired", {"tower": tower.id, "projectiles": ids, "target": target.id})
+	s.emit("shot_fired", {"tower": tower.id, "projectiles": ids, "target": chosen[0].id})
 
 
 static func _spawn(s: SimState, kind: String, profile: ShotProfile, origin: Vector2, destination: Vector2, damage: float,
@@ -139,13 +199,15 @@ static func _set_flight(shot: Projectile, flight_ticks: int) -> void:
 
 static func _step_projectile(s: SimState, shot: Projectile) -> void:
 	shot.ticks_left -= 1
+	if shot.target != null and not shot.target.alive:
+		shot.target = _closest(s, shot.pos, shot.profile.seek_range, shot.profile.targets, shot.chain) if shot.generation == 1 and shot.profile.seek_range > 0.0 else null
 	if not shot.guided:
+		if shot.target != null:
+			shot.destination = shot.target.pos + shot.aside
 		shot.pos = shot.origin.lerp(shot.destination, 1.0 - float(shot.ticks_left) / shot.ticks_total)
 		if shot.ticks_left == 0:
 			_land(s, shot)
 		return
-	if shot.target != null and not shot.target.alive:
-		shot.target = null
 	if shot.target != null:
 		shot.destination = shot.target.pos
 	shot.pos = shot.pos.move_toward(shot.destination, shot.speed)
@@ -158,6 +220,8 @@ static func _step_projectile(s: SimState, shot: Projectile) -> void:
 static func _land(s: SimState, shot: Projectile) -> void:
 	var profile: ShotProfile = shot.profile
 	var struck: Array[Enemy] = _struck_by(s, shot)
+	if shot.generation == 1 and not profile.seeks and not profile.wave:
+		struck = struck.filter(func(enemy: Enemy) -> bool: return not SimElites.dodges(s, enemy))
 	s.emit("impact", {
 		"projectile": shot.id, "kind": shot.kind, "generation": shot.generation, "pos": shot.pos, "hits": struck.size(),
 		"stopped": SimEffects.is_stopped(s, struck, shot.damage, shot.chain),

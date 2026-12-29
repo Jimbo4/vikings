@@ -42,6 +42,8 @@ var spawn_queue: Array[Dictionary] = []
 var wave_enemies: Array[int] = []
 
 var enemies: Array[Enemy] = []
+## Born from others during this step: see SimElites.hatch.
+var hatching: Array[Enemy] = []
 var towers: Array[Tower] = []
 var tower_at: Dictionary[Vector2i, Tower] = {}
 ## Leaps that will hurt who is around: {tick, pos, vikings}. See Boons.farewell.

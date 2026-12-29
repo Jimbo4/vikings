@@ -13,6 +13,8 @@ var damage: float
 var area: float
 ## Position in the fan, 0 for the central shot: -1, 1, -2, 2...
 var fan: int
+## Distance from the target where a shot of a fan lands.
+var aside: Vector2
 var guided: bool
 ## Shards without an enemy to strike.
 var stray: bool

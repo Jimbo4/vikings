@@ -106,6 +106,11 @@ func place_of(piece: Placement) -> Vector2:
 	return position
 
 
+## Where the runes that fall fly to.
+func bag_place() -> Vector2:
+	return _bag.place_of("")
+
+
 ## A guardian has left its tower: it stays locked until `celebrate`.
 func await_party(type: String) -> void:
 	_parties[type] = INF

@@ -19,6 +19,13 @@ var wave: int = -1
 var alive := true
 ## Tower type that a guardian brings, empty for the others.
 var unlocks: String = ""
+## Rune that it carries, empty for the others. See SimElites.
+var elite: String = ""
+## Hits that its ice still absorbs.
+var crust: int
+var fireproof := false
+## Since its last bolt.
+var elite_ticks: int
 
 var max_hp: float
 var hp: float
@@ -70,6 +77,10 @@ var heal_ticks: int
 ## Layer that counts for targeting: surfaced enemies are treated as floating.
 func current_layer() -> int:
 	return LAYER_FLOATING if surfaced_ticks > 0 and layer == LAYER_SUBMERGED else layer
+
+
+func is_raging() -> bool:
+	return fireproof and hp < max_hp / 2.0
 
 
 func has_status(status: String) -> bool:

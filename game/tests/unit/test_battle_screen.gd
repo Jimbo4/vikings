@@ -259,6 +259,8 @@ func test_rune_dragged_onto_a_tower() -> void:
 	s.gold = 100
 	_battle.play({"type": "build", "tower": "spearman", "cell": ROCK})
 	s.runes.assign(["kenaz", "isa"])
+	# The forecast shows the next one with the same icon.
+	s.planned_runes[0] = "thurisaz"
 	_play(0.2)
 	_tap_button("runes/isa")
 	check(_player.has_text("%s: %s" % [tr("rune.isa.name"), tr("rune.isa.desc")]), "a touch describes it")
@@ -279,6 +281,7 @@ func test_full_tower_asks_which_rune_goes() -> void:
 	_battle.play({"type": "upgrade", "cell": ROCK})
 	s.tower_at[ROCK].runes.assign(["kenaz", "isa"])
 	s.runes.assign(["berkano", "isa"])
+	s.planned_runes[0] = "thurisaz"
 	_play(0.2)
 	_player.drag(_card("runes/berkano"), _cell(ROCK))
 	_battle.advance(0.0)
@@ -299,6 +302,7 @@ func test_bag_with_many_runes() -> void:
 	_open()
 	var s: SimState = _battle.simulation.state
 	s.runes.assign(["kenaz", "isa", "isa", "berkano", "hagalaz", "thurisaz"])
+	s.planned_runes[0] = "laguz"
 	_battle.advance(0.0)
 	check(_player.has_text("2"), "copies are counted")
 	for page: Array in [["kenaz", "+3"], ["berkano", "+3"], ["thurisaz", "+4"]]:

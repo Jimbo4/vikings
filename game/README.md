@@ -114,7 +114,7 @@ Ogni evento ha `type` e `tick`.
 | Evento | Campi |
 |---|---|
 | `wave_started`, `wave_cleared`, `early_call` | `wave`, `gold` |
-| `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; la morte aggiunge `part`, `gold`, `source`, `tower_type` |
+| `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; l'arrivo aggiunge `elite` (la runa che porta, o vuoto); la morte aggiunge `part`, `gold`, `source`, `tower_type` |
 | `enemy_leaked` | `enemy`, `enemy_type`, `pos`, `vikings` (id partiti), `left` |
 | `shot_fired` | `tower`, `projectiles` (più di uno con Berkano), `target` |
 | `impact` | `projectile`, `kind`, `generation`, `pos`, `hits`, `stopped` (l'armatura di tutti i colpiti toglie almeno metà del danno) |
@@ -129,6 +129,8 @@ Ogni evento ha `type` e `tick`.
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
 | `heal` | `enemy` (chi cura), `healed`, `places` |
 | `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
+| `dodged`, `crust_hit` | `enemy`, `pos`; la crosta aggiunge `left` |
+| `tower_struck`, `carried` | `from`, `to`, `enemy`: fulmine del Tonante contro una torre, danno in eccesso di Caccia selvaggia |
 | `rune_rerolled` | `rune` |
 | `rune_found` | `rune`, `pos`: entra nella sacca |
 | `pushed` | `enemy`, `pos`, `way` (verso), `by_water` (true con Laguz) |

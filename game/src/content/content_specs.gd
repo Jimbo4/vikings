@@ -18,6 +18,7 @@ static func all() -> Dictionary:
 		"reactions": S.table(_reaction()),
 		"runes": S.table(_rune()),
 		"bindrunes": S.table(_bindrune()),
+		"elites": S.table(_elite()),
 		"rafts": S.table(S.object({"cells": S.list(_cell(), 1, 4)})),
 		"vikings": S.list(S.text(), 1, 10),
 		"levels": S.table(_level()),
@@ -75,6 +76,9 @@ static func _tower() -> Dictionary:
 		"heavy": [S.flag(), false],
 		"burn_duration": [_seconds(), 1.0],
 		"prefers": [S.text(LAYERS), ""],
+		# Nobody avoids its shots; they look for a different enemy each time.
+		"seeks": [S.flag(), false],
+		"spreads": [S.flag(), false],
 		"orbit": [S.num(0.1, 5.0), 1.0],
 		"slow_duration": [_seconds(), 1.0],
 		"jump_factor": [_factor(), 1.0],
@@ -176,6 +180,8 @@ static func _rune() -> Dictionary:
 		"shards": {"levels": _levels({"count": S.integer(1, 20), "damage_factor": _factor(), "range": S.num(0.1, 12.0)})},
 		"volley": {"levels": _levels({"count": S.integer(2, 9), "damage_factor": _factor(), "spread": S.num(0.0, 3.0)})},
 		"surge": {"levels": _levels({"push": S.num(0.0, 5.0)})},
+		"seek": {"levels": _levels({"range": S.num(0.1, 12.0), "reach": S.num(0.0, 2.0)})},
+		"might": {"levels": _levels({"damage_factor": S.num(1.0, 10.0), "armor_factor": _factor()})},
 	})
 
 
@@ -187,6 +193,30 @@ static func _bindrune() -> Dictionary:
 		"hot_steam": {"instead_of": S.text(), "zone": S.text(), "dps": S.num(), "damage_ratio": _factor()},
 		"long_discharge": {"radius_factor": S.num(1.0, 5.0)},
 		"frozen_arc": {"range_factor": S.num(1.0, 20.0)},
+		"overkill": {"range": S.num(0.1, 12.0)},
+		"many_targets": {"damage_factor": S.num(1.0, 5.0)},
+		"sweep": {"radius": S.num(0.1, 5.0)},
+	})
+
+
+## See SimElites.
+static func _elite() -> Dictionary:
+	return S.object({"hp_factor": S.num(0.1, 20.0)}, {
+		"armor": [S.num(), 0.0],
+		"speed_factor": [S.num(0.1, 5.0), 1.0],
+		"fireproof": [S.flag(), false],
+		# Times its speed below half of its health.
+		"rage": [S.num(1.0, 5.0), 1.0],
+		# Hits that the ice absorbs, and how many of them a hit of fire is worth.
+		"crust": [S.integer(0, 100), 0],
+		"crust_melt": [S.integer(1, 100), 1],
+		"strike": [S.object({"interval": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
+		"splits": [S.object({"count": S.integer(1, 5), "floating": S.text(), "flying": S.text()}), {}],
+		"copies": [S.integer(1, 9), 1],
+		# How often it avoids a shot that does not follow it.
+		"dodge": [S.num(0.0, 1.0), 0.0],
+		# Only boats can do it.
+		"floats": [S.flag(), false],
 	})
 
 
@@ -204,6 +234,8 @@ static func _level() -> Dictionary:
 	var wave: Dictionary = S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {
 		"hp_factor": [S.num(0.1, 100.0), 1.0],
 		"guardian": [guardian, {}],
+		# Type of the enemy that carries the rune; empty for the first group that can.
+		"elite": [S.text(), ""],
 	})
 	return S.object({
 		"gold": S.integer(),

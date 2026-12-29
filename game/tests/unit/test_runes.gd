@@ -57,6 +57,12 @@ func _sailed(content: Content, tower: String, runes: Array) -> float:
 	return enemy.pos.y
 
 
+## True when an enemy a little farther than the usual range is struck.
+func _reaches(content: Content, tower: String, runes: Array) -> bool:
+	var distance: float = content.towers[tower]["grades"][0]["range"] * (1.05 + 0.1 * runes.count("raidho"))
+	return _measure(content, tower, runes, [Vector2(4.5, 6.5 - distance)], 6)["damage"] > 0.0
+
+
 ## G-05: no pair is worse than one of its runes, and it differs from both.
 func test_pairs_add_up() -> void:
 	var content: Content = content_with()
@@ -84,6 +90,11 @@ func test_pairs_add_up() -> void:
 					if _sailed(content, tower, [first, second]) < _sailed(content, tower, [other]) - 0.1:
 						different["laguz"] = true
 					different[other] = different.has(other) or other == "laguz"
+				if first == "raidho" or second == "raidho":
+					var other: String = first if second == "raidho" else second
+					if _reaches(content, tower, [first, second]) and not _reaches(content, tower, [other]):
+						different["raidho"] = true
+					different[other] = different.has(other) or other == "raidho"
 				check(different.has(first) and different.has(second), "%s: %s+%s is like a single rune" % [tower, first, second])
 
 
