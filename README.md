@@ -2,6 +2,10 @@
 
 Tower defense roguelike in pixel art per iOS e Android. Difendi il fiordo fondendo rune in armi assurde, con dieci vichinghi alle spalle che non vedono l'ora di buttarsi nella mischia.
 
+## ▶ [Gioca nel browser](https://jimbo4.github.io/vikings/)
+
+Funziona da telefono e da computer, senza installare niente. È un prototipo: se trovi un problema, indica il numero di versione scritto sotto il pulsante "Gioca".
+
 **Stato:** M1, prototipo. `vikings` è il nome del progetto.
 
 ## Struttura
@@ -29,7 +33,13 @@ Per avviare il gioco:
 godot --path game
 ```
 
-L'avvio funziona da quando DEV consegna M1-D1 ([piano di M1](docs/m1.md)).
+Il piano in corso è in [docs/m1.md](docs/m1.md).
+
+Per pubblicare una nuova versione di prova, dopo averla provata (decisione D-028):
+
+```sh
+gh workflow run pages.yml
+```
 
 Chi contribuisce, persona o agente, parte da [AGENTS.md](AGENTS.md).
 
