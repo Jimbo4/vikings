@@ -1,0 +1,149 @@
+# Skiff sailing right: deck visible from bow to stern, front below it.
+extends = "../_people"
+size = [44, 46]
+pivot = [22, 30]
+[lint]
+tones = "rim, inner wall and floor of a boat are three planes"
+[parts.head]
+swap = { T = "1", K = "F" }
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.body]
+swap = { M = "2", L = "1" }
+grid = """
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+"""
+[parts.hood]
+grid = """
+.22222222.
+2222222222
+2222222222
+22......22
+22......22
+22......22
+22......22
+22......22
+22......22
+"""
+[parts.hull_front]
+grid = """
+.....nnnnnnnnnnnnnnnnnnnn...........
+....nnnnnnnnnnnnnnnnnnnnnnnn........
+..nnnnnnnnnnnnnnnnnnnnnnnnnnn.......
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+..nnnnnnnnnnnnnnnnnnnnnnnnnnn.......
+....nnnnnnnnnnnnnnnnnnnnnnnn........
+.....nnnnnnnnnnnnnnnnnnnn...........
+"""
+[parts.hull]
+grid = """
+.....oooooooooooooooooooo...........
+....oooooooooooooooooooooooo........
+..ooooonnnnnnnnnnnnnnnnoooooo.......
+.ooooonnnnnnnnnnnnnnnnnnnnooooo.....
+.ooonnnnnnnnnnnnnnnnnnnnnnnooooo....
+ooonnnnppppppppppppppppnnnnnnoooo...
+ooonnnppppppppppppppppppppnnnnoooo..
+oonnpppppppppppppppppppppppnnnnoooo.
+oonppppppppppppppppppppppppppnnnoooo
+oonpppppppppppppppppppppppppppnoooo.
+ooopppppppppppppppppppppppppppoooo..
+oooppppppppppppppppppppppppppoooo...
+.ooopppppppppppppppppppppppooooo....
+.oooooppppppppppppppppppppooooo.....
+..oooooppppppppppppppppoooooo.......
+....oooooooooooooooooooooooo........
+.....oooooooooooooooooooo...........
+"""
+[parts.mast]
+grid = """
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+"""
+[parts.sail]
+grid = """
+rrrrrr...
+rrrrrr...
+rrrrrr...
+rrrrrr...
+rrrrrrrr.
+rrrrrrrr.
+66666666.
+66666666.
+66666666.
+66666666.
+66666666.
+rrrrrrrr.
+rrrrrrrr.
+rrrrrrrr.
+rrrrrr...
+rrrrrr...
+rrrrrr...
+"""
+[parts.foam]
+outline = ""
+grid = """
+.............ffffffffffffffff.............
+........ffffffffffffffffffffffffff........
+....ffffffffffffffffffffffffffffffffff....
+..ffffffffffffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffffffffffff..
+....ffffffffffffffffffffffffffffffffff....
+........ffffffffffffffffffffffffff........
+.............ffffffffffffffff.............
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["foam", 1, 30], ["hull_front", 4, 17], ["hull", 4, 17], ["mast", 12, 7], ["sail", 13, 5], ["body", 24, 21], ["head", 24, 14], ["hood", 23, 12]],
+]

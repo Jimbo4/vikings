@@ -1,0 +1,33 @@
+# The bag of the runes found.
+size = [25, 27]
+pivot = [12, 13]
+[parts.bag]
+grid = """
+....oooooooooo....
+..oooooooooooooo..
+.oooooooooooooooo.
+oooooooooooooooooo
+oooooooooooooooooo
+oooooooooooooooooo
+oooooooooooooooooo
+nnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnn.
+...nnnnnnnnnnnn...
+"""
+[parts.neck]
+grid = """
+pppppppppppp
+pppppppppppp
+.pppppppppp.
+"""
+[parts.cord]
+grid = """
+jjjjjjjj
+jjjjjjjj
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["bag", 3, 11], ["neck", 6, 5], ["cord", 8, 9]],
+]

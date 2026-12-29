@@ -1,0 +1,21 @@
+# Hits what dives: a fish under a wave.
+size = [13, 11]
+pivot = [6, 5]
+[parts.fish]
+grid = """
+..6666..66
+.666666666
+.666666666
+..6666..66
+"""
+[parts.wave]
+outline = ""
+grid = """
+dd..dddd..
+dddddd..dd
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["wave", 1, 0], ["fish", 1, 5]],
+]

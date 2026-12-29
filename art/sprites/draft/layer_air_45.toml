@@ -1,0 +1,16 @@
+# Hits what flies: two wings.
+size = [13, 11]
+pivot = [6, 5]
+[parts.wings]
+grid = """
+.666...666.
+66666.66666
+66.66666.66
+....666....
+....666....
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["wings", 1, 2]],
+]

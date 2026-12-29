@@ -1,0 +1,39 @@
+# What a diver looks like under water: a dark shape and bubbles.
+size = [34, 34]
+pivot = [17, 24]
+[parts.shape]
+outline = ""
+grid = """
+......LLLLLLLL......
+....LLLLLLLLLLLL....
+..LLLLLLLLLLLLLLLL..
+.LLLLLLLLLLLLLLLLLL.
+LLLLLLLLLLLLLLLLLLLL
+LLLLLLLLLLLLLLLLLLLL
+LLLLLLLLLLLLLLLLLLLL
+LLLLLLLLLLLLLLLLLLLL
+LLLLLLLLLLLLLLLLLLLL
+.LLLLLLLLLLLLLLLLLL.
+..LLLLLLLLLLLLLLLL..
+....LLLLLLLLLLLL....
+......LLLLLLLL......
+"""
+[parts.bubble]
+outline = ""
+grid = """
+.ff.
+ffff
+ffff
+.ff.
+"""
+[parts.small]
+outline = ""
+grid = """
+ff
+ff
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["shape", 7, 16], ["bubble", 10, 10], ["small", 18, 8], ["bubble", 20, 13]],
+]

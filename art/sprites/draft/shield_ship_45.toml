@@ -1,0 +1,214 @@
+# Shielded ship towards the viewer: crew on the deck, shields hanging on the rim, dragon at the bow.
+extends = "../_people"
+size = [46, 60]
+pivot = [23, 42]
+[lint]
+tones = "rim, inner wall and floor of a boat are three planes"
+[parts.head]
+swap = { T = "1", K = "F" }
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.body]
+swap = { M = "2", L = "1" }
+grid = """
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+"""
+[parts.hood]
+grid = """
+.22222222.
+2222222222
+2222222222
+22......22
+22......22
+22......22
+22......22
+22......22
+22......22
+"""
+[parts.hull_front]
+grid = """
+....nnnnnnnnnnnnnnnnnnnnnn....
+...nnnnnnnnnnnnnnnnnnnnnnnn...
+..nnnnnnnnnnnnnnnnnnnnnnnnnn..
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnnnnnnnn....
+....nnnnnnnnnnnnnnnnnnnnnn....
+.....nnnnnnnnnnnnnnnnnnnn.....
+.......nnnnnnnnnnnnnnnn.......
+........nnnnnnnnnnnnnn........
+.........nnnnnnnnnnnn.........
+..........nnnnnnnnnn..........
+............nnnnnn............
+.............nnnn.............
+..............nn..............
+"""
+[parts.hull]
+grid = """
+....oooooooooooooooooooooo....
+...oooooooooooooooooooooooo...
+..oooonnnnnnnnnnnnnnnnnnoooo..
+.oooonnnnnnnnnnnnnnnnnnnnoooo.
+oooonnnnnnnnnnnnnnnnnnnnnnoooo
+ooonnnppppppppppppppppppnnnooo
+oonnnppppppppppppppppppppnnnoo
+oonnppppppppppppppppppppppnnoo
+oonppppppppppppppppppppppppnoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+oooppppppppppppppppppppppppooo
+oooppppppppppppppppppppppppooo
+.oooppppppppppppppppppppppooo.
+.ooooppppppppppppppppppppoooo.
+..ooooppppppppppppppppppoooo..
+...oooppppppppppppppppppooo...
+....oooppppppppppppppppooo....
+....oooooppppppppppppooooo....
+.....oooooppppppppppooooo.....
+.......ooooppppppppoooo.......
+........ooooppppppoooo........
+.........oooooppooooo.........
+..........oooooooooo..........
+............oooooo............
+.............oooo.............
+..............oo..............
+"""
+[parts.mast]
+grid = """
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+"""
+[parts.sail]
+grid = """
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+"""
+[parts.skull]
+outline = ""
+grid = """
+.6666666666.
+666666666666
+66KKK66KKK66
+66KKK66KKK66
+66KKK66KKK66
+666666666666
+666666666666
+..66666666..
+..66666666..
+"""
+[parts.shield]
+grid = """
+.3333.
+333333
+33rr33
+33rr22
+332222
+.2222.
+"""
+[parts.prow]
+grid = """
+.pppp.
+pppppp
+pppppp
+pFppFp
+pFppFp
+oooooo
+oooooo
+.oooo.
+"""
+[parts.foam]
+outline = ""
+grid = """
+.............ffffffffffff.............
+........ffffffffffffffffffffff........
+......ffffffffffffffffffffffffff......
+....ffffffffffffffffffffffffffffff....
+...ffffffffffffffffffffffffffffffff...
+.ffffffffffffffffffffffffffffffffffff.
+.ffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffff.
+.ffffffffffffffffffffffffffffffffffff.
+...ffffffffffffffffffffffffffffffff...
+....ffffffffffffffffffffffffffffff....
+......ffffffffffffffffffffffffff......
+........ffffffffffffffffffffff........
+.............ffffffffffff.............
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["foam", 4, 40], ["hull_front", 8, 13], ["hull", 8, 13], ["mast", 22, 10], ["sail", 6, 2], ["skull", 17, 4], ["body", 13, 25], ["head", 13, 18], ["hood", 12, 16], ["body", 25, 25], ["head", 25, 18], ["hood", 24, 16], ["shield", 5, 22], ["shield", 5, 30], ["shield", 35, 22], ["shield", 35, 30], ["prow", 20, 43]],
+]

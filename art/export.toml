@@ -1,3 +1,4 @@
 # Ids or categories kept out of game/assets, each with the reason as a comment.
 # New symbols go here until QA has checked them (D-006).
-hold = []
+# draft: examples of the 45 degree view (D-038), waiting for approval.
+hold = ["draft"]

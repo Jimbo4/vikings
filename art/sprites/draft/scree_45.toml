@@ -1,0 +1,7 @@
+# Ground under the massifs.
+generator = "terrain.land"
+pivot = [12, 12]
+[params]
+top = "1"
+face = "1"
+height = 9

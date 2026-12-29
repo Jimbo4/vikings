@@ -1,0 +1,123 @@
+# The catapult from above: chassis with its floor, wheels at the sides, arm towards the viewer.
+size = [34, 46]
+pivot = [17, 39]
+[parts.shadow]
+outline = ""
+grid = """
+........~~~~~~~~~~~~........
+....~~~~~~~~~~~~~~~~~~~~....
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+....~~~~~~~~~~~~~~~~~~~~....
+........~~~~~~~~~~~~........
+"""
+[parts.base_front]
+grid = """
+.oooooooooooooooooo.
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+.oooooooooooooooooo.
+"""
+[parts.base_top]
+grid = """
+.pppppppppppppppppp.
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+.pppppppppppppppppp.
+....................
+....................
+....................
+....................
+....................
+"""
+[parts.wheel]
+grid = """
+nnnn
+nnnn
+nnnn
+nnnn
+nnnn
+nnnn
+nnnn
+nnnn
+"""
+[parts.arm]
+grid = """
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+"""
+[parts.spoon]
+grid = """
+.rrrrrrrr.
+rrrrrrrrrr
+rrrrrrrrrr
+rrrrrrrrrr
+xxxxxxxxxx
+.xxxxxxxx.
+"""
+[parts.stone]
+grid = """
+..3333..
+.333333.
+33333322
+33333322
+33333322
+33332222
+.322222.
+..2222..
+"""
+[parts.axle]
+grid = """
+nnnnnnnnnnnn
+nnnnnnnnnnnn
+nnnnnnnnnnnn
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["shadow", 3, 35], ["wheel", 4, 20], ["wheel", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel", 4, 31], ["wheel", 26, 31], ["arm", 15, 13], ["axle", 11, 28], ["spoon", 12, 9], ["stone", 13, 4]],
+]

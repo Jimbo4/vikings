@@ -87,6 +87,7 @@ frames = [[["body_blue", 4, 4]], [["body_blue", 4, 5]]]
 - `size_class` è la classe di `sizes.toml`; `body` elenca le parti da misurare.
 - `extends = "_base"` parte da un altro file, con percorso relativo. `sprites/_people.toml` contiene l'unica figura umana. I file che iniziano con `_` non sono sprite. I dieci vichinghi usano così lo stesso scheletro.
 - Una parte con `sprite = "towers/catapult"` (e `animation`, `frame`) riusa un fotogramma di un altro sprite, senza ombra: così i Guardiani portano la torre vera.
+- In una scena, `[instead]` mostra altri sprite al posto dei soliti (`skerry = "land_45"`), per confrontare le bozze; `joined = true` toglie l'acqua tra roccia ed erba.
 - `carries = ["cargo"]` in un Guardiano indica le parti che sono la torre a bordo. Nel gioco arrivano solo `<id>_back` e `<id>_front`, cioè ciò che sta dietro e davanti alla torre, con lo stesso riquadro, perno e animazioni; il Guardiano intero resta per le scene. Nel JSON, `mounts` ha un punto `[x, y]` per ogni fotogramma della striscia, in pixel dall'angolo in alto a sinistra: lì va il perno della torre.
 - Ogni torre esporta anche `carried/<id>` (`idle`): primo grado, senza ombra a terra, da mettere tra `_back` e `_front`.
 - `squares = [1024, 192]` esporta icone quadrate e opache (`icon/app_1024.png`) al posto della striscia con il JSON.

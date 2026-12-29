@@ -71,8 +71,12 @@ class Scene:
     def centre(self, c: float, r: float) -> tuple[int, int]:
         return int(self.ox + c * CELL + CELL / 2), int(self.oy + r * CELL + CELL / 2)
 
+    def named(self, name: str) -> sprite.Sprite:
+        """`[instead]` in a scene shows other sprites in place of the usual ones, to compare drafts."""
+        return _sprite(self.spec.get("instead", {}).get(name, name))
+
     def frame(self, spec: dict) -> tuple[sprite.Sprite, Canvas]:
-        s = _sprite(spec["sprite"])
+        s = self.named(spec["sprite"])
         c = s.frame(spec.get("animation", next(iter(s.animations))), spec.get("frame", 0) + self.step)
         return s, c.flipped() if spec.get("flip") else c
 
@@ -123,11 +127,12 @@ class Scene:
         solid = lambda c, r: self.cell(c, r) != "." or (c, r) in self.rafts
         self.dual("coast", f"step_{self.step % 4}", rows, solid)
         for key, name in LAND.items():
-            self.dual(name, "mask", rows, lambda c, r: self.cell(c, r) == key)
+            keys = "CR" if key == "C" and self.spec.get("joined") else key  # no water between rock and grass
+            self.dual(name, "mask", rows, lambda c, r: self.cell(c, r) in keys)
         for (c, r), piece in self.rafts.items():
             around = ((c, r - 1), (c + 1, r), (c, r + 1), (c - 1, r))
             mask = sum(1 << i for i, n in enumerate(around) if self.rafts.get(n) == piece)
-            self.draw(_sprite("raft").frames[mask], self.ox + c * CELL, self.oy + r * CELL)
+            self.draw(self.named("raft").frames[mask], self.ox + c * CELL, self.oy + r * CELL)
 
     def dual(self, name: str, animation: str, rows: range, belongs) -> None:
         for r in rows:
@@ -136,7 +141,7 @@ class Scene:
                            if belongs(c + dc, r + dr))
                 if mask:
                     x, y = self.centre(c, r)
-                    self.draw(_sprite(name).frame(animation, mask), x, y)
+                    self.draw(self.named(name).frame(animation, mask), x, y)
 
     def mountains(self) -> list[dict]:
         """Few large mountains instead of one per cell.

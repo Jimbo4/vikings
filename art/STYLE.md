@@ -4,6 +4,27 @@ Schermata di riferimento: `uv run pix scene battle` (sorgente `scenes/battle.tom
 
 **In una frase:** forme grandi e piatte, pochi colori, contorno netto, umorismo nelle facce.
 
+## Prospettiva (D-038, in attesa del via)
+
+**Una sola camera: alta, frontale, a 45 gradi.** Esempi: `uv run pix scene view45`, bozze in `sprites/draft`. Gli altri sprite sono ancora da rifare.
+
+- **Ogni cosa è un solido con due facce.** Prima si disegna la faccia superiore vista dall'alto, poi la stessa sagoma scesa di N px: la parte che spunta sotto è il davanti. Mai un profilo, mai una punta: anche la roccia più alta ha una cima piana.
+- **Chiaro sopra, scuro davanti.** Sopra il tono chiaro del materiale, davanti quello scuro. Le sfaccettature rivolte a destra sono ancora più scure.
+- Il terreno non si accorcia: una casella resta 24x24. Gli oggetti sì: un cerchio diventa un'ellisse alta circa 0,6 volte la larghezza.
+- **Ombra** piatta sotto l'oggetto, centrata, 2-3 px più larga e più bassa della base. Chi vola l'ha staccata. In acqua, al suo posto, un'ellisse di schiuma.
+
+| Famiglia | Faccia superiore | Davanti |
+|---|---|---|
+| Ghiaccio | tutta la casella | 4 px |
+| Zattera | tutta la casella | 6 px |
+| Terra | tutta la casella | 9 px |
+| Massiccio | cima piana, almeno metà dell'altezza | 12-20 px |
+| Torre | piano largo 20-24 e profondo 12-14; chi combatte ci sta **sopra**, piedi compresi | 9-16 px, qui si vedono le rune incise |
+| Barca | bordo, parete interna, ponte con l'equipaggio; la vela sta dietro e non copre il ponte | scafo di 6-8 px |
+| Chi nuota | dorso o testa dall'alto | circa un terzo, poi schiuma |
+| Chi vola | schiena e ali aperte; la testa si china verso chi guarda | solo muso e becco |
+| Persone | cappello o capelli | viso e corpo, come oggi |
+
 ## Semplicità
 
 Le regole segnate con ✓ sono controllate da `pix check`.

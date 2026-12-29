@@ -104,6 +104,42 @@ def mountain(variants: list[list[list[int]]], size: list[int], light: str = "2",
     return frames, {"variant": {"from": 0, "count": len(frames), "fps": 0, "loop": False}}
 
 
+def _holds(points: list[list[int]], x: float, y: float) -> bool:
+    """Whether a polygon contains a point."""
+    inside = False
+    for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            inside = not inside
+    return inside
+
+
+def massif(variants: list[list[list]], size: list[int], top: str = "3", light: str = "2", dark: str = "1"):
+    """Rocks seen from above and in front. Each one is a height, the polygon of its top and, if any, of its snow.
+
+    The front is the top moved down by the height: facets that look right are dark. Every variant gives two
+    frames, itself and its mirror image, always lit from the left.
+    """
+    frames, w = [], size[0]
+    for rocks in variants:
+        for flip in (False, True):
+            out = Canvas(*size)
+            for height, *shapes in rocks:
+                face, *snow = [[[w - x, y] for x, y in shape] if flip else shape for shape in shapes]
+                c = Canvas(*size)
+                for x in range(w):
+                    column = [y for y in range(size[1]) if _holds(face, x + .5, y + .5)]
+                    if not column:
+                        continue
+                    edge = [max((y for y in range(size[1]) if _holds(face, x + d + .5, y + .5)), default=None) for d in (-2, 2)]
+                    turns = edge[1] is None or edge[0] is not None and edge[1] < edge[0] - 1
+                    for y in range(column[0], min(column[-1] + height + 1, size[1])):
+                        white = any(_holds(s, x + .5, y + .5) for s in snow)
+                        c.set(x, y, (("6" if white else top) if y <= column[-1] else dark if turns else light))
+                out.blit(c.cleaned().outlined(), -1, -1, clip=True)
+            frames.append(out)
+    return frames, {"variant": {"from": 0, "count": len(frames), "fps": 0, "loop": False}}
+
+
 def coast(steps: int = 4, inset: float = 1):
     """A ring of foam and one of shallow water around any land. One 16-tile set per animation step."""
     frames, animations = [], {}
@@ -141,7 +177,7 @@ def water(size: int = 72, steps: int = 4):
     return frames, {"idle": {"from": 0, "count": steps, "fps": 3, "loop": True}}
 
 
-def raft():
+def raft(front: int = 4):
     """Raft cell: one square platform per cell, tied to the next ones with rope, so cells can be counted.
 
     Index bits say where the same piece continues: 1 = up, 2 = right, 4 = down, 8 = left.
@@ -155,7 +191,7 @@ def raft():
             for x in range(x0, x1):
                 corner = x in (x0, x1 - 1) and y in (y0, y1 - 1)
                 if not corner:
-                    c.set(x - 1, y - 1, "o" if y >= y1 - 5 else "p")
+                    c.set(x - 1, y - 1, "o" if y >= y1 - front - 1 else "p")
         out = c.outlined()
         for k in range(TILE):
             if middle[0] <= k < middle[1]:
