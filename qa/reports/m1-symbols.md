@@ -1,6 +1,20 @@
 # M1: controllo dei simboli e della leggibilità
 
-**Esito: 9 simboli su 10 approvati. Due blocchi prima di A3:** la bindrune Löyly e le saette parallele di torri vicine. Provato il 29/12/2026 sul commit 2eef236.
+**Esito finale: 10 simboli su 10 approvati, nessun blocco. Rune, bindrune e colpi possono entrare in `game/assets/`.** Ricontrollo del 29/12/2026 sul commit 91a8e20.
+
+## Ricontrollo
+
+| Punto | Esito | Cosa ho visto |
+|---|---|---|
+| `loyly` | **Risolto** | Una sola nuvola tonda: a 2x, a colori e in grigio, non ricorda più lettere o simboli |
+| Saette parallele | **Risolto** | 5 fotogrammi ramificati, dietro al corpo. Provati affiancati in verticale e in orizzontale, anche con lo **stesso** fotogramma: nessuno somiglia a una S o a una saetta doppia |
+| Kenaz + Thurisaz | **Risolto** | Freccia, fuoco e scarica si vedono insieme |
+| Kenaz, Berkano, Hagalaz | **Risolto** | Segni più netti; Hagalaz non si legge più come una N. Resta il divieto di ruotarla |
+| `shots` con le 10 coppie | **Fatto** | Comprende ventagli in verticale e due torri in parallelo |
+| Carta selezionata, ombra del masso, barra della vita | Aperti | ART li consegna con effetti e interfaccia; la carta resta di gravità alta |
+| Fotogramma iniziale scelto dall'identificativo del colpo (DEV) | Aperto, non più bloccante | Evita colpi identici affiancati. Si verifica in Q3 |
+
+Da qui in giù c'è il **primo controllo**, sul commit 2eef236, conservato per capire le correzioni.
 
 Comandi: da `art/`, `uv run pix symbols`, `uv run pix scene shots`, `uv run pix scene battle`, le ultime due anche con `--grey`. `shots` mostra 5 coppie di rune su 10 e non contiene Thurisaz + Berkano: ho composto le altre fuori dal repository, con gli sprite veri e le regole di `STYLE.md`.
 
