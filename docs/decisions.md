@@ -27,10 +27,10 @@ Una voce per decisione, con motivo e conseguenze. Per cambiarne una se ne aggiun
 Othala, Sowilo, Tiwaz, Algiz ed Eihwaz non si usano per l'associazione con simboli neonazisti. Vedi `research.md`. Le bindrune sono **disegni fissi approvati uno per uno**, mai segni sovrapposti in automatico: Kenaz + Isa può ricreare Algiz, Laguz doppia Tiwaz. Di Hagalaz si usa solo la forma `ᚺ`. Mai due saette parallele. QA controlla la tavola dei simboli dritti, specchiati e ruotati prima della produzione.
 
 ## D-007: il progetto si chiama "vikings"
-Cartella e repository si chiamano `vikings`, su richiesta dell'utente, che ha scartato "Runefjord". Il nome commerciale del gioco è da scegliere: nel codice compare solo come chiave di traduzione `app.title`, così cambiarlo costa una riga. Prima di M4 servono un controllo su Google Play e nei registri dei marchi.
+Cartella e repository si chiamano `vikings`, su richiesta dell'utente, che ha scartato "Runefjord". Il nome commerciale del gioco è da scegliere (riserve dell'utente: "Valhalla Later" e "Kraken Season"): nel codice compare solo come chiave di traduzione `app.title`, così cambiarlo costa una riga. Prima di M4 servono un controllo su Google Play e nei registri dei marchi.
 
 ## D-008: codice riservato fino a nuova decisione
-Nessuna licenza open source per ora: senza licenza restano validi tutti i diritti d'autore. La scelta spetta all'utente, se il repository diventerà pubblico.
+Nessuna licenza open source per ora: senza licenza restano validi tutti i diritti d'autore. Il repository è pubblico (D-009), quindi chiunque può leggere il codice ma non riutilizzarlo. L'utente può cambiare questa scelta quando vuole.
 
 ## D-009: repository pubblico `Jimbo4/vikings`
 **Motivo:** richiesta dell'utente del 29/12/2026. Ognuno fa push dei propri commit.

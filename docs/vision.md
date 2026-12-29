@@ -108,7 +108,7 @@ Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui s
 
 ### Regole di calcolo
 
-- Contano al massimo 2 copie della stessa runa, sommando torre e Menhir. La seconda potenzia l'effetto e ne cambia l'aspetto.
+- Contano al massimo 2 copie della stessa runa, sommando torre e Menhir. La seconda potenzia l'effetto e ne cambia l'aspetto. Incidere una terza copia sulla stessa torre è rifiutato con una spiegazione; se la terza arriva dal Menhir, non ha effetto e l'interfaccia lo segnala.
 - Le bindrune nascono anche tra una runa propria e una trasmessa. Un Menhir non trasmette ad altri Menhir e due Menhir non si sommano sulla stessa torre.
 - Una runa incisa si può sostituire; la vecchia va persa.
 - Gli effetti secondari (schegge, salti, nubi) colpiscono tutte le quote.

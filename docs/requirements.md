@@ -8,7 +8,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 |---|---|---|
 | **M0** | Fondamenta: ruoli, ricerca, requisiti, progetto | Documenti coerenti, progetto che si avvia |
 | **M1** | Prototipo: capire se è divertente. 1 livello, 4 torri, 5 rune, 3 nemici, zattere | L'utente lo gioca e vuole rigiocarlo; almeno 3 build diverse per torre principale o bindrune vincono almeno il 60% delle partite del bot |
-| **M2** | Primo atto completo con grafica e audio definitivi. 6 torri, 8 rune, 8 bindrune, 10 doni, 1 boss | Una partita di 4 livelli senza bug bloccanti, provata su un telefono vero |
+| **M2** | Primo atto completo con grafica e audio definitivi. 6 torri, 8 rune, 9 bindrune, 10 doni, 1 boss | Una partita di 4 livelli senza bug bloccanti, provata su un telefono vero |
 | **M3** | Contenuti completi: 3 atti, 10 torri, 14 rune, 20 bindrune, 30 doni, 3 boss | Bilanciamento e accessibilità approvati da QA |
 | **M4** | Pubblicità, acquisto, privacy, build per gli store | Percorsi di prova completi su iOS e Android |
 | **M5** | Beta chiusa e pubblicazione | Nessun problema grave aperto |

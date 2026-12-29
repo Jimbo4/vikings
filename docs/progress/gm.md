@@ -7,5 +7,5 @@
 **Prossimo passo:** guardare la schermata finta di ART (`art/build/`) e approvarla o correggerla, poi assegnare A3. Quando DEV consegna D1, assegnare D2 e far partire Q2.
 
 **Da sapere:**
-- Il nome commerciale è in attesa della scelta dell'utente tra 10 proposte.
+- Nome commerciale: l'utente tiene di riserva "Valhalla Later" e "Kraken Season" e valuta altre 10 proposte legate a difesa e battaglia.
 - Nella cartella madre c'è un collegamento temporaneo `runefjord` verso `vikings`: va tolto quando DEV e ART hanno finito il compito in corso.
