@@ -1,7 +1,6 @@
+# Grades: wood, iron with a spiked ball, gilded with a shield.
 size = [30, 38]
 pivot = [15, 32]
-base = [["shadow", 3, 31]]
-over = [["strut", 8, 16], ["beam", 5, 26], ["wheel", 4, 27], ["wheel", 19, 27]]
 
 [parts.shadow]
 outline = ""
@@ -89,14 +88,89 @@ qpo
 qpo
 """
 
-[animations.idle]
+[parts.wheel_2]
+like = "wheel"
+swap = { q = "5", p = "3", o = "2", n = "1", 4 = "j", 3 = "i" }
+[parts.stone_2]
+grid = """
+....5.....
+.5.4554.5.
+..455543..
+..555433..
+5455433325
+.44333322.
+..333322..
+..332221..
+.3.2222.2.
+....2.....
+"""
+[parts.beam_3]
+like = "beam"
+swap = { s = "Y", q = "y", p = "j", o = "i", n = "o" }
+[parts.strut_3]
+like = "strut"
+swap = { q = "y", p = "j", o = "i", n = "o" }
+[parts.cup_3]
+like = "cup"
+swap = { r = "j", x = "i" }
+[parts.badge]
+grid = """
+.qqqo.
+qMMsMo
+qMqpMo
+qMppLo
+qsMLLo
+.oooo.
+"""
+
+[animations.idle_1]
 fps = 2
-frames = [[["arm", 7, 11], ["stone", 3, 3], ["cup", 2, 8]]]
-[animations.attack]
+base = [["shadow", 3, 31]]
+over = [["strut", 8, 16], ["beam", 5, 26], ["wheel", 4, 27], ["wheel", 19, 27]]
+frames = [
+  [["arm", 7, 11], ["stone", 3, 3], ["cup", 2, 8]],
+]
+[animations.attack_1]
 fps = 12
 loop = false
+base = [["shadow", 3, 31]]
+over = [["strut", 8, 16], ["beam", 5, 26], ["wheel", 4, 27], ["wheel", 19, 27]]
 frames = [
   [["arm", 6, 12], ["stone", 2, 4], ["cup", 1, 9]],
   [["arm_up", 14, 8], ["cup", 11, 5]],
   [["arm", 7, 11], ["cup", 2, 8]],
+]
+[animations.idle_2]
+fps = 2
+base = [["shadow", 3, 31]]
+over = [["strut", 8, 16], ["beam", 5, 26], ["wheel_2", 4, 27], ["wheel_2", 19, 27]]
+frames = [
+  [["arm", 7, 11], ["stone_2", 2, 2], ["cup", 2, 8]],
+]
+[animations.attack_2]
+fps = 12
+loop = false
+base = [["shadow", 3, 31]]
+over = [["strut", 8, 16], ["beam", 5, 26], ["wheel_2", 4, 27], ["wheel_2", 19, 27]]
+frames = [
+  [["arm", 6, 12], ["stone_2", 1, 3], ["cup", 1, 9]],
+  [["arm_up", 14, 8], ["cup", 11, 5]],
+  [["arm", 7, 11], ["cup", 2, 8]],
+]
+[animations.idle_3]
+fps = 2
+base = [["shadow", 3, 31]]
+over = [["strut_3", 8, 16], ["beam_3", 5, 26], ["wheel_2", 4, 27], ["wheel_2", 19, 27], ["badge", 12, 22]]
+frames = [
+  [["arm", 7, 11], ["stone_2", 2, 2], ["cup_3", 2, 8]],
+]
+[animations.attack_3]
+fps = 12
+loop = false
+base = [["shadow", 3, 31]]
+over = [["strut_3", 8, 16], ["beam_3", 5, 26], ["wheel_2", 4, 27], ["wheel_2", 19, 27], ["badge", 12, 22]]
+frames = [
+  [["arm", 6, 12], ["stone_2", 1, 3], ["cup_3", 1, 9]],
+  [["arm_up", 14, 8], ["cup_3", 11, 5]],
+  [["arm", 7, 11], ["cup_3", 2, 8]],
 ]

@@ -1,6 +1,6 @@
-size = [26, 44]
-pivot = [13, 38]
-base = [["shadow", 2, 35], ["stone", 5, 4], ["rubble", 2, 33]]
+# One lit stone for every rune the grade transmits. No attack.
+size = [40, 44]
+pivot = [20, 38]
 
 [parts.shadow]
 outline = ""
@@ -74,9 +74,71 @@ swap = { d = "e", 2 = "1" }
 like = "rune_dim"
 swap = { d = "f", 2 = "d" }
 
-[animations.idle]
+[parts.small]
+grid = """
+..66..
+.6643.
+644332
+443321
+44ee21
+43ee21
+43ee21
+43ee21
+433321
+433221
+333221
+332211
+"""
+[parts.small_lit]
+like = "small"
+swap = { e = "f" }
+[parts.shadow_wide]
+outline = ""
+grid = """
+..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+"""
+[parts.band]
+grid = """
+yjjyjjjyjjjjii
+.iiioiiiioiio.
+"""
+
+[animations.idle_1]
 fps = 4
+base = [["shadow", 9, 35], ["stone", 12, 4]]
+over = [["rubble", 9, 33]]
 frames = [
-  [["rune_mid", 9, 14]], [["rune_full", 9, 14]], [["rune_full", 9, 14]],
-  [["rune_mid", 9, 14]], [["rune_dim", 9, 14]], [["rune_dim", 9, 14]],
+  [["rune_mid", 16, 14]],
+  [["rune_full", 16, 14]],
+  [["rune_full", 16, 14]],
+  [["rune_mid", 16, 14]],
+  [["rune_dim", 16, 14]],
+  [["rune_dim", 16, 14]],
+]
+[animations.idle_2]
+fps = 4
+base = [["shadow_wide", 3, 35], ["stone", 12, 4]]
+over = [["rubble", 9, 33]]
+frames = [
+  [["rune_mid", 16, 14], ["small", 30, 24]],
+  [["rune_full", 16, 14], ["small", 30, 24]],
+  [["rune_full", 16, 14], ["small_lit", 30, 24]],
+  [["rune_mid", 16, 14], ["small_lit", 30, 24]],
+  [["rune_dim", 16, 14], ["small", 30, 24]],
+  [["rune_dim", 16, 14], ["small", 30, 24]],
+]
+[animations.idle_3]
+fps = 4
+base = [["shadow_wide", 3, 35], ["stone", 12, 4], ["band", 13, 30]]
+over = [["rubble", 9, 33]]
+frames = [
+  [["rune_mid", 16, 14], ["small", 30, 24], ["small", 4, 24]],
+  [["rune_full", 16, 14], ["small", 30, 24], ["small", 4, 24]],
+  [["rune_full", 16, 14], ["small_lit", 30, 24], ["small", 4, 24]],
+  [["rune_mid", 16, 14], ["small_lit", 30, 24], ["small_lit", 4, 24]],
+  [["rune_dim", 16, 14], ["small", 30, 24], ["small_lit", 4, 24]],
+  [["rune_dim", 16, 14], ["small", 30, 24], ["small", 4, 24]],
 ]

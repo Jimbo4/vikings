@@ -1,7 +1,6 @@
-size = [30, 44]
-pivot = [14, 38]
-base = [["shadow", 4, 36], ["body", 7, 25], ["archer", 8, 5]]
-over = [["deck", 4, 17], ["shield", 5, 19], ["shield_red", 15, 19]]
+# Animations end with the grade: idle_1, attack_1 ... Wood, then half stone, then stone and gold.
+size = [32, 44]
+pivot = [15, 38]
 
 [parts.shadow]
 outline = ""
@@ -90,10 +89,109 @@ grid = """
 .oo...
 """
 
-[animations.idle]
+[parts.body_2]
+grid = """
+mmmmmmmmmmmmmm
+mmmmmmmmmmmmmm
+qpommmmmmmmpon
+qpopommmmopnon
+qponopmmpomnon
+qpommopopmmnon
+44443444434432
+43332433324321
+22222222222221
+44434444344432
+33324333243321
+22222222222221
+44443444434432
+"""
+[parts.body_3]
+grid = """
+mmmmmmmmmmmmmm
+mmmmmmmmmmmmmm
+44443444434432
+43332433324321
+22222222222221
+34443jyyi44432
+43324jKKi33321
+22222jKKi22221
+44434jKKi44432
+33324jKKi43321
+22222222222221
+44443444434432
+43332433324321
+"""
+[parts.deck_3]
+like = "deck"
+swap = { s = "Y", q = "y", p = "j", o = "i", n = "o" }
+[parts.archer_3]
+like = "archer"
+swap = { 5 = "Y", 4 = "y", 3 = "i", j = "r", M = "r", N = "t", L = "x" }
+[parts.pennant]
+grid = """
+.....o
+.MNMMo
+MMMMMo
+.LLMMo
+.....o
+.....o
+.....o
+"""
+[parts.pennant_3]
+like = "pennant"
+swap = { M = "r", N = "t", L = "x" }
+
+[animations.idle_1]
 fps = 2
-frames = [[["bow", 20, 8]], [["bow", 20, 9]]]
-[animations.attack]
+base = [["shadow", 5, 36], ["body", 8, 25], ["archer", 9, 5]]
+over = [["deck", 5, 17], ["shield", 6, 19], ["shield_red", 16, 19]]
+frames = [
+  [["bow", 21, 8]],
+  [["bow", 21, 9]],
+]
+[animations.attack_1]
 fps = 10
 loop = false
-frames = [[["bow_drawn", 19, 8]], [["bow_drawn", 18, 8]], [["bow", 21, 8]]]
+base = [["shadow", 5, 36], ["body", 8, 25], ["archer", 9, 5]]
+over = [["deck", 5, 17], ["shield", 6, 19], ["shield_red", 16, 19]]
+frames = [
+  [["bow_drawn", 20, 8]],
+  [["bow_drawn", 19, 8]],
+  [["bow", 22, 8]],
+]
+[animations.idle_2]
+fps = 2
+base = [["shadow", 5, 36], ["body_2", 8, 25], ["pennant", 2, 9], ["archer", 9, 5]]
+over = [["deck", 5, 17], ["shield", 6, 19], ["shield_red", 16, 19]]
+frames = [
+  [["bow", 21, 8]],
+  [["bow", 21, 9]],
+]
+[animations.attack_2]
+fps = 10
+loop = false
+base = [["shadow", 5, 36], ["body_2", 8, 25], ["pennant", 2, 9], ["archer", 9, 5]]
+over = [["deck", 5, 17], ["shield", 6, 19], ["shield_red", 16, 19]]
+frames = [
+  [["bow_drawn", 20, 8]],
+  [["bow_drawn", 19, 8]],
+  [["bow", 22, 8]],
+]
+[animations.idle_3]
+fps = 2
+base = [["shadow", 5, 36], ["body_3", 8, 25], ["pennant_3", 2, 9], ["archer_3", 9, 5]]
+over = [["deck_3", 5, 17], ["shield", 6, 19], ["shield_red", 16, 19]]
+frames = [
+  [["bow", 21, 8]],
+  [["bow", 21, 9]],
+]
+[animations.attack_3]
+fps = 10
+loop = false
+base = [["shadow", 5, 36], ["body_3", 8, 25], ["pennant_3", 2, 9], ["archer_3", 9, 5]]
+over = [["deck_3", 5, 17], ["shield", 6, 19], ["shield_red", 16, 19]]
+frames = [
+  [["bow_drawn", 20, 8]],
+  [["bow_drawn", 19, 8]],
+  [["bow", 22, 8]],
+]

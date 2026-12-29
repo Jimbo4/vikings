@@ -100,7 +100,8 @@ def _load(path: Path) -> Sprite:
         animations[name] = {"from": len(frames), "count": len(anim["frames"]),
                             "fps": anim.get("fps", 6), "loop": anim.get("loop", True)}
         for layers in anim["frames"]:
-            frames.append(_compose(size, [*raw.get("base", []), *layers, *raw.get("over", [])], built))
+            base, over = (anim.get(k, raw.get(k, [])) for k in ("base", "over"))
+            frames.append(_compose(size, [*base, *layers, *over], built))
     return Sprite(size=size, pivot=tuple(raw["pivot"]), frames=frames, animations=animations, **common)
 
 

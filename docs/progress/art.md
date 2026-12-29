@@ -3,8 +3,8 @@
 **Fatto:** A1 e A2 (approvati, D-014).
 
 **In corso:** A3, un commit per passo, con esportazione in `game/assets/`:
-- [ ] a) caselle, cartello della fermata
-- [ ] b) torri: gradi 1-3, attesa e attacco
+- [x] a) caselle, cartello della fermata
+- [x] b) torri: gradi 1-3, attesa e attacco
 - [ ] c) nemici: `down`, `side`, `up`
 - [ ] d) vichinghi
 - [ ] f) colpi ed effetti: zone, stati, impatti, reazioni

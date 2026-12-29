@@ -1,7 +1,6 @@
-size = [28, 42]
-pivot = [14, 36]
-base = [["shadow", 4, 34], ["foot", 6, 27]]
-over = [["bowl", 4, 18]]
+# Grades: iron bowl, gilded rim and higher flame, dragon heads.
+size = [36, 46]
+pivot = [18, 40]
 [lint]
 outline = "flames are light, they use a red edge instead of ink"
 
@@ -91,6 +90,121 @@ ijyyYYYYYyyjji
 .ijjyYYYyyjji.
 """
 
-[animations.idle]
+[parts.flare]
+outline = "r"
+grid = """
+.......i......
+...i...ii.....
+...ii.iji..i..
+..i.i.ijji.i..
+..ii.ijjji.ii.
+.iji.ijjjiiji.
+.ijiijjyjjiji.
+.ijjijyyyjjji.
+iijjjjyyyjjjji
+ijjjjyyYyyjjji
+ijjjyyYYyyjjji
+ijjyyyYYYyyjji
+ijjyyYYYYyyjji
+ijjyyYYYYYyjji
+ijyyYYYYYYyjji
+ijyYYYYYYYyyji
+.ijyYYYYYyyji.
+.ijjyYYYyyjji.
+"""
+[parts.bowl_2]
+like = "bowl"
+swap = { 4 = "y", 3 = "j", 2 = "3", 1 = "2" }
+[parts.foot_2]
+like = "foot"
+swap = { 5 = "y", 4 = "j", 3 = "3", 2 = "2" }
+[parts.wing]
+outline = "r"
+grid = """
+..i.
+.ii.
+.iji
+ijji
+ijyi
+.jy.
+"""
+[parts.dragon]
+grid = """
+.yyj..
+yjjjj.
+jKjjji
+jjjiji
+.r.jji
+...jji
+..jjji
+..jjio
+...ioo
+"""
+
+[parts.wing_r]
+like = "wing"
+flip = true
+[parts.dragon_r]
+like = "dragon"
+flip = true
+
+[animations.idle_1]
 fps = 7
-frames = [[["flame_1", 7, 5]], [["flame_2", 7, 5]], [["flame_3", 7, 5]], [["flame_2", 7, 6]]]
+base = [["shadow", 8, 38], ["foot", 10, 31]]
+over = [["bowl", 8, 22]]
+frames = [
+  [["flame_1", 11, 9]],
+  [["flame_2", 11, 9]],
+  [["flame_3", 11, 9]],
+  [["flame_2", 11, 10]],
+]
+[animations.attack_1]
+fps = 12
+loop = false
+base = [["shadow", 8, 38], ["foot", 10, 31]]
+over = [["bowl", 8, 22]]
+frames = [
+  [["flame_3", 11, 9]],
+  [["flare", 11, 5]],
+  [["flame_1", 11, 9]],
+]
+[animations.idle_2]
+fps = 7
+base = [["shadow", 8, 38], ["foot_2", 10, 31]]
+over = [["bowl_2", 8, 22]]
+frames = [
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_1", 11, 9]],
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_2", 11, 9]],
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_3", 11, 9]],
+  [["wing", 9, 18], ["wing_r", 23, 17], ["flame_2", 11, 10]],
+]
+[animations.attack_2]
+fps = 12
+loop = false
+base = [["shadow", 8, 38], ["foot_2", 10, 31]]
+over = [["bowl_2", 8, 22]]
+frames = [
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_3", 11, 9]],
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flare", 11, 5]],
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_1", 11, 9]],
+]
+[animations.idle_3]
+fps = 7
+base = [["shadow", 8, 38], ["foot_2", 10, 31]]
+over = [["bowl_2", 8, 22], ["dragon", 3, 17], ["dragon_r", 27, 17]]
+frames = [
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_1", 11, 9]],
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_2", 11, 9]],
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_3", 11, 9]],
+  [["wing", 9, 18], ["wing_r", 23, 17], ["flame_2", 11, 10]],
+]
+[animations.attack_3]
+fps = 12
+loop = false
+base = [["shadow", 8, 38], ["foot_2", 10, 31]]
+over = [["bowl_2", 8, 22], ["dragon", 3, 17], ["dragon_r", 27, 17]]
+frames = [
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_3", 11, 9]],
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flare", 11, 5]],
+  [["wing", 9, 17], ["wing_r", 23, 16], ["flame_1", 11, 9]],
+]
