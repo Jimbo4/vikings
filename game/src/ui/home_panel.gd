@@ -10,6 +10,8 @@ var _wave: Button
 var _cards: Dictionary[String, Button] = {}
 var _costs: Dictionary[String, Label] = {}
 var _slots: Dictionary[String, Array] = {}
+## Opens the runes chosen and not inscribed yet.
+var _hand: Button
 
 
 func setup(battle: Battle) -> void:
@@ -28,6 +30,9 @@ func setup(battle: Battle) -> void:
 	for type: String in s.content.towers:
 		_add_card(type, Rect2(Vector2(x, 30), CARD))
 		x += CARD.x + 1.0
+	_hand = UiKit.button(self, Rect2(Vector2(x, 30), CARD), battle.open_runes, "", "", "GoldButton")
+	Icon.create(_hand, Rect2(14, 8, 13, 13), "")
+	UiKit.label(_hand, Rect2(1, 26, 39, 14), tr("ui.runes"), HORIZONTAL_ALIGNMENT_CENTER, UiKit.SMALL)
 
 
 func refresh() -> void:
@@ -36,6 +41,9 @@ func refresh() -> void:
 	for i: int in _rafts.size():
 		_rafts[i].disabled = s.rafts[i]["placed"] or s.has_enemies()
 		_rafts[i].get_child(0).tint = Color(1, 1, 1, 0.25) if s.rafts[i]["placed"] else (Color(0.6, 0.6, 0.7) if s.has_enemies() else Color.WHITE)
+	_hand.visible = not s.runes.is_empty()
+	if _hand.visible:
+		_hand.get_child(0).symbol = "runes/" + s.runes[0]
 	_wave.disabled = simulation.check({"type": "start_wave"}) != ""
 	_wave.text = _wave_text()
 	for type: String in _cards:
@@ -65,16 +73,11 @@ func _add_card(type: String, rect: Rect2) -> void:
 	var card: Button = UiKit.button(self, rect, Callable(), "", "", "CardButton")
 	card.button_down.connect(_battle.begin_tower.bind(type))
 	var sheet: String = "towers/" + type
-	Icon.create(card, Rect2(1, 1, rect.size.x - 2, 27), sheet, "idle_1")
-	Icon.create(card, Rect2(4, 26, 9, 10), "coin")
-	_costs[type] = UiKit.label(card, Rect2(14, 25, 24, 12))
+	Icon.create(card, Rect2(1, 1, rect.size.x - 2, 23), sheet, "idle_1")
+	Icon.create(card, Rect2(5, 24, 9, 10), "coin")
+	_costs[type] = UiKit.label(card, Rect2(15, 23, 24, 12))
 	var slots: Array[Icon] = []
 	for i: int in _battle.simulation.state.content.rules["rune_slots"]:
-		var back := ColorRect.new()
-		back.color = Palette.INK
-		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(back)
-		UiKit.place(back, Rect2(2 + i * 12.5, 36, 11.5, 11))
-		slots.append(Icon.create(back, Rect2(0, 0, 11.5, 11), ""))
+		slots.append(UiKit.slot(card, Vector2(1 + i * 13, CARD.y - 14)))
 	_cards[type] = card
 	_slots[type] = slots

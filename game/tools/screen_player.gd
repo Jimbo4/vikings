@@ -1,0 +1,101 @@
+class_name ScreenPlayer
+extends RefCounted
+## Plays the real game screen with simulated touches. Shared by tests and shoot.gd.
+
+const FRAME := 1.0 / 30.0
+const BOT_EVERY := 15
+
+var battle: Battle
+var _viewport: Viewport
+
+
+## Opens the battle inside `viewport`, which must already be in the tree.
+func _init(viewport: Viewport, content: Content, match_seed: int = 1) -> void:
+	_viewport = viewport
+	battle = Battle.new()
+	battle.set_process(false)
+	viewport.add_child(battle)
+	battle.start(content, "fjord_01", match_seed)
+	battle.advance(0.0)
+
+
+func tap(pos: Vector2) -> void:
+	press(pos, true)
+	press(pos, false)
+	battle.advance(0.0)
+
+
+func tap_cell(cell: Vector2i) -> void:
+	tap(battle.layout.to_canvas(SimGrid.center(cell)))
+
+
+## Touches the first visible button with that icon or text, only in the window
+## when one is open. False if there is none.
+func tap_button(mark: String) -> bool:
+	var window: Modal = open_window()
+	for button: Button in _buttons(window if window != null else battle):
+		var icons: Array = button.get_children().filter(func(child: Node) -> bool: return child is Icon and child.symbol == mark)
+		if button.text.contains(mark) or not icons.is_empty():
+			tap(button.get_global_rect().get_center())
+			return true
+	return false
+
+
+func press(pos: Vector2, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	event.pressed = pressed
+	event.position = pos
+	event.global_position = pos
+	_viewport.push_input(event, true)
+
+
+func move(pos: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT
+	event.position = pos
+	event.global_position = pos
+	_viewport.push_input(event, true)
+
+
+func drag(from: Vector2, to: Vector2) -> void:
+	press(from, true)
+	for i: int in 5:
+		move(from.lerp(to, (i + 1) / 5.0))
+	press(to, false)
+	battle.advance(0.0)
+
+
+func play(seconds: float) -> void:
+	for i: int in ceili(seconds / FRAME):
+		battle.advance(FRAME)
+
+
+## Plays with a bot on the field and the first button of every window that opens.
+## Stops at the result, or when `until` returns true.
+func play_with(bot: Bot, seconds: float, until: Callable = Callable()) -> void:
+	for i: int in ceili(seconds / FRAME):
+		if until.is_valid() and until.call():
+			return
+		var window: Modal = open_window()
+		if window is EndWindow:
+			return
+		if i % BOT_EVERY == 0:
+			if window != null:
+				tap(_buttons(window)[0].get_global_rect().get_center())
+			elif bot != null and not battle.simulation.is_over():
+				bot.act(battle.simulation)
+		battle.advance(FRAME)
+
+
+func open_window() -> Modal:
+	for window: Node in battle.find_children("*", "Control", true, false):
+		if window is Modal and window.visible:
+			return window
+	return null
+
+
+static func _buttons(parent: Node) -> Array:
+	return parent.find_children("*", "Button", true, false).filter(func(button: Button) -> bool:
+		return button.is_visible_in_tree() and not button.disabled)

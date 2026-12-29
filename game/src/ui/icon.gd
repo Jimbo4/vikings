@@ -35,13 +35,21 @@ func _draw() -> void:
 		return
 	var sheet: SpriteSheet = SpriteSheet.find(symbol if symbol.contains("/") else "ui/" + symbol)
 	if sheet != null and cells.is_empty():
-		var fit: float = minf(1.0, minf(size.x / sheet.frame_size.x, size.y / sheet.frame_size.y))
-		var shown: Vector2 = sheet.frame_size * fit
-		draw_texture_rect_region(sheet.texture, Rect2((size - shown) / 2.0, shown), sheet.region(sheet.frame_at(sheet.pick([animation]), 0.0)), tint)
+		_draw_sprite(sheet)
 		return
 	draw_set_transform(size / 2.0)
 	_draw_symbol()
 	draw_set_transform(Vector2.ZERO)
+
+
+## Never scaled (art/STYLE.md). A sprite larger than the icon is centred, keeps
+## its top and loses the rest.
+func _draw_sprite(sheet: SpriteSheet) -> void:
+	var source: Rect2 = sheet.visible_region(sheet.frame_at(sheet.pick([animation]), 0.0))
+	var shown: Vector2 = source.size.min(size.floor())
+	source.position.x += floorf((source.size.x - shown.x) / 2.0)
+	source.size = shown
+	draw_texture_rect_region(sheet.texture, Rect2(((size - shown) / 2.0).floor(), shown), source, tint)
 
 
 func _draw_symbol() -> void:
@@ -53,6 +61,8 @@ func _draw_symbol() -> void:
 		"viking":
 			draw_colored_polygon([Vector2(-5, -5), Vector2(-3, -1), Vector2(3, -1), Vector2(5, -5), Vector2(4, 1), Vector2(-4, 1)], Palette.STONE_LIGHT)
 			draw_rect(Rect2(-3, 0, 6, 4), Color("f2b48c"))
+		"wave":
+			draw_polyline([Vector2(-6, 2), Vector2(-3, -2), Vector2(0, 2), Vector2(3, -2), Vector2(6, 2)], Palette.BLUE_LIGHT, 2.0)
 		"pause":
 			draw_rect(Rect2(-5, -5, 4, 10), Palette.SNOW)
 			draw_rect(Rect2(1, -5, 4, 10), Palette.SNOW)

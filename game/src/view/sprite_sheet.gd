@@ -12,6 +12,8 @@ var frame_size: Vector2
 var pivot: Vector2
 var animations: Dictionary
 
+var _visible: Dictionary[int, Rect2] = {}
+
 
 ## For example find("towers/lookout"). Null when ART has not delivered it yet.
 static func find(path: String) -> SpriteSheet:
@@ -59,6 +61,21 @@ func frame_at(animation: String, seconds: float, offset: int = 0) -> int:
 
 func region(frame: int) -> Rect2:
 	return Rect2(Vector2(frame * frame_size.x, 0.0), frame_size)
+
+
+## The part of a frame that is not transparent.
+func visible_region(frame: int) -> Rect2:
+	if not _visible.has(frame):
+		var whole: Rect2 = region(frame)
+		var image: Image = texture.get_image()
+		if image != null and not image.is_empty():
+			if image.is_compressed():
+				image.decompress()
+			var used: Rect2i = image.get_region(Rect2i(whole)).get_used_rect()
+			if used.has_area():
+				whole = Rect2(whole.position + Vector2(used.position), used.size)
+		_visible[frame] = whole
+	return _visible[frame]
 
 
 ## Draws a frame with its pivot on `pos`, mirrored or turned around the pivot.

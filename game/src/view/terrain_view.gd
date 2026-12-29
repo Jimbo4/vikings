@@ -14,11 +14,13 @@ var grid: SimGrid
 var map: Array
 
 var _step: int = -1
+var _mountains: Array[Mountains] = []
 
 
 func show_level(new_grid: SimGrid, new_map: Array) -> void:
 	grid = new_grid
 	map = new_map
+	_mountains = Mountains.arrange(func(cell: Vector2i) -> bool: return _symbol(cell) == "X")
 	queue_redraw()
 
 
@@ -55,15 +57,11 @@ func _draw() -> void:
 	for symbol: String in LAND:
 		_draw_dual(LAND[symbol], "mask", first, last, func(cell: Vector2i) -> bool: return _symbol(cell) == symbol, PLACEHOLDERS[symbol])
 	_draw_rafts()
-	var cliff: SpriteSheet = SpriteSheet.find("tiles/cliff")
-	if cliff == null:
-		return
-	for y: int in range(first.y, SimGrid.HEIGHT):
-		for x: int in range(first.x, last.x + 1):
-			if _symbol(Vector2i(x, y)) == "X":
-				var animation: String = cliff.pick(["variant"])
-				cliff.draw(self, cliff.frame_at(animation, 0.0, 0) + posmod(x * 5 + y * 3, int(cliff.animations[animation]["count"])),
-						layout.to_canvas(Vector2(x, y) + Vector2.ONE * 0.5))
+	for mountain: Mountains in _mountains:
+		var sheet: SpriteSheet = SpriteSheet.find(mountain.sprite())
+		if sheet != null:
+			var variants: Dictionary = sheet.animations[sheet.pick(["variant"])]
+			sheet.draw(self, int(variants["from"]) + mountain.variant % int(variants["count"]), layout.to_canvas(mountain.center))
 
 
 func _draw_water() -> void:

@@ -61,6 +61,16 @@ static func button(parent: Control, rect: Rect2, action: Callable, text: String 
 	return result
 
 
+## Dark square that holds a rune; returns the icon to fill.
+static func slot(parent: Control, pos: Vector2) -> Icon:
+	var back := ColorRect.new()
+	back.color = Palette.INK
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(back)
+	place(back, Rect2(pos + Vector2.ONE, Vector2(11.0, 11.0)))
+	return Icon.create(back, Rect2(-1, -1, 13, 13), "")
+
+
 static func label(parent: Control, rect: Rect2, text: String = "", align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT, font_size: int = FONT_SIZE) -> Label:
 	var result := Label.new()
 	result.text = text

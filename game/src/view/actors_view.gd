@@ -91,8 +91,10 @@ func _draw() -> void:
 	for enemy: Enemy in s.enemies:
 		if enemy.layer == Enemy.LAYER_FLYING:
 			_draw_enemy(enemy)
-	for shot: Projectile in s.projectiles:
-		_draw_shot(shot)
+	# After the end nothing moves any more: shots would hang in the air.
+	if not simulation.is_over():
+		for shot: Projectile in s.projectiles:
+			_draw_shot(shot)
 	effects.draw(self, layout, clock)
 	for enemy: Enemy in s.enemies:
 		_draw_health(enemy)

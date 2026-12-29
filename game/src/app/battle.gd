@@ -9,6 +9,8 @@ const MAX_STEPS := 6
 const FINGER_OFFSET := Vector2(0.0, -30.0)
 const DRAG_START := 5.0
 const NOTICE_SECONDS := 2.5
+## Time to see the last jump, or the party, before the result.
+const END_DELAY := 2.2
 
 var simulation: Simulation
 var layout: BattleLayout
@@ -16,22 +18,25 @@ var placement: Placement
 var selected: Tower
 var speed: int = 1
 var paused := false
+## Seconds since the start, also while the game is paused.
+var real_clock: float = 0.0
 
 var _content: Content
 var _level_id: String
 var _clock: float = 0.0
-var _real_clock: float = 0.0
 var _pending: float = 0.0
 var _notice_until: float = 0.0
 var _press_pos := Vector2.INF
 var _press_confirms := false
 var _dragging := false
+var _ended_at: float = INF
 
 var _viewport := SubViewport.new()
 var _screen := SubViewportContainer.new()
 var _terrain := TerrainView.new()
 var _planning := PlanningView.new()
 var _actors := ActorsView.new()
+var _shore := ShoreView.new()
 var _interface := Control.new()
 var _back: Panel
 var _hud: Hud
@@ -39,24 +44,29 @@ var _home: HomePanel
 var _placing: PlacementPanel
 var _tower: TowerPanel
 var _notice: Label
+var _shouts: Shouts
+var _runes: RuneWindow
+var _discovery: DiscoveryWindow
+var _end: EndWindow
 
 
 func _init() -> void:
 	theme = UiKit.theme()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	# The world is drawn at one pixel per canvas unit and enlarged without blur.
 	_screen.stretch = true
 	_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	_viewport.gui_disable_input = true
 	_viewport.disable_3d = true
 	add_child(_screen)
 	_screen.add_child(_viewport)
-	for view: Node2D in [_terrain, _planning, _actors]:
+	for view: Node2D in [_terrain, _planning, _actors, _shore]:
 		_viewport.add_child(view)
 	_interface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_interface)
 
 
@@ -73,12 +83,18 @@ func start(content: Content, level_id: String, match_seed: int) -> void:
 	paused = false
 	_clock = 0.0
 	_pending = 0.0
+	_ended_at = INF
 	_actors.show_match(simulation)
+	_shore.show_match(simulation)
 	_planning.simulation = simulation
 	_planning.refresh_routes()
 	_build_interface()
 	_arrange()
 	_terrain.show_level(simulation.state.grid, simulation.state.level["map"])
+
+
+func restart() -> void:
+	start(_content, _level_id, randi())
 
 
 func _build_interface() -> void:
@@ -94,6 +110,15 @@ func _build_interface() -> void:
 		panel.call("setup", self)
 	_notice = UiKit.paragraph(_interface, Rect2(), "", HORIZONTAL_ALIGNMENT_CENTER)
 	_notice.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_shouts = Shouts.new()
+	_shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_interface.add_child(_shouts)
+	_runes = RuneWindow.new()
+	_discovery = DiscoveryWindow.new()
+	_end = EndWindow.new()
+	for window: Modal in [_runes, _discovery, _end]:
+		_interface.add_child(window)
+		window.setup(self)
 
 
 func _arrange() -> void:
@@ -101,14 +126,14 @@ func _arrange() -> void:
 		return
 	var margins: Vector2 = _safe_margins()
 	layout = BattleLayout.new(size, margins.x, margins.y)
-	for view: Node2D in [_terrain, _planning, _actors]:
+	for view: Node2D in [_terrain, _planning, _actors, _shore]:
 		view.set("layout", layout)
 	_terrain.queue_redraw()
 	_hud.position = Vector2(layout.left, layout.top)
 	UiKit.place(_back, Rect2(-2.0, layout.panel.position.y, layout.size.x + 4.0, layout.panel.size.y + 2.0))
 	for panel: Control in [_home, _placing, _tower]:
 		panel.position = layout.panel.position + Vector2(0.0, 1.0)
-	UiKit.place(_notice, Rect2(layout.left + 8.0, layout.shore.position.y - 30.0, BattleLayout.WIDTH - 16.0, 28.0))
+	UiKit.place(_notice, Rect2(layout.left + 8.0, layout.shore.position.y - 40.0, BattleLayout.WIDTH - 16.0, 28.0))
 
 
 ## Heights hidden by the notch and by the system bar, in canvas units.
@@ -129,33 +154,64 @@ func _process(delta: float) -> void:
 
 ## One frame. Tests call it directly.
 func advance(delta: float) -> void:
-	_real_clock += delta
-	if not is_stopped():
+	real_clock += delta
+	if not is_stopped() or simulation.is_over():
 		_clock += delta * speed
+	if not is_stopped():
 		_pending = minf(_pending + delta * speed * SimState.TICK_RATE, MAX_STEPS)
 		while _pending >= 1.0 and not is_stopped():
 			_pending -= 1.0
 			_actors.remember_positions()
 			simulation.step()
 			_handle_events()
-	_terrain.advance(_real_clock)
+	_terrain.advance(real_clock)
 	_planning.placement = placement
 	_planning.selected = selected
-	_planning.advance(_real_clock)
+	_planning.advance(real_clock)
 	_actors.advance(_clock, _pending)
+	_shore.advance(_clock)
+	_shouts.advance(real_clock)
+	if real_clock - _ended_at >= END_DELAY:
+		_ended_at = INF
+		_end.open_result()
 	_refresh_panels()
 
 
 func is_stopped() -> bool:
-	return paused or simulation.is_over()
+	return paused or simulation.is_over() or _runes.visible or _discovery.visible or _is_placing_raft()
+
+
+## Rafts go in the water only between two waves: the countdown waits for them.
+func _is_placing_raft() -> bool:
+	return placement != null and placement.is_raft() and simulation.state.phase == SimState.PHASE_INTERMISSION
 
 
 func _handle_events() -> void:
 	for event: Dictionary in simulation.take_events():
 		_actors.show_event(event)
-		if event["type"] == "raft_placed":
-			_planning.refresh_routes()
-			_terrain.queue_redraw()
+		match event["type"]:
+			"raft_placed":
+				_planning.refresh_routes()
+				_terrain.queue_redraw()
+			"rune_offered":
+				cancel()
+				_runes.open_next()
+			"bindrune_discovered":
+				_discovery.announce(event["bindrune"])
+			"enemy_leaked":
+				_show_jumps(event)
+			"match_ended":
+				cancel()
+				_ended_at = real_clock
+
+
+func _show_jumps(event: Dictionary) -> void:
+	var leaving: Array = event["vikings"]
+	for i: int in leaving.size():
+		var viking: String = leaving[i]
+		_shore.jump(viking, event["pos"])
+		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
+		_shouts.say(viking, is_last, _shore.place_of(viking) - Vector2(0.0, 24.0), Rect2(layout.left, 0.0, BattleLayout.WIDTH, size.y), real_clock)
 
 
 func _refresh_panels() -> void:
@@ -165,12 +221,12 @@ func _refresh_panels() -> void:
 	for panel: Control in [_hud, _home, _placing, _tower]:
 		if panel.visible:
 			panel.call("refresh")
-	_notice.visible = _real_clock < _notice_until
+	_notice.visible = real_clock < _notice_until
 
 
 func notify(text: String) -> void:
 	_notice.text = text
-	_notice_until = _real_clock + NOTICE_SECONDS
+	_notice_until = real_clock + NOTICE_SECONDS
 
 
 ## Sends a move and shows the reason when it is refused.
@@ -188,6 +244,11 @@ func toggle_pause() -> void:
 
 func toggle_speed() -> void:
 	speed = 3 - speed
+
+
+func open_runes() -> void:
+	cancel()
+	_runes.open_next()
 
 
 func call_wave() -> void:

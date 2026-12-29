@@ -5,14 +5,17 @@
 **In corso:** M1-D2, un commit per passo:
 - [x] a) campo e nemici a schermo: `src/view/` disegna lo stato, `src/app/battle.gd` fa scorrere il tempo
 - [x] b) costruzione con soli tocchi, miglioramento, vendita, ondata, pausa, velocità.
-- [ ] c) zattere con anteprima del percorso e rotazione
-- [ ] d) scelta e incisione delle rune, annuncio delle bindrune, "???"
-- [ ] e) vichinghi sulla riva, grido nel fumetto (G-21), vittoria e sconfitta. Nomi e gridi in `strings.csv` restano come sono (GM); in più, l'ultimo rimasto, chiunque sia, grida `viking.last_farewell`
+- [x] c) zattere con anteprima del percorso e rotazione
+- [x] d) scelta e incisione delle rune, annuncio delle bindrune, "???"
+- [x] e) vichinghi sulla riva, grido nel fumetto (G-21), vittoria e sconfitta. Nomi e gridi in `strings.csv` restano come sono (GM); in più, l'ultimo rimasto, chiunque sia, grida `viking.last_farewell`
 - [ ] f) esportazione web servita solo sulla rete locale; template ufficiali di Godot 4.8
 
 **Prossimo passo:** `godot --path game`, poi il primo passo non spuntato.
 
 **Da sapere:**
+- `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
+- Il conto alla rovescia tra le ondate si ferma mentre si posa una zattera, come durante la scelta delle rune.
+- La finestra di incisione supporta solo `rune_target = "type"`; con `"tower"` la simulazione funziona ma manca l'interfaccia.
 - `godot --path game --script res://tools/shoot.gd -- --help`: gioca una sequenza di tocchi e salva schermate. `tests/unit/test_battle_screen.gd` prova la schermata con tocchi simulati, senza finestra.
 - Gli elementi dell'interfaccia sono segnaposto disegnati in `src/ui/icon.gd`: un file `game/assets/ui/<nome>` con lo stesso nome li sostituisce da solo.
 - Dopo un clone, o dopo aver aggiunto uno script con `class_name`, serve `godot --headless --path game --import`. Al primo import Godot segnala che mancano le traduzioni: è normale, le sta creando.

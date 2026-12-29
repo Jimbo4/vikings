@@ -5,6 +5,7 @@ const PHONE := Vector2i(216, 468)
 const ROCK := Vector2i(4, 2)
 
 var _screen: SubViewport
+var _player: ScreenPlayer
 var _battle: Battle
 
 
@@ -12,53 +13,24 @@ func _open(size: Vector2i = PHONE) -> void:
 	_screen = SubViewport.new()
 	_screen.size = size
 	(Engine.get_main_loop() as SceneTree).root.add_child(_screen)
-	_battle = Battle.new()
-	_battle.set_process(false)
-	_screen.add_child(_battle)
-	_battle.start(content_with(), "fjord_01", 1)
-	_battle.advance(0.0)
+	_player = ScreenPlayer.new(_screen, content_with())
+	_battle = _player.battle
 
 
 func _close() -> void:
 	_screen.free()
 
 
-func _tap(pos: Vector2) -> void:
-	for pressed: bool in [true, false]:
-		_button(pos, pressed)
-	_battle.advance(0.0)
-
-
-func _button(pos: Vector2, pressed: bool) -> void:
-	var event := InputEventMouseButton.new()
-	event.button_index = MOUSE_BUTTON_LEFT
-	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
-	event.pressed = pressed
-	event.position = pos
-	event.global_position = pos
-	_screen.push_input(event, true)
-
-
 func _tap_cell(cell: Vector2i) -> void:
-	_tap(_battle.layout.to_canvas(SimGrid.center(cell)))
+	_player.tap_cell(cell)
 
 
-## Touches the visible button found by its icon or by a part of its text.
 func _tap_button(mark: String) -> void:
-	for node: Node in _battle.find_children("*", "Button", true, false):
-		var button: Button = node
-		var matches: bool = button.text.contains(mark)
-		for child: Node in button.get_children():
-			matches = matches or (child is Icon and child.symbol == mark)
-		if matches and button.is_visible_in_tree():
-			_tap(button.get_global_rect().get_center())
-			return
-	check(false, "no visible button for " + mark)
+	check(_player.tap_button(mark), "no visible button for " + mark)
 
 
 func _play(seconds: float) -> void:
-	for i: int in ceili(seconds * 30.0):
-		_battle.advance(1.0 / 30.0)
+	_player.play(seconds)
 
 
 func test_build_from_card_then_cell() -> void:
@@ -86,7 +58,7 @@ func test_build_from_cell_then_card_and_second_touch() -> void:
 func test_placement_snaps_and_cancels() -> void:
 	_open()
 	_tap_button("towers/lookout")
-	_tap(_battle.layout.to_canvas(Vector2(5.2, 2.5)))
+	_player.tap(_battle.layout.to_canvas(Vector2(5.2, 2.5)))
 	equal(_battle.placement.cell, ROCK, "touching the water next to a rock")
 	_tap_button("close")
 	check(_battle.placement == null and _battle.simulation.state.gold == 150, "cancelling costs nothing")
@@ -130,3 +102,134 @@ func test_layout_fits_every_shape() -> void:
 			check(layout.field.y >= 0.0 and layout.left >= 0.0, "%s: field inside" % size)
 			check(layout.shore.size.y >= BattleLayout.SHORE_MIN, "%s: shore visible" % size)
 			check(layout.panel.size.y >= BattleLayout.PANEL_HEIGHT, "%s: panel complete" % size)
+
+
+func test_raft_with_preview_and_rotation() -> void:
+	_open()
+	var before: Array = _battle.simulation.routes()[0]
+	_player.tap(_battle._home.get_global_rect().position + Vector2(45, 14))
+	check(_battle.placement != null and _battle.placement.is_raft(), "touching a raft starts the placement")
+	_tap_cell(before[4])
+	check(_battle.placement.can_confirm(), "the raft fits: " + _battle.placement.error)
+	check(_battle.placement.routes[0] != before, "the preview shows the new route")
+	var cells: Array = _battle.placement.cells
+	_tap_button("rotate")
+	check(_battle.placement.cells != cells, "it turns")
+	_tap_button("confirm")
+	check(_battle.simulation.state.rafts[1]["placed"], "the raft is in the water")
+	_close()
+
+
+func test_countdown_waits_for_the_raft() -> void:
+	_open()
+	_battle.simulation.state.phase = SimState.PHASE_INTERMISSION
+	_battle.simulation.state.intermission_ticks = 100
+	_play(1.0)
+	var left: int = _battle.simulation.state.intermission_ticks
+	check(left < 100, "the countdown runs")
+	_battle.begin_raft(0)
+	_play(1.0)
+	equal(_battle.simulation.state.intermission_ticks, left, "ticks left while placing a raft")
+	_battle.cancel()
+	_play(1.0)
+	check(_battle.simulation.state.intermission_ticks < left, "then it goes on")
+	_close()
+
+
+func test_rune_choice_replacement_and_discovery() -> void:
+	_open()
+	var s: SimState = _battle.simulation.state
+	s.offers.append(["kenaz", "isa"])
+	_battle.open_runes()
+	_play(0.5)
+	var tick: int = s.tick
+	_play(0.5)
+	equal(s.tick, tick, "the battle waits for the choice")
+	_tap_button("runes/kenaz")
+	_tap_button("towers/catapult")
+	equal(s.inscriptions["catapult"], ["kenaz"], "runes of the catapult")
+	check(_player.open_window() == null, "the window closes")
+	s.runes.assign(["berkano"])
+	s.inscriptions["catapult"].assign(["kenaz", "isa", "isa"])
+	_battle.open_runes()
+	_play(0.5)
+	_tap_button("towers/catapult")
+	_tap_button("runes/isa")
+	equal(s.inscriptions["catapult"], ["kenaz", "berkano", "isa"], "the second rune is replaced")
+	check(_player.open_window() is DiscoveryWindow, "new bindrunes are announced")
+	_close()
+
+
+func test_windows_stay_inside_the_smallest_screen() -> void:
+	_open(Vector2i(216, 384))
+	var s: SimState = _battle.simulation.state
+	s.offers.append(["kenaz", "isa"])
+	for type: String in s.inscriptions:
+		s.inscriptions[type].assign(["kenaz", "isa", "berkano"])
+	_battle.open_runes()
+	_play(0.5)
+	for mark: String in ["runes/kenaz", "towers/catapult", ""]:
+		var window: Rect2 = _player.open_window().body.get_global_rect()
+		check(Rect2(Vector2.ZERO, _screen.size).encloses(window), "%s before %s" % [window, mark])
+		if mark != "":
+			_tap_button(mark)
+	_close()
+
+
+func test_later_keeps_the_rune() -> void:
+	_open()
+	_battle.simulation.state.runes.append("isa")
+	_battle.open_runes()
+	_play(0.5)
+	_tap_button(_battle.tr("ui.later"))
+	check(_player.open_window() == null, "closed")
+	_tap_button("runes/isa")
+	check(_player.open_window() is RuneWindow, "the rune in hand opens it again")
+	_close()
+
+
+func test_last_viking_has_the_last_word() -> void:
+	equal(Shouts.line_key("viking_04", false), "viking.viking_04.farewell", "normal line")
+	equal(Shouts.line_key("viking_04", true), "viking.last_farewell", "last viking")
+
+
+func test_defeat_and_new_match() -> void:
+	_open()
+	_player.play_with(IdleBot.new(), 400.0)
+	check(_battle.simulation.is_over() and not _battle.simulation.is_won(), "nobody defends the shore")
+	check(_player.open_window() is EndWindow, "the result is shown")
+	_play(0.5)
+	_tap_button(_battle.tr("ui.play_again"))
+	equal(_battle.simulation.state.vikings.size(), 10, "vikings of the new match")
+	check(_player.open_window() == null, "the window closes")
+	_close()
+
+
+func test_full_match_through_the_screen() -> void:
+	_open()
+	var bot: Bot = load("res://tools/example_bot.gd").new()
+	bot.start(_battle.simulation)
+	_player.play_with(bot, 600.0)
+	check(_battle.simulation.is_over(), "the match ends")
+	equal(_battle.simulation.state.waves_started, 6, "waves")
+	check(_player.open_window() is EndWindow, "the result is shown")
+	_close()
+
+
+func test_mountains_cover_each_cliff_once() -> void:
+	var map: Array = content_with().levels["fjord_01"]["map"]
+	var is_cliff: Callable = func(cell: Vector2i) -> bool: return map[maxi(cell.y, 0)][clampi(cell.x, 0, SimGrid.WIDTH - 1)] == "X"
+	var covered: Dictionary[Vector2i, bool] = {}
+	for mountain: Mountains in Mountains.arrange(is_cliff):
+		for cell: Vector2i in mountain.cells:
+			check(is_cliff.call(cell) and not covered.has(cell), "cell %s" % cell)
+			covered[cell] = true
+	for y: int in SimGrid.HEIGHT:
+		for x: int in SimGrid.WIDTH:
+			equal(covered.has(Vector2i(x, y)), is_cliff.call(Vector2i(x, y)), "cell %d, %d" % [x, y])
+
+
+## Calls every wave and builds nothing.
+class IdleBot extends Bot:
+	func act(simulation: Simulation) -> void:
+		simulation.apply({"type": "start_wave"})

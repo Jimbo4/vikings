@@ -14,12 +14,16 @@ Steps, in order. Positions are canvas units, 216 wide on phones:
   run:S          Play S seconds, as fast as possible.
   gold:N         Set the gold (to reach a scene quickly).
   runes:A,B      Put runes in the player's hand.
-  do:JSON        Send a command to the simulation.
+  do:JSON        Send a command, for example {"type":"build","tower":"menhir","cell":[4,2]}.
+  bot:S          Let the example bot play up to S seconds.
+  window:S       Let it play until a window opens, or up to S seconds.
   shot:FILE      Save a PNG."""
 
 const BASE := Vector2(216.0, 384.0)
 
+var _player: ScreenPlayer
 var _battle: Battle
+var _bot: Bot
 ## Stands for the screen of the device, stretched like the real window.
 var _device := SubViewport.new()
 
@@ -50,11 +54,8 @@ func _run() -> void:
 	_device.oversampling_override = ratio
 	_device.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(_device)
-	_battle = Battle.new()
-	_device.add_child(_battle)
-	await process_frame
-	_battle.start(Content.load_default(), "fjord_01", int(options["seed"]))
-	_battle.set_process(false)
+	_player = ScreenPlayer.new(_device, Content.load_default(), int(options["seed"]))
+	_battle = _player.battle
 	await _frames(2)
 	for step: String in steps:
 		await _do(step.get_slice(":", 0), step.substr(step.find(":") + 1))
@@ -65,19 +66,18 @@ func _do(action: String, value: String) -> void:
 	var numbers: PackedFloat64Array = value.split_floats(",")
 	match action:
 		"tap":
-			await _tap(Vector2(numbers[0], numbers[1]))
+			_player.tap(Vector2(numbers[0], numbers[1]))
 		"cell":
-			await _tap(_battle.layout.to_canvas(Vector2(numbers[0] + 0.5, numbers[1] + 0.5)))
+			_player.tap_cell(Vector2i(int(numbers[0]), int(numbers[1])))
 		"drag":
-			_mouse(Vector2(numbers[0], numbers[1]), true)
-			for i: int in 5:
-				_move(Vector2(numbers[0], numbers[1]).lerp(Vector2(numbers[2], numbers[3]), (i + 1) / 5.0))
-			_mouse(Vector2(numbers[2], numbers[3]), false)
-			await _frames(1)
+			_player.drag(Vector2(numbers[0], numbers[1]), Vector2(numbers[2], numbers[3]))
 		"run":
-			for i: int in roundi(numbers[0] * 60.0):
-				_battle.advance(1.0 / 60.0)
-			await _frames(1)
+			_player.play(numbers[0])
+		"bot", "window":
+			if _bot == null:
+				_bot = load("res://tools/example_bot.gd").new()
+				_bot.start(_battle.simulation)
+			_player.play_with(_bot, numbers[0], func() -> bool: return action == "window" and _player.open_window() != null)
 		"gold":
 			_battle.simulation.state.gold = int(numbers[0])
 		"runes":
@@ -91,29 +91,6 @@ func _do(action: String, value: String) -> void:
 			_device.get_texture().get_image().save_png(value)
 		_:
 			printerr("Unknown step: ", action)
-
-
-func _tap(pos: Vector2) -> void:
-	_mouse(pos, true)
-	_mouse(pos, false)
-	_battle.advance(0.0)
-	await _frames(1)
-
-
-func _mouse(pos: Vector2, pressed: bool) -> void:
-	var event := InputEventMouseButton.new()
-	event.button_index = MOUSE_BUTTON_LEFT
-	event.pressed = pressed
-	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
-	event.position = pos
-	_device.push_input(event, true)
-
-
-func _move(pos: Vector2) -> void:
-	var event := InputEventMouseMotion.new()
-	event.button_mask = MOUSE_BUTTON_MASK_LEFT
-	event.position = pos
-	_device.push_input(event, true)
 
 
 func _frames(count: int) -> void:
