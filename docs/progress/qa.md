@@ -19,12 +19,13 @@
 - M2 gruppo A, punto 3: `qa/reports/m2-group-a.md`. Nuovi: `test_save_chaos.gd`, `tower_lab.gd`; `real_launch.gd` passa dalla mappa.
 - M2 gruppo A approvato (088a6d7), difetti corretti (e65d6c1).
 - M2 gruppo B, punto 1: il bot gioca il livello 2 (valuta la rotta con entrambi i gruppi di lastre, sa che il Braciere scioglie), usa nodi, offerte di 1-3 rune e cambio d'offerta. `rune_measure.gd` prova Laguz, spinte e torri che colpiscono solo i volanti.
+- M2 gruppo R, punto 1: il tocco su Medio perso dopo la vittoria è un difetto della prova, non del gioco. Se il mouse vero si muove sulla finestra tra pressione e rilascio, Godot annulla il tocco (riprodotto sempre, anche in e65d6c1). `real_launch.gd` ora ignora il puntatore vero.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Gruppo B, punto 2, quando DEV consegna: giro unico su livello 2, tre difficoltà, albero vuoto e pieno (G-20), G-16, salvataggi vecchi. Comandi: `qa/balance.py --seeds 40 --level fjord_02 --difficulty ... [--loadout all]`, `rune_lab.gd --max=3`.
+- [ ] Gruppo R (D-038), punto 2, solo quando DEV avvisa che i passi 1-5 sono finiti: bot aggiornato alle regole nuove (rune sulla singola torre, élite, quote, immersione, niente limite per tipo) e un giro unico: tre difficoltà, un solo tipo di torre, posizioni buone contro casuali, zattere, durata 4-6 minuti. Il gruppo B com'è ora non si misura.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere

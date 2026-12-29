@@ -24,6 +24,9 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# The pointer of whoever is using the computer must not cross the window: moving it
+	# between a press and its release cancels the touch.
+	root.mouse_passthrough = true
 	DirAccess.remove_absolute(SAVE)
 	SaveGame.file = SAVE
 	change_scene_to_file("res://src/app/main.tscn")
