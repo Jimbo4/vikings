@@ -2,7 +2,7 @@
 
 **Esito: non basta. Con 4 torri per tipo la sola Vedetta vince ancora 40 partite su 40, e le zattere contano poco. Propongo limite 3 e armatura 12 alla Nave scudata: si raggiungono tutti i traguardi del medio tranne quello della Vedetta, che scende al 68%.**
 
-Provato il 29/12/2026 su 9a839d6, livello 1, medio, 40 partite per caso (errore fino a ±15 punti).
+Provato il 29/12/2026 su 9a839d6, livello 1, medio, 40 partite per caso (errore fino a ±15 punti). **Prima di D-034:** con i nemici grandi che tolgono 2 vichinghi invece di 3 tutte le percentuali possono salire, anche quella della Vedetta. Si rimisura nel giro unico del gruppo A.
 
 | Traguardo | Ora | Con la proposta |
 |---|---|---|
