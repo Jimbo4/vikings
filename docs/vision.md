@@ -140,7 +140,7 @@ Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui s
 - Le bindrune nascono anche tra una runa propria e una trasmessa. Un Menhir non trasmette ad altri Menhir e due Menhir non si sommano sulla stessa torre.
 - Una runa incisa si può sostituire; la vecchia va persa.
 - Gli effetti secondari (schegge, salti, nubi) colpiscono tutte le quote.
-- Ogni colpo lanciato ha una propria catena di effetti, che si ferma alla terza generazione. Nella stessa catena un nemico è colpito al massimo una volta per generazione. I tre colpi di Berkano sono tre catene distinte.
+- Ogni colpo lanciato ha una propria catena di effetti, che si ferma alla terza generazione. Nella stessa catena un nemico è colpito al massimo una volta per generazione **e per tipo di effetto**: un salto di fulmine e una scheggia non si escludono. I tre colpi di Berkano sono tre catene distinte.
 
 ## Rubini e Yggdrasil
 

@@ -92,3 +92,9 @@ La schermata in `art/scenes/battle.toml` del commit 2ee1412 e le classi in `art/
 - **Classi di nemici:** cinque, tutte in M1 (G-23), compresi un nemico a pezzi e un volante grande.
 - **Torri:** da 6 a 10 nella prima versione, partendo da quelle di Viking Defense. Il Picco dell'aquila entra già in M1 ed è la seconda risposta ai volanti, la causa del dominio della Vedetta secondo QA. L'Albero dei corvi esce: troppo simile all'aquila e alla Quercia.
 - **Interfaccia:** rifatta in chiave minimale (U-11).
+
+## D-020: esito del primo bilanciamento (M1-Q2)
+Rapporto in `qa/reports/m1-balance.md`.
+- **Catene:** il limite di un colpo vale per generazione e per tipo di effetto, altrimenti Thurisaz e Hagalaz si ostacolano contro la regola della somma.
+- **C1 sospesa:** si riparte dai valori attuali e si rimisura con Picco dell'aquila, zattere a pagamento e nemici nuovi. Un'armatura di 10 è l'ultima risorsa: annullerebbe quasi del tutto la Vedetta.
+- **Il bot conosce il percorso, il giocatore no** (G-22): le vittorie del bot sono un limite superiore. La difficoltà media si conferma solo con la prova dell'utente.
