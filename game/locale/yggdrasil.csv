@@ -1,0 +1,64 @@
+keys,en,it
+node.sacred_oak.name,Sacred Oak,Quercia sacra
+node.sacred_oak.effect,Leaves chase flying enemies.,Foglie che inseguono i nemici volanti.
+node.sacred_oak.line,A tree on a tree. I approve.,Un albero sull'albero. Approvo.
+node.war_horn.name,War Horn,Corno di guerra
+node.war_horn.effect,A sound wave hits and pushes back everyone in range.,Un'onda di suono colpisce e respinge tutti nel raggio.
+node.war_horn.line,"It shouts, so you can rest your voice.","Grida lui, così tu puoi riposare la voce."
+node.stone_idol.name,Stone Idol,Idolo di pietra
+node.stone_idol.effect,Its stare slows everyone in range.,Il suo sguardo rallenta chi è nel raggio.
+node.stone_idol.line,I once won a staring contest. Not with him.,Ho vinto una gara di sguardi. Non con lui.
+node.storm_totem.name,Storm Totem,Totem della tempesta
+node.storm_totem.effect,Quick sparks; every fifth is a huge bolt.,Scariche veloci; ogni quinta è un fulmine enorme.
+node.storm_totem.line,My tail has been like this ever since.,La mia coda è così da quel giorno.
+node.harpoon.name,Harpoon,Arpione
+node.harpoon.effect,Pierces in a line and drags enemies back.,Trafigge in linea retta e trascina indietro.
+node.harpoon.line,For those who hate goodbyes.,Per chi non sopporta gli addii.
+node.foundations.name,Foundations,Fondamenta
+node.foundations.effect,The first tower of every level costs 2 coins less.,La prima torre di ogni livello costa 2 monete in meno.
+node.foundations.line,The first acorn is always on the house.,La prima ghianda la offre la casa.
+node.master_axeman.name,Master Axeman,Mastro d'ascia
+node.master_axeman.effect,Selling between waves gives everything back.,Vendere tra un'ondata e l'altra rimborsa tutto.
+node.master_axeman.line,Changing your mind is an art. I'm a master.,Cambiare idea è un'arte. Io sono un maestro.
+node.aim.name,Aim,Mira
+node.aim.effect,Towers reach 5% farther per grade.,Le torri arrivano il 5% più lontano per grado.
+node.aim.line,I hit an eagle with a nut from here. Twice.,Da qui ho colpito un'aquila con una noce. Due volte.
+node.big_clan.name,Big Clan,Clan numeroso
+node.big_clan.effect,One tower type of your choice can have 4 copies instead of 3.,Un tipo di torre a tua scelta può avere 4 copie invece di 3.
+node.big_clan.line,I have 43 cousins. Ask me about dinner.,Ho 43 cugini. Chiedimi delle cene.
+node.laguz.name,Laguz,Laguz
+node.laguz.effect,The water rune can be offered to you.,Tra le rune offerte può uscire quella dell'acqua.
+node.laguz.line,Wet enemies complain more. Worth it.,I nemici bagnati si lamentano di più. Ne vale la pena.
+node.raidho.name,Raidho,Raidho
+node.raidho.effect,The journey rune can be offered to you: shots chase their target.,Può uscire la runa del viaggio: i colpi inseguono il bersaglio.
+node.raidho.line,I run up and down all day. Nobody made me a rune.,Corro su e giù tutto il giorno. A me nessuna runa.
+node.uruz.name,Uruz,Uruz
+node.uruz.effect,The strength rune can be offered to you: shots go through enemies.,Può uscire la runa della forza: i colpi trapassano i nemici.
+node.uruz.line,"Strength is overrated, says who has none. Me.","La forza è sopravvalutata, dice chi non ne ha. Io."
+node.odins_eye.name,Odin's Eye,Occhio di Odino
+node.odins_eye.effect,Choose among three runes instead of two.,Scegli tra tre rune invece di due.
+node.odins_eye.line,He gave an eye for it. You only need rubies.,Lui ci ha rimesso un occhio. A te bastano i rubini.
+node.second_thoughts.name,Second Thoughts,Ripensamento
+node.second_thoughts.effect,Change the offered runes once per level.,Cambia le rune offerte una volta per livello.
+node.second_thoughts.line,"No, wait. Yes. No. Yes, buy it.","No, aspetta. Sì. No. Sì, compralo."
+node.heritage.name,Heritage,Eredità
+node.heritage.effect,Start every level with a rune of your choice.,Inizi ogni livello con una runa a tua scelta.
+node.heritage.line,My grandfather left me a grudge. You get a rune.,Mio nonno mi ha lasciato un rancore. A te una runa.
+node.nest_egg.name,Nest Egg,Tesoretto
+node.nest_egg.effect,Start with 1 more coin per grade.,Inizi con 1 moneta in più per grado.
+node.nest_egg.line,I buried mine somewhere. Around here. I think.,Il mio l'ho sepolto. Qui intorno. Credo.
+node.carpenters_eye.name,Carpenter's Eye,Occhio del falegname
+node.carpenters_eye.effect,Choose among four raft shapes instead of three.,Scegli tra quattro forme di zattera invece di tre.
+node.carpenters_eye.line,That was a branch of mine. Never mind.,Quello era un mio ramo. Fa niente.
+node.njords_beard.name,Njörðr's Beard,Barba di Njörðr
+node.njords_beard.effect,Remove an empty raft between waves: half its price comes back.,Togli una zattera vuota tra un'ondata e l'altra: torna metà prezzo.
+node.njords_beard.line,Something lives in that beard. We don't talk about it.,In quella barba vive qualcosa. Non ne parliamo.
+node.last_farewell.name,Last Farewell,Ultimo saluto
+node.last_farewell.effect,A leaping viking also hurts the enemies nearby.,Chi salta ferisce anche i nemici vicini.
+node.last_farewell.line,They leave with a bang. And without paying.,Se ne vanno col botto. E senza pagare il conto.
+node.restless_waters.name,Restless Waters,Acque inquiete
+node.restless_waters.effect,Reactions on the water last longer.,Le reazioni sull'acqua durano di più.
+node.restless_waters.line,I can't swim. I just wanted to say it.,Non so nuotare. Ci tenevo a dirlo.
+ratatoskr.poor,Come back when you're richer. I'll be here. I live here.,Torna quando sei più ricco. Mi trovi qui. Ci abito.
+ratatoskr.reset,"All undone, all refunded. The eagle would have charged you.","Tutto disfatto, tutto rimborsato. L'aquila te l'avrebbe fatto pagare."
+ratatoskr.soon,This branch is still growing. Trees take their time.,Questo ramo sta ancora crescendo. Gli alberi non hanno fretta.
