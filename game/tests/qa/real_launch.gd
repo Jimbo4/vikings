@@ -31,6 +31,12 @@ func _run() -> void:
 	if _battle == null:
 		_check(false, "the main scene opens the battle")
 	else:
+		await _look("title")
+		var play: Button = _button_with_text(tr("ui.play"))
+		_check(play != null, "the title offers to play")
+		if play != null:
+			await _touch(play.get_global_rect().get_center())
+			await _calm()
 		await _look("start")
 		await _build_and_buy()
 		await _play_controls()
@@ -140,6 +146,10 @@ func _take_rune(number: int) -> void:
 	await _press("lookout")
 	if number >= 3:
 		await _look("replace%d" % number)
+		await _press("close")
+		_check(state.offers[0].has(rune) and state.runes.is_empty(), "leaving the exchange keeps the offer")
+		await _press("runes_large/" + rune)
+		await _press("lookout")
 		await _press("runes_large/kenaz")
 		_check(held == [rune, "berkano", "isa"], "rune replaced: %s" % [held])
 	else:
@@ -185,6 +195,13 @@ func _buttons() -> Array:
 	var window: Modal = _open_window()
 	return (window if window != null else _battle).find_children("*", "Button", true, false).filter(
 			func(button: Button) -> bool: return button.is_visible_in_tree())
+
+
+func _button_with_text(text: String) -> Button:
+	for button: Button in _buttons():
+		if button.text == text or button.get_children().any(func(child: Node) -> bool: return child is Label and child.text == text):
+			return button
+	return null
 
 
 ## Button of a tower type, or with that icon.

@@ -1,6 +1,15 @@
-# Interfaccia minimale: prova di 53b8a62
+# Interfaccia minimale
 
-**Esito: si gioca, con un difetto alto da correggere sugli schermi bassi.** 29/12/2026, copia esatta del commit.
+**Esito: approvata al commit 9a48210.** I sei problemi trovati in 53b8a62 sono corretti e ricontrollati. Resta da provare su un telefono vero.
+
+## Ricontrollo di 9a48210, 29/12/2026
+
+- Partita intera dalla nuova schermata iniziale, con tocchi veri: 19 controlli su 19 su telefono, 16:9 e tablet.
+- La linguetta sparisce mentre si posa. La X di "Quale togli?" riporta all'offerta senza prendere la runa. Isa non sostituisce Isa. La terza copia viene rifiutata con la spiegazione.
+- Con tre finestre aperte insieme e il computer molto carico, alcuni tocchi della prova non hanno avuto effetto. Una finestra alla volta non è più successo. Da tenere d'occhio su telefoni lenti.
+- La versione web di questo commit non è stata riprovata.
+
+## Prova di 53b8a62
 
 | Prova (D-023) | Esito |
 |---|---|
@@ -11,7 +20,7 @@
 
 Provati: torre prima e cella dopo, e viceversa; zattera trascinata, girata e pagata; ondata, x2, pausa; due miglioramenti; 4 offerte di rune; sostituzione con incavi pieni; bindrune scoperta; fine e nuova partita. Nessun pulsante fuori schermo o sotto 44 pt.
 
-## Problemi
+## Problemi trovati, tutti corretti in 9a48210
 
 | # | Gravità | Problema | Proposta |
 |---|---|---|---|
