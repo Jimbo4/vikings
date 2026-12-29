@@ -81,11 +81,14 @@ func refresh() -> void:
 		var cost: int = simulation.build_cost(type)
 		if _is_locked(i):
 			continue
-		var shown: Array = [cost, s.inscriptions[type].duplicate()]
+		var count: int = simulation.tower_count(type)
+		var limit: int = simulation.tower_limit(type)
+		var owned: String = "%d/%d" % [count, limit] if count > 0 else ""
+		var shown: Array = [cost, s.inscriptions[type].duplicate(), owned]
 		if _shown[i] != shown:
 			_shown[i] = shown
-			_towers[i].show_price(_prices[i], PRICE_Y, cost, s.inscriptions[type])
-		UiKit.dim(_towers[i], s.gold < cost or (dragged != null and dragged.tower_type == type))
+			_towers[i].show_price(_prices[i], PRICE_Y, cost, s.inscriptions[type], owned)
+		UiKit.dim(_towers[i], count >= limit or s.gold < cost or (dragged != null and dragged.tower_type == type))
 	_refresh_wave(s)
 
 

@@ -81,6 +81,24 @@ func test_touch_on_a_tower_card_describes_it() -> void:
 	_close()
 
 
+## D-030: the count appears with the first tower, and a full type says why.
+func test_tower_limit_is_shown_and_explained() -> void:
+	_open()
+	_battle.simulation.state.gold = 1000
+	_battle.advance(0.0)
+	check(not _player.has_text("0/4"), "no count before the first")
+	var rocks: Array[Vector2i] = Placement.for_tower(_battle.simulation, "lookout").free_cells()
+	for i: int in 4:
+		_player.drag_card("towers/lookout", rocks[i])
+	check(_player.has_text("4/4"), "count")
+	_player.drag_card("towers/lookout", rocks[4])
+	equal(_battle.simulation.state.towers.size(), 4, "the fifth cannot be picked up")
+	_battle.cancel()
+	_tap_button("towers/lookout")
+	equal(_battle._notice.text, tr("error.tower_limit"), "reason")
+	_close()
+
+
 func test_undo_the_last_placement() -> void:
 	_open()
 	var before: int = _battle.simulation.state_hash()

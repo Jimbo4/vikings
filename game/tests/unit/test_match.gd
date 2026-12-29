@@ -41,6 +41,18 @@ func test_each_copy_costs_a_quarter_more() -> void:
 	equal(simulation.build_cost("catapult"), 8, "another type")
 
 
+## D-030: the limit is a value of the data, and selling makes room.
+func test_towers_of_a_type_have_a_limit() -> void:
+	var simulation: Simulation = _rich({"rules.tower_type_max": 2})
+	var cells: Array[Vector2i] = [Vector2i(1, 1), Vector2i(7, 1), Vector2i(3, 2)]
+	for cell: Vector2i in cells.slice(0, 2):
+		equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cell}), "", "below the limit")
+	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cells[2]}), "tower_limit", "above the limit")
+	equal(simulation.check({"type": "build", "tower": "catapult", "cell": cells[2]}), "", "other types have their own")
+	simulation.apply({"type": "sell", "cell": cells[0]})
+	equal(simulation.apply({"type": "build", "tower": "lookout", "cell": cells[2]}), "", "after selling one")
+
+
 func test_trading_towers_never_earns_gold() -> void:
 	var simulation: Simulation = _rich()
 	var gold: int = simulation.state.gold

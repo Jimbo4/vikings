@@ -41,6 +41,7 @@ static func _rules() -> Dictionary:
 		"rune_slots": S.integer(1, 5),
 		"sell_refund": S.num(0.0, 1.0),
 		"copy_cost_growth": S.num(0.0, 1.0),
+		"tower_type_max": S.integer(1, 100),
 		"raft_hand": S.integer(0, 5),
 		"raft_same_max": S.integer(1, 5),
 		"raft_cell_cost": S.integer(),

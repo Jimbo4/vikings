@@ -14,9 +14,14 @@
 
 **Terzo giro finito** (D-026, D-027, D-028): oro intero e 10 ondate, mappa 11x15 su base 270x480, trascinamento e annullamento, Guardiani e torri da conquistare, battute dei vichinghi. Il passo 5 (GitHub Pages) l'ha scritto GM: provata la build con numero di versione e `noindex`.
 
-**In corso:** nulla.
+**In corso:** M2, gruppo A (`docs/m2.md`), un commit per passo:
+- [x] 1) limite di torri per tipo (`rules.json`: `tower_type_max`) e 5 rocce; avvisare QA (t7)
+- [ ] 2) difficoltà nei dati del livello e nella simulazione; `play.gd --difficulty`
+- [ ] 3) salvataggio (T-05) e rubini, con i test su file rovinati e premi dati una volta sola
+- [ ] 4) scelta del livello, fine livello, pulsanti da 33 px; segnaposto senza la grafica di ART
+- [ ] 5) serie completa, un avvio vero, una prova nel browser; avvisare GM (t6) e QA (t7)
 
-**Prossimo passo:** attendere l'esito di GM e le misure di QA. I valori in `data/enemies.json` e `data/levels/fjord_01.json` sono un punto di partenza (bot di esempio: 16 vittorie su 40, 5,9 minuti).
+**Prossimo passo:** il primo non spuntato qui sopra.
 
 **Da sapere:**
 - La griglia legge le misure dalla mappa (`grid.width`, `grid.height`); in memoria le righe sono lunghe 16.

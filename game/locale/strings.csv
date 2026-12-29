@@ -87,6 +87,7 @@ error.rune_at_max,"Two copies of this rune are already here, a third has no effe
 error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
 error.nothing_to_undo,There is nothing to undo.,Non c'è niente da annullare.
+error.tower_limit,You already have all the towers of this type. Sell one to move it.,Hai già tutte le torri di questo tipo. Vendine una per spostarla.
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
 ui.guardian_brings,"{tower}: {guardian} brings it, wave {wave}.","{tower}: la porta {guardian}, ondata {wave}."

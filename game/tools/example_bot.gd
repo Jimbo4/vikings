@@ -68,16 +68,29 @@ func _pick_rune(simulation: Simulation) -> void:
 
 
 func _build_next(simulation: Simulation) -> bool:
-	var type: String = _order[_built % _order.size()]
-	if not simulation.state.unlocked.has(type):
-		type = simulation.state.unlocked[0]
-	if _built >= 10 or simulation.state.gold < simulation.build_cost(type):
+	var type: String = _next_type(simulation)
+	if type == "" or simulation.state.gold < simulation.build_cost(type):
 		return false
 	var cell: Vector2i = _best_cell(simulation, type)
 	if simulation.apply({"type": "build", "tower": type, "cell": cell}) != "":
 		return false
 	_built += 1
 	return true
+
+
+## The next of the order that is unlocked and below its limit; the first tower of
+## the level while none of the order is unlocked. Empty when there is nothing to build.
+func _next_type(simulation: Simulation) -> String:
+	if _built >= 10:
+		return ""
+	var candidates: Array = range(_order.size()).map(func(i: int) -> String: return _order[(_built + i) % _order.size()])
+	candidates = candidates.filter(func(type: String) -> bool: return simulation.state.unlocked.has(type))
+	if candidates.is_empty():
+		candidates = [simulation.state.unlocked[0]]
+	for type: String in candidates:
+		if simulation.tower_count(type) < simulation.tower_limit(type):
+			return type
+	return ""
 
 
 func _best_cell(simulation: Simulation, type: String) -> Vector2i:
@@ -101,7 +114,7 @@ func _best_cell(simulation: Simulation, type: String) -> Vector2i:
 
 
 func _upgrade_one(simulation: Simulation) -> bool:
-	if _built < 5:
+	if _built < 5 and _next_type(simulation) != "":
 		return false
 	for tower: Tower in simulation.state.towers:
 		if simulation.apply({"type": "upgrade", "cell": tower.cell}) == "":

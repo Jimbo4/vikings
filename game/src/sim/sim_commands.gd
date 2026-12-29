@@ -21,7 +21,7 @@ const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
-	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked",
+	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "tower_limit",
 ]
 
 
@@ -163,11 +163,20 @@ static func _undo(s: SimState) -> void:
 
 
 static func build_cost(s: SimState, type: String) -> int:
-	var copies: int = 0
+	return roundi(s.content.towers[type]["cost"] * pow(1.0 + s.content.rules["copy_cost_growth"], tower_count(s, type)))
+
+
+static func tower_count(s: SimState, type: String) -> int:
+	var count: int = 0
 	for tower: Tower in s.towers:
 		if tower.type == type:
-			copies += 1
-	return roundi(s.content.towers[type]["cost"] * pow(1.0 + s.content.rules["copy_cost_growth"], copies))
+			count += 1
+	return count
+
+
+## Most towers of a type that can stand together.
+static func tower_limit(s: SimState, _type: String) -> int:
+	return s.content.rules["tower_type_max"]
 
 
 static func upgrade_cost(s: SimState, tower: Tower) -> int:
@@ -259,6 +268,8 @@ static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
 		return "unknown_tower"
 	if not s.unlocked.has(type):
 		return "tower_locked"
+	if tower_count(s, type) >= tower_limit(s, type):
+		return "tower_limit"
 	if not s.grid.is_buildable(cell):
 		return "not_buildable"
 	if s.tower_at.has(cell):

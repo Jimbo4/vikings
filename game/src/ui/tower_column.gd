@@ -5,6 +5,8 @@ extends Button
 
 ## Place of the lock from the feet of the figure.
 const LOCK := Vector2(13.0, -5.0)
+## Place of the count from the price.
+const OWNED_Y := 11.0
 
 var type: String
 
@@ -60,11 +62,13 @@ func show_wave(row: Control, y: float, wave: int) -> void:
 	UiKit.title(row, Vector2(middle() + 4.0, y + 3.0), str(wave))
 
 
-## Price and small runes, centred together under the figure.
-func show_price(row: Control, y: float, cost: int, runes: Array) -> void:
+## Price and small runes, centred together under the figure. `owned`, below them,
+## counts the towers against their limit.
+func show_price(row: Control, y: float, cost: int, runes: Array, owned: String) -> void:
 	UiKit.clear(row)
 	var width: float = UiKit.text_width(str(cost), UiKit.SAGA)
 	var x: float = maxf(0.0, floorf((size.x - width - runes.size() * 10.0) / 2.0))
 	UiKit.title(row, Vector2(x, y), str(cost))
 	for i: int in runes.size():
 		Icon.create(row, Vector2(x + width + 5.0 + i * 10.0, y + 3.0), "runes_small/" + runes[i])
+	UiKit.title(row, Vector2(middle(), y + OWNED_Y), owned, UiKit.CENTER).modulate = Palette.STONE_LIGHT
