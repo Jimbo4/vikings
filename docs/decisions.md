@@ -165,3 +165,10 @@ Per qualsiasi versione: mai la V bianca senza ali, mai strisce arancioni e nere,
 - Chi consegna prova; gli altri non ripetono la stessa prova. QA fa un giro per gruppo, GM una prova breve prima di passare la versione all'utente.
 - Misure del bot: campione piccolo (circa 40 partite per caso) per decidere, grande solo prima di chiudere la milestone.
 - Messaggi: uno alla consegna del gruppo, o se si è bloccati. Checkpoint, commit e push restano frequenti.
+
+## D-028: versione di prova su GitHub Pages
+**Data:** 29/12/2026. Autorizzata dall'utente per far provare il gioco agli amici: `https://jimbo4.github.io/vikings/`.
+- Si pubblica **solo a mano** (`workflow_dispatch`) e solo una versione provata e approvata da GM. Mai a ogni push.
+- La costruisce un workflow di GitHub Actions dal codice di `main`: nessun file generato entra nel repository, nessun `--force`.
+- Azioni esterne bloccate all'hash del commit, permessi minimi, Godot e template verificati con la loro impronta.
+- Numero di versione visibile nella schermata iniziale, così chi scrive un parere dice quale ha provato. Pagina con `noindex`. Nessuna raccolta di dati, nessuna pubblicità.

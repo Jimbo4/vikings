@@ -4,7 +4,7 @@
 
 **In corso:** terzo giro di M1 dopo la prima partita dell'utente (D-026), tabella e valori in `docs/m1.md`. Base approvata: 62eac53, con logo, suoni ed effetti.
 
-**Prossimo passo:** approvare le schermate di ART a 270 px (trascinamento, torri bloccate). Quando DEV consegna i 4 passi **insieme**, una sola prova dall'avvio vero (D-027), copia per il telefono e un solo giro di QA.
+**Prossimo passo:** approvare le schermate di ART a 270 px (trascinamento, torri bloccate). Quando DEV consegna i 5 passi **insieme**, una sola prova dall'avvio vero (D-027), poi avviare il workflow di GitHub Pages (D-028, già attivato nel repository), controllare il sito e dare il link all'utente per gli amici. Infine un solo giro di QA.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.

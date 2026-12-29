@@ -53,7 +53,7 @@ I token possono finire in qualsiasi momento. Chi riprende deve poter ripartire d
 - Fai il commit indicando solo i tuoi file: `git add <file>` e poi `git commit -m "..." -- <file>`. Mai `git add -A`.
 - Se `.git/index.lock` esiste, un collega sta facendo un commit: riprova dopo qualche secondo, non cancellarlo.
 - Messaggi in inglese, formato Conventional Commits (`feat:`, `fix:`, `art:`, `test:`, `docs:`, `refactor:`, `chore:`), un argomento per commit.
-- Dopo ogni commit: `git push origin main`. L'utente l'ha autorizzato per `Jimbo4/vikings`. Mai `--force`. Pubblicare altrove richiede un nuovo via libera.
+- Dopo ogni commit: `git push origin main`. L'utente l'ha autorizzato per `Jimbo4/vikings`. Mai `--force`. L'utente ha autorizzato anche GitHub Pages dello stesso repository, solo per versioni approvate da GM (D-028). Pubblicare altrove richiede un nuovo via libera.
 
 ## Sicurezza
 
