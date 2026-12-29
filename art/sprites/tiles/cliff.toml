@@ -1,0 +1,10 @@
+# Not buildable. Drawn per cell and overlapped from top to bottom, so it reads as one mass.
+generator = "terrain.boulder"
+pivot = [17, 24]
+[params]
+shapes = [
+  { frame = [34, 38], rocks = [[3, 2, 27, 33]] },
+  { frame = [34, 38], rocks = [[13, 5, 19, 25], [2, 13, 20, 22]] },
+  { frame = [34, 38], rocks = [[2, 3, 20, 26], [14, 15, 18, 20]] },
+  { frame = [34, 38], rocks = [[6, 9, 22, 26]] },
+]

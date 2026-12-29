@@ -1,0 +1,18 @@
+# Nine-patch background of the bottom panel.
+size = [8, 8]
+pivot = [0, 0]
+margins = [0, 0, 0, 0]
+outline = ""
+[parts.p]
+grid = """
+kkkkkkkk
+kkkkkkkk
+kkkkkkkk
+kkkkkkkk
+kkkkkkkk
+kkkkkkkk
+kkkkkkkk
+kkkkkkkk
+"""
+[animations.idle]
+frames = [[["p", 0, 0]]]

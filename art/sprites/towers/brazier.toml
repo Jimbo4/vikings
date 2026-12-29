@@ -1,0 +1,96 @@
+size = [28, 42]
+pivot = [14, 36]
+base = [["shadow", 4, 34], ["foot", 6, 27]]
+over = [["bowl", 4, 18]]
+[lint]
+outline = "flames are light, they use a red edge instead of ink"
+
+[parts.shadow]
+outline = ""
+grid = """
+..~~~~~~~~~~~~~~~~..
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+..~~~~~~~~~~~~~~~~..
+"""
+[parts.foot]
+grid = """
+....43332221....
+....43332221....
+...4433322211...
+...4333222211...
+..555444433332..
+..433333222221..
+.55544444333332.
+.33332222222111.
+"""
+[parts.bowl]
+grid = """
+.jyjijyyjiyjjyjiyij.
+33444443333333222221
+32222222222111111111
+.322ii2211ii111ii11.
+.322ji2211ji111ji1k.
+..3222222111111111k.
+...32222211111111k..
+....kk11111111kkk...
+......kkkkkkkk......
+"""
+[parts.flame_1]
+outline = "r"
+grid = """
+......i.......
+......ii......
+..i..iji......
+.....ijji..i..
+....ijjji.ii..
+.i.ijjjjiiii..
+.iiijjyjjijji.
+.ijjjyyyjjjji.
+ijjjyyyyyjjjji
+ijjyyYYyyyjjji
+ijjyYYYYyyyjji
+ijjyYYYYYyyjji
+.ijyYYYYYyyji.
+.ijjyYYYyyjji.
+"""
+[parts.flame_2]
+outline = "r"
+grid = """
+.......i......
+.....i.ii.....
+.....iiji..i..
+..i..ijjii....
+..ii.ijjji....
+..ijiijjjji.i.
+.ijjijjyjjiii.
+.ijjjjyyjjjji.
+ijjjyyyyyjjjji
+ijjyyyYYyyjjji
+ijjyyYYYYyyjji
+ijjyYYYYYyyjji
+.ijyYYYYYyyji.
+.ijjyyYYyyjji.
+"""
+[parts.flame_3]
+outline = "r"
+grid = """
+........i.....
+...i...ii.....
+......iji.....
+..i..ijji..i..
+..ii.ijjjiii..
+.ijiijjjjjji..
+.ijjjjjyjjji..
+.ijjjjyyyjjji.
+ijjjjyyyyyjjji
+ijjyyyYYyyyjji
+ijjyyYYYYyyjji
+ijyyYYYYYyyjji
+.ijyYYYYYyyji.
+.ijjyYYYyyjji.
+"""
+
+[animations.idle]
+fps = 7
+frames = [[["flame_1", 7, 5]], [["flame_2", 7, 5]], [["flame_3", 7, 5]], [["flame_2", 7, 6]]]

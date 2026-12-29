@@ -1,0 +1,71 @@
+size = [40, 46]
+pivot = [20, 40]
+base = [["shadow", 11, 38]]
+
+[parts.shadow]
+outline = ""
+mirror = "even"
+grid = """
+...~~~~~~
+.~~~~~~~~
+~~~~~~~~~
+.~~~~~~~~
+...~~~~~~
+"""
+[parts.wings_up]
+mirror = "even"
+grid = """
+..U...............
+.UV..U............
+.UVU.UV...........
+EUVV.UVU..........
+.UVVUUVVU.........
+.EUVVUVVVU........
+..UVVVVVVVU.......
+..EUVVWVVVVU......
+...UUVVWWVVVU.....
+...EkUVVVWWVVU....
+....EkUUVVVVVVU...
+......EkkUUVVVVU..
+.........EkkUUUUU.
+............kkkkU.
+"""
+[parts.wings_down]
+mirror = "even"
+grid = """
+......UUUUVVVU....
+...UUVVWWWVVVVUU..
+.UUVVWWVVVVVVVVVU.
+UVVWVVVVVVVVUUUUU.
+UVVVUVVVUUVUkkkkk.
+UVU.UVVU.UVUk.....
+UV..UVU..UVk......
+UE..UV...UUk......
+.E..UE...UE.......
+.....E....E.......
+"""
+[parts.body]
+mirror = "even"
+grid = """
+..kUUU
+.kUVVV
+kUVVVW
+kUVVVV
+UFFVVV
+UFKFVj
+UUFUjj
+kUUUjy
+.kUUUi
+.kkUUi
+..kkkk
+...kUU
+...kUk
+...k.k
+"""
+
+[animations.down]
+fps = 6
+frames = [
+  [["wings_up", 2, 3], ["body", 14, 9]],
+  [["wings_down", 2, 9], ["body", 14, 7]],
+]

@@ -1,0 +1,19 @@
+size = [11, 11]
+pivot = [5, 5]
+outline = ""
+[parts.p]
+grid = """
+.KKKKKKKKK.
+KkkkkkkkkkK
+KkKKKKKKKkK
+KkKKKKKKKkK
+KkKKKKKKKkK
+KkKKK2KKKkK
+KkKKKKKKKkK
+KkKKKKKKKkK
+KkKKKKKKKkK
+K222222222K
+.KKKKKKKKK.
+"""
+[animations.idle]
+frames = [[["p", 0, 0]]]

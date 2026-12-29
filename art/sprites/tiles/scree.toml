@@ -1,0 +1,10 @@
+# Dark ground under the cliff boulders.
+generator = "terrain.land"
+pivot = [12, 12]
+[params]
+top = "1"
+light = "2"
+shade = "k"
+lip = "k"
+face = "1kk"
+height = 4

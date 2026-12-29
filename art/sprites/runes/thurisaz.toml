@@ -1,0 +1,14 @@
+generator = "icons.rune"
+pivot = [5, 5]
+[params]
+colours = "WVU"
+ink = "y"
+glyph = """
+##...
+####.
+##.##
+##.##
+####.
+##...
+##...
+"""

@@ -1,0 +1,68 @@
+# Village building: turf roof, dragon-head gables, warm light inside.
+size = [46, 48]
+pivot = [23, 44]
+base = [["shadow", 1, 41], ["wall", 6, 26], ["roof", 2, 9], ["ridge", 9, 3]]
+
+[parts.shadow]
+outline = ""
+grid = """
+..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..
+"""
+[parts.wall]
+mirror = "even"
+grid = """
+mmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmm
+nnmnnmnnmnnmmmmmm
+oompoooompoomqqqq
+oompooooopoomqxxx
+oompKKKKoopomqxjj
+oompKyjKoopomqxjy
+oompKyjKoopomqxyY
+oompKKKKoopomqxyY
+oompoooooopomqxyY
+oompoooooopomqxyY
+oompoooooopomqxyY
+oompoooooopomqxjy
+nnmnnnnnnnnnmqxjy
+222333222332mqxij
+"""
+[parts.roof]
+mirror = "even"
+grid = """
+.............DDDDDDD
+...........DDCCCCDCC
+..........DCCCCCCCCC
+.........DCCBCCCCCBC
+.........DCCCCCDCCCC
+.......DDCCBCCCCCCBC
+......DCCCCCCCDCCCCC
+.....DCCCCCCCCCCCCCC
+....DCDCCCCBCCCCCBCC
+...DCCCCCCCCCCDCCCCC
+..DCCCCBCCCCCCCCCCCC
+.DCCCCCCCCDCCCCCBCCC
+.CCCCBCCCCCCCCCCCCCC
+DCCCCCCCCCCCBCCCCCCC
+CBCCBBCCBCCCBBCCBCCB
+BBBABBBBBBABBBBABBBB
+.AA.AAA.AAAA.AAA.AAA
+"""
+[parts.ridge]
+mirror = "even"
+grid = """
+.qq...........
+qpqq..........
+qKpp..........
+pppp..........
+..opp.........
+..oppssqqqqqqs
+...opppppppppp
+....oooooooooo
+"""
+
+[animations.idle]
+frames = [[]]

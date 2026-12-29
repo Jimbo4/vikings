@@ -1,0 +1,4 @@
+# Buildable rock: green top means "build here".
+generator = "terrain.land"
+pivot = [12, 12]
+[params]

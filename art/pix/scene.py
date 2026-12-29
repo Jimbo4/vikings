@@ -1,0 +1,140 @@
+"""Mock scenes: a level map plus sprites and interface, assembled only from real sources.
+
+It draws the way the game is expected to, so an approved scene is a scene the game can reproduce.
+"""
+import tomllib
+from functools import cache
+from pathlib import Path
+
+from PIL import Image
+
+from . import font, palette, sprite
+from .canvas import Canvas
+
+CELL = 24
+LAND = {"C": "scree", "R": "skerry", "V": "shore"}
+
+
+@cache
+def _sprite(sprite_id: str) -> sprite.Sprite:
+    return sprite.load(sprite.find(sprite_id))
+
+
+class Scene:
+    def __init__(self, spec: dict, step: int):
+        self.spec, self.step = spec, step
+        self.img = Image.new("RGBA", tuple(spec["size"]), palette.rgba("K"))
+        self.ox, self.oy = spec["origin"]
+        self.first = spec.get("first_row", 0)
+        self.rows = spec["map"].split()
+        self.rafts = {tuple(cell): i for i, cells in enumerate(spec.get("rafts", [])) for cell in cells}
+
+    def cell(self, c: int, r: int) -> str:
+        """Map character, repeating the border outside the map."""
+        row = self.rows[min(max(r - self.first, 0), len(self.rows) - 1)]
+        return row[min(max(c, 0), len(row) - 1)]
+
+    def draw(self, c: Canvas, x: int, y: int) -> None:
+        layer = Image.new("RGBA", self.img.size)
+        layer.paste(c.to_image(), (x, y))
+        self.img.alpha_composite(layer)
+
+    def centre(self, c: float, r: float) -> tuple[int, int]:
+        return int(self.ox + c * CELL + CELL / 2), int(self.oy + r * CELL + CELL / 2)
+
+    def frame(self, spec: dict) -> tuple[sprite.Sprite, Canvas]:
+        s = _sprite(spec["sprite"])
+        c = s.frame(spec.get("animation", next(iter(s.animations))), spec.get("frame", 0) + self.step)
+        return s, c.flipped() if spec.get("flip") else c
+
+    def put(self, spec: dict) -> None:
+        s, c = self.frame(spec)
+        x, y = self.centre(*spec["cell"]) if "cell" in spec else spec["at"]
+        dx, dy = spec.get("offset", (0, 0))
+        px = c.w - s.pivot[0] if spec.get("flip") else s.pivot[0]
+        self.draw(c, x + dx - px, y + dy - s.pivot[1])
+
+    def terrain(self) -> None:
+        water = _sprite("water").frame("idle", self.step)
+        for y in range(self.oy % water.h - water.h, self.img.height, water.h):
+            for x in range(0, self.img.width, water.w):
+                self.draw(water, x, y)
+        rows = range(self.first - 1, self.first + len(self.rows) + 1)
+        solid = lambda c, r: self.cell(c, r) != "." or (c, r) in self.rafts
+        self.dual("coast", f"step_{self.step % 4}", rows, solid)
+        for key, name in LAND.items():
+            self.dual(name, "mask", rows, lambda c, r: self.cell(c, r) == key)
+        for (c, r), piece in self.rafts.items():
+            around = ((c, r - 1), (c + 1, r), (c, r + 1), (c - 1, r))
+            mask = sum(1 << i for i, n in enumerate(around) if self.rafts.get(n) == piece)
+            self.draw(_sprite("raft").frames[mask], self.ox + c * CELL, self.oy + r * CELL)
+
+    def dual(self, name: str, animation: str, rows: range, belongs) -> None:
+        for r in rows:
+            for c in range(-1, 10):
+                mask = sum(1 << i for i, (dc, dr) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1)))
+                           if belongs(c + dc, r + dr))
+                if mask:
+                    x, y = self.centre(c, r)
+                    self.draw(_sprite(name).frame(animation, mask), x, y)
+
+    def objects(self) -> None:
+        items = list(self.spec.get("object", []))
+        for i, row in enumerate(self.rows):
+            for c, key in enumerate(row):
+                if key == "C":
+                    r = i + self.first
+                    items.append({"sprite": "cliff", "cell": [c, r], "frame": (c * 5 + r * 3) % 4 - self.step})
+        depth = lambda o: (self.centre(*o["cell"])[1] if "cell" in o else o["at"][1]) + o.get("z", 0)
+        for o in sorted(items, key=depth):
+            self.put(o)
+
+    def panel(self, spec: dict) -> None:
+        """Nine-patch: corners stay as drawn, borders and centre repeat."""
+        s = _sprite(spec["panel"])
+        src, (left, top, right, bottom) = s.frame(None, spec.get("frame", 0)), s.margins
+        x, y, w, h = spec["rect"]
+
+        def pick(i, size, full, a, b):
+            if i < a:
+                return i
+            return full - (size - i) if i >= size - b else a + (i - a) % (full - a - b)
+
+        c = Canvas(w, h)
+        for j in range(h):
+            for i in range(w):
+                c.set(i, j, src.get(pick(i, w, src.w, left, right), pick(j, h, src.h, top, bottom)))
+        self.draw(c, x, y)
+
+    def interface(self) -> None:
+        for u in self.spec.get("ui", []):
+            if "panel" in u:
+                self.panel(u)
+            elif "text" in u:
+                c = font.text(u["text"], u.get("colour", "6"), u.get("outline", "K") or None)
+                x, y = u["at"]
+                x -= {"left": 0, "centre": c.w // 2, "right": c.w}[u.get("align", "left")]
+                self.draw(c, x, y)
+            elif "bar" in u:
+                x, y, w, h = u["rect"]
+                c = Canvas(w, h)
+                full = round((w - 2) * u["bar"])
+                for j in range(h):
+                    for i in range(w):
+                        edge = i in (0, w - 1) or j in (0, h - 1)
+                        c.set(i, j, "K" if edge else (u["colours"][min(j - 1, 1)] if i <= full else "1"))
+                self.draw(c, x, y)
+            else:
+                self.put(u)
+
+
+def render(path: Path, step: int = 0) -> Image.Image:
+    s = Scene(tomllib.loads(path.read_text()), step)
+    s.terrain()
+    for o in s.spec.get("ground", []):
+        s.put(o)
+    s.objects()
+    for o in s.spec.get("effect", []):
+        s.put(o)
+    s.interface()
+    return s.img

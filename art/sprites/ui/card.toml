@@ -1,0 +1,34 @@
+# Nine-patch tower card: normal, selected, empty.
+size = [14, 14]
+pivot = [0, 0]
+margins = [5, 5, 5, 5]
+outline = ""
+[parts.normal]
+grid = """
+..KKKKKKKKKK..
+.K3333333333K.
+K344444444432K
+K342222222212K
+K342111111112K
+K342111111112K
+K342111111112K
+K342111111112K
+K342111111112K
+K342111111112K
+K322111111112K
+K222222222222K
+.K1111111111K.
+..KKKKKKKKKK..
+"""
+[parts.selected]
+like = "normal"
+swap = { 3 = "j", 4 = "y", 2 = "i", 1 = "L" }
+[parts.empty]
+like = "normal"
+swap = { 3 = "1", 4 = "1", 2 = "1", 1 = "k" }
+[animations.normal]
+frames = [[["normal", 0, 0]]]
+[animations.selected]
+frames = [[["selected", 0, 0]]]
+[animations.empty]
+frames = [[["empty", 0, 0]]]

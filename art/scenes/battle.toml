@@ -1,0 +1,336 @@
+# Mock battle screen for style approval. 9x12 cells, field starts at y = 56.
+size = [216, 468]
+origin = [0, 56]
+first_row = -3
+map = """
+CCC....CC
+CC.....CC
+CC......C
+C.......C
+C........
+...R.....
+..RR....C
+......R.C
+......RR.
+.R.......
+.R.......
+CR......C
+C...R....
+VV.....VV
+VVVVVVVVV
+VVVVVVVVV
+"""
+rafts = [[[4, 4], [5, 4], [5, 5]], [[3, 8], [4, 8]]]
+
+# --- village -------------------------------------------------------------
+[[ground]]
+sprite = "pier"
+at = [108, 334]
+
+[[object]]
+sprite = "longhouse"
+at = [38, 340]
+[[object]]
+sprite = "longhouse"
+at = [178, 340]
+[[object]]
+sprite = "pine"
+at = [8, 311]
+[[object]]
+sprite = "pine"
+at = [208, 311]
+[[object]]
+sprite = "elder"
+at = [104, 318]
+[[object]]
+sprite = "maiden"
+at = [77, 336]
+[[object]]
+sprite = "smith"
+at = [143, 337]
+[[object]]
+sprite = "child"
+at = [113, 330]
+
+# Lookout is selected: free cells are marked.
+[[ground]]
+sprite = "cell_mark"
+cell = [3, 2]
+[[ground]]
+sprite = "cell_mark"
+cell = [4, 4]
+[[ground]]
+sprite = "cell_mark"
+cell = [5, 4]
+[[ground]]
+sprite = "cell_mark"
+cell = [5, 5]
+[[ground]]
+sprite = "cell_mark"
+cell = [6, 4]
+[[ground]]
+sprite = "cell_mark"
+cell = [7, 5]
+[[ground]]
+sprite = "cell_mark"
+cell = [1, 6]
+[[ground]]
+sprite = "cell_mark"
+cell = [1, 7]
+[[ground]]
+sprite = "cell_mark"
+cell = [1, 8]
+[[ground]]
+sprite = "cell_mark"
+cell = [3, 8]
+[[ground]]
+sprite = "cell_mark"
+cell = [4, 9]
+
+# --- towers --------------------------------------------------------------
+[[object]]
+sprite = "menhir"
+animation = "idle"
+frame = 1
+cell = [2, 3]
+[[object]]
+sprite = "lookout"
+animation = "attack"
+cell = [3, 3]
+[[object]]
+sprite = "catapult"
+cell = [6, 5]
+[[object]]
+sprite = "brazier"
+cell = [4, 8]
+
+# --- enemies -------------------------------------------------------------
+[[object]]
+sprite = "skiff"
+cell = [5, 1]
+flip = true
+[[object]]
+sprite = "shield_ship"
+cell = [2, 6]
+offset = [6, 0]
+[[object]]
+sprite = "hel_raven"
+cell = [7, 2]
+z = 100
+
+# --- effects -------------------------------------------------------------
+[[ground]]
+sprite = "burning_water"
+cell = [5, 8]
+offset = [8, 2]
+[[effect]]
+sprite = "link"
+at = [73, 122]
+[[effect]]
+sprite = "arrow"
+at = [118, 112]
+[[effect]]
+sprite = "boulder"
+at = [122, 160]
+[[effect]]
+sprite = "splash"
+at = [106, 212]
+
+# --- interface: health and damage ----------------------------------------
+[[ui]]
+bar = 0.45
+rect = [122, 66, 20, 5]
+colours = "tr"
+[[ui]]
+bar = 0.8
+rect = [60, 172, 28, 5]
+colours = "tr"
+[[ui]]
+bar = 1.0
+rect = [170, 72, 20, 5]
+colours = "tr"
+[[ui]]
+text = "-12"
+at = [92, 190]
+colour = "y"
+
+# --- interface: top bar --------------------------------------------------
+[[ui]]
+panel = "panel"
+rect = [3, 34, 40, 20]
+[[ui]]
+sprite = "folk"
+at = [14, 43]
+[[ui]]
+text = "8"
+at = [29, 39]
+align = "centre"
+[[ui]]
+panel = "panel"
+rect = [45, 34, 48, 20]
+[[ui]]
+sprite = "coin"
+at = [55, 44]
+[[ui]]
+text = "145"
+at = [75, 39]
+align = "centre"
+colour = "y"
+[[ui]]
+panel = "panel"
+rect = [95, 34, 50, 20]
+[[ui]]
+sprite = "sail"
+at = [107, 43]
+[[ui]]
+text = "3/6"
+at = [128, 39]
+align = "centre"
+[[ui]]
+panel = "button"
+rect = [159, 31, 26, 26]
+[[ui]]
+sprite = "speed"
+at = [172, 43]
+[[ui]]
+panel = "button"
+rect = [187, 31, 26, 26]
+[[ui]]
+sprite = "pause"
+at = [200, 43]
+
+# --- interface: bottom panel ---------------------------------------------
+[[ui]]
+panel = "slab"
+rect = [0, 352, 216, 116]
+[[ui]]
+panel = "beam"
+rect = [0, 344, 216, 11]
+[[ui]]
+panel = "card"
+rect = [4, 357, 26, 26]
+[[ui]]
+sprite = "raft_l"
+at = [17, 370]
+[[ui]]
+panel = "card"
+rect = [32, 357, 26, 26]
+[[ui]]
+sprite = "raft_i"
+at = [45, 370]
+[[ui]]
+panel = "card"
+rect = [60, 357, 26, 26]
+[[ui]]
+sprite = "raft_dot"
+at = [73, 370]
+[[ui]]
+panel = "button"
+animation = "gold"
+frame = 1
+rect = [90, 357, 122, 26]
+[[ui]]
+text = "ONDATA 4"
+at = [98, 364]
+[[ui]]
+text = "+12"
+at = [164, 364]
+colour = "Y"
+[[ui]]
+sprite = "coin"
+at = [200, 369]
+
+[[ui]]
+panel = "card"
+frame = 1
+rect = [4, 387, 40, 62]
+[[ui]]
+panel = "card"
+rect = [46, 387, 40, 62]
+[[ui]]
+panel = "card"
+rect = [88, 387, 40, 62]
+[[ui]]
+panel = "card"
+rect = [130, 387, 40, 62]
+[[ui]]
+panel = "card"
+frame = 2
+rect = [172, 387, 40, 62]
+[[ui]]
+sprite = "lookout"
+at = [24, 424]
+[[ui]]
+sprite = "catapult"
+at = [66, 422]
+[[ui]]
+sprite = "brazier"
+at = [108, 424]
+[[ui]]
+sprite = "menhir"
+frame = 1
+at = [150, 424]
+[[ui]]
+sprite = "coin"
+at = [16, 430]
+[[ui]]
+text = "30"
+at = [22, 425]
+colour = "y"
+[[ui]]
+sprite = "kenaz"
+at = [12, 441]
+[[ui]]
+sprite = "hagalaz"
+at = [24, 441]
+[[ui]]
+sprite = "socket"
+at = [36, 441]
+[[ui]]
+sprite = "coin"
+at = [58, 430]
+[[ui]]
+text = "55"
+at = [64, 425]
+colour = "y"
+[[ui]]
+sprite = "isa"
+at = [54, 441]
+[[ui]]
+sprite = "socket"
+at = [66, 441]
+[[ui]]
+sprite = "socket"
+at = [78, 441]
+[[ui]]
+sprite = "coin"
+at = [100, 430]
+[[ui]]
+text = "45"
+at = [106, 425]
+colour = "y"
+[[ui]]
+sprite = "kenaz"
+at = [96, 441]
+[[ui]]
+sprite = "socket"
+at = [108, 441]
+[[ui]]
+sprite = "socket"
+at = [120, 441]
+[[ui]]
+sprite = "coin"
+at = [142, 430]
+[[ui]]
+text = "40"
+at = [148, 425]
+colour = "y"
+[[ui]]
+sprite = "thurisaz"
+at = [138, 441]
+[[ui]]
+sprite = "socket"
+at = [150, 441]
+[[ui]]
+sprite = "socket"
+at = [162, 441]

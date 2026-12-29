@@ -1,0 +1,107 @@
+size = [38, 50]
+pivot = [19, 38]
+
+[lint]
+outline = "the wake has no ink edge"
+
+[parts.wake]
+outline = ""
+mirror = "even"
+grid = """
+eee..............
+fffe.............
+.fffe............
+..ffffe..........
+...ffffee........
+.....ffffee......
+.......ffffeeee..
+.........fffffeee
+...........ffffff
+"""
+[parts.wake_2]
+outline = ""
+mirror = "even"
+grid = """
+.eee.............
+ffee.............
+.ffffe...........
+...fffe..........
+...fffffe........
+......ffffee.....
+.......fffffeee..
+...........fffeee
+..........fffffff
+"""
+[parts.sail]
+mirror = "even"
+grid = """
+sqqqqqqqqqqqqqqq
+.oooooooooooooop
+.trrrxrrrrrrrrrr
+.trrrxrrrrrrrrrr
+.trrrxrrr5555555
+.trrrxrr55555555
+.trrrxrr55KKK555
+.trrrxrr55KKK555
+.trrrxrr555KK55K
+.rrrrxrrr4555555
+.rrrrxrrrr445K5K
+.rrrrxrrrrr45K5K
+.rrrrxrrrrrrrrrr
+.xrrrxxrrrrrrrrr
+.xxrrxxrrrrrrrrr
+..xxxx.xxxrrrxxx
+"""
+[parts.hull]
+mirror = "even"
+grid = """
+oo.............
+poo............
+ponoooooooooooo
+.onnnnnnnnnnnnn
+.nnnnnnnnnnnnnn
+..nnmnnnnmnnnnn
+..mnnnnnnnnnnnn
+...mmnnnnmnnnnn
+....mmmnnnnnnnn
+......mmmmnnnnn
+.........mmmmmm
+"""
+[parts.shield]
+grid = """
+.3443.
+344433
+44yj32
+43jj32
+333221
+.3221.
+"""
+[parts.prow]
+mirror = "even"
+grid = """
+q...
+sq.q
+.qpp
+.qqp
+.ppp
+.FFp
+oFKp
+.onp
+..op
+..pp
+.qqq
+.oKp
+.ooo
+..pp
+..nn
+..pp
+..nn
+...n
+"""
+
+[animations.down]
+fps = 4
+frames = [
+  [["wake", 2, 34], ["hull", 4, 27], ["shield", 5, 26], ["shield", 27, 26], ["shield", 11, 28], ["shield", 21, 28], ["sail", 3, 8], ["prow", 15, 25]],
+  [["wake_2", 2, 34], ["hull", 4, 26], ["shield", 5, 25], ["shield", 27, 25], ["shield", 11, 27], ["shield", 21, 27], ["sail", 3, 7], ["prow", 15, 24]],
+]

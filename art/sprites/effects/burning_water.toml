@@ -1,0 +1,43 @@
+size = [26, 24]
+pivot = [13, 16]
+outline = ""
+[parts.glow]
+grid = """
+....iiii...iiiiiiii.....
+..iijjjjiiijjjjjjjjiii..
+.ijjyyyjjjjjyyyyyjjjjji.
+ijjyyYYyyyyyyYYyyyyyjjji
+.iijjyyyjjjjyyyyyjjjjii.
+...iiijjiiiijjjjjiiii...
+.......iii...iii........
+"""
+[parts.tongue]
+outline = "r"
+grid = """
+...i...
+..ij...
+..iji.i
+.ijjiii
+.ijyjji
+ijyyyji
+ijyYyji
+.jyYyj.
+"""
+[parts.tongue_2]
+outline = "r"
+grid = """
+....i..
+.i.ii..
+.iiji..
+.ijjii.
+ijyjji.
+ijyyyji
+ijyYyji
+.jyYyj.
+"""
+[animations.idle]
+fps = 7
+frames = [
+  [["glow", 1, 13], ["tongue", 4, 8], ["tongue_2", 14, 6]],
+  [["glow", 1, 13], ["tongue_2", 4, 8], ["tongue", 14, 6]],
+]

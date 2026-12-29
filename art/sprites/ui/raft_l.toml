@@ -1,0 +1,4 @@
+generator = "icons.raft_piece"
+pivot = [11, 11]
+[params]
+cells = [[0, 0], [0, 1], [1, 1]]

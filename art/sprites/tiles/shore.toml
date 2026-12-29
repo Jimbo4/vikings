@@ -1,0 +1,11 @@
+# Village beach: walkable-looking sand, not buildable.
+generator = "terrain.land"
+pivot = [12, 12]
+[params]
+top = "q"
+light = "s"
+shade = "p"
+lip = "o"
+face = "onm"
+height = 4
+tufts = 0.02

@@ -1,0 +1,30 @@
+size = [16, 20]
+pivot = [8, 17]
+base = [["shadow", 2, 16]]
+
+[parts.shadow]
+outline = ""
+grid = """
+.~~~~~~~~~~~.
+~~~~~~~~~~~~~
+.~~~~~~~~~~~.
+"""
+[parts.body]
+grid = """
+...jjjj...
+..jyyyjj..
+.jyyjjjji.
+.jyjjjjji.
+.jTTTTTSi.
+.jTKTTKSi.
+.jTTTTTSi.
+.j.TttS.i.
+.jMMMMMLi.
+.yMNMMMLi.
+T.MMqqML.S
+..MMMMLL..
+..mm..mm..
+"""
+[animations.idle]
+fps = 3
+frames = [[["body", 3, 3]], [["body", 3, 3]], [["body", 3, 2]], [["body", 3, 3]]]

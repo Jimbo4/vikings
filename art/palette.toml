@@ -1,0 +1,70 @@
+# Single source of truth for every colour in the game.
+# key = [name, hex]. The key is the character used in sprite grids.
+# "." is always transparent. "~" is the only translucent colour (flat shadows).
+
+[ink]
+K = ["ink", "#1a1438"]
+k = ["ink_soft", "#2f2a55"]
+
+[stone]
+1 = ["stone_1", "#45426b"]
+2 = ["stone_2", "#676590"]
+3 = ["stone_3", "#918fb0"]
+4 = ["stone_4", "#bfc1d3"]
+5 = ["stone_5", "#e4e8f0"]
+6 = ["snow", "#fbfdff"]
+
+[water]
+a = ["water_1", "#173a6b"]
+b = ["water_2", "#1f568f"]
+c = ["water_3", "#2873ad"]
+d = ["water_4", "#3f97c8"]
+e = ["water_5", "#79cfe3"]
+f = ["foam", "#c9f5f2"]
+
+[wood]
+m = ["wood_1", "#4a2440"]
+n = ["wood_2", "#7a3d43"]
+o = ["wood_3", "#a85f45"]
+p = ["wood_4", "#d08d50"]
+q = ["wood_5", "#edbd72"]
+s = ["wood_6", "#fbe3a6"]
+
+[red]
+x = ["red_1", "#7d1b41"]
+r = ["red_2", "#c22f43"]
+t = ["red_3", "#ee5f4f"]
+
+[fire]
+i = ["fire_1", "#f4853a"]
+j = ["fire_2", "#fcb83e"]
+y = ["fire_3", "#ffe56e"]
+Y = ["fire_4", "#fffbd2"]
+
+[green]
+A = ["green_1", "#1e4a4d"]
+B = ["green_2", "#2f7656"]
+C = ["green_3", "#5fa84f"]
+D = ["green_4", "#a9d357"]
+
+[hel]
+E = ["hel_1", "#2fd18a"]
+F = ["hel_2", "#c4ffa1"]
+
+[purple]
+U = ["purple_1", "#4b2b80"]
+V = ["purple_2", "#8048bd"]
+W = ["purple_3", "#c08bea"]
+
+[skin]
+S = ["skin_1", "#c4745c"]
+T = ["skin_2", "#f2b48c"]
+Z = ["skin_3", "#ffdcb5"]
+
+[blue]
+L = ["blue_1", "#2b3f9e"]
+M = ["blue_2", "#4274e2"]
+N = ["blue_3", "#85b8ff"]
+
+[translucent]
+"~" = ["shadow", "#1a143866"]

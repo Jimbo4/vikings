@@ -1,0 +1,22 @@
+# Nine-patch. Night-blue slate inside a thin gold edge.
+size = [12, 12]
+pivot = [0, 0]
+margins = [5, 5, 5, 5]
+outline = ""
+[parts.p]
+grid = """
+.KKKKKKKKKK.
+KqqqqqqqqqqK
+KqKKKKKKKKqK
+KqK111111KqK
+KqK1kkkkkKqK
+KqK1kkkkkKqK
+KqK1kkkkkKqK
+KqK1kkkkkKqK
+KqK1kkkkkKqK
+KqKKKKKKKKqK
+KppppppppppK
+.KKKKKKKKKK.
+"""
+[animations.idle]
+frames = [[["p", 0, 0]]]

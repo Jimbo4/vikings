@@ -1,0 +1,102 @@
+size = [30, 38]
+pivot = [15, 32]
+base = [["shadow", 3, 31]]
+over = [["strut", 8, 16], ["beam", 5, 26], ["wheel", 4, 27], ["wheel", 19, 27]]
+
+[parts.shadow]
+outline = ""
+grid = """
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~.
+"""
+[parts.beam]
+grid = """
+sqqqqqqqqqqqqqqqqqpp
+pppppopppppoppppppoo
+nnnnnnnnnnnnnnnnnnnn
+"""
+[parts.strut]
+grid = """
+.....444......
+.....4332.....
+....qp22po....
+....qp..po....
+...qp....po...
+...qp....po...
+..qpppppppoo..
+..qnnnnnnnon..
+.qp........po.
+.qp........po.
+"""
+[parts.wheel]
+grid = """
+..qqp..
+.qpopo.
+qpo4opo
+po434op
+ppo4opo
+.pooon.
+..onn..
+"""
+[parts.arm]
+grid = """
+qpo...........
+qppo..........
+.qppo.........
+..qppo........
+...qppo.......
+....qppo......
+.....qppo.....
+......qppo....
+.......qppo...
+........qppo..
+.........qppo.
+..........qppo
+...........qpn
+"""
+[parts.cup]
+grid = """
+xr......rx
+xrr....rrx
+.xrrrrrrx.
+..xxrrxx..
+"""
+[parts.stone]
+grid = """
+..4554..
+.455543.
+45543332
+45433322
+33332221
+.332221.
+..2211..
+"""
+[parts.arm_up]
+grid = """
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+qpo
+"""
+
+[animations.idle]
+fps = 2
+frames = [[["arm", 7, 11], ["stone", 3, 3], ["cup", 2, 8]]]
+[animations.attack]
+fps = 12
+loop = false
+frames = [
+  [["arm", 6, 12], ["stone", 2, 4], ["cup", 1, 9]],
+  [["arm_up", 14, 8], ["cup", 11, 5]],
+  [["arm", 7, 11], ["cup", 2, 8]],
+]

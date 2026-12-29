@@ -1,0 +1,31 @@
+# Nine-patch button: blue, gold.
+size = [14, 16]
+pivot = [0, 0]
+margins = [5, 5, 5, 6]
+outline = ""
+[parts.blue]
+grid = """
+..KKKKKKKKKK..
+.KNNNNNNNNNNK.
+KNNMMMMMMMMMMK
+KNMMMMMMMMMMMK
+KNMMMMMMMMMMMK
+KNMMMMMMMMMMMK
+KNMMMMMMMMMMMK
+KNMMMMMMMMMMMK
+KNMMMMMMMMMMMK
+KNMMMMMMMMMMMK
+KNMMMMMMMMMMMK
+KMMMMMMMMMMMMK
+KLLLLLLLLLLLLK
+KLLLLLLLLLLLLK
+.KLLLLLLLLLLK.
+..KKKKKKKKKK..
+"""
+[parts.gold]
+like = "blue"
+swap = { N = "y", M = "j", L = "o" }
+[animations.blue]
+frames = [[["blue", 0, 0]]]
+[animations.gold]
+frames = [[["gold", 0, 0]]]

@@ -1,0 +1,14 @@
+generator = "icons.rune"
+pivot = [5, 5]
+[params]
+colours = "jir"
+ink = "Y"
+glyph = """
+...##
+..##.
+.##..
+##...
+.##..
+..##.
+...##
+"""

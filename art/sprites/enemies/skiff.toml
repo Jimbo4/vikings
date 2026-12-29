@@ -1,0 +1,81 @@
+size = [30, 34]
+pivot = [15, 28]
+
+[lint]
+outline = "the wake has no ink edge"
+
+[parts.wake]
+outline = ""
+grid = """
+..eeeeeeeeeeeeeeeeeeeee..
+fffeeffffffeeefffffeefff.
+.ffff..ffffff..fffff..fff
+"""
+[parts.wake_2]
+outline = ""
+grid = """
+.eeeeeeeeeeeeeeeeeeeeeee.
+.fffffeefffffeeeffffffef.
+ffff..fffff..ffffff..fff.
+"""
+[parts.hull]
+grid = """
+.oo..................o..
+opo.................opo.
+.no................oppo.
+.nooooooooooooooooopoo..
+.mnnpnnnpnnnpnnnpnnnon..
+..mmnnnnnnnnnnnnnnnnm...
+...mmmmmmmmmmmmmmmmm....
+"""
+[parts.mast]
+grid = """
+o
+o
+o
+o
+o
+o
+o
+o
+o
+o
+o
+o
+o
+o
+o
+"""
+[parts.sail]
+grid = """
+oooooooooooooo
+.rrsstrrsstrrs
+.rrssrrrssrrrs
+..rrssrrrssrrr
+..rrssrrrssrrr
+..rrssrrrssrrr
+..rrqqrrrqqrrr
+.rrqqrrrqqrrr.
+.xrqqxrrqqxrr.
+.xx.qqxxqq.xx.
+..x..q.x.q..x.
+"""
+# Drowned oarsman: blue-grey skin and Hel-green eyes mark every enemy.
+[parts.draugr]
+grid = """
+..33332..
+.3222221.
+.2eeeed1.
+.eFeeFd..
+.eeeeed..
+..eKKd...
+.1222211.
+.1122111.
+"""
+
+[animations.side]
+fps = 4
+frames = [
+  [["mast", 9, 6], ["draugr", 15, 16], ["hull", 3, 21], ["sail", 2, 7], ["wake", 2, 28]],
+  [["mast", 9, 5], ["draugr", 15, 15], ["hull", 3, 20], ["sail", 2, 6], ["wake_2", 2, 28]],
+]
