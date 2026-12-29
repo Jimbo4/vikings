@@ -88,6 +88,10 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 		apply_element(s, enemy, "fire", profile, amount, chain, generation)
 	if profile.chill > 0:
 		apply_element(s, enemy, "cold", profile, amount, chain, generation)
+	# Last, so that the water of a hit helps the next one and not itself.
+	if profile.soaks and enemy.alive:
+		soak(s, enemy)
+	SimMovement.push(s, enemy, profile.push, profile.soaks)
 
 
 ## Reactions that consume a status replace the normal effect of the element; the

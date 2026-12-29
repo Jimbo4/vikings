@@ -88,8 +88,9 @@ static func _discharge(s: SimState, pos: Vector2, reaction: Dictionary, profile:
 	if generation > s.content.rules["max_generations"]:
 		return
 	s.count_reaction(reaction["id"], pos)
+	var radius: float = reaction["radius"] * profile.specials.get("long_discharge", {}).get("radius_factor", 1.0)
 	for enemy: Enemy in s.enemies:
-		if enemy.alive and enemy.layer != Enemy.LAYER_FLYING and enemy.pos.distance_to(pos) <= reaction["radius"] \
+		if enemy.alive and enemy.layer != Enemy.LAYER_FLYING and enemy.pos.distance_to(pos) <= radius \
 				and enemy.pos != pos and chain.claim(enemy, generation, reaction["id"]):
 			SimEffects.deal_damage(s, enemy, amount * reaction["damage_factor"], reaction["id"], profile, chain, generation)
 

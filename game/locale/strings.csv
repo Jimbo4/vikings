@@ -11,6 +11,10 @@ tower.eagle_peak.name,Eagle Peak,Picco dell'aquila
 tower.eagle_peak.desc,"Its eagle dives on an enemy, fliers first, and leaves it bleeding: armor does not help.","L'aquila piomba su un nemico, prima i volanti, e lo lascia sanguinante: l'armatura non serve."
 tower.menhir.name,Menhir,Menhir
 tower.menhir.desc,"Does not attack. Sends its runes to the towers around it, one for each grade.","Non attacca. Trasmette le sue rune alle torri intorno, una per grado."
+tower.sacred_oak.name,Sacred Oak,Quercia sacra
+tower.sacred_oak.desc,"Many light leaves chase the fliers, and only them.","Tante foglie leggere inseguono i volanti, e solo loro."
+tower.war_horn.name,War Horn,Corno di guerra
+tower.war_horn.desc,"Its wave hits and pushes back everyone in range, on or under the water.","La sua onda colpisce e respinge tutti nel raggio, sopra e sott'acqua."
 rune.kenaz.name,Kenaz,Kenaz
 rune.kenaz.desc,The shot sets fire.,Il colpo incendia.
 rune.isa.name,Isa,Isa
@@ -21,6 +25,8 @@ rune.hagalaz.name,Hagalaz,Hagalaz
 rune.hagalaz.desc,The shot breaks into shards on impact.,All'impatto il colpo si divide in schegge.
 rune.berkano.name,Berkano,Berkano
 rune.berkano.desc,"Three shots in a fan, each one weaker.","Tre colpi a ventaglio, ciascuno più debole."
+rune.laguz.name,Laguz,Laguz
+rune.laguz.desc,The shot wets and pushes back.,Il colpo bagna e spinge indietro.
 bindrune.unknown.name,???,???
 bindrune.muspell_fan.name,Muspell's Fan,Ventaglio di Muspell
 bindrune.muspell_fan.desc,Three burning shots. Flames that fall close together join into a large patch.,Tre colpi infuocati. Le fiamme che cadono vicine si uniscono in una chiazza grande.
@@ -32,6 +38,8 @@ bindrune.loyly.name,Löyly,Löyly
 bindrune.loyly.desc,The shot burns and chills. Where ice meets fire the steam boils.,Il colpo brucia e raffredda. Dove il ghiaccio incontra il fuoco nasce vapore bollente.
 bindrune.aurora.name,Aurora,Aurora
 bindrune.aurora.desc,Lightning that chills. It jumps farther between frozen enemies.,Un fulmine che raffredda. Tra nemici congelati salta più lontano.
+bindrune.thor_tide.name,Tide of Thor,Marea di Thor
+bindrune.thor_tide.desc,Lightning that wets and pushes back. It runs farther on the water.,Un fulmine che bagna e spinge. Sull'acqua corre più lontano.
 enemy.skiff.name,Skiff,Barchino
 enemy.skiff.desc,Fast and fragile. Never alone.,Veloce e fragile. Mai da solo.
 enemy.shield_ship.name,Shield Ship,Nave scudata

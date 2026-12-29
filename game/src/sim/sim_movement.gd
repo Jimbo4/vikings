@@ -1,6 +1,10 @@
 class_name SimMovement
 extends RefCounted
-## Enemy movement: sailing along the shortest route, or flying straight.
+## Enemy movement: sailing along the shortest route, or flying straight. Pushes send
+## them back the way they came.
+
+## Tiles per tick of an enemy that is being pushed.
+const DRIFT := 0.15
 
 
 static func step(s: SimState) -> void:
@@ -8,6 +12,11 @@ static func step(s: SimState) -> void:
 		_refresh_slow(s)
 	for enemy: Enemy in s.enemies:
 		if not enemy.alive or (enemy.serpent != null and enemy.part != Serpent.HEAD):
+			continue
+		enemy.push_rest = maxi(enemy.push_rest - 1, 0)
+		if enemy.push_left > 0.0:
+			_drift(s, enemy, minf(DRIFT, enemy.push_left))
+			enemy.push_left = maxf(enemy.push_left - DRIFT, 0.0)
 			continue
 		var distance: float = enemy.speed * _freedom(s, enemy)
 		if enemy.serpent != null:
@@ -18,6 +27,53 @@ static func step(s: SimState) -> void:
 			_sail(s, enemy, distance)
 		if s.is_over():
 			return
+
+
+## Like the ice, every push on the same enemy is shorter, so nobody is held back for
+## ever. Large boats move less; serpents and who does not move stay where they are.
+static func push(s: SimState, enemy: Enemy, tiles: float, by_water: bool) -> void:
+	if tiles <= 0.0 or not enemy.alive or enemy.push_rest > 0 or enemy.serpent != null or enemy.speed <= 0.0:
+		return
+	var rule: Dictionary = s.content.rules["push"]
+	enemy.push_left = tiles / enemy.size * maxf(pow(rule["repeat_factor"], enemy.push_count), rule["min_factor"])
+	enemy.push_rest = SimState.ticks(rule["rest"])
+	enemy.push_count += 1
+	var way: Vector2 = -Vector2(enemy.heading)
+	if enemy.layer == Enemy.LAYER_FLYING:
+		way = _landing(s, enemy).direction_to(enemy.pos)
+	s.emit("pushed", {"enemy": enemy.id, "pos": enemy.pos, "way": way, "by_water": by_water})
+
+
+static func _drift(s: SimState, enemy: Enemy, distance: float) -> void:
+	if enemy.layer == Enemy.LAYER_FLYING:
+		var goal: Vector2 = _landing(s, enemy)
+		var back: Vector2 = enemy.pos + goal.direction_to(enemy.pos) * distance
+		if back.y > 0.5:
+			enemy.pos = back
+			enemy.remaining = back.distance_to(goal)
+		return
+	# Who is still entering has nothing behind.
+	if enemy.next == enemy.cell and (enemy.pos.y < 0.0 or not _step_back(s, enemy)):
+		return
+	while distance > 0.0:
+		var goal: Vector2 = SimGrid.center(enemy.cell, enemy.size)
+		var gap: float = enemy.pos.distance_to(goal)
+		enemy.pos = enemy.pos.move_toward(goal, distance)
+		distance -= gap
+		if distance >= 0.0 and not _step_back(s, enemy):
+			break
+	update_remaining(s, enemy)
+
+
+## The boat is now between the cell before and the one where it was.
+static func _step_back(s: SimState, enemy: Enemy) -> bool:
+	var before: Vector2i = SimGrid.cell_before(s.grid.field(enemy.size), enemy.cell, enemy.heading)
+	if before == SimGrid.NO_CELL:
+		return false
+	enemy.next = enemy.cell
+	enemy.cell = before
+	enemy.heading = enemy.next - enemy.cell
+	return true
 
 
 ## Share of its speed that an enemy keeps with its statuses and those of the sea.

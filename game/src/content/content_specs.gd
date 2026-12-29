@@ -59,6 +59,8 @@ static func _rules() -> Dictionary:
 		"rubies": S.object(rubies),
 		"max_active_waves": S.integer(1, 20),
 		"min_damage": S.num(0.0, 100.0),
+		# Tiles of a push shrink each time on the same enemy, after "rest" seconds.
+		"push": S.object({"rest": _seconds(), "repeat_factor": S.num(0.0, 1.0), "min_factor": S.num(0.0, 1.0)}),
 		"max_projectiles": S.integer(1, 300),
 		"max_hits_per_tick": S.integer(1, 5000),
 		"max_generations": S.integer(1, 5),
@@ -68,7 +70,7 @@ static func _rules() -> Dictionary:
 static func _tower() -> Dictionary:
 	var attack: Dictionary = S.object({
 		"targets": S.list(S.text(LAYERS), 1, 3),
-		"delivery": S.text(["guided", "lob", "swoop"]),
+		"delivery": S.text(["guided", "lob", "swoop", "wave"]),
 	}, {
 		"speed": [S.num(1.0, 19.0), 9.0],
 		"flight_time": [_seconds(), 0.5],
@@ -85,6 +87,7 @@ static func _tower() -> Dictionary:
 		"range": [S.num(0.5, 12.0), 0.0],
 		"cooldown": [_seconds(), 0.0],
 		"burn_dps": [S.num(), 0.0],
+		"push": [S.num(0.0, 5.0), 0.0],
 		"runes_transmitted": [S.integer(0, 5), 0],
 	})
 	return S.object({"cost": S.integer(1), "grades": S.list(grade, 3, 3)}, {
@@ -172,6 +175,7 @@ static func _rune() -> Dictionary:
 		"chain": {"levels": _levels({"jumps": S.integer(1, 20), "damage_factor": _factor(), "range": S.num(0.1, 12.0)})},
 		"shards": {"levels": _levels({"count": S.integer(1, 20), "damage_factor": _factor(), "range": S.num(0.1, 12.0)})},
 		"volley": {"levels": _levels({"count": S.integer(2, 9), "damage_factor": _factor(), "spread": S.num(0.0, 3.0)})},
+		"surge": {"levels": _levels({"push": S.num(0.0, 5.0)})},
 	})
 
 
@@ -181,6 +185,7 @@ static func _bindrune() -> Dictionary:
 		"shard_flames": {},
 		"frozen_burst": {"count": S.integer(1, 20), "damage_factor": _factor()},
 		"hot_steam": {"instead_of": S.text(), "zone": S.text(), "dps": S.num(), "damage_ratio": _factor()},
+		"long_discharge": {"radius_factor": S.num(1.0, 5.0)},
 		"frozen_arc": {"range_factor": S.num(1.0, 20.0)},
 	})
 

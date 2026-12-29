@@ -9,6 +9,14 @@ const BLAST_FLAMES := 6
 ## Grey spark of a hit that the armour stops (D-035).
 const SPARK := Palette.STONE_LIGHT
 
+## Colour of the ring of a horn, from its first rune that has one.
+const WAVE_TINTS: Dictionary = {
+	"kenaz": Palette.FIRE, "isa": Palette.ICE, "thurisaz": Palette.SPARKS, "hagalaz": Palette.STONE_LIGHT, "laguz": Palette.TIDE,
+}
+## Radius of the ring in its first frame and growth of the following ones, in pixels.
+const WAVE_START := 16.0
+const WAVE_GROWTH := 9.0
+
 var _items: Array[Dictionary] = []
 
 
@@ -16,10 +24,29 @@ func clear() -> void:
 	_items.clear()
 
 
-func add(sprite: String, pos: Vector2, clock: float, is_grey: bool = false) -> void:
+func add(sprite: String, pos: Vector2, clock: float, is_grey: bool = false, angle: float = 0.0) -> void:
 	var sheet: SpriteSheet = SpriteSheet.find_grey("effects/" + sprite) if is_grey else SpriteSheet.find("effects/" + sprite)
 	if _items.size() < LIMIT and sheet != null:
-		_items.append({"sheet": sheet, "pos": pos, "start": clock, "tint": SPARK if is_grey else Color.WHITE})
+		_items.append({"sheet": sheet, "pos": pos, "start": clock, "tint": SPARK if is_grey else Color.WHITE, "angle": angle})
+
+
+## One ring for each shot of the volley. It stops at the frame as large as the range.
+func _add_waves(tower: Tower, count: int, clock: float) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("effects/horn_wave")
+	if sheet == null:
+		return
+	var tint := Color.WHITE
+	for rune: String in tower.profile.runes:
+		if WAVE_TINTS.has(rune):
+			tint = WAVE_TINTS[rune]
+			break
+	var frames: int = sheet.animations["play"]["count"]
+	var last: int = clampi(ceili((tower.profile.attack_range * BattleLayout.CELL - WAVE_START) / WAVE_GROWTH), 0, frames - 1)
+	var seconds: float = sheet.duration("play") * (last + 1) / frames
+	for i: int in count:
+		if _items.size() < LIMIT:
+			var start: float = clock + float(i * SimCombat.WAVE_GAP) / SimState.TICK_RATE
+			_items.append({"sheet": sheet, "pos": tower.pos, "start": start, "tint": tint, "seconds": seconds})
 
 
 func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> void:
@@ -30,11 +57,20 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 			match event["kind"]:
 				"catapult":
 					add("splash", event["pos"], clock)
+				"war_horn":
+					pass
 				"brazier":
 					add("fire_burst", event["pos"], clock)
 				_:
 					if event["hits"] > 0 and not event["stopped"]:
 						add("hit", event["pos"], clock)
+		"shot_fired":
+			for tower: Tower in simulation.state.towers:
+				if tower.id == event["tower"] and tower.profile != null and tower.profile.wave:
+					_add_waves(tower, event["projectiles"].size(), clock)
+		"pushed":
+			if event["by_water"]:
+				add("surge", event["pos"], clock, false, event["way"].angle())
 		"reaction":
 			if REACTIONS.has(event["reaction"]):
 				add(REACTIONS[event["reaction"]], event["pos"], clock)
@@ -67,13 +103,17 @@ func draw(canvas: CanvasItem, layout: BattleLayout, clock: float) -> void:
 		if item.has("bolt"):
 			_draw_bolt(canvas, layout, item, clock)
 			continue
+		if clock < item["start"]:
+			continue
 		var sheet: SpriteSheet = item["sheet"]
-		sheet.draw(canvas, sheet.frame_at(sheet.pick(["play", "loop"]), clock - item["start"]), layout.to_canvas(item["pos"]), false, 0.0, item["tint"])
+		sheet.draw(canvas, sheet.frame_at(sheet.pick(["play", "loop"]), clock - item["start"]), layout.to_canvas(item["pos"]), false, item.get("angle", 0.0), item["tint"])
 
 
 static func _seconds(item: Dictionary) -> float:
 	if item.has("bolt"):
 		return BOLT_SECONDS
+	if item.has("seconds"):
+		return item["seconds"]
 	var sheet: SpriteSheet = item["sheet"]
 	return maxf(sheet.duration(sheet.pick(["play", "loop"])), 0.1)
 

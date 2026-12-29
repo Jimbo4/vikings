@@ -3,14 +3,16 @@ extends Node2D
 ## Draws towers, enemies, shots, cell states and short effects from the state of
 ## the simulation. It never changes it.
 
-const SHOT_BODIES: Dictionary = {"lookout": "arrow", "catapult": "boulder", "brazier": "ember", "shard": "shard"}
-const LAYERS_UNDER: Array[String] = ["kenaz", "isa", "thurisaz"]
+const SHOT_BODIES: Dictionary = {"lookout": "arrow", "catapult": "boulder", "brazier": "ember", "sacred_oak": "leaf", "shard": "shard"}
+const LAYERS_UNDER: Array[String] = ["laguz", "kenaz", "isa", "thurisaz"]
 const LAYERS_OVER: Array[String] = ["hagalaz"]
 const LOOP: Array[String] = ["loop"]
 const IDLE: Array[String] = ["idle"]
 const STATUSES: Array[String] = ["burning", "chilled", "frozen", "wet", "bleeding"]
 const LOB_HEIGHT := 26.0
 const FAN_WIDTH := 9.0
+## Shots that flutter to their target instead of flying straight.
+const FLUTTERING: Array[String] = ["sacred_oak"]
 ## The shots of a volley start already open, far enough from the tower to be
 ## counted (D-021).
 const FAN_ANGLE := deg_to_rad(22.0)
@@ -286,6 +288,9 @@ func _fan_path(shot: Projectile, progress: float, spread: float) -> Array[Vector
 
 
 func _draw_shot(shot: Projectile) -> void:
+	# The ring of the horn is an effect: see EffectQueue.
+	if shot.profile.wave and shot.generation == 1:
+		return
 	var before: Vector2 = _previous.get(shot.id, shot.origin)
 	var ground: Vector2 = layout.to_canvas(before.lerp(shot.pos, _blend))
 	var direction: Vector2 = shot.destination - shot.origin
@@ -300,8 +305,9 @@ func _draw_shot(shot: Projectile) -> void:
 			drawn = path[0]
 			direction = path[1]
 		else:
-			drawn += side * sin(progress * PI) * shot.fan * FAN_WIDTH
-			direction += side * cos(progress * PI) * shot.fan * 0.8
+			var bend: int = shot.id % 3 - 1 if FLUTTERING.has(shot.kind) else shot.fan
+			drawn += side * sin(progress * PI) * bend * FAN_WIDTH
+			direction += side * cos(progress * PI) * bend * 0.8
 		if shot.profile.swoop and shot.generation == 1:
 			_draw_flying_eagle(drawn, 1.0 - progress, direction.x < 0.0, "dive", shot.profile, shot.id)
 			return

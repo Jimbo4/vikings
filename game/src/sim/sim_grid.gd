@@ -218,6 +218,19 @@ static func next_cell(distance: PackedInt32Array, cell: Vector2i, heading: Vecto
 	return NO_CELL
 
 
+## Cell from which the shortest route comes, straight behind when possible.
+static func cell_before(distance: PackedInt32Array, cell: Vector2i, heading: Vector2i) -> Vector2i:
+	var wanted: int = distance[index(cell)] + 1
+	if wanted <= 0:
+		return NO_CELL
+	if heading != Vector2i.ZERO and _is_stored(cell - heading) and distance[index(cell - heading)] == wanted:
+		return cell - heading
+	for direction: Vector2i in DIRECTIONS:
+		if _is_stored(cell + direction) and distance[index(cell + direction)] == wanted:
+			return cell + direction
+	return NO_CELL
+
+
 ## Cells crossed from an entry to the shore; empty when there is no way.
 static func route(distance: PackedInt32Array, start: Vector2i) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []

@@ -10,6 +10,8 @@ var guided: bool
 ## Shots are the dives of eagles that circle at `orbit` tiles from the tower.
 var swoop: bool
 var orbit: float
+## A ring around the tower that strikes everybody in range at once.
+var wave: bool
 ## Layer to attack first, 0 for none.
 var prefers: int
 var speed: float
@@ -33,6 +35,9 @@ var chain_range: float
 var shard_count: int
 var shard_factor: float
 var shard_range: float
+## Tiles that a hit pushes back, and whether it wets.
+var push: float
+var soaks: bool
 var volley: int = 1
 var volley_factor: float = 1.0
 var volley_spread: float
@@ -64,6 +69,10 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	profile.attack_range = stats["range"] * reach
 	profile.cooldown_ticks = SimState.ticks(stats["cooldown"])
 	profile.area = attack["area"]
+	profile.wave = attack["delivery"] == "wave"
+	if profile.wave:
+		profile.area = profile.attack_range
+	profile.push = stats["push"]
 	profile.heavy = attack["heavy"]
 	if stats["burn_dps"] > 0.0:
 		profile.burn_dps = stats["burn_dps"]
@@ -127,6 +136,9 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 				volley = level["count"]
 				volley_factor = level["damage_factor"]
 				volley_spread = level["spread"]
+			"surge":
+				push += level["push"]
+				soaks = true
 	bindrunes = bindrunes_of(content, rune_list)
 	for id: String in bindrunes:
 		var data: Dictionary = content.bindrunes[id]

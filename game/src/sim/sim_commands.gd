@@ -290,7 +290,7 @@ static func _discover(s: SimState, rune_list: Array[String], type: String) -> vo
 
 
 static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
-	if not s.content.towers.has(type):
+	if not s.hand.has(type):
 		return "unknown_tower"
 	if not s.unlocked.has(type):
 		return "tower_locked"

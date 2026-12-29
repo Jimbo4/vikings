@@ -252,6 +252,8 @@ func state_hash() -> int:
 	for enemy: Enemy in s.enemies:
 		if enemy.heal_ticks > 0:
 			parts.append([enemy.id, enemy.heal_ticks])
+		if enemy.push_count > 0:
+			parts.append([enemy.id, enemy.push_left, enemy.push_rest, enemy.push_count])
 	for tower: Tower in s.towers:
 		if tower.disabled_ticks > 0:
 			parts.append([tower.id, tower.disabled_ticks])

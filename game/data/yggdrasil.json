@@ -1,6 +1,6 @@
 {
-  "sacred_oak": { "branch": "midgard", "costs": [4], "effect": "coming" },
-  "war_horn": { "branch": "midgard", "costs": [4], "effect": "coming" },
+  "sacred_oak": { "branch": "midgard", "costs": [4], "effect": "tower", "tower": "sacred_oak" },
+  "war_horn": { "branch": "midgard", "costs": [4], "effect": "tower", "tower": "war_horn" },
   "foundations": { "branch": "midgard", "costs": [2], "effect": "first_tower", "discount": 2 },
   "master_axeman": { "branch": "midgard", "costs": [2], "effect": "full_refund" },
   "aim": { "branch": "midgard", "costs": [2, 2], "effect": "reach", "share": 0.05 },
@@ -8,7 +8,7 @@
   "stone_idol": { "branch": "midgard", "costs": [3], "effect": "coming" },
   "storm_totem": { "branch": "midgard", "costs": [3], "effect": "coming" },
   "harpoon": { "branch": "midgard", "costs": [3], "effect": "coming" },
-  "laguz": { "branch": "asgard", "costs": [4], "effect": "coming" },
+  "laguz": { "branch": "asgard", "costs": [4], "effect": "rune", "rune": "laguz" },
   "odins_eye": { "branch": "asgard", "costs": [4], "effect": "offer", "amount": 1 },
   "second_thoughts": { "branch": "asgard", "costs": [2], "effect": "reroll", "amount": 1 },
   "heritage": { "branch": "asgard", "costs": [4], "effect": "start_rune" },

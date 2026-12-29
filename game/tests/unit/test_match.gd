@@ -104,7 +104,7 @@ func test_second_offer_completes_a_bindrune() -> void:
 			check(offers[2].any(func(rune: String) -> bool:
 				return not ShotProfile.bindrunes_of(content, [taken, rune] as Array[String]).is_empty()),
 				"seed %d: %s then %s" % [match_seed, taken, offers[2]])
-	equal(seen.size(), content.runes.size(), "runes offered")
+	equal(seen.size(), Loadout.new().owned(content, "rune").size(), "runes offered")
 
 
 func test_early_call_pays_and_two_waves_at_most() -> void:

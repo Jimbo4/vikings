@@ -129,6 +129,7 @@ Ogni evento ha `type` e `tick`.
 | `heal` | `enemy` (chi cura), `healed`, `places` |
 | `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
 | `rune_rerolled` | `runes` |
+| `pushed` | `enemy`, `pos`, `way` (verso), `by_water` (true con Laguz) |
 | `raft_removed` | `cells`, `gold` |
 | `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |
 | `guardian_coming` | `enemy_type`, `tower_type` |
@@ -182,6 +183,8 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 **Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera) e `final_waves` (sostituisce altrettante ondate alla fine). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `A` e `B` lastre di ghiaccio.
+
+**Spinte:** Laguz e il Corno di guerra rimandano i nemici indietro lungo la loro rotta (`SimMovement.push`, valori in `rules.json`, `push`). Come per il gelo, ogni spinta sullo stesso nemico è più corta e tra due spinte c'è una pausa, quindi nessuno resta bloccato per sempre. Le barche grandi si spostano di meno, i serpenti non si spostano. Il Corno (`delivery: wave`) colpisce tutti nel raggio con un anello.
 
 **Yggdrasil:** i nodi sono in `data/yggdrasil.json`: ramo, prezzo di ogni grado ed effetto (tipi in `ContentSpecs._node`; `coming` si vede ma non si compra). Torri e rune nominate da un nodo non sono disponibili dall'inizio. `WorldTree` compra e riassegna, `Loadout` è ciò che la partita riceve (`nodes`, `clan`, `first_rune`, `hand`) e `Boons` gli effetti pronti per le regole. La partita in corso conserva la propria copia. Per le prove: `play.gd --loadout=all` oppure un oggetto JSON.
 

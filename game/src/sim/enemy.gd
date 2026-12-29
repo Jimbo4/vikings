@@ -56,6 +56,10 @@ var bleed_ticks: int
 var bleed_dps: float
 var bleed_profile: ShotProfile
 var surfaced_ticks: int
+## Tiles still to drift back, ticks before another push and pushes received.
+var push_left: float
+var push_rest: int
+var push_count: int
 ## Since the last time it healed the others.
 var heal_ticks: int
 

@@ -7,6 +7,8 @@ const SHARD_SPEED := 7.0 / SimState.TICK_RATE
 ## Towers do not aim at who is still out of sight.
 const TOP_EDGE := -0.6
 const STRAY_SHARD_TICKS := 6
+## Between two rings of the same volley.
+const WAVE_GAP := 4
 ## Secondary effects reach every altitude.
 const ALL_LAYERS := Enemy.LAYER_FLOATING | Enemy.LAYER_SUBMERGED | Enemy.LAYER_FLYING
 
@@ -80,6 +82,9 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 		shot.fan = (i + 1) / 2 * (-1 if i % 2 == 1 else 1)
 		if profile.guided:
 			_chase(shot, target, profile.speed)
+		elif profile.wave:
+			shot.destination = tower.pos
+			_set_flight(shot, profile.flight_ticks + i * WAVE_GAP)
 		else:
 			shot.destination += tower.pos.direction_to(target.pos).orthogonal() * shot.fan * profile.volley_spread
 			_set_flight(shot, profile.flight_ticks)
@@ -161,14 +166,20 @@ static func _land(s: SimState, shot: Projectile) -> void:
 	# Lightning goes first, so it can still use the statuses that the hit consumes.
 	if profile.chain_jumps > 0 and not struck.is_empty():
 		_lightning(s, struck[0], shot, profile)
+	# A ring leaves its element under every boat, a shot where it lands.
+	var places: Array[Vector2] = [shot.pos]
+	if profile.wave and shot.generation == 1:
+		places.assign(struck.map(func(enemy: Enemy) -> Vector2: return enemy.pos))
 	var on_water: bool = not shot.guided and not shot.stray
 	for enemy: Enemy in struck:
 		on_water = on_water or enemy.layer != Enemy.LAYER_FLYING
 		SimEffects.hit(s, enemy, shot.damage, _source(shot), profile, shot.chain, shot.generation)
 	if profile.burn_dps > 0.0 and (on_water or (shot.stray and profile.specials.has("shard_flames"))):
-		SimZones.strike(s, shot.pos, "fire", profile, shot.damage, shot.chain, shot.generation)
+		for place: Vector2 in places:
+			SimZones.strike(s, place, "fire", profile, shot.damage, shot.chain, shot.generation)
 	if profile.chill > 0 and on_water:
-		SimZones.strike(s, shot.pos, "cold", profile, shot.damage, shot.chain, shot.generation)
+		for place: Vector2 in places:
+			SimZones.strike(s, place, "cold", profile, shot.damage, shot.chain, shot.generation)
 	if profile.shard_count > 0 and shot.generation == 1 and s.content.rules["max_generations"] > 1:
 		_scatter(s, profile, shot.pos, shot.chain, profile.shard_count, shot.damage * profile.shard_factor, 2)
 

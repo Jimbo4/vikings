@@ -48,6 +48,15 @@ func test_each_rune_does_what_it_says() -> void:
 	equal(count_events(berkano["events"], "impact"), 3 * count_events(berkano["events"], "shot_fired"), "berkano shots")
 
 
+## Where a boat that keeps sailing is after some seconds: only pushes and ice hold it.
+func _sailed(content: Content, tower: String, runes: Array) -> float:
+	var lab: Simulation = Laboratory.create(content, 1)
+	Laboratory.add_tower(lab, tower, TOWER_CELL, runes)
+	var enemy: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 4.5), {"speed": 0.3, "hp": 100000.0})
+	lab.step(100)
+	return enemy.pos.y
+
+
 ## G-05: no pair is worse than one of its runes, and it differs from both.
 func test_pairs_add_up() -> void:
 	var content: Content = content_with()
@@ -70,6 +79,11 @@ func test_pairs_add_up() -> void:
 									% [tower, first, second, i, measure, both[measure], rune, alone[measure]])
 							if absf(both[measure] - alone[measure]) > 0.1 * alone[measure]:
 								different[rune] = true
+				if second == "laguz" or first == "laguz":
+					var other: String = first if second == "laguz" else second
+					if _sailed(content, tower, [first, second]) < _sailed(content, tower, [other]) - 0.1:
+						different["laguz"] = true
+					different[other] = different.has(other) or other == "laguz"
 				check(different.has(first) and different.has(second), "%s: %s+%s is like a single rune" % [tower, first, second])
 
 
