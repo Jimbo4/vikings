@@ -61,7 +61,7 @@ class SourceTest(unittest.TestCase):
         towers = {s.id: s.derived[0] for s in self.sprites if s.category == "towers"}
         self.assertEqual(len(guardians), 4)
         for s in guardians:
-            back, front = s.derived
+            back, front = s.exports
             drawn = {t: [self.on_board(back, front, tower, f, i) for i in range(len(s.frames)) for f in tower.frames]
                      for t, tower in towers.items()}
             whole = [t for t, frames in drawn.items() if all(f.px in [d.px for d in frames] for f in s.frames)]

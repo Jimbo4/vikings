@@ -29,6 +29,11 @@ class Sprite:
     mounts: list[tuple[int, int]] | None = None  # for each frame, where the pivot of the tower on board goes
     derived: list["Sprite"] = field(default_factory=list)  # exported together with this one
 
+    @property
+    def exports(self) -> list["Sprite"]:
+        """What reaches the game. A Guardian goes only in halves: its tower depends on the hand of the player."""
+        return self.derived if self.derived and self.derived[0].mounts else [self, *self.derived]
+
     def frame(self, animation: str | None = None, index: int = 0) -> Canvas:
         if animation is None:
             return self.frames[index]
