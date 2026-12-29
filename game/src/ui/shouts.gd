@@ -4,6 +4,7 @@ extends Control
 
 const SECONDS := 2.8
 const LIMIT := 3
+## Longer lines wrap.
 const WIDTH := 104.0
 const MARGIN := 3.0
 
@@ -29,9 +30,12 @@ func say(viking: String, is_last: bool, anchor: Vector2, bounds: Rect2, now: flo
 	label.add_theme_color_override("font_color", Palette.INK)
 	label.add_theme_constant_override("outline_size", 0)
 	var height: float = label.get_line_count() * (label.get_line_height() - 1.0) + 4.0
-	label.size.y = height
-	var corner := Vector2(clampf(anchor.x - WIDTH / 2.0, bounds.position.x + 2.0, bounds.end.x - WIDTH - 2.0), anchor.y - height)
-	UiKit.place(panel, Rect2(corner, Vector2(WIDTH, height)))
+	var width: float = WIDTH
+	if label.get_line_count() == 1:
+		width = ceilf(label.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SMALL).x) + 4.0 * MARGIN
+	label.size = Vector2(width - 2.0 * MARGIN, height)
+	var corner := Vector2(clampf(anchor.x - width / 2.0, bounds.position.x + 2.0, bounds.end.x - width - 2.0), anchor.y - height)
+	UiKit.place(panel, Rect2(corner, Vector2(width, height)))
 	for bubble: Dictionary in _bubbles:
 		bubble["panel"].position.y -= height + 2.0
 	_bubbles.append({"panel": panel, "until": now + SECONDS})

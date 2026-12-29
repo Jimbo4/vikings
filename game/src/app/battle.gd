@@ -211,7 +211,7 @@ func _show_jumps(event: Dictionary) -> void:
 		var viking: String = leaving[i]
 		_shore.jump(viking, event["pos"])
 		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
-		_shouts.say(viking, is_last, _shore.place_of(viking) - Vector2(0.0, 24.0), Rect2(layout.left, 0.0, BattleLayout.WIDTH, size.y), real_clock)
+		_shouts.say(viking, is_last, _shore.above_jump(viking, event["pos"]), Rect2(layout.left, 0.0, BattleLayout.WIDTH, size.y), real_clock)
 
 
 func _refresh_panels() -> void:

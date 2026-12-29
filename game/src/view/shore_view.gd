@@ -4,6 +4,7 @@ extends Node2D
 
 const JUMP_SECONDS := 0.9
 const JUMP_HEIGHT := 22.0
+const BODY_HEIGHT := 24.0
 const MARGIN := 13.0
 const ROW_HEIGHT := 15.0
 ## Distance of the first row from the top of the shore.
@@ -43,6 +44,13 @@ func place_of(viking: String) -> Vector2:
 	return layout.shore.position + Vector2(MARGIN + (index / rows + row * 0.5) * step, FIRST_ROW + row * ROW_HEIGHT)
 
 
+## A point that the jumping viking never covers, for the speech bubble.
+func above_jump(viking: String, target: Vector2) -> Vector2:
+	var from: Vector2 = place_of(viking)
+	var to: Vector2 = layout.to_canvas(target)
+	return Vector2((from.x + to.x) / 2.0, minf(from.y, to.y) - JUMP_HEIGHT - BODY_HEIGHT)
+
+
 func _draw() -> void:
 	if simulation == null:
 		return
@@ -53,8 +61,11 @@ func _draw() -> void:
 		_draw_viking(viking, "cheer" if cheering else "idle", place_of(viking))
 	for item: Dictionary in _jumps:
 		var progress: float = (_clock - item["start"]) / JUMP_SECONDS
-		var pos: Vector2 = place_of(item["id"]).lerp(layout.to_canvas(item["to"]), progress)
-		_draw_viking(item["id"], "charge", pos - Vector2(0.0, sin(progress * PI) * JUMP_HEIGHT))
+		var ground: Vector2 = place_of(item["id"]).lerp(layout.to_canvas(item["to"]), progress)
+		var shadow: SpriteSheet = SpriteSheet.find("effects/shot_shadow")
+		if shadow != null:
+			shadow.draw(self, shadow.frame_at(shadow.pick(["idle"]), 0.0), ground)
+		_draw_leap(item["id"], progress, ground - Vector2(0.0, sin(progress * PI) * JUMP_HEIGHT))
 
 
 func _draw_viking(viking: String, animation: String, pos: Vector2) -> void:
@@ -64,3 +75,13 @@ func _draw_viking(viking: String, animation: String, pos: Vector2) -> void:
 		return
 	# Everybody stamps at a different moment.
 	sheet.draw(self, sheet.frame_at(sheet.pick([animation]), _clock, hash(viking) % 7), pos)
+
+
+## The animation lasts as long as the jump, whatever its speed.
+func _draw_leap(viking: String, progress: float, pos: Vector2) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("vikings/" + viking)
+	if sheet == null:
+		_draw_viking(viking, "", pos)
+		return
+	var animation: String = sheet.pick(["leap", "charge"])
+	sheet.draw(self, sheet.frame_at(animation, progress * sheet.duration(animation)), pos)

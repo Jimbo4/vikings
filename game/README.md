@@ -12,6 +12,8 @@ godot --path game                         # avvia il gioco
 game/tests/run.sh                         # tutti i test, in parallelo
 game/tests/run.sh runes                   # solo i file di test che contengono "runes"
 godot --headless --path game --script res://tools/play.gd -- --help   # partite automatiche
+godot --path game --script res://tools/shoot.gd -- --help             # tocchi simulati e schermate
+game/tools/web.sh --help                  # versione web, servita solo sulla rete locale
 ```
 
 ## Struttura
@@ -22,8 +24,10 @@ godot --headless --path game --script res://tools/play.gd -- --help   # partite 
 | `locale/strings.csv` | Testi in inglese e italiano. Chiavi: `tower.<id>.name`, `rune.<id>.desc`, `viking.<id>.farewell`, `error.<codice>`... |
 | `src/content/` | Lettura e controllo dei dati. Errori del tipo `towers.lookout.cost: expected a value from 1 to 1000000, got -5` |
 | `src/sim/` | Simulazione, senza nodi né grafica |
-| `src/app/` | Schermate |
-| `tools/` | Partite automatiche e bot di esempio |
+| `src/view/` | Disegno del campo, letto dallo stato della simulazione. Dimensioni e pivot degli sprite vengono dai loro JSON |
+| `src/ui/` | Barra in alto, pannelli in basso, finestre. Le icone sono segnaposto finché manca `assets/ui/<nome>` |
+| `src/app/` | `battle.gd` fa scorrere il tempo e traduce i tocchi in mosse; `placement.gd` è ciò che si sta posando |
+| `tools/` | Partite automatiche, bot di esempio, giocatore a tocchi (`screen_player.gd`), schermate, versione web |
 | `tests/unit/` | Test di DEV |
 | `tests/qa/` | Bot e test di QA: i file `test_*.gd` vengono eseguiti da `run.sh` |
 

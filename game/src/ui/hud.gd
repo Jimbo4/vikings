@@ -58,7 +58,7 @@ func _show_countdown(s: SimState) -> void:
 	_countdown.text = tr("ui.next_wave_in").format({"seconds": seconds})
 	var hurry: bool = seconds <= HURRY_SECONDS
 	_countdown.modulate = Palette.GOLD if hurry else Color.WHITE
-	chip.scale = Vector2.ONE * (1.12 if hurry and s.intermission_ticks % SimState.TICK_RATE > SimState.TICK_RATE / 2 else 1.0)
+	chip.scale = Vector2.ONE * (1.04 if hurry and s.intermission_ticks % SimState.TICK_RATE > SimState.TICK_RATE / 2 else 1.0)
 	chip.pivot_offset = chip.size / 2.0
 
 
