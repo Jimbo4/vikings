@@ -86,6 +86,7 @@ Ordine dal fondo: `layer_laguz` (l'onda spinta davanti al colpo), `layer_kenaz`,
 
 - Una runa è un segno su pietra quadrata. Non si ruota, non si specchia e non si sovrappone mai a un'altra.
 - Una bindrune è un **disegno fisso** su ottagono d'oro: una scena, non un intreccio di segni. Niente aste con rami, stelle a sei punte, croci uncinate o saette doppie.
+- Laguz non si specchia mai: accanto alla sua copia specchiata ricrea Tiwaz.
 - Hagalaz si mostra solo dritta: ruotata sembra una Z. Vale anche per animazioni e annunci.
 - Vapore e fulmini: mai due fili affiancati, mai uno zigzag che possa sembrare una S.
 - Ogni simbolo nuovo si controlla con `uv run pix symbols` e passa da QA prima di entrare nel gioco.
@@ -109,6 +110,7 @@ Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune
 - **Scelta della runa:** `runes_large` e, sotto le torri, `runes` con `ui/slot`. Il nome di una fusione compare solo se già scoperta, altrimenti "???".
 - **Yggdrasil** (`yggdrasil`, `yggdrasil_compact`): `tree/yggdrasil` è un quadro fisso 270x352, i centri dei nodi sono in `sprites/tree/yggdrasil.toml` (`params.nodes`). Sopra si continua con `U`, sotto con `L`. Un nodo, dal fondo: `leaves_<regno>` se comprato (`grow` all'acquisto), `chosen` se scelto, `node` (`idle`, `owned`, `closed`), `node_<id>`, `ui/lock` in basso a destra (+10, +8) se chiuso. Prezzo 18 px sotto il centro, 24 se ci sono le foglie; spento se mancano rubini. Due puntini in alto per i nodi a 2 gradi.
 - **Ratatoskr:** `tree/ratatoskr`, `talk` mentre appare il testo. Effetto in `6`, battuta in `q`.
+- **Abitanti** (`yggdrasil_full`), quando tutti i nodi di un regno sono comprati: `tree/guest_eagle` in (240, 77), `guest_deer` in (15, 248), `guest_dragon` in (135, 352), coordinate del quadro.
 - **Mano** (`hand`, `hand_compact`): le torri scelte stanno sulle zattere sotto `ui/enemy_<guardiano>` e l'ondata, le altre a riva. Si trascinano come in partita.
 - **Caratteri:** `fonts/saga` per titoli e numeri (solo maiuscole: passare il testo in maiuscolo), `fonts/skald` per le frasi. Sempre a dimensione 12 o multipli interi. `_outline` ha già il contorno `ink`; la versione liscia serve sul bianco del fumetto.
 - **Fumetto:** `ui/plane` senza tinta, `ui/tail` sotto, testo `skald` color `K`.

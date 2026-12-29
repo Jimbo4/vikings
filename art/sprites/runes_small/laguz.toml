@@ -5,7 +5,7 @@ outline = ""
 [params]
 size = 9
 outline = false
-colour = "M"
+colour = "L"
 ink = "6"
 glyph = """
 #..

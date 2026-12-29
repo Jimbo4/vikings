@@ -72,8 +72,8 @@ class IconTest(unittest.TestCase):
 
 class FontTest(unittest.TestCase):
     def test_fonts_cover_the_texts_of_the_game(self):
-        with open(ART.parent / "game/locale/strings.csv", newline="") as table:
-            cells = [cell.replace("\\n", "\n") for row in csv.reader(table) for cell in row[1:]]  # as Godot reads them
+        tables = [path.read_text().splitlines() for path in sorted((ART.parent / "game/locale").glob("*.csv"))]
+        cells = [cell.replace("\\n", "\n") for table in tables for row in csv.reader(table) for cell in row[1:]]  # as Godot reads them
         used = {ch for cell in cells for ch in cell} - set("{}\n")
         self.assertEqual(used - set(font.glyphs("skald")), set())
         self.assertEqual({ch.upper() for ch in used} - set(font.glyphs("saga")), set())

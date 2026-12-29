@@ -114,5 +114,5 @@ at = [192, 200]
 shot = "arrow"
 runes = ["laguz", "berkano"]
 angle = 0
-reach = 22
-at = [232, 200]
+reach = 34
+at = [214, 200]

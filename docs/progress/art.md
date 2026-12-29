@@ -12,15 +12,15 @@
 
 **Fatto anche:** M2, gruppo A (approvato da GM): carta nautica, fine livello, rubini, lastre `tiles/floe`, sciamano, nave incendiaria e i loro suoni. Scene: `levels`, `end_win`, `end_loss`, `ice`.
 
-**In corso:** M2, gruppo B, compiti ART di `docs/m2.md`.
+**In corso:** niente. Finiti i compiti ART del gruppo B di `docs/m2.md`:
 1. [x] Torri `sacred_oak` e `war_horn` in 3 gradi, colpi `leaf` e onda `effects/horn_wave`, suoni. Scena: `new_towers`.
 2. [x] Schermate finte `yggdrasil` e `hand` (più le `_compact`) approvate da GM.
-3. [x] Runa Laguz in tre misure, `layer_laguz`, bindrune Marea di Thor (Thurisaz + Laguz): in `hold` finché QA non approva i simboli (chiesto). Anche `effects/surge` e suono `push`. Scena: `laguz`.
+3. [x] Runa Laguz in tre misure, `layer_laguz`, bindrune Marea di Thor (Thurisaz + Laguz): approvati da QA (`qa/reports/m2-symbols.md`) ed esportati; fondo `L` per distinguerla da Isa. Anche `effects/surge` e suono `push`. Scena: `laguz`.
 4. [x] Tappa del Mare di ghiaccio a colori: `stops/fjord_02` è già esportata.
-5. [x] Elementi di Yggdrasil e della mano esportati (`tree/*`, suoni `node_bought` e `tree_reset`), DEV avvisato. `tree/node_laguz` è in `hold` con Laguz.
-6. [ ] Abitanti, uno per ramo completato: aquila (Asgard), cervo (Midgard), drago (Niflheim), in `tree/`.
+5. [x] Elementi di Yggdrasil e della mano esportati (`tree/*`, suoni `node_bought` e `tree_reset`), DEV avvisato.
+6. [x] Abitanti, uno per ramo completato: aquila (Asgard), cervo (Midgard), drago (Niflheim), in `tree/guest_*`. Scena: `yggdrasil_full`.
 
-**Prossimo passo:** il primo punto senza segno di spunta.
+**Prossimo passo:** aspettare il prossimo compito da GM. Per il gruppo C mancano le rune Raidho e Uruz: i loro nodi mostrano una pietra vuota.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (270x585), `battle_compact` (270x480), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.

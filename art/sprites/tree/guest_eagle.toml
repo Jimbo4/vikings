@@ -1,0 +1,60 @@
+# Asgard complete: the eagle of the highest branch. Its feet are on the pivot.
+size = [24, 30]
+pivot = [12, 28]
+[parts.trunk]
+grid = """
+................
+......nnnnnn....
+...oonnnnnnnn...
+..ooonnnnnnnnn..
+..ooonnnnnnnnn..
+.ooonnnnnnnnnnn.
+.ooonnnnnnnnnnn.
+.ooonnnnnnnnnnn.
+.ooonnnnnnnnnnn.
+.ooonnnnnnnnnnn.
+.ooonnnnnnnnnnn.
+.oooonnnnnnnnnn.
+.oooonnnnnnnnn..
+..oooonnnnnnnn..
+..ooooonnnnnn...
+...ooooooo......
+.....ooooo......
+................
+"""
+[parts.face]
+grid = """
+..66666.
+.6666666
+66666666
+66KK6666
+66KK6666
+66666666
+.666666.
+"""
+[parts.beak]
+grid = """
+..jj
+jjjj
+jjjj
+.jj.
+"""
+[parts.feet]
+grid = """
+jj..jj
+jj..jj
+"""
+[parts.tail]
+grid = """
+nnnn
+nnnn
+nnnn
+"""
+[animations.idle]
+fps = 2
+frames = [
+  [["tail", 14, 23], ["feet", 9, 26], ["trunk", 6, 10], ["beak", 2, 7], ["face", 5, 3]],
+  [["tail", 14, 23], ["feet", 9, 26], ["trunk", 6, 10], ["beak", 2, 7], ["face", 5, 3]],
+  [["tail", 14, 23], ["feet", 9, 26], ["trunk", 6, 10], ["beak", 2, 7], ["face", 5, 3]],
+  [["tail", 14, 23], ["feet", 9, 26], ["trunk", 6, 10], ["beak", 2, 8], ["face", 5, 4]],
+]

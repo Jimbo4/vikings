@@ -1,0 +1,56 @@
+# Niflheim complete: the dragon of the roots, sound asleep. Its belly is on the pivot.
+size = [66, 23]
+pivot = [33, 21]
+[parts.trunk]
+grid = """
+..............................................................
+..........................CCCCCC..............................
+........................CCCCCCCCCC............................
+...........CCCCCC......CCCCCCCCCCCC...........................
+.........CCCCCCCCCC...CCCCCCCCCCCCCC....CCCCCCCC..............
+.......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..CCCCCCCCCC.............
+.......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.CCCCCCCCCCCC............
+......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...........
+.....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.CCCCCC...
+.....CCCCCCCCCCCCCCCCCCCCCBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.
+.....CCCCCBBBBBBBBCCCCCCBBBBBBBBBBCCCCCCBBBBBBBBCCCCCCCCCCCCCC
+.....CCCBBBBBBBBBBBBCCCBBBBBBBBBBBBCCCCBBBBBBBBBBCCCCCCCCCCCCC
+.....CCCBBBBBBBBBBBBBCBBBBBBBBBBBBBCCCCBBBBBBBBBBCCCCCCCCCCCCC
+"""
+[parts.face]
+grid = """
+.CCCCCC...
+CCCCCCCCC.
+CCCCCCCCCC
+CCKKKKCCCC
+CCCCCCCCCC
+BBBBBBBBBB
+.BBBBBBBB.
+"""
+[parts.spike]
+grid = """
+.jj.
+jjjj
+jjjj
+"""
+[parts.puff]
+outline = ""
+grid = """
+66
+66
+"""
+[parts.puff_big]
+outline = ""
+grid = """
+666
+666
+666
+"""
+[animations.idle]
+fps = 2
+frames = [
+  [["spike", 14, 7], ["spike", 29, 5], ["spike", 44, 8], ["trunk", 2, 6], ["face", 1, 10]],
+  [["spike", 14, 7], ["spike", 29, 5], ["spike", 44, 8], ["trunk", 2, 6], ["face", 1, 10], ["puff", 5, 6]],
+  [["spike", 14, 8], ["spike", 29, 6], ["spike", 44, 9], ["trunk", 2, 7], ["face", 1, 10], ["puff_big", 3, 2]],
+  [["spike", 14, 8], ["spike", 29, 6], ["spike", 44, 9], ["trunk", 2, 7], ["face", 1, 10], ["puff", 2, 0]],
+]

@@ -1,0 +1,316 @@
+# The whole tree, with the inhabitants that come when a branch is complete.
+size = [270, 585]
+origin = [0, 0]
+[anchors]
+hud = [0, 30]
+panel = [0, 470]
+[[ui]]
+plane = "U"
+rect = [-6, -6, 282, 110]
+[[ui]]
+plane = "L"
+rect = [-6, 444, 282, 147]
+[[ui]]
+sprite = "tree/yggdrasil"
+at = [135, 98]
+[[ui]]
+sprite = "tree/leaves_asgard"
+at = [78, 134]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [78, 134]
+[[ui]]
+sprite = "tree/node_laguz"
+at = [78, 134]
+[[ui]]
+sprite = "tree/leaves_asgard"
+at = [135, 124]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [135, 124]
+[[ui]]
+sprite = "tree/node_odins_eye"
+at = [135, 124]
+[[ui]]
+sprite = "tree/leaves_asgard"
+at = [192, 134]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [192, 134]
+[[ui]]
+sprite = "tree/node_second_thoughts"
+at = [192, 134]
+[[ui]]
+sprite = "tree/leaves_asgard"
+at = [44, 188]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [44, 188]
+[[ui]]
+sprite = "tree/node_heritage"
+at = [44, 188]
+[[ui]]
+sprite = "tree/leaves_asgard"
+at = [135, 184]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [135, 184]
+[[ui]]
+sprite = "tree/node_raidho"
+at = [135, 184]
+[[ui]]
+sprite = "tree/leaves_asgard"
+at = [226, 188]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [226, 188]
+[[ui]]
+sprite = "tree/node_uruz"
+at = [226, 188]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [27, 248]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [27, 248]
+[[ui]]
+sprite = "tree/node_stone_idol"
+at = [27, 248]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [81, 240]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [81, 240]
+[[ui]]
+sprite = "tree/node_sacred_oak"
+at = [81, 240]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [135, 246]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [135, 246]
+[[ui]]
+sprite = "tree/node_harpoon"
+at = [135, 246]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [189, 240]
+[[ui]]
+sprite = "tree/chosen"
+at = [189, 240]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [189, 240]
+[[ui]]
+sprite = "tree/node_war_horn"
+at = [189, 240]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [243, 248]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [243, 248]
+[[ui]]
+sprite = "tree/node_storm_totem"
+at = [243, 248]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [44, 302]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [44, 302]
+[[ui]]
+sprite = "tree/node_foundations"
+at = [44, 302]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [96, 308]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [96, 308]
+[[ui]]
+sprite = "tree/node_master_axeman"
+at = [96, 308]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [174, 308]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [174, 308]
+[[ui]]
+sprite = "tree/node_aim"
+at = [174, 308]
+[[ui]]
+plane = "y"
+rect = [167, 289, 6, 6]
+[[ui]]
+plane = "y"
+rect = [175, 289, 6, 6]
+[[ui]]
+sprite = "tree/leaves_midgard"
+at = [226, 302]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [226, 302]
+[[ui]]
+sprite = "tree/node_big_clan"
+at = [226, 302]
+[[ui]]
+sprite = "tree/leaves_niflheim"
+at = [30, 382]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [30, 382]
+[[ui]]
+sprite = "tree/node_nest_egg"
+at = [30, 382]
+[[ui]]
+plane = "y"
+rect = [23, 363, 6, 6]
+[[ui]]
+plane = "y"
+rect = [31, 363, 6, 6]
+[[ui]]
+sprite = "tree/leaves_niflheim"
+at = [82, 398]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [82, 398]
+[[ui]]
+sprite = "tree/node_carpenters_eye"
+at = [82, 398]
+[[ui]]
+sprite = "tree/leaves_niflheim"
+at = [135, 402]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [135, 402]
+[[ui]]
+sprite = "tree/node_njords_beard"
+at = [135, 402]
+[[ui]]
+sprite = "tree/leaves_niflheim"
+at = [188, 398]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [188, 398]
+[[ui]]
+sprite = "tree/node_last_farewell"
+at = [188, 398]
+[[ui]]
+sprite = "tree/leaves_niflheim"
+at = [240, 382]
+[[ui]]
+sprite = "tree/node"
+animation = "owned"
+at = [240, 382]
+[[ui]]
+sprite = "tree/node_restless_waters"
+at = [240, 382]
+[[ui]]
+sprite = "tree/guest_eagle"
+at = [240, 175]
+[[ui]]
+sprite = "tree/guest_deer"
+at = [15, 346]
+[[ui]]
+sprite = "tree/guest_dragon"
+at = [135, 450]
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [0, -60, 270, 80]
+[[ui]]
+anchor = "hud"
+sprite = "back"
+at = [14, 9]
+[[ui]]
+anchor = "hud"
+text = "YGGDRASIL"
+at = [135, 6]
+align = "centre"
+[[ui]]
+anchor = "hud"
+text = "0"
+at = [246, 6]
+align = "right"
+[[ui]]
+anchor = "hud"
+sprite = "ui/ruby"
+at = [255, 10]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+sprite = "tree/ratatoskr"
+animation = "talk"
+at = [23, 48]
+[[ui]]
+anchor = "panel"
+text = "CORNO DI GUERRA"
+at = [48, 8]
+[[ui]]
+anchor = "panel"
+text = "Un'onda di suono colpisce e respinge tutti nel raggio."
+font = "skald"
+width = 214
+at = [48, 23]
+[[ui]]
+anchor = "panel"
+text = "Grida lui, così tu puoi riposare la voce."
+font = "skald"
+colour = "q"
+width = 214
+at = [48, 47]
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [4, 64, 100, 36]
+[[ui]]
+anchor = "panel"
+sprite = "ui/retry"
+at = [21, 82]
+[[ui]]
+anchor = "panel"
+text = "Riassegna"
+font = "skald"
+at = [62, 79]
+align = "centre"
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [108, 64, 158, 36]
+[[ui]]
+anchor = "panel"
+text = "4"
+at = [184, 79]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [194, 83]
