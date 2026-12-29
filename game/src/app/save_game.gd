@@ -4,9 +4,11 @@ extends RefCounted
 ## the match in progress. The content is wrapped with a version and a checksum. A file
 ## that cannot be trusted is set aside and the game starts from zero.
 
-const FILE := "user://save.json"
 const VERSION := 1
 const MAX_BYTES := 4 * 1024 * 1024
+
+## Where the player's file is. Empty for tests and tools, which leave no trace.
+static var file := "user://save.json"
 
 var progress := Progress.new()
 var settings := Settings.new()
@@ -15,14 +17,13 @@ var match_data: Dictionary = {}
 ## The last file could not be read: a copy is next to it.
 var was_damaged := false
 
-## Empty for tests and tools, which leave no trace.
 var _path: String = ""
 
 
-static func open(path: String = FILE) -> SaveGame:
+static func open(path: String = file) -> SaveGame:
 	var save := SaveGame.new()
 	save._path = path
-	if not FileAccess.file_exists(path):
+	if path == "" or not FileAccess.file_exists(path):
 		return save
 	var data: Variant = _read(path)
 	if not data is Dictionary:
@@ -71,13 +72,13 @@ func write() -> void:
 		return
 	var text: String = JSON.stringify({"progress": progress.to_data(), "settings": settings.values, "match": match_data})
 	var draft: String = _path + ".tmp"
-	var file := FileAccess.open(draft, FileAccess.WRITE)
-	if file == null:
+	var output := FileAccess.open(draft, FileAccess.WRITE)
+	if output == null:
 		push_warning("%s: %s" % [draft, error_string(FileAccess.get_open_error())])
 		return
-	file.store_string(JSON.stringify({"version": VERSION, "checksum": text.sha256_text(), "data": text}))
-	var error: Error = file.get_error()
-	file.close()
+	output.store_string(JSON.stringify({"version": VERSION, "checksum": text.sha256_text(), "data": text}))
+	var error: Error = output.get_error()
+	output.close()
 	if error == OK:
 		error = DirAccess.rename_absolute(draft, _path)
 	if error != OK:
@@ -86,10 +87,10 @@ func write() -> void:
 
 ## The content of the file, or null if anything is wrong.
 static func _read(path: String) -> Variant:
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null or file.get_length() > MAX_BYTES:
+	var input := FileAccess.open(path, FileAccess.READ)
+	if input == null or input.get_length() > MAX_BYTES:
 		return null
-	var outer: Variant = _parse(file.get_buffer(file.get_length()).get_string_from_utf8())
+	var outer: Variant = _parse(input.get_buffer(input.get_length()).get_string_from_utf8())
 	if not outer is Dictionary or not outer.get("data") is String:
 		return null
 	if outer.get("version") != float(VERSION) or outer.get("checksum") != outer["data"].sha256_text():

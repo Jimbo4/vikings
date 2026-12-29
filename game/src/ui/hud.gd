@@ -19,6 +19,8 @@ var _pause: Icon
 var _tab: Panel
 ## Setting -> icon of its switch, shown while the game is paused.
 var _switches: Dictionary[String, Icon] = {}
+## Back to the title, shown while the game is paused.
+var _leave: Button
 var _forecast_wave: int = -2
 
 
@@ -37,16 +39,18 @@ func setup(battle: Battle) -> void:
 	Icon.create(_countdown, Vector2(153, 10), "cooldown")
 	_seconds = UiKit.title(_countdown, Vector2(162, 6))
 	_fast = UiKit.panel(self, Rect2(208, 1, 29, 18), Palette.STONE_DARK)
-	var speed: Button = UiKit.button(self, Rect2(207, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
-	Icon.create(speed, Vector2(15, 10), "speed")
-	var pause: Button = UiKit.button(self, Rect2(238, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
-	_pause = Icon.create(pause, Vector2(15, 10), "pause")
+	var speed: Button = UiKit.button(self, Rect2(204, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
+	Icon.create(speed, Vector2(18, 10), "speed")
+	var pause: Button = UiKit.button(self, Rect2(237, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
+	_pause = Icon.create(pause, Vector2(16, 10), "pause")
 	_tab = UiKit.panel(self, Rect2(), Palette.INK_SOFT)
 	# In the corner of the cliffs.
 	for key: String in SWITCHES:
 		var place := Rect2(BattleLayout.WIDTH - (2 - _switches.size()) * (UiKit.TOUCH + 1.0), HEIGHT + 1.0, UiKit.TOUCH, UiKit.TOUCH)
 		var button: Button = UiKit.button(self, place, battle.toggle_setting.bind(key), "PlaneButton")
-		_switches[key] = Icon.create(button, Vector2(15, 15), "")
+		_switches[key] = Icon.create(button, Vector2(16, 16), "")
+	_leave = UiKit.button(self, Rect2(1.0, HEIGHT + 1.0, UiKit.TOUCH, UiKit.TOUCH), battle.leave, "PlaneButton")
+	Icon.create(_leave, Vector2(15, 16), "back")
 
 
 func refresh() -> void:
@@ -59,6 +63,7 @@ func refresh() -> void:
 	_tab.visible = _tab.get_child_count() > 0 and not _battle.is_using_field()
 	_fast.visible = _battle.speed > 1
 	_pause.symbol = "play" if _battle.paused else "pause"
+	_leave.visible = _battle.paused
 	for key: String in _switches:
 		_switches[key].symbol = key + ("_on" if _battle.save.settings.is_on(key) else "_off")
 		_switches[key].get_parent().visible = _battle.paused

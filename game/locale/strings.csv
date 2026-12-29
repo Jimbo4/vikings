@@ -98,12 +98,8 @@ ui.runes_sent,Runes sent,Rune trasmesse
 ui.ignored_rune,"{rune} from the menhir has no effect, there are already two.","{rune} dal Menhir non ha effetto, ce ne sono già due."
 ui.choose_rune,Choose a rune,Scegli una runa
 ui.new_bindrune,New bindrune!,Nuova bindrune!
-ui.victory,The fjord holds!,Il fiordo resiste!
-ui.victory_text,The vikings celebrate. They were hoping for a turn.,I vichinghi festeggiano. Speravano toccasse a loro.
-ui.defeat,Everyone to Valhalla!,Tutti nel Valhalla!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
 ui.play,Play,Gioca
-ui.play_again,Play again,Rigioca
 ui.inscribe,Choose a tower,Scegli una torre
 ui.touch_rune,Touch a rune to see what it does.,Tocca una runa per vedere cosa fa.
 ui.replace,Which one goes?,Quale togli?
@@ -111,3 +107,18 @@ ui.replace_note,The rune you replace is lost.,La runa sostituita va persa.
 ui.second_copy,stronger,più forte
 ui.received_runes,From the menhir: {runes},Dal Menhir: {runes}
 ui.touch_tower,Touch a tower:\nit works for every tower of that type.,Tocca una torre:\nvale per tutte le torri di quel tipo.
+ui.victory,Victory!,Vittoria!
+ui.defeat,Fjord fallen,Fiordo caduto
+ui.again,Try again,Riprova
+ui.next,Onward,Avanti
+ui.map,Map,Mappa
+ui.continue,Continue,Continua
+ui.coming,Coming soon,In arrivo
+ui.win_first,First win on {difficulty},Prima vinci a {difficulty}
+ui.damaged_save,The save file was damaged: starting over.,Salvataggio rovinato: si riparte da zero.
+difficulty.easy,Easy,Facile
+difficulty.medium,Medium,Medio
+difficulty.hard,Hard,Difficile
+level.fjord_01.name,Home fjord,Fiordo di casa
+level.fjord_02.name,Sea of ice,Mare di ghiaccio
+level.fjord_03.name,Kraken's mouth,Bocca del Kraken

@@ -6,7 +6,8 @@ const HELP := """Usage: godot --path game --script res://tools/shoot.gd -- [opti
   --size=WxH     Screen size in pixels, of any size (default 648x1404).
   --locale=it    Language (default it).
   --seed=N       Seed of the match (default 1).
-  --title=1      Start from the title screen, like the real game (default 0).
+  --title=1      Start from the title screen, like the real game, as a new
+                 player (default 0).
 
 Steps, in order. Positions are canvas units, 270 wide on phones:
   tap:X,Y        Touch and release.
@@ -20,6 +21,10 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
   enemy:T,X,Y    Put an enemy of type T at a point given in cells.
   bot:S          Let the example bot play up to S seconds.
   window:S       Let it play until a window opens, or up to S seconds.
+  press:MARK     Touch the button with that icon or text.
+  marks:JSON     Set the progress (with --title), for example
+                 {"rubies":4,"levels":{"fjord_01":{"easy":["won","feat"]}}}.
+  end:N          Win with N vikings left; 0 is a defeat.
   shot:FILE      Save a PNG."""
 
 const BASE := Vector2(270.0, 480.0)
@@ -57,10 +62,8 @@ func _run() -> void:
 	_device.oversampling_override = ratio
 	_device.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(_device)
-	_player = ScreenPlayer.new(_device, Content.load_default(), int(options["seed"]))
+	_player = ScreenPlayer.new(_device, null if options["title"] == "1" else Content.load_default(), int(options["seed"]))
 	_battle = _player.battle
-	if options["title"] == "1":
-		_battle.open_title()
 	await _frames(2)
 	for step: String in steps:
 		await _do(step.get_slice(":", 0), step.substr(step.find(":") + 1))
@@ -93,6 +96,19 @@ func _do(action: String, value: String) -> void:
 			_battle.simulation.state.runes.assign(value.split(","))
 		"enemy":
 			Laboratory.add_enemy(_battle.simulation, value.get_slice(",", 0), Vector2(numbers[1], numbers[2]))
+		"press":
+			_player.tap_button(value)
+		"marks":
+			# The map keeps the object it was given.
+			var progress: Progress = Progress.from_data(JSON.parse_string(value))
+			_battle.save.progress.rubies = progress.rubies
+			_battle.save.progress._marks = progress._marks
+		"end":
+			var s: SimState = _battle.simulation.state
+			s.vikings.resize(int(numbers[0]))
+			s.waves_started = s.level["waves"].size() if numbers[0] > 0.0 else 7
+			SimWaves._finish(s, SimState.PHASE_WON if numbers[0] > 0.0 else SimState.PHASE_LOST)
+			_battle._handle_events()
 		"do":
 			_battle.play(JSON.parse_string(value))
 		"shot":

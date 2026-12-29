@@ -1,22 +1,72 @@
+class_name Main
 extends Control
-## Entry point: checks the data and opens the game screen.
+## Entry point: checks the data, then moves between title, map and match.
 
-const FIRST_LEVEL := "fjord_01"
+var battle := Battle.new()
+
+var _content: Content
+var _save: SaveGame
 
 @onready var _status: Label = $Status
 
 
 func _ready() -> void:
 	get_window().title = tr("app.title")
-	var content: Content = Content.load_default()
-	if not content.is_valid():
-		for error: String in content.errors:
+	_content = Content.load_default()
+	if not _content.is_valid():
+		for error: String in _content.errors:
 			push_error(error)
-		_status.text = "%s\n\n%s" % [tr("app.bad_data"), "\n".join(content.errors)]
+		_status.text = "%s\n\n%s" % [tr("app.bad_data"), "\n".join(_content.errors)]
 		return
 	_status.hide()
-	var battle := Battle.new()
-	battle.save = SaveGame.open()
+	_save = SaveGame.open()
+	battle.save = _save
+	battle.left.connect(_leave_battle)
 	add_child(battle)
-	battle.start(content, FIRST_LEVEL, randi())
-	battle.open_title()
+	# The fjord waits behind the title.
+	battle.start(_content, _content.voyage[0], randi())
+	_open_title(tr("ui.damaged_save") if _save.was_damaged else "")
+
+
+func _open_title(note: String = "") -> void:
+	var title := TitleScreen.new(not _save.match_data.is_empty(), note)
+	title.play_pressed.connect(_open_map)
+	title.continue_pressed.connect(_continue_match)
+	battle.cover(title)
+
+
+func _open_map() -> void:
+	var level: String = battle.simulation.state.level_id
+	var map := MapScreen.new(_content, _save.progress, battle.sounds, level)
+	map.chosen.connect(_play)
+	map.closed.connect(_close_map)
+	battle.cover(map)
+	battle.sounds.play("ui_open")
+
+
+func _close_map() -> void:
+	battle.sounds.play("ui_close")
+	_open_title()
+
+
+func _play(level: String, difficulty: String) -> void:
+	battle.start(_content, level, randi(), difficulty)
+	battle.uncover()
+
+
+## The match waits in pause, so that it does not start again by surprise.
+func _continue_match() -> void:
+	var simulation: Simulation = _save.open_match(_content)
+	if simulation == null:
+		_open_map()
+		return
+	battle.open_match(simulation)
+	battle.uncover()
+	battle.toggle_pause()
+
+
+func _leave_battle() -> void:
+	if battle.simulation.is_over():
+		_open_map()
+	else:
+		_open_title()

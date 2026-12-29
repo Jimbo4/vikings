@@ -18,7 +18,8 @@
 - [x] 1) limite di torri per tipo (`rules.json`: `tower_type_max`) e 5 rocce; avvisare QA (t7)
 - [x] 2) difficoltà nei dati del livello e nella simulazione; `play.gd --difficulty`
 - [x] 3) salvataggio (T-05) e rubini, con i test su file rovinati e premi dati una volta sola
-- [ ] 4) scelta del livello, fine livello, pulsanti da 33 px; segnaposto senza la grafica di ART
+- [x] 4) scelta del livello, fine livello, pulsanti da 33 px; segnaposto senza la grafica di ART
+- [ ] 4b) D-032: il pezzo trascinato segue sempre il dito, un movimento breve quando cade o torna alla carta
 - [ ] 5) serie completa, un avvio vero, una prova nel browser; avvisare GM (t6) e QA (t7)
 
 **Prossimo passo:** il primo non spuntato qui sopra.

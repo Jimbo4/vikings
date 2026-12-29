@@ -2,7 +2,7 @@ class_name UiKit
 extends RefCounted
 ## Theme and small helpers to build the interface described in art/STYLE.md: one
 ## dark plane, no borders, gold only for the action that matters. Sizes are in
-## canvas units: 31 units are about 45 points on a 390 point wide phone.
+## canvas units: 33 units are 44 points on a 360 point wide phone (U-02).
 
 ## Titles and numbers, upper case only.
 const SAGA: Font = preload("res://assets/fonts/saga_outline.fnt")
@@ -17,13 +17,15 @@ const PLANE_MARGIN := 3.0
 const FONT_SIZE := 12
 ## Rows of a line above the capitals.
 const ABOVE_CAPITALS := 3.0
-const TOUCH := 31.0
+const TOUCH := 33.0
 ## Opacity of what cannot be used now.
 const DIM := 0.35
 
 const LEFT := HORIZONTAL_ALIGNMENT_LEFT
 const CENTER := HORIZONTAL_ALIGNMENT_CENTER
 const RIGHT := HORIZONTAL_ALIGNMENT_RIGHT
+
+static var _flat: Shader
 
 
 static func theme() -> Theme:
@@ -81,6 +83,17 @@ static func coin_on_gold(parent: Control, at: Vector2) -> Icon:
 	coin.add_child(slot)
 	place(slot, Rect2(-1, -2, 2, 4))
 	return coin
+
+
+## Fills the shape of an icon with one colour.
+static func silhouette(icon: Icon, tint: Color) -> void:
+	if _flat == null:
+		_flat = Shader.new()
+		_flat.code = "shader_type canvas_item; uniform vec4 tint : source_color; void fragment() { COLOR = vec4(tint.rgb, texture(TEXTURE, UV).a); }"
+	var flat := ShaderMaterial.new()
+	flat.shader = _flat
+	flat.set_shader_parameter("tint", tint)
+	icon.material = flat
 
 
 ## Shows a button lower than the area that can be touched.

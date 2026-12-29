@@ -3,18 +3,19 @@ extends Control
 ## The game screen: runs the simulation in real time, turns the choices of the
 ## player into moves and keeps views and panels up to date.
 
+## The player goes back to the map or to the title.
+signal left
+
 ## Longest catch-up after a stall, in simulation steps.
 const MAX_STEPS := 6
 ## Time to see the last jump, or the party, before the result.
 const END_DELAY := 2.2
-## Vikings that jump together do not shout together.
-const LEAP_GAP := 0.15
 ## Events after which the match is saved: closing the game undoes no loss.
 const KEPT_AFTER: Array[String] = ["wave_started", "enemy_leaked", "rune_offered", "rune_chosen"]
 
 var simulation: Simulation
 var save := SaveGame.new()
-var lines := VikingLines.new()
+var voices: VikingVoices
 var sounds := SoundPlayer.new(SoundBank.load_default())
 var layout: BattleLayout
 var placement: Placement
@@ -47,8 +48,8 @@ var _touches := FieldTouches.new(self)
 var _runes: RuneWindow
 var _discovery: DiscoveryWindow
 var _end: EndWindow
-## Null once the player has started.
-var _title: TitleScreen
+## Title or map in front of the battle, null while playing.
+var _cover: Screen
 
 
 func _init() -> void:
@@ -91,22 +92,32 @@ func open_match(new_simulation: Simulation) -> void:
 	_build_interface()
 	_arrange()
 	_field.show_match(simulation)
+	if not simulation.state.offers.is_empty():
+		_runes.open_next()
 
 
-## The fjord waits behind the logo until the player starts.
-func open_title() -> void:
-	_title = TitleScreen.new()
-	_title.finished.connect(_close_title)
-	add_child(_title)
+## Puts a screen in front of the battle, which waits, in place of the previous one.
+func cover(screen: Screen) -> void:
+	uncover()
+	_cover = screen
+	add_child(screen)
 	_interface.hide()
 	_arrange()
 
 
-func _close_title() -> void:
-	_title.queue_free()
-	_title = null
+func uncover() -> void:
+	if _cover != null:
+		remove_child(_cover)
+		_cover.queue_free()
+		_cover = null
 	_interface.show()
-	sounds.play("ui_open")
+
+
+## A match still going on can be continued later.
+func leave() -> void:
+	cancel()
+	_keep_match()
+	left.emit()
 
 
 func restart() -> void:
@@ -128,6 +139,7 @@ func _build_interface() -> void:
 	_shouts = Shouts.new()
 	_shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_interface.add_child(_shouts)
+	voices = VikingVoices.new(self, _field, _shouts)
 	_runes = RuneWindow.new()
 	_discovery = DiscoveryWindow.new()
 	_end = EndWindow.new()
@@ -149,8 +161,8 @@ func _arrange() -> void:
 		panel.position = layout.panel.position
 	for window: Modal in [_runes, _discovery, _end]:
 		window.arrange()
-	if _title != null:
-		_title.arrange(layout)
+	if _cover != null:
+		_cover.arrange(layout)
 	_notice.arrange(layout)
 
 
@@ -177,7 +189,7 @@ func advance(delta: float) -> void:
 	_field.actors.feel.advance(real_clock)
 	if _field.actors.feel.is_holding():
 		delta = 0.0
-	if not is_stopped() or simulation.is_over() or _title != null:
+	if not is_stopped() or simulation.is_over() or _cover != null:
 		_clock += delta * speed
 	if not is_stopped():
 		_pending = minf(_pending + delta * speed * SimState.TICK_RATE, MAX_STEPS)
@@ -197,11 +209,15 @@ func advance(delta: float) -> void:
 		_end.open_result()
 		if not simulation.is_won():
 			sounds.play("defeat")
+	if _end.visible:
+		_end.advance(real_clock)
+	if _cover != null:
+		_cover.advance(real_clock)
 	_refresh_panels()
 
 
 func is_stopped() -> bool:
-	return _title != null or paused or simulation.is_over() or _runes.visible or _discovery.visible or _is_placing_raft()
+	return _cover != null or paused or simulation.is_over() or _runes.visible or _discovery.visible or _is_placing_raft()
 
 
 ## Rafts go in the water only between two waves: the countdown waits for them.
@@ -212,8 +228,12 @@ func _is_placing_raft() -> bool:
 ## Leaving the game is the last chance to save.
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST]:
-		if is_playable() and not simulation.history.is_empty():
-			save.keep_match(simulation)
+		_keep_match()
+
+
+func _keep_match() -> void:
+	if is_playable() and not simulation.history.is_empty():
+		save.keep_match(simulation)
 
 
 func _handle_events() -> void:
@@ -239,42 +259,15 @@ func _handle_events() -> void:
 			"bindrune_discovered":
 				_discovery.announce(event["bindrune"])
 			"enemy_leaked":
-				_show_jumps(event)
+				voices.jump(event)
 			"match_ended":
 				cancel()
 				_ended_at = real_clock
 				awards = save.finish_match(simulation)
 				if event["won"]:
 					sounds.play("victory")
-	if must_keep and not simulation.is_over():
-		save.keep_match(simulation)
-
-
-func _show_jumps(event: Dictionary) -> void:
-	var leaving: Array = event["vikings"]
-	for i: int in leaving.size():
-		var viking: String = leaving[i]
-		_field.shore.jump(viking, event["pos"])
-		sounds.play_later("viking_leap", i * LEAP_GAP)
-		sounds.play_later("valhalla", ShoreView.JUMP_SECONDS / speed)
-		_field.actors.feel.shake_later(ImpactFeel.SHAKE_MAX, ShoreView.JUMP_SECONDS / speed)
-		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
-		var key: String = VikingLines.LAST_FAREWELL if is_last else lines.next(viking, VikingLines.FAREWELL)
-		_shouts.say_farewell(tr(key), _field.shore.above_jump(viking, event["pos"]), _bubble_bounds())
-
-
-## A viking on the shore answers. False when there is nobody there.
-func touch_viking(pos: Vector2) -> bool:
-	var viking: String = _field.shore.viking_at(pos)
-	if viking != "" and _shouts.can_answer():
-		_shouts.answer(viking, tr(lines.next(viking, VikingLines.TAP)), _field.shore.head_of(viking), _bubble_bounds(), real_clock)
-		sounds.play("ui_tap")
-	return viking != ""
-
-
-func _bubble_bounds() -> Rect2:
-	var top: float = _hud.position.y + Hud.HEIGHT + 2.0
-	return Rect2(layout.left + 2.0, top, BattleLayout.WIDTH - 4.0, layout.panel.position.y - top)
+	if must_keep:
+		_keep_match()
 
 
 func _refresh_panels() -> void:
@@ -397,9 +390,9 @@ func undo() -> void:
 	play({"type": "undo"})
 
 
-## False behind the title and after the end.
+## False behind a screen and after the end.
 func is_playable() -> bool:
-	return simulation != null and not simulation.is_over() and _title == null
+	return simulation != null and not simulation.is_over() and _cover == null
 
 
 ## True while the player is dragging something or looking at a tower.

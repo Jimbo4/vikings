@@ -66,7 +66,7 @@ func _drag(pos: Vector2, by_finger: bool) -> void:
 
 
 func _press(pos: Vector2) -> void:
-	if _battle.touch_viking(pos) or not _battle.layout.in_field(pos):
+	if _battle.voices.touch(pos) or not _battle.layout.in_field(pos):
 		return
 	var cell: Vector2i = _battle.layout.cell_at(pos)
 	var was_open: bool = _battle.selected != null

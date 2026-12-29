@@ -41,8 +41,8 @@ func play_later(id: String, seconds: float) -> void:
 
 
 ## Returns the file that starts, or "" when the sound is off, unknown or over its
-## limits.
-func play(id: String) -> String:
+## limits. A higher `pitch` is also shorter.
+func play(id: String, pitch: float = 1.0) -> String:
 	if not enabled or not bank.sounds.has(id):
 		return ""
 	var sound: Dictionary = bank.sounds[id]
@@ -58,8 +58,9 @@ func play(id: String) -> String:
 	if stream == null or player == null:
 		return ""
 	_last[id] = _now
-	ends.append(_now + stream.get_length())
+	ends.append(_now + stream.get_length() / pitch)
 	player.stream = stream
+	player.pitch_scale = pitch
 	if player.is_inside_tree():
 		player.play()
 	return file

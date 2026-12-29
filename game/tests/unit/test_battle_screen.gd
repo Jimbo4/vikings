@@ -322,7 +322,7 @@ func test_touched_viking_answers() -> void:
 	check(not _battle.is_stopped(), "the game goes on")
 	_player.tap(shore.place_of("viking_05") - Vector2(0, 8))
 	equal(shore.talking, "viking_05", "the next one replaces him")
-	_battle._show_jumps({"vikings": ["viking_01"], "pos": Vector2(4, 11), "left": 9})
+	_battle.voices.jump({"vikings": ["viking_01"], "pos": Vector2(4, 11), "left": 9})
 	_battle.advance(0.0)
 	equal(shore.talking, "", "who jumps goes first")
 	_player.tap(place)
@@ -338,7 +338,7 @@ func test_defeat_and_new_match() -> void:
 	check(_battle.simulation.is_over() and not _battle.simulation.is_won(), "nobody defends the shore")
 	check(_player.open_window() is EndWindow, "the result is shown")
 	_play(0.5)
-	_tap_button(_battle.tr("ui.play_again"))
+	_tap_button(_battle.tr("ui.again"))
 	equal(_battle.simulation.state.vikings.size(), 10, "vikings of the new match")
 	check(_player.open_window() == null, "the window closes")
 	_close()
@@ -392,10 +392,7 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	_screen = SubViewport.new()
 	_screen.size = PHONE
 	(Engine.get_main_loop() as SceneTree).root.add_child(_screen)
-	var main: Node = load("res://src/app/main.tscn").instantiate()
-	_screen.add_child(main)
-	var battle: Battle = main.get_children().filter(func(child: Node) -> bool: return child is Battle)[0]
-	battle.set_process(false)
+	var battle: Battle = ScreenPlayer.new(_screen).battle
 	battle.advance(0.5)
 	check(battle.is_stopped() and not battle._interface.visible, "the title screen waits")
 	var field: Vector2 = battle.layout.to_canvas(SimGrid.center(ROCK))
@@ -404,6 +401,10 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	check(battle.selected == null, "the field cannot be used yet")
 	var start: Vector2 = battle.layout.panel.position + Vector2(BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT) / 2.0
 	_touch(start, start)
+	battle.advance(0.0)
+	check(battle._cover is MapScreen, "the map")
+	var easy: Vector2 = ScreenPlayer._find_button(battle, "level_easy").get_global_rect().get_center()
+	_touch(easy, easy)
 	battle.advance(0.0)
 	check(not battle.is_stopped() and battle._interface.visible, "the match starts")
 	var card: Vector2 = ScreenPlayer._find_button(battle, "towers/lookout").get_global_rect().get_center()

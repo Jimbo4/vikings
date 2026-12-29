@@ -27,7 +27,7 @@ game/tools/web.sh --help                  # versione web, servita solo sulla ret
 | `src/view/` | Disegno del campo, letto dallo stato della simulazione. Dimensioni e pivot degli sprite vengono dai loro JSON |
 | `src/ui/` | Barra in alto, pannelli in basso, fogli che salgono dal basso (`modal.gd`), secondo `art/STYLE.md`. `ui_kit.gd` ha tema, caratteri e piani |
 | `src/audio/` | Suoni. `event_sounds.gd` ricava il nome dai campi dell'evento, `sound_player.gd` rispetta i limiti di `assets/audio/sounds.json`. Un nome assente è silenzio voluto |
-| `src/app/` | `battle.gd` fa scorrere il tempo e esegue le mosse; `field_touches.gd` segue tocchi e trascinamenti; `placement.gd` è ciò che si sta trascinando; `save_game.gd` è l'unico file del giocatore (sotto) |
+| `src/app/` | `battle.gd` fa scorrere il tempo e esegue le mosse; `field_touches.gd` segue tocchi e trascinamenti; `placement.gd` è ciò che si sta trascinando; `main.gd` passa da titolo (`title_screen.gd`) a mappa (`map_screen.gd`) e partita, che aspetta dietro (`Battle.cover`); `save_game.gd` è l'unico file del giocatore (sotto) |
 | `tools/` | Partite automatiche, bot di esempio, giocatore a tocchi (`screen_player.gd`), schermate, misura delle prestazioni (`bench.gd`), versione web |
 | `tests/unit/` | Test di DEV. Usano il livello fisso `TEST_LEVEL` di `test_case.gd`: cambiare i valori dei livelli veri non li rompe |
 | `tests/qa/` | Bot e test di QA: i file `test_*.gd` vengono eseguiti da `run.sh` |

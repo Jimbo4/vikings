@@ -9,9 +9,18 @@ var battle: Battle
 var _viewport: Viewport
 
 
-## Opens the battle inside `viewport`, which must already be in the tree.
-func _init(viewport: Viewport, content: Content, match_seed: int = 1, level: String = "fjord_01") -> void:
+## Opens the battle inside `viewport`, which must already be in the tree. Without
+## content it opens the whole game, from its title, with the progress in `save_file`.
+func _init(viewport: Viewport, content: Content = null, match_seed: int = 1, level: String = "fjord_01", save_file: String = "") -> void:
 	_viewport = viewport
+	if content == null:
+		SaveGame.file = save_file
+		var main: Main = load("res://src/app/main.tscn").instantiate()
+		main.battle.set_process(false)
+		viewport.add_child(main)
+		battle = main.battle
+		battle.advance(0.0)
+		return
 	battle = Battle.new()
 	battle.set_process(false)
 	viewport.add_child(battle)
@@ -114,7 +123,7 @@ func play_with(bot: Bot, seconds: float, until: Callable = Callable()) -> void:
 
 func open_window() -> Modal:
 	for window: Node in battle.find_children("*", "Control", true, false):
-		if window is Modal and window.visible:
+		if window is Modal and window.is_visible_in_tree():
 			return window
 	return null
 

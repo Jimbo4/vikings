@@ -76,6 +76,10 @@ func test_every_text_exists_in_both_languages() -> void:
 	for group: Array in [["tower", content.towers], ["rune", content.runes], ["bindrune", content.bindrunes], ["enemy", content.enemies]]:
 		for id: String in group[1]:
 			keys.append_array(["%s.%s.name" % [group[0], id], "%s.%s.desc" % [group[0], id]])
+	for id: String in content.voyage:
+		keys.append("level.%s.name" % id)
+	for id: String in Difficulty.ALL:
+		keys.append("difficulty." + id)
 	for id: String in content.vikings:
 		keys.append("viking.%s.name" % id)
 	for id: String in ["burning", "chilled", "frozen", "wet"]:

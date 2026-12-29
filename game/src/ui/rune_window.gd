@@ -67,7 +67,7 @@ func _show() -> void:
 	open(rise)
 	var key: String = "ui.replace" if replacing else ("ui.choose_rune" if _is_offer else "ui.inscribe")
 	UiKit.title(page, Vector2(MIDDLE, 8), tr(key), UiKit.CENTER)
-	Icon.create(UiKit.button(page, Rect2(238, 0, UiKit.TOUCH, UiKit.TOUCH), guarded(_close)), Vector2(17, 12), "close")
+	Icon.create(UiKit.button(page, Rect2(BattleLayout.WIDTH - UiKit.TOUCH, 0, UiKit.TOUCH, UiKit.TOUCH), guarded(_close)), Vector2(18, 12), "close")
 	for i: int in shown.size():
 		_add_option(shown, i, replacing)
 	var text: String = tr("ui.touch_rune")
