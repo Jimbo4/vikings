@@ -15,7 +15,10 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			return "hit_" + event["kind"] if event["hits"] > 0 or _lands_loudly(event["kind"], simulation) else ""
 		"enemy_killed":
 			var is_piece: bool = event["part"] in [Serpent.BODY, Serpent.TAIL]
-			return "kill_" + event["enemy_type"] + ("_part" if is_piece else "")
+			var kin: String = simulation.state.content.enemies[event["enemy_type"]]["kin"]
+			return "kill_" + (kin if kin != "" else event["enemy_type"]) + ("_part" if is_piece else "")
+		"guardian_coming":
+			return "wave_started"
 		"status_applied":
 			return "status_" + event["status"]
 		"zone_added":

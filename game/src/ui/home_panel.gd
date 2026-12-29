@@ -18,6 +18,8 @@ var _bonus_text: Label
 var _bonus_coin: Icon
 var _towers: Array[TowerColumn] = []
 var _prices: Array[Control] = []
+## Towers being unlocked -> real time of the start.
+var _parties: Dictionary[String, float] = {}
 ## What each price row shows, to rebuild it only when it changes.
 var _shown: Array = []
 ## Opens the runes still to choose or to inscribe.
@@ -34,6 +36,8 @@ func setup(battle: Battle) -> void:
 		var column: TowerColumn = TowerColumn.create(self, types[i], i, types.size(), 0.0)
 		column.button_down.connect(battle.hold_tower.bind(types[i]))
 		column.add_figure(FEET)
+		if not s.unlocked.has(types[i]):
+			column.lock()
 		var row := Control.new()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(row)
@@ -81,12 +85,35 @@ func refresh() -> void:
 	for i: int in _towers.size():
 		var type: String = _towers[i].type
 		var cost: int = simulation.build_cost(type)
+		if _is_locked(i):
+			continue
 		var shown: Array = [cost, s.inscriptions[type].duplicate()]
 		if _shown[i] != shown:
 			_shown[i] = shown
 			_towers[i].show_price(_prices[i], PRICE_Y, cost, s.inscriptions[type])
 		UiKit.dim(_towers[i], s.gold < cost or (dragged != null and dragged.tower_type == type))
 	_refresh_wave(s)
+
+
+## Called when a guardian leaves its tower.
+func celebrate(type: String) -> void:
+	_parties[type] = _battle.real_clock
+
+
+## Also true while the lock is opening.
+func _is_locked(index: int) -> bool:
+	var type: String = _towers[index].type
+	if _parties.has(type):
+		if _towers[index].celebrate(_battle.real_clock - _parties[type]):
+			return true
+		_parties.erase(type)
+	elif not _battle.simulation.state.unlocked.has(type):
+		var wave: int = _battle.simulation.guardian_of(type)["wave"]
+		if _shown[index] != [wave]:
+			_shown[index] = [wave]
+			_towers[index].show_wave(_prices[index], PRICE_Y, wave)
+		return true
+	return false
 
 
 ## The gold button gives way to the runes that wait.

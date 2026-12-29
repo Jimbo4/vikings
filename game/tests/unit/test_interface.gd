@@ -4,9 +4,9 @@ extends TestCase
 const LANGUAGES: Array[String] = ["en", "it"]
 
 
-func _texts(prefix: String, suffix: String, language: String) -> Dictionary[String, String]:
+func _texts(prefix: String, suffix: String, language: String, path: String = "res://locale/strings.csv") -> Dictionary[String, String]:
 	var found: Dictionary[String, String] = {}
-	var file := FileAccess.open("res://locale/strings.csv", FileAccess.READ)
+	var file := FileAccess.open(path, FileAccess.READ)
 	var column: int = file.get_csv_line().find(language)
 	while not file.eof_reached():
 		var row: PackedStringArray = file.get_csv_line()
@@ -20,6 +20,7 @@ func test_fonts_have_every_letter() -> void:
 	for language: String in LANGUAGES:
 		var texts: Dictionary[String, String] = _texts("", "", language)
 		check(texts.size() > 50, "texts found")
+		texts.merge(_texts("", "", language, "res://locale/vikings.csv"))
 		for key: String in texts:
 			for letter: String in blanks.sub(texts[key].replace("\n", ""), "", true):
 				check(UiKit.SKALD.has_char(letter.unicode_at(0)), "skald has no %s (%s)" % [letter, key])
@@ -44,11 +45,24 @@ func test_texts_fit_their_space() -> void:
 			check(UiKit.text_width(names[key].to_upper(), UiKit.SAGA) <= 170.0, "%s %s is too wide" % [language, key])
 
 
+## G-21: ten lines for each kind, each said once before the first comes back.
+func test_vikings_say_all_their_lines() -> void:
+	var lines := VikingLines.new()
+	for viking: String in Content.load_default().vikings:
+		for kind: String in [VikingLines.TAP, VikingLines.FAREWELL]:
+			var said: Array[String] = []
+			for i: int in 10:
+				said.append(lines.next(viking, kind))
+				check(tr(said[-1]) != said[-1] and said.count(said[-1]) == 1, "%s, line %d" % [said[-1], i])
+			var again: String = lines.next(viking, kind)
+			check(said.has(again) and again != said[-1], "then again, but never twice in a row")
+
+
 func test_bubbles_wait_for_their_turn_below_the_band() -> void:
 	var shouts := Shouts.new()
-	var bounds := Rect2(2, 22, 212, 280)
+	var bounds := Rect2(2, 22, 266, 340)
 	for i: int in 3:
-		shouts.say("viking_0%d" % (i + 1), i == 2, Vector2(200, 10), bounds)
+		shouts.say_farewell("Next stop: Valhalla! Number %d" % i, Vector2(200, 10), bounds)
 	var seen: Array[Rect2] = []
 	for i: int in 200:
 		shouts.advance(i * 0.05)

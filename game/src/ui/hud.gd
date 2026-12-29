@@ -81,7 +81,10 @@ func _show_countdown(s: SimState) -> void:
 func _show_forecast(groups: Array) -> void:
 	UiKit.clear(_tab)
 	var counts: Dictionary[String, int] = {}
+	var guardian: String = ""
 	for group: Dictionary in groups:
+		if group.has("unlocks"):
+			guardian = group["enemy"]
 		counts[group["enemy"]] = counts.get(group["enemy"], 0) + group["count"]
 	var x: float = 3.0
 	for enemy: String in counts:
@@ -89,8 +92,9 @@ func _show_forecast(groups: Array) -> void:
 		_tab.add_child(portrait)
 		portrait.position = Vector2(x, 1.0)
 		x += portrait.size.x + 2.0
-		UiKit.title(_tab, Vector2(x, 7.0), str(counts[enemy]))
-		x += UiKit.text_width(str(counts[enemy]), UiKit.SAGA) + 5.0
+		if enemy != guardian:
+			UiKit.title(_tab, Vector2(x, 7.0), str(counts[enemy]))
+			x += UiKit.text_width(str(counts[enemy]), UiKit.SAGA) + 5.0
 	UiKit.place(_tab, Rect2(floorf((BattleLayout.WIDTH - x) / 2.0), HEIGHT, x, PORTRAIT.y + 3.0))
 
 

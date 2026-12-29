@@ -17,6 +17,8 @@ var wake_distance: float
 ## Index of its wave, or -1 in the laboratory.
 var wave: int = -1
 var alive := true
+## Tower type that a guardian brings, empty for the others.
+var unlocks: String = ""
 
 var max_hp: float
 var hp: float

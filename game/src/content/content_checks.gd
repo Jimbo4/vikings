@@ -35,6 +35,8 @@ static func _check_enemies(content: Content, errors: PackedStringArray) -> void:
 		var enemy: Dictionary = content.enemies[id]
 		if not enemy["segments"].is_empty() and (enemy["layer"] == "flying" or enemy["size"] > 1):
 			errors.append("enemies.%s.segments: only for boats of size 1" % id)
+		if enemy["kin"] != "":
+			_reference(content.enemies, enemy["kin"], "enemies.%s.kin" % id, "enemy", errors)
 
 
 static func _check_reactions(content: Content, errors: PackedStringArray) -> void:
@@ -118,6 +120,7 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 	for i: int in level["waves"].size():
 		for group: Dictionary in level["waves"][i]["groups"]:
 			_reference(content.enemies, group["enemy"], "%s.waves[%d]" % [path, i], "enemy", errors)
+	_check_unlocks(content, level, path, errors)
 	errors.append_array(SimGrid.map_errors(level["map"], path + ".map"))
 	if errors.size() > count_before:
 		return
@@ -125,6 +128,21 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 	for size: int in SimGrid.sizes_in_level(content, id):
 		if not grid.has_route(size, grid.raft):
 			errors.append("%s.map: enemies of size %d cannot reach the shore" % [path, size])
+
+
+## Every tower is there from the start or comes with one guardian.
+static func _check_unlocks(content: Content, level: Dictionary, path: String, errors: PackedStringArray) -> void:
+	var found: Array = level["towers"].duplicate()
+	for i: int in level["waves"].size():
+		var guardian: Dictionary = level["waves"][i]["guardian"]
+		if not guardian.is_empty():
+			_reference(content.enemies, guardian["enemy"], "%s.waves[%d].guardian" % [path, i], "enemy", errors)
+			found.append(guardian["unlocks"])
+	for type: String in found:
+		_reference(content.towers, type, path + ".towers", "tower", errors)
+	for type: String in content.towers:
+		if found.count(type) != 1:
+			errors.append("%s.towers: \"%s\" must be there from the start or come with one guardian" % [path, type])
 
 
 static func _reference(table: Dictionary, id: String, path: String, kind: String, errors: PackedStringArray) -> void:

@@ -19,6 +19,9 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"rules.rune_target": "enemy",
 		"levels.test.waves.0.groups.0.enemy": "submarine",
 		"levels.test.rafts": ["titanic"],
+		"levels.fjord_01.towers": ["lookout", "catapult"],
+		"levels.fjord_01.waves.1.guardian.enemy": "submarine",
+		"enemies.smuggler.kin": "submarine",
 	}
 	for path: String in cases:
 		var errors: PackedStringArray = content_with({path: cases[path]}).errors
@@ -71,7 +74,7 @@ func test_every_text_exists_in_both_languages() -> void:
 		for id: String in group[1]:
 			keys.append_array(["%s.%s.name" % [group[0], id], "%s.%s.desc" % [group[0], id]])
 	for id: String in content.vikings:
-		keys.append_array(["viking.%s.name" % id, "viking.%s.farewell" % id])
+		keys.append("viking.%s.name" % id)
 	for id: String in ["burning", "chilled", "frozen", "wet"]:
 		keys.append("status.%s.name" % id)
 	for error: String in SimCommands.ERRORS:
@@ -93,5 +96,5 @@ func test_shipped_numbers_stay_small() -> void:
 		var waves: Array = content.levels[id]["waves"]
 		equal(waves.size(), 10, "waves")
 		var counts: Array = waves.map(func(wave: Dictionary) -> int:
-			return wave["groups"].reduce(func(sum: int, group: Dictionary) -> int: return sum + group["count"], 0))
+			return wave["groups"].reduce(func(sum: int, group: Dictionary) -> int: return sum + group["count"], int(not wave["guardian"].is_empty())))
 		check(counts[0] <= 2 and counts[-1] <= 14, "enemies per wave: %s" % [counts])

@@ -1,5 +1,6 @@
 {
   "gold": 12,
+  "towers": ["lookout"],
   "map": [
     "XXXX.E.XXXX",
     "XX.......XX",
@@ -20,22 +21,45 @@
   "rafts": ["single", "duo", "trio", "bend", "square", "hook", "tee", "zigzag"],
   "rune_offers_after_waves": [1, 3, 5, 7, 9],
   "waves": [
-    { "bonus": 2, "hp_factor": 1.0, "groups": [{ "enemy": "skiff", "count": 2, "interval": 3.0 }] },
-    { "bonus": 2, "hp_factor": 1.1, "groups": [{ "enemy": "skiff", "count": 2, "interval": 2.5 }] },
+    {
+      "bonus": 2,
+      "hp_factor": 1.0,
+      "groups": [
+        { "enemy": "skiff", "count": 2, "interval": 3.0 }
+      ]
+    },
+    {
+      "bonus": 2,
+      "hp_factor": 1.1,
+      "groups": [
+        { "enemy": "skiff", "count": 2, "interval": 2.5 }
+      ],
+      "guardian": { "enemy": "smuggler", "unlocks": "catapult" }
+    },
     {
       "bonus": 2,
       "hp_factor": 1.25,
-      "groups": [{ "enemy": "skiff", "count": 3, "interval": 2.2 }, { "enemy": "hel_raven", "count": 1, "interval": 1, "delay": 4 }]
+      "groups": [
+        { "enemy": "skiff", "count": 3, "interval": 2.2 },
+        { "enemy": "hel_raven", "count": 1, "interval": 1, "delay": 4 }
+      ]
     },
     {
       "bonus": 3,
-      "hp_factor": 1.4,
-      "groups": [{ "enemy": "skiff", "count": 3, "interval": 2.0 }, { "enemy": "shield_ship", "count": 1, "interval": 1, "delay": 3 }]
+      "hp_factor": 1.25,
+      "groups": [
+        { "enemy": "skiff", "count": 3, "interval": 2.0 },
+        { "enemy": "shield_ship", "count": 1, "interval": 1, "delay": 3 }
+      ],
+      "guardian": { "enemy": "flagship", "unlocks": "brazier" }
     },
     {
       "bonus": 3,
       "hp_factor": 1.6,
-      "groups": [{ "enemy": "skiff", "count": 3, "interval": 2.0 }, { "enemy": "hel_raven", "count": 3, "interval": 1.2, "delay": 4 }]
+      "groups": [
+        { "enemy": "skiff", "count": 3, "interval": 2.0 },
+        { "enemy": "hel_raven", "count": 3, "interval": 1.2, "delay": 4 }
+      ]
     },
     {
       "bonus": 3,
@@ -44,7 +68,8 @@
         { "enemy": "shield_ship", "count": 2, "interval": 4.0 },
         { "enemy": "skiff", "count": 3, "interval": 1.8, "delay": 3 },
         { "enemy": "hel_raven", "count": 1, "interval": 1, "delay": 8 }
-      ]
+      ],
+      "guardian": { "enemy": "raven_chief", "unlocks": "eagle_peak" }
     },
     {
       "bonus": 4,
@@ -58,7 +83,11 @@
     {
       "bonus": 4,
       "hp_factor": 2.6,
-      "groups": [{ "enemy": "shield_ship", "count": 3, "interval": 3.5 }, { "enemy": "hel_raven", "count": 5, "interval": 0.9, "delay": 6 }]
+      "groups": [
+        { "enemy": "shield_ship", "count": 3, "interval": 3.5 },
+        { "enemy": "hel_raven", "count": 5, "interval": 0.9, "delay": 6 }
+      ],
+      "guardian": { "enemy": "elder_drake", "unlocks": "menhir" }
     },
     {
       "bonus": 5,

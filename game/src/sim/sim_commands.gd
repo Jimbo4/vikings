@@ -21,7 +21,7 @@ const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
-	"no_offer", "wave_not_ready", "nothing_to_undo",
+	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked",
 ]
 
 
@@ -257,6 +257,8 @@ static func _discover(s: SimState, rune_list: Array[String], type: String) -> vo
 static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
 	if not s.content.towers.has(type):
 		return "unknown_tower"
+	if not s.unlocked.has(type):
+		return "tower_locked"
 	if not s.grid.is_buildable(cell):
 		return "not_buildable"
 	if s.tower_at.has(cell):

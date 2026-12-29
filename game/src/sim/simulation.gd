@@ -23,6 +23,7 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	s.grid = SimGrid.new(level["map"])
 	s.enemy_sizes = SimGrid.sizes_in_level(content, level_id)
 	s.gold = level["gold"]
+	s.unlocked.assign(level["towers"])
 	s.vikings.assign(content.vikings)
 	s.stats = SimStats.new()
 	s.record_events = options.get("record_events", true)
@@ -169,11 +170,23 @@ func early_bonus() -> int:
 	return SimWaves.early_bonus(state)
 
 
-## Groups of the next wave, empty after the last one.
+## Groups of the next wave, empty after the last one. A guardian is the last group
+## and has "unlocks".
 func next_wave() -> Array:
 	if state.waves_started >= state.level["waves"].size():
 		return []
-	return state.level["waves"][state.waves_started]["groups"]
+	var wave: Dictionary = state.level["waves"][state.waves_started]
+	var guardian: Dictionary = wave["guardian"]
+	return wave["groups"] + ([guardian.merged({"count": 1})] if not guardian.is_empty() else [])
+
+
+## Guardian that brings a locked tower: {"enemy", "wave"}, with waves from 1.
+func guardian_of(tower_type: String) -> Dictionary:
+	for i: int in state.level["waves"].size():
+		var guardian: Dictionary = state.level["waves"][i]["guardian"]
+		if guardian.get("unlocks") == tower_type:
+			return {"enemy": guardian["enemy"], "wave": i + 1}
+	return {}
 
 
 ## JSON-ready outcome and statistics.
@@ -197,7 +210,7 @@ func summary() -> Dictionary:
 ## Fingerprint of everything that influences the rest of the match.
 func state_hash() -> int:
 	var s: SimState = state
-	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.inscriptions, s.grid.raft, s.rafts, s.rafts_bought, s.raft_rng.state]
+	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.unlocked, s.inscriptions, s.grid.raft, s.rafts, s.rafts_bought, s.raft_rng.state]
 	for enemy: Enemy in s.enemies:
 		parts.append([enemy.id, enemy.pos, enemy.hp, enemy.statuses(), enemy.chill_stacks, enemy.freeze_count, enemy.bleed_dps])
 	for tower: Tower in s.towers:

@@ -17,6 +17,7 @@ const FAN_ANGLE := deg_to_rad(22.0)
 const FAN_START := 34.0
 const EAGLE_HEIGHT := 30.0
 const BAR_WIDTH := 18.0
+const GUARDIAN_BAR_WIDTH := 40.0
 ## Colour multiplier of an enemy that has just been hit.
 const LIT := Color(2.2, 2.2, 2.2)
 ## Towers stand a little below the centre of their cell, so they fill it.
@@ -201,6 +202,8 @@ func _draw_health(enemy: Enemy) -> void:
 	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
 	var height: float = sheet.pivot.y if sheet != null else 12.0
 	var width: float = BAR_WIDTH + (6.0 if enemy.armor > 0.0 else 0.0)
+	if enemy.unlocks != "":
+		width = GUARDIAN_BAR_WIDTH
 	if enemy.part in [Serpent.BODY, Serpent.TAIL]:
 		width = BAR_WIDTH * 0.6
 	var corner: Vector2 = (_between(enemy.id, enemy.pos) - Vector2(width / 2.0, height + 3.0)).round()

@@ -10,6 +10,11 @@ var symbol: String:
 			queue_redraw()
 ## Animation of the sprite; empty for the first one.
 var animation: String = ""
+## Seconds since the start of the animation.
+var seconds: float = 0.0:
+	set(value):
+		seconds = value
+		queue_redraw()
 
 
 ## `at` is where the pivot of the sprite goes.
@@ -28,4 +33,4 @@ func _draw() -> void:
 		return
 	var sheet: SpriteSheet = SpriteSheet.find(symbol if symbol.contains("/") else "ui/" + symbol)
 	if sheet != null:
-		sheet.draw(self, sheet.frame_at(sheet.pick([animation]), 0.0), Vector2.ZERO)
+		sheet.draw(self, sheet.frame_at(sheet.pick([animation]), seconds), Vector2.ZERO)

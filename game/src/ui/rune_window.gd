@@ -161,6 +161,9 @@ func _show_towers(top: float) -> void:
 		column.disabled = rune == ""
 		UiKit.dim(column, refused or (_full_type != "" and _full_type != types[i]))
 		column.add_figure(FEET)
+		# A rune can also wait for a tower still to conquer.
+		if not _battle.simulation.state.unlocked.has(types[i]):
+			column.lock()
 		_show_slots(column, _battle.simulation.state.inscriptions[types[i]], rune != "" and not refused)
 
 

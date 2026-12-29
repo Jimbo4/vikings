@@ -1,6 +1,9 @@
 class_name SimWaves
 extends RefCounted
-## Waves, spawning, rune offers, victory and defeat.
+## Waves, spawning, guardians, rune offers, victory and defeat.
+
+## Seconds between the end of a wave and its guardian.
+const GUARDIAN_DELAY := 1.5
 
 
 ## Offers use their own random stream: they depend on the seed, not on the play.
@@ -54,9 +57,9 @@ static func start_next(s: SimState) -> void:
 				"order": total,
 			})
 			total += 1
-	s.spawn_queue.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		return a["tick"] < b["tick"] if a["tick"] != b["tick"] else a["order"] < b["order"])
-	s.wave_enemies.append(total)
+	_sort_queue(s)
+	# The guardian counts from the start: it is still to come when it is the only one left.
+	s.wave_enemies.append(total + int(not s.level["waves"][wave_index]["guardian"].is_empty()))
 	s.waves_started += 1
 	s.phase = SimState.PHASE_SPAWNING
 	s.emit("wave_started", {"wave": s.waves_started})
@@ -79,6 +82,11 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	if enemy.wave < 0:
 		return
 	s.wave_enemies[enemy.wave] -= 1
+	var guardian: Dictionary = s.level["waves"][enemy.wave]["guardian"]
+	if enemy.unlocks != "" and not s.is_over():
+		_unlock(s, enemy)
+	elif s.wave_enemies[enemy.wave] == 1 and not guardian.is_empty() and not s.is_over():
+		_call_guardian(s, enemy.wave, guardian)
 	if s.wave_enemies[enemy.wave] > 0 or s.is_over():
 		return
 	var number: int = enemy.wave + 1
@@ -89,6 +97,26 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	if s.planned_offers.has(number):
 		s.offers.append(s.planned_offers[number])
 		s.emit("rune_offered", {"runes": s.planned_offers[number].duplicate()})
+
+
+static func _sort_queue(s: SimState) -> void:
+	s.spawn_queue.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return a["tick"] < b["tick"] if a["tick"] != b["tick"] else a["order"] < b["order"])
+
+
+static func _call_guardian(s: SimState, wave: int, guardian: Dictionary) -> void:
+	s.spawn_queue.append({
+		"tick": s.tick + SimState.ticks(GUARDIAN_DELAY), "enemy": guardian["enemy"], "wave": wave, "entry": 0, "order": 0,
+		"unlocks": guardian["unlocks"],
+	})
+	_sort_queue(s)
+	s.emit("guardian_coming", {"enemy_type": guardian["enemy"], "tower_type": guardian["unlocks"]})
+
+
+## Beaten or not, the guardian leaves its tower.
+static func _unlock(s: SimState, guardian: Enemy) -> void:
+	s.unlocked.append(guardian.unlocks)
+	s.emit("tower_unlocked", {"tower_type": guardian.unlocks, "pos": guardian.pos})
 
 
 static func reach_shore(s: SimState, enemy: Enemy) -> void:
@@ -109,7 +137,7 @@ static func reach_shore(s: SimState, enemy: Enemy) -> void:
 
 ## End of tick: opens the intermission or ends the match when nobody is left.
 static func check_progress(s: SimState) -> void:
-	if s.phase != SimState.PHASE_CLEARING or not s.enemies.is_empty():
+	if s.phase != SimState.PHASE_CLEARING or s.has_enemies():
 		return
 	if s.waves_started == s.level["waves"].size():
 		_finish(s, SimState.PHASE_WON)
@@ -135,6 +163,7 @@ static func _finish(s: SimState, phase: String) -> void:
 
 static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	var enemy: Enemy = create_enemy(s, spawn["enemy"])
+	enemy.unlocks = spawn.get("unlocks", "")
 	var flying: bool = enemy.layer == Enemy.LAYER_FLYING
 	var entries: Array[Vector2i] = s.grid.entries if flying else s.grid.open_entries(enemy.size)
 	enemy.cell = entries[spawn["entry"] % entries.size()]

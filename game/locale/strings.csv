@@ -40,6 +40,14 @@ enemy.hel_raven.name,Raven of Hel,Corvo di Hel
 enemy.hel_raven.desc,Flies straight to the shore and ignores the rafts.,Vola dritto verso la riva e ignora le zattere.
 enemy.hel_drake.name,Hel Drake,Drago di Hel
 enemy.hel_drake.desc,"Large flier. Covering the sky is not enough, it takes real damage. Takes three vikings.","Grande volante. Coprire il cielo non basta, serve danno vero. Porta via tre vichinghi."
+enemy.smuggler.name,Smuggler's Barge,Barcone del contrabbandiere
+enemy.smuggler.desc,Slow and stubborn. It carries a catapult that fell off someone else's ship. Takes three vikings.,Lento e testardo. Trasporta una catapulta caduta da una nave altrui. Porta via tre vichinghi.
+enemy.flagship.name,Shield Flagship,Ammiraglia scudata
+enemy.flagship.desc,"More shields than crew. Heavy hits, or many of them. Takes three vikings.","Più scudi che equipaggio. Servono colpi pesanti, o tanti. Porta via tre vichinghi."
+enemy.raven_chief.name,Hel's Flock Leader,Capostormo di Hel
+enemy.raven_chief.desc,Flies above every raft with a whole peak under its claws. Takes three vikings.,Vola sopra ogni zattera con un picco intero tra gli artigli. Porta via tre vichinghi.
+enemy.elder_drake.name,Elder Drake,Drago anziano
+enemy.elder_drake.desc,"Old, golden and in no hurry. Takes three vikings.","Vecchio, dorato e senza fretta. Porta via tre vichinghi."
 enemy.sea_serpent.name,Fjord Serpent,Serpente del fiordo
 enemy.sea_serpent.desc,"Its body shields the head. Every lost piece makes it shorter and faster. Without the head it dies.","Il corpo protegge la testa. A ogni pezzo perso si accorcia e accelera. Senza testa muore."
 status.burning.name,Burning,In fiamme
@@ -48,25 +56,15 @@ status.frozen.name,Frozen,Congelato
 status.wet.name,Wet,Bagnato
 status.bleeding.name,Bleeding,Sanguinante
 viking.viking_01.name,Astrid Half-Helmet,Astrid Mezzelmo
-viking.viking_01.farewell,Finally! Keep my soup warm!,Finalmente! Tenetemi in caldo la zuppa!
 viking.viking_02.name,Bjarni the Punctual,Bjarni il Puntuale
-viking.viking_02.farewell,Right on time!,In perfetto orario!
 viking.viking_03.name,Dagny Two-Axes,Dagny Dueasce
-viking.viking_03.farewell,One axe each!,Un'ascia per uno!
 viking.viking_04.name,Eskil the Quiet,Eskil il Silenzioso
-viking.viking_04.farewell,AAAAAAAAAAH!,AAAAAAAAAAH!
 viking.viking_05.name,Frida Bearhugger,Frida Abbracciaorsi
-viking.viking_05.farewell,Come here and give me a hug!,"Vieni qui, fatti abbracciare!"
 viking.viking_06.name,Gunnar the Modest,Gunnar il Modesto
-viking.viking_06.farewell,"Write a saga about it. A long one.",Scriveteci una saga. Lunga.
 viking.viking_07.name,Helga Seasick,Helga Maldimare
-viking.viking_07.farewell,"Anything, as long as it is not another boat!","Tutto, purché non sia un'altra barca!"
 viking.viking_08.name,Ivar Who Was Next,Ivar Toccavaame
-viking.viking_08.farewell,It was my turn!,Era il mio turno!
 viking.viking_09.name,Ketil the Elder,Ketil il Vecchio
-viking.viking_09.farewell,Seventy years in the queue!,Settant'anni di fila!
 viking.viking_10.name,Runa Last-Word,Runa Ultimaparola
-viking.viking_10.farewell,And another thing...,E un'altra cosa...
 viking.last_farewell,Next stop: Valhalla!,Prossima fermata: Valhalla!
 error.unknown_command,Unknown command.,Comando sconosciuto.
 error.bad_arguments,Incomplete or invalid command.,Comando incompleto o non valido.
@@ -89,6 +87,10 @@ error.rune_at_max,"Two copies of this rune are already here, a third has no effe
 error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
 error.nothing_to_undo,There is nothing to undo.,Non c'è niente da annullare.
+error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
+ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
+ui.guardian_brings,"{tower}: {guardian} brings it, wave {wave}.","{tower}: la porta {guardian}, ondata {wave}."
+ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
 ui.raft_hint,"Drag it onto the water, a touch turns it. It holds towers and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
 ui.sell,Sell,Vendi
 ui.runes_sent,Runes sent,Rune trasmesse

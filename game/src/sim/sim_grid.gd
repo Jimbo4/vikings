@@ -65,7 +65,7 @@ static func map_errors(map: Array, path: String) -> PackedStringArray:
 static func sizes_in_level(content: Content, level_id: String) -> Array[int]:
 	var sizes: Array[int] = []
 	for wave: Dictionary in content.levels[level_id]["waves"]:
-		for group: Dictionary in wave["groups"]:
+		for group: Dictionary in wave["groups"] + ([wave["guardian"]] if not wave["guardian"].is_empty() else []):
 			var enemy: Dictionary = content.enemies[group["enemy"]]
 			if enemy["layer"] != "flying" and not sizes.has(enemy["size"]):
 				sizes.append(enemy["size"])

@@ -158,6 +158,28 @@ func test_raft_turned_and_dragged() -> void:
 	_close()
 
 
+func test_locked_tower_opens_with_a_party() -> void:
+	_open()
+	_battle.start(content_with(), "fjord_01", 1)
+	var s: SimState = _battle.simulation.state
+	s.gold = 100
+	_battle.advance(0.0)
+	check(_player.tap_button("ui/locked_catapult"), "its shadow")
+	check(_battle._notice.text.contains(tr("enemy.smuggler.name")), _battle._notice.text)
+	_player.hold(_card("ui/locked_catapult"), _cell(Vector2i(3, 3)))
+	check(_battle.placement == null, "it cannot be picked up")
+	_player.press(Vector2.ZERO, false)
+	s.unlocked.append("catapult")
+	s.emit("tower_unlocked", {"tower_type": "catapult", "pos": Vector2(4, 4)})
+	_battle._handle_events()
+	_play(0.3)
+	check(not _player.tap_button("towers/catapult"), "the party comes first")
+	_play(1.0)
+	check(_player.drag_card("towers/catapult", Vector2i(3, 3)), "its card")
+	equal(s.towers.size(), 1, "built")
+	_close()
+
+
 func test_only_the_cells_in_the_way_are_crossed() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	simulation.state.rafts.assign(["duo", "single", "bend"])
@@ -272,9 +294,24 @@ func test_closing_keeps_the_rune() -> void:
 	_close()
 
 
-func test_last_viking_has_the_last_word() -> void:
-	equal(Shouts.line_key("viking_04", false), "viking.viking_04.farewell", "normal line")
-	equal(Shouts.line_key("viking_04", true), "viking.last_farewell", "last viking")
+## G-21: touching a viking makes him talk, without stopping the game.
+func test_touched_viking_answers() -> void:
+	_open()
+	var shore: ShoreView = _battle._field.shore
+	var place: Vector2 = shore.place_of("viking_04") - Vector2(0, 8)
+	_player.tap(place)
+	equal(shore.talking, "viking_04", "who talks")
+	check(not _battle.is_stopped(), "the game goes on")
+	_player.tap(shore.place_of("viking_05") - Vector2(0, 8))
+	equal(shore.talking, "viking_05", "the next one replaces him")
+	_battle._show_jumps({"vikings": ["viking_01"], "pos": Vector2(4, 11), "left": 9})
+	_battle.advance(0.0)
+	equal(shore.talking, "", "who jumps goes first")
+	_player.tap(place)
+	equal(shore.talking, "", "and is not interrupted")
+	_play(10.0)
+	check(_battle._shouts._bubble == null, "bubbles end")
+	_close()
 
 
 func test_defeat_and_new_match() -> void:

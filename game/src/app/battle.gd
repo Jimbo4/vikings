@@ -12,6 +12,7 @@ const LEAP_GAP := 0.15
 
 var simulation: Simulation
 var settings := Settings.new()
+var lines := VikingLines.new()
 var sounds := SoundPlayer.new(SoundBank.load_default())
 var layout: BattleLayout
 var placement: Placement
@@ -185,6 +186,7 @@ func advance(delta: float) -> void:
 	_field.planning.selected = selected
 	_field.advance(_clock, real_clock, _pending)
 	_shouts.advance(real_clock)
+	_field.shore.talking = _shouts.talking
 	if real_clock - _ended_at >= END_DELAY:
 		_ended_at = INF
 		_end.open_result()
@@ -212,6 +214,11 @@ func _handle_events() -> void:
 			"placement_undone":
 				if event["raft"]:
 					_field.terrain.refresh()
+			"guardian_coming":
+				notify(tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
+			"tower_unlocked":
+				_home.celebrate(event["tower_type"])
+				notify(tr("ui.tower_unlocked").format({"tower": tr("tower.%s.name" % event["tower_type"])}))
 			"rune_offered":
 				cancel()
 				_runes.open_next()
@@ -228,8 +235,6 @@ func _handle_events() -> void:
 
 func _show_jumps(event: Dictionary) -> void:
 	var leaving: Array = event["vikings"]
-	var below_band: float = _hud.position.y + Hud.HEIGHT + 2.0
-	var bounds := Rect2(layout.left + 2.0, below_band, BattleLayout.WIDTH - 4.0, layout.panel.position.y - below_band)
 	for i: int in leaving.size():
 		var viking: String = leaving[i]
 		_field.shore.jump(viking, event["pos"])
@@ -237,7 +242,22 @@ func _show_jumps(event: Dictionary) -> void:
 		sounds.play_later("valhalla", ShoreView.JUMP_SECONDS / speed)
 		_field.actors.feel.shake_later(ImpactFeel.SHAKE_MAX, ShoreView.JUMP_SECONDS / speed)
 		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
-		_shouts.say(viking, is_last, _field.shore.above_jump(viking, event["pos"]), bounds)
+		var key: String = VikingLines.LAST_FAREWELL if is_last else lines.next(viking, VikingLines.FAREWELL)
+		_shouts.say_farewell(tr(key), _field.shore.above_jump(viking, event["pos"]), _bubble_bounds())
+
+
+## A viking on the shore answers. False when there is nobody there.
+func touch_viking(pos: Vector2) -> bool:
+	var viking: String = _field.shore.viking_at(pos)
+	if viking != "" and _shouts.can_answer():
+		_shouts.answer(viking, tr(lines.next(viking, VikingLines.TAP)), _field.shore.head_of(viking), _bubble_bounds(), real_clock)
+		sounds.play("ui_tap")
+	return viking != ""
+
+
+func _bubble_bounds() -> Rect2:
+	var top: float = _hud.position.y + Hud.HEIGHT + 2.0
+	return Rect2(layout.left + 2.0, top, BattleLayout.WIDTH - 4.0, layout.panel.position.y - top)
 
 
 func _refresh_panels() -> void:
@@ -313,6 +333,12 @@ func touch_card(piece: Placement) -> void:
 		raft_turns[piece.raft] = (piece.rotation + 1) % 4
 		notify(tr("ui.raft_hint"))
 		sounds.play("ui_rotate")
+	elif piece.refusal() == "tower_locked":
+		var guardian: Dictionary = simulation.guardian_of(piece.tower_type)
+		notify(tr("ui.guardian_brings").format({
+			"guardian": tr("enemy.%s.name" % guardian["enemy"]), "tower": tr("tower.%s.name" % piece.tower_type), "wave": guardian["wave"],
+		}))
+		sounds.play("ui_tap")
 	else:
 		notify("%s: %s" % [tr("tower.%s.name" % piece.tower_type), tr("tower.%s.desc" % piece.tower_type)])
 		sounds.play("ui_tap")

@@ -15,7 +15,8 @@ func test_index_is_valid_and_names_match_the_content() -> void:
 		if not content.towers[type]["attack"].is_empty():
 			check(bank.sounds.has("fire_" + type) and bank.sounds.has("hit_" + type), "sounds of " + type)
 	for type: String in content.enemies:
-		check(bank.sounds.has("kill_" + type), "sound of " + type)
+		var kin: String = content.enemies[type]["kin"]
+		check(bank.sounds.has("kill_" + (kin if kin != "" else type)), "sound of " + type)
 
 
 func test_gap_and_voices_are_respected() -> void:

@@ -56,6 +56,8 @@ var rafts_bought: int = 0
 var raft_rng := RandomNumberGenerator.new()
 ## Runes held and not yet inscribed.
 var runes: Array[String] = []
+## Tower types that can be built.
+var unlocked: Array[String] = []
 ## Tower type -> inscribed runes. Unused when runes go on single towers.
 var inscriptions: Dictionary[String, Array] = {}
 ## Rune pairs waiting for a choice, oldest first.

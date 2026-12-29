@@ -69,6 +69,8 @@ func _pick_rune(simulation: Simulation) -> void:
 
 func _build_next(simulation: Simulation) -> bool:
 	var type: String = _order[_built % _order.size()]
+	if not simulation.state.unlocked.has(type):
+		type = simulation.state.unlocked[0]
 	if _built >= 10 or simulation.state.gold < simulation.build_cost(type):
 		return false
 	var cell: Vector2i = _best_cell(simulation, type)

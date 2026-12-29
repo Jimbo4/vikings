@@ -6,7 +6,7 @@
   "raft_hand": 3,
   "raft_same_max": 2,
   "raft_cell_cost": 1,
-  "intermission": 12.0,
+  "intermission": 10.0,
   "early_call_gold": 1,
   "max_active_waves": 2,
   "min_damage": 1.0,

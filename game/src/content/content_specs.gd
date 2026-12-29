@@ -93,6 +93,8 @@ static func _enemy() -> Dictionary:
 		"freeze_threshold": S.integer(1, 100),
 	}, {
 		"radius": [S.num(0.1, 3.0), 0.0],
+		# The common enemy that a guardian is a larger version of.
+		"kin": [S.text(), ""],
 		"segments": [S.object({
 			"body_count": S.integer(1, 20),
 			"body_hp": S.num(1.0),
@@ -176,12 +178,18 @@ static func _level() -> Dictionary:
 		"delay": [S.num(0.0, 120.0), 0.0],
 		"entry": [S.integer(0, 8), -1],
 	})
+	# Comes alone after the rest of its wave and brings a tower.
+	var guardian: Dictionary = S.object({"enemy": S.text(), "unlocks": S.text()})
 	return S.object({
 		"gold": S.integer(),
+		"towers": S.list(S.text(), 1, 5),
 		"map": S.list(S.text(), 3, SimGrid.MAX_HEIGHT),
 		"rafts": S.list(S.text(), 0, 50),
 		"rune_offers_after_waves": S.list(S.integer(1, 100)),
-		"waves": S.list(S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {"hp_factor": [S.num(0.1, 100.0), 1.0]}), 1, 20),
+		"waves": S.list(S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {
+			"hp_factor": [S.num(0.1, 100.0), 1.0],
+			"guardian": [guardian, {}],
+		}), 1, 20),
 	})
 
 

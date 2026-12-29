@@ -11,8 +11,13 @@ const ROW_HEIGHT := 20.0
 ## Distance of the first row from the top of the shore.
 const FIRST_ROW := 21.0
 
+## How far from the middle of a viking a touch still reaches him.
+const TOUCH_DISTANCE := 17.0
+
 var layout: BattleLayout
 var simulation: Simulation
+## Viking with a speech bubble.
+var talking: String = ""
 
 var _clock: float = 0.0
 ## Vikings on their way: {id, from, to, start}. `to` is in cells.
@@ -45,6 +50,23 @@ func place_of(viking: String) -> Vector2:
 	return layout.shore.position + Vector2(MARGIN + (index / rows + row * 0.5) * step, FIRST_ROW + row * ROW_HEIGHT)
 
 
+## The viking on the shore under a touch, empty if there is none.
+func viking_at(pos: Vector2) -> String:
+	var best: String = ""
+	var best_distance: float = TOUCH_DISTANCE
+	for viking: String in simulation.state.vikings:
+		var distance: float = (place_of(viking) - Vector2(0.0, BODY_HEIGHT / 2.0)).distance_to(pos)
+		if distance < best_distance:
+			best = viking
+			best_distance = distance
+	return best
+
+
+## Top of the head of who is standing on the shore.
+func head_of(viking: String) -> Vector2:
+	return place_of(viking) - Vector2(0.0, BODY_HEIGHT)
+
+
 ## A point that the jumping viking never covers, for the speech bubble.
 func above_jump(viking: String, target: Vector2) -> Vector2:
 	var from: Vector2 = place_of(viking)
@@ -59,7 +81,7 @@ func _draw() -> void:
 	waiting.sort_custom(func(a: String, b: String) -> bool: return place_of(a).y < place_of(b).y)
 	var cheering: bool = simulation.is_won()
 	for viking: String in waiting:
-		_draw_viking(viking, "cheer" if cheering else "idle", place_of(viking))
+		_draw_viking(viking, "talk" if viking == talking else ("cheer" if cheering else "idle"), place_of(viking))
 	for item: Dictionary in _jumps:
 		var progress: float = (_clock - item["start"]) / JUMP_SECONDS
 		if progress >= 1.0:
