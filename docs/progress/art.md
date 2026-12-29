@@ -2,16 +2,15 @@
 
 **Fatto:** A1, A2; nello stile D-018 caselle, torri, nemici, vichinghi, colpi, effetti, rune e bindrune (approvate da QA, `hold` vuoto).
 
-**In corso:** secondo giro di feedback (D-019, D-021), in quest'ordine:
-- [x] 1. interfaccia minimale approvata, correzioni D-021, `ui`, `runes_large` e `fonts` esportati
-- [x] 2. zattere con un quadretto per casella
-- [x] 3. `towers/eagle_peak` (montagna con nido e trespolo) e `projectiles/eagle`
-- [x] 4. `effects/status_bleeding`, `enemies/hel_drake`, `enemies/sea_serpent_head`, `_body`, `_tail`
-- [x] 5. `runes_small` (approvate da QA) e verifica di GM su 3072c7c: Picco a montagna, ventaglio simmetrico, cerchio sotto la barra
-- [x] 6. logo: `ui/logo`, scena `title`
-- [x] 7. riordino finale: README, STYLE, CREDITS
+**Fatto anche:** A3 (approvata da GM): interfaccia, font, logo, drago, serpente, rune in tre misure.
 
-**Prossimo passo:** A3 finita. Aspettare il prossimo compito da GM. Esportare con `uv run pix build <categoria>`; `fonts` è una categoria.
+**In corso:** M1-A4, i suoni (D-024). File in `game/assets/audio/<id>.wav`.
+- [ ] a) strumento `snd`: sintesi da testo, controlli su volume, durata e tagli, anteprima
+- [ ] b) torri e colpi
+- [ ] c) nemici, vichinghi, zattere, rune
+- [ ] d) interfaccia, vittoria, sconfitta
+
+**Prossimo passo:** il primo punto non spuntato. I nomi seguono gli eventi di `game/README.md`.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (216x468), `battle_compact` (216x384), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa viene da `game/data/levels/fjord_01.json`.

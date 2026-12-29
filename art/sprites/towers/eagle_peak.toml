@@ -67,6 +67,19 @@ pppppppppppppp
 oooooooooooooo
 oooooooooooooo
 """
+[parts.post]
+grid = """
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+"""
 [parts.nest_3]
 like = "nest"
 swap = { o = "j", n = "i" }
@@ -81,26 +94,26 @@ rrrr
 """
 [animations.idle_1]
 fps = 2
-base = [["shadow", 1, 33], ["perch", 13, 4], ["rock", 3, 2]]
+base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["rock", 3, 2]]
 frames = [
   [["nest", 13, 12]],
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 1, 33], ["perch", 13, 4], ["pennant", 22, 7], ["rock", 3, 2]]
+base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["pennant", 23, 8], ["rock", 3, 2]]
 frames = [
   [["nest", 13, 12]],
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 1, 33], ["perch", 13, 4], ["pennant", 22, 7], ["rock", 3, 2]]
+base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["pennant", 23, 8], ["rock", 3, 2]]
 frames = [
   [["nest_3", 13, 12]],
 ]
 [animations.attack_1]
 fps = 10
 loop = false
-base = [["shadow", 1, 33], ["perch", 13, 4], ["rock", 3, 2]]
+base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["rock", 3, 2]]
 frames = [
   [["nest", 13, 13]],
   [["nest", 13, 12]],
@@ -108,7 +121,7 @@ frames = [
 [animations.attack_2]
 fps = 10
 loop = false
-base = [["shadow", 1, 33], ["perch", 13, 4], ["pennant", 22, 7], ["rock", 3, 2]]
+base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["pennant", 23, 8], ["rock", 3, 2]]
 frames = [
   [["nest", 13, 13]],
   [["nest", 13, 12]],
@@ -116,7 +129,7 @@ frames = [
 [animations.attack_3]
 fps = 10
 loop = false
-base = [["shadow", 1, 33], ["perch", 13, 4], ["pennant", 22, 7], ["rock", 3, 2]]
+base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["pennant", 23, 8], ["rock", 3, 2]]
 frames = [
   [["nest_3", 13, 13]],
   [["nest_3", 13, 12]],
