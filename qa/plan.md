@@ -18,19 +18,18 @@ Come QA verifica Vikings. I requisiti sono in `docs/requirements.md`; qui c'è *
 | Completo | a ogni rapporto | fino a 15 minuti | Tutte le combinazioni di rune, 400 livelli per stile, zattere casuali |
 | Manuale | a fine milestone | una sessione | Schermate, accessibilità, sicurezza, prova di gioco |
 
-## Cosa serve da DEV per M1-Q2
+## Strumenti
 
-Da descrivere in `game/README.md`. Senza queste voci Q2 non può partire:
+| Comando | Cosa fa |
+|---|---|
+| `game/tests/run.sh qa` | Test di QA: partite ripetibili, oro, offerte di rune, regola della somma fino a 2 rune |
+| `qa/balance.py` | Gioca gli stili di `game/tests/qa/styles.json` e confronta le soglie qui sotto |
+| `qa/balance.py --set PERCORSO=VALORE` | Prova una modifica dei dati senza toccare i file |
+| `qa/balance.py --search 120` | Cerca strategie più forti; le giudica su semi mai visti durante la ricerca |
+| `qa/balance.py --pairs` | Ogni coppia di rune su ogni torre |
+| `game/tests/qa/rune_lab.gd` | Tutti gli insiemi fino a 6 rune, in laboratorio |
 
-- avvio senza finestra con livello, seme e opzioni; codice di uscita diverso da 0 in caso di errore;
-- lettura dello stato: oro, ondata, vichinghi rimasti, torri, rune, nemici, caselle d'acqua con il loro stato, zattere rimaste, percorso;
-- elenco delle mosse valide, e una mossa non valida restituisce un motivo senza cambiare lo stato;
-- mosse: costruisci, migliora, vendi, posa zattera, scegli runa, incidi, chiama ondata, avanza di N passi;
-- eventi con la fonte: danno per torre e per runa, reazioni, bindrune, uccisioni, fughe con i vichinghi partiti, colpi attivi, generazione dei colpi, colpi scartati dal limite;
-- scenario di laboratorio: torre, rune e nemici scelti da me, senza ondate né oro, per misurare le combinazioni;
-- opzione "runa sul tipo" oppure "runa sulla torre" (D-003);
-- impronta (hash) dello stato, per confrontare due esecuzioni;
-- dati sostituibili all'avvio, per provare costi e valori senza modificare i file del gioco.
+Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia mentre si misura. Con M2 servono in `play.gd` le opzioni `--difficulty=ID` e `--nodes=ID,ID`; `balance.py` le passa già, insieme a `--level`.
 
 ## Il bot
 
@@ -40,17 +39,20 @@ Da descrivere in `game/README.md`. Senza queste voci Q2 non può partire:
 | `mono_<torre>` | Basta una sola torre? |
 | `mixed` | Una difesa varia è competitiva? |
 | `menhir_hub` | Il Menhir è obbligatorio? |
-| `maze` / `no_rafts` | Quanto valgono le zattere? |
+| `no_<torre>` | Ogni torre è utile ma non obbligatoria? |
+| `no_rafts` | Quanto valgono le zattere? |
 | `rush` / `patient` | Chiamare subito le ondate è sempre meglio, o mai? |
 | `no_runes` | Le rune contano davvero? |
-| `fusion_<coppia>` | Ognuna delle 10 coppie di M1 ha almeno una build che vince? |
-| `optimizer` | Parte dalla partita migliore, la modifica e tiene ciò che migliora: cerca le strategie rotte che non abbiamo previsto |
+| `--pairs` | Ognuna delle 10 coppie di M1 ha almeno una build che vince? |
+| `--search` | Parte dalla partita migliore, la modifica e tiene ciò che migliora: cerca le strategie rotte che non abbiamo previsto |
 
 **Misure per livello:** vittoria, vichinghi rimasti, durata, oro speso e avanzato, danno per torre e runa, reazioni avvenute, lunghezza del percorso, massimo di colpi attivi, tempo per passo.
 
 **Campione:** 100 livelli danno un errore fino a ±10 punti percentuali, 400 fino a ±5. Le decisioni di bilanciamento usano almeno 400 livelli, con gli **stessi semi** per tutti gli stili.
 
 ### Soglie di bilanciamento per M1
+
+Livello 1, difficoltà media, albero vuoto (D-015).
 
 | Misura | Soglia | Se fallisce |
 |---|---|---|
@@ -64,6 +66,20 @@ Da descrivere in `game/README.md`. Senza queste voci Q2 non può partire:
 | `rush` contro `patient` | differenza sotto 20 punti | Scelta finta |
 | Reazioni di M1 (elenco sotto) | tutte presenti in almeno il 20% delle partite `mixed` | Il mare non reagisce |
 | Durata a velocità x1, pause escluse | 3-4 minuti in almeno l'80% dei casi | Ritmo sbagliato |
+
+### Difficoltà e Yggdrasil (G-20, da M2)
+
+Bot sulle 9 combinazioni di livello e difficoltà, con albero vuoto, a metà e completo. Soglie iniziali, da confermare con GM, sulla migliore build mista:
+
+| Difficoltà | Albero vuoto | A metà | Completo |
+|---|---|---|---|
+| Facile | almeno 90% | non misurata | `random` sotto il 50% |
+| Medio | 60-95% | almeno 90% | `random` e `no_runes` sotto il 50% |
+| Difficile | sotto il 30% | 60-90% | 80-95% |
+
+Il bot costruisce senza esitare e vince più di una persona: le percentuali vanno lette così.
+
+Le soglie sulle strategie dominanti valgono in ogni casella. Ogni nodo si prova anche da solo: se da solo sposta le vittorie di oltre 25 punti, è obbligatorio e va diviso.
 
 ## Regola della somma (G-05)
 
@@ -118,6 +134,7 @@ Da M2: vapore che fa emergere i sommersi, onda che sposta le fiamme.
 | G-17 | Vedi "Soglie di bilanciamento" | Una soglia non è rispettata |
 | G-18 | Offerte su 1.000 semi, per ogni prima runa scelta | Meno di due rune diverse, o seconda offerta senza una bindrune con la prima |
 | G-19 | Posa con un nemico in campo, in pausa e nell'istante in cui ne entra uno; due zattere che si toccano per lo spigolo | Posa accettata, o barca che passa in diagonale |
+| G-21 | Fughe ripetute dello stesso vichingo, più fughe insieme, l'ultimo rimasto | Fumetto assente, ripetuto prima del tempo, fuori schermo o che ferma il gioco |
 | U-01 | Schermate a 1080x1920, 1080x2340, 1080x2520, 1170x2532, 750x1334, 1640x2360 e 2048x2732 | Comandi tagliati, coperti dal notch o non raggiungibili |
 | U-02 | Misura dei bersagli in punti su larghezze da 360, 375 e 390 | Comandi sotto 44 pt; caselle sotto 40 pt |
 | U-06 | Fotogrammi registrati nella combinazione più rumorosa, con interruttore acceso e spento | Oltre 3 lampi in un secondo, o effetti che restano a interruttore spento |
@@ -126,6 +143,8 @@ Da M2: vapore che fa emergere i sommersi, onda che sposta le fiamme.
 | A-01 | Controllo automatico di tavolozza e dimensioni | Un colore fuori tavolozza |
 | A-02 | Rigenero tutto due volte e confronto gli hash | File diversi |
 | A-03 | Miniature in scala di grigi, senza etichette: riconosco torre, nemico e quota | Due elementi confusi |
+| A-07 | Conteggio dei toni per materiale; ricerca di dettagli isolati da 1 px, esclusi gli occhi | Oltre 2 toni più il contorno, trama, dettagli sotto i 2 px |
+| A-08 | Altezza in pixel delle persone in torri, barche e riva; classi di grandezza; nessuno sprite ingrandito o ruotato fuori griglia | Persone di altezza diversa, due densità di pixel sullo schermo |
 | A-06 | Ogni file di terzi confrontato con `CREDITS.md`; confronto visivo con `../references/` | Origine ignota o ricalco |
 | T-01 | 50 partite ripetute due volte in processi separati, hash a ogni ondata | Un hash diverso |
 | T-02 | 100 livelli cronometrati | Oltre 90 secondi |
@@ -151,10 +170,11 @@ Da ripetere a ogni milestone: comprare e vendere a ripetizione, anche in pausa; 
 | Nessun caricamento di risorse o oggetti da file esterni: ricerca di `str_to_var`, `bytes_to_var_with_objects`, `load` su `user://` | M1 |
 | Dipendenze bloccate, con licenza e voce in `docs/decisions.md` | M1 |
 | Simboli: ogni runa e bindrune dritta, specchiata e ruotata, confrontata con le forme escluse; effetti con saette doppie | M1, prima della produzione |
+| Rubini e nodi modificati a mano, rubini negativi, premi della prima vittoria chiesti due volte, riassegnazione ripetuta | M2 |
 | Salvataggi troncati, modificati, enormi, di versione futura, disco pieno | M2 |
 | Azioni di GitHub: permessi minimi e versioni bloccate per hash | M2 |
-| Traffico di rete prima e dopo il consenso, ID di prova, manifest privacy | M4 |
-| Acquisto: riuscito, annullato, in sospeso, rimborsato, ripristinato, senza rete, con salvataggio manomesso | M4 |
+| Traffico di rete prima e dopo il consenso, ID di prova, manifest privacy | M3 |
+| Acquisto: riuscito, annullato, in sospeso, rimborsato, ripristinato, senza rete, con salvataggio manomesso | M3 |
 
 ## Prova di gioco con l'utente (fine M1)
 
