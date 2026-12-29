@@ -21,8 +21,7 @@
 Niente.
 
 ## Prossimo passo
-- [ ] Aspettare la decisione di GM sulla proposta di `m2-balance.md`.
-- [ ] Punto 3, alla consegna di DEV: giro unico su G-12, G-13, T-05 e tre difficoltà, con i valori di D-034 (al massimo 2 vichinghi per nemico).
+- [ ] Punto 3, alla consegna di DEV: giro unico su G-12, G-13, T-05 e tre difficoltà, con i valori di D-034 e D-035. Comprende bilanciamento di facile, medio e difficile e resa di ogni torre per classe di nemici a parità di oro (G-23).
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere
