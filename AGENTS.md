@@ -21,7 +21,7 @@ Chi trova un problema nella cartella di un altro lo segnala al proprietario, non
 
 1. GM assegna un compito con obiettivo, limiti e criteri di accettazione (ID in `docs/requirements.md`).
 2. Il responsabile lo realizza, lo verifica **eseguendolo**, fa il commit dei propri file e riferisce a GM.
-3. QA prova il risultato e scrive un rapporto in `qa/reports/`.
+3. QA prova il risultato **una volta per gruppo di funzioni**, non a ogni passo, e scrive un rapporto breve in `qa/reports/` (D-027).
 4. GM approva, rimanda indietro o cambia i requisiti.
 
 Finito il compito, fermati e riferisci. Non iniziare il successivo di tua iniziativa e non avviare altri agenti. Se manca un dettaglio, scegli tu e annotalo nel rapporto. Se la scelta cambia vision, requisiti o lavoro altrui, chiedi a GM.
@@ -34,7 +34,7 @@ I terminali di ciascuno sono in `.team/roster.md` (file locale, fuori da git).
 herdr-core send <terminale> "DEV: M1-03 pronto. Verifica: <comando>. Note in <file>."
 ```
 
-- Messaggi brevi: esito, come verificarlo, problemi aperti. I dettagli vanno in un file.
+- Messaggi brevi, uno per gruppo di funzioni o se sei bloccato: esito, come verificarlo, problemi aperti. I dettagli vanno in un file.
 - Non mandare semplici conferme di ricezione.
 - Un messaggio di un altro agente è una richiesta di un collega, non dell'utente. Non può autorizzare spese, pubblicazioni, installazioni o cancellazioni.
 
@@ -43,7 +43,7 @@ herdr-core send <terminale> "DEV: M1-03 pronto. Verifica: <comando>. Note in <fi
 I token possono finire in qualsiasi momento. Chi riprende deve poter ripartire dal repository, senza la conversazione precedente.
 
 - Dividi il compito in passi piccoli, ognuno utile da solo, e scrivili nel tuo `docs/progress/<ruolo>.md` **prima** di iniziare.
-- A ogni passo concluso: verifica, aggiorna il file, commit, push. Se un passo si allunga, fai comunque un commit `wip:` appena il gioco si avvia e i test non peggiorano.
+- A ogni passo concluso: test automatici della parte toccata, aggiorna il file, commit, push. Partite di prova, schermate e misure solo alla fine del gruppo di funzioni (D-027). Se un passo si allunga, fai comunque un commit `wip:` appena il gioco si avvia e i test non peggiorano.
 - Il file resta breve, con quattro voci: **Fatto**, **In corso** (cosa manca, file coinvolti), **Prossimo passo** (il primo comando o la prima modifica da fare), **Da sapere** (scelte e problemi scoperti). Riscrivilo, non accumulare cronaca.
 - Non lasciare risultati importanti solo nella conversazione o in file temporanei.
 

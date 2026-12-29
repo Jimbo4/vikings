@@ -146,3 +146,22 @@ Richiesta dell'utente: al posto delle corna, la V porta **due ali da elmo vichin
 
 **Proposte di ART e controllo di QA** (`qa/reports/m1-symbols.md`): A (oro) e C (rosso) approvate; B (ghiaccio) solo con V più larga, punta piatta, colore pieno e fondo blu. GM e ART consigliano la A. **L'utente ha scelto la A.**
 Per qualsiasi versione: mai la V bianca senza ali, mai strisce arancioni e nere, niente al centro della V.
+
+## D-026: terzo feedback, dopo la prima partita dell'utente
+**Data:** 29/12/2026. Dettagli in `vision.md`, valori di partenza in `m1.md`.
+- **Oro diviso per 10**, solo interi (G-26).
+- **Vichinghi che parlano** se toccati: 200 battute in `game/locale/vikings.csv`, scritte da GM (G-21).
+- **Mappa 11x15** invece di 9x12, con circa 8 caselle di roccia. Base dello schermo 270 px invece di 216: gli sprite restano da 24 px e appaiono più piccoli del 20%. Sul formato 1080 ogni pixel vale esattamente 4.
+- **Zattere a una moneta per quadretto**, senza rincari: annulla i prezzi di D-019 e la proposta C2 di QA.
+- **10 ondate con pochi nemici** (G-27). Rune dopo le ondate dispari, torri dopo le pari: ogni ondata porta una novità.
+- **Trascinamento** per comprare e posare (U-09), al posto di tocco e conferma.
+- **Torri bloccate e Guardiani** (G-28). Scelta di GM: se il Guardiano arriva a riva la torre si sblocca lo stesso, al prezzo di tre vichinghi, per evitare sconfitte a catena.
+- **Da rivedere in M2:** nodi di Yggdrasil legati all'oro e alle zattere (Tesoretto, Barba di Njörðr, Fondamenta), perché con numeri così piccoli una percentuale non si vede.
+
+## D-027: meno prove, raggruppate
+**Data:** 29/12/2026. Richiesta dell'utente: le prove consumano molti token. Precisa D-023, che resta valida **una volta per gruppo di funzioni**.
+- Durante lo sviluppo: solo i test automatici che riguardano la modifica. La serie completa una volta, alla consegna del gruppo.
+- Partite di prova, schermate, prova nel browser e misure del bot: una volta per gruppo, non a ogni passo.
+- Chi consegna prova; gli altri non ripetono la stessa prova. QA fa un giro per gruppo, GM una prova breve prima di passare la versione all'utente.
+- Misure del bot: campione piccolo (circa 40 partite per caso) per decidere, grande solo prima di chiudere la milestone.
+- Messaggi: uno alla consegna del gruppo, o se si è bloccati. Checkpoint, commit e push restano frequenti.

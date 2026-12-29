@@ -16,20 +16,24 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 
 | ID | M | Requisito | Verifica |
 |---|---|---|---|
-| G-01 | M1 | Griglia 9x12 con acqua, roccia e scogliera, letta da file | Un secondo livello si aggiunge senza toccare il codice |
+| G-01 | M1 | Griglia 11x15 (dimensione letta dalla mappa, circa 8 caselle di roccia nel livello 1) con acqua, roccia e scogliera, letta da file | Un secondo livello si aggiunge senza toccare il codice |
 | G-02 | M1 | I nemici seguono il percorso valido più breve; i volanti vanno dritti | Test su mappe diverse e su ogni dimensione di nemico |
-| G-03 | M1 | Le zattere si comprano: 3 forme in mano da 1 a 4 quadretti, quella comprata sparisce e se ne pesca un'altra; prezzo nei dati. Un pezzo che chiude ogni passaggio è rifiutato con una spiegazione | Test con posizionamenti casuali: esiste sempre un percorso; nessun oro speso se la posa è rifiutata |
+| G-03 | M1 | Le zattere si comprano: 3 forme in mano da 1 a 4 quadretti, quella comprata sparisce e se ne pesca un'altra; costano una moneta a quadretto, senza rincari. Un pezzo che chiude ogni passaggio è rifiutato con una spiegazione | Test con posizionamenti casuali: esiste sempre un percorso; nessun oro speso se la posa è rifiutata |
 | G-22 | M1 | Il percorso dei nemici non è mai indicato, nemmeno posando una zattera | Prova manuale |
 | G-23 | M1 | Cinque classi di nemici: piccoli, grandi, a pezzi, volanti piccoli, volanti grandi | Ogni classe richiede una risposta diversa: il bot vince meno del 30% se la ignora |
 | G-24 | M1 | Nemici a pezzi: ogni pezzo segue la scia, ha vita e stati propri; regole in `vision.md` | Test su curve, morte di ogni pezzo e della testa |
 | G-25 | M1 | Ogni torre ha una forma d'attacco propria, e ogni runa vi si somma in modo visibile | Laboratorio su ogni torre e runa; revisione di GM |
+| G-26 | M1 | Oro solo in numeri interi: nemici comuni 1, torri da 5 a 9, mai prezzi oltre le decine | Controllo sui dati; nessun arrotondamento visibile |
+| G-27 | M1 | 10 ondate: 1-2 nemici nella prima, crescita graduale, massimo 14 nell'ultima; livello di 4-6 minuti | Controllo sui dati; durata misurata con il bot |
+| G-28 | M1 | Si parte con la sola Vedetta; i Guardiani delle ondate 2, 4, 6 e 8 sbloccano le altre torri secondo `vision.md` | Test: sblocco alla morte e all'arrivo a riva; torre bloccata non acquistabile |
+| G-29 | M1 | Una zattera usata bene fa vincere di più (D-022) e almeno un terzo delle torri finisce su zattere nelle partite vinte | Bot |
 | G-04 | M1 | Si costruisce, si migliora (3 gradi) e si vende, anche in pausa | Prova manuale e test |
 | G-05 | M1 | Le rune si applicano al tipo di torre e modificano lancio, volo, impatto e uccisione | Ogni coppia mostra entrambi gli effetti, si distingue dalle singole per danno, bersagli, controllo o area, e non è mai peggiore di una singola |
 | G-06 | M1 | Il Menhir trasmette una runa per grado alle torri nelle 8 caselle vicine | Test; il collegamento è visibile sulla mappa |
 | G-07 | M1 | Reazioni definite come regole generali, indipendenti dalla fonte | Test per ogni reazione, e ognuna avviene in partite normali del bot |
 | G-08 | M1 | Le catene di effetti hanno un limite: tre generazioni per colpo e 300 colpi attivi, scartando prima le generazioni più alte | Test con le combinazioni peggiori: nessun colpo attivo 10 s dopo l'ultimo attacco |
 | G-09 | M1 | Velocità x1 e x2, pausa, ondata anticipata con premio in oro proporzionale all'attesa saltata (massimo 15% dell'oro dell'ondata) e al massimo 2 ondate in campo | Prova manuale |
-| G-10 | M1 | 10 vichinghi visibili sulla riva come punti vita; chi supera le difese ne fa partire 1 o 2 secondo il nemico (5 per i boss); schermate di vittoria e sconfitta | Prova manuale |
+| G-10 | M1 | 10 vichinghi visibili sulla riva come punti vita; chi supera le difese ne fa partire 1 o 2 secondo il nemico (3 per i Guardiani, 5 per i boss); schermate di vittoria e sconfitta | Prova manuale |
 | G-11 | M1 | Bindrune con nome, simbolo e annuncio alla prima scoperta (almeno 3) | Prova manuale |
 | G-12 | M2 | 3 livelli, ognuno a facile, medio e difficile, definiti nei dati; sblocco progressivo; salvataggio a ogni inizio ondata | Chiudere e riaprire non annulla le perdite e non cambia le rune offerte |
 | G-13 | M2 | Rubini a fine livello secondo la tabella in `vision.md`; mai acquistabili | Test: premi di prima vittoria e imprese dati una sola volta |
@@ -37,18 +41,18 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-15 | M2 | Codice delle scoperte | Prova manuale |
 | G-16 | M2 | Yggdrasil: tre rami, nodi definiti nei dati, riassegnazione gratuita, effetti leggibili prima dell'acquisto | Test per ogni nodo; riassegnare restituisce esattamente i rubini spesi |
 | G-17 | M1 | Nessuna strategia dominante | Soglie di bilanciamento in `qa/plan.md`; ogni runa ha almeno una build vincente |
-| G-18 | M1 | Le rune arrivano durante il livello, una scelta su due; la seconda offerta permette sempre una bindrune con la prima runa presa | Test |
+| G-18 | M1 | Le rune arrivano dopo le ondate 1, 3, 5, 7 e 9, una scelta su due; la seconda offerta permette sempre una bindrune con la prima runa presa | Test |
 | G-20 | M2 | Ogni livello a facile si vince senza nodi; medio con pochi nodi; difficile con circa metà albero; l'albero intero non lo rende banale | Bot con albero vuoto, a metà e completo su tutte le 9 combinazioni |
-| G-21 | M1 | Il vichingo che salta grida una battuta in un fumetto, senza fermare il gioco; almeno 3 a testa in M2, una in M1 | Prova manuale; nessuna ripetizione finché non sono finite |
+| G-21 | M1 | Un vichingo dice una battuta in un fumetto quando salta e quando viene toccato, senza fermare il gioco: 10 e 10 a testa, in `vikings.csv` | Prova manuale; nessuna ripetizione finché non sono finite; il salto ha la precedenza sul tocco |
 | G-19 | M1 | Le zattere si posano solo senza nemici in campo; movimento in 4 direzioni | Test |
 
 ## Interfaccia e accessibilità
 
 | ID | M | Requisito | Verifica |
 |---|---|---|---|
-| U-01 | M1 | Verticale, giocabile con una mano, da 16:9 a 21:9 e su tablet, rispettando notch e barre di sistema. La scala considera anche l'altezza minima di 384 px, con bande laterali sui tablet | Schermate a diverse risoluzioni |
+| U-01 | M1 | Verticale, giocabile con una mano, da 16:9 a 21:9 e su tablet, rispettando notch e barre di sistema. La scala considera anche l'altezza minima di 480 px (base 270 px di larghezza), con bande laterali sui tablet | Schermate a diverse risoluzioni |
 | U-11 | M1 | Interfaccia minimale secondo `vision.md`: nessun riquadro annidato, un solo colore d'accento, solo simboli e numeri in alto | Revisione di GM sulle due schermate finte e nel gioco |
-| U-02 | M1 | Comandi di almeno 44x44 pt; caselle di almeno 40 pt con aggancio alla casella valida più vicina, anteprima sopra il dito e conferma | Misura sulle schermate |
+| U-02 | M1 | Pulsanti di almeno 44x44 pt. Le caselle possono essere più piccole (circa 35 pt): aggancio alla casella valida più vicina e anteprima sopra il dito | Misura sulle schermate |
 | U-03 | M1 | Ogni runa mostra una descrizione chiara dell'effetto; le fusioni ignote appaiono come "???" | Prova manuale |
 | U-04 | M2 | Nessuna informazione affidata solo al colore: anche forma o simbolo | Prova con simulazione di daltonismo |
 | U-05 | M2 | Contrasto del testo almeno 4,5:1; dimensione del testo regolabile | Misura |
@@ -56,13 +60,14 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | U-10 | M2 | Volumi separati, vibrazione disattivabile | Prova manuale |
 | U-07 | M2 | Tutto giocabile senza audio | Prova manuale |
 | U-08 | M2 | Italiano e inglese completi; il resto pronto per altre lingue | Test sulle chiavi mancanti |
-| U-09 | M1 | Tutto giocabile con soli tocchi: tocca per scegliere, tocca per posare | Prova manuale |
+| U-09 | M1 | Torri e zattere si comprano trascinandole sul fiordo; rilascio non valido = nessuna spesa; annullamento dell'ultima posa | Prova con tocchi veri, dall'avvio normale e nel browser |
+| U-12 | M2 | In alternativa al trascinamento, un'opzione per posare con due tocchi | Prova manuale |
 
 ## Grafica e audio
 
 | ID | M | Requisito | Verifica |
 |---|---|---|---|
-| A-01 | M1 | Caselle da 24x24 px, base 216x468, tavolozza unica e limitata, contorno blu notte | Controllo automatico dei colori |
+| A-01 | M1 | Caselle da 24x24 px, base 270x585 (minimo 270x480), tavolozza unica e limitata, contorno blu notte | Controllo automatico dei colori |
 | A-02 | M1 | Strumento riutilizzabile per creare, animare, controllare ed esportare gli sprite | Tutti gli asset si rigenerano con un comando, con risultato identico |
 | A-03 | M1 | Torri, nemici e quote si distinguono a grandezza reale | QA li riconosce in miniatura e in scala di grigi |
 | A-07 | M1 | Stile essenziale: al massimo 2 toni per materiale più il contorno, niente trama, dettagli di almeno 2 px salvo gli occhi | Controllo automatico dei toni e revisione di GM |

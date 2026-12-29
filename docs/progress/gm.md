@@ -2,11 +2,11 @@
 
 **Fatto:** ruoli, vision, requisiti, piano M1; revisione di QA (D-011); nome (D-007); struttura a 3 livelli, 3 difficoltà, rubini e Yggdrasil (D-015); M1-D1 verificata (45 test verdi).
 
-**In corso:** secondo giro di M1 dopo il feedback dell'utente (D-019), tabella in `docs/m1.md`. Una partita si gioca già dall'inizio alla fine (2f2eeee).
+**In corso:** terzo giro di M1 dopo la prima partita dell'utente (D-026), tabella e valori in `docs/m1.md`. Base approvata: 62eac53, con logo, suoni ed effetti.
 
-**Prossimo passo:** raccogliere il parere dell'utente su partita con schermata iniziale, suoni ed effetti (62eac53, provata da GM dall'avvio vero) e suoni. Logo A nel gioco. DEV finisce D3 (prestazioni, riordino); da QA zattere e Corvi (D-022), poi Q3.
+**Prossimo passo:** approvare le schermate di ART a 270 px (trascinamento, torri bloccate). Quando DEV consegna i 4 passi **insieme**, una sola prova dall'avvio vero (D-027), copia per il telefono e un solo giro di QA.
 
 **Da sapere:**
-- QA propone per la Vedetta i valori C1 (`docs/progress/qa.md`): da rivalutare quando c'è il Picco dell'aquila.
+- Le proposte di valori C1 e C2 di QA sono superate da D-026.
 - Prima di M3: ricerca nei registri dei marchi per "Next Stop Valhalla".
 - Scrivere `docs/m2.md` solo dopo che l'utente ha provato M1.

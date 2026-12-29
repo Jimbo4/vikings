@@ -15,11 +15,11 @@ Ogni idea deve rafforzarne almeno uno. In caso di conflitto vince quello più in
 
 ## Una partita
 
-La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e difficile**. Un livello dura 3-5 minuti. Vincendo si ottengono **rubini**, da spendere nell'albero **Yggdrasil** per talenti, torri e potenziamenti permanenti.
+La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e difficile**. Un livello dura 4-6 minuti. Vincendo si ottengono **rubini**, da spendere nell'albero **Yggdrasil** per talenti, torri e potenziamenti permanenti.
 
-1. **Prepara.** Guarda chi arriva nella prossima ondata, piazza torri e compra zattere. La pausa è sempre disponibile e si può costruire mentre è attiva.
-2. **Difendi.** 6-8 ondate. Chi chiama l'ondata in anticipo riceve oro.
-3. **Fondi.** Dopo le ondate 1, 2, 4 e 5 scegli una runa su due e incidila su un tipo di torre. Le rune valgono per quel livello: ogni tentativo è una build nuova.
+1. **Prepara.** Guarda chi arriva nella prossima ondata, trascina torri e zattere sul fiordo. La pausa è sempre disponibile e si può costruire mentre è attiva.
+2. **Difendi.** 10 ondate: la prima ha 1 o 2 nemici, l'ultima al massimo 14. Pochi nemici, ognuno riconoscibile e importante. Chi chiama l'ondata in anticipo riceve oro.
+3. **Fondi e sblocca.** Dopo le ondate dispari (1, 3, 5, 7, 9) scegli una runa su due e incidila su un tipo di torre. Alla fine delle ondate 2, 4, 6 e 8 arriva un **Guardiano**: battilo e sblocchi una torre nuova. Tutto vale per quel livello: ogni tentativo è una build nuova.
 4. **Cresci.** A fine livello incassi i rubini, sblocchi qualcosa in Yggdrasil e riparti, con un livello nuovo o con una difficoltà più alta.
 
 ### I tre livelli
@@ -44,9 +44,11 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 
 ### Il fiordo
 
-- Griglia verticale di 9x12 caselle: acqua, roccia edificabile, scogliera non edificabile.
+- Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Tanta acqua e poca roccia:** circa 8 caselle edificabili all'inizio, il resto del posto si compra con le zattere.
 - I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. I volanti vanno dritti.
-- **Zattere:** si comprano con l'oro. In mano ci sono sempre 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri e deviano le barche. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione. Il prezzo cresce con i quadretti e un po' a ogni acquisto.
+- **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri e deviano le barche. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
+- **Si compra trascinando:** torri e zattere si trascinano dal pannello al fiordo; rilasciando su una casella valida si paga e si posa, altrimenti l'oggetto torna al suo posto. Un tocco sulla zattera la ruota, un tocco sulla torre la descrive. L'ultima posa si può annullare finché non se ne fa un'altra o parte l'ondata.
+- **Oro in numeri piccoli:** solo interi, da 1 a poche decine. Una torre costa meno di 10, un nemico comune vale 1.
 - **Il percorso non è mai mostrato:** il giocatore legge il fiordo e immagina dove passeranno i nemici. Capire come una zattera cambierà la rotta è parte del divertimento.
 - **Caselle speciali:** poche per mappa, con un effetto semplice (per esempio: portata maggiore, oppure "la prima runa vale doppio").
 
@@ -54,13 +56,26 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 
 I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla riva e impazienti di combattere. Quando un nemico supera le difese, uno di loro (o più, se il nemico è grosso) gli salta addosso gridando qualcosa di assurdo, lo porta via con sé e parte per il Valhalla. Per loro è una bella notizia; per te no, perché quando la riva resta vuota il fiordo cade.
 
-- Finché aspettano, reagiscono: esultano, si annoiano, affilano le asce, litigano per chi va prima.
-- **Il grido del salto:** appare in un fumetto, senza fermare il gioco. Ognuno ne ha almeno tre, coerenti con il suo carattere, e non si ripetono finché non sono finiti. Per esempio: "Tutto, purché non sia un'altra barca!" (Helga Maldimare), "Settant'anni di fila!" (Ketil il Vecchio), "AAAAAAAAAAH!" (Eskil il Silenzioso). L'ultimo rimasto, chiunque sia, grida "Prossima fermata: Valhalla!". Nomi e testi sono in `game/locale/strings.csv`.
+- Finché aspettano, reagiscono: esultano, si annoiano, affilano le asce, litigano per chi va prima. **Se li tocchi, parlano:** ognuno ha dieci battute da toccato e dieci da salto, basate su carattere e passioni.
+- **Il grido del salto:** appare in un fumetto, senza fermare il gioco. Le battute escono in ordine casuale e non si ripetono finché non sono finite. L'ultimo rimasto, chiunque sia, grida "Prossima fermata: Valhalla!". I nomi sono in `game/locale/strings.csv`, le battute in `game/locale/vikings.csv`.
 - Ogni livello riparte da dieci.
+
+| Vichingo | Carattere e passione |
+|---|---|
+| Astrid Mezzelmo | Non vede nulla e non lo ammette; vive per la zuppa |
+| Bjarni il Puntuale | Orari, clessidre, ritardi altrui |
+| Dagny Dueasce | Parla delle sue asce come di persone |
+| Eskil il Silenzioso | Pesca e silenzio, finché non salta |
+| Frida Abbracciaorsi | Abbracci per tutti, orso Biscotto compreso |
+| Gunnar il Modesto | Saghe e statue, tutte su di sé |
+| Helga Maldimare | Odia le barche, ama il suo orto |
+| Ivar Toccavaame | File, turni e ingiustizie |
+| Ketil il Vecchio | I suoi tempi, la schiena, il troll |
+| Runa Ultimaparola | Non è d'accordo, e ha ancora qualcosa da dire |
 
 ## Torri
 
-La **mano** contiene fino a 5 tipi di torre. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più.
+La **mano** contiene fino a 5 tipi di torre. **Si comincia con la sola Vedetta:** le altre 4 si vedono in ombra, con un lucchetto e l'ondata in cui arrivano, e si sbloccano battendo i Guardiani. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più.
 
 **Le rune si incidono sul tipo di torre, non sulla singola torre.** Se metti Kenaz sugli arcieri, tutti gli arcieri tirano frecce infuocate fino alla fine del livello. Così la build cresce di ondata in ondata, si vede sullo schermo e richiede pochi tocchi.
 
@@ -80,7 +95,7 @@ Il punto di partenza sono le dieci torri di Viking Defense, reinterpretate con n
 | **Arpione** | galleggianti, sommersi | Trafigge in linea retta e trascina indietro | nostra | M2 |
 | Idromeleria, Sauna, Drakkar | | | nostre | dopo |
 
-La frammentazione della Quarry of Rage è già coperta dalla runa Hagalaz. Con 10 torri e 5 posti in mano, dal secondo livello si sceglie quali portare.
+La frammentazione della Quarry of Rage è già coperta dalla runa Hagalaz. Con 10 torri e 5 posti in mano, dal secondo livello si sceglie quali 4 affidare ai Guardiani e in che ordine: Yggdrasil allarga la scelta, i Guardiani danno il ritmo.
 
 **Rune e torri particolari:** la regola della somma vale per ogni forma d'attacco. Per esempio, sul Picco dell'aquila Kenaz dà un'aquila infuocata, Berkano tre aquile, Isa artigli che congelano.
 
@@ -189,6 +204,20 @@ I nemici si dividono in **classi**: grandezza e modo di muoversi dicono subito c
 | Grandi | Barca dello sciamano | galleggiante | Sai chi eliminare prima? Cura i vicini | 2 | M2 |
 | Grandi | Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | 2 | M2 |
 | **Boss** | Kraken in ferie | sommerso | Afferra le zattere e chiude passaggi | 5 | M2 |
+
+### I Guardiani
+
+Chiudono le ondate 2, 4, 6 e 8. Sono versioni grandi e dorate di nemici che il giocatore sta per incontrare spesso, e portano a bordo, ben visibile, la torre che sbloccano.
+
+| Ondata | Guardiano | ID | Sblocca |
+|---|---|---|---|
+| 2 | Barcone del contrabbandiere | `smuggler` | Catapulta |
+| 4 | Ammiraglia scudata | `flagship` | Braciere |
+| 6 | Capostormo di Hel | `raven_chief` | Picco dell'aquila |
+| 8 | Drago anziano | `elder_drake` | Menhir |
+
+- Arrivano per ultimi, da soli, con una breve presentazione che non ferma il gioco.
+- La torre si sblocca appena il Guardiano cade. Se arriva alla riva servono **tre vichinghi** per abbatterlo: la torre si sblocca lo stesso, ma è costata cara. Così un errore pesa senza rendere impossibile il resto del livello.
 
 ### Il Serpente del fiordo
 
