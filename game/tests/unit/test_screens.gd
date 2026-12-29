@@ -54,8 +54,14 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	check(_player.has_text("4"), "four rubies in the end")
 	_tap(tr("ui.next"))
 	check(_battle._cover is MapScreen, "back to the map")
+	_tap("stops/fjord_02")
+	_tap("level_easy")
+	equal(_battle.simulation.state.level_id, "fjord_02", "the second level is open too")
+	_finish(0)
+	_tap(tr("ui.map"))
+	_tap("stops/fjord_01")
 	_tap("level_medium")
-	equal(_battle.simulation.state.difficulty, Difficulty.MEDIUM, "medium is open now")
+	equal(_battle.simulation.state.difficulty, Difficulty.MEDIUM, "and so is medium")
 	_close()
 
 

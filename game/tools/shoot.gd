@@ -6,6 +6,7 @@ const HELP := """Usage: godot --path game --script res://tools/shoot.gd -- [opti
   --size=WxH     Screen size in pixels, of any size (default 648x1404).
   --locale=it    Language (default it).
   --seed=N       Seed of the match (default 1).
+  --level=ID     Level (default fjord_01).
   --title=1      Start from the title screen, like the real game, as a new
                  player (default 0).
 
@@ -41,7 +42,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var options: Dictionary = {"size": "648x1404", "locale": "it", "seed": "1", "title": "0"}
+	var options: Dictionary = {"size": "648x1404", "locale": "it", "seed": "1", "level": "fjord_01", "title": "0"}
 	var steps: PackedStringArray = []
 	for argument: String in OS.get_cmdline_user_args():
 		var pair: PackedStringArray = argument.trim_prefix("--").split("=", true, 1)
@@ -62,7 +63,7 @@ func _run() -> void:
 	_device.oversampling_override = ratio
 	_device.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(_device)
-	_player = ScreenPlayer.new(_device, null if options["title"] == "1" else Content.load_default(), int(options["seed"]))
+	_player = ScreenPlayer.new(_device, null if options["title"] == "1" else Content.load_default(), int(options["seed"]), options["level"])
 	_battle = _player.battle
 	await _frames(2)
 	for step: String in steps:

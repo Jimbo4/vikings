@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ccp2ofiqo4qid"
+
+[deps]
+
+files=["res://locale/yggdrasil.en.translation", "res://locale/yggdrasil.it.translation"]
+
+source_file="res://locale/yggdrasil.csv"
+dest_files=["res://locale/yggdrasil.en.translation", "res://locale/yggdrasil.it.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
