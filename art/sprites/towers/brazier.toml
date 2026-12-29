@@ -1,6 +1,6 @@
-# Grades: idle_1, attack_1 ...
-size = [30, 38]
-pivot = [15, 32]
+# Grades: 1 stone bowl, 2 gold rim and a taller flame, 3 gold bowl and a great flame.
+size = [32, 40]
+pivot = [15, 34]
 size_class = "small"
 [lint]
 outline = "flames are light, they use a red edge instead of ink"
@@ -8,9 +8,9 @@ outline = "flames are light, they use a red edge instead of ink"
 [parts.shadow]
 outline = ""
 grid = """
-~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~.
 """
 [parts.foot]
 grid = """
@@ -30,41 +30,199 @@ grid = """
 ..3333333333222222..
 ....333333332222....
 """
-[parts.flame]
+[parts.bowl_2]
+grid = """
+jjjjjjjjjjjjiiiiiiii
+jjjjjjjjjjjjiiiiiiii
+33333333333322222222
+.333333333332222222.
+..3333333333222222..
+....333333332222....
+"""
+[parts.bowl_3]
+grid = """
+jjjjjjjjjjjjiiiiiiii
+jjjjjjjjjjjjiiiiiiii
+jjjjjjjjjjjjiiiiiiii
+.jjjjjjjjjjjiiiiiii.
+..jjjjjjjjjjiiiiii..
+....jjjjjjjjiiii....
+"""
+[parts.flame_1]
 outline = "r"
 grid = """
+............
+............
 ......ii....
-.....iii....
-..ii.iiii...
-..iiiiiiii..
-..iiiiiiii..
-.iiiiiiiiii.
-.iiiiyyiiii.
-iiiiyyyyiiii
+......iii...
+.....iiiiii.
+....iiiiiii.
+.ii.iyyiiii.
+.iiiyyyyiiii
 iiiiyyyyiiii
 iiiyyyyyyiii
 iiiyyyyyyiii
-.iiyyyyyyii.
+iiiiyyyyiiii
+"""
+[parts.flare_1]
+outline = "r"
+grid = """
+....ii......
+...iii......
+...iiii.....
+...iiii.....
+..iiiiii....
+..iiiiii....
+..iiiyyiii..
+.iiiyyyyii..
+.iiiyyyyiii.
+iiiyyyyyyiii
+iiiyyyyyyiii
+iiiiyyyyiiii
 """
 [parts.flame_2]
 outline = "r"
 grid = """
-....ii......
-....iii.....
-...iiii.ii..
-..iiiiiiii..
-..iiiiiiii..
-.iiiiiiiiii.
-.iiiiyyiiii.
-iiiiyyyyiiii
-iiiiyyyyiiii
-iiiyyyyyyiii
-iiiyyyyyyiii
-.iiyyyyyyii.
+..............
+..............
+.......ii.....
+.......iii....
+......iiii....
+......iiii....
+.....iiiiiiii.
+.....iiiiiiii.
+.iiiiiyyiiiii.
+.iiiiiyyiiiii.
+.iiiiyyyyiiiii
+iiiiiyyyyiiiii
+iiiiyyyyyyiiii
+iiiiyyyyyyiiii
+iiiiyyyyyyiiii
+.iiiyyyyyyiii.
 """
-
+[parts.flare_2]
+outline = "r"
+grid = """
+.....ii.......
+....iii.......
+....iii.......
+....iiii......
+...iiiii......
+...iiiiii.....
+...iiiiii.....
+...iiiiiii....
+..iiiiyyiii...
+..iiiiyyiiii..
+.iiiiyyyyiiii.
+.iiiiyyyyiiii.
+.iiiyyyyyyiii.
+iiiiyyyyyyiiii
+iiiiyyyyyyiiii
+.iiiyyyyyyiii.
+"""
+[parts.flame_3]
+outline = "r"
+grid = """
+................
+................
+........ii......
+........iii.....
+.......iiii.....
+.......iiii.....
+......iiiiii....
+......iiiiiiii..
+.....iiiiiiiii..
+..ii.iiiiiiiiii.
+.iiiiiiyyiiiiii.
+.iiiiiyyyyiiiii.
+.iiiiiyyyyiiiiii
+iiiiiyyyyyyiiiii
+iiiiiyyyyyyiiiii
+iiiiyyyyyyyyiiii
+iiiiyyyyyyyyiiii
+iiiiyyyyyyyyiiii
+.iiiiyyyyyyiiii.
+"""
+[parts.flare_3]
+outline = "r"
+grid = """
+......ii........
+.....iii........
+.....iii........
+.....iiii.......
+....iiiii.......
+....iiiiii......
+....iiiiii......
+....iiiiiii.....
+...iiiiiiii.....
+...iiiiiiiiii...
+...iiiiyyiiii...
+..iiiiyyyyiiii..
+..iiiiyyyyiiii..
+.iiiiyyyyyyiiii.
+.iiiiyyyyyyiiii.
+iiiiyyyyyyyyiiii
+iiiiyyyyyyyyiiii
+iiiiyyyyyyyyiiii
+.iiiiyyyyyyiiii.
+"""
 [animations.idle_1]
 fps = 6
-base = [["shadow", 6, 31], ["foot", 9, 26]]
-over = [["bowl", 5, 19]]
-frames = [[["flame", 9, 6]], [["flame_2", 9, 6]]]
+base = [["shadow", 6, 32], ["foot", 9, 28]]
+over = [["bowl", 5, 21]]
+frames = [
+  [["flame_1", 9, 9]],
+  [["flare_1", 9, 9]],
+  [["flame_1", 9, 9, "flip"]],
+  [["flare_1", 9, 9, "flip"]],
+]
+[animations.attack_1]
+fps = 12
+loop = false
+base = [["shadow", 6, 32], ["foot", 9, 28]]
+over = [["bowl", 5, 21]]
+frames = [
+  [["flare_1", 9, 13]],
+  [["flame_2", 8, 5]],
+  [["flare_2", 8, 5]],
+]
+[animations.idle_2]
+fps = 6
+base = [["shadow", 6, 32], ["foot", 9, 28]]
+over = [["bowl_2", 5, 21]]
+frames = [
+  [["flame_2", 8, 5]],
+  [["flare_2", 8, 5]],
+  [["flame_2", 8, 5, "flip"]],
+  [["flare_2", 8, 5, "flip"]],
+]
+[animations.attack_2]
+fps = 12
+loop = false
+base = [["shadow", 6, 32], ["foot", 9, 28]]
+over = [["bowl_2", 5, 21]]
+frames = [
+  [["flare_2", 8, 9]],
+  [["flame_3", 7, 2]],
+  [["flare_3", 7, 2]],
+]
+[animations.idle_3]
+fps = 6
+base = [["shadow", 6, 32], ["foot", 9, 28]]
+over = [["bowl_3", 5, 21]]
+frames = [
+  [["flame_3", 7, 2]],
+  [["flare_3", 7, 2]],
+  [["flame_3", 7, 2, "flip"]],
+  [["flare_3", 7, 2, "flip"]],
+]
+[animations.attack_3]
+fps = 12
+loop = false
+base = [["shadow", 6, 32], ["foot", 9, 28]]
+over = [["bowl_3", 5, 21]]
+frames = [
+  [["flare_3", 7, 6]],
+  [["flame_3", 7, 2]],
+  [["flare_3", 7, 2]],
+]

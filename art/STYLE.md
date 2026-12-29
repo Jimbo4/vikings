@@ -67,7 +67,7 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 
 - `skerry`, `shore`, `scree` e `coast` usano una **griglia doppia**: caselle sfalsate di 12 px in entrambe le direzioni, scelte guardando le quattro celle intorno. Indice: 1 alto a sinistra, 2 alto a destra, 4 basso a sinistra, 8 basso a destra.
 - `raft` sta sulla griglia normale. Indice: 1 su, 2 destra, 4 giù, 8 sinistra, se il pezzo continua da quella parte.
-- `cliff` è una montagna per cella, con una sola macchia di neve; si disegna dall'alto in basso sopra `scree`.
+- **Montagne:** poche e grandi, ognuna con una sola macchia di neve. `mountain_3x2`, `mountain_2x2` e `mountain_2x1` coprono un blocco di celle, `cliff` una sola; il pivot è il centro del blocco. `Scene.mountains` in `pix/scene.py` è il riferimento per scegliere i blocchi. Si disegnano dall'alto in basso sopra `scree`.
 - Ordine: `water`, `coast` intorno a tutto ciò che non è acqua, terreni, zattere, segni a terra, oggetti ordinati per y, effetti, interfaccia.
 
 ## Colpi a strati

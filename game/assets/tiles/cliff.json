@@ -10,7 +10,7 @@
   "animations": {
     "variant": {
       "from": 0,
-      "count": 4,
+      "count": 1,
       "fps": 0,
       "loop": false
     }

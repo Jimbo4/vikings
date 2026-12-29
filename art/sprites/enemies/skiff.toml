@@ -3,7 +3,7 @@ extends = "../_people"
 size = [32, 38]
 pivot = [16, 32]
 size_class = "small"
-body = ["hull", "head", "hood", "sail", "mast"]
+body = ["hull", "hull_front", "hull_back", "head", "head_back", "hood", "hood_back", "sail", "sail_front"]
 [lint]
 outline = "the wake has no ink edge"
 
@@ -98,10 +98,100 @@ ffffffffffffffffffffffffff
 ...ffffffff....ffffffff...
 """
 
+[parts.hull_front]
+mirror = "even"
+grid = """
+oo.......
+oooo.....
+ooooooooo
+ooooooooo
+.nnnnnnnn
+.nnnnnnnn
+..nnnnnnn
+...nnnnnn
+.....nnnn
+"""
+[parts.hull_back]
+mirror = "even"
+grid = """
+ooooooooo
+ooooooooo
+ooooooooo
+ooooooooo
+.nnnnnnnn
+.nnnnnnnn
+..nnnnnnn
+...nnnnnn
+.....nnnn
+"""
+[parts.stem]
+grid = """
+oo
+oo
+oo
+oo
+oo
+nn
+nn
+nn
+nn
+"""
+[parts.sail_front]
+mirror = "even"
+grid = """
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+xxrrrrrr66
+"""
+[parts.hood_back]
+grid = """
+.22222222.
+2222222222
+2222222222
+2222222222
+2222222222
+2222222222
+2222222222
+2222222222
+2222222222
+"""
+[parts.wake_front]
+mirror = "even"
+outline = ""
+grid = """
+ff........
+fff.......
+.fff......
+..ffff....
+....ffffff
+......ffff
+"""
 [animations.side]
 fps = 3
 base = [["wake", 3, 31]]
 frames = [
   [["mast", 8, 4], ["body", 18, 18], ["head", 18, 11], ["hood", 17, 9], ["hull", 3, 23], ["sail", 3, 6]],
   [["mast", 8, 3], ["body", 18, 17], ["head", 18, 10], ["hood", 17, 8], ["hull", 3, 22], ["sail", 3, 5]],
+]
+[animations.down]
+fps = 3
+base = [["wake_front", 6, 29]]
+frames = [
+  [["mast", 15, 4], ["sail_front", 6, 3], ["body", 12, 19], ["head", 12, 12], ["hood", 11, 10], ["hull_front", 7, 23], ["stem", 15, 23]],
+  [["mast", 15, 3], ["sail_front", 6, 2], ["body", 12, 18], ["head", 12, 11], ["hood", 11, 9], ["hull_front", 7, 22], ["stem", 15, 22]],
+]
+[animations.up]
+fps = 3
+base = [["wake_front", 6, 29]]
+frames = [
+  [["body", 12, 18], ["hood_back", 11, 10], ["hull_back", 7, 23], ["mast", 15, 4], ["sail_front", 6, 3]],
+  [["body", 12, 17], ["hood_back", 11, 9], ["hull_back", 7, 22], ["mast", 15, 3], ["sail_front", 6, 2]],
 ]

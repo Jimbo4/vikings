@@ -16,6 +16,8 @@ CELL = 24
 # Shot layers from back to front; Berkano fans out three complete shots instead of adding a layer.
 SHOT_ORDER = ["kenaz", "isa", "thurisaz", "body", "hagalaz"]
 FAN = 22  # degrees
+# Sizes in cells of the mountains, largest first.
+BLOCKS = [(3, 2), (2, 2), (2, 1), (1, 1)]
 LAND = {"C": "scree", "R": "skerry", "V": "shore"}
 
 
@@ -109,13 +111,39 @@ class Scene:
                     x, y = self.centre(c, r)
                     self.draw(_sprite(name).frame(animation, mask), x, y)
 
+    def mountains(self) -> list[dict]:
+        """Few large mountains instead of one per cell.
+
+        From the bottom row up and from the middle columns outwards, each free cliff cell takes the largest
+        block that fits, growing upwards and away from the middle. A block may leave the map by one column
+        only, so that its peak stays on the screen. The result does not depend on the screen size.
+        """
+        bottom, middle = self.first + len(self.rows) - 1, (len(self.rows[0]) - 1) / 2
+        side, taken, out = 3, set(), []  # cells drawn beyond each side of the map
+        columns = sorted(range(-side, len(self.rows[0]) + side), key=lambda c: (abs(c - middle), c))
+        for r in range(bottom, self.first - 3, -1):
+            for c in columns:
+                for w, h in BLOCKS:
+                    away = -1 if c < middle else 1
+                    fits = None
+                    for step in (away, -away):
+                        cells = {(c + step * i, r - k) for i in range(w) for k in range(h)}
+                        inside = sum(0 <= cell[0] < len(self.rows[0]) for cell in cells) // h
+                        if inside in (0, w, w - 1) and not cells & taken and all(self.cell(*cell) == "C" for cell in cells):
+                            fits = cells
+                            break
+                    if fits:
+                        taken |= fits
+                        x = sum(cell[0] for cell in fits) / len(fits)
+                        name = "cliff" if (w, h) == (1, 1) else f"mountain_{w}x{h}"
+                        out.append({"sprite": name, "cell": [x, r - (h - 1) / 2], "z": (h - 1) * CELL // 2,
+                                    "frame": (x > middle) + 2 * (r // 2 % 2) - self.step})
+                        break
+        return out
+
     def objects(self) -> None:
         items = list(self.spec.get("object", []))
-        for i, row in enumerate(self.rows):
-            for c, key in enumerate(row):
-                if key == "C":
-                    r = i + self.first
-                    items.append({"sprite": "cliff", "cell": [c, r], "frame": (c * 5 + r * 3) % 4 - self.step})
+        items += self.mountains()
         depth = lambda o: (self.centre(*o["cell"])[1] if "cell" in o else o["at"][1]) + o.get("z", 0)
         for o in sorted(items, key=depth):
             self.put(o)

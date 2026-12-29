@@ -1,29 +1,29 @@
 {
   "frame": [
-    30,
-    34
+    32,
+    38
   ],
   "pivot": [
-    15,
-    28
+    16,
+    32
   ],
   "animations": {
     "side": {
       "from": 0,
       "count": 2,
-      "fps": 4,
+      "fps": 3,
       "loop": true
     },
     "down": {
       "from": 2,
       "count": 2,
-      "fps": 4,
+      "fps": 3,
       "loop": true
     },
     "up": {
       "from": 4,
       "count": 2,
-      "fps": 4,
+      "fps": 3,
       "loop": true
     }
   }

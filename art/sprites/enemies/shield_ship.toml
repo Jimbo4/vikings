@@ -1,7 +1,7 @@
 size = [42, 48]
 pivot = [21, 38]
 size_class = "large"
-body = ["hull", "sail", "prow", "yard"]
+body = ["hull", "hull_side", "sail", "sail_side", "prow", "yard", "yard_side"]
 [lint]
 outline = "the wake has no ink edge"
 
@@ -101,10 +101,130 @@ fff................
 ............fffffff
 """
 
+[parts.hull_side]
+grid = """
+oo................................oo
+oooo............................oooo
+oooooooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooooooo
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+...nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+.....nnnnnnnnnnnnnnnnnnnnnnnnnn.....
+........nnnnnnnnnnnnnnnnnnnn........
+"""
+[parts.neck]
+grid = """
+..pppp.
+.pppppp
+ppFFppp
+ppFFppp
+ppppppp
+..ppppp
+...pppp
+....ppp
+....ooo
+....ooo
+....ooo
+....ooo
+....ooo
+"""
+[parts.tail]
+grid = """
+pp...
+pppp.
+.ppp.
+..ooo
+..ooo
+..ooo
+..ooo
+"""
+[parts.mast]
+grid = """
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+"""
+[parts.sail_side]
+grid = """
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+xxxrrrrrrrrrrrrrrrrrrrrr
+"""
+[parts.yard_side]
+grid = """
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+"""
+[parts.skull_side]
+outline = ""
+grid = """
+..66666666..
+.6666666666.
+666KKK66KKK6
+666KKK66KKK6
+666666666666
+.6666666666.
+..66666666..
+..66666666..
+"""
+[parts.wake_side]
+outline = ""
+grid = """
+ff....................................ff
+ffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffff
+....ffffffffff......ffffffffffff........
+"""
+[animations.side]
+fps = 3
+base = [["wake_side", 1, 36]]
+frames = [
+  [["mast", 20, 9], ["tail", 3, 23], ["neck", 33, 16], ["hull_side", 3, 28], ["shield", 7, 25], ["shield", 17, 25], ["shield", 27, 25], ["sail_side", 9, 9], ["yard_side", 8, 7], ["skull_side", 16, 12]],
+  [["mast", 20, 8], ["tail", 3, 22], ["neck", 33, 15], ["hull_side", 3, 27], ["shield", 7, 24], ["shield", 17, 24], ["shield", 27, 24], ["sail_side", 9, 8], ["yard_side", 8, 6], ["skull_side", 16, 11]],
+]
 [animations.down]
 fps = 3
 base = [["wake", 2, 35]]
 frames = [
   [["hull", 4, 29], ["sail", 6, 11], ["yard", 4, 9], ["skull", 14, 15], ["shield", 5, 27], ["shield", 29, 27], ["prow", 17, 26]],
   [["hull", 4, 28], ["sail", 6, 10], ["yard", 4, 8], ["skull", 14, 14], ["shield", 5, 26], ["shield", 29, 26], ["prow", 17, 25]],
+]
+[animations.up]
+fps = 3
+base = [["wake", 2, 35]]
+frames = [
+  [["prow", 17, 17], ["hull", 4, 29], ["shield", 5, 27], ["shield", 17, 28], ["shield", 29, 27], ["sail", 6, 11], ["yard", 4, 9]],
+  [["prow", 17, 16], ["hull", 4, 28], ["shield", 5, 26], ["shield", 17, 27], ["shield", 29, 26], ["sail", 6, 10], ["yard", 4, 8]],
 ]

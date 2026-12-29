@@ -1,14 +1,14 @@
 # One lit stone for every rune the grade transmits.
-size = [26, 40]
-pivot = [13, 34]
+size = [34, 40]
+pivot = [17, 34]
 size_class = "small"
 
 [parts.shadow]
 outline = ""
 grid = """
-~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~.
 """
 [parts.stone]
 grid = """
@@ -56,7 +56,51 @@ ff....
 like = "rune"
 swap = { f = "e" }
 
+[parts.small]
+grid = """
+.33322.
+3333322
+3333322
+3333322
+3333322
+3333322
+3333322
+3333322
+3333322
+"""
+[parts.mark]
+outline = ""
+grid = """
+ff
+ff
+ff
+ff
+ff
+"""
+[parts.mark_dim]
+like = "mark"
+swap = { f = "e" }
 [animations.idle_1]
 fps = 2
-base = [["shadow", 3, 33], ["stone", 4, 7]]
-frames = [[["rune", 9, 17]], [["rune_dim", 9, 17]]]
+base = [["shadow", 4, 33], ["stone", 8, 7]]
+over = []
+frames = [
+  [["rune", 13, 17]],
+  [["rune_dim", 13, 17]],
+]
+[animations.idle_2]
+fps = 2
+base = [["shadow", 4, 33], ["stone", 8, 7]]
+over = []
+frames = [
+  [["rune", 13, 17], ["small", 4, 24], ["mark", 6, 27]],
+  [["rune_dim", 13, 17], ["small", 4, 24], ["mark_dim", 6, 27]],
+]
+[animations.idle_3]
+fps = 2
+base = [["shadow", 4, 33], ["stone", 8, 7]]
+over = []
+frames = [
+  [["rune", 13, 17], ["small", 4, 24], ["mark", 6, 27], ["small", 22, 24], ["mark", 24, 27]],
+  [["rune_dim", 13, 17], ["small", 4, 24], ["mark_dim", 6, 27], ["small", 22, 24], ["mark_dim", 24, 27]],
+]

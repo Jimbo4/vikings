@@ -1,7 +1,7 @@
 size = [34, 46]
 pivot = [17, 40]
 size_class = "flyer"
-body = ["wings_up", "wings_down", "torso"]
+body = ["wings_up", "wings_mid", "wings_down", "torso", "torso_back", "torso_side", "beak_side"]
 base = [["shadow", 9, 38]]
 
 [parts.shadow]
@@ -62,9 +62,100 @@ UU..UUU..UUU.
 UU..UUU..UU..
 """
 
+[parts.torso_back]
+mirror = "even"
+grid = """
+.VVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+UUUUU
+UUUUU
+.UUUU
+..UUU
+"""
+[parts.wings_mid]
+mirror = "even"
+grid = """
+VVVVVVVVVVVVV
+VVVVVVVVVVVVV
+VVVVVVVVVVVVV
+VVVVVVVVVVVVV
+UUUUUUUUUUUUU
+UUUUUUUUUUUUU
+UUU.UUUUUUUUU
+UUU..UUUUUUUU
+"""
+[parts.torso_side]
+grid = """
+............VVVVVV..
+...........VVVVVVVV.
+...........VVVFFVVVV
+...........VVVFFVVVV
+UUU.......VVVVVVVVV.
+UUUUUU.VVVVVVVVVVV..
+UUUUUVVVVVVVVVVVV...
+.UUUVVVVVVVVVVVVV...
+..UUUUVVVVVVVVVV....
+...UUUUUUUUUUUU.....
+.....UUUUUUUU.......
+"""
+[parts.beak_side]
+grid = """
+jj..
+jjjj
+jjj.
+jj..
+"""
+[parts.wing_side_up]
+grid = """
+UU......
+UUUU....
+UUUUU...
+VVUUUU..
+VVVUUUU.
+.VVVUUUU
+.VVVUUUU
+..VVVUUU
+..VVVVUU
+...VVVUU
+"""
+[parts.wing_side_down]
+grid = """
+VVVVVVVV
+VVVVVVVV
+VVVVVVV.
+VVVVVVV.
+UUVVVV..
+UUUVVV..
+UUUUU...
+.UUUU...
+"""
 [animations.down]
-fps = 6
+fps = 8
 frames = [
   [["wings_up", 4, 5], ["torso", 12, 8], ["beak", 15, 13]],
+  [["wings_mid", 4, 10], ["torso", 12, 7], ["beak", 15, 12]],
   [["wings_down", 4, 10], ["torso", 12, 6], ["beak", 15, 11]],
+  [["wings_mid", 4, 10], ["torso", 12, 7], ["beak", 15, 12]],
+]
+[animations.up]
+fps = 8
+frames = [
+  [["wings_up", 4, 5], ["torso_back", 12, 8]],
+  [["wings_mid", 4, 10], ["torso_back", 12, 7]],
+  [["wings_down", 4, 10], ["torso_back", 12, 6]],
+  [["wings_mid", 4, 10], ["torso_back", 12, 7]],
+]
+[animations.side]
+fps = 8
+frames = [
+  [["beak_side", 26, 14], ["torso_side", 6, 11], ["wing_side_up", 11, 5]],
+  [["beak_side", 26, 13], ["torso_side", 6, 10], ["wing_side_down", 12, 16]],
+  [["beak_side", 26, 12], ["torso_side", 6, 9], ["wing_side_down", 12, 16]],
+  [["beak_side", 26, 13], ["torso_side", 6, 10], ["wing_side_down", 12, 16]],
 ]

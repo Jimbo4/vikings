@@ -4,8 +4,8 @@
 
 **In corso:** A3 nel nuovo stile (D-018, approvato). Un gruppo completo alla volta: `uv run pix build <categoria>`, import di Godot, commit, avviso a DEV.
 - [x] a) caselle
-- [ ] b) torri: gradi 1-3, attesa e attacco
-- [ ] c) nemici: `side`, `down`, `up`
+- [x] b) torri: gradi 1-3, attesa e attacco
+- [x] c) nemici: `side`, `down`, `up`
 - [ ] d) vichinghi: volti di Eskil e Gunnar nel salto, verde spento per Helga
 - [ ] e) colpi ed effetti: fuoco sull'acqua come chiazza unita
 - [ ] f) rune e bindrune (QA ricontrolla se cambiano forma)

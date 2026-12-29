@@ -1,16 +1,16 @@
-# Animations end with the grade: idle_1, attack_1 ...
+# Grades: 1 wood, 2 stone base and flag, 3 all stone with gold. The archer is a full-size person.
 extends = "../_people"
-size = [32, 42]
+size = [34, 42]
 pivot = [15, 36]
 size_class = "small"
-body = ["tower", "deck", "body", "head", "helmet"]
+body = ["tower", "tower_2", "tower_3", "deck", "deck_3", "body", "head", "helmet", "helmet_3"]
 
 [parts.shadow]
 outline = ""
 grid = """
-.~~~~~~~~~~~~~~~~~~~.
-~~~~~~~~~~~~~~~~~~~~~
-.~~~~~~~~~~~~~~~~~~~.
+.~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~.
 """
 [parts.tower]
 grid = """
@@ -29,10 +29,53 @@ pppppppppppooooo
 pppppppppppooooo
 pppppppppppooooo
 """
+[parts.tower_2]
+grid = """
+pppppppppppooooo
+pppppppppppooooo
+pppppppppppooooo
+pppppppppppooooo
+pppppppppppooooo
+pppppppppppooooo
+pppppppppppooooo
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+"""
+[parts.tower_3]
+grid = """
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+3333333333322222
+"""
 [parts.deck]
 grid = """
 pppppppppppppppppppp
 pppppppppppppppppppp
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+"""
+[parts.deck_3]
+grid = """
+jjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjj
 oooooooooooooooooooo
 oooooooooooooooooooo
 oooooooooooooooooooo
@@ -49,6 +92,29 @@ rrrrrrrr
 .rrrrrr.
 ..rrrr..
 """
+[parts.helmet_3]
+like = "helmet"
+swap = { 3 = "j", 2 = "i" }
+[parts.flag]
+grid = """
+MMMMoo
+MMMMoo
+MMMMoo
+MMMMoo
+.MMMoo
+....oo
+....oo
+....oo
+....oo
+....oo
+....oo
+....oo
+....oo
+....oo
+"""
+[parts.flag_3]
+like = "flag"
+swap = { M = "j" }
 [parts.bow]
 grid = """
 oo....
@@ -62,9 +128,62 @@ ooo...
 ooo...
 oo....
 """
-
+[parts.arrow]
+grid = """
+66ooooooo33
+66ooooooo33
+"""
 [animations.idle_1]
 fps = 2
-base = [["shadow", 6, 34], ["tower", 7, 22], ["body", 11, 14], ["head", 11, 7], ["horns", 9, 1], ["helmet", 10, 3]]
+base = [["shadow", 5, 34], ["tower", 7, 22], ["body", 11, 14], ["head", 11, 7], ["horns", 9, 1], ["helmet", 10, 3]]
 over = [["deck", 5, 17], ["shield", 11, 19]]
-frames = [[["bow", 22, 6]], [["bow", 22, 7]]]
+frames = [
+  [["bow", 22, 6]],
+  [["bow", 22, 7]],
+]
+[animations.attack_1]
+fps = 10
+loop = false
+base = [["shadow", 5, 34], ["tower", 7, 22], ["body", 11, 14], ["head", 11, 7], ["horns", 9, 1], ["helmet", 10, 3]]
+over = [["deck", 5, 17], ["shield", 11, 19]]
+frames = [
+  [["bow", 24, 6]],
+  [["bow", 21, 6], ["arrow", 20, 10]],
+  [["bow", 22, 6], ["arrow", 21, 10]],
+]
+[animations.idle_2]
+fps = 2
+base = [["shadow", 5, 34], ["tower_2", 7, 22], ["body", 11, 14], ["flag", 2, 4], ["head", 11, 7], ["horns", 9, 1], ["helmet", 10, 3]]
+over = [["deck", 5, 17], ["shield", 11, 19]]
+frames = [
+  [["bow", 22, 6]],
+  [["bow", 22, 7]],
+]
+[animations.attack_2]
+fps = 10
+loop = false
+base = [["shadow", 5, 34], ["tower_2", 7, 22], ["body", 11, 14], ["flag", 2, 4], ["head", 11, 7], ["horns", 9, 1], ["helmet", 10, 3]]
+over = [["deck", 5, 17], ["shield", 11, 19]]
+frames = [
+  [["bow", 24, 6]],
+  [["bow", 21, 6], ["arrow", 20, 10]],
+  [["bow", 22, 6], ["arrow", 21, 10]],
+]
+[animations.idle_3]
+fps = 2
+base = [["shadow", 5, 34], ["tower_3", 7, 22], ["body", 11, 14], ["flag_3", 2, 4], ["head", 11, 7], ["horns", 9, 1], ["helmet_3", 10, 3]]
+over = [["deck_3", 5, 17], ["shield", 11, 19]]
+frames = [
+  [["bow", 22, 6]],
+  [["bow", 22, 7]],
+]
+[animations.attack_3]
+fps = 10
+loop = false
+base = [["shadow", 5, 34], ["tower_3", 7, 22], ["body", 11, 14], ["flag_3", 2, 4], ["head", 11, 7], ["horns", 9, 1], ["helmet_3", 10, 3]]
+over = [["deck_3", 5, 17], ["shield", 11, 19]]
+frames = [
+  [["bow", 24, 6]],
+  [["bow", 21, 6], ["arrow", 20, 10]],
+  [["bow", 22, 6], ["arrow", 21, 10]],
+]
