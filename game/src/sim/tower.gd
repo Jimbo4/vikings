@@ -8,8 +8,8 @@ var cell: Vector2i
 var pos: Vector2
 ## 1 to 3.
 var grade: int = 1
-## Inscribed runes. With the "type" rule all the towers of a type share this list.
-var runes: Array
+## Inscribed runes, one for each grade at most.
+var runes: Array[String] = []
 ## Gold paid so far, used for the sell refund.
 var invested: int
 ## Ticks before the next shot.

@@ -107,7 +107,7 @@ func test_pieces_have_their_own_statuses() -> void:
 func test_waves_count_the_pieces() -> void:
 	var content: Content = content_with({"levels.test.waves": [
 		{"bonus": 7, "groups": [{"enemy": "sea_serpent", "count": 1, "interval": 1.0}]},
-	], "levels.test.rune_offers_after_waves": []})
+	]})
 	var match_: Simulation = Simulation.new(content, TEST_LEVEL, 1)
 	match_.apply({"type": "start_wave"})
 	match_.step(30)

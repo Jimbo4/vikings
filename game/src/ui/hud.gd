@@ -21,7 +21,8 @@ var _tab: Panel
 var _switches: Dictionary[String, Icon] = {}
 ## Back to the title, shown while the game is paused.
 var _leave: Button
-var _forecast_wave: int = -2
+## Wave, rune and possible change of the forecast on screen.
+var _forecast: Array = []
 
 
 func setup(battle: Battle) -> void:
@@ -68,8 +69,9 @@ func refresh() -> void:
 		_switches[key].symbol = key + ("_on" if _battle.save.settings.is_on(key) else "_off")
 		_switches[key].get_parent().visible = _battle.paused
 	var wave: int = s.waves_started if s.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] else -1
-	if wave != _forecast_wave:
-		_forecast_wave = wave
+	var forecast: Array = [wave, _battle.simulation.next_rune(), _battle.simulation.check({"type": "reroll"}) == ""]
+	if forecast != _forecast:
+		_forecast = forecast
 		_show_forecast(_battle.simulation.next_wave() if wave >= 0 else [])
 
 
@@ -100,6 +102,12 @@ func _show_forecast(groups: Array) -> void:
 		if enemy != guardian:
 			UiKit.title(_tab, Vector2(x, 7.0), str(counts[enemy]))
 			x += UiKit.text_width(str(counts[enemy]), UiKit.SAGA) + 5.0
+	if not groups.is_empty() and _forecast[1] != "":
+		Icon.create(_tab, Vector2(x + 9.0, 10.0), "runes/" + _forecast[1])
+		x += 20.0
+		if _forecast[2]:
+			Icon.create(UiKit.button(_tab, Rect2(x, 0.0, UiKit.TOUCH, UiKit.TOUCH), _battle.reroll), Vector2(12, 10), "retry")
+			x += 24.0
 	UiKit.place(_tab, Rect2(floorf((BattleLayout.WIDTH - x) / 2.0), HEIGHT, x, PORTRAIT.y + 3.0))
 
 

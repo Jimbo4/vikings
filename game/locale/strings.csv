@@ -95,13 +95,13 @@ error.enemies_on_field,Rafts can be placed only when there are no enemies.,Le za
 error.raft_on_floe,The ice comes back here. No rafts.,Qui torna il ghiaccio: niente zattere.
 error.raft_blocks_path,Boats would have no way through. They must be able to reach the shore.,Le barche non avrebbero più un passaggio: devono poter raggiungere la riva.
 error.rune_not_owned,You do not have this rune.,Non hai questa runa.
-error.no_free_slot,No free slot: choose a rune to replace.,Nessun incavo libero: scegli una runa da sostituire.
+error.no_free_slot,No free slot: a higher grade opens one.,Nessun incavo libero: un grado in più ne apre uno.
 error.rune_at_max,"Two copies of this rune are already here, a third has no effect.","Ci sono già due copie di questa runa, una terza non ha effetto."
 error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
 error.nothing_to_undo,There is nothing to undo.,Non c'è niente da annullare.
 error.tower_limit,You already have all the towers of this type. Sell one to move it.,Hai già tutte le torri di questo tipo. Vendine una per spostarla.
-error.no_reroll,The offer cannot be changed any more.,Non puoi più cambiare l'offerta.
+error.no_reroll,The rune cannot be changed any more.,Non puoi più cambiare la runa.
 error.no_raft,There is no raft here.,Qui non c'è nessuna zattera.
 error.raft_fixed,Rafts cannot be removed without Njörðr's Beard.,Senza la Barba di Njörðr le zattere non si tolgono.
 error.raft_in_use,There is a tower on this raft. Sell it first.,Su questa zattera c'è una torre. Prima vendila.
@@ -127,13 +127,9 @@ ui.choose_rune,Choose a rune,Scegli una runa
 ui.new_bindrune,New bindrune!,Nuova bindrune!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
 ui.play,Play,Gioca
-ui.inscribe,Choose a tower,Scegli una torre
-ui.touch_rune,Touch a rune to see what it does.,Tocca una runa per vedere cosa fa.
 ui.replace,Which one goes?,Quale togli?
 ui.replace_note,The rune you replace is lost.,La runa sostituita va persa.
-ui.second_copy,stronger,più forte
 ui.received_runes,From the menhir: {runes},Dal Menhir: {runes}
-ui.touch_tower,Touch a tower:\nit works for every tower of that type.,Tocca una torre:\nvale per tutte le torri di quel tipo.
 ui.victory,Victory!,Vittoria!
 ui.defeat,Fjord fallen,Fiordo caduto
 ui.again,Try again,Riprova

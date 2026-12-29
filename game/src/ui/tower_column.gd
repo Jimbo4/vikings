@@ -72,13 +72,9 @@ func show_wave(row: Control, y: float, wave: int) -> void:
 	UiKit.title(row, Vector2(middle() + 4.0, y + 3.0), str(wave))
 
 
-## Price and small runes, centred together under the figure. `owned`, below them,
+## Price under the figure. `owned`, below it,
 ## counts the towers against their limit.
-func show_price(row: Control, y: float, cost: int, runes: Array, owned: String) -> void:
+func show_price(row: Control, y: float, cost: int, owned: String) -> void:
 	UiKit.clear(row)
-	var width: float = UiKit.text_width(str(cost), UiKit.SAGA)
-	var x: float = maxf(0.0, floorf((size.x - width - runes.size() * 10.0) / 2.0))
-	UiKit.title(row, Vector2(x, y), str(cost))
-	for i: int in runes.size():
-		Icon.create(row, Vector2(x + width + 5.0 + i * 10.0, y + 3.0), "runes_small/" + runes[i])
+	UiKit.title(row, Vector2(middle(), y), str(cost), UiKit.CENTER)
 	UiKit.title(row, Vector2(middle(), y + OWNED_Y), owned, UiKit.CENTER).modulate = Palette.STONE_LIGHT

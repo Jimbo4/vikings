@@ -1,15 +1,18 @@
 class_name Placement
 extends RefCounted
-## A tower or a raft being dragged. The piece itself is wherever the finger holds it;
+## A tower, a raft or a rune being dragged. The piece itself is wherever the finger holds it;
 ## `cell` is only where it would fall: the closest valid cell, or the one below it when
 ## none is near. It becomes a command only when it is dropped.
 
 const SNAP_DISTANCE := 1.0
+## Towers are taller than their cell.
+const RUNE_SNAP := 1.3
 
 var simulation: Simulation
-## One of the two is set.
+## One of the three is set.
 var tower_type: String = ""
 var raft: int = -1
+var rune: String = ""
 var rotation: int = 0
 ## Cells of the raft from its origin.
 var shape: Array[Vector2i] = []
@@ -40,6 +43,13 @@ static func for_raft(new_simulation: Simulation, index: int, turns: int = 0) -> 
 	return placement
 
 
+static func for_rune(new_simulation: Simulation, id: String) -> Placement:
+	var placement := Placement.new()
+	placement.simulation = new_simulation
+	placement.rune = id
+	return placement
+
+
 ## Centre of the raft from its origin, in cells.
 func middle() -> Vector2:
 	var sum := Vector2.ZERO
@@ -60,8 +70,14 @@ func is_raft() -> bool:
 	return raft >= 0
 
 
+func is_rune() -> bool:
+	return rune != ""
+
+
 ## Why it cannot even be picked up; empty when it can.
 func refusal() -> String:
+	if is_rune():
+		return "" if simulation.state.runes.has(rune) else "rune_not_owned"
 	if is_raft() and simulation.state.has_enemies():
 		return "enemies_on_field"
 	if not is_raft() and not simulation.state.unlocked.has(tower_type):
@@ -84,6 +100,8 @@ func can_confirm() -> bool:
 
 
 func command() -> Dictionary:
+	if is_rune():
+		return {"type": "inscribe", "rune": rune, "cell": cell}
 	if is_raft():
 		return {"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation}
 	return {"type": "build", "tower": tower_type, "cell": cell}
@@ -93,6 +111,8 @@ func command() -> Dictionary:
 func aim(pos: Vector2) -> void:
 	if is_raft():
 		_aim_raft(pos)
+	elif is_rune():
+		_aim_rune(pos)
 	else:
 		_aim_tower(pos)
 
@@ -119,6 +139,18 @@ func free_cells() -> Array[Vector2i]:
 			if simulation.state.grid.is_buildable(candidate) and not simulation.state.tower_at.has(candidate):
 				result.append(candidate)
 	return result
+
+
+## The closest tower; nothing happens anywhere else.
+func _aim_rune(pos: Vector2) -> void:
+	clear()
+	var best_distance: float = RUNE_SNAP
+	for tower: Tower in simulation.state.towers:
+		var distance: float = tower.pos.distance_to(pos)
+		if distance < best_distance:
+			cell = tower.cell
+			best_distance = distance
+	refresh()
 
 
 func _aim_tower(pos: Vector2) -> void:

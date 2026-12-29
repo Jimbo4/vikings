@@ -1,6 +1,6 @@
 class_name DraggedPiece
 extends Control
-## The tower or raft in the hand of the player, in front of everything: it follows
+## The tower, raft or rune in the hand of the player, in front of everything: it follows
 ## the finger all the time, wherever it goes (D-032). When it is let go it falls into
 ## its cell or flies back to its card.
 
@@ -41,13 +41,13 @@ func go_home(to: Vector2) -> void:
 
 
 ## The card stays empty while its piece is away.
-func is_from_card(tower_type: String, raft: int) -> bool:
-	return piece != null and (not _is_flying or _goes_home) and piece.tower_type == tower_type and piece.raft == raft
+func is_from_card(tower_type: String, raft: int, rune: String = "") -> bool:
+	return piece != null and (not _is_flying or _goes_home) and piece.tower_type == tower_type and piece.raft == raft and piece.rune == rune
 
 
 ## Cell of the tower that has not touched the ground yet.
 func falling_cell() -> Vector2i:
-	return piece.cell if piece != null and _is_flying and not _goes_home and not piece.is_raft() else SimGrid.NO_CELL
+	return piece.cell if piece != null and _is_flying and not _goes_home and piece.tower_type != "" else SimGrid.NO_CELL
 
 
 func stop() -> void:
@@ -80,6 +80,9 @@ func _fly(to: Vector2, home: bool) -> void:
 
 func _draw() -> void:
 	if piece == null:
+		return
+	if piece.is_rune():
+		SpriteSheet.find("runes_large/" + piece.rune).draw(self, 0, point)
 		return
 	if not piece.is_raft():
 		ActorsView.draw_tower(self, piece.tower_type, 1, point.round(), _now)

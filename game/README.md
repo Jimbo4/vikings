@@ -93,8 +93,9 @@ Le caselle sono `Vector2i` oppure `[x, y]`, con `[0, 0]` in alto a sinistra.
 | `{"type": "build"}` | `tower`, `cell` |
 | `{"type": "upgrade"}`, `{"type": "sell"}` | `cell` |
 | `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro). Costa una moneta per quadretto (`raft_cell_cost`): la forma comprata lascia il posto a un'altra |
-| `{"type": "choose_rune"}` | `choice` (0 o 1, dalla prima offerta in attesa) |
-| `{"type": "inscribe"}` | `rune` e `tower`; con `rune_target: "tower"` si usa `cell` al posto di `tower`. `slot` è facoltativo e sostituisce la runa già presente, che va persa |
+| `{"type": "choose_rune"}` | `choice` (0 o 1, dalla prima offerta in attesa): solo con il nodo Occhio di Odino |
+| `{"type": "reroll"}` | nessuno. Cambia la runa della prossima ondata, con il nodo Ripensamento |
+| `{"type": "inscribe"}` | `rune` e `cell` della torre: un incavo per grado. `slot` è facoltativo e sostituisce la runa già presente, che va persa |
 | `{"type": "start_wave"}` | nessuno |
 | `{"type": "undo"}` | nessuno. Annulla l'ultima posa di torre o zattera, a costo zero. Non più possibile quando parte un'ondata, quando la torre ha già sparato o dopo un'altra posa |
 
@@ -102,7 +103,7 @@ I codici di errore sono in `SimCommands.ERRORS`, con il testo per il giocatore i
 
 ### Stato
 
-`simulation.state` si legge e non si modifica. Campi principali: `hand` (torri di questa partita), `loadout`, `boons`, `rerolls`, `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id), `rafts_bought`, `unlocked` (torri acquistabili), `runes` (in mano), `inscriptions` (per tipo di torre), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
+`simulation.state` si legge e non si modifica. Campi principali: `hand` (torri di questa partita), `loadout`, `boons`, `rerolls`, `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id), `rafts_bought`, `unlocked` (torri acquistabili), `runes` (nella sacca), `planned_runes` (una per ondata), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
 
 Le posizioni sono in caselle: il centro di `[4, 0]` è `(4.5, 0.5)`.
 
@@ -128,7 +129,8 @@ Ogni evento ha `type` e `tick`.
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
 | `heal` | `enemy` (chi cura), `healed`, `places` |
 | `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
-| `rune_rerolled` | `runes` |
+| `rune_rerolled` | `rune` |
+| `rune_found` | `rune`, `pos`: entra nella sacca |
 | `pushed` | `enemy`, `pos`, `way` (verso), `by_water` (true con Laguz) |
 | `raft_removed` | `cells`, `gold` |
 | `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |

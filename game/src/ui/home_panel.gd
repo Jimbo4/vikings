@@ -1,12 +1,13 @@
 class_name HomePanel
 extends Control
-## Bottom panel: rafts, undo, next wave and towers. Rafts and towers are dragged
-## from here to the field.
+## Bottom panel: rafts, bag of the runes, next wave and towers. Rafts, runes and
+## towers are dragged from here to the field.
 
 const FEET := 69.0
 const PRICE_Y := 75.0
-const RAFT_WIDTH := 46.0
-const WAVE := Rect2(172, 0, 95, UiKit.TOUCH)
+## Width of a raft card, narrower with a fourth raft.
+const RAFT_WIDTHS: Dictionary = {3: 36.0, 4: 32.0}
+const WAVE := Rect2(211, 0, 56, UiKit.TOUCH)
 
 var _battle: Battle
 var _rafts: Array[Button] = []
@@ -22,9 +23,7 @@ var _prices: Array[Control] = []
 var _parties: Dictionary[String, float] = {}
 ## What each price row shows, to rebuild it only when it changes.
 var _shown: Array = []
-## Opens the runes still to choose or to inscribe.
-var _hand: Button
-var _hand_icon: Icon
+var _bag := RuneBag.new()
 
 
 func setup(battle: Battle) -> void:
@@ -44,31 +43,36 @@ func setup(battle: Battle) -> void:
 		_towers.append(column)
 		_prices.append(row)
 		_shown.append(null)
+	var raft_width: float = RAFT_WIDTHS.get(s.rafts.size(), 32.0)
 	for i: int in s.rafts.size():
-		var raft: Button = UiKit.button(self, Rect2(i * RAFT_WIDTH, 0, RAFT_WIDTH, UiKit.TOUCH), Callable())
+		var raft: Button = UiKit.button(self, Rect2(i * raft_width, 0, raft_width, UiKit.TOUCH), Callable())
 		raft.button_down.connect(battle.hold_raft.bind(i))
-		Icon.create(raft, Vector2(15, 16), "")
-		UiKit.title(raft, Vector2(31, 13))
+		Icon.create(raft, Vector2(14, 16), "")
+		UiKit.title(raft, Vector2(raft_width - 9.0, 13))
 		_rafts.append(raft)
-	_undo = UiKit.button(self, Rect2(138, 0, UiKit.TOUCH, UiKit.TOUCH), battle.undo)
+	var bag_left: float = s.rafts.size() * raft_width + 2.0
+	_bag.position.x = bag_left
+	add_child(_bag)
+	_bag.setup(battle, WAVE.position.x - 2.0 - bag_left)
+	# In the corner of the cliffs: see `refresh`.
+	_undo = UiKit.button(self, Rect2(1, 0, UiKit.TOUCH, UiKit.TOUCH), battle.undo, "PlaneButton")
 	Icon.create(_undo, Vector2(15, 16), "undo")
 	_wave = UiKit.button(self, WAVE, battle.call_wave, "GoldButton")
 	UiKit.lower_top(_wave, 2.0)
-	_wave_icon = Icon.create(_wave, Vector2(25, 16), "play")
+	_wave_icon = Icon.create(_wave, Vector2(13, 16), "play")
 	_bonus = Control.new()
 	_bonus.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wave.add_child(_bonus)
-	_bonus_text = UiKit.title(_bonus, Vector2(38, 13))
-	_bonus_coin = UiKit.coin_on_gold(_bonus, Vector2(66, 17))
-	_hand = UiKit.button(self, Rect2(WAVE.position, Vector2.ONE * UiKit.TOUCH), battle.open_runes, "SoftButton")
-	UiKit.lower_top(_hand, 2.0)
-	_hand_icon = Icon.create(_hand, Vector2(15, 16), "")
+	_bonus_text = UiKit.title(_bonus, Vector2(23, 13))
+	_bonus_coin = UiKit.coin_on_gold(_bonus, Vector2(45, 17))
 
 
 func refresh() -> void:
 	var simulation: Simulation = _battle.simulation
 	var s: SimState = simulation.state
 	_undo.visible = simulation.check({"type": "undo"}) == ""
+	_undo.position.y = -_battle.layout.shore.size.y - UiKit.TOUCH - 1.0
+	_bag.refresh()
 	for i: int in _rafts.size():
 		var cost: int = simulation.raft_cost(i)
 		_rafts[i].get_child(0).symbol = "raft_" + s.rafts[i]
@@ -84,17 +88,19 @@ func refresh() -> void:
 		var count: int = simulation.tower_count(type)
 		var limit: int = simulation.tower_limit(type)
 		var owned: String = "%d/%d" % [count, limit] if count > 0 else ""
-		var shown: Array = [cost, s.inscriptions[type].duplicate(), owned]
+		var shown: Array = [cost, owned]
 		if _shown[i] != shown:
 			_shown[i] = shown
-			_towers[i].show_price(_prices[i], PRICE_Y, cost, s.inscriptions[type], owned)
+			_towers[i].show_price(_prices[i], PRICE_Y, cost, owned)
 		UiKit.dim(_towers[i], count >= limit or s.gold < cost)
 		_towers[i].show_figure(not _battle.dragged.is_from_card(type, -1))
-	_refresh_wave(s)
+	_refresh_wave()
 
 
 ## Where the card of a piece is, for the piece that goes back to it.
 func place_of(piece: Placement) -> Vector2:
+	if piece.is_rune():
+		return _bag.place_of(piece.rune)
 	if piece.is_raft():
 		return _rafts[piece.raft].get_child(0).global_position
 	for column: TowerColumn in _towers:
@@ -130,18 +136,11 @@ func _is_locked(index: int) -> bool:
 	return false
 
 
-## The gold button gives way to the runes that wait.
-func _refresh_wave(s: SimState) -> void:
-	var waiting: Array = s.offers[0] if not s.offers.is_empty() else s.runes
-	_hand.visible = not waiting.is_empty()
-	if _hand.visible:
-		_hand_icon.symbol = "runes/" + waiting[0]
-	var left: float = WAVE.position.x + (UiKit.TOUCH + 2.0 if _hand.visible else 0.0)
-	UiKit.place(_wave, Rect2(left, WAVE.position.y, WAVE.end.x - left, WAVE.size.y))
+func _refresh_wave() -> void:
 	_wave.disabled = _battle.simulation.check({"type": "start_wave"}) != ""
 	var bonus: int = _battle.simulation.early_bonus()
-	_bonus.visible = bonus > 0 and not _hand.visible
+	_bonus.visible = bonus > 0
 	_bonus_text.text = "+%d" % bonus
-	_wave_icon.position.x = 25.0 if _bonus.visible else floorf(_wave.size.x / 2.0)
+	_wave_icon.position.x = 13.0 if _bonus.visible else floorf(WAVE.size.x / 2.0)
 	UiKit.dim(_wave_icon, _wave.disabled)
 	UiKit.on_gold([_wave_icon, _bonus_text, _bonus_coin], not _wave.disabled)

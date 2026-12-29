@@ -269,53 +269,76 @@ func test_countdown_waits_for_the_raft() -> void:
 	_close()
 
 
-func test_rune_choice_replacement_and_discovery() -> void:
+## D-038: from the bag onto one tower, and nowhere else.
+func test_rune_dragged_onto_a_tower() -> void:
 	_open()
 	var s: SimState = _battle.simulation.state
-	s.offers.append(["kenaz", "isa"])
-	_battle.open_runes()
-	_play(0.5)
-	var tick: int = s.tick
-	_play(0.5)
-	equal(s.tick, tick, "the battle waits for the choice")
-	check(not _player.tap_button("towers/catapult"), "towers wait until a rune is chosen")
+	s.gold = 100
+	_battle.play({"type": "build", "tower": "lookout", "cell": ROCK})
+	s.runes.assign(["kenaz", "isa"])
+	_play(0.2)
+	_tap_button("runes/isa")
+	check(_player.has_text("%s: %s" % [tr("rune.isa.name"), tr("rune.isa.desc")]), "a touch describes it")
+	_player.drag(_card("runes/kenaz"), _cell(Vector2i(4, 5)))
+	equal(s.runes.size(), 2, "on the water it goes back to the bag")
+	_play(0.3)
+	_player.drag(_card("runes/kenaz"), _cell(ROCK))
+	equal(s.tower_at[ROCK].runes, ["kenaz"] as Array[String], "inscribed")
+	equal(s.runes, ["isa"] as Array[String], "left in the bag")
+	_close()
+
+
+func test_full_tower_asks_which_rune_goes() -> void:
+	_open()
+	var s: SimState = _battle.simulation.state
+	s.gold = 100
+	_battle.play({"type": "build", "tower": "lookout", "cell": ROCK})
+	_battle.play({"type": "upgrade", "cell": ROCK})
+	s.tower_at[ROCK].runes.assign(["kenaz", "isa"])
+	s.runes.assign(["berkano", "isa"])
+	_play(0.2)
+	_player.drag(_card("runes/berkano"), _cell(ROCK))
+	_battle.advance(0.0)
+	check(_player.has_text(tr("ui.replace")), "the question")
+	_tap_cell(Vector2i(4, 5))
+	equal(s.runes.size(), 2, "closing keeps the rune")
+	_play(0.3)
+	_player.drag(_card("runes/berkano"), _cell(ROCK))
+	_battle.advance(0.0)
 	_tap_button("runes_large/isa")
-	_tap_button("runes_large/kenaz")
-	equal(s.offers.size(), 1, "looking at a rune does not take it")
-	_tap_button("towers/catapult")
-	equal(s.inscriptions["catapult"], ["kenaz"], "runes of the catapult")
-	check(_player.open_window() == null, "the window closes")
-	s.runes.assign(["berkano"])
-	s.inscriptions["catapult"].assign(["kenaz", "isa", "isa"])
-	_battle.open_runes()
-	_play(0.5)
-	_tap_button("towers/catapult")
-	_tap_button("runes_large/isa")
-	equal(s.inscriptions["catapult"], ["kenaz", "berkano", "isa"], "the second rune is replaced")
+	equal(s.tower_at[ROCK].runes, ["kenaz", "berkano"] as Array[String], "the second rune is replaced")
+	equal(s.runes, ["isa"] as Array[String], "the old one is lost")
 	check(_player.open_window() is DiscoveryWindow, "new bindrunes are announced")
 	_close()
 
 
-func test_full_tower_keeps_the_offer_until_the_exchange() -> void:
+func test_bag_with_many_runes() -> void:
 	_open()
 	var s: SimState = _battle.simulation.state
-	s.offers.append(["isa", "hagalaz"])
-	s.inscriptions["catapult"].assign(["kenaz", "isa", "berkano"])
-	s.inscriptions["brazier"].assign(["isa", "isa"])
-	_battle.open_runes()
+	s.runes.assign(["kenaz", "isa", "isa", "berkano", "hagalaz", "thurisaz"])
+	_battle.advance(0.0)
+	check(_player.has_text("2"), "copies are counted")
+	for page: Array in [["kenaz", "+3"], ["berkano", "+3"], ["thurisaz", "+4"]]:
+		_tap_button("runes/" + page[0])
+		_tap_button(page[1])
+		_battle.advance(0.0)
+	_tap_button("runes/kenaz")
+	_close()
+
+
+func test_eye_of_odin_asks_to_choose() -> void:
+	_open()
+	_battle.save.tree.loadout.nodes.assign({"odins_eye": 1})
+	_battle.start(content_with(), TEST_LEVEL, 1)
+	var s: SimState = _battle.simulation.state
+	SimRunes.fall(s, 0, Vector2.ZERO)
+	var rune: String = s.offers[0][1]
+	_battle._handle_events()
 	_play(0.5)
-	_tap_button("runes_large/isa")
-	_tap_button("towers/brazier")
-	check(_player.has_text(tr("error.rune_at_max")), "a third copy is explained")
-	_tap_button("towers/catapult")
-	check(not _player.tap_button("runes_large/isa"), "a rune cannot replace itself")
-	_tap_button("close")
-	equal(s.offers.size(), 1, "the offer is still there")
-	_tap_button("runes_large/hagalaz")
-	_tap_button("towers/catapult")
-	_tap_button("runes_large/isa")
-	equal(s.inscriptions["catapult"], ["kenaz", "hagalaz", "berkano"], "exchange")
-	check(s.offers.is_empty() and s.runes.is_empty(), "the offered rune has been used")
+	equal(s.tick, 0, "the battle waits for the choice")
+	_tap_button("runes_large/" + rune)
+	equal(s.runes, [rune] as Array[String], "the bag")
+	check(_player.open_window() == null, "the window closes")
 	_close()
 
 
@@ -334,29 +357,10 @@ func test_next_wave_does_not_cover_the_field_while_building() -> void:
 
 func test_windows_stay_inside_the_smallest_screen() -> void:
 	_open(Vector2i(270, 480))
-	var s: SimState = _battle.simulation.state
-	s.offers.append(["kenaz", "isa"])
-	for type: String in s.inscriptions:
-		s.inscriptions[type].assign(["kenaz", "isa", "berkano"])
-	_battle.open_runes()
-	_play(0.5)
-	for mark: String in ["runes_large/kenaz", "towers/catapult", ""]:
-		var window: Rect2 = _player.open_window().body.get_global_rect()
-		check(Rect2(Vector2.ZERO, _screen.size).encloses(window), "%s before %s" % [window, mark])
-		if mark != "":
-			_tap_button(mark)
-	_close()
-
-
-func test_closing_keeps_the_rune() -> void:
-	_open()
-	_battle.simulation.state.runes.append("isa")
-	_battle.open_runes()
-	_play(0.5)
-	_tap_button("close")
-	check(_player.open_window() == null, "closed")
-	_tap_button("runes/isa")
-	check(_player.open_window() is RuneWindow, "the rune in hand opens it again")
+	_battle.simulation.state.offers.append(["kenaz", "isa"])
+	_battle._panels.runes.open_next()
+	var window: Rect2 = _player.open_window().body.get_global_rect()
+	check(Rect2(Vector2.ZERO, _screen.size).encloses(window), str(window))
 	_close()
 
 
@@ -478,16 +482,16 @@ func test_empty_raft_is_removed_with_its_node() -> void:
 	_close()
 
 
-func test_offer_can_be_changed_with_its_node() -> void:
+func test_next_rune_can_be_changed_with_its_node() -> void:
 	_open()
-	_battle.save.tree.loadout.nodes.assign({"second_thoughts": 1, "odins_eye": 1})
+	_battle.advance(0.0)
+	check(not _player.tap_button("retry"), "not without the node")
+	_battle.save.tree.loadout.nodes.assign({"second_thoughts": 1})
 	_battle.start(content_with(), "fjord_01", 1)
-	_battle.simulation.state.offers.append(["isa", "kenaz", "berkano"])
-	_battle.open_runes()
-	_battle.advance(1.0)
-	check(_player.tap_button("retry"), "the button")
-	equal(_battle.simulation.state.offers[0].size(), 3, "three other runes")
-	check(_battle.simulation.state.offers[0] != ["isa", "kenaz", "berkano"], "changed")
-	_battle.advance(1.0)
+	_play(0.1)
+	var before: String = _battle.simulation.next_rune()
+	_tap_button("retry")
+	check(_battle.simulation.next_rune() != before, "changed")
+	_battle.advance(0.0)
 	check(not _player.tap_button("retry"), "only once")
 	_close()

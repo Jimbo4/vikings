@@ -11,7 +11,7 @@ const MAX_STEPS := 6
 ## Time to see the last beam, or the party, before the result.
 const END_DELAY := 1.6
 ## Events after which the match is saved: closing the game undoes no loss.
-const KEPT_AFTER: Array[String] = ["wave_started", "enemy_leaked", "rune_offered", "rune_chosen"]
+const KEPT_AFTER: Array[String] = ["wave_started", "enemy_leaked", "rune_offered", "rune_chosen", "rune_found"]
 
 var simulation: Simulation
 var save := SaveGame.new()
@@ -24,6 +24,8 @@ var dragged := DraggedPiece.new()
 var selected: Tower
 ## Cell of the raft being looked at, only when it could be removed.
 var selected_raft := SimGrid.NO_CELL
+## Rune waiting for the player to choose which one of the selected tower it replaces.
+var replacing: String = ""
 ## Quarter turns of the rafts in the hand, by position.
 var raft_turns: Dictionary[int, int] = {}
 var speed: int = 1
@@ -76,6 +78,7 @@ func open_match(new_simulation: Simulation) -> void:
 	placement = null
 	dragged.stop()
 	selected = null
+	replacing = ""
 	selected_raft = SimGrid.NO_CELL
 	raft_turns.clear()
 	paused = false
@@ -311,12 +314,6 @@ func _apply_settings() -> void:
 	_field.actors.feel.enabled = save.settings.is_on("shake")
 
 
-func open_runes() -> void:
-	cancel()
-	_panels.runes.open_next()
-	sounds.play("ui_open")
-
-
 func call_wave() -> void:
 	play({"type": "start_wave"})
 
@@ -330,12 +327,19 @@ func hold_raft(index: int) -> void:
 	_touches.hold(Placement.for_raft(simulation, index, raft_turns.get(index, 0)))
 
 
+func hold_rune(id: String) -> void:
+	_touches.hold(Placement.for_rune(simulation, id))
+
+
 ## A simple touch: it turns a raft and describes a tower.
 func touch_card(piece: Placement) -> void:
 	if piece.is_raft():
 		raft_turns[piece.raft] = (piece.rotation + 1) % 4
 		notify(tr("ui.raft_hint"))
 		sounds.play("ui_rotate")
+	elif piece.is_rune():
+		notify("%s: %s" % [tr("rune.%s.name" % piece.rune), tr("rune.%s.desc" % piece.rune)])
+		sounds.play("ui_tap")
 	elif piece.refusal() == "tower_locked":
 		var guardian: Dictionary = simulation.guardian_of(piece.tower_type)
 		notify(tr("ui.guardian_brings").format({
@@ -368,6 +372,12 @@ func drop() -> void:
 	cancel()
 	if not piece.has_cell():
 		sounds.play("ui_close")
+	elif piece.is_rune() and piece.error == "no_free_slot":
+		selected = simulation.state.tower_at[piece.cell]
+		replacing = piece.rune
+		sounds.play("ui_open")
+		if selected.grade < 3:
+			notify(tr("error.no_free_slot"))
 	elif play(piece.command()):
 		dragged.fall(layout.to_canvas(Vector2(piece.cell) + (piece.middle() if piece.is_raft() else Vector2.ONE / 2.0)))
 		if piece.is_raft():
@@ -379,6 +389,7 @@ func cancel() -> void:
 		dragged.go_home(_panels.home.place_of(placement))
 	placement = null
 	selected = null
+	replacing = ""
 	selected_raft = SimGrid.NO_CELL
 	_panels.notice.dismiss()
 
@@ -400,6 +411,16 @@ func is_using_field() -> bool:
 
 func upgrade_selected() -> void:
 	play({"type": "upgrade", "cell": selected.cell})
+
+
+## The rune that waits takes the place of another one of the selected tower.
+func replace_rune(slot: int) -> void:
+	play({"type": "inscribe", "rune": replacing, "cell": selected.cell, "slot": slot})
+	replacing = ""
+
+
+func reroll() -> void:
+	play({"type": "reroll"})
 
 
 func sell_selected() -> void:

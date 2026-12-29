@@ -127,7 +127,7 @@ func test_rafts_need_an_empty_field() -> void:
 func test_boats_follow_the_route_and_fliers_go_straight() -> void:
 	var content: Content = content_with({"levels.test.waves": [{"bonus": 0, "groups": [
 		{"enemy": "skiff", "count": 1, "interval": 1.0}, {"enemy": "hel_raven", "count": 1, "interval": 1.0},
-	]}], "levels.test.rune_offers_after_waves": []})
+	]}]})
 	var simulation := Simulation.new(content, TEST_LEVEL, 1)
 	var route: Array = simulation.routes()[0]
 	simulation.apply({"type": "start_wave"})

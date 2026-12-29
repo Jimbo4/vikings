@@ -1,59 +1,9 @@
 class_name SimWaves
 extends RefCounted
-## Waves, spawning, guardians, rune offers, victory and defeat.
+## Waves, spawning, guardians, victory and defeat.
 
 ## Seconds between the end of a wave and its guardian.
 const GUARDIAN_DELAY := 1.5
-
-
-## Offers use their own random stream: they depend on the seed, not on the play.
-## Whatever is taken first, the second offer always allows a named bindrune.
-static func plan_offers(s: SimState) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([s.match_seed, "offers"])
-	var ids: Array[String] = s.rune_pool
-	var pairs: Array[Array] = []
-	for first: String in ids:
-		for second: String in ids:
-			if first != second:
-				pairs.append([first, second])
-	var previous: Array = []
-	for wave: int in s.level["rune_offers_after_waves"]:
-		var allowed: Array[Array] = pairs
-		if s.planned_offers.size() == 1:
-			allowed = pairs.filter(func(pair: Array) -> bool: return _completes_bindrune(s.content, previous, pair))
-			if allowed.is_empty():
-				allowed = pairs
-		previous = allowed[rng.randi_range(0, allowed.size() - 1)]
-		s.planned_offers[wave] = previous
-	var extra := RandomNumberGenerator.new()
-	extra.seed = hash([s.match_seed, "extra"])
-	for wave: int in s.planned_offers:
-		s.planned_offers[wave] = _widened(s, s.planned_offers[wave], extra, 2 + s.boons.offer_extra)
-
-
-## Other runes for the oldest offer, never the same set.
-static func reroll(s: SimState) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([s.match_seed, "reroll", s.rerolls])
-	var before: Array = s.offers[0].duplicate()
-	before.sort()
-	var after: Array = before
-	while after == before:
-		s.offers[0] = _widened(s, [], rng, before.size())
-		after = s.offers[0].duplicate()
-		after.sort()
-	s.rerolls -= 1
-	s.emit("rune_rerolled", {"runes": s.offers[0].duplicate()})
-
-
-## The offer with other runes, all different, up to the size that the player has earned.
-static func _widened(s: SimState, offer: Array, rng: RandomNumberGenerator, size: int) -> Array:
-	var result: Array = offer.duplicate()
-	while result.size() < mini(size, s.rune_pool.size()):
-		var others: Array = s.rune_pool.filter(func(id: String) -> bool: return not result.has(id))
-		result.append(others[rng.randi_range(0, others.size() - 1)])
-	return result
 
 
 static func can_start(s: SimState) -> bool:
@@ -124,9 +74,7 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	s.gold += bonus
 	s.stats.gold_earned += bonus
 	s.emit("wave_cleared", {"wave": number, "gold": bonus})
-	if s.planned_offers.has(number):
-		s.offers.append(s.planned_offers[number])
-		s.emit("rune_offered", {"runes": s.planned_offers[number].duplicate()})
+	SimRunes.fall(s, enemy.wave, enemy.pos)
 
 
 static func _sort_queue(s: SimState) -> void:
@@ -181,12 +129,6 @@ static func check_progress(s: SimState) -> void:
 
 static func _active_waves(s: SimState) -> int:
 	return s.wave_enemies.filter(func(left: int) -> bool: return left > 0).size()
-
-
-static func _completes_bindrune(content: Content, first: Array, second: Array) -> bool:
-	return first.all(func(taken: String) -> bool:
-		return second.any(func(offered: String) -> bool:
-			return not ShotProfile.bindrunes_of(content, [taken, offered] as Array[String]).is_empty()))
 
 
 static func _finish(s: SimState, phase: String) -> void:

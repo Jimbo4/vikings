@@ -94,7 +94,7 @@ func test_match_goes_on_as_it_was() -> void:
 	var data: Dictionary = JSON.parse_string(JSON.stringify(SavedMatch.pack(original)))
 	var copy: Simulation = SavedMatch.restore(content_with(), data)
 	equal(copy.state.vikings, original.state.vikings, "vikings")
-	equal(copy.state.planned_offers, original.state.planned_offers, "runes on offer")
+	equal(copy.state.planned_runes, original.state.planned_runes, "runes to come")
 	equal(copy.state.difficulty, Difficulty.HARD, "difficulty")
 	check(copy.take_events().is_empty(), "nothing is shown twice")
 	for simulation: Simulation in [original, copy]:

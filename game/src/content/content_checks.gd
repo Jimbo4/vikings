@@ -125,16 +125,11 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 		kinds[raft] = true
 	if not kinds.is_empty() and kinds.size() * content.rules["raft_same_max"] < content.rules["raft_hand"]:
 		errors.append("%s.rafts: too few shapes to fill a hand of %d" % [path, content.rules["raft_hand"]])
-	if not level["rune_offers_after_waves"].is_empty() and content.runes.size() < 2:
-		errors.append("%s.rune_offers_after_waves: needs at least two runes" % path)
 	errors.append_array(SimGrid.map_errors(level["map"], path + ".map"))
 
 
 ## What changes with the difficulty.
 static func _check_waves(content: Content, level: Dictionary, path: String, errors: PackedStringArray) -> void:
-	for wave: int in level["rune_offers_after_waves"]:
-		if wave > level["waves"].size():
-			errors.append("%s.rune_offers_after_waves: wave %d does not exist" % [path, wave])
 	for wave: int in level["ice_turns_after_waves"]:
 		if wave >= level["waves"].size():
 			errors.append("%s.ice_turns_after_waves: nothing comes after wave %d" % [path, wave])

@@ -4,14 +4,13 @@ extends RefCounted
 ## an empty string when the move is allowed. `execute` expects a checked move.
 
 ## Command -> fields and their kind; "?" marks those that can be left out.
-## Inscribe takes "tower" (a type) or "cell", depending on the "rune_target" rule;
-## "slot" replaces the rune already there.
+## The "slot" of inscribe replaces the rune already there.
 const FIELDS: Dictionary = {
 	"build": {"tower": "text", "cell": "cell"},
 	"upgrade": {"cell": "cell"},
 	"sell": {"cell": "cell"},
 	"place_raft": {"raft": "int", "cell": "cell", "rotation": "int"},
-	"inscribe": {"rune": "text", "tower": "text?", "cell": "cell?", "slot": "int?"},
+	"inscribe": {"rune": "text", "cell": "cell", "slot": "int?"},
 	"choose_rune": {"choice": "int"},
 	"start_wave": {},
 	"undo": {},
@@ -77,7 +76,7 @@ static func check(s: SimState, command: Dictionary) -> String:
 		"place_raft":
 			return _check_raft(s, command["raft"], command["cell"], command["rotation"])
 		"inscribe":
-			return _check_inscribe(s, command)
+			return SimRunes.check_inscribe(s, command)
 		"choose_rune":
 			if s.offers.is_empty():
 				return "no_offer"
@@ -87,9 +86,7 @@ static func check(s: SimState, command: Dictionary) -> String:
 		"undo":
 			return "nothing_to_undo" if s.last_placement.is_empty() else ""
 		"reroll":
-			if s.offers.is_empty():
-				return "no_offer"
-			return "" if s.rerolls > 0 and s.offers[0].size() > 1 and s.offers[0].size() < s.rune_pool.size() else "no_reroll"
+			return SimRunes.check_reroll(s)
 		"remove_raft":
 			return _check_remove_raft(s, command["cell"])
 	return "unknown_command"
@@ -109,8 +106,6 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			var tower: Tower = s.tower_at[command["cell"]]
 			var refund: int = sell_value(s, tower)
 			s.gold += refund
-			if s.content.rules["rune_target"] == "tower":
-				s.runes.append_array(tower.runes)
 			_remove_tower(s, tower)
 			s.emit("tower_sold", {"tower": tower.id, "gold": refund})
 		"place_raft":
@@ -126,7 +121,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			fill_raft_hand(s, command["raft"])
 			s.emit("raft_placed", {"raft": command["raft"], "cells": cells, "gold": cost})
 		"inscribe":
-			_inscribe(s, command)
+			SimRunes.inscribe(s, command)
 		"choose_rune":
 			var offer: Array = s.offers.pop_front()
 			s.runes.append(offer[command["choice"]])
@@ -142,7 +137,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 		"undo":
 			_undo(s)
 		"reroll":
-			SimWaves.reroll(s)
+			SimRunes.reroll(s)
 		"remove_raft":
 			var refund: int = raft_refund(s, command["cell"])
 			var cells: Array[Vector2i] = s.grid.cells_of_raft(command["cell"])
@@ -152,7 +147,9 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.emit("raft_removed", {"cells": cells, "gold": refund})
 
 
+## Its runes go back to the bag.
 static func _remove_tower(s: SimState, tower: Tower) -> void:
+	s.runes.append_array(tower.runes)
 	s.towers.erase(tower)
 	s.tower_at.erase(tower.cell)
 	if s.last_placement.get("tower") == tower.id:
@@ -209,15 +206,6 @@ static func sell_value(s: SimState, tower: Tower) -> int:
 	if s.boons.full_refund and not s.has_enemies():
 		return tower.invested
 	return floori(tower.invested * s.content.rules["sell_refund"])
-
-
-## Runes that an inscribe command writes on: those of a type or of a tower.
-## Null when the command does not suit the "rune_target" rule.
-static func rune_holder(s: SimState, command: Dictionary) -> Variant:
-	if s.content.rules["rune_target"] == "type":
-		return s.inscriptions.get(command.get("tower"))
-	var tower: Tower = s.tower_at.get(command["cell"]) if command.has("cell") else null
-	return tower.runes if tower != null else null
 
 
 ## Price of a raft in the hand: the same for every cell, always, plus what the
@@ -278,15 +266,8 @@ static func refresh_profiles(s: SimState) -> void:
 			else:
 				tower.ignored_runes.append(rune)
 		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, rune_list, s.boons.reach)
-		_discover(s, rune_list, tower.type)
+		SimRunes.discover(s, rune_list, tower.type)
 	SimIce.refresh(s)
-
-
-static func _discover(s: SimState, rune_list: Array[String], type: String) -> void:
-	for id: String in ShotProfile.bindrunes_of(s.content, rune_list):
-		if not s.known_bindrunes.has(id):
-			s.known_bindrunes.append(id)
-			s.emit("bindrune_discovered", {"bindrune": id, "tower_type": type})
 
 
 static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
@@ -345,38 +326,6 @@ static func _check_remove_raft(s: SimState, cell: Vector2i) -> String:
 	return "raft_in_use" if s.grid.cells_of_raft(cell).any(func(covered: Vector2i) -> bool: return s.tower_at.has(covered)) else ""
 
 
-static func _check_inscribe(s: SimState, command: Dictionary) -> String:
-	var holder: Variant = rune_holder(s, command)
-	if holder == null:
-		return "unknown_tower" if s.content.rules["rune_target"] == "type" else "no_tower"
-	var rune: String = command["rune"]
-	if not s.runes.has(rune):
-		return "rune_not_owned"
-	var slot: int = command.get("slot", holder.size())
-	if slot < 0 or slot > holder.size() or slot >= s.content.rules["rune_slots"]:
-		return "no_free_slot"
-	var after: Array = holder.duplicate()
-	if slot < after.size():
-		after.remove_at(slot)
-	return "" if after.count(rune) < s.content.runes[rune]["levels"].size() else "rune_at_max"
-
-
-static func _inscribe(s: SimState, command: Dictionary) -> void:
-	var holder: Array = rune_holder(s, command)
-	var slot: int = command.get("slot", holder.size())
-	var replaced: String = ""
-	s.runes.erase(command["rune"])
-	if slot < holder.size():
-		replaced = holder[slot]
-		holder[slot] = command["rune"]
-	else:
-		holder.append(command["rune"])
-	var type: String = command["tower"] if command.has("tower") else s.tower_at[command["cell"]].type
-	s.emit("rune_inscribed", {"rune": command["rune"], "tower_type": type, "slot": slot, "replaced": replaced})
-	_discover(s, Array(holder, TYPE_STRING, "", null), type)
-	refresh_profiles(s)
-
-
 static func _build(s: SimState, type: String, cell: Vector2i) -> void:
 	var cost: int = build_cost(s, type)
 	var tower := Tower.new()
@@ -384,8 +333,6 @@ static func _build(s: SimState, type: String, cell: Vector2i) -> void:
 	tower.type = type
 	tower.cell = cell
 	tower.pos = SimGrid.center(cell)
-	if s.content.rules["rune_target"] == "type":
-		tower.runes = s.inscriptions[type]
 	_pay(s, tower, cost)
 	s.towers.append(tower)
 	s.tower_at[cell] = tower

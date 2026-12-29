@@ -74,7 +74,7 @@ func test_malformed_commands_are_refused() -> void:
 		{"type": "build", "tower": "lookout", "cell": [1]}, {"type": "build", "tower": "lookout", "cell": [1.5, 2]},
 		{"type": "build", "tower": "castle", "cell": [3, 2]}, {"type": "choose_rune", "choice": 0},
 		{"type": "place_raft", "raft": 99, "cell": [4, 4], "rotation": 0}, {"type": "place_raft", "raft": -1, "cell": [4, 4], "rotation": 0},
-		{"type": "place_raft", "raft": 0, "cell": [4, 0], "rotation": 0}, {"type": "inscribe", "rune": "kenaz", "tower": "lookout"},
+		{"type": "place_raft", "raft": 0, "cell": [4, 0], "rotation": 0}, {"type": "inscribe", "rune": "kenaz", "cell": [3, 2]},
 	]:
 		check(SimCommands.ERRORS.has(simulation.apply(command)), "accepted %s" % command)
 	equal(simulation.state_hash(), before, "state")
@@ -90,21 +90,32 @@ func test_legal_moves_are_all_accepted() -> void:
 		equal(_simulation().apply(move), "", str(move))
 
 
-## G-18: any first choice can become a bindrune with the second offer.
-func test_second_offer_completes_a_bindrune() -> void:
+## G-18: one rune for each wave, never twice in a row, the first three all different.
+func test_runes_of_the_waves() -> void:
 	var content: Content = content_with()
 	var seen: Dictionary = {}
-	for match_seed: int in 1000:
-		var offers: Dictionary[int, Array] = Simulation.new(content, TEST_LEVEL, match_seed).state.planned_offers
-		equal(offers.keys(), [1, 2], "waves")
-		for offer: Array in offers.values():
-			check(offer.size() == 2 and offer[0] != offer[1], "bad offer %s" % [offer])
-		seen[offers[1][0]] = true
-		for taken: String in offers[1]:
-			check(offers[2].any(func(rune: String) -> bool:
-				return not ShotProfile.bindrunes_of(content, [taken, rune] as Array[String]).is_empty()),
-				"seed %d: %s then %s" % [match_seed, taken, offers[2]])
-	equal(seen.size(), Loadout.new().owned(content, "rune").size(), "runes offered")
+	for match_seed: int in 300:
+		var runes: Array[String] = Simulation.new(content, "fjord_01", match_seed).state.planned_runes
+		equal(runes.size(), 10, "runes")
+		check(runes[0] != runes[1] and runes[1] != runes[2] and runes[0] != runes[2], "start %s" % [runes.slice(0, 3)])
+		for i: int in range(1, runes.size()):
+			check(runes[i] != runes[i - 1], "twice in a row: %s" % [runes])
+		for rune: String in runes:
+			seen[rune] = true
+	equal(seen.size(), Loadout.new().owned(content, "rune").size(), "runes of 300 matches")
+
+
+func test_the_rune_of_a_wave_goes_in_the_bag() -> void:
+	var simulation: Simulation = _simulation()
+	var rune: String = simulation.next_rune()
+	simulation.apply({"type": "start_wave"})
+	for i: int in 4000:
+		if simulation.state.phase == SimState.PHASE_INTERMISSION:
+			break
+		simulation.step()
+	equal(simulation.state.runes, [rune] as Array[String], "the bag")
+	equal(count_events(simulation.take_events(), "rune_found", {"rune": rune}), 1, "news")
+	check(simulation.next_rune() != rune, "another one for the next wave")
 
 
 func test_early_call_pays_and_two_waves_at_most() -> void:
@@ -148,7 +159,6 @@ func test_defeat_without_towers() -> void:
 func test_shield_ship_takes_two_vikings() -> void:
 	var simulation: Simulation = _simulation({
 		"levels.test.waves": [{"bonus": 0, "groups": [{"enemy": "shield_ship", "count": 1, "interval": 1.0}]}],
-		"levels.test.rune_offers_after_waves": [],
 	})
 	simulation.apply({"type": "start_wave"})
 	simulation.step(20 * 120)

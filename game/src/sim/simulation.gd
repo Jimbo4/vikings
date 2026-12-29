@@ -35,15 +35,13 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	s.known_bindrunes.assign(options.get("known_bindrunes", []))
 	s.hand.assign(level["towers"])
 	s.hand.append_array(s.loadout.guardian_towers(content, level))
-	for type: String in s.hand:
-		s.inscriptions[type] = []
 	s.rune_pool = s.loadout.owned(content, "rune")
 	s.rerolls = s.boons.rerolls
 	if s.boons.first_rune != "":
-		s.offers.append([s.boons.first_rune])
+		s.runes.append(s.boons.first_rune)
 	s.raft_rng.seed = hash([match_seed, "rafts"])
 	SimCommands.fill_raft_hand(s)
-	SimWaves.plan_offers(s)
+	SimRunes.plan(s)
 	state = s
 
 
@@ -98,14 +96,10 @@ func legal_moves() -> Array[Dictionary]:
 				for raft: int in state.rafts.size():
 					for rotation: int in 4:
 						candidates.append({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
-	for rune: String in state.rune_pool:
-		for slot: int in state.content.rules["rune_slots"]:
-			if state.content.rules["rune_target"] == "type":
-				for type: String in state.hand:
-					candidates.append({"type": "inscribe", "rune": rune, "tower": type, "slot": slot})
-			else:
-				for tower: Tower in state.towers:
-					candidates.append({"type": "inscribe", "rune": rune, "cell": tower.cell, "slot": slot})
+	for tower: Tower in state.towers:
+		for rune: String in state.rune_pool:
+			for slot: int in tower.grade:
+				candidates.append({"type": "inscribe", "rune": rune, "cell": tower.cell, "slot": slot})
 	if not state.offers.is_empty():
 		for choice: int in state.offers[0].size():
 			candidates.append({"type": "choose_rune", "choice": choice})
@@ -216,6 +210,18 @@ func guardian_of(tower_type: String) -> Dictionary:
 	return {}
 
 
+## Named fusions that one more rune would add to a tower.
+func fusions(tower: Tower, rune: String) -> Array[String]:
+	var before: Array[String] = ShotProfile.bindrunes_of(state.content, tower.runes)
+	var after: Array[String] = ShotProfile.bindrunes_of(state.content, tower.runes + ([rune] as Array[String]))
+	return after.filter(func(id: String) -> bool: return not before.has(id))
+
+
+## Rune that comes with the next wave, empty after the last one.
+func next_rune() -> String:
+	return state.planned_runes[state.waves_started] if state.waves_started < state.planned_runes.size() else ""
+
+
 ## JSON-ready outcome and statistics.
 func summary() -> Dictionary:
 	return {
@@ -228,7 +234,8 @@ func summary() -> Dictionary:
 		"waves_started": state.waves_started,
 		"vikings_left": state.vikings.size(),
 		"gold": state.gold,
-		"inscriptions": state.inscriptions.duplicate(true),
+		"towers": state.towers.map(func(tower: Tower) -> Dictionary:
+			return {"type": tower.type, "grade": tower.grade, "runes": tower.runes.duplicate()}),
 		"rafts_bought": state.rafts_bought,
 		"bindrunes": state.known_bindrunes.duplicate(),
 		"stats": state.stats.to_dictionary(),
@@ -238,7 +245,7 @@ func summary() -> Dictionary:
 ## Fingerprint of everything that influences the rest of the match.
 func state_hash() -> int:
 	var s: SimState = state
-	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.unlocked, s.inscriptions, s.grid.raft, s.rafts, s.rafts_bought, s.raft_rng.state]
+	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.unlocked, s.grid.raft, s.rafts, s.rafts_bought, s.raft_rng.state]
 	for enemy: Enemy in s.enemies:
 		parts.append([enemy.id, enemy.pos, enemy.hp, enemy.statuses(), enemy.chill_stacks, enemy.freeze_count, enemy.bleed_dps])
 	for tower: Tower in s.towers:

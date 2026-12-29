@@ -1,0 +1,99 @@
+class_name SimRunes
+extends RefCounted
+## Runes of a match: which one comes with each wave, the bag of the player and the
+## slots of each single tower, one for each grade (D-038).
+
+## Runes at the start that are all different, so that a bindrune is possible soon.
+const DIFFERENT_AT_START := 3
+
+
+## One rune for each wave, never the same twice in a row. They use their own random
+## stream: they depend on the seed, not on the play.
+static func plan(s: SimState) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([s.match_seed, "runes"])
+	for wave: int in s.level["waves"].size():
+		s.planned_runes.append(_draw(s, wave, "", rng))
+
+
+## Another rune for the next wave.
+static func reroll(s: SimState) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([s.match_seed, "reroll", s.rerolls])
+	var before: String = s.planned_runes[s.waves_started]
+	s.planned_runes[s.waves_started] = _draw(s, s.waves_started, before, rng)
+	s.rerolls -= 1
+	s.emit("rune_rerolled", {"rune": s.planned_runes[s.waves_started]})
+
+
+## The rune of a wave falls at `pos` and flies into the bag. With the eye of Odin the
+## player chooses between two.
+static func fall(s: SimState, wave: int, pos: Vector2) -> void:
+	var rune: String = s.planned_runes[wave]
+	if s.boons.offer_extra == 0 or s.rune_pool.size() < 2:
+		s.runes.append(rune)
+		s.emit("rune_found", {"rune": rune, "pos": pos})
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([s.match_seed, "eye", wave])
+	var offer: Array = [rune]
+	while offer.size() < mini(1 + s.boons.offer_extra, s.rune_pool.size()):
+		var others: Array = s.rune_pool.filter(func(id: String) -> bool: return not offer.has(id))
+		offer.append(others[rng.randi_range(0, others.size() - 1)])
+	s.offers.append(offer)
+	s.emit("rune_offered", {"runes": offer.duplicate(), "pos": pos})
+
+
+static func check_reroll(s: SimState) -> String:
+	return "" if s.rerolls > 0 and s.waves_started < s.planned_runes.size() and s.rune_pool.size() > 1 else "no_reroll"
+
+
+## Without "slot" the rune goes in the first free one.
+static func check_inscribe(s: SimState, command: Dictionary) -> String:
+	var tower: Tower = s.tower_at.get(command["cell"])
+	if tower == null:
+		return "no_tower"
+	var rune: String = command["rune"]
+	if not s.runes.has(rune):
+		return "rune_not_owned"
+	var slot: int = command.get("slot", tower.runes.size())
+	if slot < 0 or slot > tower.runes.size() or slot >= tower.grade:
+		return "no_free_slot"
+	var after: Array[String] = tower.runes.duplicate()
+	if slot < after.size():
+		after.remove_at(slot)
+	return "" if after.count(rune) < s.content.runes[rune]["levels"].size() else "rune_at_max"
+
+
+static func inscribe(s: SimState, command: Dictionary) -> void:
+	var tower: Tower = s.tower_at[command["cell"]]
+	var rune: String = command["rune"]
+	var slot: int = command.get("slot", tower.runes.size())
+	var replaced: String = ""
+	s.runes.erase(rune)
+	if slot < tower.runes.size():
+		replaced = tower.runes[slot]
+		tower.runes[slot] = rune
+	else:
+		tower.runes.append(rune)
+	s.emit("rune_inscribed", {"rune": rune, "tower": tower.id, "tower_type": tower.type, "pos": tower.pos, "slot": slot, "replaced": replaced})
+	SimCommands.refresh_profiles(s)
+
+
+static func discover(s: SimState, rune_list: Array[String], type: String) -> void:
+	for id: String in ShotProfile.bindrunes_of(s.content, rune_list):
+		if not s.known_bindrunes.has(id):
+			s.known_bindrunes.append(id)
+			s.emit("bindrune_discovered", {"bindrune": id, "tower_type": type})
+
+
+## A rune for a wave that suits the ones around it, different from `refused`.
+static func _draw(s: SimState, wave: int, refused: String, rng: RandomNumberGenerator) -> String:
+	var avoided: Array[String] = [refused]
+	for other: int in s.planned_runes.size():
+		if other != wave and (absi(other - wave) == 1 or maxi(other, wave) < DIFFERENT_AT_START):
+			avoided.append(s.planned_runes[other])
+	var pool: Array = s.rune_pool.filter(func(id: String) -> bool: return not avoided.has(id))
+	if pool.is_empty():
+		pool = s.rune_pool.filter(func(id: String) -> bool: return id != refused)
+	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else refused

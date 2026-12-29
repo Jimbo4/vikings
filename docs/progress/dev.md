@@ -16,24 +16,28 @@
 
 **Fatto anche:** M2, gruppo A, online (e65d6c1).
 
-**In corso:** M2, gruppo B (`docs/m2.md`), un commit per passo:
-- [x] 1a) lastre nella mappa (`A`, `B`), cambio tra le ondate, percorso valido in ogni stato, Braciere che scioglie, disegno
-- [x] 1b) barca dello sciamano (cura) e nave incendiaria (spegne le torri)
-- [x] 2) livello 2 `fjord_02` con tre difficoltà, aperto da una vittoria nel livello 1
-- [x] 3) nodi di Yggdrasil nei dati e nella simulazione, acquisto e riassegnazione nel salvataggio
-- [x] 4) Quercia sacra, Corno di guerra, Laguz e bindrune
-- [x] 5) schermate di Yggdrasil e della mano, su riferimento di ART
-- [ ] 6) serie completa, un avvio vero, browser; avvisare GM (t6) e QA (t7). In più riordino di `battle.gd`
+**Fatto anche:** M2, gruppo B, passi 1-5 (c2357ce). Non esce da solo: esce con il gruppo R (D-038).
 
-**Prossimo passo:** aspettare GM. Le prove sono in pausa (D-037): il passo 6 riparte solo con un nuovo via.
+**In corso:** M2, gruppo R (`docs/m2.md`, regole in `docs/vision.md`), un commit con push per passo, solo i test della parte toccata:
+- [x] 1) rune sulla singola torre, sacca nel pannello, incisione trascinando; via le offerte
+- [ ] 2) Lanciere, Arciere, Idolo, Totem; via Vedetta, Menhir e limite per tipo; simboli delle quote
+- [ ] 3) élite e rune che cadono; Raidho, Uruz e le nuove bindrune
+- [ ] 4) immersione: Draugr, Serpente, élite di Laguz
+- [ ] 5) mappe e ondate dei due livelli, menù, Enciclopedia, nodi cambiati; poi avvisare QA (t7)
+- [ ] 6) grafica di ART, una sola prova finale: avvio vero e browser, con la lista qui sotto
 
-**Da provare quando le prove ripartono:**
-- Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`): nell'ultima corsa 23 controlli su 24; fallito "new match from the map" (dopo la vittoria, tocco su Medio). Il test con tocchi simulati dello stesso percorso passa; causa non trovata, forse un tocco perso.
+**Prossimo passo:** passo 2, da `data/towers.json`: `spearman`, `archer`, `stone_idol`, `storm_totem`.
+
+**Da provare nel passo 6:**
+- Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`) con le regole nuove.
 - Browser a 390x844: mai provato con il gruppo B.
 - Mai visti a schermo: lastre incrinate e cambio del ghiaccio, Braciere che scioglie, cura dello sciamano, esplosione della nave incendiaria, runa cambiata con Ripensamento, zattera tolta, schermi larghi (tablet) per albero e mano, Guardiani con la torre scelta a bordo (anche girati a sinistra). Suoni nuovi mai ascoltati.
 - Bilanciamento di nodi, Quercia, Corno, Laguz e livello 2: valori miei, da misurare da QA. Durata delle partite vinte con il bot di esempio a medio (40 semi, velocità normale): 8,8 minuti il livello 1, 9,5 il livello 2; G-27 ne chiede 4-6.
 
 **Da sapere:**
+- Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
+- Fino all'avviso dopo il passo 5 i test in `tests/qa` possono fallire: QA adegua il suo bot allora.
+- Le regole delle rune sono in `src/sim/sim_runes.gd`. Con una runa per torre il bot di esempio perde verso l'ondata 5: si riequilibra al passo 5.
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.
 - A riva la simulazione toglie subito nemico e vichinghi; `src/view/arrivals.gd` li mostra ancora. Notizie che rovinerebbero il salto passano da `VikingVoices.holds_back`.
 - I Guardiani si disegnano in tre strati, `enemies/<id>_back`, `carried/<torre>`, `enemies/<id>_front`, con la torre scelta nella mano. `enemies/<id>` con la torre dipinta non serve più.

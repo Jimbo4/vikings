@@ -31,7 +31,7 @@ static func add_tower(simulation: Simulation, type: String, cell: Vector2i, rune
 	tower.cell = cell
 	tower.pos = SimGrid.center(cell)
 	tower.grade = grade
-	tower.runes = runes.duplicate()
+	tower.runes.assign(runes)
 	s.towers.append(tower)
 	s.tower_at[cell] = tower
 	SimCommands.refresh_profiles(s)

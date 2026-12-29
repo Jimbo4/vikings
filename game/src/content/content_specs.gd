@@ -46,8 +46,6 @@ static func _rules() -> Dictionary:
 	for id: String in Difficulty.ALL:
 		rubies[id] = prizes
 	return S.object({
-		"rune_target": S.text(["type", "tower"]),
-		"rune_slots": S.integer(1, 5),
 		"sell_refund": S.num(0.0, 1.0),
 		"copy_cost_growth": S.num(0.0, 1.0),
 		"tower_type_max": S.integer(1, 100),
@@ -210,7 +208,6 @@ static func _level() -> Dictionary:
 		"towers": S.list(S.text(), 1, 5),
 		"map": S.list(S.text(), 3, SimGrid.MAX_HEIGHT),
 		"rafts": S.list(S.text(), 0, 50),
-		"rune_offers_after_waves": S.list(S.integer(1, 100)),
 		"waves": S.list(wave, 1, 20),
 	}, {
 		"difficulties": _difficulties(wave),

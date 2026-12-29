@@ -24,7 +24,7 @@ func test_fonts_have_every_letter() -> void:
 		for key: String in texts:
 			for letter: String in blanks.sub(texts[key].replace("\n", ""), "", true):
 				check(UiKit.SKALD.has_char(letter.unicode_at(0)), "skald has no %s (%s)" % [letter, key])
-			if key.ends_with(".name") or key in ["ui.choose_rune", "ui.inscribe", "ui.replace", "ui.victory", "ui.defeat", "ui.continue"]:
+			if key.ends_with(".name") or key in ["ui.choose_rune", "ui.replace", "ui.victory", "ui.defeat", "ui.continue"]:
 				for letter: String in texts[key].to_upper():
 					check(UiKit.SAGA.has_char(letter.unicode_at(0)), "saga has no %s (%s)" % [letter, key])
 

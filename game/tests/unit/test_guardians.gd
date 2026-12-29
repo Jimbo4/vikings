@@ -3,7 +3,6 @@ extends TestCase
 
 const CHANGES: Dictionary = {
 	"levels.test.towers": ["lookout", "brazier", "eagle_peak", "menhir"],
-	"levels.test.rune_offers_after_waves": [],
 	"levels.test.waves": [
 		{"bonus": 2, "groups": [{"enemy": "skiff", "count": 2, "interval": 1.0}], "guardian": {"enemy": "smuggler", "unlocks": "catapult"}},
 		{"bonus": 0, "groups": [{"enemy": "skiff", "count": 1, "interval": 1.0}]},

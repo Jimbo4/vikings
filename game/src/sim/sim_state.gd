@@ -64,20 +64,18 @@ var rafts_bought: int = 0
 var raft_costs: Array[int] = []
 ## Draws the shapes: combat never changes what is on sale.
 var raft_rng := RandomNumberGenerator.new()
-## Runes held and not yet inscribed.
+## The bag: runes held and not yet inscribed.
 var runes: Array[String] = []
 ## Tower types of this match, locked ones included, and those that can be built.
 var hand: Array[String] = []
 var unlocked: Array[String] = []
-## Tower type -> inscribed runes. Unused when runes go on single towers.
-var inscriptions: Dictionary[String, Array] = {}
-## Runes waiting for a choice, oldest first.
+## Runes waiting for a choice, oldest first: see SimRunes.fall.
 var offers: Array[Array] = []
-## Runes that can be offered, and changes of the offer still available.
+## Runes that can fall, and changes of the next one still available.
 var rune_pool: Array[String] = []
 var rerolls: int = 0
-## Runes prepared for each wave that gives them: wave number -> two ids or more.
-var planned_offers: Dictionary[int, Array] = {}
+## The rune that comes with each wave.
+var planned_runes: Array[String] = []
 var known_bindrunes: Array[String] = []
 
 var next_id: int = 1

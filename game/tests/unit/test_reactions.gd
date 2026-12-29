@@ -116,7 +116,11 @@ func test_reactions_happen_in_ordinary_matches() -> void:
 		if seen.size() == content.reactions.size():
 			break
 		var simulation := Simulation.new(content, "fjord_01", match_seed, {"record_events": false})
+		# Rich, so that the match is long and full of runes whatever the balance.
+		simulation.state.gold = 200
+		simulation.state.runes.assign(["isa", "thurisaz", "isa", "kenaz", "isa", "isa"])
 		var bot: Bot = load("res://tools/example_bot.gd").new()
+		bot.arguments = {"main": ["brazier", "catapult"][match_seed % 2]}
 		bot.start(simulation)
 		while not simulation.is_over():
 			bot.act(simulation)

@@ -98,26 +98,26 @@ func test_reach_and_clan() -> void:
 	equal(_with("big_clan").tower_limit("lookout"), 4, "without a choice, the first")
 
 
-func test_offers() -> void:
-	var plain: Simulation = _simulation({})
-	var wide: Simulation = _with("odins_eye")
-	for wave: int in plain.state.planned_offers:
-		var offer: Array = wide.state.planned_offers[wave]
-		equal(offer.slice(0, 2), plain.state.planned_offers[wave], "the usual two")
-		check(offer.size() == 3 and offer.count(offer[2]) == 1, "and another one")
-	equal(plain.check({"type": "reroll"}), "no_offer", "nothing to change")
-	var fickle: Simulation = _simulation({"nodes": {"second_thoughts": 1, "odins_eye": 1}})
-	fickle.state.offers.append(["isa", "kenaz", "berkano"])
-	equal(fickle.apply({"type": "reroll"}), "", "changed once")
-	var after: Array = fickle.state.offers[0].duplicate()
-	after.sort()
-	check(after.size() == 3 and after != ["berkano", "isa", "kenaz"], "other runes: %s" % [after])
-	equal(fickle.check({"type": "reroll"}), "no_reroll", "only once")
-	var heir: Simulation = _simulation({"nodes": {"heritage": 1, "second_thoughts": 1}, "first_rune": "isa"})
-	equal(heir.state.offers, [["isa"]] as Array[Array], "the chosen rune")
-	equal(heir.check({"type": "reroll"}), "no_reroll", "it is not an offer to change")
-	heir.apply({"type": "choose_rune", "choice": 0})
-	equal(heir.apply({"type": "inscribe", "rune": "isa", "tower": "lookout"}), "", "inscribed before the first wave")
+func test_runes_of_the_elites() -> void:
+	equal(_simulation({}).check({"type": "reroll"}), "no_reroll", "without the node")
+	for match_seed: int in 30:
+		var fickle := Simulation.new(content_with(), TEST_LEVEL, match_seed, {"loadout": Loadout.from_data({"nodes": {"second_thoughts": 1}})})
+		var before: Array[String] = fickle.state.planned_runes.duplicate()
+		equal(fickle.apply({"type": "reroll"}), "", "changed once")
+		check(not before.slice(0, 3).has(fickle.next_rune()), "%s instead of %s" % [fickle.next_rune(), before])
+		equal(fickle.state.planned_runes.slice(1), before.slice(1), "only the next one")
+		equal(fickle.check({"type": "reroll"}), "no_reroll", "only once")
+	var wise: Simulation = _with("odins_eye")
+	SimRunes.fall(wise.state, 0, Vector2.ZERO)
+	var offer: Array = wise.state.offers[0]
+	check(offer.size() == 2 and offer[0] == wise.next_rune() and offer[1] != offer[0], "one of two: %s" % [offer])
+	check(wise.state.runes.is_empty(), "nothing before the choice")
+	equal(wise.apply({"type": "choose_rune", "choice": 1}), "", "chosen")
+	equal(wise.state.runes, [offer[1]] as Array[String], "the bag")
+	var heir: Simulation = _simulation({"nodes": {"heritage": 1}, "first_rune": "isa"})
+	equal(heir.state.runes, ["isa"] as Array[String], "the chosen rune")
+	heir.apply({"type": "build", "tower": "lookout", "cell": [3, 3]})
+	equal(heir.apply({"type": "inscribe", "rune": "isa", "cell": [3, 3]}), "", "inscribed before the first wave")
 
 
 func test_rafts() -> void:

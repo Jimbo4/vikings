@@ -30,7 +30,9 @@ func _draw() -> void:
 		_draw_mark(cell, "cell_mark", Palette.GOLD)
 	if placement == null:
 		return
-	if not placement.is_raft():
+	if placement.is_rune():
+		_draw_rune_targets()
+	elif not placement.is_raft():
 		_draw_tower()
 
 
@@ -61,6 +63,17 @@ func _draw_dot(pos: Vector2, colour: Color) -> void:
 
 func _draw_mark(cell: Vector2i, symbol: String, colour: Color = Color.WHITE) -> void:
 	SpriteSheet.find("ui/" + symbol).draw(self, 0, layout.to_canvas(SimGrid.center(cell)), false, 0.0, colour)
+
+
+## Every tower that can take the rune, also in place of another one.
+func _draw_rune_targets() -> void:
+	for tower: Tower in simulation.state.towers:
+		var error: String = simulation.check({"type": "inscribe", "rune": placement.rune, "cell": tower.cell})
+		var is_open: bool = error in ["", "no_free_slot"]
+		if tower.cell == placement.cell:
+			_draw_mark(tower.cell, "cell_ok" if is_open else "cell_no")
+		elif is_open:
+			_draw_mark(tower.cell, "cell_mark")
 
 
 func _draw_tower() -> void:

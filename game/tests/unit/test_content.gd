@@ -16,7 +16,7 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"bindrunes.loyly.zone": "fog",
 		"bindrunes.loyly.runes": ["kenaz", "sauna"],
 		"reactions.shatter.status": [],
-		"rules.rune_target": "enemy",
+		"rules.max_generations": "three",
 		"levels.test.waves.0.groups.0.enemy": "submarine",
 		"levels.test.rafts": ["titanic"],
 		"rules.rubies.easy": {"won": 3},

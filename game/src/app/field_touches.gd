@@ -1,6 +1,6 @@
 class_name FieldTouches
 extends Node
-## Touches of the player: dragging towers and rafts from the panel to the field,
+## Touches of the player: dragging towers, rafts and runes from the panel to the field,
 ## and choosing a tower already built.
 
 ## A finger hides what is under it: the piece stands on its tip, one cell above. A
@@ -68,7 +68,10 @@ func _drag(event: InputEventMouse) -> void:
 	_hold_at(piece, event)
 	# Going back to the panel is the way to change idea.
 	if _battle.layout.in_field(_battle.layout.to_canvas(piece.held_at)) and event.position.y < _battle.layout.panel.position.y:
+		var before: Vector2i = piece.cell
 		piece.aim(piece.held_at)
+		if piece.is_rune() and piece.has_cell() and piece.cell != before:
+			_tell_fusion(piece)
 	else:
 		piece.clear()
 	_battle.dragged.follow(piece)
@@ -78,6 +81,15 @@ func _hold_at(piece: Placement, event: InputEventMouse) -> void:
 	var by_finger: bool = event.device == InputEvent.DEVICE_ID_EMULATION
 	var centre: Vector2 = event.position + (finger_offset(piece) if by_finger else Vector2.ZERO)
 	piece.held_at = (centre - _battle.layout.field) / BattleLayout.CELL
+
+
+## What the rune would make with those of the tower below it.
+func _tell_fusion(piece: Placement) -> void:
+	var tower: Tower = _battle.simulation.state.tower_at[piece.cell]
+	var text: String = tr("tower.%s.name" % tower.type)
+	for id: String in _battle.simulation.fusions(tower, piece.rune):
+		text += ": " + tr("bindrune.%s.name" % (id if _battle.simulation.state.known_bindrunes.has(id) else "unknown"))
+	_battle.notify(text)
 
 
 func _press(pos: Vector2) -> void:

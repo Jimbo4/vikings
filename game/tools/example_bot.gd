@@ -1,6 +1,6 @@
 extends Bot
 ## Simple player used as an example and by the smoke tests. It builds on the
-## spots that see most of the route, fuses its runes on one tower type and
+## spots that see most of the route, fuses its runes on the towers of one type and
 ## upgrades with the spare gold.
 ##
 ## Arguments: "towers" (build order, repeated), "main" (type that gets the
@@ -27,8 +27,9 @@ func start(simulation: Simulation) -> void:
 
 
 func act(simulation: Simulation) -> void:
-	if not simulation.state.offers.is_empty():
-		_pick_rune(simulation)
+	while not simulation.state.offers.is_empty():
+		simulation.apply({"type": "choose_rune", "choice": 0})
+	_inscribe(simulation)
 	if _use_rafts and _built >= RAFTS_AFTER and not simulation.state.has_enemies() and _raft_wave != simulation.state.waves_started:
 		_raft_wave = simulation.state.waves_started
 		_buy_raft(simulation)
@@ -56,15 +57,14 @@ func _buy_raft(simulation: Simulation) -> void:
 		simulation.apply(best)
 
 
-func _pick_rune(simulation: Simulation) -> void:
-	var offer: Array = simulation.state.offers[0]
-	var owned: Array = simulation.state.inscriptions[_main]
-	var choice: int = 1 if owned.has(offer[0]) else 0
-	var rune: String = offer[choice]
-	simulation.apply({"type": "choose_rune", "choice": choice})
-	for type: String in [_main] + _order:
-		if simulation.apply({"type": "inscribe", "rune": rune, "tower": type}) == "":
-			return
+## Each rune goes on the first tower with a free slot, those of the main type before.
+func _inscribe(simulation: Simulation) -> void:
+	var towers: Array = simulation.state.towers.filter(func(tower: Tower) -> bool: return tower.type == _main)
+	towers += simulation.state.towers.filter(func(tower: Tower) -> bool: return tower.type != _main and tower.profile != null)
+	for rune: String in simulation.state.runes.duplicate():
+		for tower: Tower in towers:
+			if simulation.apply({"type": "inscribe", "rune": rune, "cell": tower.cell}) == "":
+				break
 
 
 func _build_next(simulation: Simulation) -> bool:
