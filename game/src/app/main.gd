@@ -19,3 +19,4 @@ func _ready() -> void:
 	battle.settings = Settings.open()
 	add_child(battle)
 	battle.start(content, FIRST_LEVEL, randi())
+	battle.open_title()

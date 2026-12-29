@@ -6,6 +6,7 @@ const HELP := """Usage: godot --path game --script res://tools/shoot.gd -- [opti
   --size=WxH     Screen size in pixels, of any size (default 648x1404).
   --locale=it    Language (default it).
   --seed=N       Seed of the match (default 1).
+  --title=1      Start from the title screen, like the real game (default 0).
 
 Steps, in order. Positions are canvas units, 216 wide on phones:
   tap:X,Y        Touch and release.
@@ -34,7 +35,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var options: Dictionary = {"size": "648x1404", "locale": "it", "seed": "1"}
+	var options: Dictionary = {"size": "648x1404", "locale": "it", "seed": "1", "title": "0"}
 	var steps: PackedStringArray = []
 	for argument: String in OS.get_cmdline_user_args():
 		var pair: PackedStringArray = argument.trim_prefix("--").split("=", true, 1)
@@ -57,6 +58,8 @@ func _run() -> void:
 	root.add_child(_device)
 	_player = ScreenPlayer.new(_device, Content.load_default(), int(options["seed"]))
 	_battle = _player.battle
+	if options["title"] == "1":
+		_battle.open_title()
 	await _frames(2)
 	for step: String in steps:
 		await _do(step.get_slice(":", 0), step.substr(step.find(":") + 1))

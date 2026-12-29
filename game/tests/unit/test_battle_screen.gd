@@ -238,6 +238,16 @@ class IdleBot extends Bot:
 		simulation.apply({"type": "start_wave"})
 
 
+func _touch(pos: Vector2) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		event.position = pos
+		event.global_position = pos
+		_screen.push_input(event, true)
+
+
 ## The other tests open the battle alone: here touches cross the real main scene.
 func test_touches_reach_the_field_in_the_main_scene() -> void:
 	_screen = SubViewport.new()
@@ -247,13 +257,15 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	_screen.add_child(main)
 	var battle: Battle = main.get_children().filter(func(child: Node) -> bool: return child is Battle)[0]
 	battle.set_process(false)
+	battle.advance(0.5)
+	check(battle.is_stopped() and not battle._interface.visible, "the title screen waits")
+	var field: Vector2 = battle.layout.to_canvas(SimGrid.center(ROCK))
+	_touch(field)
+	equal(battle._planning.marked_cell, SimGrid.NO_CELL, "the field cannot be used yet")
+	_touch(battle.layout.panel.position + Vector2(BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT) / 2.0)
 	battle.advance(0.0)
+	check(not battle.is_stopped() and battle._interface.visible, "the match starts")
 	battle.begin_tower("lookout")
-	var event := InputEventMouseButton.new()
-	event.button_index = MOUSE_BUTTON_LEFT
-	event.pressed = true
-	event.position = battle.layout.to_canvas(SimGrid.center(ROCK))
-	event.global_position = event.position
-	_screen.push_input(event, true)
+	_touch(field)
 	equal(battle.placement.cell, ROCK, "cell of the tower")
 	_close()

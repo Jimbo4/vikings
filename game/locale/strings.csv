@@ -100,6 +100,7 @@ ui.victory,The fjord holds!,Il fiordo resiste!
 ui.victory_text,The vikings celebrate. They were hoping for a turn.,I vichinghi festeggiano. Speravano toccasse a loro.
 ui.defeat,Everyone to Valhalla!,Tutti nel Valhalla!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
+ui.play,Play,Gioca
 ui.play_again,Play again,Rigioca
 ui.inscribe,Choose a tower,Scegli una torre
 ui.touch_rune,Touch a rune to see what it does.,Tocca una runa per vedere cosa fa.

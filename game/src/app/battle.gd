@@ -55,6 +55,8 @@ var _shouts: Shouts
 var _runes: RuneWindow
 var _discovery: DiscoveryWindow
 var _end: EndWindow
+## Null once the player has started.
+var _title: TitleScreen
 
 
 func _init() -> void:
@@ -107,6 +109,22 @@ func start(content: Content, level_id: String, match_seed: int) -> void:
 	_terrain.show_level(simulation.state.grid, simulation.state.level["map"])
 
 
+## The fjord waits behind the logo until the player starts.
+func open_title() -> void:
+	_title = TitleScreen.new()
+	_title.finished.connect(_close_title)
+	add_child(_title)
+	_interface.hide()
+	_arrange()
+
+
+func _close_title() -> void:
+	_title.queue_free()
+	_title = null
+	_interface.show()
+	sounds.play("ui_open")
+
+
 func restart() -> void:
 	start(_content, _level_id, randi())
 
@@ -150,6 +168,8 @@ func _arrange() -> void:
 		panel.position = layout.panel.position
 	for window: Modal in [_runes, _discovery, _end]:
 		window.arrange()
+	if _title != null:
+		_title.arrange(layout)
 	UiKit.place(_notice, Rect2(layout.left + 8.0, layout.shore.position.y - 40.0, BattleLayout.WIDTH - 16.0, 28.0))
 
 
@@ -176,7 +196,7 @@ func advance(delta: float) -> void:
 	_actors.feel.advance(real_clock)
 	if _actors.feel.is_holding():
 		delta = 0.0
-	if not is_stopped() or simulation.is_over():
+	if not is_stopped() or simulation.is_over() or _title != null:
 		_clock += delta * speed
 	if not is_stopped():
 		_pending = minf(_pending + delta * speed * SimState.TICK_RATE, MAX_STEPS)
@@ -203,7 +223,7 @@ func advance(delta: float) -> void:
 
 
 func is_stopped() -> bool:
-	return paused or simulation.is_over() or _runes.visible or _discovery.visible or _is_placing_raft()
+	return _title != null or paused or simulation.is_over() or _runes.visible or _discovery.visible or _is_placing_raft()
 
 
 ## Rafts go in the water only between two waves: the countdown waits for them.
@@ -350,7 +370,7 @@ func sell_selected() -> void:
 
 ## Touches on the field that no button used.
 func _unhandled_input(event: InputEvent) -> void:
-	if simulation == null or simulation.is_over():
+	if simulation == null or simulation.is_over() or _title != null:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_press(event.position)

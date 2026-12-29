@@ -14,7 +14,7 @@
 
 **Poi, nell'ordine di GM:**
 - [x] suoni di ART con interruttore (si vede in pausa, sul bordo destro) e tre note di GM sull'interfaccia
-- [ ] schermata iniziale: logo sul fiordo e un pulsante; icona in `project.godot` e nella versione web. Dopo l'avviso di ART che `ui/logo` e icona sono esportati. Poi rigenerare la versione web e avvisare GM
+- [x] schermata iniziale (`src/ui/title_screen.gd`), icona e nome dell'app; versione web rigenerata
 - [x] D3 b) scosse, lampi, fermi immagine, numeri, raggio del Valhalla (`src/view/impact_feel.gd`, `damage_numbers.gd`); U-06 misurato in `test_impact_feel.gd`
 - [ ] D3 c) prestazioni; d) riordino (`battle.gd` supera le 400 righe)
 
@@ -37,3 +37,5 @@
 - La striscia sotto la barra mostra la prossima ondata con gli sprite ritagliati; se esiste `ui/enemy_<id>` (al massimo 26x17 px) usa quello.
 - Le rune si scelgono e si incidono nello stesso foglio: la runa offerta è presa solo quando si tocca una torre. Chiudendo il foglio resta in attesa nel pannello.
 - `game/build/web` è la versione condivisa: per le prove usare `game/tools/web.sh build CARTELLA` e `serve CARTELLA`.
+- `shoot.gd --title=1` parte dalla schermata iniziale. Il nome in `project.godot` ora è Next Stop Valhalla: `user://` ha cambiato cartella.
+- Icona adattiva di Android (M3): chiedere ad ART il primo piano trasparente, `app_1024` verrebbe tagliata.
