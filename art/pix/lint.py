@@ -80,7 +80,7 @@ def _simple(s: Sprite) -> list[str]:
     for name, part in drawn.items():
         used = {k for row in part.px for k in row}
         for group, keys in groups.items():
-            if group != "ink" and len(used & set(keys)) > MAX_TONES:
+            if group != "ink" and "tones" not in s.lint and len(used & set(keys)) > MAX_TONES:
                 out.append(f"part {name}: {len(used & set(keys))} tones of {group}, limit {MAX_TONES}")
         if "detail" not in s.lint and (small := too_small(part, s.lint.get("edge", ""), not s.parts)):
             out.append(f"part {name}: details under {DETAIL} px at {small[:3]}")

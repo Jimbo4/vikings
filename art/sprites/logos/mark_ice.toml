@@ -1,0 +1,8 @@
+# The winged V of the same proposal, for the icon.
+generator = "wordmark.mark"
+pivot = [0, 0]
+[params]
+design = "ice"
+[lint]
+tones = "carved letters need light, middle and shade (D-025)"
+detail = "edges of carved letters, seen large"

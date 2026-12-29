@@ -1,0 +1,8 @@
+# A. Giant carved V, two lines at its side. Proposal for D-025.
+generator = "wordmark.title"
+pivot = [0, 0]
+[params]
+design = "gold"
+[lint]
+tones = "carved letters need light, middle and shade (D-025)"
+detail = "edges of carved letters, seen large"
