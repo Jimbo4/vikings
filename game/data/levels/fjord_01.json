@@ -112,7 +112,7 @@
     }
   ],
   "difficulties": {
-    "easy": { "gold": 20, "hp_factor": 0.75, "thin_groups_from": 3 },
+    "easy": { "gold": 20, "hp_factor": 0.6, "thin_groups_from": 3 },
     "medium": {},
     "hard": {
       "hp_factor": 1.2,

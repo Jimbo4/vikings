@@ -227,3 +227,9 @@ Rapporto di QA in `qa/reports/m2-balance.md` (9e19c62). Il limite di 4 (D-030) n
 - **Si deve capire guardando:** un colpo ridotto almeno della metà dall'armatura rimbalza con una scintilla grigia e un suono metallico; un colpo pesante mostra l'impatto normale. Senza questo segno la regola sembra un difetto.
 - **Accettato per ora** il 68% della sola Vedetta: il bot conosce la rotta. Si riguarda con le torri del gruppo C.
 - **Le 5 rocce restano**, anche se la misura che le proponeva era in parte falsata: con i nuovi valori le zattere valgono 82% contro 50%.
+
+## D-036: gruppo A approvato
+Rapporto di QA in `qa/reports/m2-group-a.md` (9e396e3), prova di GM dall'avvio vero con tocchi simulati su 39cf8cb: trascinamento, posa rifiutata, salto e impatto come in D-032 e D-034.
+- **Facile:** vita dei nemici x0,6. Il bot di esempio passa dal 45% a 73 vittorie su 80. Medio e difficile restano come sono.
+- **Pubblicazione** appena DEV corregge i due difetti lievi di QA (errore nel registro con un salvataggio alterato, scintilla dell'armatura poco leggibile).
+- **Per il gruppo B:** il Braciere non è la torre migliore contro nessuna classe. Il ghiaccio del livello 2 può dargli un ruolo proprio: sciogliere le lastre.
