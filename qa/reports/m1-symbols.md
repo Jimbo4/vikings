@@ -1,6 +1,6 @@
 # M1: controllo dei simboli e della leggibilità
 
-**Esito attuale: tutto approvato, anche nello stile semplificato e nelle rune grandi (commit f1a247f). Nessun punto aperto.**
+**Esito attuale: tutto approvato, anche nello stile semplificato e nelle rune grandi e piccole (commit 3072c7c). `runes_small` può uscire da `hold`.**
 
 ## Stile semplificato (D-016), 29/12/2026
 
@@ -14,7 +14,9 @@
 
 **Corretto in f1a247f e ricontrollato: Kenaz + Isa.** Ora il fuoco è al centro e il ghiaccio ai lati, visibili su tutti e tre i colpi. Prima `layer_isa` stava sopra `layer_kenaz` nello stesso punto e del fuoco restava solo un bordo rosso.
 
-**Rune grandi per la scelta (`art/sprites/runes_large`, f1a247f): approvate.** Stessi cinque segni, provati dritti, specchiati e ruotati. Hagalaz resta sempre dritta, come nella versione piccola. Consiglio, gravità bassa: il foro di Thurisaz è di 2 px e il segno sembra quasi un triangolo pieno; un tratto più sottile lo aprirebbe.
+**Rune grandi per la scelta (`art/sprites/runes_large`, f1a247f): approvate.** Stessi cinque segni, provati dritti, specchiati e ruotati. Hagalaz resta sempre dritta, come nella versione piccola. Il foro di Thurisaz, prima quasi chiuso, è stato aperto in 3072c7c.
+
+**Rune piccole accanto al prezzo (`art/sprites/runes_small`, 9 px, 3072c7c): approvate.** Provate dritte, specchiate, ruotate e in grigio nella scena `battle_compact`: si distinguono tutte dal segno, senza bisogno del colore. Devono restare sempre dritte e sul fondo scuro del pannello. Da guardare in Q3 sul telefono: Thurisaz a 9 px somiglia al triangolo del pulsante dell'ondata.
 
 **Chiusi nella schermata finta:** la carta scelta ora si distingue bene in grigio, il masso ha l'ombra staccata. Da rivedere nel gioco vero in Q3.
 
