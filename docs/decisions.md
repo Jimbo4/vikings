@@ -143,3 +143,6 @@ Richiesta dell'utente: al posto delle corna, la V porta **due ali da elmo vichin
 - "Valhalla" domina: lettere più grandi, massicce e spigolose, come intagliate, con spessore e luce. "Next Stop" è più piccolo ma ben agganciato, parte dello stesso blocco.
 - Deve reggere da solo su qualsiasi sfondo, e la sola V alata deve funzionare come icona dell'app.
 - Le ali non devono ricordare aquile araldiche o emblemi militari: niente ali tese in orizzontale né simboli al centro. Controllo di QA come per i simboli (D-006).
+
+**Proposte di ART e controllo di QA** (`qa/reports/m1-symbols.md`): A (oro) e C (rosso) approvate; B (ghiaccio) solo con V più larga, punta piatta, colore pieno e fondo blu. GM e ART consigliano la A. **La scelta spetta all'utente, in attesa.**
+Per qualsiasi versione: mai la V bianca senza ali, mai strisce arancioni e nere, niente al centro della V.
