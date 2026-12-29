@@ -1,0 +1,52 @@
+# M1: controllo dei simboli e della leggibilità
+
+**Esito: 9 simboli su 10 approvati. Due blocchi prima di A3:** la bindrune Löyly e le saette parallele di torri vicine. Provato il 29/12/2026 sul commit 2eef236.
+
+Comandi: da `art/`, `uv run pix symbols`, `uv run pix scene shots`, `uv run pix scene battle`, le ultime due anche con `--grey`. `shots` mostra 5 coppie di rune su 10 e non contiene Thurisaz + Berkano: ho composto le altre fuori dal repository, con gli sprite veri e le regole di `STYLE.md`.
+
+## Simboli (D-006)
+
+| Simbolo | Esito | Nota |
+|---|---|---|
+| `loyly` | **Respinto** | I due fili di vapore bianchi, affiancati e a zigzag, a dimensione reale si leggono "SS" |
+| `hagalaz` | Approvato, solo dritto | Ruotato di 90 gradi è una Z, senza il tratto centrale del Wolfsangel. La Z da sola può però ricordare il simbolo militare russo: confermo che non si ruota **mai**, nemmeno in animazioni e annunci |
+| `kenaz`, `isa`, `thurisaz`, `berkano` | Approvati | Nessuna forma esclusa, nemmeno specchiati o ruotati |
+| `aurora`, `muspell_fan`, `skadi_hail`, `surtr_rain` | Approvati | `skadi_hail` ha raggi staccati e disuguali: non è una stella a sei punte né un sole nero. Mantenerlo così |
+
+## Da correggere prima di A3
+
+**1. Critico: `loyly` (ART).** Sostituire i due fili con **una sola nuvola** tonda, oppure con un filo unico che si allarga. Non bastano tre fili o due specchiati: a 21 px restano segni a S affiancati. Rimandare a QA la tavola aggiornata.
+
+**2. Critico: saette parallele (ART e DEV).**
+- **Thurisaz + Berkano è accettabile:** i tre colpi sono aperti a ventaglio, con angoli diversi, in tutte le 5 direzioni provate.
+- **Il problema è un altro caso:** due Vedette vicine con Thurisaz che tirano nella stessa direzione. Se i colpi hanno lo stesso fotogramma escono due saette identiche e parallele, proprio ciò che D-006 vieta. `STYLE.md` regola solo Berkano.
+- `layer_thurisaz` ha 2 fotogrammi, quindi anche nel ventaglio due colpi su tre coincidono sempre.
+- **Proposta:** ART disegna una scarica irregolare che non sembri una S in verticale (rami corti, spessore variabile) in almeno 4 fotogrammi. DEV sceglie il fotogramma iniziale dall'identificativo del colpo e non dal tempo, così due colpi vicini non sono mai uguali.
+- **Per riprodurlo:** in una scena, due elementi con `layers = ["arrow", "layer_thurisaz"]`, `angle = 90`, stesso `frame`, a 18 px di distanza.
+
+## Leggibilità (A-03)
+
+**Superato:** a 2x e in scala di grigi si distinguono le 4 torri, i 3 nemici, le 5 rune e le 4 bindrune approvate. Il volante si riconosce dall'ombra staccata, le caselle libere dagli angoli chiari. I dieci vichinghi hanno sagome diverse.
+
+Da migliorare, in ordine:
+
+| Gravità | Chi | Problema | Proposta |
+|---|---|---|---|
+| Alta | ART | La carta selezionata sparisce in grigio: fondo blu e fondo normale hanno contrasto 1,03:1, i bordi 1,42:1 | Alzare la carta di 2-3 px o aggiungere una freccia |
+| Media | ART | La saetta copre la freccia e gran parte del fuoco: in Kenaz + Thurisaz si fatica a vedere entrambi gli effetti, contro la regola della somma | Saetta in parte dietro il corpo, o più corta davanti |
+| Media | ART, DEV | Il masso in volo sopra una zattera sembra appoggiato | Ombra staccata sotto i colpi ad arco, come per i volanti |
+| Media | ART | Barra della vita: rosso scuro su fondo, 2,39:1 | Usare `red_3` (4,03:1) |
+| Bassa | ART | Segni di Kenaz (2,42:1) e Berkano (2,78:1) deboli sulla pietra | Fondo dietro al segno `red_2` (5,28:1) e `green_2` (5,19:1) |
+| Bassa | ART | Hagalaz si legge come una N | Traversa più corta e meno inclinata |
+| Bassa | ART | `pyproject.toml` usa ancora il nome "runefjord" | Rinominare |
+
+## Richiesta per i prossimi controlli
+
+ART completa `shots` con tutte le 10 coppie, il ventaglio in verticale e due torri vicine che tirano in parallelo. Così il controllo si ripete con un comando.
+
+## Non provato
+
+- Animazioni in movimento e lampi: si vedono solo nel gioco (Q3).
+- Lettura su un telefono vero e simulazione di daltonismo (U-04, M2).
+- Nemici nelle altre direzioni, torri di grado 2 e 3, stati ed effetti di impatto: non ancora disegnati.
+- Il giudizio sui simboli è di un revisore del team, non un parere legale.
