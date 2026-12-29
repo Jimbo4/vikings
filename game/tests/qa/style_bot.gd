@@ -19,14 +19,13 @@ extends Bot
 ##   max_towers  stops building at this number and only upgrades
 ##   save        how much more than the gold in hand a purchase may cost before
 ##               the bot prefers a cheaper one
-##   ignore      enemy types that the purchases do not take into account
 ##   random      true plays random accepted moves, never selling or undoing
 
 const TowerValue := preload("res://tests/qa/tower_value.gd")
 const DEFAULTS: Dictionary = {
 	"weights": {},
 	"main": "", "second": "", "runes": [], "use_runes": true, "rafts": "best", "call": "ready",
-	"max_towers": 14, "save": 1.3, "ignore": [], "random": false,
+	"max_towers": 14, "save": 1.3, "random": false,
 }
 
 var _style: Dictionary
@@ -45,7 +44,7 @@ func start(simulation: Simulation) -> void:
 	_style = DEFAULTS.merged(arguments, true)
 	if _style["random"]:
 		return
-	_value = TowerValue.new(simulation, _style["weights"], _style["ignore"])
+	_value = TowerValue.new(simulation, _style["weights"])
 
 
 func act(simulation: Simulation) -> void:

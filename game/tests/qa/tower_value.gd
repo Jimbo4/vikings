@@ -19,8 +19,6 @@ var _content: Content
 ## Factor of each tower type: 0 forbids it, 1 trusts the estimate, "*"
 ## stands for the types not named. Empty allows all.
 var _weights: Dictionary
-## Enemy types that the player does not prepare for (G-23).
-var _ignored: Array
 ## Cells of the current route and of the straight flight.
 var _route: Array[Vector2] = []
 var _flight: Array[Vector2] = []
@@ -29,11 +27,10 @@ var _exposure: Dictionary[Array, float] = {}
 var _opening: String = ""
 
 
-func _init(simulation: Simulation, weights: Dictionary, ignored: Array = []) -> void:
+func _init(simulation: Simulation, weights: Dictionary) -> void:
 	_simulation = simulation
 	_content = simulation.state.content
 	_weights = weights
-	_ignored = ignored
 	refresh()
 
 
@@ -78,7 +75,7 @@ func best_raft(rafts: Array[Dictionary], can_build: bool) -> Dictionary:
 		var ratio: float = (_score(towers, threats) - before) / maxi(raft["cost"], 1)
 		for type: String in _content.towers:
 			var cost: int = raft["cost"] + _simulation.build_cost(type)
-			if not can_build or cost > _simulation.state.gold or _weight(type) <= 0.0 or _is_locked(type):
+			if not can_build or cost > _simulation.state.gold or _weight(type) <= 0.0 or not _is_allowed(type):
 				continue
 			for cell: Vector2i in raft["cells"]:
 				var more: Array[Dictionary] = towers.duplicate()
@@ -139,7 +136,7 @@ func best_purchase(budget: int, max_towers: int) -> Dictionary:
 		return best
 	for type: String in _content.towers:
 		var cost: int = _simulation.build_cost(type)
-		if cost > budget or _weight(type) <= 0.0 or _is_locked(type):
+		if cost > budget or _weight(type) <= 0.0 or not _is_allowed(type):
 			continue
 		for cell: Vector2i in _free_cells():
 			var more: Array[Dictionary] = towers.duplicate()
@@ -167,6 +164,11 @@ func _better(best: Dictionary, command: Dictionary, cost: int, gain: float) -> D
 
 func _is_locked(type: String) -> bool:
 	return not _simulation.state.unlocked.has(type)
+
+
+## Unlocked and below the limit of its type (D-030).
+func _is_allowed(type: String) -> bool:
+	return not _is_locked(type) and _simulation.tower_count(type) < _simulation.tower_limit(type)
 
 
 func _weight(type: String) -> float:
@@ -203,8 +205,6 @@ func _threats() -> Array[Dictionary]:
 		var guardian: Dictionary = waves[index]["guardian"]
 		for group: Dictionary in waves[index]["groups"] + ([] if guardian.is_empty() else [guardian.merged({"count": 1})]):
 			var data: Dictionary = _content.enemies[group["enemy"]]
-			if _ignored.has(group["enemy"]) or _ignored.has(data["kin"]):
-				continue
 			var entry: Dictionary = found.get(group["enemy"], {"data": data, "hp": 0.0, "weight": 0.0})
 			entry["hp"] = maxf(entry["hp"], _health(data) * waves[index]["hp_factor"])
 			entry["weight"] += float(group["count"]) * data["vikings"]
