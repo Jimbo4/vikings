@@ -1,0 +1,8 @@
+# A tower has been won: confetti around it, in the panel or on the field. Pivot at the feet of the tower.
+generator = "effects.confetti"
+pivot = [32, 54]
+[params]
+size = [64, 62]
+colours = "jr6CV"
+[lint]
+detail = "pieces of paper may overlap"

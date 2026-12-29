@@ -1,0 +1,36 @@
+# The four guardians on the fjord, at the size of the game, beside common enemies.
+extends = ["_match"]
+size = [270, 390]
+origin = [3, 0]
+[[object]]
+sprite = "smuggler"
+animation = "side"
+cell = [3, 1.6]
+[[object]]
+sprite = "flagship"
+animation = "down"
+cell = [8, 2.6]
+[[object]]
+sprite = "skiff"
+animation = "side"
+cell = [6, 5.7]
+flip = true
+[[object]]
+sprite = "shield_ship"
+animation = "down"
+cell = [1.4, 5.6]
+[[object]]
+sprite = "raven_chief"
+animation = "down"
+cell = [4, 8.6]
+z = 40
+[[object]]
+sprite = "elder_drake"
+animation = "down"
+cell = [8, 11.2]
+z = 40
+[[object]]
+sprite = "hel_drake"
+animation = "down"
+cell = [1.6, 12.6]
+z = 40

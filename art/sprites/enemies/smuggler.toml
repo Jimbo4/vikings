@@ -1,0 +1,227 @@
+# Guardian of wave 2: the smuggler"s barge, with the catapult on board. `down`, `side` (mirrored by the game), `up`.
+size = [64, 58]
+pivot = [32, 46]
+size_class = "guardian"
+body = ["hull", "hull_front", "sail", "sail_front", "cargo"]
+[lint]
+outline = "wakes, shadows and the tower on board bring their own edges"
+detail = "the tower on board is the finished one"
+tones = "the tower on board is the finished one"
+colours = "guardian and tower together"
+[parts.hood]
+grid = """
+.22222222.
+2222222222
+2222222222
+22......22
+22......22
+22......22
+22......22
+22......22
+22......22
+"""
+[parts.hood_back]
+grid = """
+.22222222.
+2222222222
+2222222222
+2222222222
+2222222222
+2222222222
+2222222222
+2222222222
+2222222222
+"""
+[parts.head]
+grid = """
+11111111
+11111111
+11111111
+11F11F11
+11F11F11
+11111111
+11111111
+"""
+[parts.cloak]
+grid = """
+22222222
+22222222
+22222222
+22222222
+22222222
+22222222
+11111111
+11111111
+11111111
+"""
+[parts.cargo]
+sprite = "towers/catapult"
+animation = "idle_1"
+frame = 0
+outline = ""
+[parts.hull]
+grid = """
+oooooo..............................................oooooo
+ooooo................................................ooooo
+oooo..................................................oooo
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+.oooooooooooooooooooooooooooooooooooooooooooooooooooooooo.
+..oooooooooooooooooooooooooooooooooooooooooooooooooooooo..
+...oooooooooooooooooooooooooooooooooooooooooooooooooooo...
+....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+.....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+.......nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.......
+.........nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.........
+"""
+[parts.hull_front]
+grid = """
+ooooo....................................ooooo
+oooo......................................oooo
+ooo........................................ooo
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+.oooooooooooooooooooooooooooooooooooooooooooo.
+.oooooooooooooooooooooooooooooooooooooooooooo.
+..oooooooooooooooooooooooooooooooooooooooooo..
+..nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+.....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+......nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn......
+.......nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.......
+"""
+[parts.stem]
+grid = """
+pppp
+pppp
+pppp
+pppp
+pppp
+pppp
+pppp
+oooo
+oooo
+oooo
+oooo
+oooo
+"""
+[parts.mast]
+grid = """
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+"""
+[parts.sail]
+grid = """
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+iiijj66666jjjjj66666jjjj
+"""
+[parts.sail_front]
+grid = """
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+iiijj66666jjjjj66666jjjjj66666jjjjj6
+"""
+[parts.wake]
+outline = ""
+grid = """
+ff..........................................................ff
+ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+....ffffffffffffffffffff..............ffffffffffffffffffff....
+"""
+[parts.wake_front]
+outline = ""
+grid = """
+ff..............................................ff
+fffff........................................fffff
+...fffffff..............................fffffff...
+......fffffffff....................fffffffff......
+.........fffffffffff..........fffffffffff.........
+............ffffffffffffffffffffffffff............
+"""
+[animations.side]
+fps = 3
+base = [["wake", 1, 50]]
+frames = [
+  [["mast", 14, 4], ["sail", 3, 6], ["cloak", 49, 31], ["head", 49, 24], ["hood", 48, 22], ["cargo", 16, 8], ["hull", 3, 38]],
+  [["mast", 14, 3], ["sail", 3, 5], ["cloak", 49, 30], ["head", 49, 23], ["hood", 48, 21], ["cargo", 16, 7], ["hull", 3, 37]],
+]
+[animations.down]
+fps = 3
+base = [["wake_front", 7, 49]]
+frames = [
+  [["sail_front", 13, 3], ["cloak", 43, 30], ["head", 43, 23], ["hood", 42, 21], ["cargo", 12, 8], ["hull_front", 8, 37], ["stem", 29, 37]],
+  [["sail_front", 13, 2], ["cloak", 43, 29], ["head", 43, 22], ["hood", 42, 20], ["cargo", 12, 7], ["hull_front", 8, 36], ["stem", 29, 36]],
+]
+[animations.up]
+fps = 3
+base = [["wake_front", 7, 49]]
+frames = [
+  [["cargo", 12, 8], ["cloak", 43, 30], ["hood_back", 42, 21], ["hull_front", 8, 37], ["sail_front", 13, 6]],
+  [["cargo", 12, 7], ["cloak", 43, 29], ["hood_back", 42, 20], ["hull_front", 8, 36], ["sail_front", 13, 5]],
+]

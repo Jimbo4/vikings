@@ -180,6 +180,13 @@
     "gap": 1.0,
     "voices": 1
   },
+  "tower_unlocked": {
+    "files": [
+      "tower_unlocked.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
   "fire_lookout": {
     "files": [
       "fire_lookout_1.wav",

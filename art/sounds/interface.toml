@@ -160,3 +160,40 @@ at = 1.75
 low = 2600
 volume = 0.4
 decay = 0.3
+
+[tower_unlocked]
+about = "A guardian falls and its tower is yours: the lock clicks open, then a short proud call"
+kind = "event"
+echo = [0.15, 0.22]
+[[tower_unlocked.layer]]
+wave = "noise"
+low = 3200
+high = 900
+decay = 0.05
+volume = 0.5
+[[tower_unlocked.layer]]
+wave = "triangle"
+notes = ["E5", "B5"]
+step = 0.06
+low = 3000
+decay = 0.07
+volume = 0.6
+[[tower_unlocked.layer]]
+wave = "sine"
+fm = [1.0, 1.8]
+vibrato = [5, 0.008]
+attack = 0.02
+notes = ["G4", "C5", "E5", "G5"]
+step = 0.11
+at = 0.18
+hold = 0.05
+decay = 0.34
+[[tower_unlocked.layer]]
+wave = "triangle"
+freq = "C5"
+at = 0.51
+attack = 0.02
+hold = 0.12
+decay = 0.5
+low = 2600
+volume = 0.4

@@ -227,3 +227,25 @@ def stars(width: int = 30, height: int = 40, steps: int = 7, count: int = 5, fps
                         c.set(x + dx, y + dy, "y")
         frames.append(_outlined_inside(c, "i"))
     return _strip(frames, fps)
+
+
+def confetti(size: list[int], colours: str, pieces: int = 22, steps: int = 11, fps: int = 12, seed: int = 5):
+    """A cheerful burst from the feet of a tower: paper flies up, opens like a fan and falls. No flash."""
+    w, h = size
+    frames = []
+    for step in range(steps):
+        t = (step + 1) / (steps + 1)
+        c = Canvas(w, h)
+        for i in range(pieces):
+            side = (i + .5) / pieces * 2 - 1
+            high = h * (.3 + .5 * _hash(i, seed)) * (1.05 - .3 * abs(side))
+            x = w / 2 + side * (w / 2 - 4) * (1 - (1 - t) ** 2)
+            y = h - 8 - high * 4 * t * (1 - t)
+            if _hash(i, seed, 2) < (t - .65) * 2.6:
+                continue  # they go out one at a time
+            wide = (i + step) % 2 == 0  # each piece turns while it flies
+            for dx in range(4 if wide else 2):
+                for dy in range(2 if wide else 4):
+                    c.set(round(x) + dx - 1, round(y) + dy - 1, colours[i % len(colours)])
+        frames.append(c)
+    return _strip(frames, fps)

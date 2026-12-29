@@ -120,6 +120,6 @@ Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune
 | `viking_09` | Ketil il Vecchio | Elmo con le corna, barba bianca, ascia |
 | `viking_10` | Runa Ultimaparola | Chignon bianco, vestito viola, padella |
 
-Animazioni comuni: `idle` (batte il piede), `cheer` (esulta), `charge` (corre), `leap` (salta sul nemico; senza ombra, la traiettoria la dà il gioco). Mentre urlano gli occhi restano staccati dalla bocca.
+Animazioni comuni: `idle` (batte il piede), `talk` (dice una battuta: in ciclo finché c'è il fumetto), `cheer` (esulta), `charge` (corre), `leap` (salta sul nemico; senza ombra, la traiettoria la dà il gioco). Mentre urlano gli occhi restano staccati dalla bocca.
 
 Il verde della faccia di Helga (`sick`) è spento e serve solo a lei; quello acceso (`hel`) è solo dei nemici.

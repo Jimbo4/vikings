@@ -73,3 +73,12 @@ frames = [
   [["offhand", 3, 8], ["weapon", 22, 2], ["legs_run", 12, 19], ["body", 11, 14], ["head_shout", 12, 7], ["mouth", 14, 12], ["chin", 11, 14], ["hat", 10, 2]],
   [["offhand", 3, 13], ["weapon", 22, 10], ["legs_run", 12, 20], ["body", 11, 15], ["head_shout", 12, 8], ["mouth", 14, 13], ["chin", 11, 15], ["hat", 10, 3]],
 ]
+# A line in the bubble: the mouth opens and closes, the head nods, the gear follows once.
+[animations.talk]
+fps = 7
+frames = [
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head_shout", 10, 10], ["mouth", 12, 15], ["chin", 10, 18], ["hat", 8, 5]],
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+  [["offhand", 2, 13], ["weapon", 20, 8], ["legs", 11, 23], ["body", 10, 18], ["head_shout", 10, 10], ["mouth", 12, 15], ["chin", 10, 18], ["hat", 8, 5]],
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+]

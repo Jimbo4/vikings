@@ -31,6 +31,12 @@
       "count": 4,
       "fps": 8,
       "loop": false
+    },
+    "talk": {
+      "from": 16,
+      "count": 4,
+      "fps": 7,
+      "loop": true
     }
   }
 }
