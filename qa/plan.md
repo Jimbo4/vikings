@@ -43,14 +43,15 @@ Un comando che non risponde qui è di gravità bloccante, anche se tutti i test 
 | `qa/balance.py --pairs` | Ogni coppia di rune su ogni torre |
 | `game/tests/qa/rune_lab.gd` | Tutti gli insiemi fino a 6 rune, in laboratorio |
 
-Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia mentre si misura. Con M2 servono in `play.gd` le opzioni `--difficulty=ID` e `--nodes=ID,ID`; `balance.py` le passa già, insieme a `--level`.
+Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia mentre si misura. `balance.py --difficulty easy|medium|hard` gioca una difficoltà e ne controlla i traguardi; senza, il livello com'è vale come medio. Per il gruppo B serve in `play.gd` anche `--nodes=ID,ID`, che `balance.py` passa già.
 
 ## Il bot
 
 | Stile | Domanda |
 |---|---|
 | `random` | Si vince a caso? Il gioco si rompe? |
-| `mono_<torre>` | Basta una sola torre? |
+| `example` | Vince chi è inesperto? È il bot di esempio di DEV |
+| `mono_<torre>` | Basta un solo tipo di torre? |
 | `mixed` | Una difesa varia è competitiva? |
 | `menhir_hub` | Il Menhir è obbligatorio? |
 | `no_<torre>` | Ogni torre è utile ma non obbligatoria? |
@@ -72,27 +73,26 @@ Livello 1, difficoltà media, albero vuoto (D-015).
 |---|---|---|
 | Build diverse che vincono almeno il 60% | almeno 3, diverse per torre principale o bindrune | Blocca il passaggio a M2 |
 | Vittorie di `random` | sotto il 10% | Livello troppo facile |
-| Miglior `mono` rispetto alla miglior build mista | sotto il 60% delle sue vittorie | Strategia dominante |
+| Ogni `mono` (G-23) | sotto il 30% | Strategia dominante |
 | Quota di danno di una torre, media delle vittorie | sotto il 50% | Strategia dominante |
 | Vittorie togliendo una torre qualsiasi | almeno la metà di prima | Torre obbligatoria |
 | `no_runes` | almeno 30 punti sotto `mixed` | Le rune non contano |
 | Ogni runa (G-17) | almeno una build che la usa vince almeno il 60% | Runa inutile |
 | `rush` contro `patient` | differenza sotto 20 punti | Scelta finta |
-| `blind_<nemico>`: il bot non si prepara a quel nemico (G-23) | sotto il 30% | La classe non chiede una risposta propria |
-| `mixed` contro `no_rafts` (G-29) | almeno 10 punti in più | Zattere inutili |
+| `mixed` contro `no_rafts` (G-29) | almeno 20 punti in più | Zattere inutili |
 | Torri su zattere nelle vittorie (G-29) | almeno un terzo | Troppa roccia, o zattere poco utili |
 | Reazioni di M1 (elenco sotto) | tutte presenti in almeno il 20% delle partite `mixed` | Il mare non reagisce |
 | Durata a velocità x1, pause escluse (G-27) | 4-6 minuti in almeno l'80% dei casi | Ritmo sbagliato |
 
 ### Difficoltà e Yggdrasil (G-20, da M2)
 
-Bot sulle 9 combinazioni di livello e difficoltà, con albero vuoto, a metà e completo. Soglie iniziali, da confermare con GM, sulla migliore build mista:
+Bot sulle 9 combinazioni di livello e difficoltà, con albero vuoto, a metà e completo. Con l'albero vuoto valgono i traguardi di `docs/m2.md`, che `balance.py` controlla su `example` (inesperto) e `mixed` (esperto); "quasi sempre" vale almeno il 95%, "quasi mai" al massimo il 5%. Le altre soglie sono iniziali, da confermare con GM, su `mixed`:
 
-| Difficoltà | Albero vuoto | A metà | Completo |
-|---|---|---|---|
-| Facile | almeno 90% | non misurata | `random` sotto il 50% |
-| Medio | 60-95% | almeno 90% | `random` e `no_runes` sotto il 50% |
-| Difficile | sotto il 30% | 60-90% | 80-95% |
+| Difficoltà | Vuoto, `example` | Vuoto, `mixed` | A metà | Completo |
+|---|---|---|---|---|
+| Facile | almeno 80% | almeno 95% | non misurata | `random` sotto il 50% |
+| Medio | 25-50% | almeno 80% | almeno 90% | `random` e `no_runes` sotto il 50% |
+| Difficile | al massimo 5% | 40-60% | 60-90% | 80-95% |
 
 Il bot costruisce senza esitare e vince più di una persona: le percentuali vanno lette così.
 
@@ -153,7 +153,7 @@ Da M2: vapore che fa emergere i sommersi, onda che sposta le fiamme.
 | G-19 | Posa con un nemico in campo, in pausa e nell'istante in cui ne entra uno; due zattere che si toccano per lo spigolo | Posa accettata, o barca che passa in diagonale |
 | G-21 | Fughe ripetute dello stesso vichingo, più fughe insieme, l'ultimo rimasto | Fumetto assente, ripetuto prima del tempo, fuori schermo o che ferma il gioco |
 | G-22 | Posa di zattere e torri, schermate comprese | Percorso mostrato, o un segnale che lo rivela |
-| G-23 | Stili `blind_<nemico>` | Vittorie sopra il 30% |
+| G-23 | Stili `mono_<torre>`; quinta torre dello stesso tipo, anche dopo una vendita; resa di ogni torre contro ogni classe a parità di oro | Vittorie dal 30% in su, limite superato, una classe in cui la Vedetta rende più di tutte |
 | G-24 | Serpente su curve strette, zattera posata prima dell'ondata, morte di ogni pezzo in ogni ordine, due serpenti insieme, gelo su un solo pezzo | Pezzi staccati o sulla roccia, pezzo vivo dopo la morte della testa, ondata che non finisce, vichinghi persi diversi da quelli dei pezzi rimasti |
 | G-25 | Laboratorio con ogni torre e runa; `pix scene shots` | Una runa che non cambia nulla, o che non si vede |
 | U-01 | Schermate a 1080x1920, 1080x2340, 1080x2520, 1170x2532, 750x1334, 1640x2360 e 2048x2732 | Comandi tagliati, coperti dal notch o non raggiungibili |

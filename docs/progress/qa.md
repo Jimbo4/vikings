@@ -14,12 +14,15 @@
 
 - Terzo giro (G-23, G-27, G-28, G-29) misurato su d8d5197: `qa/reports/m1-balance.md`. Proposta unica: 5 rocce invece di 8, dopo la prova degli amici.
 
+- M2 gruppo A, punto 1: il bot rispetta il limite per tipo (`tower_limit`), `balance.py --difficulty` controlla i traguardi di `docs/m2.md` e gioca anche il bot di esempio (`example`). Tolti gli stili `blind_`: G-23 è ridefinito.
+
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Aspettare la decisione di GM su rocce, Vedetta e G-23.
-- [ ] Prima di chiudere M1: 400 partite per stile sui valori finali (`qa/balance.py`), poi Q3.
+- [ ] Punto 2, quando DEV avvisa che limite e 5 rocce sono su `main`: `qa/balance.py --seeds 40 example mixed no_rafts mono_lookout mono_catapult mono_brazier mono_eagle_peak`, esito di mezza pagina.
+- [ ] Punto 3, alla consegna di DEV: giro unico su G-12, G-13, T-05 e tre difficoltà.
+- [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
