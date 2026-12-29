@@ -76,3 +76,11 @@ La schermata `art/scenes/battle.toml` e `art/STYLE.md` sono il riferimento per l
 
 ## D-017: scelte di DEV in M1-D1
 Confermate: i colpi di Berkano si dividono l'armatura, perché una fusione non deve mai essere peggiore; il ghiaccio appena formato non si frantuma nello stesso istante; con la runa sulla singola torre, venderla restituisce le rune; la vita dei nemici cresce con le ondate, purché ogni livello introduca difficoltà anche con nemici e combinazioni diverse.
+
+## D-018: stile semplificato approvato
+La schermata in `art/scenes/battle.toml` del commit 2ee1412 e le classi in `art/sizes.toml` sono il riferimento e sostituiscono D-014. Correzioni da fare durante la produzione, senza una nuova approvazione:
+- **Scogliere:** ora sembrano pannelli grigi. Servono una sagoma da montagna e una sola macchia di neve piatta, senza trama.
+- **Colori riservati:** nessun vichingo con la pelle o gli occhi verdi, che indicano i nemici.
+- **Volti:** ogni vichingo ha occhi ben visibili e una sagoma propria anche durante il salto.
+- **Fuoco sull'acqua:** una chiazza unita, non tre fiammelle separate.
+- **Interfaccia:** torna il simbolo accanto al numero dell'ondata.
