@@ -12,6 +12,23 @@ Per ogni gioco: cosa abbiamo trovato, cosa prendiamo, cosa evitiamo. Le meccanic
 - Le torri si sbloccano con piccole imprese ("distruggi 10 barche").
 - Le piattaforme sull'acqua ospitano torri e deviano le barche.
 
+**Le dieci torri originali** (dagli screenshot in `../references/` e dalle recensioni; i valori in oro si leggono nel pannello del gioco)
+
+| Torre | Costo | Colpisce | Come |
+|---|---|---|---|
+| Watchtower | 100 | galleggianti | Non manca mai |
+| Catapult | 200 | galleggianti, sommersi | Danno ad area, non insegue |
+| Falcon Cliff | 500 | volanti, galleggianti | Il falco attacca i nemici nel raggio |
+| Bastion | 650 | galleggianti, sommersi | Colpisce tutti nel raggio |
+| Greek Fire | ? | galleggianti | Fuoco continuo |
+| Sacred Oak | 120 | volanti | Insegue |
+| Stone Head | 180 | volanti, galleggianti | Insegue e rallenta |
+| Sparkling Pillar | 400 | volanti | Non manca mai |
+| Quarry of Rage | 650 | galleggianti | Insegue, esplode in frammenti |
+| Sanctum of Tempest | ? | volanti, per i giocatori | Rapidissima, ogni quinto colpo è più forte |
+
+Secondo i giocatori il Falcon Cliff colpiva più volte di seguito, quindi era il migliore per applicare fuoco e gelo. Il Sanctum of Tempest era così forte da rendere inutile il resto. Il danno nel tempo dell'aquila viene dal ricordo dell'utente: non l'abbiamo trovato nelle fonti, ma ci piace e lo adottiamo.
+
 **Cosa dicevano i giocatori**
 
 | Osservazione | Conseguenza per noi |

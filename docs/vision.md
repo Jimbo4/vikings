@@ -17,7 +17,7 @@ Ogni idea deve rafforzarne almeno uno. In caso di conflitto vince quello più in
 
 La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e difficile**. Un livello dura 3-5 minuti. Vincendo si ottengono **rubini**, da spendere nell'albero **Yggdrasil** per talenti, torri e potenziamenti permanenti.
 
-1. **Prepara.** Guarda il percorso e la prossima ondata, piazza torri e zattere. La pausa è sempre disponibile e si può costruire mentre è attiva.
+1. **Prepara.** Guarda chi arriva nella prossima ondata, piazza torri e compra zattere. La pausa è sempre disponibile e si può costruire mentre è attiva.
 2. **Difendi.** 6-8 ondate. Chi chiama l'ondata in anticipo riceve oro.
 3. **Fondi.** Dopo le ondate 1, 2, 4 e 5 scegli una runa su due e incidila su un tipo di torre. Le rune valgono per quel livello: ogni tentativo è una build nuova.
 4. **Cresci.** A fine livello incassi i rubini, sblocchi qualcosa in Yggdrasil e riparti, con un livello nuovo o con una difficoltà più alta.
@@ -38,7 +38,7 @@ Cambiano le regole, non solo la vita dei nemici.
 |---|---|---|---|
 | Per chi | Chi impara o vuole rilassarsi | L'esperienza di riferimento | Chi ha già una build in testa |
 | Nemici | Meno numerosi, meno resistenti | Tutti i tipi del livello | Ondate con combinazioni nuove e nemici corazzati |
-| Aiuti | Una zattera e un po' d'oro in più | Nessuno | Una zattera in meno |
+| Aiuti | Zattere meno care e un po' d'oro in più | Nessuno | Zattere più care |
 
 Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio. Ogni livello si apre vincendo il precedente a qualsiasi difficoltà.
 
@@ -46,7 +46,8 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 
 - Griglia verticale di 9x12 caselle: acqua, roccia edificabile, scogliera non edificabile.
 - I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. I volanti vanno dritti.
-- **Zattere:** ogni livello dà 3-5 pezzi di 1-4 caselle da posare sull'acqua. Ospitano torri e deviano le barche. Si posano solo quando non ci sono nemici in campo e restano fino a fine livello: chi chiama l'ondata in anticipo guadagna oro ma rinuncia a posarne. Il gioco mostra il nuovo percorso prima della conferma e rifiuta i pezzi che chiudono ogni passaggio.
+- **Zattere:** si comprano con l'oro. In mano ci sono sempre 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri e deviano le barche. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione. Il prezzo cresce con i quadretti e un po' a ogni acquisto.
+- **Il percorso non è mai mostrato:** il giocatore legge il fiordo e immagina dove passeranno i nemici. Capire come una zattera cambierà la rotta è parte del divertimento.
 - **Caselle speciali:** poche per mappa, con un effetto semplice (per esempio: portata maggiore, oppure "la prima runa vale doppio").
 
 ### I dieci vichinghi
@@ -63,18 +64,25 @@ La **mano** contiene fino a 5 tipi di torre. Le torri si costruiscono con l'oro 
 
 **Le rune si incidono sul tipo di torre, non sulla singola torre.** Se metti Kenaz sugli arcieri, tutti gli arcieri tirano frecce infuocate fino alla fine del livello. Così la build cresce di ondata in ondata, si vede sullo schermo e richiede pochi tocchi.
 
-| Torre | Bersagli | Carattere | Milestone |
-|---|---|---|---|
-| Vedetta | galleggianti, volanti | Arciere rapido, un bersaglio, debole contro le armature | M1 |
-| Catapulta | galleggianti, sommersi | Lenta, colpo ad area, manca i veloci | M1 |
-| Braciere | galleggianti | Portata corta, lascia acqua in fiamme | M1 |
-| Menhir | nessuno | **Trasmette alle torri adiacenti una runa per grado** | M1 |
-| Albero dei corvi | volanti, galleggianti | Corvi che inseguono il bersaglio | M2 |
-| Arpione | galleggianti, sommersi | Trafigge e trascina indietro | M2 |
-| Corno | tutti | Onda sonora che respinge | dopo |
-| Idromeleria | nessuno | Le torri vicine sparano più in fretta ma meno dritto | dopo |
-| Sauna | galleggianti, sommersi | Nube di vapore che rallenta e fa emergere | dopo |
-| Drakkar | galleggianti | Torre che pattuglia sull'acqua | dopo |
+Il punto di partenza sono le dieci torri di Viking Defense, reinterpretate con nomi, aspetto e regole nostri. Ognuna deve avere una **forma d'attacco diversa**, riconoscibile guardando solo il movimento.
+
+| Torre | Bersagli | Forma d'attacco | Ispirazione | Milestone |
+|---|---|---|---|---|
+| **Vedetta** | galleggianti, volanti | Freccia rapida su un bersaglio, debole contro le armature | Watchtower | M1 |
+| **Catapulta** | galleggianti, sommersi | Masso ad arco, colpisce un'area, manca i veloci | Catapult | M1 |
+| **Braciere** | galleggianti | Portata corta, lascia acqua in fiamme | Greek Fire | M1 |
+| **Picco dell'aquila** | volanti, galleggianti | Montagna con un'aquila che gira in cerchio: piomba su un nemico nel raggio, lo artiglia (**sanguinamento**, danno nel tempo) e torna a girare | Falcon Cliff | M1 |
+| **Menhir** | nessuno | Trasmette alle torri adiacenti una runa per grado | nostra | M1 |
+| **Quercia sacra** | volanti | Foglie che inseguono il bersaglio, tante e leggere | Sacred Oak | M2 |
+| **Corno di guerra** | galleggianti, sommersi | Onda sonora che colpisce e respinge **tutti** nel raggio | Bastion | M2 |
+| **Idolo di pietra** | tutti | Sguardo continuo che rallenta chi sta nel raggio | Stone Head | M2 |
+| **Totem della tempesta** | volanti, galleggianti | Scariche veloci; ogni quinta è un fulmine enorme | Sparkling Pillar, Sanctum of Tempest | M2 |
+| **Arpione** | galleggianti, sommersi | Trafigge in linea retta e trascina indietro | nostra | M2 |
+| Idromeleria, Sauna, Drakkar | | | nostre | dopo |
+
+La frammentazione della Quarry of Rage è già coperta dalla runa Hagalaz. Con 10 torri e 5 posti in mano, dal secondo livello si sceglie quali portare.
+
+**Rune e torri particolari:** la regola della somma vale per ogni forma d'attacco. Per esempio, sul Picco dell'aquila Kenaz dà un'aquila infuocata, Berkano tre aquile, Isa artigli che congelano.
 
 ## Rune
 
@@ -157,9 +165,9 @@ Tre tipi di nodo: **torri** nuove, **talenti** che cambiano il modo di giocare, 
 
 | Ramo | Nodi |
 |---|---|
-| **Midgard** (torri) | Albero dei corvi (torre); Arpione (torre); Fondamenta: la prima torre di ogni livello costa la metà; Mastro d'ascia: vendere rimborsa tutto tra un'ondata e l'altra; Mira: +5% di portata, 2 gradi |
+| **Midgard** (torri) | cinque torri (Quercia sacra, Corno di guerra, Idolo di pietra, Totem della tempesta, Arpione); Fondamenta: la prima torre di ogni livello costa la metà; Mastro d'ascia: vendere rimborsa tutto tra un'ondata e l'altra; Mira: +5% di portata, 2 gradi |
 | **Asgard** (rune) | Laguz, Raidho, Uruz (rune); Occhio di Odino: tre rune tra cui scegliere invece di due; Ripensamento: cambia l'offerta una volta per livello; Eredità: inizi con una runa a scelta |
-| **Niflheim** (mare e vichinghi) | Zattera in più; Barba di Njörðr: le zattere si possono riprendere tra un'ondata e l'altra; Ultimo saluto: chi salta addosso a un nemico ferisce anche i vicini; Acque inquiete: le reazioni sull'acqua durano di più; Tesoretto: +10% di oro iniziale, 2 gradi |
+| **Niflheim** (mare e vichinghi) | Occhio del falegname: quattro forme di zattera tra cui scegliere invece di tre; Barba di Njörðr: togliere una zattera tra un'ondata e l'altra rimborsa metà prezzo; Ultimo saluto: chi salta addosso a un nemico ferisce anche i vicini; Acque inquiete: le reazioni sull'acqua durano di più; Tesoretto: +10% di oro iniziale, 2 gradi |
 
 ### Equilibrio
 
@@ -168,26 +176,45 @@ Tre tipi di nodo: **torri** nuove, **talenti** che cambiano il modo di giocare, 
 
 ## Nemici
 
-Ogni nemico pone una domanda alla difesa. Nemici nuovi, non solo più resistenti.
+I nemici si dividono in **classi**: grandezza e modo di muoversi dicono subito come affrontarli. Ogni livello mescola almeno tre classi.
 
-| Nemico | Quota | Domanda | Milestone |
-|---|---|---|---|
-| Barchino | galleggiante | Hai abbastanza colpi? Costa 1 vichingo | M1 |
-| Nave scudata | galleggiante | Hai colpi pesanti? L'armatura toglie danno a ogni colpo. Costa 2 vichinghi | M1 |
-| Corvo di Hel | volante | Hai difese contro l'aria? Costa 1 vichingo | M1 |
-| Draugr nuotatore | sommerso | Sai colpire sott'acqua? | M2 |
-| Barca dello sciamano | galleggiante | Sai scegliere chi eliminare prima? | M2 |
-| Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | M2 |
-| **Boss: Kraken in ferie** | sommerso | Afferra le zattere e chiude passaggi. Costa 5 vichinghi | M2 |
-| **Boss: Naglfar** | galleggiante | Nave di unghie che perde pezzi, e i pezzi combattono | dopo |
-| **Boss: Jörmungandr** | tutte | Il serpente è così lungo da diventare parte della mappa | dopo |
+| Classe | Nemico | Quota | Domanda alla difesa | Vichinghi persi | Milestone |
+|---|---|---|---|---|---|
+| Piccoli | Barchino | galleggiante | Hai abbastanza colpi? | 1 | M1 |
+| Grandi | Nave scudata | galleggiante | Hai colpi pesanti? L'armatura toglie danno a ogni colpo | 2 | M1 |
+| A pezzi | **Serpente del fiordo** | galleggiante | Sai colpire più punti insieme? | da 1 a 3 | M1 |
+| Volanti piccoli | Corvo di Hel | volante | Copri l'aria? Arrivano a stormi | 1 | M1 |
+| Volanti grandi | **Drago di Hel** | volante | Hai danno contro l'aria, non solo copertura? | 3 | M1 |
+| Piccoli | Draugr nuotatore | sommerso | Sai colpire sott'acqua? | 1 | M2 |
+| Grandi | Barca dello sciamano | galleggiante | Sai chi eliminare prima? Cura i vicini | 2 | M2 |
+| Grandi | Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | 2 | M2 |
+| **Boss** | Kraken in ferie | sommerso | Afferra le zattere e chiude passaggi | 5 | M2 |
+
+### Il Serpente del fiordo
+
+- Testa, tre pezzi di corpo e coda, che seguono la stessa scia: occupa più caselle e curva insieme al canale.
+- Ogni pezzo ha la propria vita e i propri stati. Quando un pezzo muore, il serpente si accorcia e **accelera**.
+- Finché ha pezzi di corpo, la testa subisce metà danno. Se muore la testa, muore tutto.
+- Più è corto quando arriva, meno vichinghi porta via.
+- Fulmini, schegge e onde rendono al massimo contro di lui: è il nemico che fa brillare le fusioni.
 
 ## Dopo la prima versione
 
 Idee conservate, da riprendere solo se la 1.0 piace. Non si progettano ora:
 
 - **Saga:** una serie di livelli di fila in cui la build si conserva, con doni degli dei e Patti di Loki.
-- Altri livelli e boss (Naglfar, Jörmungandr), torri (Corno, Idromeleria, Sauna, Drakkar) e rune (Fehu, Jera, Ansuz, Gebo, Perthro, Nauthiz).
+- Altri livelli e boss (Naglfar, Jörmungandr), torri (Idromeleria, Sauna, Drakkar) e rune (Fehu, Jera, Ansuz, Gebo, Perthro, Nauthiz).
+
+## Interfaccia
+
+**Minimale, moderna, con stile.** Il fiordo è il protagonista; l'interfaccia appare quando serve e poi si fa da parte.
+
+- Niente riquadri dentro riquadri e niente doppi bordi. Si separa con lo spazio e con pochi piani di colore.
+- Un solo colore d'accento, l'oro, per l'unica azione importante del momento.
+- In alto solo simboli e numeri: vichinghi, oro, ondata. In basso una fila di torri e una di zattere.
+- Un simbolo chiaro invece di una parola, quando non è ambiguo. I testi lunghi compaiono solo toccando.
+- Schede che scorrono dal basso, risposte immediate al tocco, movimenti brevi (circa 0,15 secondi).
+- Il carattere arriva dai dettagli: un solo font in pixel, le rune come decorazione, le facce dei vichinghi.
 
 ## Cosa non è
 

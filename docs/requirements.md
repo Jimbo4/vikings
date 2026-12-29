@@ -7,8 +7,8 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | | Obiettivo | Si passa avanti se |
 |---|---|---|
 | **M0** | Fondamenta: ruoli, ricerca, requisiti, progetto | Documenti coerenti, progetto che si avvia |
-| **M1** | Prototipo: capire se è divertente. Livello 1 a difficoltà media, 4 torri, 5 rune, 3 nemici, zattere | L'utente lo gioca e vuole rigiocarlo; almeno 3 build diverse per torre principale o bindrune vincono almeno il 60% delle partite del bot |
-| **M2** | Prima versione completa: 3 livelli x 3 difficoltà, rubini, Yggdrasil, 6 torri, 8 rune, 9 bindrune, 6 nemici e un boss, grafica e audio definitivi | Dal primo avvio all'albero completo senza bug bloccanti, provato su un telefono vero |
+| **M1** | Prototipo: capire se è divertente. Livello 1 a difficoltà media, 5 torri, 5 rune, 5 classi di nemici, zattere a pagamento | L'utente lo gioca e vuole rigiocarlo; almeno 3 build diverse per torre principale o bindrune vincono almeno il 60% delle partite del bot |
+| **M2** | Prima versione completa: 3 livelli x 3 difficoltà, rubini, Yggdrasil, 10 torri, 8 rune, 9 bindrune, 8 nemici e un boss, grafica e audio definitivi | Dal primo avvio all'albero completo senza bug bloccanti, provato su un telefono vero |
 | **M3** | Pubblicità, acquisto, privacy, rifinitura, build per gli store | Percorsi di prova completi su iOS e Android; bilanciamento e accessibilità approvati da QA |
 | **M4** | Beta chiusa e pubblicazione | Nessun problema grave aperto |
 
@@ -18,7 +18,11 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 |---|---|---|---|
 | G-01 | M1 | Griglia 9x12 con acqua, roccia e scogliera, letta da file | Un secondo livello si aggiunge senza toccare il codice |
 | G-02 | M1 | I nemici seguono il percorso valido più breve; i volanti vanno dritti | Test su mappe diverse e su ogni dimensione di nemico |
-| G-03 | M1 | Le zattere deviano il percorso, con anteprima prima della conferma; un pezzo che chiude ogni passaggio è rifiutato con una spiegazione | Test con posizionamenti casuali: esiste sempre un percorso |
+| G-03 | M1 | Le zattere si comprano: 3 forme in mano da 1 a 4 quadretti, quella comprata sparisce e se ne pesca un'altra; prezzo nei dati. Un pezzo che chiude ogni passaggio è rifiutato con una spiegazione | Test con posizionamenti casuali: esiste sempre un percorso; nessun oro speso se la posa è rifiutata |
+| G-22 | M1 | Il percorso dei nemici non è mai indicato, nemmeno posando una zattera | Prova manuale |
+| G-23 | M1 | Cinque classi di nemici: piccoli, grandi, a pezzi, volanti piccoli, volanti grandi | Ogni classe richiede una risposta diversa: il bot vince meno del 30% se la ignora |
+| G-24 | M1 | Nemici a pezzi: ogni pezzo segue la scia, ha vita e stati propri; regole in `vision.md` | Test su curve, morte di ogni pezzo e della testa |
+| G-25 | M1 | Ogni torre ha una forma d'attacco propria, e ogni runa vi si somma in modo visibile | Laboratorio su ogni torre e runa; revisione di GM |
 | G-04 | M1 | Si costruisce, si migliora (3 gradi) e si vende, anche in pausa | Prova manuale e test |
 | G-05 | M1 | Le rune si applicano al tipo di torre e modificano lancio, volo, impatto e uccisione | Ogni coppia mostra entrambi gli effetti, si distingue dalle singole per danno, bersagli, controllo o area, e non è mai peggiore di una singola |
 | G-06 | M1 | Il Menhir trasmette una runa per grado alle torri nelle 8 caselle vicine | Test; il collegamento è visibile sulla mappa |
@@ -43,6 +47,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | ID | M | Requisito | Verifica |
 |---|---|---|---|
 | U-01 | M1 | Verticale, giocabile con una mano, da 16:9 a 21:9 e su tablet, rispettando notch e barre di sistema. La scala considera anche l'altezza minima di 384 px, con bande laterali sui tablet | Schermate a diverse risoluzioni |
+| U-11 | M1 | Interfaccia minimale secondo `vision.md`: nessun riquadro annidato, un solo colore d'accento, solo simboli e numeri in alto | Revisione di GM sulle due schermate finte e nel gioco |
 | U-02 | M1 | Comandi di almeno 44x44 pt; caselle di almeno 40 pt con aggancio alla casella valida più vicina, anteprima sopra il dito e conferma | Misura sulle schermate |
 | U-03 | M1 | Ogni runa mostra una descrizione chiara dell'effetto; le fusioni ignote appaiono come "???" | Prova manuale |
 | U-04 | M2 | Nessuna informazione affidata solo al colore: anche forma o simbolo | Prova con simulazione di daltonismo |

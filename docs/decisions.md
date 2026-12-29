@@ -84,3 +84,11 @@ La schermata in `art/scenes/battle.toml` del commit 2ee1412 e le classi in `art/
 - **Volti:** occhi ben visibili anche durante il salto, tranne Astrid Mezzelmo, che ha l'elmo sugli occhi per scelta.
 - **Fuoco sull'acqua:** una chiazza unita, non tre fiammelle separate.
 - **Interfaccia:** torna il simbolo accanto al numero dell'ondata.
+
+## D-019: secondo feedback dell'utente sul prototipo
+**Data:** 29/12/2026.
+- **Percorso nascosto:** nessuna indicazione della rotta, nemmeno posando una zattera (G-22). Sostituisce l'anteprima prevista da G-03.
+- **Zattere a pagamento:** 3 forme in mano, si compra, sparisce, se ne pesca un'altra. Valori iniziali: 20, 35, 50 e 65 oro per 1, 2, 3 e 4 quadretti, +10% a ogni acquisto. La pesca usa il seme della partita e non mette in mano più di due forme uguali. Limita anche i labirinti gratuiti segnalati in M1-Q1.
+- **Classi di nemici:** cinque, tutte in M1 (G-23), compresi un nemico a pezzi e un volante grande.
+- **Torri:** da 6 a 10 nella prima versione, partendo da quelle di Viking Defense. Il Picco dell'aquila entra già in M1 ed è la seconda risposta ai volanti, la causa del dominio della Vedetta secondo QA. L'Albero dei corvi esce: troppo simile all'aquila e alla Quercia.
+- **Interfaccia:** rifatta in chiave minimale (U-11).
