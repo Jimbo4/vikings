@@ -128,3 +128,11 @@ Prova di GM su c88ae49: bot di esempio, 24 partite per caso, stesse torri, al ma
 - **L'oro speso presto pesa**, ma anche gratis la zattera non aiuta mai. Il bot cerca la rotta più lunga, non quella più coperta: in una partita osservata le navi sono finite lontano dalle torri già costruite.
 - **Obiettivo:** a parità di torri, chi usa le zattere con criterio vince almeno quanto chi non le usa, e almeno 10 punti in più in una build. Prima si corregge il criterio del bot, poi si toccano i prezzi.
 - **Volanti:** con rune su Braciere o Catapulta quasi tutti i vichinghi persi sono colpa dei Corvi, anche con il Picco dell'aquila. Le zattere non li deviano.
+
+## D-023: si approva solo ciò che è stato avviato davvero
+Fino a e6125af, avviando il gioco normalmente i tocchi sul campo non arrivavano: non si potevano posare torri né zattere. Test e schermate di GM non lo vedevano, perché aprivano la battaglia senza passare dalla scena principale.
+- Ogni consegna giocabile si prova **dall'avvio normale**, con tocchi o clic che passano dal sistema di input, prima di dire che si può giocare.
+- La stessa prova si ripete sulla versione web e poi su un telefono vero.
+
+## D-024: suoni anticipati (M1-A4)
+ART ha finito A3 e i suoni non dipendono dal feedback sul gioco: si anticipano da M2. La musica resta in M2 (A-05).
