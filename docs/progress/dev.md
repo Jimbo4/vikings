@@ -22,11 +22,11 @@
 - [x] 1) rune sulla singola torre, sacca nel pannello, incisione trascinando; via le offerte
 - [x] 2) Lanciere, Arciere, Idolo, Totem; via Vedetta, Menhir e limite per tipo; simboli delle quote
 - [x] 3) élite e rune che cadono; Raidho, Uruz e le nuove bindrune
-- [ ] 4) immersione: Draugr, Serpente, élite di Laguz
+- [x] 4) immersione: Draugr, Serpente, élite di Laguz
 - [ ] 5) mappe e ondate dei due livelli, menù, Enciclopedia, nodi cambiati; poi avvisare QA (t7)
 - [ ] 6) grafica di ART, una sola prova finale: avvio vero e browser, con la lista qui sotto
 
-**Prossimo passo:** passo 4: campo `dive` in `data/enemies.json` e `data/elites.json`, nemico `draugr`.
+**Prossimo passo:** passo 5: mappa del livello 1 da `docs/m2.md` in `data/levels/fjord_01.json`, poi ondate, menù, Enciclopedia, nodi.
 
 **Da provare nel passo 6:**
 - Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`) con le regole nuove.
@@ -38,6 +38,7 @@
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
 - Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna. Le quote sono disegnate da `src/ui/layer_marks.gd` finché mancano `ui/layer_air`, `ui/layer_water`, `ui/layer_deep`.
 - Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni provvisori: anello d'oro e runa sopra la testa.
+- Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Torri di un livello: `towers` (da subito), Guardiani, `more_towers` (affidabili in più: l'Idolo nel livello 2, dove il Braciere viene dal Guardiano).
 - Fino all'avviso dopo il passo 5 i test in `tests/qa` possono fallire: QA adegua il suo bot allora.
 - Le regole delle rune sono in `src/sim/sim_runes.gd`. Con una runa per torre il bot di esempio perde verso l'ondata 5: si riequilibra al passo 5.

@@ -225,4 +225,5 @@ static func _create_piece(s: SimState, type: String, data: Dictionary) -> Enemy:
 	enemy.gold = data["gold"]
 	enemy.vikings = data["vikings"]
 	enemy.freeze_threshold = data["freeze_threshold"]
+	SimDiving.teach(enemy, data["dive"])
 	return enemy

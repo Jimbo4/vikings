@@ -9,7 +9,7 @@ const TOP_EDGE := -0.6
 const STRAY_SHARD_TICKS := 6
 ## Between two rings of the same volley.
 const WAVE_GAP := 4
-## Secondary effects reach every altitude.
+## Secondary effects reach every altitude, except under water: see SimDiving.
 const ALL_LAYERS := Enemy.LAYER_FLOATING | Enemy.LAYER_SUBMERGED | Enemy.LAYER_FLYING
 
 
@@ -305,7 +305,7 @@ static func _next_jump(s: SimState, from: Enemy, first: Enemy, chain: HitChain, 
 	var best: Enemy = null
 	var best_distance: float = INF
 	for enemy: Enemy in s.enemies:
-		if not enemy.alive or enemy == first or chain.has_struck(enemy, generation, "lightning"):
+		if not enemy.alive or enemy == first or SimDiving.escapes(enemy, profile) or chain.has_struck(enemy, generation, "lightning"):
 			continue
 		var distance: float = enemy.pos.distance_to(from.pos)
 		if distance < best_distance and distance <= (frozen_range if enemy.frozen_ticks > 0 else profile.chain_range):
@@ -320,6 +320,8 @@ static func _scatter(s: SimState, profile: ShotProfile, pos: Vector2, chain: Hit
 	var targets: Array[Enemy] = []
 	var already_struck: Array[Enemy] = []
 	for enemy: Enemy in _enemies_near(s, pos, profile.shard_range, ALL_LAYERS):
+		if SimDiving.escapes(enemy, profile):
+			continue
 		if chain.has_struck(enemy, generation - 1):
 			already_struck.append(enemy)
 		elif not chain.has_struck(enemy, generation, "shard"):

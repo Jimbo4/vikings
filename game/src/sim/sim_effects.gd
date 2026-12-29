@@ -219,7 +219,7 @@ static func _burst(s: SimState, enemy: Enemy, reaction: Dictionary, profile: Sho
 	if generation >= s.content.rules["max_generations"]:
 		return
 	for other: Enemy in s.enemies:
-		if other != enemy and other.alive and other.pos.distance_to(center) <= reaction["radius"] + other.radius \
+		if other != enemy and other.alive and not SimDiving.escapes(other, profile) and other.pos.distance_to(center) <= reaction["radius"] + other.radius \
 				and chain.claim(other, generation + 1, reaction["id"]):
 			deal_damage(s, other, amount * reaction["splash_factor"], reaction["id"], profile, chain, generation + 1)
 

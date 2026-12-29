@@ -91,7 +91,7 @@ static func _discharge(s: SimState, pos: Vector2, reaction: Dictionary, profile:
 	var radius: float = reaction["radius"] * profile.specials.get("long_discharge", {}).get("radius_factor", 1.0)
 	for enemy: Enemy in s.enemies:
 		if enemy.alive and enemy.layer != Enemy.LAYER_FLYING and enemy.pos.distance_to(pos) <= radius \
-				and enemy.pos != pos and chain.claim(enemy, generation, reaction["id"]):
+				and enemy.pos != pos and not SimDiving.escapes(enemy, profile) and chain.claim(enemy, generation, reaction["id"]):
 			SimEffects.deal_damage(s, enemy, amount * reaction["damage_factor"], reaction["id"], profile, chain, generation)
 
 
@@ -109,6 +109,7 @@ static func _act(s: SimState, zone: Zone) -> void:
 			continue
 		if zone.surfaces:
 			enemy.surfaced_ticks = INTERVAL + 1
+			SimDiving.bring_up(s, enemy)
 		if zone.wets:
 			SimEffects.soak(s, enemy)
 		if zone.element != "":

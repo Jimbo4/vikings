@@ -73,6 +73,7 @@ func step(count: int = 1) -> void:
 		SimEffects.step(state)
 		SimAbilities.step(state)
 		SimElites.step(state)
+		SimDiving.step(state)
 		SimMovement.step(state)
 		SimCombat.step(state)
 		state.enemies = state.enemies.filter(func(enemy: Enemy) -> bool: return enemy.alive)
@@ -259,6 +260,8 @@ func state_hash() -> int:
 		if enemy.push_count > 0:
 			parts.append([enemy.id, enemy.push_left, enemy.push_rest, enemy.push_count])
 	for enemy: Enemy in s.enemies:
+		if enemy.dive_down > 0:
+			parts.append([enemy.id, enemy.under, enemy.dive_ticks])
 		if enemy.elite != "":
 			parts.append([enemy.id, enemy.elite, enemy.crust, enemy.elite_ticks])
 	for tower: Tower in s.towers:

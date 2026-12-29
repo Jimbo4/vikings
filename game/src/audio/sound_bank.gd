@@ -25,9 +25,8 @@ static func load_default() -> SoundBank:
 	if bank.errors.is_empty():
 		bank.sounds = checked
 		for id: String in StandIns.SOUNDS:
-			for prefix: String in ["fire_", "hit_"]:
-				if not bank.sounds.has(prefix + id):
-					bank.sounds[prefix + id] = bank.sounds[prefix + StandIns.SOUNDS[id]]
+			if not bank.sounds.has(id):
+				bank.sounds[id] = bank.sounds[StandIns.SOUNDS[id]]
 	for id: String in bank.sounds:
 		for file: String in bank.sounds[id]["files"]:
 			var path: String = FOLDER.path_join(file.get_file())

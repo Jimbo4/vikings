@@ -1,5 +1,10 @@
 {
   "skiff": { "layer": "floating", "size": 1, "hp": 50, "armor": 0, "speed": 1.0, "gold": 1, "vikings": 1, "freeze_threshold": 3 },
+  "draugr": {
+    "layer": "floating", "size": 1, "hp": 60, "armor": 0, "speed": 0.9,
+    "gold": 1, "vikings": 1, "freeze_threshold": 3,
+    "dive": { "up": 2.5, "down": 2.0 }
+  },
   "shield_ship": { "layer": "floating", "size": 1, "hp": 230, "armor": 12, "speed": 0.62, "gold": 2, "vikings": 2, "freeze_threshold": 6 },
   "sea_serpent": {
     "layer": "floating",
@@ -10,7 +15,8 @@
     "gold": 4,
     "vikings": 2,
     "freeze_threshold": 4,
-    "segments": { "body_count": 3, "body_hp": 100, "tail_hp": 80, "spacing": 0.8, "haste": 0.15, "head_guard": 0.5 }
+    "segments": { "body_count": 3, "body_hp": 100, "tail_hp": 80, "spacing": 0.8, "haste": 0.15, "head_guard": 0.5 },
+    "dive": { "up": 5.0, "down": 2.5 }
   },
   "hel_drake": {
     "layer": "flying",

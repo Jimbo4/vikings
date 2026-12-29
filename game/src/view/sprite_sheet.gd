@@ -28,8 +28,8 @@ static func find(path: String) -> SpriteSheet:
 		var other: String = StandIns.path_for(path, StandIns.SPRITES)
 		if _cache[path] == null and other != "":
 			_cache[path] = _load(other)
-		if _cache[path] == null and StandIns.glyph(path) != null:
-			_cache[path] = _from_image(StandIns.glyph(path))
+		if _cache[path] == null and StandIns.picture(path) != null:
+			_cache[path] = _from_image(StandIns.picture(path))
 	return _cache[path]
 
 

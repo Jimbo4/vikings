@@ -4,7 +4,27 @@ extends RefCounted
 ## as soon as the real file exists it is the one that counts.
 
 const SPRITES: Dictionary = {"spearman": "lookout", "archer": "lookout", "stone_idol": "menhir", "storm_totem": "sacred_oak"}
-const SOUNDS: Dictionary = {"spearman": "lookout", "archer": "lookout", "stone_idol": "lookout", "storm_totem": "lookout"}
+const SOUNDS: Dictionary = {
+	"fire_spearman": "fire_lookout", "fire_archer": "fire_lookout", "fire_stone_idol": "fire_lookout", "fire_storm_totem": "fire_lookout",
+	"hit_spearman": "hit_lookout", "hit_archer": "hit_lookout", "hit_stone_idol": "hit_lookout", "hit_storm_totem": "hit_lookout",
+	"kill_draugr": "kill_skiff",
+}
+## A drowned head with two pale eyes and an arm out of the water.
+const DRAUGR: Array[String] = [
+	"................",
+	".....#####......",
+	"....#ooooo#.....",
+	"...#ooooooo#....",
+	"...#oeeoeeo#.##.",
+	"...#oeeoeeo##oo#",
+	"...#ooooooo##oo#",
+	"....#o###o#.#oo#",
+	"....#ooooo###o#.",
+	"..##ooooooooo#..",
+	".#oooooooooo#...",
+	"~~~~~~~~~~~~~~~~",
+	".~~~~~~~~~~~~~~.",
+]
 
 
 ## The path with the name of the substitute, or an empty string when there is none.
@@ -24,8 +44,19 @@ const COLOURS: Dictionary = {"raidho": Palette.SNOW, "uruz": Palette.GOLD}
 const FUSIONS: Dictionary = {"wild_hunt": ["raidho", "uruz"], "flock": ["raidho"], "long_wave": ["uruz"]}
 
 
-## A plain picture of a missing rune or bindrune, null for anything else.
-static func glyph(path: String) -> Image:
+## A plain picture of a missing drawing, null when there is none.
+static func picture(path: String) -> Image:
+	if path != "enemies/draugr":
+		return _glyph(path)
+	var colours: Dictionary = {"#": Palette.INK, "o": Palette.TIDE, "e": Palette.SNOW, "~": Palette.FOAM, ".": Color.TRANSPARENT}
+	var image := Image.create_empty(DRAUGR[0].length(), DRAUGR.size(), false, Image.FORMAT_RGBA8)
+	for y: int in DRAUGR.size():
+		for x: int in DRAUGR[y].length():
+			image.set_pixel(x, y, colours[DRAUGR[y][x]])
+	return image
+
+
+static func _glyph(path: String) -> Image:
 	var id: String = path.get_file()
 	var folder: String = path.get_base_dir()
 	if not folder in ["runes", "runes_small", "runes_large", "bindrunes"] or not (STROKES.has(id) or FUSIONS.has(id)):

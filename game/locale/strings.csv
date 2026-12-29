@@ -72,6 +72,8 @@ bindrune.long_wave.name,Long Wave,Onda lunga
 bindrune.long_wave.desc,A strong shot that wets and pushes back also who comes right behind.,Un colpo potente che bagna e spinge. Travolge anche chi sta subito dietro.
 enemy.skiff.name,Skiff,Barchino
 enemy.skiff.desc,Fast and fragile. Never alone.,Veloce e fragile. Mai da solo.
+enemy.draugr.name,Draugr,Draugr nuotatore
+enemy.draugr.desc,"Now above the water, now below. Down there only some towers reach it.","Nuota un po' sopra e un po' sotto. Sotto lo colpisce solo chi arriva ai sommersi."
 enemy.shield_ship.name,Shield Ship,Nave scudata
 enemy.shield_ship.desc,Slow. Its armor weakens every hit: use heavy ones. Takes two vikings.,"Lenta. L'armatura indebolisce ogni colpo: servono colpi pesanti. Porta via due vichinghi."
 enemy.hel_raven.name,Raven of Hel,Corvo di Hel

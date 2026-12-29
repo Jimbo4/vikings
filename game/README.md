@@ -129,6 +129,7 @@ Ogni evento ha `type` e `tick`.
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
 | `heal` | `enemy` (chi cura), `healed`, `places` |
 | `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
+| `dived`, `surfaced` | `enemy` (la testa, per un serpente), `pos` |
 | `dodged`, `crust_hit` | `enemy`, `pos`; la crosta aggiunge `left` |
 | `tower_struck`, `carried` | `from`, `to`, `enemy`: fulmine del Tonante contro una torre, danno in eccesso di Caccia selvaggia |
 | `rune_rerolled` | `rune` |

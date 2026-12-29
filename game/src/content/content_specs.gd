@@ -117,6 +117,7 @@ static func _enemy() -> Dictionary:
 		"kin": [S.text(), ""],
 		# See SimAbilities. "share" is a part of the health that the healed enemy had at first.
 		"heal": [S.object({"share": S.num(0.0, 1.0), "range": S.num(0.1, 12.0), "interval": _seconds()}), {}],
+		"dive": [_dive(), {}],
 		"blast": [S.object({"range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
 		"segments": [S.object({
 			"body_count": S.integer(1, 20),
@@ -127,6 +128,11 @@ static func _enemy() -> Dictionary:
 			"head_guard": S.num(0.0, 1.0),
 		}), {}],
 	})
+
+
+## See SimDiving.
+static func _dive() -> Dictionary:
+	return S.object({"up": _seconds(), "down": _seconds()})
 
 
 static func _statuses() -> Dictionary:
@@ -215,6 +221,7 @@ static func _elite() -> Dictionary:
 		"copies": [S.integer(1, 9), 1],
 		# How often it avoids a shot that does not follow it.
 		"dodge": [S.num(0.0, 1.0), 0.0],
+		"dive": [_dive(), {}],
 		# Only boats can do it.
 		"floats": [S.flag(), false],
 	})

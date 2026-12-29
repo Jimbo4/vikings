@@ -66,6 +66,11 @@ var bleed_profile: ShotProfile
 var slow_ticks: int
 var slow: float
 var surfaced_ticks: int
+## Ticks on the surface and under water, 0 for who never dives. See SimDiving.
+var dive_up: int
+var dive_down: int
+var dive_ticks: int
+var under := false
 ## Tiles still to drift back, ticks before another push and pushes received.
 var push_left: float
 var push_rest: int
@@ -74,8 +79,11 @@ var push_count: int
 var heal_ticks: int
 
 
-## Layer that counts for targeting: surfaced enemies are treated as floating.
+## Layer that counts for targeting: surfaced enemies are treated as floating, and who
+## is diving as submerged.
 func current_layer() -> int:
+	if under:
+		return LAYER_SUBMERGED
 	return LAYER_FLOATING if surfaced_ticks > 0 and layer == LAYER_SUBMERGED else layer
 
 

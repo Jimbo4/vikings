@@ -30,6 +30,8 @@ const TOWER_DROP := Vector2(0.0, 5.0)
 const RUNES_Y := 4.0
 const RUNE_STEP := 10.0
 const ELUSIVE_SWAY := 6.0
+const UNDER_WATER := Color(0.08, 0.14, 0.26, 0.6)
+const BUBBLES := 3
 
 ## The tower of this cell is still in the air: see DraggedPiece.
 var falling_cell := SimGrid.NO_CELL
@@ -120,9 +122,12 @@ func _draw() -> void:
 		if not zone.kind.ends_with("steam"):
 			_draw_zone(zone)
 	var enemies: Array[Enemy] = s.enemies + arrivals.enemies(clock)
+	for enemy: Enemy in enemies:
+		if enemy.under:
+			_draw_under_water(enemy)
 	var standing: Array = []
 	standing.append_array(s.towers)
-	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING))
+	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING and not enemy.under))
 	standing.sort_custom(func(a: RefCounted, b: RefCounted) -> bool: return a.pos.y < b.pos.y if a.pos.y != b.pos.y else a.id < b.id)
 	for actor: RefCounted in standing:
 		if actor is Tower:
@@ -221,6 +226,19 @@ func _draw_enemy(enemy: Enemy) -> void:
 	if not sheet.mounts.is_empty():
 		_draw_cargo(enemy, sheet, frame, pos, tint)
 	_draw_statuses(enemy, pos)
+
+
+## A dark shape with some bubbles, below everything that floats.
+func _draw_under_water(enemy: Enemy) -> void:
+	var pos: Vector2 = _place_of(enemy) + Vector2(0.0, 3.0)
+	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
+	if sheet != null:
+		var animation: String = "side" if enemy.heading.y == 0 else ("down" if enemy.heading.y > 0 else "up")
+		sheet.draw(self, sheet.frame_at(sheet.pick([animation]), clock, enemy.id), pos, enemy.heading.x < 0, 0.0, UNDER_WATER)
+	for i: int in BUBBLES:
+		var age: float = fmod(clock * 0.9 + float(i) / BUBBLES + enemy.id * 0.37, 1.0)
+		var side: float = (i - (BUBBLES - 1) / 2.0) * 6.0
+		draw_circle(pos + Vector2(side, 2.0 - age * 12.0).round(), 1.0 + age, Color(Palette.FOAM, 0.9 - age * 0.6))
 
 
 ## A guardian is drawn in two halves with the tower that it brings between them.

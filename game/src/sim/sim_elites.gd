@@ -44,6 +44,7 @@ static func crown(s: SimState, enemy: Enemy, rune: String) -> void:
 	enemy.speed *= data["speed_factor"]
 	enemy.crust = data["crust"]
 	enemy.fireproof = data["fireproof"]
+	SimDiving.teach(enemy, data["dive"])
 
 
 static func step(s: SimState) -> void:
