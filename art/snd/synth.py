@@ -88,7 +88,16 @@ def render(spec: dict, variant: int = 0) -> list[float]:
     if echo := spec.get("echo"):
         mix = _echo(mix, *echo)
     gain = 10 ** (spec["level"] / 20) / max(loudest(mix), 1e-9)
-    return [math.tanh(v * gain * 1.1) / 1.1 for v in mix]  # rounds off the rare peak instead of cutting it
+    return _trimmed([math.tanh(v * gain * 1.1) / 1.1 for v in mix])  # rounds off the rare peak instead of cutting it
+
+
+def _trimmed(mix: list[float], quiet: float = .001, fade: float = .03) -> list[float]:
+    """Without the part of the tail that nobody hears: smaller files, and a voice is free sooner."""
+    end = max((i for i, v in enumerate(mix) if abs(v) > quiet), default=0) + 1
+    size = min(round(fade * RATE), end)
+    if end == len(mix):
+        return mix
+    return mix[:end - size] + [v * (size - 1 - i) / size for i, v in enumerate(mix[end - size:end])]
 
 
 def _echo(mix: list[float], delay: float, amount: float) -> list[float]:

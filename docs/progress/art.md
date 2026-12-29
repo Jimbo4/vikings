@@ -7,7 +7,7 @@
 **In corso:** M1-A4, i suoni (D-024). File in `game/assets/audio/<id>.wav`.
 - [x] a) strumento `snd`: sintesi da testo, controlli su volume, durata e tagli, anteprima
 - [x] b) torri e colpi (`art/sounds/towers.toml`)
-- [ ] c) nemici, vichinghi, zattere, rune
+- [x] c) nemici, vichinghi, ondate, zattere, rune (`art/sounds/battle.toml`)
 - [ ] d) interfaccia, vittoria, sconfitta
 
 **Prossimo passo:** il primo punto non spuntato. I nomi seguono gli eventi di `game/README.md`.

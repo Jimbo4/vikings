@@ -1,4 +1,121 @@
 {
+  "kill_skiff": {
+    "files": [
+      "kill_skiff_1.wav",
+      "kill_skiff_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_shield_ship": {
+    "files": [
+      "kill_shield_ship.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_hel_raven": {
+    "files": [
+      "kill_hel_raven_1.wav",
+      "kill_hel_raven_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_hel_drake": {
+    "files": [
+      "kill_hel_drake.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_sea_serpent_part": {
+    "files": [
+      "kill_sea_serpent_part_1.wav",
+      "kill_sea_serpent_part_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_sea_serpent": {
+    "files": [
+      "kill_sea_serpent.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "viking_leap": {
+    "files": [
+      "viking_leap_1.wav",
+      "viking_leap_2.wav",
+      "viking_leap_3.wav"
+    ],
+    "gap": 0.12,
+    "voices": 3
+  },
+  "valhalla": {
+    "files": [
+      "valhalla.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "wave_started": {
+    "files": [
+      "wave_started.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "wave_cleared": {
+    "files": [
+      "wave_cleared.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "early_call": {
+    "files": [
+      "early_call.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "raft_placed": {
+    "files": [
+      "raft_placed.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "rune_offered": {
+    "files": [
+      "rune_offered.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "rune_chosen": {
+    "files": [
+      "rune_chosen.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "rune_inscribed": {
+    "files": [
+      "rune_inscribed.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "bindrune_discovered": {
+    "files": [
+      "bindrune_discovered.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
   "fire_lookout": {
     "files": [
       "fire_lookout_1.wav",

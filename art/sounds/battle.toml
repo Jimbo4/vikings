@@ -1,0 +1,367 @@
+# Enemies, vikings, waves, rafts and runes. Names follow the events in game/README.md: kill_<enemy>, <event>.
+
+[kill_skiff]
+about = "The boat cracks and goes down: glug, glug"
+kind = "act"
+variants = 2
+jitter = 2
+[[kill_skiff.layer]]
+wave = "noise"
+low = [2400, 900]
+decay = 0.09
+high = 350
+volume = 0.9
+[[kill_skiff.layer]]
+wave = "sine"
+freq = [420, 240]
+fm = [1.6, 1.5]
+decay = 0.12
+[[kill_skiff.layer]]
+wave = "sine"
+notes = [[620, 900], [480, 740], [360, 600]]
+at = 0.12
+step = 0.07
+volume = 0.5
+decay = 0.07
+
+[kill_shield_ship]
+about = "A big hull breaks: two cracks, a groan, large bubbles"
+kind = "act"
+[[kill_shield_ship.layer]]
+wave = "noise"
+low = [2200, 700]
+decay = 0.14
+high = 300
+volume = 1.0
+[[kill_shield_ship.layer]]
+wave = "noise"
+low = [1900, 600]
+decay = 0.16
+high = 300
+at = 0.1
+volume = 0.9
+[[kill_shield_ship.layer]]
+wave = "triangle"
+freq = [430, 250]
+vibrato = [17, 0.05]
+at = 0.08
+low = 1800
+volume = 0.7
+decay = 0.34
+[[kill_shield_ship.layer]]
+wave = "sine"
+notes = [[430, 700], [340, 600], [400, 680], [300, 520]]
+at = 0.3
+step = 0.085
+volume = 0.6
+decay = 0.07
+
+[kill_hel_raven]
+about = "A puff of feathers and an offended squeak"
+kind = "act"
+variants = 2
+jitter = 2
+level = -22
+[[kill_hel_raven.layer]]
+wave = "noise"
+low = [1500, 3000]
+decay = 0.12
+high = 500
+attack = 0.01
+volume = 0.7
+[[kill_hel_raven.layer]]
+wave = "triangle"
+freq = [980, 560]
+vibrato = [30, 0.09]
+low = 2600
+decay = 0.16
+
+[kill_hel_drake]
+about = "The drake falls: a long, sulky moan and a splash"
+kind = "act"
+longest = 0.9
+[[kill_hel_drake.layer]]
+wave = "triangle"
+freq = [640, 240]
+vibrato = [11, 0.05]
+low = 2000
+attack = 0.03
+decay = 0.5
+[[kill_hel_drake.layer]]
+wave = "square"
+freq = [322, 121]
+vibrato = [11, 0.05]
+low = 1300
+volume = 0.35
+attack = 0.03
+decay = 0.5
+[[kill_hel_drake.layer]]
+wave = "noise"
+low = [2800, 800]
+decay = 0.28
+high = 350
+at = 0.42
+volume = 0.8
+
+[kill_sea_serpent_part]
+about = "One hump gone: a hollow gulp"
+kind = "act"
+variants = 2
+jitter = 2
+level = -22
+[[kill_sea_serpent_part.layer]]
+wave = "sine"
+freq = [330, 760]
+decay = 0.12
+[[kill_sea_serpent_part.layer]]
+wave = "sine"
+freq = [560, 300]
+at = 0.07
+volume = 0.6
+fm = [1.0, 0.8]
+decay = 0.13
+
+[kill_sea_serpent]
+about = "The head goes under: it deflates, then three gulps"
+kind = "act"
+longest = 0.9
+[[kill_sea_serpent.layer]]
+wave = "triangle"
+freq = [820, 250]
+vibrato = [14, 0.07]
+low = 2200
+attack = 0.02
+decay = 0.45
+[[kill_sea_serpent.layer]]
+wave = "sine"
+notes = [[330, 760], [300, 680], [260, 600]]
+at = 0.36
+step = 0.1
+volume = 0.7
+decay = 0.07
+
+[viking_leap]
+about = "At last! A slide whistle going up, and a boing"
+kind = "event"
+variants = 3
+jitter = 2.5
+gap = 0.12
+voices = 3
+level = -19
+[[viking_leap.layer]]
+wave = "sine"
+freq = [420, 1250]
+attack = 0.02
+decay = 0.36
+curve = 1.5
+volume = 0.8
+[[viking_leap.layer]]
+wave = "triangle"
+freq = [300, 430]
+vibrato = [19, 0.22]
+at = 0.34
+low = 2200
+volume = 0.8
+decay = 0.32
+
+[valhalla]
+about = "The beam takes the viking home: a warm chord with a tail"
+kind = "event"
+echo = [0.13, 0.3]
+longest = 1.8
+level = -21
+[[valhalla.layer]]
+wave = "triangle"
+freq = "C5"
+attack = 0.08
+hold = 0.12
+decay = 0.7
+low = 2200
+volume = 1
+[[valhalla.layer]]
+wave = "triangle"
+freq = "E5"
+attack = 0.08
+hold = 0.12
+decay = 0.7
+low = 2200
+volume = 0.8
+[[valhalla.layer]]
+wave = "triangle"
+freq = "G5"
+attack = 0.08
+hold = 0.12
+decay = 0.7
+low = 2200
+volume = 0.8
+[[valhalla.layer]]
+wave = "triangle"
+freq = "C6"
+attack = 0.08
+hold = 0.12
+decay = 0.7
+low = 2200
+volume = 0.5
+
+[wave_started]
+about = "Horn from the fjord: they are coming"
+kind = "event"
+echo = [0.16, 0.22]
+longest = 1.7
+[[wave_started.layer]]
+wave = "sine"
+fm = [1.0, 2.2]
+vibrato = [5, 0.008]
+attack = 0.05
+notes = ["A3", "E4"]
+step = 0.26
+hold = 0.12
+decay = 0.42
+[[wave_started.layer]]
+wave = "sine"
+fm = [1.0, 2.2]
+vibrato = [5, 0.008]
+attack = 0.05
+notes = ["A3", "E4"]
+step = 0.26
+at = 0.012
+hold = 0.12
+decay = 0.4
+volume = 0.5
+
+[wave_cleared]
+about = "All quiet: three light steps up"
+kind = "event"
+level = -20
+[[wave_cleared.layer]]
+wave = "triangle"
+notes = ["G4", "B4", "D5"]
+step = 0.1
+low = 2800
+decay = 0.32
+[[wave_cleared.layer]]
+wave = "sine"
+notes = ["-", "-", "G5"]
+step = 0.1
+volume = 0.4
+decay = 0.45
+
+[early_call]
+about = "The next wave is called early: horn and coins"
+kind = "event"
+level = -20
+[[early_call.layer]]
+wave = "sine"
+fm = [1.0, 2.2]
+vibrato = [5, 0.008]
+attack = 0.05
+freq = "E4"
+hold = 0.05
+decay = 0.25
+volume = 0.8
+[[early_call.layer]]
+wave = "triangle"
+notes = ["B5", "E6", "B5", "E6"]
+step = 0.06
+at = 0.12
+low = 3400
+volume = 0.5
+decay = 0.16
+
+[raft_placed]
+about = "Logs slap the water"
+kind = "act"
+[[raft_placed.layer]]
+wave = "sine"
+notes = [[430, 260], [360, 220]]
+step = 0.07
+fm = [1.6, 1.5]
+decay = 0.13
+[[raft_placed.layer]]
+wave = "noise"
+low = [2600, 800]
+decay = 0.26
+high = 350
+at = 0.04
+volume = 0.9
+
+[rune_offered]
+about = "Something glows: two soft, distant bells"
+kind = "event"
+echo = [0.15, 0.28]
+longest = 1.5
+level = -21
+[[rune_offered.layer]]
+wave = "sine"
+notes = ["E5", "B5"]
+step = 0.14
+fm = [2.0, 0.8]
+decay = 0.6
+
+[rune_chosen]
+about = "The stone is taken: a round click"
+kind = "act"
+level = -22
+[[rune_chosen.layer]]
+wave = "sine"
+freq = [740, 560]
+fm = [1.4, 1.0]
+decay = 0.1
+[[rune_chosen.layer]]
+wave = "sine"
+freq = "B5"
+at = 0.05
+volume = 0.4
+decay = 0.22
+
+[rune_inscribed]
+about = "Chisel, chisel, and the sign lights up"
+kind = "act"
+[[rune_inscribed.layer]]
+wave = "noise"
+low = [3000, 1600]
+decay = 0.04
+high = 700
+volume = 0.6
+[[rune_inscribed.layer]]
+wave = "noise"
+low = [3000, 1600]
+decay = 0.05
+high = 700
+at = 0.1
+volume = 0.7
+[[rune_inscribed.layer]]
+wave = "sine"
+notes = [[1150, 900], [1250, 950]]
+step = 0.1
+fm = [2.7, 0.8]
+volume = 0.5
+decay = 0.07
+[[rune_inscribed.layer]]
+wave = "sine"
+notes = ["E5", "A5"]
+at = 0.2
+step = 0.07
+fm = [2.0, 0.6]
+volume = 0.8
+decay = 0.4
+
+[bindrune_discovered]
+about = "Two runes become one: the best sound of the match"
+kind = "event"
+echo = [0.14, 0.3]
+longest = 1.9
+[[bindrune_discovered.layer]]
+wave = "triangle"
+notes = ["A4", "C#5", "E5", "A5", "C#6"]
+step = 0.085
+low = 3000
+decay = 0.4
+[[bindrune_discovered.layer]]
+wave = "sine"
+notes = ["A5", "E6"]
+at = 0.42
+step = 0.09
+fm = [2.0, 0.7]
+volume = 0.6
+decay = 0.6
