@@ -1,0 +1,84 @@
+class_name EffectQueue
+extends RefCounted
+## Short animations started by the events of the simulation.
+
+const REACTIONS: Dictionary = {"shatter": "shatter", "conduct": "discharge", "flash_freeze": "frost_burst"}
+const BOLT_SECONDS := 0.22
+const LIMIT := 120
+
+var _items: Array[Dictionary] = []
+
+
+func clear() -> void:
+	_items.clear()
+
+
+func add(sprite: String, pos: Vector2, clock: float) -> void:
+	if _items.size() < LIMIT and SpriteSheet.find("effects/" + sprite) != null:
+		_items.append({"sheet": SpriteSheet.find("effects/" + sprite), "pos": pos, "start": clock})
+
+
+func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> void:
+	match event["type"]:
+		"impact":
+			match event["kind"]:
+				"catapult":
+					add("splash", event["pos"], clock)
+				"brazier":
+					add("fire_burst", event["pos"], clock)
+				_:
+					if event["hits"] > 0:
+						add("hit", event["pos"], clock)
+		"reaction":
+			if REACTIONS.has(event["reaction"]):
+				add(REACTIONS[event["reaction"]], event["pos"], clock)
+		"frozen_burst":
+			add("shatter", event["pos"], clock)
+		"lightning":
+			if _items.size() < LIMIT:
+				_items.append({"bolt": true, "from": event["from"], "to": event["to"], "start": clock, "id": event["enemy"]})
+		"enemy_killed":
+			var flying: bool = simulation.state.content.enemies[event["enemy_type"]]["layer"] == "flying"
+			add("feathers" if flying else "sink", event["pos"], clock)
+		"tower_built":
+			add("dust", SimGrid.center(event["cell"]), clock)
+		"tower_upgraded":
+			for tower: Tower in simulation.state.towers:
+				if tower.id == event["tower"]:
+					add("upgrade", tower.pos, clock)
+
+
+func draw(canvas: CanvasItem, layout: BattleLayout, clock: float) -> void:
+	_items = _items.filter(func(item: Dictionary) -> bool: return clock - item["start"] < _seconds(item))
+	for item: Dictionary in _items:
+		if item.has("bolt"):
+			_draw_bolt(canvas, layout, item, clock)
+			continue
+		var sheet: SpriteSheet = item["sheet"]
+		sheet.draw(canvas, sheet.frame_at(sheet.pick(["play", "loop"]), clock - item["start"]), layout.to_canvas(item["pos"]))
+
+
+static func _seconds(item: Dictionary) -> float:
+	if item.has("bolt"):
+		return BOLT_SECONDS
+	var sheet: SpriteSheet = item["sheet"]
+	return maxf(sheet.duration(sheet.pick(["play", "loop"])), 0.1)
+
+
+static func _draw_bolt(canvas: CanvasItem, layout: BattleLayout, item: Dictionary, clock: float) -> void:
+	var from: Vector2 = layout.to_canvas(item["from"])
+	var to: Vector2 = layout.to_canvas(item["to"])
+	var sheet: SpriteSheet = SpriteSheet.find("effects/arc")
+	if sheet == null:
+		canvas.draw_line(from, to, Palette.SNOW, 1.0)
+		return
+	var length: float = from.distance_to(to)
+	var frame: int = sheet.frame_at(sheet.pick(["loop"]), clock - item["start"], item["id"])
+	canvas.draw_set_transform(from, from.angle_to_point(to))
+	var x: float = 0.0
+	while x < length:
+		var width: float = minf(sheet.frame_size.x, length - x)
+		var part := Rect2(sheet.region(frame).position, Vector2(width, sheet.frame_size.y))
+		canvas.draw_texture_rect_region(sheet.texture, Rect2(Vector2(x, -sheet.pivot.y), part.size), part)
+		x += width
+	canvas.draw_set_transform(Vector2.ZERO)

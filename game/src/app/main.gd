@@ -1,5 +1,7 @@
 extends Control
-## Start-up check of the game data. The game screen replaces it in M1-D2.
+## Entry point: checks the data and opens the game screen.
+
+const FIRST_LEVEL := "fjord_01"
 
 @onready var _status: Label = $Status
 
@@ -7,9 +9,12 @@ extends Control
 func _ready() -> void:
 	get_window().title = tr("app.title")
 	var content: Content = Content.load_default()
-	if content.is_valid():
-		_status.text = tr("app.ready")
+	if not content.is_valid():
+		for error: String in content.errors:
+			push_error(error)
+		_status.text = "%s\n\n%s" % [tr("app.bad_data"), "\n".join(content.errors)]
 		return
-	for error: String in content.errors:
-		push_error(error)
-	_status.text = "%s\n\n%s" % [tr("app.bad_data"), "\n".join(content.errors)]
+	_status.hide()
+	var battle := Battle.new()
+	add_child(battle)
+	battle.start(content, FIRST_LEVEL, randi())

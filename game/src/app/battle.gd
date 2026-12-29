@@ -1,0 +1,283 @@
+class_name Battle
+extends Control
+## The game screen: runs the simulation in real time, turns touches into moves and
+## keeps views and panels up to date.
+
+## Longest catch-up after a stall, in simulation steps.
+const MAX_STEPS := 6
+## While dragging with a finger the piece stays visible above it.
+const FINGER_OFFSET := Vector2(0.0, -30.0)
+const DRAG_START := 5.0
+const NOTICE_SECONDS := 2.5
+
+var simulation: Simulation
+var layout: BattleLayout
+var placement: Placement
+var selected: Tower
+var speed: int = 1
+var paused := false
+
+var _content: Content
+var _level_id: String
+var _clock: float = 0.0
+var _real_clock: float = 0.0
+var _pending: float = 0.0
+var _notice_until: float = 0.0
+var _press_pos := Vector2.INF
+var _press_confirms := false
+var _dragging := false
+
+var _viewport := SubViewport.new()
+var _screen := SubViewportContainer.new()
+var _terrain := TerrainView.new()
+var _planning := PlanningView.new()
+var _actors := ActorsView.new()
+var _interface := Control.new()
+var _back: Panel
+var _hud: Hud
+var _home: HomePanel
+var _placing: PlacementPanel
+var _tower: TowerPanel
+var _notice: Label
+
+
+func _init() -> void:
+	theme = UiKit.theme()
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# The world is drawn at one pixel per canvas unit and enlarged without blur.
+	_screen.stretch = true
+	_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	_viewport.gui_disable_input = true
+	_viewport.disable_3d = true
+	add_child(_screen)
+	_screen.add_child(_viewport)
+	for view: Node2D in [_terrain, _planning, _actors]:
+		_viewport.add_child(view)
+	_interface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_interface)
+
+
+func _ready() -> void:
+	resized.connect(_arrange)
+
+
+func start(content: Content, level_id: String, match_seed: int) -> void:
+	_content = content
+	_level_id = level_id
+	simulation = Simulation.new(content, level_id, match_seed)
+	placement = null
+	selected = null
+	paused = false
+	_clock = 0.0
+	_pending = 0.0
+	_actors.show_match(simulation)
+	_planning.simulation = simulation
+	_planning.refresh_routes()
+	_build_interface()
+	_arrange()
+	_terrain.show_level(simulation.state.grid, simulation.state.level["map"])
+
+
+func _build_interface() -> void:
+	UiKit.clear(_interface)
+	_back = Panel.new()
+	_interface.add_child(_back)
+	_hud = Hud.new()
+	_home = HomePanel.new()
+	_placing = PlacementPanel.new()
+	_tower = TowerPanel.new()
+	for panel: Control in [_hud, _home, _placing, _tower]:
+		_interface.add_child(panel)
+		panel.call("setup", self)
+	_notice = UiKit.paragraph(_interface, Rect2(), "", HORIZONTAL_ALIGNMENT_CENTER)
+	_notice.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+
+
+func _arrange() -> void:
+	if simulation == null:
+		return
+	var margins: Vector2 = _safe_margins()
+	layout = BattleLayout.new(size, margins.x, margins.y)
+	for view: Node2D in [_terrain, _planning, _actors]:
+		view.set("layout", layout)
+	_terrain.queue_redraw()
+	_hud.position = Vector2(layout.left, layout.top)
+	UiKit.place(_back, Rect2(-2.0, layout.panel.position.y, layout.size.x + 4.0, layout.panel.size.y + 2.0))
+	for panel: Control in [_home, _placing, _tower]:
+		panel.position = layout.panel.position + Vector2(0.0, 1.0)
+	UiKit.place(_notice, Rect2(layout.left + 8.0, layout.shore.position.y - 30.0, BattleLayout.WIDTH - 16.0, 28.0))
+
+
+## Heights hidden by the notch and by the system bar, in canvas units.
+func _safe_margins() -> Vector2:
+	if not OS.has_feature("mobile"):
+		return Vector2.ZERO
+	var window: Vector2 = DisplayServer.window_get_size()
+	var safe: Rect2i = DisplayServer.get_display_safe_area()
+	var ratio: float = size.y / maxf(window.y, 1.0)
+	return Vector2(maxf(safe.position.y, 0.0), maxf(window.y - safe.end.y, 0.0)) * ratio
+
+
+func _process(delta: float) -> void:
+	if simulation == null:
+		return
+	advance(delta)
+
+
+## One frame. Tests call it directly.
+func advance(delta: float) -> void:
+	_real_clock += delta
+	if not is_stopped():
+		_clock += delta * speed
+		_pending = minf(_pending + delta * speed * SimState.TICK_RATE, MAX_STEPS)
+		while _pending >= 1.0 and not is_stopped():
+			_pending -= 1.0
+			_actors.remember_positions()
+			simulation.step()
+			_handle_events()
+	_terrain.advance(_real_clock)
+	_planning.placement = placement
+	_planning.selected = selected
+	_planning.advance(_real_clock)
+	_actors.advance(_clock, _pending)
+	_refresh_panels()
+
+
+func is_stopped() -> bool:
+	return paused or simulation.is_over()
+
+
+func _handle_events() -> void:
+	for event: Dictionary in simulation.take_events():
+		_actors.show_event(event)
+		if event["type"] == "raft_placed":
+			_planning.refresh_routes()
+			_terrain.queue_redraw()
+
+
+func _refresh_panels() -> void:
+	_home.visible = placement == null and selected == null
+	_placing.visible = placement != null
+	_tower.visible = selected != null
+	for panel: Control in [_hud, _home, _placing, _tower]:
+		if panel.visible:
+			panel.call("refresh")
+	_notice.visible = _real_clock < _notice_until
+
+
+func notify(text: String) -> void:
+	_notice.text = text
+	_notice_until = _real_clock + NOTICE_SECONDS
+
+
+## Sends a move and shows the reason when it is refused.
+func play(command: Dictionary) -> bool:
+	var error: String = simulation.apply(command)
+	if error != "":
+		notify(tr("error." + error))
+	_handle_events()
+	return error == ""
+
+
+func toggle_pause() -> void:
+	paused = not paused
+
+
+func toggle_speed() -> void:
+	speed = 3 - speed
+
+
+func call_wave() -> void:
+	play({"type": "start_wave"})
+
+
+func begin_tower(type: String) -> void:
+	var marked: Vector2i = _planning.marked_cell
+	cancel()
+	placement = Placement.for_tower(simulation, type)
+	if marked != SimGrid.NO_CELL:
+		placement.aim(SimGrid.center(marked))
+
+
+func begin_raft(index: int) -> void:
+	cancel()
+	placement = Placement.for_raft(simulation, index)
+
+
+func rotate_raft() -> void:
+	placement.rotate()
+
+
+func confirm() -> void:
+	if placement != null and placement.can_confirm() and play(placement.command()):
+		cancel()
+
+
+func cancel() -> void:
+	placement = null
+	selected = null
+	_planning.marked_cell = SimGrid.NO_CELL
+
+
+func upgrade_selected() -> void:
+	play({"type": "upgrade", "cell": selected.cell})
+
+
+func sell_selected() -> void:
+	if play({"type": "sell", "cell": selected.cell}):
+		cancel()
+
+
+## Touches on the field that no button used.
+func _unhandled_input(event: InputEvent) -> void:
+	if simulation == null or simulation.is_over():
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_press(event.position)
+
+
+## Dragging may start on a card, so it is followed before the buttons see it.
+func _input(event: InputEvent) -> void:
+	if simulation == null:
+		return
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT and placement != null:
+		_drag(event.position)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_press_pos = event.position
+			_dragging = false
+		elif _press_confirms and not _dragging:
+			_press_confirms = false
+			confirm()
+
+
+func _press(pos: Vector2) -> void:
+	_press_confirms = false
+	if not layout.in_field(pos):
+		return
+	var cell: Vector2i = layout.cell_at(pos)
+	if placement != null:
+		if placement.can_confirm() and placement.cells.has(cell):
+			_press_confirms = true
+		else:
+			placement.aim((pos - layout.field) / BattleLayout.CELL)
+		return
+	cancel()
+	if simulation.state.tower_at.has(cell):
+		selected = simulation.state.tower_at[cell]
+	elif simulation.state.grid.is_buildable(cell):
+		_planning.marked_cell = cell
+		notify(tr("ui.choose_tower"))
+
+
+func _drag(pos: Vector2) -> void:
+	if not _dragging and pos.distance_to(_press_pos) < DRAG_START:
+		return
+	_dragging = true
+	if DisplayServer.is_touchscreen_available():
+		pos += FINGER_OFFSET
+	if layout.in_field(pos):
+		placement.aim((pos - layout.field) / BattleLayout.CELL)

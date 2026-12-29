@@ -1,0 +1,80 @@
+class_name HomePanel
+extends Control
+## Default bottom panel: rafts, next wave and tower cards.
+
+const CARD := Vector2(41.0, 48.0)
+
+var _battle: Battle
+var _rafts: Array[Button] = []
+var _wave: Button
+var _cards: Dictionary[String, Button] = {}
+var _costs: Dictionary[String, Label] = {}
+var _slots: Dictionary[String, Array] = {}
+
+
+func setup(battle: Battle) -> void:
+	_battle = battle
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var s: SimState = battle.simulation.state
+	for i: int in s.rafts.size():
+		var button: Button = UiKit.button(self, Rect2(3 + i * (UiKit.TOUCH + 1), 1, UiKit.TOUCH, UiKit.TOUCH), Callable(), "", "raft", "CardButton")
+		button.button_down.connect(battle.begin_raft.bind(i))
+		var icon: Icon = button.get_child(0)
+		icon.cells = SimCommands.raft_cells(s, i, Vector2i.ZERO, 0)
+		_rafts.append(button)
+	var wave_x: float = 5 + s.rafts.size() * (UiKit.TOUCH + 1)
+	_wave = UiKit.button(self, Rect2(wave_x, 1, 213 - wave_x, UiKit.TOUCH), battle.call_wave, "", "", "GoldButton")
+	var x: float = 3.0
+	for type: String in s.content.towers:
+		_add_card(type, Rect2(Vector2(x, 30), CARD))
+		x += CARD.x + 1.0
+
+
+func refresh() -> void:
+	var simulation: Simulation = _battle.simulation
+	var s: SimState = simulation.state
+	for i: int in _rafts.size():
+		_rafts[i].disabled = s.rafts[i]["placed"] or s.has_enemies()
+		_rafts[i].get_child(0).tint = Color(1, 1, 1, 0.25) if s.rafts[i]["placed"] else (Color(0.6, 0.6, 0.7) if s.has_enemies() else Color.WHITE)
+	_wave.disabled = simulation.check({"type": "start_wave"}) != ""
+	_wave.text = _wave_text()
+	for type: String in _cards:
+		var cost: int = simulation.build_cost(type)
+		_costs[type].text = str(cost)
+		_costs[type].modulate = Color.WHITE if s.gold >= cost else Palette.RED_LIGHT
+		for i: int in _slots[type].size():
+			var runes: Array = s.inscriptions[type]
+			_slots[type][i].symbol = "runes/" + runes[i] if i < runes.size() else ""
+
+
+func _wave_text() -> String:
+	var s: SimState = _battle.simulation.state
+	var total: int = s.level["waves"].size()
+	var next: int = mini(s.waves_started + 1, total)
+	if s.phase == SimState.PHASE_READY:
+		return tr("ui.start_wave").format({"wave": next, "total": total})
+	if _wave.disabled:
+		return tr("ui.wave").format({"wave": s.waves_started, "total": total})
+	var text: String = tr("ui.call_wave").format({"wave": next, "gold": _battle.simulation.early_bonus()})
+	if s.phase == SimState.PHASE_INTERMISSION:
+		text += "\n" + tr("ui.wave_timer").format({"seconds": ceili(float(s.intermission_ticks) / SimState.TICK_RATE)})
+	return text
+
+
+func _add_card(type: String, rect: Rect2) -> void:
+	var card: Button = UiKit.button(self, rect, Callable(), "", "", "CardButton")
+	card.button_down.connect(_battle.begin_tower.bind(type))
+	var sheet: String = "towers/" + type
+	Icon.create(card, Rect2(1, 1, rect.size.x - 2, 27), sheet, "idle_1")
+	Icon.create(card, Rect2(4, 26, 9, 10), "coin")
+	_costs[type] = UiKit.label(card, Rect2(14, 25, 24, 12))
+	var slots: Array[Icon] = []
+	for i: int in _battle.simulation.state.content.rules["rune_slots"]:
+		var back := ColorRect.new()
+		back.color = Palette.INK
+		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(back)
+		UiKit.place(back, Rect2(2 + i * 12.5, 36, 11.5, 11))
+		slots.append(Icon.create(back, Rect2(0, 0, 11.5, 11), ""))
+	_cards[type] = card
+	_slots[type] = slots

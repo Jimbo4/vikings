@@ -1,6 +1,5 @@
 keys,en,it
 app.title,Next Stop Valhalla,Next Stop Valhalla
-app.ready,The game data is valid.,I dati di gioco sono validi.
 app.bad_data,The game data has errors:,I dati di gioco contengono errori:
 tower.lookout.name,Lookout,Vedetta
 tower.lookout.desc,"Fast archer. Hits one enemy, on the water or in the air. Weak against armor.","Arciere rapido. Colpisce un nemico, in acqua o in aria. Debole contro le armature."
@@ -61,6 +60,7 @@ viking.viking_09.name,Ketil the Elder,Ketil il Vecchio
 viking.viking_09.farewell,Seventy years in the queue!,Settant'anni di fila!
 viking.viking_10.name,Runa Last-Word,Runa Ultimaparola
 viking.viking_10.farewell,And another thing...,E un'altra cosa...
+viking.last_farewell,Next stop: Valhalla!,Prossima fermata: Valhalla!
 error.unknown_command,Unknown command.,Comando sconosciuto.
 error.bad_arguments,Incomplete or invalid command.,Comando incompleto o non valido.
 error.match_over,The battle is over.,La battaglia è finita.
@@ -82,3 +82,18 @@ error.no_free_slot,No free slot: choose a rune to replace.,Nessun incavo libero:
 error.rune_at_max,"Two copies of this rune are already here, a third has no effect.","Ci sono già due copie di questa runa, una terza non ha effetto."
 error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
+ui.start_wave,Start wave {wave}/{total},Avvia ondata {wave}/{total}
+ui.wave,Wave {wave}/{total},Ondata {wave}/{total}
+ui.call_wave,Call wave {wave}  +{gold},Chiama ondata {wave}  +{gold}
+ui.wave_timer,arrives in {seconds} s,arriva tra {seconds} s
+ui.choose_tower,Now choose a tower,Ora scegli una torre
+ui.raft,Raft,Zattera
+ui.raft_hint,"Touch the water to place it. It holds towers and changes the route of the boats, shown in gold.","Tocca l'acqua per posarla. Regge le torri e cambia il percorso delle barche, mostrato in oro."
+ui.sell,Sell,Vendi
+ui.upgrade,Upgrade,Migliora
+ui.max_grade,Top grade,Grado massimo
+ui.damage,Damage,Danno
+ui.range,Range,Portata
+ui.cooldown,Reload,Ricarica
+ui.runes_sent,Runes sent,Rune trasmesse
+ui.ignored_rune,"{rune} from the menhir has no effect, there are already two.","{rune} dal Menhir non ha effetto, ce ne sono già due."

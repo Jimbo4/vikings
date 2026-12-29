@@ -1,0 +1,208 @@
+class_name ActorsView
+extends Node2D
+## Draws towers, enemies, shots, cell states and short effects from the state of
+## the simulation. It never changes it.
+
+const SHOT_BODIES: Dictionary = {"lookout": "arrow", "catapult": "boulder", "brazier": "ember", "shard": "shard"}
+const LAYERS_UNDER: Array[String] = ["kenaz", "isa", "thurisaz"]
+const LAYERS_OVER: Array[String] = ["hagalaz"]
+const LOB_HEIGHT := 26.0
+const FAN_WIDTH := 9.0
+const BAR_WIDTH := 18.0
+## Towers stand a little below the centre of their cell, so they fill it.
+const TOWER_DROP := Vector2(0.0, 5.0)
+
+var layout: BattleLayout
+var simulation: Simulation
+var effects := EffectQueue.new()
+var clock: float = 0.0
+
+## Progress between the last two simulation steps.
+var _blend: float = 1.0
+var _previous: Dictionary[int, Vector2] = {}
+var _attack_times: Dictionary[int, float] = {}
+var _facing_left: Dictionary[int, bool] = {}
+
+
+func show_match(new_simulation: Simulation) -> void:
+	simulation = new_simulation
+	effects.clear()
+	_previous.clear()
+	_attack_times.clear()
+	_facing_left.clear()
+
+
+## To call right before each simulation step.
+func remember_positions() -> void:
+	_previous.clear()
+	for enemy: Enemy in simulation.state.enemies:
+		_previous[enemy.id] = enemy.pos
+	for shot: Projectile in simulation.state.projectiles:
+		_previous[shot.id] = shot.pos
+
+
+func advance(seconds: float, blend: float) -> void:
+	clock = seconds
+	_blend = blend
+	queue_redraw()
+
+
+func show_event(event: Dictionary) -> void:
+	if event["type"] == "shot_fired":
+		_attack_times[event["tower"]] = clock
+		var tower: Tower = _tower(event["tower"])
+		for enemy: Enemy in simulation.state.enemies:
+			if tower != null and enemy.id == event["target"]:
+				_facing_left[tower.id] = enemy.pos.x < tower.pos.x
+	effects.add_for_event(event, clock, simulation)
+
+
+func _tower(id: int) -> Tower:
+	for tower: Tower in simulation.state.towers:
+		if tower.id == id:
+			return tower
+	return null
+
+
+func _between(id: int, pos: Vector2) -> Vector2:
+	return layout.to_canvas(_previous.get(id, pos).lerp(pos, _blend))
+
+
+func _draw() -> void:
+	if simulation == null:
+		return
+	var s: SimState = simulation.state
+	for zone: Zone in s.zones:
+		if not zone.kind.ends_with("steam"):
+			_draw_zone(zone)
+	var standing: Array = []
+	standing.append_array(s.towers)
+	standing.append_array(s.enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING))
+	standing.sort_custom(func(a: RefCounted, b: RefCounted) -> bool: return a.pos.y < b.pos.y if a.pos.y != b.pos.y else a.id < b.id)
+	_draw_links()
+	for actor: RefCounted in standing:
+		if actor is Tower:
+			_draw_tower(actor)
+		else:
+			_draw_enemy(actor)
+	for zone: Zone in s.zones:
+		if zone.kind.ends_with("steam"):
+			_draw_zone(zone)
+	for enemy: Enemy in s.enemies:
+		if enemy.layer == Enemy.LAYER_FLYING:
+			_draw_enemy(enemy)
+	for shot: Projectile in s.projectiles:
+		_draw_shot(shot)
+	effects.draw(self, layout, clock)
+	for enemy: Enemy in s.enemies:
+		_draw_health(enemy)
+
+
+func _draw_zone(zone: Zone) -> void:
+	var center: Vector2 = layout.to_canvas(Vector2(zone.cell()) + Vector2.ONE * 0.5)
+	var sheet: SpriteSheet = SpriteSheet.find("effects/zone_" + zone.kind)
+	if sheet == null:
+		draw_circle(center, 9.0, Color(Palette.FOAM, 0.4))
+		return
+	sheet.draw(self, sheet.frame_at(sheet.pick(["loop"]), clock, zone.id), center)
+
+
+## Dotted lines from each menhir to the towers that receive its runes (G-06).
+func _draw_links() -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("effects/link")
+	for tower: Tower in simulation.state.towers:
+		for sender: int in tower.linked_from:
+			var from: Tower = _tower(sender)
+			if from == null or from.runes.is_empty():
+				continue
+			for i: int in range(1, 5):
+				var pos: Vector2 = layout.to_canvas(from.pos.lerp(tower.pos, i / 5.0)) + Vector2(0.0, 6.0)
+				if sheet != null:
+					sheet.draw(self, sheet.frame_at(sheet.pick(["idle"]), clock, i), pos)
+				else:
+					draw_circle(pos, 1.5, Palette.GOLD)
+
+
+func _draw_tower(tower: Tower) -> void:
+	draw_tower(self, tower.type, tower.grade, layout.to_canvas(tower.pos), clock,
+			clock - _attack_times.get(tower.id, -INF), _facing_left.get(tower.id, false), tower.id)
+
+
+## Shared with the placement preview.
+static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector2, seconds: float,
+		since_attack: float = INF, flip: bool = false, offset: int = 0, tint: Color = Color.WHITE) -> void:
+	pos += TOWER_DROP
+	var sheet: SpriteSheet = SpriteSheet.find("towers/" + type)
+	if sheet == null:
+		canvas.draw_rect(Rect2(pos - Vector2(8.0, 16.0), Vector2(16.0, 22.0)), Palette.WOOD * tint)
+		return
+	var attack: String = "attack_%d" % grade
+	if sheet.animations.has(attack) and since_attack < sheet.duration(attack):
+		sheet.draw(canvas, sheet.frame_at(attack, since_attack), pos, flip, 0.0, tint)
+	else:
+		sheet.draw(canvas, sheet.frame_at(sheet.pick(["idle_%d" % grade, "idle"]), seconds, offset), pos, flip, 0.0, tint)
+
+
+func _draw_enemy(enemy: Enemy) -> void:
+	var pos: Vector2 = _between(enemy.id, enemy.pos)
+	var sheet: SpriteSheet = SpriteSheet.find("enemies/" + enemy.type)
+	if sheet == null:
+		draw_circle(pos, 9.0 * enemy.size, Palette.RED)
+		return
+	var animation: String = "side"
+	if enemy.heading.y != 0:
+		animation = "down" if enemy.heading.y > 0 else "up"
+	var seconds: float = 0.0 if enemy.frozen_ticks > 0 else clock
+	sheet.draw(self, sheet.frame_at(sheet.pick([animation]), seconds, enemy.id), pos, enemy.heading.x < 0)
+	for status: String in enemy.statuses():
+		var overlay: SpriteSheet = SpriteSheet.find("effects/status_" + status)
+		if overlay != null:
+			overlay.draw(self, overlay.frame_at(overlay.pick(["loop"]), clock, enemy.id), pos)
+
+
+func _draw_health(enemy: Enemy) -> void:
+	if enemy.hp >= enemy.max_hp:
+		return
+	var sheet: SpriteSheet = SpriteSheet.find("enemies/" + enemy.type)
+	var height: float = sheet.pivot.y if sheet != null else 12.0
+	var width: float = BAR_WIDTH + (6.0 if enemy.armor > 0.0 else 0.0)
+	var corner: Vector2 = (_between(enemy.id, enemy.pos) - Vector2(width / 2.0, height + 3.0)).round()
+	draw_rect(Rect2(corner, Vector2(width, 4.0)), Palette.INK)
+	draw_rect(Rect2(corner + Vector2.ONE, Vector2(maxf(1.0, roundf((width - 2.0) * enemy.hp / enemy.max_hp)), 2.0)),
+			Palette.GREEN_LIGHT if enemy.hp > enemy.max_hp * 0.35 else Palette.RED_LIGHT)
+
+
+func _draw_shot(shot: Projectile) -> void:
+	var before: Vector2 = _previous.get(shot.id, shot.origin)
+	var ground: Vector2 = layout.to_canvas(before.lerp(shot.pos, _blend))
+	var direction: Vector2 = shot.destination - shot.origin
+	var drawn: Vector2 = ground
+	if shot.guided:
+		var length: float = maxf(direction.length(), 0.01)
+		var progress: float = clampf((shot.pos - shot.origin).length() / length, 0.0, 1.0)
+		var side: Vector2 = direction.orthogonal() / length
+		drawn += side * sin(progress * PI) * shot.fan * FAN_WIDTH
+		direction += side * cos(progress * PI) * shot.fan * 0.8
+	else:
+		var progress: float = clampf(1.0 - (shot.ticks_left + 1.0 - _blend) / shot.ticks_total, 0.0, 1.0)
+		var height: float = LOB_HEIGHT if shot.generation == 1 else 8.0
+		drawn.y -= sin(progress * PI) * height
+		direction = direction * BattleLayout.CELL + Vector2(0.0, -cos(progress * PI) * height * PI)
+		var shadow: SpriteSheet = SpriteSheet.find("effects/shot_shadow")
+		if shadow != null:
+			shadow.draw(self, shadow.frame_at(shadow.pick(["idle"]), 0.0), ground)
+	var layers: Array[String] = []
+	for rune: String in LAYERS_UNDER:
+		if shot.profile.runes.has(rune):
+			layers.append("projectiles/layer_" + rune)
+	layers.append("projectiles/" + SHOT_BODIES.get(shot.kind, "arrow"))
+	for rune: String in LAYERS_OVER:
+		if shot.profile.runes.has(rune) and shot.generation == 1:
+			layers.append("projectiles/layer_" + rune)
+	for path: String in layers:
+		var sheet: SpriteSheet = SpriteSheet.find(path)
+		if sheet != null:
+			# The first frame depends on the shot: two shots never show the same bolt (D-006).
+			sheet.draw(self, sheet.frame_at(sheet.pick(["idle"]), clock, shot.id), drawn, false, direction.angle())
+		else:
+			draw_circle(drawn, 2.0, Palette.SNOW)

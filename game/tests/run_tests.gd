@@ -24,7 +24,8 @@ var _catcher := ErrorCatcher.new()
 
 func _initialize() -> void:
 	OS.add_logger(_catcher)
-	quit(_run())
+	# Deferred: nodes enter the tree and receive input only after the start.
+	(func() -> void: quit(_run())).call_deferred()
 
 
 func _run() -> int:
