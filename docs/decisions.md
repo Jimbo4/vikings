@@ -110,6 +110,11 @@ Riferimento: scene `battle`, `battle_compact`, `battle_rune` e `battle_tower` in
 7. **Picco dell'aquila:** deve distinguersi dalle montagne dello sfondo, con nido più grande e un elemento in legno, il colore delle nostre costruzioni.
 8. **Ventaglio di Berkano:** i tre colpi si aprono subito, così si contano.
 
+**Verifica su 3072c7c:** punti 1-6 a posto; approvati anche Drago e Serpente. Restano:
+- **Punto 7:** il Picco dell'aquila ora sembra un portale di legno. Deve tornare una **montagna**: sagoma a punta e neve, con un grande nido e un trespolo di legno in cima. Il legno la distingue dallo sfondo, non la sostituisce.
+- **Punto 8:** il ventaglio dev'essere simmetrico, un colpo al centro e due ai lati con lo stesso angolo. Ora due frecce sono parallele e una devia.
+- **Cerchio della portata:** passa sotto la barra in alto, non sopra.
+
 ## D-022: le zattere devono convenire
 Prova di GM su c88ae49: bot di esempio, 24 partite per caso, stesse torri, al massimo una zattera comprata dopo 2 torri. Campione piccolo: contano solo le differenze grandi.
 

@@ -4,7 +4,7 @@
 
 **In corso:** secondo giro di M1 dopo il feedback dell'utente (D-019), tabella in `docs/m1.md`. Una partita si gioca già dall'inizio alla fine (2f2eeee).
 
-**Prossimo passo:** D-019 passi 1-3 provati (c88ae49). Aspetto la misura di QA sulle zattere e sui Corvi (D-022), e da ART ui e font, poi l'interfaccia nel gioco (D-021). Infine Q3 e prova dell'utente.
+**Prossimo passo:** provare la nuova interfaccia nel gioco quando DEV la consegna (grafica pronta in 3072c7c; restano i punti 7 e 8 di D-021 ad ART). Da QA: zattere e Corvi (D-022), controllo di `runes_small`. Poi Q3 e prova dell'utente.
 
 **Da sapere:**
 - QA propone per la Vedetta i valori C1 (`docs/progress/qa.md`): da rivalutare quando c'è il Picco dell'aquila.
