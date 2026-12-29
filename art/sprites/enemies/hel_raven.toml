@@ -63,9 +63,89 @@ kUUUjy
 ...k.k
 """
 
+[parts.wings_mid]
+mirror = "even"
+grid = """
+....UUUUUUVVVVVU..
+.UUVVVWWWWVVVVVVU.
+UVVVVVVVVVVVVVVVU.
+EUVUUVVVUVVVUUUU..
+..E..EUU.EUUkk....
+......E...E.......
+"""
+[parts.body_back]
+like = "body"
+swap = { F = "V", K = "U", j = "V", y = "V", i = "U" }
+[parts.body_side]
+grid = """
+............UUUU....
+..........UVVVVVU...
+kU......UUVVVFFVjj..
+UVVUUUUUVVVVVFKVjjii
+.UVVVVVVVVVVVVVVjj..
+..kUVVVVVVVWVVVU....
+...kkUUVVVVVVUU.....
+.....kkkUUUUkk......
+........i..i........
+"""
+[parts.wing_side_up]
+grid = """
+UU..........
+EVU.........
+.UVVU.U.....
+.EVVVUVU....
+..UVVVVVU...
+..EVVWVVVU..
+...UVVWVVVU.
+...EUVVWVVU.
+.....UVVWVVU
+......UUVVVU
+........UVVU
+..........UU
+"""
+[parts.wing_side_mid]
+grid = """
+..UUUUUVVVU.
+UVVWWWVVVVVU
+EUVVVVVVVVVU
+..EUUVVUUUU.
+....EUU.....
+"""
+[parts.wing_side_down]
+grid = """
+.......UUUU.
+.....UVVVVVU
+...UVVWWVVVU
+..UVVWVVVVU.
+.UVVVVVVUU..
+UVVVUVVU....
+UVVUEUVU....
+UVU..EVU....
+EU....E.....
+.E..........
+"""
+
 [animations.down]
-fps = 6
+fps = 8
 frames = [
   [["wings_up", 2, 3], ["body", 14, 9]],
+  [["wings_mid", 2, 10], ["body", 14, 8]],
   [["wings_down", 2, 9], ["body", 14, 7]],
+  [["wings_mid", 2, 10], ["body", 14, 8]],
+]
+[animations.side]
+fps = 8
+frames = [
+  [["body_side", 10, 12], ["wing_side_up", 11, 4]],
+  [["body_side", 10, 11], ["wing_side_mid", 11, 11]],
+  [["body_side", 10, 10], ["wing_side_down", 11, 13]],
+  [["body_side", 10, 11], ["wing_side_mid", 11, 11]],
+]
+[animations.up]
+fps = 8
+frames = [
+  [["wings_up", 2, 3], ["body_back", 14, 9]],
+  [["wings_mid", 2, 10], ["body_back", 14, 8]],
+  [["wings_down", 2, 9], ["body_back", 14, 7]],
+  [["wings_mid", 2, 10], ["body_back", 14, 8]],
 ]

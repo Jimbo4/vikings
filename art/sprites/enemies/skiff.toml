@@ -73,9 +73,95 @@ grid = """
 .1122111.
 """
 
+[parts.sail_front]
+mirror = "even"
+grid = """
+oooooooo
+.rrssrrs
+.rrssrrs
+.rrssrrs
+.rrssrrs
+.rrssrrs
+.rrssrrs
+.rrqqrrq
+.xrqqxrq
+..x.q.xq
+"""
+[parts.sail_back]
+like = "sail_front"
+swap = { r = "x", s = "p", q = "o", x = "m" }
+[parts.draugr_back]
+like = "draugr"
+swap = { e = "2", d = "1", F = "2", K = "1" }
+[parts.hull_front]
+mirror = "even"
+grid = """
+oo.......
+onooooooo
+.nnnnnnnn
+.nnnpnnnp
+..nnnnnnn
+..mnnnnnn
+...mmmmmm
+"""
+[parts.prow]
+grid = """
+.qp.
+qqpo
+.qpo
+.qpo
+.qpo
+.qpo
+.qpo
+.qpo
+.ppo
+..o.
+"""
+[parts.stern]
+grid = """
+.op.
+.op.
+.no.
+.no.
+.mn.
+"""
+[parts.wake_front]
+outline = ""
+mirror = "even"
+grid = """
+e..........
+fe.........
+.ffe.......
+..fffeee...
+....ffffeee
+"""
+[parts.wake_front_2]
+outline = ""
+mirror = "even"
+grid = """
+.e.........
+.ffe.......
+..ffee.....
+....fffee..
+......fffff
+"""
+
 [animations.side]
 fps = 4
 frames = [
   [["mast", 9, 6], ["draugr", 15, 16], ["hull", 3, 21], ["sail", 2, 7], ["wake", 2, 28]],
   [["mast", 9, 5], ["draugr", 15, 15], ["hull", 3, 20], ["sail", 2, 6], ["wake_2", 2, 28]],
+]
+
+[animations.down]
+fps = 4
+frames = [
+  [["wake_front", 4, 26], ["sail_front", 7, 4], ["draugr", 11, 13], ["hull_front", 6, 20], ["prow", 13, 18]],
+  [["wake_front_2", 4, 26], ["sail_front", 7, 3], ["draugr", 11, 12], ["hull_front", 6, 19], ["prow", 13, 17]],
+]
+[animations.up]
+fps = 4
+frames = [
+  [["wake_front", 4, 26], ["prow", 13, 2], ["sail_back", 7, 5], ["draugr_back", 11, 14], ["hull_front", 6, 20], ["stern", 13, 21]],
+  [["wake_front_2", 4, 26], ["prow", 13, 1], ["sail_back", 7, 4], ["draugr_back", 11, 13], ["hull_front", 6, 19], ["stern", 13, 20]],
 ]

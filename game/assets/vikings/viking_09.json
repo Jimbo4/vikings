@@ -1,0 +1,30 @@
+{
+  "frame": [
+    30,
+    34
+  ],
+  "pivot": [
+    15,
+    30
+  ],
+  "animations": {
+    "idle": {
+      "from": 0,
+      "count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "cheer": {
+      "from": 4,
+      "count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "charge": {
+      "from": 8,
+      "count": 4,
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

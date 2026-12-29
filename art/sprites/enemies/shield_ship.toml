@@ -1,5 +1,5 @@
-size = [38, 50]
-pivot = [19, 38]
+size = [46, 50]
+pivot = [23, 38]
 
 [lint]
 outline = "the wake has no ink edge"
@@ -99,9 +99,138 @@ oFKp
 ...n
 """
 
+[parts.sail_side]
+grid = """
+qqqqqqqqqqqqqqqqqqqqp...
+.ooooooooooooooooooop...
+.trrrxrrrrrrrrrrxrrr....
+.trrrxrrrrrrrrrrxrrr....
+..trrrxrrrrrrrrrrxrrr...
+..trrrxrrrrrrrrrrxrrr...
+...trrrxrrrrrrrrrrxrrr..
+...trrrxrrrrrrrrrrxrrr..
+...trrrxrrrrrrrrrrxrrr..
+...trrrxrrrrrrrrrrxrrr..
+..trrrxrrrrrrrrrrxrrr...
+..trrrxrrrrrrrrrrxrrr...
+.trrrxrrrrrrrrrrxrrr....
+.trrrxrrrrrrrrrrxrrr....
+.xrrxxrrrxrrrxxrrxr.....
+..xx..xxx.xxx..xx.......
+"""
+[parts.skull]
+outline = ""
+grid = """
+.55555555.
+5555555555
+55KK55KK55
+55KK55KK55
+555554K555
+.45555554.
+..5K5K55..
+..4K4K44..
+"""
+[parts.hull_side]
+grid = """
+oooooooooooooooooooooooooooooooo
+nonnnnonnnnonnnnonnnnonnnnonnnno
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+.mnnnnnnnnnnnnnnnnnnnnnnnnnnnnm.
+..mmnnnnnnnnnnnnnnnnnnnnnnnnmm..
+...mmmmmmmmmmmmmmmmmmmmmmmmmm...
+"""
+[parts.dragon]
+grid = """
+q.q......
+.qqpp....
+.qppppp..
+.ppFKppp.
+.pppppppp
+.opp.x.x.
+.opp.....
+.oqq.....
+..opp....
+..oqq....
+..oppp...
+"""
+[parts.tail]
+grid = """
+.qq...
+qpqq..
+qp.q..
+opp...
+.op...
+.opp..
+..op..
+..opp.
+"""
+[parts.mast]
+grid = """
+po
+po
+po
+po
+po
+po
+"""
+[parts.wake_side]
+outline = ""
+grid = """
+...eeeeeeeeeeeeeeeeeeeeeeeeeeeeee...
+.fffeefffffffeeefffffffeeeffffffeff.
+fff.fffff..ffffffff..fffffff..ffffff
+"""
+[parts.wake_side_2]
+outline = ""
+grid = """
+..eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee..
+ffffeeeffffffeefffffffeefffffffeefff
+..fffffff..fffffff..ffffffff..ffff..
+"""
+[parts.sail_back]
+like = "sail"
+swap = { r = "x", t = "r", x = "m", 5 = "x", 4 = "x", K = "x" }
+[parts.stern]
+mirror = "even"
+grid = """
+.qq
+qpp
+qp.
+opp
+.op
+.op
+.on
+.on
+.on
+.nn
+.nn
+..n
+"""
+[parts.draugr]
+grid = """
+..33332..
+.3222221.
+.2222221.
+.2222221.
+.1222211.
+.1122111.
+"""
+
 [animations.down]
 fps = 4
 frames = [
-  [["wake", 2, 34], ["hull", 4, 27], ["shield", 5, 26], ["shield", 27, 26], ["shield", 11, 28], ["shield", 21, 28], ["sail", 3, 8], ["prow", 15, 25]],
-  [["wake_2", 2, 34], ["hull", 4, 26], ["shield", 5, 25], ["shield", 27, 25], ["shield", 11, 27], ["shield", 21, 27], ["sail", 3, 7], ["prow", 15, 24]],
+  [["wake", 6, 34], ["hull", 8, 27], ["shield", 9, 26], ["shield", 31, 26], ["shield", 15, 28], ["shield", 25, 28], ["sail", 7, 8], ["prow", 19, 25]],
+  [["wake_2", 6, 34], ["hull", 8, 26], ["shield", 9, 25], ["shield", 31, 25], ["shield", 15, 27], ["shield", 25, 27], ["sail", 7, 7], ["prow", 19, 24]],
+]
+[animations.side]
+fps = 4
+frames = [
+  [["tail", 2, 20], ["dragon", 35, 17], ["mast", 19, 24], ["hull_side", 7, 28], ["shield", 9, 26], ["shield", 16, 26], ["shield", 23, 26], ["shield", 30, 26], ["sail_side", 10, 8], ["skull", 16, 12], ["wake_side", 5, 34]],
+  [["tail", 2, 19], ["dragon", 35, 16], ["mast", 19, 23], ["hull_side", 7, 27], ["shield", 9, 25], ["shield", 16, 25], ["shield", 23, 25], ["shield", 30, 25], ["sail_side", 10, 7], ["skull", 16, 11], ["wake_side_2", 5, 34]],
+]
+[animations.up]
+fps = 4
+frames = [
+  [["wake", 6, 34], ["prow", 19, 3], ["sail_back", 7, 8], ["draugr", 11, 21], ["draugr", 26, 21], ["hull", 8, 27], ["shield", 9, 26], ["shield", 31, 26], ["shield", 15, 28], ["shield", 25, 28], ["stern", 20, 25]],
+  [["wake_2", 6, 34], ["prow", 19, 2], ["sail_back", 7, 7], ["draugr", 11, 20], ["draugr", 26, 20], ["hull", 8, 26], ["shield", 9, 25], ["shield", 31, 25], ["shield", 15, 27], ["shield", 25, 27], ["stern", 20, 24]],
 ]
