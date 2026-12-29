@@ -7,6 +7,8 @@ signal finished
 
 const LOGO_CENTER := 92.0
 const BUTTON := Vector2(148.0, 39.0)
+## Written by the publish workflow only: tells friends which build they tried.
+const BUILD_INFO := "res://build_info.json"
 
 var _logo: Icon
 var _back: Panel
@@ -25,6 +27,11 @@ func _ready() -> void:
 	var text: Label = UiKit.title(_play, Vector2(BUTTON.x / 2.0, 11.0), tr("ui.play"), UiKit.CENTER)
 	text.add_theme_font_size_override("font_size", BIG)
 	UiKit.on_gold([text])
+	if FileAccess.file_exists(BUILD_INFO):
+		var info: Variant = JSON.parse_string(FileAccess.get_file_as_string(BUILD_INFO))
+		if info is Dictionary:
+			var version: Label = UiKit.line(_play, Vector2(BUTTON.x / 2.0, BUTTON.y + 4.0), str(info.get("version", "")), UiKit.CENTER)
+			version.modulate.a = 0.6
 
 
 func arrange(layout: BattleLayout) -> void:
