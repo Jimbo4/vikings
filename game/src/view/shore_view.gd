@@ -7,9 +7,9 @@ const BEAM_SECONDS := 0.66
 const JUMP_HEIGHT := 22.0
 const BODY_HEIGHT := 24.0
 const MARGIN := 13.0
-const ROW_HEIGHT := 15.0
+const ROW_HEIGHT := 20.0
 ## Distance of the first row from the top of the shore.
-const FIRST_ROW := 13.0
+const FIRST_ROW := 21.0
 
 var layout: BattleLayout
 var simulation: Simulation

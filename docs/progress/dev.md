@@ -14,7 +14,7 @@
 
 **In corso: terzo giro** (D-026, tabella in `docs/m1.md`), quattro passi di seguito con commit a ogni passo e solo i test toccati; serie completa e una prova sola alla fine (D-027).
 - [x] 1 oro intero, zattere a 1 moneta per quadretto, 10 ondate
-- [ ] 2 mappa 11x15 (misure lette dalla mappa), base 270x480, trascinamento, annullamento
+- [x] 2 mappa 11x15 (misure lette dalla mappa), base 270x480, trascinamento, annullamento
 - [ ] 3 Guardiani e sblocco delle torri (segnaposto: nemico normale ingrandito)
 - [ ] 4 battute dei vichinghi al tocco e al salto (`locale/vikings.csv`), togliere le vecchie chiavi `farewell`
 - [ ] fine: taratura grossolana con il bot, tutti i test, una prova dall'avvio vero e nel browser (telefono, 16:9, tablet), versione web, un solo messaggio a GM

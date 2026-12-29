@@ -33,12 +33,25 @@ func tap_cell(cell: Vector2i) -> void:
 ## when one is open. False if there is none.
 func tap_button(mark: String) -> bool:
 	var window: Modal = open_window()
-	for button: Button in _buttons(window if window != null else battle):
-		var icons: Array = button.get_children().filter(func(child: Node) -> bool: return child is Icon and child.symbol == mark)
-		if not icons.is_empty() or button.get_children().any(func(child: Node) -> bool: return child is Label and child.text == mark):
-			tap(button.get_global_rect().get_center())
-			return true
-	return false
+	var button: Button = _find_button(window if window != null else battle, mark)
+	if button != null:
+		tap(button.get_global_rect().get_center())
+	return button != null
+
+
+## Drags the card with that icon to a cell of the field. False if there is none.
+func drag_card(mark: String, cell: Vector2i) -> bool:
+	var card: Button = _find_button(battle, mark)
+	if card != null:
+		drag(card.get_global_rect().get_center(), battle.layout.to_canvas(SimGrid.center(cell)))
+	return card != null
+
+
+static func _find_button(parent: Node, mark: String) -> Button:
+	for button: Button in _buttons(parent):
+		if button.get_children().any(func(child: Node) -> bool: return child is Icon and child.symbol == mark or child is Label and child.text == mark):
+			return button
+	return null
 
 
 func has_text(text: String) -> bool:
@@ -64,10 +77,16 @@ func move(pos: Vector2) -> void:
 
 
 func drag(from: Vector2, to: Vector2) -> void:
+	hold(from, to)
+	press(to, false)
+	battle.advance(0.0)
+
+
+## A drag before the release.
+func hold(from: Vector2, to: Vector2) -> void:
 	press(from, true)
 	for i: int in 5:
 		move(from.lerp(to, (i + 1) / 5.0))
-	press(to, false)
 	battle.advance(0.0)
 
 

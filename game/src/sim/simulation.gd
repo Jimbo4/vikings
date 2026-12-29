@@ -70,12 +70,12 @@ func step(count: int = 1) -> void:
 
 ## Every accepted move right now, as commands ready for `apply`.
 func legal_moves() -> Array[Dictionary]:
-	var candidates: Array[Dictionary] = [{"type": "start_wave"}]
+	var candidates: Array[Dictionary] = [{"type": "start_wave"}, {"type": "undo"}]
 	for tower: Tower in state.towers:
 		candidates.append({"type": "upgrade", "cell": tower.cell})
 		candidates.append({"type": "sell", "cell": tower.cell})
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in state.grid.height:
+		for x: int in state.grid.width:
 			var cell := Vector2i(x, y)
 			if state.grid.is_buildable(cell):
 				for type: String in state.content.towers:
@@ -132,7 +132,8 @@ func raft_cost(raft: int) -> int:
 	return SimCommands.raft_cost(state, raft)
 
 
-## Preview for dragging a raft: {"error", "cells", "routes"}. `routes` is the
+## Preview for dragging a raft: {"error", "cells", "blocked", "routes"}. `blocked`
+## are the cells that prevent it, all of them when it closes the passage. `routes` is the
 ## result after placing it, empty when the move is refused.
 func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
 	var error: String = check({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
@@ -142,7 +143,9 @@ func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
 	var after: Array[Array] = []
 	if error == "":
 		after = _routes(state.grid.compute_field(1, state.grid.with_raft(cells)))
-	return {"error": error, "cells": cells, "routes": after}
+	var blocked: Array[Vector2i] = cells.filter(func(covered: Vector2i) -> bool:
+		return error == "raft_blocks_path" or SimCommands.raft_cell_error(state, covered) != "")
+	return {"error": error, "cells": cells, "blocked": blocked, "routes": after}
 
 
 func build_cost(tower_type: String) -> int:

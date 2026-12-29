@@ -55,7 +55,7 @@ func test_second_level_needs_no_code() -> void:
 	var errors: PackedStringArray = []
 	var raw: Dictionary = Content.read_raw(Content.DATA_DIR, errors)
 	raw["levels"]["other"] = raw["levels"]["fjord_01"].duplicate(true)
-	raw["levels"]["other"]["map"][3] = "X.......X"
+	raw["levels"]["other"]["map"][3] = "X.........X"
 	var content: Content = Content.build(raw)
 	equal(content.errors, PackedStringArray(), "errors")
 	var simulation := Simulation.new(content, "other", 1)

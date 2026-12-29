@@ -88,9 +88,8 @@ error.no_free_slot,No free slot: choose a rune to replace.,Nessun incavo libero:
 error.rune_at_max,"Two copies of this rune are already here, a third has no effect.","Ci sono già due copie di questa runa, una terza non ha effetto."
 error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
-ui.choose_tower,Now choose a tower,Ora scegli una torre
-ui.raft,Raft,Zattera
-ui.raft_hint,"Touch the water to place it. It holds towers and the boats must go around it.","Tocca l'acqua per posarla. Regge le torri e le barche devono girarle attorno."
+error.nothing_to_undo,There is nothing to undo.,Non c'è niente da annullare.
+ui.raft_hint,"Drag it onto the water, a touch turns it. It holds towers and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
 ui.sell,Sell,Vendi
 ui.runes_sent,Runes sent,Rune trasmesse
 ui.ignored_rune,"{rune} from the menhir has no effect, there are already two.","{rune} dal Menhir non ha effetto, ce ne sono già due."

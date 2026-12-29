@@ -2,7 +2,7 @@ class_name UiKit
 extends RefCounted
 ## Theme and small helpers to build the interface described in art/STYLE.md: one
 ## dark plane, no borders, gold only for the action that matters. Sizes are in
-## canvas units: 27 units are about 49 points on a 390 point wide phone.
+## canvas units: 31 units are about 45 points on a 390 point wide phone.
 
 ## Titles and numbers, upper case only.
 const SAGA: Font = preload("res://assets/fonts/saga_outline.fnt")
@@ -17,7 +17,7 @@ const PLANE_MARGIN := 3.0
 const FONT_SIZE := 12
 ## Rows of a line above the capitals.
 const ABOVE_CAPITALS := 3.0
-const TOUCH := 27.0
+const TOUCH := 31.0
 ## Opacity of what cannot be used now.
 const DIM := 0.35
 
@@ -112,7 +112,7 @@ static func title(parent: Control, at: Vector2, text: String = "", align: Horizo
 
 ## One line of SKALD.
 static func line(parent: Control, at: Vector2, text: String = "", align: HorizontalAlignment = LEFT) -> Label:
-	const WIDTH := 216.0
+	const WIDTH := BattleLayout.WIDTH
 	var shift: float = {LEFT: 0.0, CENTER: WIDTH / 2.0, RIGHT: WIDTH}[align]
 	var result := Label.new()
 	result.text = text

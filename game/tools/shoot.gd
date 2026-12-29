@@ -8,10 +8,11 @@ const HELP := """Usage: godot --path game --script res://tools/shoot.gd -- [opti
   --seed=N       Seed of the match (default 1).
   --title=1      Start from the title screen, like the real game (default 0).
 
-Steps, in order. Positions are canvas units, 216 wide on phones:
+Steps, in order. Positions are canvas units, 270 wide on phones:
   tap:X,Y        Touch and release.
   cell:X,Y       Touch a cell of the field.
   drag:X,Y,X,Y   Press, move, release.
+  hold:X,Y,X,Y   Press and move, without releasing.
   run:S          Play S seconds, as fast as possible.
   gold:N         Set the gold (to reach a scene quickly).
   runes:A,B      Put runes in the player's hand.
@@ -21,7 +22,7 @@ Steps, in order. Positions are canvas units, 216 wide on phones:
   window:S       Let it play until a window opens, or up to S seconds.
   shot:FILE      Save a PNG."""
 
-const BASE := Vector2(216.0, 384.0)
+const BASE := Vector2(270.0, 480.0)
 
 var _player: ScreenPlayer
 var _battle: Battle
@@ -77,6 +78,8 @@ func _do(action: String, value: String) -> void:
 			_player.tap_cell(Vector2i(int(numbers[0]), int(numbers[1])))
 		"drag":
 			_player.drag(Vector2(numbers[0], numbers[1]), Vector2(numbers[2], numbers[3]))
+		"hold":
+			_player.hold(Vector2(numbers[0], numbers[1]), Vector2(numbers[2], numbers[3]))
 		"run":
 			_player.play(numbers[0])
 		"bot", "window":

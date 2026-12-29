@@ -14,13 +14,14 @@ const FIELDS: Dictionary = {
 	"inscribe": {"rune": "text", "tower": "text?", "cell": "cell?", "slot": "int?"},
 	"choose_rune": {"choice": "int"},
 	"start_wave": {},
+	"undo": {},
 }
 
 const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
-	"no_offer", "wave_not_ready",
+	"no_offer", "wave_not_ready", "nothing_to_undo",
 ]
 
 
@@ -56,7 +57,7 @@ static func normalize(command: Dictionary) -> Dictionary:
 static func check(s: SimState, command: Dictionary) -> String:
 	if s.is_over():
 		return "match_over"
-	if command.has("cell") and command["type"] != "place_raft" and not SimGrid.inside(command["cell"]):
+	if command.has("cell") and command["type"] != "place_raft" and not s.grid.inside(command["cell"]):
 		return "outside_grid"
 	match command["type"]:
 		"build":
@@ -80,6 +81,8 @@ static func check(s: SimState, command: Dictionary) -> String:
 			return "" if command["choice"] >= 0 and command["choice"] < s.offers[0].size() else "bad_arguments"
 		"start_wave":
 			return "" if SimWaves.can_start(s) else "wave_not_ready"
+		"undo":
+			return "nothing_to_undo" if s.last_placement.is_empty() else ""
 	return "unknown_command"
 
 
@@ -99,15 +102,14 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.gold += refund
 			if s.content.rules["rune_target"] == "tower":
 				s.runes.append_array(tower.runes)
-			s.towers.erase(tower)
-			s.tower_at.erase(tower.cell)
-			refresh_profiles(s)
+			_remove_tower(s, tower)
 			s.emit("tower_sold", {"tower": tower.id, "gold": refund})
 		"place_raft":
 			var cells: Array[Vector2i] = raft_cells(s, command["raft"], command["cell"], command["rotation"])
 			var cost: int = raft_cost(s, command["raft"])
 			s.gold -= cost
 			s.stats.gold_spent += cost
+			s.last_placement = {"raft": command["raft"], "cells": cells, "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost}
 			s.grid.place_raft(s.rafts_bought, cells)
 			s.rafts_bought += 1
 			s.rafts.remove_at(command["raft"])
@@ -127,6 +129,37 @@ static func execute(s: SimState, command: Dictionary) -> void:
 				s.stats.early_calls += 1
 				s.emit("early_call", {"gold": bonus})
 			SimWaves.start_next(s)
+		"undo":
+			_undo(s)
+
+
+static func _remove_tower(s: SimState, tower: Tower) -> void:
+	s.towers.erase(tower)
+	s.tower_at.erase(tower.cell)
+	if s.last_placement.get("tower") == tower.id:
+		s.last_placement = {}
+	refresh_profiles(s)
+
+
+## Everything goes back as it was before the last placement, for free.
+static func _undo(s: SimState) -> void:
+	var last: Dictionary = s.last_placement
+	var gold: int = 0
+	if last.has("tower"):
+		var tower: Tower = s.towers.filter(func(other: Tower) -> bool: return other.id == last["tower"])[0]
+		gold = tower.invested
+		SimStats.add(s.stats.towers_built, tower.type, -1)
+		_remove_tower(s, tower)
+	else:
+		gold = last["gold"]
+		s.grid.remove_raft(last["cells"])
+		s.rafts_bought -= 1
+		s.rafts.assign(last["hand"])
+		s.raft_rng.state = last["rng"]
+	s.gold += gold
+	s.stats.gold_spent -= gold
+	s.last_placement = {}
+	s.emit("placement_undone", {"raft": last.has("raft"), "gold": gold})
 
 
 static func build_cost(s: SimState, type: String) -> int:
@@ -231,6 +264,15 @@ static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
 	return "" if s.gold >= build_cost(s, type) else "not_enough_gold"
 
 
+## Why a raft cannot cover this cell; empty when it can.
+static func raft_cell_error(s: SimState, cell: Vector2i) -> String:
+	if not s.grid.inside(cell):
+		return "outside_grid"
+	if s.grid.entries.has(cell) or s.grid.shore.has(cell):
+		return "raft_reserved_cell"
+	return "" if s.grid.is_open_water(SimGrid.index(cell)) else "raft_not_on_water"
+
+
 static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int) -> String:
 	if raft < 0 or raft >= s.rafts.size():
 		return "unknown_raft"
@@ -238,12 +280,9 @@ static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int)
 		return "enemies_on_field"
 	var cells: Array[Vector2i] = raft_cells(s, raft, origin, rotation)
 	for cell: Vector2i in cells:
-		if not SimGrid.inside(cell):
-			return "outside_grid"
-		if s.grid.entries.has(cell) or s.grid.shore.has(cell):
-			return "raft_reserved_cell"
-		if not s.grid.is_open_water(SimGrid.index(cell)):
-			return "raft_not_on_water"
+		var error: String = raft_cell_error(s, cell)
+		if error != "":
+			return error
 	var layer: PackedInt32Array = s.grid.with_raft(cells)
 	for size: int in s.enemy_sizes:
 		if not s.grid.has_route(size, layer):
@@ -296,6 +335,9 @@ static func _build(s: SimState, type: String, cell: Vector2i) -> void:
 	s.towers.append(tower)
 	s.tower_at[cell] = tower
 	SimStats.add(s.stats.towers_built, type, 1)
+	# During a wave only what has not been used yet: see SimCombat.
+	var is_idle: bool = s.has_enemies() and s.content.towers[type]["attack"].is_empty()
+	s.last_placement = {} if is_idle else {"tower": tower.id}
 	refresh_profiles(s)
 	s.emit("tower_built", {"tower": tower.id, "tower_type": type, "cell": cell, "gold": cost})
 

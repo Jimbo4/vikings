@@ -3,7 +3,7 @@ extends Control
 ## Bottom panel for a tower already built: values with the next grade, sale and
 ## upgrade. Touching the field elsewhere closes it.
 
-const VALUES: Dictionary = {"damage": 48.0, "range": 107.0, "cooldown": 166.0}
+const VALUES: Dictionary = {"damage": 60.0, "range": 128.0, "cooldown": 204.0}
 
 var _battle: Battle
 var _figure: Icon
@@ -17,29 +17,31 @@ var _price: Label
 var _upgrade: Button
 var _cost: Label
 var _arrow: Icon
+var _coin: Icon
 
 
 func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_figure = Icon.create(self, Vector2(19, 50), "")
+	_figure = Icon.create(self, Vector2(25, 54), "")
 	for i: int in 3:
-		_grades.append(UiKit.panel(self, Rect2(9 + i * 8, 58, 6, 6), Color.WHITE))
-	_name = UiKit.title(self, Vector2(42, 8))
+		_grades.append(UiKit.panel(self, Rect2(14 + i * 8, 63, 6, 6), Color.WHITE))
+	_name = UiKit.title(self, Vector2(54, 8))
 	for i: int in battle.simulation.state.content.rules["rune_slots"]:
-		_runes.append(Icon.create(self, Vector2(177 + i * 13, 11), "slot"))
+		_runes.append(Icon.create(self, Vector2(231 + i * 13, 11), "slot"))
 	for value: String in VALUES:
 		var now: Label = UiKit.line(self, Vector2(VALUES[value] + 9.0, 28))
 		now.modulate = Palette.STONE_LIGHT
 		_values[value] = [Icon.create(self, Vector2(VALUES[value], 31), value), now, UiKit.line(self, Vector2(0, 28))]
-	_note = UiKit.line(self, Vector2(42, 28))
-	var sell: Button = UiKit.button(self, Rect2(42, 46, 80, UiKit.TOUCH), battle.sell_selected, "SoftButton")
-	UiKit.line(sell, Vector2(6, 10), tr("ui.sell"))
-	_price = UiKit.title(sell, Vector2(64, 10), "", UiKit.RIGHT)
-	Icon.create(sell, Vector2(71, 14), "coin")
-	_upgrade = UiKit.button(self, Rect2(126, 46, 86, UiKit.TOUCH), battle.upgrade_selected, "GoldButton")
-	_arrow = Icon.create(_upgrade, Vector2(28, 13), "up")
-	_cost = UiKit.title(_upgrade, Vector2(39, 10))
+	_note = UiKit.line(self, Vector2(54, 28))
+	var sell: Button = UiKit.button(self, Rect2(54, 48, 88, UiKit.TOUCH), battle.sell_selected, "SoftButton")
+	UiKit.line(sell, Vector2(8, 12), tr("ui.sell"))
+	_price = UiKit.title(sell, Vector2(60, 12), "", UiKit.RIGHT)
+	Icon.create(sell, Vector2(68, 16), "coin")
+	_upgrade = UiKit.button(self, Rect2(146, 48, 120, UiKit.TOUCH), battle.upgrade_selected, "GoldButton")
+	_arrow = Icon.create(_upgrade, Vector2(40, 15), "up")
+	_cost = UiKit.title(_upgrade, Vector2(53, 12))
+	_coin = Icon.create(_upgrade, Vector2(78, 16), "coin")
 
 
 func refresh() -> void:
@@ -62,8 +64,8 @@ func refresh() -> void:
 	_upgrade.visible = cost >= 0
 	_upgrade.disabled = simulation.check({"type": "upgrade", "cell": tower.cell}) != ""
 	_cost.text = str(cost)
-	UiKit.on_gold([_arrow, _cost], not _upgrade.disabled)
-	for part: Control in [_arrow, _cost]:
+	UiKit.on_gold([_arrow, _cost, _coin], not _upgrade.disabled)
+	for part: Control in [_arrow, _cost, _coin]:
 		UiKit.dim(part, _upgrade.disabled)
 
 

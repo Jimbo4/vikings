@@ -178,7 +178,7 @@ static func _level() -> Dictionary:
 	})
 	return S.object({
 		"gold": S.integer(),
-		"map": S.list(S.text(), SimGrid.HEIGHT, SimGrid.HEIGHT),
+		"map": S.list(S.text(), 3, SimGrid.MAX_HEIGHT),
 		"rafts": S.list(S.text(), 0, 50),
 		"rune_offers_after_waves": S.list(S.integer(1, 100)),
 		"waves": S.list(S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {"hp_factor": [S.num(0.1, 100.0), 1.0]}), 1, 20),

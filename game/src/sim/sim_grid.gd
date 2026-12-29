@@ -1,11 +1,12 @@
 class_name SimGrid
 extends RefCounted
 ## Terrain, rafts and shortest routes. Enemies of size N occupy NxN cells and are
-## identified by their top-left cell.
+## identified by their top-left cell. The map decides the size of the grid; cells
+## are stored in rows of ROW, and those outside the map count as cliffs.
 
-const WIDTH := 9
-const HEIGHT := 12
-const CELLS := WIDTH * HEIGHT
+const ROW := 16
+const MAX_HEIGHT := 24
+const CELLS := ROW * MAX_HEIGHT
 const UNREACHABLE := -1
 const NO_CELL := Vector2i(-1, -1)
 
@@ -15,6 +16,8 @@ const LEGEND: Dictionary = {".": Terrain.WATER, "E": Terrain.WATER, "S": Terrain
 ## Order used to break ties between routes of equal length.
 const DIRECTIONS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP]
 
+var width: int
+var height: int
 var terrain: PackedByteArray
 ## Raft index covering each cell, or -1.
 var raft: PackedInt32Array
@@ -25,13 +28,16 @@ var _fields: Dictionary[int, PackedInt32Array] = {}
 
 
 func _init(map: Array) -> void:
+	width = map[0].length()
+	height = map.size()
 	terrain.resize(CELLS)
+	terrain.fill(Terrain.CLIFF)
 	raft.resize(CELLS)
 	raft.fill(-1)
-	for y: int in HEIGHT:
-		for x: int in WIDTH:
+	for y: int in height:
+		for x: int in width:
 			var symbol: String = map[y][x]
-			terrain[y * WIDTH + x] = LEGEND[symbol]
+			terrain[y * ROW + x] = LEGEND[symbol]
 			if symbol == "E":
 				entries.append(Vector2i(x, y))
 			elif symbol == "S":
@@ -41,9 +47,11 @@ func _init(map: Array) -> void:
 static func map_errors(map: Array, path: String) -> PackedStringArray:
 	var errors: PackedStringArray = []
 	var joined: String = "".join(PackedStringArray(map))
+	if map[0].length() > ROW:
+		errors.append("%s: at most %d cells in a row" % [path, ROW])
 	for y: int in map.size():
-		if map[y].length() != WIDTH:
-			errors.append("%s[%d]: expected %d cells, got %d" % [path, y, WIDTH, map[y].length()])
+		if map[y].length() != map[0].length():
+			errors.append("%s[%d]: expected %d cells like the first row, got %d" % [path, y, map[0].length(), map[y].length()])
 	for symbol: String in joined:
 		if not LEGEND.has(symbol):
 			errors.append("%s: unknown symbol \"%s\", use %s" % [path, symbol, " ".join(PackedStringArray(LEGEND.keys()))])
@@ -64,23 +72,28 @@ static func sizes_in_level(content: Content, level_id: String) -> Array[int]:
 	return sizes
 
 
-static func inside(cell: Vector2i) -> bool:
-	return cell.x >= 0 and cell.y >= 0 and cell.x < WIDTH and cell.y < HEIGHT
+func inside(cell: Vector2i) -> bool:
+	return cell.x >= 0 and cell.y >= 0 and cell.x < width and cell.y < height
 
 
 static func index(cell: Vector2i) -> int:
-	return cell.y * WIDTH + cell.x
+	return cell.y * ROW + cell.x
+
+
+@warning_ignore("integer_division")
+static func cell_of(cell_index: int) -> Vector2i:
+	return Vector2i(cell_index % ROW, cell_index / ROW)
 
 
 static func center(cell: Vector2i, size: int = 1) -> Vector2:
 	return Vector2(cell) + Vector2.ONE * (size * 0.5)
 
 
-## Cell index under a position, or -1 outside the grid.
+## Cell index under a position, or -1 where nothing can be stored.
 static func index_at(pos: Vector2) -> int:
-	if pos.x < 0.0 or pos.y < 0.0 or pos.x >= WIDTH or pos.y >= HEIGHT:
+	if pos.x < 0.0 or pos.y < 0.0 or pos.x >= ROW or pos.y >= MAX_HEIGHT:
 		return -1
-	return int(pos.y) * WIDTH + int(pos.x)
+	return int(pos.y) * ROW + int(pos.x)
 
 
 func is_open_water(cell_index: int) -> bool:
@@ -88,6 +101,8 @@ func is_open_water(cell_index: int) -> bool:
 
 
 func is_buildable(cell: Vector2i) -> bool:
+	if not inside(cell):
+		return false
 	var i: int = index(cell)
 	return terrain[i] == Terrain.ROCK or raft[i] >= 0
 
@@ -95,6 +110,12 @@ func is_buildable(cell: Vector2i) -> bool:
 func place_raft(raft_index: int, cells: Array[Vector2i]) -> void:
 	for cell: Vector2i in cells:
 		raft[index(cell)] = raft_index
+	_fields.clear()
+
+
+func remove_raft(cells: Array[Vector2i]) -> void:
+	for cell: Vector2i in cells:
+		raft[index(cell)] = -1
 	_fields.clear()
 
 
@@ -144,11 +165,11 @@ static func next_cell(distance: PackedInt32Array, cell: Vector2i, heading: Vecto
 	var wanted: int = distance[index(cell)] - 1
 	if wanted < 0:
 		return NO_CELL
-	if heading != Vector2i.ZERO and inside(cell + heading) and distance[index(cell + heading)] == wanted:
+	if heading != Vector2i.ZERO and _is_stored(cell + heading) and distance[index(cell + heading)] == wanted:
 		return cell + heading
 	for direction: Vector2i in DIRECTIONS:
 		var next: Vector2i = cell + direction
-		if inside(next) and distance[index(next)] == wanted:
+		if _is_stored(next) and distance[index(next)] == wanted:
 			return next
 	return NO_CELL
 
@@ -184,16 +205,20 @@ func open_entries(size: int) -> Array[Vector2i]:
 	return entries.filter(func(entry: Vector2i) -> bool: return distance[index(entry)] >= 0)
 
 
+static func _is_stored(cell: Vector2i) -> bool:
+	return cell.x >= 0 and cell.y >= 0 and cell.x < ROW and cell.y < MAX_HEIGHT
+
+
 func _open_cells(size: int, raft_layer: PackedInt32Array) -> PackedByteArray:
 	var open: PackedByteArray = []
 	open.resize(CELLS)
-	for y: int in HEIGHT - size + 1:
-		for x: int in WIDTH - size + 1:
+	for y: int in height - size + 1:
+		for x: int in width - size + 1:
 			var free: int = 1
 			for dy: int in size:
 				for dx: int in size:
-					var i: int = (y + dy) * WIDTH + x + dx
+					var i: int = (y + dy) * ROW + x + dx
 					if terrain[i] != Terrain.WATER or raft_layer[i] >= 0:
 						free = 0
-			open[y * WIDTH + x] = free
+			open[y * ROW + x] = free
 	return open

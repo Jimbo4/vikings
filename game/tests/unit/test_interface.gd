@@ -23,7 +23,7 @@ func test_fonts_have_every_letter() -> void:
 		for key: String in texts:
 			for letter: String in blanks.sub(texts[key].replace("\n", ""), "", true):
 				check(UiKit.SKALD.has_char(letter.unicode_at(0)), "skald has no %s (%s)" % [letter, key])
-			if key.ends_with(".name") or key in ["ui.choose_rune", "ui.inscribe", "ui.replace", "ui.victory", "ui.defeat", "ui.play_again", "ui.raft"]:
+			if key.ends_with(".name") or key in ["ui.choose_rune", "ui.inscribe", "ui.replace", "ui.victory", "ui.defeat", "ui.play_again"]:
 				for letter: String in texts[key].to_upper():
 					check(UiKit.SAGA.has_char(letter.unicode_at(0)), "saga has no %s (%s)" % [letter, key])
 
@@ -34,14 +34,14 @@ func test_texts_fit_their_space() -> void:
 			var texts: Dictionary[String, String] = _texts(prefix, ".desc" if prefix == "tower." else "", language)
 			for key: String in texts:
 				if key.ends_with(".desc") or prefix == "error.":
-					var lines: int = UiKit.line_count(texts[key], PlacementPanel.TEXT.size.x)
-					check(lines * UiKit.FONT_SIZE <= PlacementPanel.TEXT.size.y, "%s %s: %d lines" % [language, key, lines])
+					var lines: int = UiKit.line_count(texts[key], Notice.WIDEST)
+					check(lines <= 3, "%s %s: %d lines" % [language, key, lines])
 		var descriptions: Dictionary[String, String] = _texts("bindrune.", ".desc", language)
 		for key: String in descriptions:
-			check(UiKit.line_count(descriptions[key], 200.0) <= 3, "%s %s" % [language, key])
+			check(UiKit.line_count(descriptions[key], 250.0) <= 3, "%s %s" % [language, key])
 		var names: Dictionary[String, String] = _texts("tower.", ".name", language)
 		for key: String in names:
-			check(UiKit.text_width(names[key].to_upper(), UiKit.SAGA) <= 126.0, "%s %s is too wide" % [language, key])
+			check(UiKit.text_width(names[key].to_upper(), UiKit.SAGA) <= 170.0, "%s %s is too wide" % [language, key])
 
 
 func test_bubbles_wait_for_their_turn_below_the_band() -> void:
@@ -72,7 +72,7 @@ func test_volley_starts_open_and_symmetric() -> void:
 		while lab.state.projectiles.is_empty():
 			lab.step()
 		var view := ActorsView.new()
-		view.layout = BattleLayout.new(Vector2(216, 468))
+		view.layout = BattleLayout.new(Vector2(270, 585), Vector2i(9, 12))
 		var tower: Vector2 = view.layout.to_canvas(Vector2(4.5, 6.5))
 		var way: Vector2 = view.layout.to_canvas(target.pos) - tower
 		var angles: Array[int] = []

@@ -31,7 +31,7 @@ func _init() -> void:
 func show_level(new_grid: SimGrid, new_map: Array) -> void:
 	grid = new_grid
 	map = new_map
-	_mountains = Mountains.arrange(func(cell: Vector2i) -> bool: return _symbol(cell) == "X")
+	_mountains = Mountains.arrange(func(cell: Vector2i) -> bool: return _symbol(cell) == "X", Vector2i(grid.width, grid.height))
 	refresh()
 
 
@@ -53,13 +53,13 @@ func advance(seconds: float) -> void:
 
 ## Symbol of a cell; outside the map the border repeats, below it is the shore.
 func _symbol(cell: Vector2i) -> String:
-	if cell.y >= SimGrid.HEIGHT:
+	if cell.y >= grid.height:
 		return "V"
-	return map[maxi(cell.y, 0)][clampi(cell.x, 0, SimGrid.WIDTH - 1)]
+	return map[maxi(cell.y, 0)][clampi(cell.x, 0, grid.width - 1)]
 
 
 func _raft(cell: Vector2i) -> int:
-	return grid.raft[SimGrid.index(cell)] if SimGrid.inside(cell) else -1
+	return grid.raft[SimGrid.index(cell)] if grid.inside(cell) else -1
 
 
 func _is_solid(cell: Vector2i) -> bool:
@@ -103,7 +103,7 @@ func _draw_water() -> void:
 func _dual_tiles(belongs: Callable) -> Array[Array]:
 	var first := Vector2i((-layout.field / BattleLayout.CELL).floor()) - Vector2i.ONE
 	var last := Vector2i(((layout.size - layout.field) / BattleLayout.CELL).ceil())
-	last.y = mini(last.y, SimGrid.HEIGHT + 2)
+	last.y = mini(last.y, grid.height + 2)
 	var tiles: Array[Array] = []
 	for y: int in range(first.y, last.y + 1):
 		for x: int in range(first.x, last.x + 1):
@@ -127,8 +127,8 @@ func _draw_tiles(canvas: CanvasItem, path: String, animation: String, tiles: Arr
 
 func _draw_rafts() -> void:
 	var sheet: SpriteSheet = SpriteSheet.find("tiles/raft")
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in grid.height:
+		for x: int in grid.width:
 			var cell := Vector2i(x, y)
 			var raft: int = _raft(cell)
 			if raft >= 0:

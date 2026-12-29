@@ -4,8 +4,10 @@ extends Modal
 ## then a tower. With no free slot the sheet asks which rune to replace.
 
 const OPTION := Vector2(68, 50)
-const OPTION_STEP := 70.0
-const TEXT_WIDTH := 204.0
+## Distance between two options, and between three.
+const OPTION_STEPS: Array[float] = [70.0, 90.0]
+const MIDDLE := BattleLayout.WIDTH / 2.0
+const TEXT_WIDTH := 250.0
 const TEXT_Y := 76.0
 const LINE := 12.0
 const FUSION_ROW := 22.0
@@ -64,8 +66,8 @@ func _show() -> void:
 	var rise: float = TEXT_Y + (lines + hint_lines) * LINE + rows * FUSION_ROW + 2.0
 	open(rise)
 	var key: String = "ui.replace" if replacing else ("ui.choose_rune" if _is_offer else "ui.inscribe")
-	UiKit.title(page, Vector2(108, 8), tr(key), UiKit.CENTER)
-	Icon.create(UiKit.button(page, Rect2(189, 0, UiKit.TOUCH, UiKit.TOUCH), guarded(_close)), Vector2(14, 12), "close")
+	UiKit.title(page, Vector2(MIDDLE, 8), tr(key), UiKit.CENTER)
+	Icon.create(UiKit.button(page, Rect2(238, 0, UiKit.TOUCH, UiKit.TOUCH), guarded(_close)), Vector2(17, 12), "close")
 	for i: int in shown.size():
 		_add_option(shown, i, replacing)
 	var text: String = tr("ui.touch_rune")
@@ -73,10 +75,10 @@ func _show() -> void:
 		text = tr("ui.replace_note")
 	elif rune != "":
 		text = tr("rune.%s.desc" % rune)
-	UiKit.paragraph(page, Rect2(108 - TEXT_WIDTH / 2.0, TEXT_Y, TEXT_WIDTH, lines * LINE), text, UiKit.CENTER)
+	UiKit.paragraph(page, Rect2(MIDDLE - TEXT_WIDTH / 2.0, TEXT_Y, TEXT_WIDTH, lines * LINE), text, UiKit.CENTER)
 	if rune != "" and not replacing:
 		_show_fusions(TEXT_Y + lines * LINE + 11.0)
-		var hint := Rect2(108 - TEXT_WIDTH / 2.0, rise - hint_lines * LINE, TEXT_WIDTH, hint_lines * LINE)
+		var hint := Rect2(MIDDLE - TEXT_WIDTH / 2.0, rise - hint_lines * LINE, TEXT_WIDTH, hint_lines * LINE)
 		var note: Label = UiKit.paragraph(page, hint, tr("ui.touch_tower") if _problem == "" else tr("error." + _problem), UiKit.CENTER)
 		note.modulate = Palette.STONE_LIGHT if _problem == "" else Color.WHITE
 	_show_towers(rise)
@@ -84,7 +86,7 @@ func _show() -> void:
 
 func _add_option(shown: Array, index: int, replacing: bool) -> void:
 	var id: String = shown[index]
-	var middle: float = 108.0 + OPTION_STEP * (index - (shown.size() - 1) / 2.0)
+	var middle: float = MIDDLE + OPTION_STEPS[int(shown.size() > 2)] * (index - (shown.size() - 1) / 2.0)
 	var chosen: bool = id == rune and not replacing
 	var action: Callable = _inscribe.bind(_full_type, index) if replacing else _choose.bind(id)
 	var button: Button = UiKit.button(page, Rect2(Vector2(middle - OPTION.x / 2.0, 20), OPTION), guarded(action), "SoftButton" if chosen else "")

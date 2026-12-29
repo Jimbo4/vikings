@@ -1,7 +1,7 @@
 extends TestCase
 ## Plays the real game screen with simulated touches.
 
-const PHONE := Vector2i(216, 468)
+const PHONE := Vector2i(270, 585)
 const ROCK := Vector2i(4, 2)
 
 var _screen: SubViewport
@@ -21,6 +21,14 @@ func _close() -> void:
 	_screen.free()
 
 
+func _cell(cell: Vector2i) -> Vector2:
+	return _battle.layout.to_canvas(SimGrid.center(cell))
+
+
+func _card(mark: String) -> Vector2:
+	return ScreenPlayer._find_button(_battle, mark).get_global_rect().get_center()
+
+
 func _tap_cell(cell: Vector2i) -> void:
 	_player.tap_cell(cell)
 
@@ -33,35 +41,64 @@ func _play(seconds: float) -> void:
 	_player.play(seconds)
 
 
-func test_build_from_card_then_cell() -> void:
+func test_tower_dragged_from_its_card() -> void:
 	_open()
-	_tap_button("towers/lookout")
-	_tap_cell(ROCK)
-	check(_battle.simulation.state.towers.is_empty(), "nothing is built before the confirmation")
-	_tap_button("confirm")
+	var card: Vector2 = _card("towers/lookout")
+	_player.hold(card, _cell(ROCK) + Vector2(20, 9))
+	equal(_battle.placement.cell, ROCK, "it snaps to the closest rock")
+	check(_battle.simulation.state.towers.is_empty(), "nothing is built before the release")
+	_player.press(_cell(ROCK), false)
 	equal(_battle.simulation.state.towers.size(), 1, "towers")
 	equal(_battle.simulation.state.gold, 10, "gold")
-	check(_battle.placement == null, "the placement ends")
+	check(_battle.placement == null, "the drag ends")
+	_player.drag(card, _cell(Vector2i(0, 3)))
+	_player.drag(card, _battle.layout.panel.get_center())
+	equal(_battle.simulation.state.gold, 10, "dropping far from any rock or on the panel costs nothing")
+	_battle.simulation.state.gold = 0
+	_player.hold(card, _cell(ROCK))
+	check(_battle.placement == null and _player.has_text(tr("error.not_enough_gold")), "too expensive to pick up")
 	_close()
 
 
-func test_build_from_cell_then_card_and_second_touch() -> void:
+## The finger must not cover the piece: it stays two cells higher.
+func test_piece_stays_above_the_finger() -> void:
 	_open()
-	_tap_cell(ROCK)
-	_tap_button("towers/lookout")
-	equal(_battle.placement.cell, ROCK, "the marked cell is used")
-	_tap_cell(ROCK)
-	equal(_battle.simulation.state.towers.size(), 1, "a second touch confirms")
+	var touch := InputEventMouseMotion.new()
+	touch.device = InputEvent.DEVICE_ID_EMULATION
+	touch.button_mask = MOUSE_BUTTON_MASK_LEFT
+	touch.position = _cell(ROCK + Vector2i(0, 2))
+	_player.press(_card("towers/lookout"), true)
+	_screen.push_input(touch, true)
+	equal(_battle.placement.cell, ROCK, "cell")
 	_close()
 
 
-func test_placement_snaps_and_cancels() -> void:
+func test_touch_on_a_tower_card_describes_it() -> void:
 	_open()
 	_tap_button("towers/lookout")
-	_player.tap(_battle.layout.to_canvas(Vector2(5.2, 2.5)))
-	equal(_battle.placement.cell, ROCK, "touching the water next to a rock")
-	_tap_button("close")
-	check(_battle.placement == null and _battle.simulation.state.gold == 15, "cancelling costs nothing")
+	check(_battle.placement == null and _battle._notice.visible, "a description")
+	check(_battle._notice.text.contains(tr("tower.lookout.desc")), _battle._notice.text)
+	_close()
+
+
+func test_undo_the_last_placement() -> void:
+	_open()
+	var before: int = _battle.simulation.state_hash()
+	check(not _player.tap_button("undo"), "nothing to undo yet")
+	_battle.simulation.state.rafts.assign(["single", "duo", "bend"])
+	before = _battle.simulation.state_hash()
+	check(_player.drag_card("raft_bend", Vector2i(4, 4)), "raft card")
+	equal(_battle.simulation.state.rafts_bought, 1, "raft bought")
+	_tap_button("undo")
+	equal(_battle.simulation.state_hash(), before, "as before the raft")
+	_player.drag_card("towers/lookout", ROCK)
+	_tap_button("undo")
+	equal(_battle.simulation.state.gold, 15, "gold")
+	check(_battle.simulation.state.towers.is_empty() and not _player.tap_button("undo"), "only one step")
+	_player.drag_card("towers/lookout", ROCK)
+	_battle.call_wave()
+	_battle.advance(0.0)
+	check(not _player.tap_button("undo"), "too late when the wave starts")
 	_close()
 
 
@@ -96,28 +133,36 @@ func test_wave_pause_and_speed() -> void:
 
 
 func test_layout_fits_every_shape() -> void:
-	for size: Vector2 in [Vector2(216, 384), Vector2(216, 468), Vector2(216, 500), Vector2(288, 384), Vector2(512, 384)]:
+	for size: Vector2 in [Vector2(270, 480), Vector2(270, 585), Vector2(270, 625), Vector2(360, 480), Vector2(640, 480)]:
 		for margins: Vector2 in [Vector2.ZERO, Vector2(31, 19)]:
-			var layout := BattleLayout.new(size, margins.x, margins.y)
+			var layout := BattleLayout.new(size, Vector2i(11, 15), margins.x, margins.y)
+			check(layout.field_size.x <= BattleLayout.WIDTH, "%s: field inside the column" % size)
 			check(layout.field.y >= 0.0 and layout.left >= 0.0, "%s: field inside" % size)
 			check(layout.shore.size.y >= BattleLayout.SHORE_MIN, "%s: shore visible" % size)
 			check(layout.panel.size.y >= BattleLayout.PANEL_HEIGHT, "%s: panel complete" % size)
 
 
-func test_raft_bought_and_rotated() -> void:
+func test_raft_turned_and_dragged() -> void:
 	_open()
 	_battle.simulation.state.rafts.assign(["single", "duo", "bend"])
-	_player.tap(_battle._home.get_global_rect().position + Vector2(60, 14))
-	check(_battle.placement != null and _battle.placement.is_raft(), "touching a raft starts the placement")
-	_tap_cell(Vector2i(4, 4))
+	_battle.advance(0.0)
+	_tap_button("raft_duo")
+	equal(_battle.raft_turns, {1: 1} as Dictionary[int, int], "a touch turns it")
+	_player.hold(_card("raft_duo"), _cell(Vector2i(4, 4)))
 	check(_battle.placement.can_confirm(), "the raft fits: " + _battle.placement.error)
-	var cells: Array = _battle.placement.cells
-	_tap_button("rotate")
-	check(_battle.placement.cells != cells, "it turns")
-	_tap_button("confirm")
+	equal(_battle.placement.cells[0].x, _battle.placement.cells[1].x, "upright")
+	_player.press(_cell(Vector2i(4, 4)), false)
 	equal(_battle.simulation.state.rafts_bought, 1, "rafts bought")
 	equal(_battle.simulation.state.gold, 13, "gold")
+	equal(_battle.raft_turns.size(), 0, "the next one starts straight")
 	_close()
+
+
+func test_only_the_cells_in_the_way_are_crossed() -> void:
+	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
+	simulation.state.rafts.assign(["duo", "single", "bend"])
+	equal(simulation.preview_raft(0, Vector2i(2, 2))["blocked"], [Vector2i(3, 2)] as Array[Vector2i], "a rock on the right")
+	equal(simulation.preview_raft(0, Vector2i(4, 4))["blocked"].size(), 0, "free water")
 
 
 func test_countdown_waits_for_the_raft() -> void:
@@ -127,7 +172,7 @@ func test_countdown_waits_for_the_raft() -> void:
 	_play(1.0)
 	var left: int = _battle.simulation.state.intermission_ticks
 	check(left < 100, "the countdown runs")
-	_battle.begin_raft(0)
+	_battle.pick_up(Placement.for_raft(_battle.simulation, 0))
 	_play(1.0)
 	equal(_battle.simulation.state.intermission_ticks, left, "ticks left while placing a raft")
 	_battle.cancel()
@@ -187,26 +232,20 @@ func test_full_tower_keeps_the_offer_until_the_exchange() -> void:
 
 
 func test_next_wave_does_not_cover_the_field_while_building() -> void:
-	_open(Vector2i(216, 384))
+	_open(Vector2i(270, 480))
 	_battle.advance(0.0)
 	check(_battle._hud._tab.visible, "shown at rest")
-	_battle.begin_raft(0)
+	_battle.pick_up(Placement.for_raft(_battle.simulation, 0))
 	_battle.advance(0.0)
-	check(not _battle._hud._tab.visible, "hidden while placing")
-	_battle.close_panel()
-	_player.tap_cell(ROCK)
-	check(not _battle._hud._tab.visible and _battle._notice.visible, "hidden after a touch on the field")
-	_battle.begin_tower("lookout")
-	_battle.advance(0.0)
-	check(not _battle._notice.visible, "the advice goes away with the choice")
-	_battle.close_panel()
+	check(not _battle._hud._tab.visible, "hidden while dragging")
+	_battle.cancel()
 	_battle.advance(0.0)
 	check(_battle._hud._tab.visible, "back at rest")
 	_close()
 
 
 func test_windows_stay_inside_the_smallest_screen() -> void:
-	_open(Vector2i(216, 384))
+	_open(Vector2i(270, 480))
 	var s: SimState = _battle.simulation.state
 	s.offers.append(["kenaz", "isa"])
 	for type: String in s.inscriptions:
@@ -263,14 +302,14 @@ func test_full_match_through_the_screen() -> void:
 
 func test_mountains_cover_each_cliff_once() -> void:
 	var map: Array = content_with().levels[TEST_LEVEL]["map"]
-	var is_cliff: Callable = func(cell: Vector2i) -> bool: return map[maxi(cell.y, 0)][clampi(cell.x, 0, SimGrid.WIDTH - 1)] == "X"
+	var is_cliff: Callable = func(cell: Vector2i) -> bool: return map[maxi(cell.y, 0)][clampi(cell.x, 0, map[0].length() - 1)] == "X"
 	var covered: Dictionary[Vector2i, bool] = {}
-	for mountain: Mountains in Mountains.arrange(is_cliff):
+	for mountain: Mountains in Mountains.arrange(is_cliff, Vector2i(map[0].length(), map.size())):
 		for cell: Vector2i in mountain.cells:
 			check(is_cliff.call(cell) and not covered.has(cell), "cell %s" % cell)
 			covered[cell] = true
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in map.size():
+		for x: int in map[0].length():
 			equal(covered.has(Vector2i(x, y)), is_cliff.call(Vector2i(x, y)), "cell %d, %d" % [x, y])
 
 
@@ -280,13 +319,16 @@ class IdleBot extends Bot:
 		simulation.apply({"type": "start_wave"})
 
 
-func _touch(pos: Vector2) -> void:
-	for pressed: bool in [true, false]:
-		var event := InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.pressed = pressed
-		event.position = pos
-		event.global_position = pos
+## Press, move to `to`, release.
+func _touch(pos: Vector2, to: Vector2) -> void:
+	for step: int in 3:
+		var event: InputEventMouse = InputEventMouseMotion.new() if step == 1 else InputEventMouseButton.new()
+		if event is InputEventMouseButton:
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.pressed = step == 0
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if step < 2 else 0
+		event.position = pos if step == 0 else to
+		event.global_position = event.position
 		_screen.push_input(event, true)
 
 
@@ -302,12 +344,14 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	battle.advance(0.5)
 	check(battle.is_stopped() and not battle._interface.visible, "the title screen waits")
 	var field: Vector2 = battle.layout.to_canvas(SimGrid.center(ROCK))
-	_touch(field)
-	equal(battle._field.planning.marked_cell, SimGrid.NO_CELL, "the field cannot be used yet")
-	_touch(battle.layout.panel.position + Vector2(BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT) / 2.0)
+	var rock: Vector2i = Placement.for_tower(battle.simulation, "lookout").free_cells()[0]
+	_touch(field, field)
+	check(battle.selected == null, "the field cannot be used yet")
+	var start: Vector2 = battle.layout.panel.position + Vector2(BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT) / 2.0
+	_touch(start, start)
 	battle.advance(0.0)
 	check(not battle.is_stopped() and battle._interface.visible, "the match starts")
-	battle.begin_tower("lookout")
-	_touch(field)
-	equal(battle.placement.cell, ROCK, "cell of the tower")
+	var card: Vector2 = ScreenPlayer._find_button(battle, "towers/lookout").get_global_rect().get_center()
+	_touch(card, battle.layout.to_canvas(SimGrid.center(rock)))
+	equal(battle.simulation.state.towers.size(), 1, "a tower built by dragging")
 	_close()

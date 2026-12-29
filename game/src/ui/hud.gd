@@ -3,7 +3,7 @@ extends Control
 ## Top band: vikings, gold, wave, countdown, speed and pause. Between two waves a
 ## tab below it shows who comes next.
 
-const HEIGHT := 19.0
+const HEIGHT := 20.0
 const HURRY_SECONDS := 5
 const SWITCHES: Array[String] = ["sound", "shake"]
 const PORTRAIT := Vector2(26.0, 17.0)
@@ -25,28 +25,28 @@ var _forecast_wave: int = -2
 func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	Icon.create(self, Vector2(11, 8), "viking")
-	_vikings = UiKit.title(self, Vector2(21, 5))
-	Icon.create(self, Vector2(42, 9), "coin")
-	_gold = UiKit.title(self, Vector2(50, 5))
-	Icon.create(self, Vector2(88, 8), "wave")
-	_wave = UiKit.title(self, Vector2(98, 5))
+	Icon.create(self, Vector2(13, 9), "viking")
+	_vikings = UiKit.title(self, Vector2(23, 6))
+	Icon.create(self, Vector2(54, 10), "coin")
+	_gold = UiKit.title(self, Vector2(62, 6))
+	Icon.create(self, Vector2(95, 9), "wave")
+	_wave = UiKit.title(self, Vector2(105, 6))
 	_countdown = Control.new()
 	_countdown.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_countdown)
-	Icon.create(_countdown, Vector2(133, 9), "cooldown")
-	_seconds = UiKit.title(_countdown, Vector2(142, 5))
-	_fast = UiKit.panel(self, Rect2(163, 0, 26, 17), Palette.STONE_DARK)
-	var speed: Button = UiKit.button(self, Rect2(162, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
-	Icon.create(speed, Vector2(14, 9), "speed")
-	var pause: Button = UiKit.button(self, Rect2(189, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
-	_pause = Icon.create(pause, Vector2(14, 9), "pause")
+	Icon.create(_countdown, Vector2(153, 10), "cooldown")
+	_seconds = UiKit.title(_countdown, Vector2(162, 6))
+	_fast = UiKit.panel(self, Rect2(208, 1, 29, 18), Palette.STONE_DARK)
+	var speed: Button = UiKit.button(self, Rect2(207, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
+	Icon.create(speed, Vector2(15, 10), "speed")
+	var pause: Button = UiKit.button(self, Rect2(238, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
+	_pause = Icon.create(pause, Vector2(15, 10), "pause")
 	_tab = UiKit.panel(self, Rect2(), Palette.INK_SOFT)
-	# On the right edge, over the cliffs: no free cell is covered.
+	# In the corner of the cliffs.
 	for key: String in SWITCHES:
-		var place := Rect2(BattleLayout.WIDTH - UiKit.TOUCH, 41.0 + _switches.size() * (UiKit.TOUCH + 1.0), UiKit.TOUCH, UiKit.TOUCH)
+		var place := Rect2(BattleLayout.WIDTH - (2 - _switches.size()) * (UiKit.TOUCH + 1.0), HEIGHT + 1.0, UiKit.TOUCH, UiKit.TOUCH)
 		var button: Button = UiKit.button(self, place, battle.toggle_setting.bind(key), "PlaneButton")
-		_switches[key] = Icon.create(button, Vector2(13, 13), "")
+		_switches[key] = Icon.create(button, Vector2(15, 15), "")
 
 
 func refresh() -> void:

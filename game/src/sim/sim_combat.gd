@@ -60,6 +60,8 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 	if target == null:
 		return
 	tower.cooldown = profile.cooldown_ticks
+	if s.last_placement.get("tower") == tower.id:
+		s.last_placement = {}
 	var ids: Array[int] = []
 	for i: int in profile.volley:
 		var chain := HitChain.new()

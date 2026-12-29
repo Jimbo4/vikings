@@ -16,6 +16,8 @@ var sounds := SoundPlayer.new(SoundBank.load_default())
 var layout: BattleLayout
 var placement: Placement
 var selected: Tower
+## Quarter turns of the rafts in the hand, by position.
+var raft_turns: Dictionary[int, int] = {}
 var speed: int = 1
 var paused := false
 ## Seconds since the start, also while the game is paused.
@@ -35,10 +37,10 @@ var _band: Panel
 var _back: Panel
 var _hud: Hud
 var _home: HomePanel
-var _placing: PlacementPanel
 var _tower: TowerPanel
 var _notice: Notice
 var _shouts: Shouts
+var _touches := FieldTouches.new(self)
 var _runes: RuneWindow
 var _discovery: DiscoveryWindow
 var _end: EndWindow
@@ -60,7 +62,7 @@ func _init() -> void:
 	_interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_interface)
 	add_child(sounds)
-	add_child(FieldTouches.new(self))
+	add_child(_touches)
 
 
 func _ready() -> void:
@@ -73,6 +75,7 @@ func start(content: Content, level_id: String, match_seed: int) -> void:
 	simulation = Simulation.new(content, level_id, match_seed)
 	placement = null
 	selected = null
+	raft_turns.clear()
 	paused = false
 	sounds.stop_all()
 	_apply_settings()
@@ -110,9 +113,8 @@ func _build_interface() -> void:
 	_back = UiKit.panel(_interface, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	_hud = Hud.new()
 	_home = HomePanel.new()
-	_placing = PlacementPanel.new()
 	_tower = TowerPanel.new()
-	for panel: Control in [_hud, _home, _placing, _tower]:
+	for panel: Control in [_hud, _home, _tower]:
 		_interface.add_child(panel)
 		panel.call("setup", self)
 	_notice = Notice.new()
@@ -132,12 +134,12 @@ func _arrange() -> void:
 	if simulation == null:
 		return
 	var margins: Vector2 = _safe_margins()
-	layout = BattleLayout.new(size, margins.x, margins.y)
+	layout = BattleLayout.new(size, Vector2i(simulation.state.grid.width, simulation.state.grid.height), margins.x, margins.y)
 	_field.arrange(layout)
-	_hud.position = Vector2(layout.left, layout.top + 1.0)
+	_hud.position = Vector2(layout.left, layout.hud_top)
 	UiKit.place(_band, Rect2(0.0, 0.0, layout.size.x, _hud.position.y + Hud.HEIGHT - UiKit.PLANE_MARGIN))
 	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
-	for panel: Control in [_home, _placing, _tower]:
+	for panel: Control in [_home, _tower]:
 		panel.position = layout.panel.position
 	for window: Modal in [_runes, _discovery, _end]:
 		window.arrange()
@@ -207,6 +209,9 @@ func _handle_events() -> void:
 		match event["type"]:
 			"raft_placed":
 				_field.terrain.refresh()
+			"placement_undone":
+				if event["raft"]:
+					_field.terrain.refresh()
 			"rune_offered":
 				cancel()
 				_runes.open_next()
@@ -236,10 +241,9 @@ func _show_jumps(event: Dictionary) -> void:
 
 
 func _refresh_panels() -> void:
-	_home.visible = placement == null and selected == null
-	_placing.visible = placement != null
+	_home.visible = selected == null
 	_tower.visible = selected != null
-	for panel: Control in [_hud, _home, _placing, _tower]:
+	for panel: Control in [_hud, _home, _tower]:
 		if panel.visible:
 			panel.call("refresh")
 	_notice.advance(real_clock)
@@ -253,10 +257,14 @@ func notify(text: String) -> void:
 func play(command: Dictionary) -> bool:
 	var error: String = simulation.apply(command)
 	if error != "":
-		notify(tr("error." + error))
-		sounds.play("ui_error")
+		_refuse(error)
 	_handle_events()
 	return error == ""
+
+
+func _refuse(error: String) -> void:
+	notify(tr("error." + error))
+	sounds.play("ui_error")
 
 
 func toggle_pause() -> void:
@@ -290,40 +298,57 @@ func call_wave() -> void:
 	play({"type": "start_wave"})
 
 
-func begin_tower(type: String) -> void:
-	var marked: Vector2i = _field.planning.marked_cell
+## A card of the panel has been pressed.
+func hold_tower(type: String) -> void:
+	_touches.hold(Placement.for_tower(simulation, type))
+
+
+func hold_raft(index: int) -> void:
+	_touches.hold(Placement.for_raft(simulation, index, raft_turns.get(index, 0)))
+
+
+## A simple touch: it turns a raft and describes a tower.
+func touch_card(piece: Placement) -> void:
+	if piece.is_raft():
+		raft_turns[piece.raft] = (piece.rotation + 1) % 4
+		notify(tr("ui.raft_hint"))
+		sounds.play("ui_rotate")
+	else:
+		notify("%s: %s" % [tr("tower.%s.name" % piece.tower_type), tr("tower.%s.desc" % piece.tower_type)])
+		sounds.play("ui_tap")
+
+
+func pick_up(piece: Placement) -> void:
 	cancel()
-	placement = Placement.for_tower(simulation, type)
+	if not is_playable():
+		return
+	var error: String = piece.refusal()
+	if error != "":
+		_refuse(error)
+		return
+	placement = piece
 	sounds.play("ui_open")
-	if marked != SimGrid.NO_CELL:
-		placement.aim(SimGrid.center(marked))
 
 
-func begin_raft(index: int) -> void:
+## Pays and builds, or the piece goes back to the panel for free.
+func drop() -> void:
+	var piece: Placement = placement
 	cancel()
-	placement = Placement.for_raft(simulation, index)
-	sounds.play("ui_open")
-
-
-func rotate_raft() -> void:
-	placement.rotate()
-	sounds.play("ui_rotate")
-
-
-func confirm() -> void:
-	if placement != null and placement.can_confirm() and play(placement.command()):
-		cancel()
+	if not piece.has_cell():
+		sounds.play("ui_close")
+	elif play(piece.command()) and piece.is_raft():
+		raft_turns.erase(piece.raft)
 
 
 func cancel() -> void:
 	placement = null
 	selected = null
-	_field.planning.marked_cell = SimGrid.NO_CELL
 	_notice.dismiss()
 
 
-func mark(cell: Vector2i) -> void:
-	_field.planning.marked_cell = cell
+func undo() -> void:
+	cancel()
+	play({"type": "undo"})
 
 
 ## False behind the title and after the end.
@@ -331,15 +356,9 @@ func is_playable() -> bool:
 	return simulation != null and not simulation.is_over() and _title == null
 
 
-## True while the player is choosing or looking at a place on the field.
+## True while the player is dragging something or looking at a tower.
 func is_using_field() -> bool:
-	return placement != null or selected != null or _field.planning.marked_cell != SimGrid.NO_CELL
-
-
-## The player gives up what is in the panel.
-func close_panel() -> void:
-	cancel()
-	sounds.play("ui_close")
+	return placement != null or selected != null
 
 
 func upgrade_selected() -> void:

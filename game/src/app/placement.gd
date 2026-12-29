@@ -1,7 +1,7 @@
 class_name Placement
 extends RefCounted
-## A tower or a raft being positioned. It snaps to the closest valid cell, shows
-## the result and becomes a command only when confirmed.
+## A tower or a raft being dragged. It snaps to the closest valid cell, shows the
+## result and becomes a command only when it is dropped.
 
 const SNAP_DISTANCE := 1.6
 
@@ -11,12 +11,12 @@ var tower_type: String = ""
 var raft: int = -1
 var rotation: int = 0
 
-## Cell of the tower or origin of the raft; NO_CELL before the first touch.
+## Cell of the tower or origin of the raft; NO_CELL while it is over nothing.
 var cell := SimGrid.NO_CELL
 var error: String = ""
 var cells: Array[Vector2i] = []
-
-var _aimed_at: Vector2
+## Cells that prevent the raft.
+var blocked: Array[Vector2i] = []
 
 
 static func for_tower(new_simulation: Simulation, type: String) -> Placement:
@@ -26,15 +26,27 @@ static func for_tower(new_simulation: Simulation, type: String) -> Placement:
 	return placement
 
 
-static func for_raft(new_simulation: Simulation, index: int) -> Placement:
+static func for_raft(new_simulation: Simulation, index: int, turns: int = 0) -> Placement:
 	var placement := Placement.new()
 	placement.simulation = new_simulation
 	placement.raft = index
+	placement.rotation = turns
 	return placement
 
 
 func is_raft() -> bool:
 	return raft >= 0
+
+
+## Why it cannot even be picked up; empty when it can.
+func refusal() -> String:
+	if is_raft() and simulation.state.has_enemies():
+		return "enemies_on_field"
+	return "" if simulation.state.gold >= cost() else "not_enough_gold"
+
+
+func cost() -> int:
+	return simulation.raft_cost(raft) if is_raft() else simulation.build_cost(tower_type)
 
 
 func has_cell() -> bool:
@@ -53,17 +65,18 @@ func command() -> Dictionary:
 
 ## Points at a position in cells, for example (4.5, 3.2).
 func aim(pos: Vector2) -> void:
-	_aimed_at = pos
 	if is_raft():
 		_aim_raft(pos)
 	else:
 		_aim_tower(pos)
 
 
-func rotate() -> void:
-	rotation = (rotation + 1) % 4
-	if has_cell():
-		_aim_raft(_aimed_at)
+## Away from the field: dropping it here costs nothing.
+func clear() -> void:
+	cell = SimGrid.NO_CELL
+	cells = []
+	blocked = []
+	error = ""
 
 
 ## The check can change while waiting, for example when gold arrives.
@@ -74,8 +87,8 @@ func refresh() -> void:
 
 func free_cells() -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
-	for y: int in SimGrid.HEIGHT:
-		for x: int in SimGrid.WIDTH:
+	for y: int in simulation.state.grid.height:
+		for x: int in simulation.state.grid.width:
 			var candidate := Vector2i(x, y)
 			if simulation.state.grid.is_buildable(candidate) and not simulation.state.tower_at.has(candidate):
 				result.append(candidate)
@@ -90,6 +103,7 @@ func _aim_tower(pos: Vector2) -> void:
 		if distance < best_distance:
 			best = candidate
 			best_distance = distance
+	clear()
 	if best != SimGrid.NO_CELL:
 		cell = best
 		cells = [best]
@@ -120,4 +134,5 @@ func _try_raft(origin: Vector2i) -> bool:
 	cell = origin
 	error = preview["error"]
 	cells = preview["cells"]
+	blocked = preview["blocked"]
 	return error == ""

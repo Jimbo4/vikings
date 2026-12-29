@@ -2,7 +2,9 @@ class_name Notice
 extends Label
 ## A short message right above the shore, on a dark plane as large as the text.
 
+## A short notice, plus the time to read every line after the first.
 const SECONDS := 2.5
+const LINE_SECONDS := 1.5
 const WIDEST := BattleLayout.WIDTH - 24.0
 
 var _until: float = 0.0
@@ -19,7 +21,7 @@ func _init() -> void:
 
 func say(message: String, now: float) -> void:
 	text = message
-	_until = now + SECONDS
+	_until = now + SECONDS + LINE_SECONDS * (UiKit.line_count(text, WIDEST) - 1)
 	arrange(_layout)
 
 

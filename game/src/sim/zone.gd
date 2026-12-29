@@ -19,4 +19,4 @@ var wets: bool
 
 func cell() -> Vector2i:
 	@warning_ignore("integer_division")
-	return Vector2i(cell_index % SimGrid.WIDTH, cell_index / SimGrid.WIDTH)
+	return SimGrid.cell_of(cell_index)
