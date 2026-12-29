@@ -1,74 +1,49 @@
-# M1-Q2: bilanciamento, stato al 29/12/2026
+# M1: bilanciamento del terzo giro
 
-**Esito: misura chiusa in anticipo, perché il gioco cambia (D-019).** Con i dati attuali la Vedetta domina. La proposta C1 lo corregge, ma resta **sospesa**: va rimisurata con zattere a pagamento, Picco dell'aquila e nemici nuovi.
+**Esito: valori di D-029 adatti alla prova degli amici, da non toccare ora. Per chiudere M1 propongo una sola modifica: 5 caselle di roccia invece di 8.** G-23 non è rispettato e la sola Vedetta resta troppo forte.
 
-Provato: `game/` al commit 6dd908a, livello 1, 18 stili di gioco. Dati attuali con 60 partite per stile (±13 punti), C1 con 400 (±5).
+Provato il 29/12/2026 su d8d5197, livello 1, 40 partite per caso (errore fino a ±15 punti). Il bot di QA conosce la rotta e compra bene: è un limite superiore. Il bot di esempio fa da giocatore meno esperto.
 
-## Seconda misura (D-022), interrotta il 29/12/2026
-
-Fatta sui dati di c88ae49 e fermata perché cambiano le regole. **Non è una proposta:** i numeri vengono da 32-100 partite per caso e valgono solo per quei dati. Restano utili le cause.
-
-- **I Corvi decidevano quasi ogni partita** (3,6 passati a partita con `mixed`), mentre navi, serpenti e draghi non arrivavano quasi mai a riva.
-- **Per questo le zattere non servivano:** allungano la rotta delle navi, che non erano un pericolo. A parità di torri e posizioni non aiutavano mai, qualunque fosse il merito apparente: quello veniva da dove il bot metteva le torri.
-- **Con Corvi più deboli e navi più resistenti** le zattere tornavano utili: a prezzi 10/15/20/25 Vedetta+Catapulta+Braciere passava dall'80% al 98% (60 partite). Il prezzo da solo non bastava.
-- **G-23:** con le navi più resistenti, ignorare un nemico negli acquisti faceva perdere solo coi barchini (22%); con gli altri quattro si vinceva dal 60% al 98%, perché una torre generica copre più nemici. Senza niente contro i volanti si vinceva il 13%. Conviene misurare la capacità che manca, non il nemico ignorato.
-
-## Perché la Vedetta domina
-
-È l'unica torre che colpisce i volanti. In un campione di 40 partite, da ogni build con le rune su Catapulta o Braciere sono passati **solo Corvi di Hel**. Indebolire la Vedetta senza toccare i Corvi peggiora le altre build. Il Picco dell'aquila agisce proprio sulla causa.
-
-Le altre leve provate da sole contano poco: armatura della Nave scudata a 5 o 6, potenziamenti della Vedetta più cari, premio dell'ondata anticipata più basso.
-
-## Proposta C1, sospesa
-
-| Dato | Ora | C1 |
+| Requisito | Esito | Misura con i valori di D-029 |
 |---|---|---|
-| `towers.lookout.grades.0/1/2.damage` | 5 / 9 / 15 | 4 / 7 / 11 |
-| `enemies.hel_raven.hp` | 24 | 12 |
-| `enemies.shield_ship.armor` | 3 | 10 |
+| G-23 | **No** | Ignorando una classe si vince comunque: Barchino, Nave scudata e Serpente 100%, Drago 98%, Corvo 82%. L'obiettivo è sotto il 30% |
+| G-27 | Sì | Aspettando le ondate, 33 vittorie su 38 durano 4-6 minuti (media 331 s, massimo 386). Chiamandole subito, 233 s di media. Numero di nemici come da tabella |
+| G-28 | In parte | Le torri si sbloccano e il bot le usa. **La sola Vedetta però vince il 100% con 9,9 vichinghi salvi**, le build miste il 98% con 5,9 |
+| G-29 | **A metà** | 58% delle torri su zattere nelle vittorie (serve un terzo). Però senza zattere si vince lo stesso: 100% contro 98% |
 
-| Vittorie | Ora | C1 |
+Altro: il gioco casuale non vince mai; tutte le reazioni avvengono in almeno il 70% delle partite; nelle miste il danno più grosso passa dal Capostormo (0,8 a partita, 3 vichinghi l'uno).
+
+## Proposta: 5 rocce
+
+Il bot costruisce circa 6 torri e le rocce sono 8: il posto non manca mai, quindi le zattere non servono. In `levels/fjord_01.json` cambiano tre righe della mappa, il resto rimane come in D-029:
+
+| Riga (da 0) | Ora | Proposta |
 |---|---|---|
-| Solo Vedetta | 98% | 60% |
-| Mista, rune sulla Vedetta | 100% | 100% |
-| Mista, rune sulla Catapulta | 62% | 96% |
-| Mista, rune sul Braciere | 38% | 89% |
+| 3 | `X..RR.....X` | `X..R......X` |
+| 8 | `X.X....RR.X` | `X.X....R..X` |
+| 11 | `X.R..XR...X` | `X....XR...X` |
 
-Con il Picco dell'aquila, i Corvi a 12 di vita potrebbero diventare superflui: conviene partire dalla vita attuale.
-
-## Soglie con C1
-
-**Rispettate:** almeno 3 build sopra il 60%; `random` 0%; sola Vedetta al 60% della migliore mista, proprio **al limite**; `no_runes` 0% contro 95%; tutte le reazioni avvengono in almeno il 49% delle partite.
-
-**Non rispettate:**
-
-| Soglia | Misura | Nota |
+| Vittorie su 40 | Con zattere | Senza zattere |
 |---|---|---|
-| Nessuna torre oltre il 50% del danno | Catapulta 67% | Con le Navi molto corazzate diventa lei la torre centrale |
-| Senza una torre si vince almeno la metà | Senza Vedetta 40% contro 95% | Stessa causa: i volanti |
-| `rush` e `patient` entro 20 punti | 66% contro 88% | Due ondate insieme rendono meno di quanto rischiano |
-| 80% delle partite `patient` in 3-4 minuti | 71%, media 235 s | Appena lunghe |
+| 8 rocce (ora) | 40 | 40 |
+| **5 rocce** | **40** | **30** |
+| 4 rocce | 40 | 30 |
+| 5 rocce, oro iniziale 20 | 40 | 20 |
 
-**Menhir:** il bot lo compra solo se gli si dice di preferirlo, ma allora vince il 100% (`menhir_hub`). Può essere un limite della mia stima, non della torre.
+Soddisfa D-022. **Il prezzo:** il bot di esempio scende da 22 a 12 vittorie su 40, e l'oro in più non lo aiuta. Per questo conviene applicarla dopo la prova degli amici, sapendo come è andata a loro.
 
-## Regola della somma e limiti (dati attuali)
+## Provato e scartato
 
-- **1 e 2 rune:** nessun problema su 63 insiemi, in 5 scene.
-- **Fino a 4 rune:** 19 segnalazioni su 288 insiemi, nessuna sul danno. Le principali per DEV:
-  - Thurisaz e Hagalaz si ostacolano. Salti e schegge sono entrambi di generazione 2 e un nemico è colpito una sola volta per generazione: chi riceve il salto non riceve la scheggia. Sul Braciere, aggiungere Thurisaz a Isa + Hagalaz riduce il rallentamento all'84%. Proposta: un colpo per generazione **e per tipo di effetto**.
-  - La seconda Hagalaz sul Braciere cambia meno del 10%.
-- **Limiti:** mai oltre 300 colpi o 3 generazioni, nessun colpo in volo 10 secondi dopo l'ultimo attacco, fino a 6 rune.
+- **Vedetta più debole ai gradi alti** (5/7/11 invece di 5/9/15) con Capostormo a 240 di vita: da sola vince ancora il 100%.
+- **Vedetta più debole anche al grado 1** (4/7/11): il bot di esempio crolla da 22 a 9 su 40.
+- **Copie più care del 50-60%, altre torri più forti del 25-40%, ondate finali più dure:** la sola Vedetta scende al massimo al 68%, ma le build miste scendono di più.
 
-## Non provato
+## Da decidere (GM)
 
-- Ricerca di strategie rotte (`--search`) e coppie di rune in partita (`--pairs`): interrotte.
-- Runa sulla singola torre (D-003): il bot la gestisce, ma non è stata misurata.
-- Il bot costruisce senza esitare e **conosce il percorso**, che da ora il giocatore non vede (G-22): vince più di una persona.
+1. **Vedetta:** i numeri provati non bastano. Le rune valgono per tipo, quindi concentrare tutto su una torre che colpisce ogni nemico conviene sempre. Serve una scelta di regole, per esempio darle un limite contro una classe di nemici.
+2. **G-23:** "ignorare" un nemico è una misura debole, perché una torre generica copre più classi. Proposta: misurare la capacità che manca, per esempio nessuna torre contro i volanti.
 
-## Per ripetere
+## Limiti della misura
 
-```sh
-qa/balance.py --set towers.lookout.grades.0.damage=4 --set towers.lookout.grades.1.damage=7 \
-  --set towers.lookout.grades.2.damage=11 --set enemies.hel_raven.hp=12 --set enemies.shield_ship.armor=10
-godot --headless --path game --script res://tests/qa/rune_lab.gd -- --max=4
-```
+- Il bot può cambiare apertura per un punto di danno e crollare: con la Vedetta a 5/7/11 chi non usa zattere vinceva il 25%, con 5/8/12 il 98%. Quel 25% **non** è una prova a favore delle zattere. Con 5 rocce le sconfitte si concentrano in una build, ma il vantaggio si ripete in tre prove diverse.
+- Non misurati, perché non cambiavano la decisione: coppie di rune, ricerca di strategie rotte, D-003. Avvio vero e web li ha provati GM.

@@ -182,8 +182,11 @@ def checks(results):
         add([name], f"`{name}` wins less than 30%", lambda: percent(rates[name]), lambda: rates[name] < 0.3)
     add(["no_runes", "mixed"], "`no_runes` at least 30 points under `mixed`",
         lambda: f"{percent(rates['no_runes'])} against {percent(rates['mixed'])}", lambda: rates["mixed"] - rates["no_runes"] >= 0.3)
-    add(["maze", "no_rafts"], "`maze` and `no_rafts` within 20 points",
-        lambda: f"{percent(rates['maze'])} against {percent(rates['no_rafts'])}", lambda: abs(rates["maze"] - rates["no_rafts"]) < 0.2)
+    add(["mixed", "no_rafts"], "`mixed` at least 10 points over `no_rafts`",
+        lambda: f"{percent(rates['mixed'])} against {percent(rates['no_rafts'])}", lambda: rates["mixed"] - rates["no_rafts"] >= 0.1)
+    if "mixed" in results:
+        value = mean(raft_share(m) for m in results["mixed"] if m["won"])
+        rows.append(["A third of the towers on rafts in won `mixed` matches", percent(value), "ok" if value >= 1 / 3 else "**FAIL**"])
     add(["rush", "patient"], "`rush` and `patient` within 20 points",
         lambda: f"{percent(rates['rush'])} against {percent(rates['patient'])}", lambda: abs(rates["rush"] - rates["patient"]) < 0.2)
     if "mixed" in results:
@@ -195,8 +198,8 @@ def checks(results):
                      "ok" if min(rates_seen.values()) >= 0.2 else "**FAIL**"])
     if "patient" in results:
         won = [m for m in results["patient"] if m["won"]]
-        inside = mean(180 <= m["seconds"] <= 240 for m in won)
-        rows.append(["Won `patient` matches lasting 3-4 minutes: at least 80%",
+        inside = mean(240 <= m["seconds"] <= 360 for m in won)
+        rows.append(["Won `patient` matches lasting 4-6 minutes: at least 80%",
                      f"{percent(inside)}, mean {mean(m['seconds'] for m in won):.0f} s", "ok" if inside >= 0.8 else "**FAIL**"])
     return rows
 

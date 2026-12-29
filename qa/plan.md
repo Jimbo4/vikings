@@ -62,7 +62,7 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 
 **Misure per livello:** vittoria, vichinghi rimasti, durata, oro speso e avanzato, danno per torre e runa, reazioni avvenute, lunghezza del percorso, massimo di colpi attivi, tempo per passo.
 
-**Campione:** 100 livelli danno un errore fino a ±10 punti percentuali, 400 fino a ±5. Le decisioni di bilanciamento usano almeno 400 livelli, con gli **stessi semi** per tutti gli stili.
+**Campione (D-027):** circa 40 partite per caso per decidere (errore fino a ±15 punti), 400 solo prima di chiudere la milestone (±5). **Stessi semi** per tutti gli stili. Un giro per gruppo di funzioni: si salta ciò che non cambierebbe una decisione e non si ripete ciò che ha già provato chi consegna. Un salto grande per una modifica piccola va spiegato guardando le mosse del bot, prima di riferirlo.
 
 ### Soglie di bilanciamento per M1
 
@@ -79,9 +79,10 @@ Livello 1, difficoltà media, albero vuoto (D-015).
 | Ogni runa (G-17) | almeno una build che la usa vince almeno il 60% | Runa inutile |
 | `rush` contro `patient` | differenza sotto 20 punti | Scelta finta |
 | `blind_<nemico>`: il bot non si prepara a quel nemico (G-23) | sotto il 30% | La classe non chiede una risposta propria |
-| `maze` contro `no_rafts` | differenza sotto 20 punti | Zattere inutili, o obbligatorie |
+| `mixed` contro `no_rafts` (G-29) | almeno 10 punti in più | Zattere inutili |
+| Torri su zattere nelle vittorie (G-29) | almeno un terzo | Troppa roccia, o zattere poco utili |
 | Reazioni di M1 (elenco sotto) | tutte presenti in almeno il 20% delle partite `mixed` | Il mare non reagisce |
-| Durata a velocità x1, pause escluse | 3-4 minuti in almeno l'80% dei casi | Ritmo sbagliato |
+| Durata a velocità x1, pause escluse (G-27) | 4-6 minuti in almeno l'80% dei casi | Ritmo sbagliato |
 
 ### Difficoltà e Yggdrasil (G-20, da M2)
 

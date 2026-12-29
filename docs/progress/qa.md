@@ -12,17 +12,18 @@
 - G-24: `game/tests/qa/test_serpent_chaos.gd`, 40 partite casuali, tutto regolare.
 - Simboli, rune grandi e piccole, ali del logo: `qa/reports/m1-symbols.md`.
 
+- Terzo giro (G-23, G-27, G-28, G-29) misurato su d8d5197: `qa/reports/m1-balance.md`. Proposta unica: 5 rocce invece di 8, dopo la prova degli amici.
+
 ## In corso
-Fermo in attesa delle nuove regole: l'utente ha giocato e cambiano oro, mappa, ondate e sblocco delle torri. La misura di D-022 è stata interrotta prima della verifica finale, quindi **nessun valore è proposto**. Quello che resta utile è in `qa/reports/m1-balance.md`.
+Niente.
 
 ## Prossimo passo
-- [ ] a) leggere le nuove regole e adattare bot, stili e soglie di `qa/plan.md`.
-- [ ] b) rimisurare tutto da zero su una copia del commit indicato: `qa/variants.py` per scegliere i valori, `qa/balance.py` con 400 partite per confermarli.
-- [ ] c) rapporto `m1-balance.md` rifatto con una proposta sola, avviso a GM e DEV.
-- Dopo: `--pairs`, confronto D-003, Q3 con le prove di D-023.
+- [ ] Aspettare la decisione di GM su rocce, Vedetta e G-23.
+- [ ] Prima di chiudere M1: 400 partite per stile sui valori finali (`qa/balance.py`), poi Q3.
 
 ## Da sapere
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
-- Uno stile senza `main` è giocato in parti uguali con le rune su ogni torre: senza questo, le varianti non sono confrontabili.
-- G-23: gli stili `blind_` restano sopra il 30% per quasi tutti i nemici, perché una torre generica copre più classi. `no_air`, senza niente contro i volanti, vince il 13%.
+- Il bot valuta le zattere anche come posto per una torre. La torre iniziale è sempre ammessa finché non se ne sblocca una dello stile: `mono_catapult` comincia con le Vedette.
+- Il bot può crollare per un cambio di apertura: un salto grande va controllato con le mosse (`--history`) prima di crederci.
+- Con pochi semi uno stile senza `main` è diviso in quattro parti, una per torre: guardarle separate.
 - Da rivedere in Q3: ombra del masso e barra della vita; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.

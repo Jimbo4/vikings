@@ -30,10 +30,15 @@ def play_jobs(jobs, seeds):
         return dict(zip(jobs, pool.map(run, jobs.values())))
 
 
+def outcome(matches):
+    return f"{balance.percent(balance.win_rate(matches))} {balance.mean(match['vikings_left'] for match in matches):.1f}"
+
+
 def compare_styles(variants, names, seeds):
     results = play_jobs({(variant, name): (balance.with_mains(balance.STYLES[name]), settings)
                          for variant, settings in variants.items() for name in names}, seeds)
-    rows = [[variant] + [balance.percent(balance.win_rate(results[variant, name])) for name in names] for variant in variants]
+    rows = [[variant] + [outcome(results[variant, name]) for name in names] for variant in variants]
+    print("Wins and mean vikings left, defeats included")
     balance.table(["Variant"] + names, rows)
 
 
