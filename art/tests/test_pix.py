@@ -10,24 +10,25 @@ from pix.gen import terrain
 
 class CanvasTest(unittest.TestCase):
     def test_mirror_and_outline(self):
-        self.assertEqual(Canvas.from_text("ab", "even").px, [list("abba")])
-        self.assertEqual(Canvas.from_text("ab", "odd").px, [list("aba")])
-        self.assertEqual(["".join(r) for r in Canvas.from_text("a").outlined().px], [".K.", "KaK", ".K."])
+        self.assertEqual(Canvas.from_text("cd", "even").px, [list("cddc")])
+        self.assertEqual(Canvas.from_text("cd", "odd").px, [list("cdc")])
+        self.assertEqual(["".join(r) for r in Canvas.from_text("c").outlined().px], [".K.", "KcK", ".K."])
 
     def test_bad_grids_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "row 2 is 1 wide"):
-            Canvas.from_text("ab\na")
+            Canvas.from_text("cd\nc")
         with self.assertRaisesRegex(ValueError, "unknown palette key"):
             Canvas.from_text("?")
 
     def test_part_outside_frame_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "outside"):
-            Canvas(1, 1).blit(Canvas.from_text("ab"), 0, 0)
+            Canvas(1, 1).blit(Canvas.from_text("cd"), 0, 0)
 
 
 class SourceTest(unittest.TestCase):
-    def setUp(self):
-        self.sprites = [sprite.load(p) for p in sprite.all_paths()]
+    @classmethod
+    def setUpClass(cls):
+        cls.sprites = [sprite.load(p) for p in sprite.all_paths()]
 
     def test_every_source_passes_the_checks(self):
         self.assertEqual({s.id: p for s in self.sprites if (p := lint.check(s))}, {})
@@ -43,7 +44,7 @@ class SourceTest(unittest.TestCase):
     def test_vikings_share_animations_and_differ(self):
         vikings = [s for s in self.sprites if s.category == "vikings"]
         self.assertEqual(len(vikings), 10)
-        self.assertTrue(all(set(v.animations) == {"idle", "cheer", "charge"} for v in vikings))
+        self.assertTrue(all(set(v.animations) == {"idle", "cheer", "charge", "leap"} for v in vikings))
         self.assertEqual(len({str(v.frames[0].px) for v in vikings}), 10)
 
     def test_shot_layers_share_frame_and_pivot(self):
@@ -64,6 +65,10 @@ class LintTest(unittest.TestCase):
     def test_small_details_are_found_but_eyes_are_allowed(self):
         self.assertEqual(lint.too_small(Canvas.from_text("ccc\ncKc\nccc\nccc")), [])
         self.assertEqual(lint.too_small(Canvas.from_text("cccc\ncdcc\ncccc\ncccc")), [("d", 1, 1)])
+
+    def test_generated_shapes_are_cleaned(self):
+        c = Canvas.from_text("ccccc\nccdcc\nccccc\nKKKKK")
+        self.assertEqual(["".join(r) for r in c.cleaned().px], ["ccccc"] * 3 + ["KKKKK"])
 
     def test_three_tones_and_wrong_sizes_are_reported(self):
         def problems(**kw):

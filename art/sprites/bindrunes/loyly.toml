@@ -1,19 +1,19 @@
-# Kenaz + Isa: ember below, frost water above, one single round cloud of steam (never two wisps: they read as SS).
+# Kenaz + Isa: a flame and a block of ice under one single round cloud (never two wisps: they read as SS).
 extends = "_base"
 [parts.art]
 outline = ""
 grid = """
-....555......
-...56665.....
-..5666665.55.
-.566666665665
-.566666666665
-.456666666654
-..4456665544.
-....44444....
-eeffeeffeeffe
-.ddeeddeeddd.
-..rijyYyjir..
-...rijyjir...
-....rrrrr....
+....66666....
+..666666666..
+6666666666666
+6666666666666
+.66666666666.
+.............
+...i.........
+..ii...fffff.
+.iiii..fffff.
+.iiiii.fffff.
+.iyyii.fffff.
+.iyyii.eeeee.
+..iii..eeeee.
 """

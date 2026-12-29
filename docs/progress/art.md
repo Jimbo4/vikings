@@ -6,12 +6,12 @@
 - [x] a) caselle
 - [x] b) torri: gradi 1-3, attesa e attacco
 - [x] c) nemici: `side`, `down`, `up`
-- [ ] d) vichinghi: volti di Eskil e Gunnar nel salto, verde spento per Helga
+- [x] d) vichinghi: volti di Eskil e Gunnar nel salto, verde spento per Helga
 - [ ] e) colpi ed effetti: fuoco sull'acqua come chiazza unita
-- [ ] f) rune e bindrune (QA ricontrolla se cambiano forma)
+- [x] f) rune e bindrune (bindrune in `hold`: aspettano QA)
 - [ ] g) schermata finta 216x384 sulla mappa vera
 - [ ] h) interfaccia, fumetto, font, logo
-- [ ] i) via `legacy` dalla tavolozza e `old_style` da `export.toml`, riordino
+- [ ] i) riordino finale (`legacy` e `old_style` già tolti)
 
 **Prossimo passo:** il primo punto non spuntato. Esportare solo le categorie finite, mai `pix build` senza argomenti prima del punto i).
 

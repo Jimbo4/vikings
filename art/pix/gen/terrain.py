@@ -96,7 +96,7 @@ def mountain(variants: list[list[list[int]]], size: list[int], light: str = "2",
                     edge = ay + cap + (cap // 3 if x < ridge - 1 else 0)
                     c.set(x, y, snow if cap and y < edge else light if x < ridge else dark)
             out.blit(c.outlined(), -1, -1, clip=True)
-        frames.append(out)
+        frames.append(out.cleaned())
     return frames, {"variant": {"from": 0, "count": len(frames), "fps": 0, "loop": False}}
 
 

@@ -38,8 +38,8 @@ def cmd_build(a) -> int:
     if cmd_check(a):
         return 1
     root = Path(a.out) if a.out else ASSETS
-    held = [s for s in _load(a.ids) if s.category in sprite.held()]
-    ready = [s for s in _load(a.ids) if s.category not in sprite.held()]
+    held = [s for s in _load(a.ids) if {s.id, s.category} & set(sprite.held())]
+    ready = [s for s in _load(a.ids) if s not in held]
     if held:
         print(f"held back, see export.toml: {', '.join(s.id for s in held)}")
     if a.verify:

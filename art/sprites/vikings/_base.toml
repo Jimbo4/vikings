@@ -3,7 +3,7 @@ extends = "../_people"
 size = [30, 32]
 pivot = [14, 26]
 size_class = "person"
-body = ["head", "body", "legs", "legs_run", "legs_tap"]
+body = ["head", "head_shout", "body", "legs", "legs_run", "legs_tap"]
 base = [["shadow", 7, 24]]
 
 [parts.shadow]
@@ -13,6 +13,8 @@ grid = """
 ~~~~~~~~~~~~~~
 .~~~~~~~~~~~~.
 """
+[parts.head_shout]
+like = "head"
 [parts.legs_tap]
 grid = """
 nn..nn
@@ -48,15 +50,26 @@ frames = [
 fps = 8
 frames = [
   [["offhand", 2, 15], ["weapon", 20, 10], ["legs", 11, 23], ["body", 10, 19], ["head", 10, 12], ["beard", 10, 17], ["hat", 8, 7]],
-  [["offhand", 2, 9], ["weapon", 20, 3], ["legs", 11, 20], ["body", 10, 15], ["head", 10, 8], ["mouth", 12, 13], ["chin", 10, 15], ["hat", 8, 3]],
-  [["offhand", 2, 8], ["weapon", 20, 1], ["legs", 11, 19], ["body", 10, 14], ["head", 10, 7], ["mouth", 12, 12], ["chin", 10, 14], ["hat", 8, 2]],
-  [["offhand", 2, 11], ["weapon", 20, 5], ["legs", 11, 21], ["body", 10, 16], ["head", 10, 9], ["mouth", 12, 14], ["chin", 10, 16], ["hat", 8, 4]],
+  [["offhand", 2, 9], ["weapon", 20, 3], ["legs", 11, 20], ["body", 10, 15], ["head_shout", 10, 8], ["mouth", 12, 13], ["chin", 10, 15], ["hat", 8, 3]],
+  [["offhand", 2, 8], ["weapon", 20, 1], ["legs", 11, 19], ["body", 10, 14], ["head_shout", 10, 7], ["mouth", 12, 12], ["chin", 10, 14], ["hat", 8, 2]],
+  [["offhand", 2, 11], ["weapon", 20, 5], ["legs", 11, 21], ["body", 10, 16], ["head_shout", 10, 9], ["mouth", 12, 14], ["chin", 10, 16], ["hat", 8, 4]],
 ]
 [animations.charge]
 fps = 10
 frames = [
-  [["offhand", 3, 12], ["weapon", 22, 5], ["legs", 11, 23], ["body", 11, 18], ["head", 12, 11], ["mouth", 14, 16], ["chin", 11, 18], ["hat", 10, 6]],
-  [["offhand", 3, 10], ["weapon", 22, 3], ["legs_run", 11, 22], ["body", 11, 17], ["head", 12, 10], ["mouth", 14, 15], ["chin", 11, 17], ["hat", 10, 5]],
-  [["offhand", 3, 12], ["weapon", 22, 5], ["legs", 11, 23], ["body", 11, 18], ["head", 12, 11], ["mouth", 14, 16], ["chin", 11, 18], ["hat", 10, 6]],
-  [["offhand", 3, 10], ["weapon", 22, 3], ["legs_run", 11, 22], ["body", 11, 17], ["head", 12, 10], ["mouth", 14, 15], ["chin", 11, 17], ["hat", 10, 5]],
+  [["offhand", 3, 12], ["weapon", 22, 5], ["legs", 11, 23], ["body", 11, 18], ["head_shout", 12, 11], ["mouth", 14, 16], ["chin", 11, 18], ["hat", 10, 6]],
+  [["offhand", 3, 10], ["weapon", 22, 3], ["legs_run", 11, 22], ["body", 11, 17], ["head_shout", 12, 10], ["mouth", 14, 15], ["chin", 11, 17], ["hat", 10, 5]],
+  [["offhand", 3, 12], ["weapon", 22, 5], ["legs", 11, 23], ["body", 11, 18], ["head_shout", 12, 11], ["mouth", 14, 16], ["chin", 11, 18], ["hat", 10, 6]],
+  [["offhand", 3, 10], ["weapon", 22, 3], ["legs_run", 11, 22], ["body", 11, 17], ["head_shout", 12, 10], ["mouth", 14, 15], ["chin", 11, 17], ["hat", 10, 5]],
+]
+# Jump onto the enemy: crouch, take off, fly, strike. No shadow: the game moves the sprite along the arc.
+[animations.leap]
+fps = 8
+loop = false
+base = []
+frames = [
+  [["offhand", 2, 16], ["weapon", 20, 12], ["legs", 11, 23], ["body", 10, 19], ["head", 10, 12], ["beard", 10, 17], ["hat", 8, 7]],
+  [["offhand", 2, 9], ["weapon", 21, 3], ["legs_run", 11, 20], ["body", 10, 15], ["head_shout", 11, 8], ["mouth", 13, 13], ["chin", 10, 15], ["hat", 9, 3]],
+  [["offhand", 3, 8], ["weapon", 22, 2], ["legs_run", 12, 19], ["body", 11, 14], ["head_shout", 12, 7], ["mouth", 14, 12], ["chin", 11, 14], ["hat", 10, 2]],
+  [["offhand", 3, 13], ["weapon", 22, 10], ["legs_run", 12, 20], ["body", 11, 15], ["head_shout", 12, 8], ["mouth", 14, 13], ["chin", 11, 15], ["hat", 10, 3]],
 ]

@@ -1,17 +1,26 @@
 # Spark travelling from a menhir to the towers it feeds.
-size = [8, 8]
-pivot = [4, 4]
+size = [6, 6]
+pivot = [3, 3]
 outline = ""
-[parts.p]
+[parts.a]
 grid = """
-...ff...
-...ff...
-..ffff..
-ffffffff
-ffffffff
-..ffff..
-...ff...
-...ff...
+..ff..
+.ffff.
+ffffff
+ffffff
+.ffff.
+..ff..
+"""
+[parts.b]
+grid = """
+.ee.
+eeee
+eeee
+.ee.
 """
 [animations.idle]
-frames = [[["p", 0, 0]]]
+fps = 6
+frames = [
+  [["a", 0, 0]],
+  [["b", 1, 1]],
+]

@@ -1,8 +1,6 @@
-# Categories kept out of game/assets, each with the reason as a comment.
+# Ids or categories kept out of game/assets, each with the reason as a comment.
 # New symbols go here until QA has checked them (D-006).
-hold = []
-
-# Still drawn in the first, more detailed style. They skip the simplicity rules until redrawn.
-old_style = [
-  "effects", "bindrunes", "layer_isa", "layer_thurisaz", "layer_hagalaz", "ember", "shard",
+hold = [
+  "layer_thurisaz",  # redrawn, waiting for QA
+  "bindrunes",       # redrawn, waiting for QA
 ]

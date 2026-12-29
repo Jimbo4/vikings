@@ -3,18 +3,14 @@ size = [32, 17]
 pivot = [22, 8]
 [parts.big]
 grid = """
-.65
-655
-54.
-"""
-[parts.small]
-grid = """
-65
-54
+.666.
+66666
+66eee
+.eee.
 """
 [animations.idle]
 fps = 8
 frames = [
-  [["big", 14, 1], ["small", 27, 3], ["big", 20, 13]],
-  [["small", 12, 4], ["big", 22, 1], ["small", 25, 13]],
+  [["big", 13, 1], ["big", 26, 2], ["big", 18, 12]],
+  [["big", 11, 3], ["big", 21, 1], ["big", 24, 12]],
 ]

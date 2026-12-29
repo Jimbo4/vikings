@@ -11,7 +11,7 @@
     "loop": {
       "from": 0,
       "count": 2,
-      "fps": 4,
+      "fps": 3,
       "loop": true
     }
   }

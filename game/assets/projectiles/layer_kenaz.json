@@ -11,7 +11,7 @@
     "idle": {
       "from": 0,
       "count": 2,
-      "fps": 10,
+      "fps": 8,
       "loop": true
     }
   }

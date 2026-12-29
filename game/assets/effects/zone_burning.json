@@ -5,13 +5,13 @@
   ],
   "pivot": [
     14,
-    16
+    17
   ],
   "animations": {
     "loop": {
       "from": 0,
       "count": 4,
-      "fps": 8,
+      "fps": 6,
       "loop": true
     }
   }

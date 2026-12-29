@@ -1,12 +1,12 @@
-"""Short effects: bursts, splashes, crackles, sinking wrecks, light. All repeatable, no transparency."""
+"""Short effects: bursts, fire, splashes, crackles, sinking wrecks, light. All repeatable, no transparency.
+
+Shapes are large and flat: two tones each, nothing smaller than 2x2 px.
+"""
 import math
 
 from ..canvas import Canvas
 from ..palette import CLEAR
 from .terrain import _hash
-
-
-BAYER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
 
 
 def _strip(frames: list[Canvas], fps: int, loop: bool = False):
@@ -21,19 +21,16 @@ def _disc(c: Canvas, cx: float, cy: float, r: float, key: str) -> None:
 
 
 def _puffs(c: Canvas, puffs, ramp: str) -> None:
-    """Cloud of discs. ramp = edge, body, light."""
-    edge, body, light = ramp
+    """Cloud of discs. ramp = body, shade below; one letter for a flat cloud."""
     for x, y, r in puffs:
-        _disc(c, x, y, r + 1, edge)
+        _disc(c, x, y, r, ramp[-1])
     for x, y, r in puffs:
-        _disc(c, x, y, r, body)
-    for x, y, r in puffs:
-        if r > 1.6:
-            _disc(c, x - r * .25, y - r * .3, r * .6, light)
+        if len(ramp) > 1 and r > 2:
+            _disc(c, x, y - r * .35, r * .8, ramp[0])
 
 
-def burst(radius: float, ramps: list[str], puffs: int = 7, puff: float = 5, seed: int = 1, fps: int = 14,
-          rise: float = 0, sparks: str = ""):
+def burst(radius: float, ramps: list[str], puffs: int = 6, puff: float = 5, seed: int = 1, fps: int = 14,
+          rise: float = 0):
     """Explosion or cloud: a flash, then discs that fly apart and shrink. One ramp per frame."""
     side = int(radius * 2 + puff * 2 + 4)
     frames, steps = [], len(ramps)
@@ -45,65 +42,76 @@ def burst(radius: float, ramps: list[str], puffs: int = 7, puff: float = 5, seed
         for i in range(puffs if step else 0):
             way = (i + _hash(i, seed) * .7) / puffs * math.tau
             far = reach * (.65 + .45 * _hash(i, seed, 2))
-            r = size * (.65 + .6 * _hash(i, seed, 3))
-            if r > .8:
-                cloud.append((mid + math.cos(way) * far, mid + math.sin(way) * far * .8 - rise * t, r))
+            r = max(1.5, size * (.75 + .5 * _hash(i, seed, 3)))
+            cloud.append((mid + math.cos(way) * far, mid + math.sin(way) * far * .8 - rise * t, r))
         _puffs(c, cloud, ramp)
-        for i in range(8 if sparks and step else 0):
-            way = (i + _hash(i, seed, 5)) / 8 * math.tau
-            far = min(radius + puff, (radius + puff) * (.35 + t) * (.7 + .4 * _hash(i, seed, 6)))
-            x, y = int(mid + math.cos(way) * far), int(mid + math.sin(way) * far * .8 - rise * t)
-            key = sparks[min(len(sparks) - 1, int(t * len(sparks)))]
-            c.set(x, y, key)
-            if t < .6:
-                c.set(x + 1, y, key)
-        frames.append(c)
+        frames.append(c.cleaned())
     return _strip(frames, fps)
 
 
-def splash(radius: int = 14, height: int = 16, steps: int = 6, drops: int = 9, seed: int = 3, fps: int = 14):
-    """Water thrown up by a heavy hit, and the ring it leaves."""
+def fire(size: list[int], patch: list[float], tongues: list[list[float]], steps: int = 4, fps: int = 6):
+    """One joined patch of flames. patch = centre x, y and radii; each tongue is x, top, half width."""
+    frames, (px, py, rx, ry) = [], patch
+    for step in range(steps):
+        c, turn = Canvas(*size), step / steps * math.tau
+        for y in range(size[1]):
+            for x in range(size[0]):
+                def inside(shrink: float, drop: float) -> bool:
+                    dx, dy = x + .5 - px, y + .5 - py - drop * .2
+                    if (dx / (rx - shrink)) ** 2 + (dy / (ry - shrink * .7)) ** 2 < 1:
+                        return True
+                    for i, (tx, top, half) in enumerate(tongues):
+                        peak = top + drop + 1.5 * math.sin(turn + i * 2.2)
+                        t = (y + .5 - peak) / (py - peak)
+                        lean = 1.5 * math.cos(turn + i * 2.2) * (1 - t)
+                        if 0 < t <= 1 and abs(x + .5 - tx - lean) < max(1, (half - shrink * .6) * min(1, t * 1.3)):
+                            return True
+                    return False
+                if inside(3.5, 8):
+                    c.set(x, y, "y")
+                elif inside(0, 0):
+                    c.set(x, y, "i")
+        frames.append(_outlined_inside(c.cleaned(), "r"))
+    return _strip(frames, fps, loop=True)
+
+
+def splash(radius: int = 14, height: int = 16, steps: int = 6, fps: int = 14):
+    """Water thrown up by a heavy hit, four big drops and the ring it leaves."""
     w, h = radius * 2 + 6, height + radius + 8
     base, mid, frames = h - radius // 2 - 4, w / 2, []
     for step in range(steps):
         t = (step + 1) / steps
         c = Canvas(w, h)
-        rx, ry = radius * (.35 + .65 * t), radius * .5 * (.35 + .65 * t)
+        rx, ry = radius * (.45 + .55 * t), radius * .5 * (.45 + .55 * t)
         for y in range(h):
             for x in range(w):
-                d = math.hypot((x + .5 - mid) / rx, (y + .5 - base) / ry)
-                broken = _hash(x // 3, y // 2, step, seed) < (t - .5) * 1.4
-                if 1 - 1.6 / ry < d < 1 and not broken:
-                    c.set(x, y, "f")
-                elif t < .5 and d < .8:
-                    c.set(x, y, "e")
+                dx, dy = x + .5 - mid, y + .5 - base
+                if (dx / rx) ** 2 + (dy / ry) ** 2 < 1 <= (dx / (rx - 2.5)) ** 2 + (dy / (ry - 2)) ** 2:
+                    c.set(x, y, "f" if t < .8 else "e")
         column = height * math.sin(min(1, t * 1.15) * math.pi)
-        for y in range(int(base - column), base + 1):
-            up = (base - y) / max(1, column)
-            half = (1 - up) * 4 + 1
+        for y in range(int(base - column), base + 1 if column > 2 else 0):
+            up = (base - y) / column
+            half = (1 - up) * 4 + 1.5
             for x in range(int(mid - half), int(mid + half)):
-                c.set(x, y, "6" if x < mid - half * .2 else "f" if x < mid + half * .5 else "e")
-        for i in range(drops):
-            side = (i / (drops - 1) * 2 - 1) * radius
-            x = mid + side * t
-            y = base - math.sin(t * math.pi) * height * (.6 + .5 * _hash(i, seed)) * (1 - abs(side) / radius * .35)
-            if t < 1:
-                for dx, dy in ((0, 0), (0, 1)) + (((1, 0), (1, 1)) if t < .6 else ()):
-                    c.set(int(x) + dx, int(y) + dy, "6" if dy == 0 else "f")
-        frames.append(c)
+                c.set(x, y, "6" if x < mid + 1 else "f")
+        for side in (-1, -.55, .55, 1) if t < 1 else ():
+            x, y = int(mid + side * radius * t), int(base - math.sin(t * math.pi) * height * (1.1 - abs(side) * .4))
+            _disc(c, x + 1, y + 1, 1.5, "6")
+        frames.append(c.cleaned())
     return _strip(frames, fps)
 
 
-def _crackle(c: Canvas, points, seed: int) -> None:
-    """Irregular filament with short side branches; never a regular zigzag (D-006)."""
+def _crackle(c: Canvas, points, seed: int, branch: int = 9) -> None:
+    """Irregular filament, 2 px thick, with a few short branches; never a regular zigzag (D-006)."""
+    def dot(x, y):
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            c.set(x + dx, y + dy, "y")
     for i, (x, y) in enumerate(points):
-        c.set(x, y, "Y")
-        if _hash(i, seed, 8) < .5:
-            c.set(x, y + 1, "y")
-        if i % 5 == 2:
+        dot(x, y)
+        if i % branch == branch // 2:
             sx, sy = (1 if _hash(i, seed, 9) < .5 else -1), (1 if _hash(i, seed, 10) < .5 else -1)
-            for k in range(1, 2 + int(_hash(i, seed, 11) * 3)):
-                c.set(x + sx * k, y + sy * ((k + 1) // 2 + 1), "y")
+            for k in range(1, 4):
+                dot(x + sx * k, y + sy * k)
 
 
 def _outlined_inside(c: Canvas, key: str) -> Canvas:
@@ -113,7 +121,7 @@ def _outlined_inside(c: Canvas, key: str) -> Canvas:
     return trimmed
 
 
-def discharge(radius: int = 30, arms: int = 9, steps: int = 5, fps: int = 14):
+def discharge(radius: int = 30, arms: int = 7, steps: int = 5, fps: int = 14):
     """Lightning running over the water around a hit.
 
     Many nearly straight arms, evenly spread: few bent ones would look like a triskele (D-006).
@@ -127,9 +135,9 @@ def discharge(radius: int = 30, arms: int = 9, steps: int = 5, fps: int = 14):
             way = (arm + .3 * _hash(arm, step) + step * .4) / arms * math.tau
             points, bend = [], 0.0
             for i in range(int(start), int(reach * (.8 + .2 * _hash(arm, step, 1)))):
-                bend += (_hash(i // 2, arm, step) - .5) * .16
+                bend += (_hash(i // 2, arm, step) - .5) * .09
                 points.append((round(mid + math.cos(way + bend) * i), round(mid + math.sin(way + bend) * i * .75)))
-            _crackle(c, points, arm * 7 + step)
+            _crackle(c, points, arm * 7 + step, branch=99)
         frames.append(_outlined_inside(c, "V"))
     return _strip(frames, fps)
 
@@ -144,22 +152,19 @@ def arc(length: int = 24, steps: int = 4, fps: int = 14):
             y += (_hash(x // 2, step, 21) - .5) * 2.2
             y = max(-3, min(3, y)) * min(1, x / 3, (length - 1 - x) / 3)
             points.append((x, round(6 + y)))
-        _crackle(c, points, step + 40)
+        _crackle(c, points, step + 40, branch=13)
         frames.append(_outlined_inside(c, "V"))
     return _strip(frames, fps, loop=True)
 
 
-def cloud(ramp: str, puffs: list[list[float]], size: int = 30, steps: int = 6, fps: int = 6, sparks: str = ""):
-    """Looping steam. Each puff is x, y, radius; it swells and drifts, leaving gaps to see through."""
+def cloud(ramp: str, puffs: list[list[float]], size: int = 30, steps: int = 6, fps: int = 6):
+    """Looping steam: a few large puffs that swell and drift. Each one is x, y, radius."""
     frames = []
     for step in range(steps):
         c, turn = Canvas(size, size), step / steps * math.tau
         _puffs(c, [(x + math.sin(turn + i * 2.1) * 1.5, y + math.cos(turn + i * 1.7) * 1.5,
-                    r * (.85 + .2 * math.sin(turn + i * 1.3))) for i, (x, y, r) in enumerate(puffs)], ramp)
-        for i in range(4 if sparks else 0):
-            up = (step / steps + i / 4) % 1
-            c.set(int(6 + i * 6 + math.sin(up * 6)), int(size - 6 - up * (size - 10)), sparks[int(up * len(sparks))])
-        frames.append(c)
+                    r * (.9 + .15 * math.sin(turn + i * 1.3))) for i, (x, y, r) in enumerate(puffs)], ramp)
+        frames.append(c.cleaned())
     return _strip(frames, fps, loop=True)
 
 
@@ -171,9 +176,9 @@ def sink(grid: str, steps: int = 6, fps: int = 9):
     for step in range(steps):
         t = step / (steps - 1)
         c, drop = Canvas(w, h), round(t * ship.h)
-        rx, ry = (w / 2 - 1) * (1 - t * .45), 4.5 * (1 - t * .3)
+        rx, ry = (w / 2 - 1) * (1 - t * .45), 5.5 * (1 - t * .15)
         ring = [(x, y) for y in range(h) for x in range(w)
-                if .62 < math.hypot((x + .5 - w / 2) / rx, (y + .5 - water) / ry) < 1]
+                if .55 < math.hypot((x + .5 - w / 2) / rx, (y + .5 - water) / ry) < 1]
         for x, y in ring:
             if y <= water:
                 c.set(x, y, "e")
@@ -184,7 +189,7 @@ def sink(grid: str, steps: int = 6, fps: int = 9):
         for x, y in ring:
             if y > water:
                 c.set(x, y, "f")
-        frames.append(c)
+        frames.append(c.cleaned())
     return _strip(frames, fps)
 
 
@@ -193,48 +198,32 @@ def beam(width: int = 26, height: int = 72, steps: int = 8, fps: int = 12):
     frames, mid = [], width / 2
     for step in range(steps):
         t = step / (steps - 1)
-        half = (width / 2 - 3) * math.sin(math.pi * min(1, .15 + t * .85)) ** .7
-        lift = max(0, t - .7) / .3 * height
+        half = max(1.5, (width / 2 - 1) * math.sin(math.pi * min(1, .15 + t * .85)) ** .7)
+        lift = max(0, t - .7) / .3 * (height - 12)
         c = Canvas(width, height)
-        for y in range(height):
+        for y in range(int(height - lift)):
             for x in range(width):
-                d = abs(x + .5 - mid) / max(.6, half)
-                foot = math.hypot((x + .5 - mid) / max(1, half * 1.25), (y - height + 5) / 4)
-                if y > height - 1 - lift or (y > height - 5 and foot > 1) or (y <= height - 5 and d >= 1.25):
-                    continue
-                if (BAYER[y % 4][x % 4] + .5) / 16 > (y + 2) / 20:
-                    continue
-                if d < .4:
-                    c.set(x, y, "6")
-                elif d < .7:
-                    c.set(x, y, "Y")
-                elif d < 1:
-                    c.set(x, y, "y")
-                elif (x + y + step) % 2 == 0 or y > height - 5:
-                    c.set(x, y, "j")
-        for i in range(7):
-            x = int(mid + (_hash(i, 31) - .5) * (width - 3))
-            y = int((_hash(i, 32) - t * 1.3) % 1 * (height - 4)) + 1
-            for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
-                c.set(x + dx, y + dy, "Y" if dx or dy else "6")
-        frames.append(c)
+                d = abs(x + .5 - mid) / half
+                if d < 1:
+                    c.set(x, y, "6" if d < .55 else "y")
+        frames.append(c.cleaned())
     return _strip(frames, fps)
 
 
-def stars(width: int = 30, height: int = 40, steps: int = 7, count: int = 6, colours: str = "Yyj", fps: int = 12):
-    """Rising sparkles for an upgrade."""
+def stars(width: int = 30, height: int = 40, steps: int = 7, count: int = 5, fps: int = 12):
+    """Rising sparkles for an upgrade: large plus signs that shrink to a dot."""
     frames = []
     for step in range(steps):
         c = Canvas(width, height)
         for i in range(count):
-            t = step / (steps - 1) * 1.5 - (3, 0, 4, 1, 5, 2)[i % 6] / 6 * .7
+            t = step / (steps - 1) * 1.5 - (2, 0, 3, 1, 4)[i % 5] / count * .7
             if not 0 <= t < 1:
                 continue
-            x, y = int(4 + (i + .5) / count * (width - 8)), int(height - 6 - t * (height - 12) * (.6 + .4 * _hash(i, 42)))
-            arm = 2 if .2 < t < .6 else 1 if t < .85 else 0
-            c.set(x, y, "6")
-            for k in range(1, arm + 1):
-                for dx, dy in ((k, 0), (-k, 0), (0, k), (0, -k)):
-                    c.set(x + dx, y + dy, colours[min(k - 1, len(colours) - 1)])
+            x, y = int(4 + i / (count - 1) * (width - 10)), int(height - 8 - t * (height - 14) * (.6 + .4 * _hash(i, 42)))
+            reach = 2 if .1 < t < .7 else 0
+            for dx in range(-reach, 2 + reach):
+                for dy in range(-reach, 2 + reach):
+                    if dx in (0, 1) or dy in (0, 1):
+                        c.set(x + dx, y + dy, "y")
         frames.append(_outlined_inside(c, "i"))
     return _strip(frames, fps)

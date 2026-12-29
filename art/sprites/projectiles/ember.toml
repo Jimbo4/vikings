@@ -1,15 +1,19 @@
+# Points right. Fire: red edge.
 size = [32, 17]
 pivot = [22, 8]
 [parts.p]
 outline = "r"
 grid = """
-..jjj..
-.jyyyj.
-jyYYyyj
-jyYYYyj
-jyyYyyj
-.jyyyj.
-..jjj..
+.iiiii.
+iiiiiii
+iiyyyii
+iiyyyii
+iiyyyii
+iiiiiii
+.iiiii.
 """
 [animations.idle]
-frames = [[["p", 19, 5]]]
+fps = 6
+frames = [
+  [["p", 19, 5]],
+]

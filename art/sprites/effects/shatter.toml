@@ -4,7 +4,6 @@ pivot = [28, 28]
 [params]
 radius = 20
 puff = 6
-puffs = 9
+puffs = 8
 seed = 11
-ramps = ["f66", "ef6", "ef6", "def", "bde", "bcd"]
-sparks = "66ffe"
+ramps = ["66", "6f", "6f", "fe", "fe", "e"]

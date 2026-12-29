@@ -1,21 +1,9 @@
-# Zone burning: sea on fire, one per cell.
-size = [26, 24]
-pivot = [13, 14]
-outline = "r"
-[parts.f]
-grid = """
-...ii...
-..iii...
-..iiii..
-.iiiiii.
-.iiyyii.
-iiyyyyii
-iiyyyyii
-.iyyyyi.
-"""
-[parts.g]
-like = "f"
-flip = true
-[animations.loop]
-fps = 6
-frames = [[["f", 3, 3], ["g", 15, 5], ["f", 9, 13]], [["g", 3, 3], ["f", 15, 5], ["g", 9, 13]]]
+# Zone burning: one joined patch of fire on the water, one per cell.
+generator = "effects.fire"
+pivot = [14, 17]
+[params]
+size = [28, 28]
+patch = [14, 19, 12.5, 7]
+tongues = [[7, 8, 4.5], [14, 3, 5.5], [21, 9, 4.5]]
+[lint]
+edge = "r"

@@ -1,28 +1,29 @@
 # Bindrunes are fixed pictures, never overlapped runes (D-006). Gold octagon = fusion, square = single rune.
+# Three flat shapes at most: they must read at 1x.
 size = [21, 21]
 pivot = [10, 10]
 base = [["medal", 1, 1]]
 [parts.medal]
 grid = """
-.....yyyyyyyyy.....
-....yjjjjjjjjji....
-...yjkkkkkkkkkji...
-..yjkkkkkkkkkkkji..
-.yjkkkkkkkkkkkkkji.
-yjkkkkkkkkkkkkkkkji
-yjkkkkkkkkkkkkkkkji
-yjkkkkkkkkkkkkkkkji
-yjkkkkkkkkkkkkkkkji
-yjkkkkkkkkkkkkkkkji
-yjkkkkkkkkkkkkkkkji
-yjkkkkkkkkkkkkkkkji
-yjkkkkkkkkkkkkkkkji
-yjkkkkkkkkkkkkkkkji
-.yjkkkkkkkkkkkkkji.
-..yjkkkkkkkkkkkji..
-...yjkkkkkkkkkji...
-....yjjjjjjjjji....
-.....iiiiiiiii.....
+.....jjjjjjjjj.....
+....jjjjjjjjjjj....
+...jjjjkkkkkjjjj...
+..jjjjkkkkkkkjjjj..
+.jjjjkkkkkkkkkjjjj.
+jjjjkkkkkkkkkkkjjjj
+jjjkkkkkkkkkkkkkjjj
+jjkkkkkkkkkkkkkkkjj
+jjkkkkkkkkkkkkkkkjj
+jjkkkkkkkkkkkkkkkjj
+jjkkkkkkkkkkkkkkkjj
+jjkkkkkkkkkkkkkkkjj
+jjjkkkkkkkkkkkkkjjj
+jjjjkkkkkkkkkkkjjjj
+.jjjjkkkkkkkkkjjjj.
+..jjjjkkkkkkkjjjj..
+...jjjjkkkkkjjjj...
+....jjjjjjjjjjj....
+.....jjjjjjjjj.....
 """
 [parts.art]
 outline = ""

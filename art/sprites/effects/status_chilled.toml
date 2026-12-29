@@ -1,31 +1,23 @@
-# Over a chilled enemy: snowflecks and a cold breath, no six-armed flakes (D-006).
+# Over a chilled enemy: a rim of frost and round flecks, no six-armed flakes (D-006).
 size = [30, 26]
 pivot = [15, 22]
-outline = ""
-[parts.fleck]
-outline = "b"
-grid = """
-.f.
-f6f
-.f.
-"""
+outline = "c"
 [parts.dot]
-outline = "b"
 grid = """
-6f
-fe
+ff
+ff
 """
 [parts.rime]
-outline = "b"
 grid = """
-.f..f...ff..f..ff..f.
-f6ff6fff66ff6ff66ff6f
-.ee.eee.ee.eee.ee.ee.
+..ff....ffff....ff..
+ffffffffffffffffffff
+eeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeee
 """
 [animations.loop]
 fps = 5
 frames = [
-  [["rime", 4, 20], ["fleck", 3, 5], ["dot", 22, 8], ["dot", 13, 2]],
-  [["rime", 4, 20], ["fleck", 4, 8], ["dot", 21, 11], ["dot", 14, 5]],
-  [["rime", 4, 20], ["dot", 5, 11], ["fleck", 21, 3], ["dot", 13, 8]],
+  [["rime", 5, 20], ["dot", 4, 5], ["dot", 23, 8], ["dot", 14, 2]],
+  [["rime", 5, 20], ["dot", 5, 8], ["dot", 22, 11], ["dot", 15, 5]],
+  [["rime", 5, 20], ["dot", 6, 11], ["dot", 23, 3], ["dot", 14, 8]],
 ]

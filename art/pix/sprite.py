@@ -140,12 +140,12 @@ def select(names: list[str]) -> list[Path]:
 
 
 def settings() -> dict:
-    """export.toml: what is held back and what is still in the old style."""
+    """export.toml: what is held back from the game."""
     return tomllib.loads((SPRITES.parent / "export.toml").read_text())
 
 
 def held() -> list[str]:
-    """Categories that must not reach the game yet."""
+    """Ids and categories that must not reach the game yet."""
     return settings()["hold"]
 
 

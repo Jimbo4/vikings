@@ -80,6 +80,26 @@ class Canvas:
                 c.px[y][x] = here
         return c
 
+    def cleaned(self) -> "Canvas":
+        """For generated shapes: pixels outside any 2x2 square of their colour take the colour around them.
+
+        Ink is left alone, because outlines are 1 px wide.
+        """
+        c = self.swapped({})
+        for _ in range(6):
+            todo = []
+            for y in range(c.h):
+                for x in range(c.w):
+                    key = c.get(x, y)
+                    if key in (CLEAR, INK) or any(all(c.get(x + dx + i, y + dy + j) == key for i in (0, 1) for j in (0, 1))
+                                                  for dx in (-1, 0) for dy in (-1, 0)):
+                        continue
+                    around = [c.get(x + dx, y + dy) for dx, dy in NEIGHBOURS]
+                    todo.append((x, y, max(sorted(set(around)), key=around.count)))
+            for x, y, key in todo:
+                c.set(x, y, key)
+        return c
+
     def to_image(self) -> Image.Image:
         img = Image.new("RGBA", (self.w, self.h))
         img.putdata([palette.rgba(k) for row in self.px for k in row])

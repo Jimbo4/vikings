@@ -2,7 +2,7 @@
 import tomllib
 from functools import cache
 
-from . import ART, palette, sprite
+from . import ART, palette
 from .canvas import NEIGHBOURS, Canvas
 from .palette import CLEAR, INK, SHADOW
 from .sprite import Sprite
@@ -20,11 +20,6 @@ EYES = {INK, "F"}
 @cache
 def sizes() -> dict:
     return tomllib.loads((ART / "sizes.toml").read_text())
-
-
-def is_old(s: Sprite) -> bool:
-    listed = sprite.settings()["old_style"]
-    return s.id in listed or s.category in listed
 
 
 def patches(c: Canvas):
@@ -46,9 +41,13 @@ def patches(c: Canvas):
             yield key, area
 
 
-def too_small(c: Canvas) -> list[tuple]:
-    """Patches of a drawn part that never reach DETAIL x DETAIL pixels. Eyes are exempt."""
-    return [(key, *min(area)) for key, area in patches(c) if key not in EYES
+def too_small(c: Canvas, edge: str = "", tile: bool = False) -> list[tuple]:
+    """Patches that never reach DETAIL x DETAIL pixels. Eyes and the colour used as outline (`edge`) are exempt.
+
+    In a `tile`, patches that touch the border are skipped: they go on in the next one.
+    """
+    return [(key, *min(area)) for key, area in patches(c) if key not in EYES and key != edge
+            and not (tile and any(x in (0, c.w - 1) or y in (0, c.h - 1) for x, y in area))
             and not any({(x + 1, y), (x, y + 1), (x + 1, y + 1)} <= area for x, y in area)]
 
 
@@ -67,7 +66,7 @@ def check(s: Sprite) -> list[str]:
                      and any(not f.solid(x + dx, y + dy) for dx, dy in NEIGHBOURS)]
             if holes:
                 out.append(f"frame {i}: outline open at {holes[:3]} ({len(holes)} px)")
-    return out if is_old(s) else out + _simple(s) + _size(s)
+    return out + _simple(s) + _size(s)
 
 
 def _simple(s: Sprite) -> list[str]:
@@ -76,14 +75,14 @@ def _simple(s: Sprite) -> list[str]:
     if len(colours) > MAX_COLOURS and "colours" not in s.lint:
         out.append(f"{len(colours)} colours, limit {MAX_COLOURS}")
     groups = palette.groups()
-    if legacy := colours & set(groups.get("legacy", [])):
-        out.append(f"legacy colours {sorted(legacy)}")
-    for name, part in s.parts.items():
+    # Generated sprites have no parts: their frames are checked instead. [lint] edge = "V" names a coloured outline.
+    drawn = s.parts or {f"frame {i}": f for i, f in enumerate(s.frames)}
+    for name, part in drawn.items():
         used = {k for row in part.px for k in row}
         for group, keys in groups.items():
             if group != "ink" and len(used & set(keys)) > MAX_TONES:
                 out.append(f"part {name}: {len(used & set(keys))} tones of {group}, limit {MAX_TONES}")
-        if "detail" not in s.lint and (small := too_small(part)):
+        if "detail" not in s.lint and (small := too_small(part, s.lint.get("edge", ""), not s.parts)):
             out.append(f"part {name}: details under {DETAIL} px at {small[:3]}")
     return out
 

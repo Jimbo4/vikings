@@ -3,3 +3,5 @@ generator = "effects.discharge"
 pivot = [33, 33]
 [params]
 radius = 30
+[lint]
+edge = "V"

@@ -9,11 +9,10 @@ Schermata di riferimento: `uv run pix scene battle` (sorgente `scenes/battle.tom
 Le regole segnate con ✓ sono controllate da `pix check`.
 
 - ✓ Massimo **2 toni per materiale** in ogni parte di uno sprite, più il contorno.
-- ✓ Nessun dettaglio più piccolo di **2x2 px**, salvo gli occhi (1x2). Il controllo vale per le parti disegnate, non per gli sprite generati da codice.
+- ✓ Nessun dettaglio più piccolo di **2x2 px**, salvo gli occhi (1x2).
 - ✓ Massimo 14 colori per sprite.
 - Niente trama: erba, sabbia, roccia e legno sono campiture piatte. Niente puntini, venature, chiodi, retinature.
 - Se togliendo un dettaglio il soggetto si riconosce ancora, il dettaglio va tolto.
-- Gli asset ancora da rifare sono in `old_style` dentro `export.toml` e saltano le regole su semplicità e dimensioni. L'elenco deve tornare vuoto, e con lui il gruppo `legacy` della tavolozza.
 
 ## Dimensioni
 
@@ -35,7 +34,7 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 
 ## Tavolozza
 
-28 colori pieni più un'ombra, in `palette.toml`; `uv run pix palette` la mostra. Lo strumento rifiuta le lettere sconosciute. Ogni gruppo del file è un materiale.
+29 colori pieni più un'ombra, in `palette.toml`; `uv run pix palette` la mostra. Lo strumento rifiuta le lettere sconosciute. Ogni gruppo del file è un materiale.
 
 | Gruppo | Uso | Regola |
 |---|---|---|
@@ -108,4 +107,6 @@ Ordine dal fondo: `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arro
 | `viking_09` | Ketil il Vecchio | Elmo con le corna, barba bianca, ascia |
 | `viking_10` | Runa Ultimaparola | Chignon bianco, vestito viola, padella |
 
-Animazioni comuni: `idle` (batte il piede), `cheer` (salta urlando), `charge` (parte per la battaglia).
+Animazioni comuni: `idle` (batte il piede), `cheer` (esulta), `charge` (corre), `leap` (salta sul nemico; senza ombra, la traiettoria la dà il gioco). Mentre urlano gli occhi restano staccati dalla bocca.
+
+Il verde della faccia di Helga (`sick`) è spento e serve solo a lei; quello acceso (`hel`) è solo dei nemici.

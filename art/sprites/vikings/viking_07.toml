@@ -1,4 +1,4 @@
-# Helga Seasick: green in the face, red hair, spear and shield.
+# Helga Seasick: a dull green face (never the bright green of the enemies' eyes), red hair, spear and shield.
 extends = "_base"
 
 [parts.body]
@@ -11,7 +11,7 @@ MMMMMMLL
 MMMMMMLL
 """
 [parts.head]
-swap = { T = "C" }
+swap = { T = "G" }
 grid = """
 TTTTTTTT
 TTTTTTTT

@@ -1,19 +1,19 @@
-# Thurisaz + Isa: northern lights over a frozen sea.
+# Thurisaz + Isa: one broad arch of violet (never a wave: turned it reads as an S) and green light over ice.
 extends = "_base"
 [parts.art]
 outline = ""
 grid = """
-E..W....E..W.
-E.EW.W.EE.WW.
-FEEWWWEEFWWW.
-FFEVWWFFEWWV.
-FF.VVWFF.VWV.
-F..V.VF..V.V.
-F..V..F..V...
+....VVVVV....
+..VVVVVVVVV..
+.VVVVVVVVVVV.
+VVVVCCCCCVVVV
+VVCCCCCCCCCVV
+VCCCCCCCCCCCV
+CCCC.....CCCC
+CC.........CC
+C...........C
 .............
-...6.....6...
-fff66fff66fff
-eeeeeeeeeeeee
-.dd..ddd..dd.
 .............
+fffffffffffff
+fffffffffffff
 """

@@ -5,5 +5,5 @@ pivot = [21, 21]
 radius = 13
 puff = 6
 seed = 4
-ramps = ["YY6", "jyY", "ijy", "rij", "xri", "kxr"]
-sparks = "Yyjir"
+puffs = 6
+ramps = ["66", "yi", "yi", "ir", "ir", "r"]

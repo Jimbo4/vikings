@@ -4,3 +4,5 @@ pivot = [15, 34]
 [params]
 width = 30
 height = 40
+[lint]
+edge = "i"

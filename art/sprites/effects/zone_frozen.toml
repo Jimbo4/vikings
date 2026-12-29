@@ -1,53 +1,47 @@
-# Zone frozen: pack ice, one per cell.
+# Zone frozen: a sheet of ice broken in three uneven floes, one per cell.
 size = [26, 26]
 pivot = [13, 13]
-outline = ""
+outline = "c"
 [parts.ice]
-outline = "b"
 grid = """
-...666666666.66666666...
-.666fffffff6.6fffffff66.
-66fffffffffe.6ffffffffe.
-6ffff66fffee.6fff6ffffe.
-6fff6ffffffe.6ff6fffffee
-6fffffffffe..6fffffffffe
-6ffffffffe..66ffffffffee
-6fffffffee.66fffffffffe.
-6ffffffee.66ffff6fffffe.
-6ffffffe..6ffff6ffffffe.
-.eeeeeee.66fffffffffffee
-.........6fffffffffffffe
-.66666...6ffffffffffffee
-66ffff66.eefffffffffeee.
-6ffffffe..eeeeeeeeeee...
-6fff6ffee..............6
-6ff6fffffe..66666666..66
-6fffffffffe.6ffffff6.66f
-6ffffffffee.6fff6ffe.6fe
-6fffffffee..6ff6fffe.6fe
-eefffffee..66ffffffe.6fe
-.eeeeeee...6ffffffee.ee.
-...........eeeeeeee.....
+....fffffffffff.........
+..fffffffffffff....fff..
+.ffffffffffffff...fffff.
+.fffffffffffff...ffffff.
+ffffffffffffff...fffffff
+fffffffffffff...ffffffff
+fffffffffffff...ffffffff
+ffffffffffff...fffffffff
+fffffffffff....fffffffff
+fffffffffff....fffffffff
+ffffffffff....eeeeffffff
+ffffffffff....eeeeeeeeff
+fffffffffff.......eeeeee
+fffffffffff...........ee
+ffffffffff...ff.........
+ffffffffff...ffffff.....
+fffffffff...fffffffffff.
+fffffffff...ffffffffffff
+ffffffff...fffffffffffff
+fffffff....fffffffffffff
+.ffffff...fffffffffffff.
+..eeff....ffffffffffee..
+..eeff...eeeeeeeeeeeee..
+.........eeeeeeeeeee....
 """
 [parts.glint]
+outline = ""
 grid = """
-..6..
-.666.
-66666
-.666.
-..6..
-"""
-[parts.glint_2]
-grid = """
-.6.
-666
-.6.
+66..
+6666
+6666
+..66
 """
 [animations.loop]
 fps = 4
 frames = [
   [["ice", 1, 1]],
-  [["ice", 1, 1], ["glint_2", 4, 5]],
-  [["ice", 1, 1], ["glint", 3, 4], ["glint_2", 16, 9]],
-  [["ice", 1, 1], ["glint", 15, 8]],
+  [["ice", 1, 1], ["glint", 5, 5]],
+  [["ice", 1, 1]],
+  [["ice", 1, 1], ["glint", 16, 17]],
 ]

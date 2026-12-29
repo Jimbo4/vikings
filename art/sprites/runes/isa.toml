@@ -14,3 +14,5 @@ glyph = """
 ##
 ##
 """
+[lint]
+detail = "the sign is fixed by D-006"

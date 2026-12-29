@@ -1,68 +1,31 @@
 # Over a burning enemy; pivot on its waterline.
 size = [30, 22]
 pivot = [15, 18]
-outline = ""
-[parts.f1]
 outline = "r"
+[parts.f]
 grid = """
-...i...
-..ij...
-..iji.i
-.ijjiii
-.ijyjji
-ijyyyji
-ijyYyji
-.jyYyj.
+...ii...
+..iii...
+..iiii..
+.iiiiii.
+.iiyyii.
+iiyyyyii
+iiyyyyii
+.iyyyyi.
 """
-[parts.f2]
-outline = "r"
+[parts.s]
 grid = """
-....i..
-.i.ii..
-.iiji..
-.ijjii.
-ijyjji.
-ijyyyji
-ijyYyji
-.jyYyj.
+..ii..
+.iii..
+.iiii.
+iiyyii
+iiyyii
+.iyyi.
 """
-[parts.f3]
-outline = "r"
-grid = """
-.i.....
-.ii.i..
-.ijii..
-iijjji.
-iijyjji
-ijyyyji
-ijyYyji
-.jyYyj.
-"""
-[parts.s1]
-outline = "r"
-grid = """
-..i..
-.ij.i
-.ijji
-ijyji
-ijYyi
-.jyj.
-"""
-[parts.s2]
-outline = "r"
-grid = """
-...i.
-i.ij.
-ijji.
-ijyji
-iyYji
-.jyj.
-"""
-
 [animations.loop]
 fps = 8
 frames = [
-  [["f1", 3, 10], ["s1", 20, 11], ["f2", 11, 8]],
-  [["f2", 3, 10], ["s2", 20, 11], ["f3", 11, 8]],
-  [["f3", 3, 10], ["s1", 20, 11], ["f1", 11, 8]],
+  [["f", 11, 8], ["s", 3, 13], ["s", 21, 13]],
+  [["f", 11, 8, "flip"], ["s", 3, 12], ["s", 21, 13, "flip"]],
+  [["f", 11, 7], ["s", 3, 13, "flip"], ["s", 21, 12]],
 ]

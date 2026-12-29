@@ -2,13 +2,23 @@
 extends = "_base"
 
 [parts.body]
-swap = { M = "p", L = "o" }
+swap = { M = "o", L = "n" }
 grid = """
 MMMMMMLL
 MMMMMMLL
 MMMMMMLL
 MMMMMMLL
 MMMMMMLL
+"""
+[parts.head_shout]
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
 """
 [parts.beard]
 outline = ""

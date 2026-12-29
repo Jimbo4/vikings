@@ -1,28 +1,25 @@
 # Over a wet enemy: falling drops.
 size = [26, 24]
 pivot = [13, 20]
-outline = ""
+outline = "c"
 [parts.drop]
-outline = "b"
 grid = """
-.6.
-.f.
-fff
-fee
-.e.
+.ff.
+.ff.
+ffff
+ffff
+.ff.
 """
 [parts.small]
-outline = "b"
 grid = """
-6
-f
-e
+ff
+ff
 """
 [animations.loop]
 fps = 7
 frames = [
-  [["drop", 3, 3], ["small", 13, 10], ["drop", 20, 12]],
-  [["drop", 3, 7], ["small", 13, 14], ["small", 21, 2]],
-  [["drop", 3, 11], ["small", 21, 6], ["drop", 12, 2]],
-  [["small", 4, 16], ["drop", 20, 9], ["drop", 12, 6]],
+  [["drop", 3, 3], ["small", 13, 11], ["drop", 20, 13]],
+  [["drop", 3, 7], ["small", 13, 15], ["small", 21, 2]],
+  [["drop", 3, 12], ["small", 21, 6], ["drop", 12, 2]],
+  [["small", 4, 17], ["drop", 20, 8], ["drop", 12, 7]],
 ]

@@ -3,11 +3,14 @@ size = [32, 17]
 pivot = [22, 8]
 [parts.p]
 grid = """
-.55...
-4666f.
-.4565f
-4566f.
-.44...
+.666.
+66666
+666ee
+66eee
+.eee.
 """
 [animations.idle]
-frames = [[["p", 19, 6]]]
+fps = 6
+frames = [
+  [["p", 20, 6]],
+]

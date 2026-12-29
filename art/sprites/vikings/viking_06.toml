@@ -10,14 +10,22 @@ MMMMMMLL
 MMMMMMLL
 MMMMMMLL
 """
+[parts.head_shout]
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+"""
 [parts.beard]
 like = "none"
 [parts.chin]
 like = "none"
 [parts.hat]
 grid = """
-....rrrr....
-....rrrr....
 ....rrrr....
 ....rrrr....
 ....rrrr....

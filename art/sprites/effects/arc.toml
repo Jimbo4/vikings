@@ -3,3 +3,5 @@ generator = "effects.arc"
 pivot = [0, 6]
 [params]
 length = 24
+[lint]
+edge = "V"

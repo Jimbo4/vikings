@@ -3,8 +3,7 @@ generator = "effects.burst"
 pivot = [11, 11]
 [params]
 radius = 6
-puff = 3
-puffs = 5
-ramps = ["YY6", "jyY", "ijy", "rij"]
-sparks = "Yyj"
+puff = 3.4
+puffs = 4
+ramps = ["66", "yi", "yi", "i"]
 fps = 18

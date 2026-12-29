@@ -12,5 +12,6 @@ boss = [56, 96, 56, 96]
 [parts]
 # Shared people: whoever they are and wherever they stand, these never change size.
 head = [8, 7]
+head_shout = [8, 7]
 body = [8, 5]
 legs = [6, 2]
