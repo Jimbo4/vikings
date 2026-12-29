@@ -10,7 +10,7 @@
 - [x] 3) `hel_drake` e `sea_serpent` a pezzi; livello 1 con le cinque classi; `game/README.md`; avvisare QA (t7) e GM (t6)
 - [ ] 4) nuova interfaccia (D-021), quando ci sono i file di ART. Non rifinire quella attuale
 
-**In pausa:** f) versione web. `game/tools/web.sh` e `game/export_presets.cfg` sono scritti ma mai provati. Da verificare: se il browser del telefono accetta http semplice o serve https.
+**Fatto anche:** f) versione web. `game/tools/web.sh build` e poi `serve`: basta http, il motore senza thread non chiede https. Provata in Chrome emulando un telefono (tocchi, 60 fps); manca la prova su un telefono vero. I template sono già in `game/build/templates` (fuori da git).
 
 **Prossimo passo:** passo 4, approvato da GM (D-021: scene `battle_rune` e `battle_tower`, con otto correzioni). Si parte quando ART avvisa che interfaccia e font sono in `game/assets/`. Quando ART consegna `enemies/hel_drake`, `enemies/sea_serpent_head`, `_body`, `_tail` ed `effects/status_bleeding` basta rifare l'import: i segnaposto in `game/src/view/placeholders.gd` spariscono da soli e, arrivati tutti, si toglie il file.
 

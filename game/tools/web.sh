@@ -39,7 +39,7 @@ build)
     mkdir -p build/web
     touch build/.gdignore
     godot --headless --path . --import >/dev/null 2>&1
-    godot --headless --path . --export-release Web build/web/index.html
+    godot --headless --path . --quiet --export-release Web build/web/index.html
     du -sh build/web
     ;;
 serve)
@@ -47,7 +47,7 @@ serve)
     address="$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || hostname -I 2>/dev/null | cut -d' ' -f1)"
     [ -n "$address" ] || { echo "No local network address found" >&2; exit 1; }
     echo "Open http://$address:$PORT on a phone connected to the same Wi-Fi. Ctrl+C stops."
-    exec python3 -I -m http.server "$PORT" --bind "$address" --directory build/web
+    exec python3 -I tools/web_serve.py "$address" "$PORT" build/web
     ;;
 *)
     usage
