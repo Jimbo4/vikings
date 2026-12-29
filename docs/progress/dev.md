@@ -16,7 +16,10 @@
 - [x] suoni di ART con interruttore (si vede in pausa, sul bordo destro) e tre note di GM sull'interfaccia
 - [x] schermata iniziale (`src/ui/title_screen.gd`), icona e nome dell'app; versione web rigenerata
 - [x] D3 b) scosse, lampi, fermi immagine, numeri, raggio del Valhalla (`src/view/impact_feel.gd`, `damage_numbers.gd`); U-06 misurato in `test_impact_feel.gd`
-- [ ] D3 c) prestazioni; d) riordino (`battle.gd` supera le 400 righe)
+- [x] D3 c1) atlante unico degli sprite (`src/view/sprite_atlas.gd`): da 1336 a 34 chiamate di disegno; numeri dei danni senza scansioni
+- [x] sei problemi di QA (`qa/reports/m1-interface.md`)
+- [ ] D3 c2) `SimCombat.step` (circa 3,5 ms con 80 nemici e 250 colpi) e disegno in GDScript. Misura: `godot --path game --script res://tools/bench.gd`, a macchina scarica. La simulazione deve restare identica: confrontare gli esiti di `play.gd` prima e dopo
+- [ ] D3 d) riordino (`battle.gd` supera le 400 righe)
 
 **Prossimo passo:** il primo non spuntato.
 

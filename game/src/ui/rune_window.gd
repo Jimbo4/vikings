@@ -21,6 +21,8 @@ var _options: Array = []
 var _is_offer := false
 ## Tower type whose rune is being replaced.
 var _full_type: String = ""
+## Why the last tower touched cannot take the rune.
+var _problem: String = ""
 
 
 ## Opens on whatever is waiting: an offer first, then the runes in hand.
@@ -32,6 +34,7 @@ func open_next() -> void:
 		if not _options.has(id):
 			_options.append(id)
 	_full_type = ""
+	_problem = ""
 	rune = _options[0] if _options.size() == 1 else ""
 	if _options.is_empty():
 		hide()
@@ -57,7 +60,7 @@ func _show() -> void:
 	for id: String in _options:
 		lines = maxi(lines, UiKit.line_count(tr("rune.%s.desc" % id), TEXT_WIDTH))
 		rows = maxi(rows, _fusion_rows(id).size())
-	var hint_lines: int = UiKit.line_count(tr("ui.touch_tower"), TEXT_WIDTH)
+	var hint_lines: int = maxi(UiKit.line_count(tr("ui.touch_tower"), TEXT_WIDTH), UiKit.line_count(tr("error.rune_at_max"), TEXT_WIDTH))
 	var rise: float = TEXT_Y + (lines + hint_lines) * LINE + rows * FUSION_ROW + 2.0
 	open(rise)
 	var key: String = "ui.replace" if replacing else ("ui.choose_rune" if _is_offer else "ui.inscribe")
@@ -74,7 +77,8 @@ func _show() -> void:
 	if rune != "" and not replacing:
 		_show_fusions(TEXT_Y + lines * LINE + 11.0)
 		var hint := Rect2(108 - TEXT_WIDTH / 2.0, rise - hint_lines * LINE, TEXT_WIDTH, hint_lines * LINE)
-		UiKit.paragraph(page, hint, tr("ui.touch_tower"), UiKit.CENTER).modulate = Palette.STONE_LIGHT
+		var note: Label = UiKit.paragraph(page, hint, tr("ui.touch_tower") if _problem == "" else tr("error." + _problem), UiKit.CENTER)
+		note.modulate = Palette.STONE_LIGHT if _problem == "" else Color.WHITE
 	_show_towers(rise)
 
 
@@ -87,12 +91,14 @@ func _add_option(shown: Array, index: int, replacing: bool) -> void:
 	Icon.create(button, Vector2(34, 20), "runes_large/" + id)
 	UiKit.line(button, Vector2(34, 39), tr("rune.%s.name" % id), UiKit.CENTER).modulate = Color.WHITE if chosen else Palette.STONE_LIGHT
 	if replacing:
-		button.disabled = _battle.simulation.check(_command(_full_type, index)) != ""
+		# The rune may still be on offer: what is checked here is only the exchange.
+		button.disabled = id == rune
 		UiKit.dim(button, button.disabled)
 
 
 func _choose(id: String) -> void:
 	rune = id
+	_problem = ""
 	_battle.sounds.play("ui_tap")
 	_show()
 
@@ -150,7 +156,7 @@ func _show_towers(top: float) -> void:
 		var column: TowerColumn = TowerColumn.create(page, types[i], i, types.size(), top)
 		column.pressed.connect(guarded(_pick_tower.bind(types[i])))
 		var refused: bool = rune != "" and _refusal(types[i]) != ""
-		column.disabled = rune == "" or refused
+		column.disabled = rune == ""
 		UiKit.dim(column, refused or (_full_type != "" and _full_type != types[i]))
 		column.add_figure(FEET)
 		_show_slots(column, _battle.simulation.state.inscriptions[types[i]], rune != "" and not refused)
@@ -189,11 +195,13 @@ func _command(type: String, slot: int) -> Dictionary:
 
 func _pick_tower(type: String) -> void:
 	var s: SimState = _battle.simulation.state
-	if s.inscriptions[type].size() < s.content.rules["rune_slots"]:
+	_problem = _refusal(type)
+	if _problem == "" and s.inscriptions[type].size() < s.content.rules["rune_slots"]:
 		_inscribe(type, s.inscriptions[type].size())
-	elif _take():
-		_full_type = type
-		_show()
+		return
+	_battle.sounds.play("ui_tap" if _problem == "" else "ui_error")
+	_full_type = type if _problem == "" else ""
+	_show()
 
 
 ## An offered rune is taken only when its place has been chosen.

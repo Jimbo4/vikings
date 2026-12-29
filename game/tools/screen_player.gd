@@ -41,6 +41,10 @@ func tap_button(mark: String) -> bool:
 	return false
 
 
+func has_text(text: String) -> bool:
+	return battle.find_children("*", "Label", true, false).any(func(label: Label) -> bool: return label.is_visible_in_tree() and label.text == text)
+
+
 func press(pos: Vector2, pressed: bool) -> void:
 	var event := InputEventMouseButton.new()
 	event.button_index = MOUSE_BUTTON_LEFT

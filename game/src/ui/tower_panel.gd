@@ -33,13 +33,13 @@ func setup(battle: Battle) -> void:
 		now.modulate = Palette.STONE_LIGHT
 		_values[value] = [Icon.create(self, Vector2(VALUES[value], 31), value), now, UiKit.line(self, Vector2(0, 28))]
 	_note = UiKit.line(self, Vector2(42, 28))
-	var sell: Button = UiKit.button(self, Rect2(42, 46, 72, UiKit.TOUCH), battle.sell_selected, "SoftButton")
-	UiKit.line(sell, Vector2(8, 10), tr("ui.sell"))
-	_price = UiKit.title(sell, Vector2(56, 10), "", UiKit.RIGHT)
-	Icon.create(sell, Vector2(63, 14), "coin")
-	_upgrade = UiKit.button(self, Rect2(118, 46, 94, UiKit.TOUCH), battle.upgrade_selected, "GoldButton")
-	_arrow = Icon.create(_upgrade, Vector2(32, 13), "up")
-	_cost = UiKit.title(_upgrade, Vector2(43, 10))
+	var sell: Button = UiKit.button(self, Rect2(42, 46, 80, UiKit.TOUCH), battle.sell_selected, "SoftButton")
+	UiKit.line(sell, Vector2(6, 10), tr("ui.sell"))
+	_price = UiKit.title(sell, Vector2(64, 10), "", UiKit.RIGHT)
+	Icon.create(sell, Vector2(71, 14), "coin")
+	_upgrade = UiKit.button(self, Rect2(126, 46, 86, UiKit.TOUCH), battle.upgrade_selected, "GoldButton")
+	_arrow = Icon.create(_upgrade, Vector2(28, 13), "up")
+	_cost = UiKit.title(_upgrade, Vector2(39, 10))
 
 
 func refresh() -> void:

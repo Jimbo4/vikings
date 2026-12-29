@@ -163,6 +163,48 @@ func test_rune_choice_replacement_and_discovery() -> void:
 	_close()
 
 
+func test_full_tower_keeps_the_offer_until_the_exchange() -> void:
+	_open()
+	var s: SimState = _battle.simulation.state
+	s.offers.append(["isa", "hagalaz"])
+	s.inscriptions["catapult"].assign(["kenaz", "isa", "berkano"])
+	s.inscriptions["brazier"].assign(["isa", "isa"])
+	_battle.open_runes()
+	_play(0.5)
+	_tap_button("runes_large/isa")
+	_tap_button("towers/brazier")
+	check(_player.has_text(tr("error.rune_at_max")), "a third copy is explained")
+	_tap_button("towers/catapult")
+	check(not _player.tap_button("runes_large/isa"), "a rune cannot replace itself")
+	_tap_button("close")
+	equal(s.offers.size(), 1, "the offer is still there")
+	_tap_button("runes_large/hagalaz")
+	_tap_button("towers/catapult")
+	_tap_button("runes_large/isa")
+	equal(s.inscriptions["catapult"], ["kenaz", "hagalaz", "berkano"], "exchange")
+	check(s.offers.is_empty() and s.runes.is_empty(), "the offered rune has been used")
+	_close()
+
+
+func test_next_wave_does_not_cover_the_field_while_building() -> void:
+	_open(Vector2i(216, 384))
+	_battle.advance(0.0)
+	check(_battle._hud._tab.visible, "shown at rest")
+	_battle.begin_raft(0)
+	_battle.advance(0.0)
+	check(not _battle._hud._tab.visible, "hidden while placing")
+	_battle.close_panel()
+	_player.tap_cell(ROCK)
+	check(not _battle._hud._tab.visible and _battle._notice.visible, "hidden after a touch on the field")
+	_battle.begin_tower("lookout")
+	_battle.advance(0.0)
+	check(not _battle._notice.visible, "the advice goes away with the choice")
+	_battle.close_panel()
+	_battle.advance(0.0)
+	check(_battle._hud._tab.visible, "back at rest")
+	_close()
+
+
 func test_windows_stay_inside_the_smallest_screen() -> void:
 	_open(Vector2i(216, 384))
 	var s: SimState = _battle.simulation.state

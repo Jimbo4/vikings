@@ -27,10 +27,10 @@ func setup(battle: Battle) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	Icon.create(self, Vector2(11, 8), "viking")
 	_vikings = UiKit.title(self, Vector2(21, 5))
-	Icon.create(self, Vector2(45, 9), "coin")
-	_gold = UiKit.title(self, Vector2(53, 5))
-	Icon.create(self, Vector2(85, 8), "wave")
-	_wave = UiKit.title(self, Vector2(95, 5))
+	Icon.create(self, Vector2(42, 9), "coin")
+	_gold = UiKit.title(self, Vector2(50, 5))
+	Icon.create(self, Vector2(88, 8), "wave")
+	_wave = UiKit.title(self, Vector2(98, 5))
 	_countdown = Control.new()
 	_countdown.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_countdown)
@@ -55,6 +55,8 @@ func refresh() -> void:
 	_gold.text = str(s.gold)
 	_wave.text = "%d/%d" % [s.waves_started, s.level["waves"].size()]
 	_show_countdown(s)
+	# On short screens it covers the first cells: whoever is building needs them.
+	_tab.visible = _tab.get_child_count() > 0 and not _battle.is_using_field()
 	_fast.visible = _battle.speed > 1
 	_pause.symbol = "play" if _battle.paused else "pause"
 	for key: String in _switches:
@@ -78,7 +80,6 @@ func _show_countdown(s: SimState) -> void:
 
 func _show_forecast(groups: Array) -> void:
 	UiKit.clear(_tab)
-	_tab.visible = not groups.is_empty()
 	var counts: Dictionary[String, int] = {}
 	for group: Dictionary in groups:
 		counts[group["enemy"]] = counts.get(group["enemy"], 0) + group["count"]

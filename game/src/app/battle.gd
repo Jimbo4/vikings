@@ -141,7 +141,8 @@ func _build_interface() -> void:
 		_interface.add_child(panel)
 		panel.call("setup", self)
 	_notice = UiKit.paragraph(_interface, Rect2(), "", UiKit.CENTER)
-	_notice.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_notice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_notice.add_theme_stylebox_override("normal", UiKit.plane(Palette.INK_SOFT))
 	_shouts = Shouts.new()
 	_shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_interface.add_child(_shouts)
@@ -170,7 +171,7 @@ func _arrange() -> void:
 		window.arrange()
 	if _title != null:
 		_title.arrange(layout)
-	UiKit.place(_notice, Rect2(layout.left + 8.0, layout.shore.position.y - 40.0, BattleLayout.WIDTH - 16.0, 28.0))
+	_place_notice()
 
 
 ## Heights hidden by the notch and by the system bar, in canvas units.
@@ -279,6 +280,16 @@ func _refresh_panels() -> void:
 func notify(text: String) -> void:
 	_notice.text = text
 	_notice_until = real_clock + NOTICE_SECONDS
+	_place_notice()
+
+
+## A dark plane as large as the text, right above the shore.
+func _place_notice() -> void:
+	const WIDEST := BattleLayout.WIDTH - 24.0
+	var lines: int = UiKit.line_count(_notice.text, WIDEST)
+	var width: float = WIDEST if lines > 1 else ceilf(UiKit.text_width(_notice.text))
+	var plane := Vector2(width + 10.0, lines * UiKit.FONT_SIZE + 6.0)
+	UiKit.place(_notice, Rect2(layout.left + floorf((BattleLayout.WIDTH - plane.x) / 2.0), layout.shore.position.y - 12.0 - plane.y, plane.x, plane.y))
 
 
 ## Sends a move and shows the reason when it is refused.
@@ -351,6 +362,12 @@ func cancel() -> void:
 	placement = null
 	selected = null
 	_planning.marked_cell = SimGrid.NO_CELL
+	_notice_until = 0.0
+
+
+## True while the player is choosing or looking at a place on the field.
+func is_using_field() -> bool:
+	return placement != null or selected != null or _planning.marked_cell != SimGrid.NO_CELL
 
 
 ## The player gives up what is in the panel.
