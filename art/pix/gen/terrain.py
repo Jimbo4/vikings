@@ -77,6 +77,30 @@ def land(top: str, face: str, foot: str = "", height: int = 6, inset: float = 1)
     return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}
 
 
+def mountain(variants: list[list[list[int]]], size: list[int], light: str = "2", dark: str = "1", snow: str = "6"):
+    """One mountain per frame, drawn per cell over `scree`. Each peak is apex x, apex y, left foot, right foot,
+    foot y, snow depth (0 = none). Two flat sides and a single cap of snow: nothing else.
+    """
+    frames = []
+    for peaks in variants:
+        out = Canvas(*size)
+        for ax, ay, x0, x1, y1, cap in peaks:
+            c = Canvas(*size)
+            for y in range(ay, y1):
+                t = (y - ay + 1.5) / (y1 - ay)
+                bulge = min(1, t * 1.25)  # steep shoulders, vertical feet
+                left, right = ax - (ax - x0) * bulge, ax + (x1 - ax) * bulge
+                ridge = ax + 1 + (x1 - ax) * .3 * min(1, t * 1.4)
+                for x in range(round(left), max(round(right), round(left) + 2)):
+                    # The snow ends in one broad tooth, lower on the lit side.
+                    edge = ay + cap + (3 if x < ridge - 1 else 0)
+                    c.set(x, y, snow if cap and y < edge else light if x < ridge else dark)
+            grown = c.outlined()
+            out.blit(grown, -1, -1, clip=True)
+        frames.append(out)
+    return frames, {"variant": {"from": 0, "count": len(frames), "fps": 0, "loop": False}}
+
+
 def coast(steps: int = 4, inset: float = 1):
     """A ring of foam and one of shallow water around any land. One 16-tile set per animation step."""
     frames, animations = [], {}

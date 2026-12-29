@@ -2,16 +2,21 @@
 
 **Fatto:** A1 e A2 (approvati, D-014).
 
-**In corso:** nuovo stile essenziale chiesto dall'utente. A3 è in pausa.
-- [x] tavolozza ridotta, `art/STYLE.md`, regole nuove in `pix check`
-- [x] sola schermata finta rifatta, con confronto prima/dopo
-- [ ] dopo l'approvazione di GM: rifare tutti gli asset e riesportarli
+**In corso:** A3 nel nuovo stile (D-018, approvato). Un gruppo completo alla volta: `uv run pix build <categoria>`, import di Godot, commit, avviso a DEV.
+- [x] a) caselle
+- [ ] b) torri: gradi 1-3, attesa e attacco
+- [ ] c) nemici: `side`, `down`, `up`
+- [ ] d) vichinghi: volti di Eskil e Gunnar nel salto, verde spento per Helga
+- [ ] e) colpi ed effetti: fuoco sull'acqua come chiazza unita
+- [ ] f) rune e bindrune (QA ricontrolla se cambiano forma)
+- [ ] g) schermata finta 216x384 sulla mappa vera
+- [ ] h) interfaccia, fumetto, font, logo
+- [ ] i) via `legacy` dalla tavolozza e `old_style` da `export.toml`, riordino
 
-**Prossimo passo:** aspettare GM sulla schermata (`cd art && uv run pix compare battle`, poi `art/build/compare_battle.png`). Dopo il via libera, partire dall'elenco `old_style` in `art/export.toml`.
+**Prossimo passo:** il primo punto non spuntato. Esportare solo le categorie finite, mai `pix build` senza argomenti prima del punto i).
 
 **Da sapere:**
-- In `game/assets/` ci sono ancora gli asset del vecchio stile: funzionano, ma verranno sostituiti. **Non lanciare `pix build` prima dell'approvazione:** i sorgenti sono già nuovi, `--verify` segnala differenze ed è normale.
-- Da completare dopo l'approvazione: torri (gradi 2 e 3, attacco), nemici (viste su e lato; il barchino ha solo il lato, corvo e nave scudata solo `down`). Il terreno `scree` non esiste più: `cliff` usa la griglia doppia.
+- I gruppi non ancora spuntati in `game/assets/` sono nel vecchio stile. Nomi, animazioni e formato non cambiano.
 - I disegni dei vichinghi seguono i nomi in `game/locale/strings.csv`.
 - Regole per DEV in `art/STYLE.md`: griglia doppia del terreno, strati dei colpi, disposizione dello schermo.
 - I simboli nuovi restano in `hold` dentro `art/export.toml` finché QA non li approva.
