@@ -59,6 +59,16 @@ static func _lose_piece(s: SimState, piece: Enemy, source: String, profile: Shot
 	piece.serpent.pieces.clear()
 
 
+static func after_armor(s: SimState, enemy: Enemy, amount: float, chain: HitChain) -> float:
+	return maxf(amount - enemy.armor * chain.armor_scale, s.content.rules["min_damage"] * chain.armor_scale)
+
+
+## True when the armor of everybody struck takes at least half of the damage.
+static func is_stopped(s: SimState, struck: Array[Enemy], amount: float, chain: HitChain) -> bool:
+	return not struck.is_empty() and struck.all(func(enemy: Enemy) -> bool:
+		return enemy.armor > 0.0 and after_armor(s, enemy, amount, chain) <= amount / 2.0)
+
+
 ## One hit of a chain: armor, direct damage, then the elements it carries.
 static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profile: ShotProfile, chain: HitChain, generation: int) -> void:
 	if not enemy.alive or not chain.claim(enemy, generation, source):
@@ -67,8 +77,7 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 	if s.hits_this_tick > s.content.rules["max_hits_per_tick"]:
 		s.stats.dropped_hits += 1
 		return
-	var after_armor: float = maxf(amount - enemy.armor * chain.armor_scale, s.content.rules["min_damage"] * chain.armor_scale)
-	deal_damage(s, enemy, after_armor, source, profile, chain, generation)
+	deal_damage(s, enemy, after_armor(s, enemy, amount, chain), source, profile, chain, generation)
 	if profile.bleed_ratio > 0.0 and generation == 1:
 		wound(s, enemy, profile, amount)
 	if profile.heavy and generation == 1:

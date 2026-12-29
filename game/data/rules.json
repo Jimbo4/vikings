@@ -3,7 +3,7 @@
   "rune_slots": 3,
   "sell_refund": 0.7,
   "copy_cost_growth": 0.25,
-  "tower_type_max": 4,
+  "tower_type_max": 3,
   "raft_hand": 3,
   "raft_same_max": 2,
   "raft_cell_cost": 1,

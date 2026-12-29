@@ -8,8 +8,8 @@ signal left
 
 ## Longest catch-up after a stall, in simulation steps.
 const MAX_STEPS := 6
-## Time to see the last jump, or the party, before the result.
-const END_DELAY := 2.2
+## Time to see the last beam, or the party, before the result.
+const END_DELAY := 1.6
 ## Events after which the match is saved: closing the game undoes no loss.
 const KEPT_AFTER: Array[String] = ["wave_started", "enemy_leaked", "rune_offered", "rune_chosen"]
 
@@ -194,7 +194,7 @@ func advance(delta: float) -> void:
 	_field.actors.feel.advance(real_clock)
 	if _field.actors.feel.is_holding():
 		delta = 0.0
-	if not is_stopped() or simulation.is_over() or _cover != null:
+	if not is_stopped() or simulation.is_over() or _cover != null or _only_waits_for_raft():
 		_clock += delta * speed
 	if not is_stopped():
 		_pending = minf(_pending + delta * speed * SimState.TICK_RATE, MAX_STEPS)
@@ -203,6 +203,8 @@ func advance(delta: float) -> void:
 			_field.actors.remember_positions()
 			simulation.step()
 			_handle_events()
+	for event: Dictionary in voices.advance(_clock):
+		_show_event(event)
 	_veil.color.a = _field.actors.feel.veil()
 	_field.planning.placement = placement
 	dragged.advance(real_clock)
@@ -232,6 +234,11 @@ func _is_placing_raft() -> bool:
 	return placement != null and placement.is_raft() and simulation.state.phase == SimState.PHASE_INTERMISSION
 
 
+## What moves on the field goes on, for example a viking in the middle of a jump.
+func _only_waits_for_raft() -> bool:
+	return _is_placing_raft() and not paused and not _runes.visible and not _discovery.visible
+
+
 ## Leaving the game is the last chance to save.
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST]:
@@ -246,35 +253,46 @@ func _keep_match() -> void:
 func _handle_events() -> void:
 	var must_keep := false
 	for event: Dictionary in simulation.take_events():
-		_field.actors.show_event(event)
-		sounds.play(EventSounds.id_for(event, simulation))
 		must_keep = must_keep or event["type"] in KEPT_AFTER
-		match event["type"]:
-			"raft_placed":
-				_field.terrain.refresh()
-			"placement_undone":
-				if event["raft"]:
-					_field.terrain.refresh()
-			"guardian_coming":
-				notify(tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
-			"tower_unlocked":
-				_home.celebrate(event["tower_type"])
-				notify(tr("ui.tower_unlocked").format({"tower": tr("tower.%s.name" % event["tower_type"])}))
-			"rune_offered":
-				cancel()
-				_runes.open_next()
-			"bindrune_discovered":
-				_discovery.announce(event["bindrune"])
-			"enemy_leaked":
-				voices.jump(event)
-			"match_ended":
-				cancel()
-				_ended_at = real_clock
-				awards = save.finish_match(simulation)
-				if event["won"]:
-					sounds.play("victory")
+		if event["type"] == "match_ended":
+			cancel()
+			awards = save.finish_match(simulation)
+		elif event["type"] == "tower_unlocked":
+			_home.await_party(event["tower_type"])
+		if not voices.holds_back(event):
+			_show_event(event)
 	if must_keep:
 		_keep_match()
+
+
+## Sights, sounds and news of an event.
+func _show_event(event: Dictionary) -> void:
+	_field.actors.show_event(event)
+	sounds.play(EventSounds.id_for(event, simulation), EventSounds.pitch_for(event))
+	match event["type"]:
+		"raft_placed":
+			_field.terrain.refresh()
+		"placement_undone":
+			if event["raft"]:
+				_field.terrain.refresh()
+		"guardian_coming":
+			notify(tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
+		"tower_unlocked":
+			_home.celebrate(event["tower_type"])
+			notify(tr("ui.tower_unlocked").format({"tower": tr("tower.%s.name" % event["tower_type"])}))
+		"rune_offered":
+			# It may have waited for a jump that ended the match.
+			if is_playable() and not _runes.visible:
+				cancel()
+				_runes.open_next()
+		"bindrune_discovered":
+			_discovery.announce(event["bindrune"])
+		"enemy_leaked":
+			voices.jump(event)
+		"match_ended":
+			_ended_at = real_clock
+			if event["won"]:
+				sounds.play("victory")
 
 
 func _refresh_panels() -> void:

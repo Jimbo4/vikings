@@ -5,6 +5,8 @@ extends RefCounted
 const REACTIONS: Dictionary = {"shatter": "shatter", "conduct": "discharge", "flash_freeze": "frost_burst"}
 const BOLT_SECONDS := 0.22
 const LIMIT := 120
+## Grey spark of a hit that the armour stops (D-035).
+const SPARK := Palette.STONE_LIGHT
 
 var _items: Array[Dictionary] = []
 
@@ -13,21 +15,23 @@ func clear() -> void:
 	_items.clear()
 
 
-func add(sprite: String, pos: Vector2, clock: float) -> void:
+func add(sprite: String, pos: Vector2, clock: float, tint: Color = Color.WHITE) -> void:
 	if _items.size() < LIMIT and SpriteSheet.find("effects/" + sprite) != null:
-		_items.append({"sheet": SpriteSheet.find("effects/" + sprite), "pos": pos, "start": clock})
+		_items.append({"sheet": SpriteSheet.find("effects/" + sprite), "pos": pos, "start": clock, "tint": tint})
 
 
 func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> void:
 	match event["type"]:
 		"impact":
+			if event["stopped"]:
+				add("hit", event["pos"], clock, SPARK)
 			match event["kind"]:
 				"catapult":
 					add("splash", event["pos"], clock)
 				"brazier":
 					add("fire_burst", event["pos"], clock)
 				_:
-					if event["hits"] > 0:
+					if event["hits"] > 0 and not event["stopped"]:
 						add("hit", event["pos"], clock)
 		"reaction":
 			if REACTIONS.has(event["reaction"]):
@@ -55,7 +59,7 @@ func draw(canvas: CanvasItem, layout: BattleLayout, clock: float) -> void:
 			_draw_bolt(canvas, layout, item, clock)
 			continue
 		var sheet: SpriteSheet = item["sheet"]
-		sheet.draw(canvas, sheet.frame_at(sheet.pick(["play", "loop"]), clock - item["start"]), layout.to_canvas(item["pos"]))
+		sheet.draw(canvas, sheet.frame_at(sheet.pick(["play", "loop"]), clock - item["start"]), layout.to_canvas(item["pos"]), false, 0.0, item["tint"])
 
 
 static func _seconds(item: Dictionary) -> float:

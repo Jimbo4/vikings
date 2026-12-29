@@ -2,8 +2,6 @@ class_name ShoreView
 extends Node2D
 ## The ten vikings waiting on the shore and the ones jumping on an enemy.
 
-const JUMP_SECONDS := 0.9
-const BEAM_SECONDS := 0.66
 const JUMP_HEIGHT := 22.0
 const BODY_HEIGHT := 24.0
 const MARGIN := 13.0
@@ -18,25 +16,19 @@ var layout: BattleLayout
 var simulation: Simulation
 ## Viking with a speech bubble.
 var talking: String = ""
+## Vikings that leave.
+var arrivals := Arrivals.new()
 
 var _clock: float = 0.0
-## Vikings on their way: {id, from, to, start}. `to` is in cells.
-var _jumps: Array[Dictionary] = []
 
 
 func show_match(new_simulation: Simulation) -> void:
 	simulation = new_simulation
-	_jumps.clear()
 
 
 func advance(seconds: float) -> void:
 	_clock = seconds
-	_jumps = _jumps.filter(func(jump: Dictionary) -> bool: return _clock - jump["start"] < JUMP_SECONDS + BEAM_SECONDS)
 	queue_redraw()
-
-
-func jump(viking: String, target: Vector2) -> void:
-	_jumps.append({"id": viking, "to": target, "start": _clock})
 
 
 ## Every viking keeps the same place for the whole match.
@@ -79,22 +71,29 @@ func _draw() -> void:
 		return
 	var waiting: Array[String] = simulation.state.vikings.duplicate()
 	waiting.sort_custom(func(a: String, b: String) -> bool: return place_of(a).y < place_of(b).y)
-	var cheering: bool = simulation.is_won()
+	var cheering: bool = simulation.is_won() and not arrivals.is_before_impact()
 	for viking: String in waiting:
 		_draw_viking(viking, "talk" if viking == talking else ("cheer" if cheering else "idle"), place_of(viking))
-	for item: Dictionary in _jumps:
-		var progress: float = (_clock - item["start"]) / JUMP_SECONDS
-		if progress >= 1.0:
-			_draw_beam(layout.to_canvas(item["to"]), _clock - item["start"] - JUMP_SECONDS)
-			continue
-		var ground: Vector2 = place_of(item["id"]).lerp(layout.to_canvas(item["to"]), progress)
+	for item: Dictionary in arrivals.vikings(_clock):
+		_draw_leaving(item)
+
+
+func _draw_leaving(item: Dictionary) -> void:
+	var target: Vector2 = layout.to_canvas(item["to"]) + Vector2(item["aside"], 0.0)
+	var progress: float = item["progress"]
+	if item["beam"] >= 0.0:
+		_draw_beam(target, item["beam"])
+	elif progress <= 0.0 or progress >= 1.0:
+		_draw_viking(item["id"], "idle", place_of(item["id"]) if progress <= 0.0 else target)
+	else:
+		var ground: Vector2 = place_of(item["id"]).lerp(target, progress)
 		var shadow: SpriteSheet = SpriteSheet.find("effects/shot_shadow")
 		if shadow != null:
 			shadow.draw(self, shadow.frame_at(shadow.pick(["idle"]), 0.0), ground)
 		_draw_leap(item["id"], progress, ground - Vector2(0.0, sin(progress * PI) * JUMP_HEIGHT))
 
 
-## Valhalla takes whoever has just landed on an enemy.
+## Valhalla takes whoever landed on an enemy.
 func _draw_beam(pos: Vector2, seconds: float) -> void:
 	var sheet: SpriteSheet = SpriteSheet.find("effects/valhalla_beam")
 	if sheet != null:

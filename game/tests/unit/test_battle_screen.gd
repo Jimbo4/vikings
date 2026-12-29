@@ -135,13 +135,12 @@ func test_tower_limit_is_shown_and_explained() -> void:
 	_open()
 	_battle.simulation.state.gold = 1000
 	_battle.advance(0.0)
-	check(not _player.has_text("0/4"), "no count before the first")
 	var rocks: Array[Vector2i] = Placement.for_tower(_battle.simulation, "lookout").free_cells()
-	for i: int in 4:
+	for i: int in 3:
 		_player.drag_card("towers/lookout", rocks[i])
-	check(_player.has_text("4/4"), "count")
-	_player.drag_card("towers/lookout", rocks[4])
-	equal(_battle.simulation.state.towers.size(), 4, "the fifth cannot be picked up")
+	check(_player.has_text("3/3"), "count")
+	_player.drag_card("towers/lookout", rocks[3])
+	equal(_battle.simulation.state.towers.size(), 3, "the fourth cannot be picked up")
 	_battle.cancel()
 	_tap_button("towers/lookout")
 	equal(_battle._notice.text, tr("error.tower_limit"), "reason")
@@ -371,7 +370,7 @@ func test_touched_viking_answers() -> void:
 	check(not _battle.is_stopped(), "the game goes on")
 	_player.tap(shore.place_of("viking_05") - Vector2(0, 8))
 	equal(shore.talking, "viking_05", "the next one replaces him")
-	_battle.voices.jump({"vikings": ["viking_01"], "pos": Vector2(4, 11), "left": 9})
+	_battle.voices.jump({"enemy": 0, "enemy_type": "skiff", "vikings": ["viking_01"], "pos": Vector2(4, 11), "left": 9})
 	_battle.advance(0.0)
 	equal(shore.talking, "", "who jumps goes first")
 	_player.tap(place)

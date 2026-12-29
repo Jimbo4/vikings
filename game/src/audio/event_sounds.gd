@@ -4,6 +4,15 @@ extends RefCounted
 ## of the event, so new towers, enemies and zones need no code.
 
 
+## Metal ring of a hit that the armour stops: a tick of hail, much lower.
+const STOPPED := "hit_shard"
+const STOPPED_PITCH := 0.65
+
+
+static func pitch_for(event: Dictionary) -> float:
+	return STOPPED_PITCH if event["type"] == "impact" and event["stopped"] else 1.0
+
+
 static func id_for(event: Dictionary, simulation: Simulation) -> String:
 	match event["type"]:
 		"shot_fired":
@@ -12,6 +21,8 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 					return "fire_" + tower.type
 			return ""
 		"impact":
+			if event["stopped"]:
+				return STOPPED
 			return "hit_" + event["kind"] if event["hits"] > 0 or _lands_loudly(event["kind"], simulation) else ""
 		"enemy_killed":
 			var is_piece: bool = event["part"] in [Serpent.BODY, Serpent.TAIL]

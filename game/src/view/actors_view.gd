@@ -25,6 +25,8 @@ const TOWER_DROP := Vector2(0.0, 5.0)
 
 ## The tower of this cell is still in the air: see DraggedPiece.
 var falling_cell := SimGrid.NO_CELL
+## Enemies on the shore, waiting for the vikings to land on them.
+var arrivals := Arrivals.new()
 var layout: BattleLayout
 var simulation: Simulation
 var effects := EffectQueue.new()
@@ -35,6 +37,8 @@ var clock: float = 0.0
 ## Progress between the last two simulation steps.
 var _blend: float = 1.0
 var _previous: Dictionary[int, Vector2] = {}
+## Enemies before the last step: the simulation forgets at once who arrives.
+var _seen: Array[Enemy] = []
 var _attack_times: Dictionary[int, float] = {}
 var _facing_left: Dictionary[int, bool] = {}
 
@@ -44,6 +48,7 @@ func show_match(new_simulation: Simulation) -> void:
 	effects.clear()
 	numbers.clear()
 	_previous.clear()
+	_seen.clear()
 	_attack_times.clear()
 	_facing_left.clear()
 
@@ -51,6 +56,7 @@ func show_match(new_simulation: Simulation) -> void:
 ## To call right before each simulation step.
 func remember_positions() -> void:
 	_previous.clear()
+	_seen.assign(simulation.state.enemies)
 	for enemy: Enemy in simulation.state.enemies:
 		_previous[enemy.id] = enemy.pos
 	for shot: Projectile in simulation.state.projectiles:
@@ -58,6 +64,14 @@ func remember_positions() -> void:
 	for tower: Tower in simulation.state.towers:
 		for eagle: Eagle in tower.eagles:
 			_previous[eagle.id] = eagle.pos
+
+
+## An enemy that has just arrived, or what is left of a serpent.
+func pieces_of(id: int) -> Array[Enemy]:
+	var found: Array[Enemy] = _seen.filter(func(enemy: Enemy) -> bool: return enemy.id == id)
+	if found.is_empty() or found[0].serpent == null:
+		return found
+	return _seen.filter(func(enemy: Enemy) -> bool: return enemy.serpent == found[0].serpent and enemy.hp > 0.0)
 
 
 func advance(seconds: float, blend: float) -> void:
@@ -97,9 +111,10 @@ func _draw() -> void:
 	for zone: Zone in s.zones:
 		if not zone.kind.ends_with("steam"):
 			_draw_zone(zone)
+	var enemies: Array[Enemy] = s.enemies + arrivals.enemies(clock)
 	var standing: Array = []
 	standing.append_array(s.towers)
-	standing.append_array(s.enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING))
+	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING))
 	standing.sort_custom(func(a: RefCounted, b: RefCounted) -> bool: return a.pos.y < b.pos.y if a.pos.y != b.pos.y else a.id < b.id)
 	_draw_links()
 	for actor: RefCounted in standing:
@@ -110,7 +125,7 @@ func _draw() -> void:
 	for zone: Zone in s.zones:
 		if zone.kind.ends_with("steam"):
 			_draw_zone(zone)
-	for enemy: Enemy in s.enemies:
+	for enemy: Enemy in enemies:
 		if enemy.layer == Enemy.LAYER_FLYING:
 			_draw_enemy(enemy)
 	for tower: Tower in s.towers:

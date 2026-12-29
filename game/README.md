@@ -24,7 +24,7 @@ game/tools/web.sh --help                  # versione web, servita solo sulla ret
 | `locale/` | Testi in inglese e italiano. `strings.csv`: `tower.<id>.name`, `rune.<id>.desc`, `error.<codice>`... `vikings.csv`: battute, `viking.<id>.tap.NN` e `viking.<id>.farewell.NN`, quante se ne vogliono |
 | `src/content/` | Lettura e controllo dei dati. Errori del tipo `towers.lookout.cost: expected a value from 1 to 1000000, got -5` |
 | `src/sim/` | Simulazione, senza nodi né grafica |
-| `src/view/` | Disegno del campo, letto dallo stato della simulazione. Dimensioni e pivot degli sprite vengono dai loro JSON |
+| `src/view/` | Disegno del campo, letto dallo stato della simulazione. `arrivals.gd` mostra il nemico a riva fino all'impatto, anche se la simulazione l'ha già tolto (D-034). Dimensioni e pivot degli sprite vengono dai loro JSON |
 | `src/ui/` | Barra in alto, pannelli in basso, fogli che salgono dal basso (`modal.gd`), secondo `art/STYLE.md`. `ui_kit.gd` ha tema, caratteri e piani |
 | `src/audio/` | Suoni. `event_sounds.gd` ricava il nome dai campi dell'evento, `sound_player.gd` rispetta i limiti di `assets/audio/sounds.json`. Un nome assente è silenzio voluto |
 | `src/app/` | `battle.gd` fa scorrere il tempo e esegue le mosse; `field_touches.gd` segue tocchi e trascinamenti; `placement.gd` è ciò che si sta trascinando e `dragged_piece.gd` come si vede; `main.gd` passa da titolo (`title_screen.gd`) a mappa (`map_screen.gd`) e partita, che aspetta dietro (`Battle.cover`); `save_game.gd` è l'unico file del giocatore (sotto) |
@@ -116,7 +116,7 @@ Ogni evento ha `type` e `tick`.
 | `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; la morte aggiunge `part`, `gold`, `source`, `tower_type` |
 | `enemy_leaked` | `enemy`, `enemy_type`, `pos`, `vikings` (id partiti), `left` |
 | `shot_fired` | `tower`, `projectiles` (più di uno con Berkano), `target` |
-| `impact` | `projectile`, `kind`, `generation`, `pos`, `hits` |
+| `impact` | `projectile`, `kind`, `generation`, `pos`, `hits`, `stopped` (l'armatura di tutti i colpiti toglie almeno metà del danno) |
 | `damage` | `enemy`, `amount`, `source`, `tower_type`, `runes`, `generation`, `pos` |
 | `lightning` | `from`, `to`, `enemy`, `generation` |
 | `status_applied` | `enemy`, `status` |

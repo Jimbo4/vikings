@@ -1,45 +1,79 @@
 class_name VikingVoices
 extends RefCounted
-## What is seen and heard when a viking jumps for Valhalla or answers a touch.
+## The vikings that jump for Valhalla or answer a touch: what they say, and the
+## sounds and the blow of each jump. News that would spoil a jump wait for its end.
 
-## Vikings that jump together do not shout together.
-const LEAP_GAP := 0.15
+## Events that wait for the explosion, and those that wait for the beam too: a window
+## would stop it halfway.
+const AFTER_IMPACT: Array[String] = ["tower_unlocked", "match_ended"]
+const AFTER_BEAM: Array[String] = ["rune_offered"]
 
+var arrivals := Arrivals.new()
 var lines := VikingLines.new()
 
 var _battle: Battle
-var _shore: ShoreView
-var _feel: ImpactFeel
+var _field: FieldView
 var _shouts: Shouts
+var _waiting: Array[Dictionary] = []
 
 
 func _init(battle: Battle, field: FieldView, shouts: Shouts) -> void:
 	_battle = battle
-	_shore = field.shore
-	_feel = field.actors.feel
+	_field = field
 	_shouts = shouts
+	_field.actors.arrivals = arrivals
+	_field.shore.arrivals = arrivals
 
 
 ## `event` is "enemy_leaked".
 func jump(event: Dictionary) -> void:
 	var leaving: Array = event["vikings"]
-	var landing: float = ShoreView.JUMP_SECONDS / _battle.speed
-	for i: int in leaving.size():
-		var viking: String = leaving[i]
-		_shore.jump(viking, event["pos"])
-		_battle.sounds.play_later("viking_leap", i * LEAP_GAP)
-		_battle.sounds.play_later("valhalla", landing)
-		_feel.shake_later(ImpactFeel.SHAKE_MAX, landing)
-		var is_last: bool = event["left"] == 0 and i == leaving.size() - 1
+	arrivals.add(event, _field.actors.pieces_of(event["enemy"]), _field.actors.clock)
+	for viking: String in leaving:
+		var is_last: bool = event["left"] == 0 and viking == leaving[-1]
 		var key: String = VikingLines.LAST_FAREWELL if is_last else lines.next(viking, VikingLines.FAREWELL)
-		_shouts.say_farewell(_battle.tr(key), _shore.above_jump(viking, event["pos"]), _bounds())
+		_shouts.say_farewell(_battle.tr(key), _field.shore.above_jump(viking, event["pos"]), _bounds())
+
+
+## True when the battle has to show the event later: `advance` will hand it back.
+func holds_back(event: Dictionary) -> bool:
+	if not (event["type"] in AFTER_IMPACT and arrivals.is_before_impact() or event["type"] in AFTER_BEAM and arrivals.is_going_on()):
+		return false
+	_waiting.append(event)
+	return true
+
+
+## `clock` is the one of the battle. Returns the events that can be shown now.
+func advance(clock: float) -> Array[Dictionary]:
+	for reached: Dictionary in arrivals.advance(clock):
+		match reached["moment"]:
+			Arrivals.LEAP:
+				_battle.sounds.play("viking_leap")
+			Arrivals.IMPACT:
+				_blow_up(reached["event"], reached["enemies"], clock)
+			Arrivals.BEAM:
+				_battle.sounds.play("valhalla")
+	var ready: Array[Dictionary] = _waiting.filter(func(event: Dictionary) -> bool:
+		return not (arrivals.is_before_impact() if event["type"] in AFTER_IMPACT else arrivals.is_going_on()))
+	_waiting = _waiting.filter(func(event: Dictionary) -> bool: return not ready.has(event))
+	return ready
+
+
+## Explosion, shake and sound together, while the enemy disappears.
+func _blow_up(event: Dictionary, enemies: Array[Enemy], clock: float) -> void:
+	for piece: Enemy in enemies:
+		_field.actors.effects.add("fire_burst", piece.pos, clock)
+	_field.actors.feel.shake(ImpactFeel.SHAKE_MAX)
+	_field.actors.feel.flash()
+	_battle.sounds.play(EventSounds.id_for(event.merged({"type": "enemy_killed", "part": ""}, true), _battle.simulation))
+	_battle.sounds.play("hit_brazier")
 
 
 ## A viking on the shore answers. False when there is nobody there.
 func touch(pos: Vector2) -> bool:
-	var viking: String = _shore.viking_at(pos)
+	var viking: String = _field.shore.viking_at(pos)
 	if viking != "" and _shouts.can_answer():
-		_shouts.answer(viking, _battle.tr(lines.next(viking, VikingLines.TAP)), _shore.head_of(viking), _bounds(), _battle.real_clock)
+		_shouts.answer(viking, _battle.tr(lines.next(viking, VikingLines.TAP)), _field.shore.head_of(viking), _bounds(), _battle.real_clock)
 		_battle.sounds.play("ui_tap")
 	return viking != ""
 

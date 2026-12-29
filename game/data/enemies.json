@@ -1,6 +1,6 @@
 {
   "skiff": { "layer": "floating", "size": 1, "hp": 50, "armor": 0, "speed": 1.0, "gold": 1, "vikings": 1, "freeze_threshold": 3 },
-  "shield_ship": { "layer": "floating", "size": 1, "hp": 230, "armor": 3, "speed": 0.62, "gold": 2, "vikings": 2, "freeze_threshold": 6 },
+  "shield_ship": { "layer": "floating", "size": 1, "hp": 230, "armor": 12, "speed": 0.62, "gold": 2, "vikings": 2, "freeze_threshold": 6 },
   "sea_serpent": {
     "layer": "floating",
     "size": 1,
@@ -8,7 +8,7 @@
     "armor": 0,
     "speed": 0.75,
     "gold": 4,
-    "vikings": 3,
+    "vikings": 2,
     "freeze_threshold": 4,
     "segments": { "body_count": 3, "body_hp": 100, "tail_hp": 80, "spacing": 0.8, "haste": 0.15, "head_guard": 0.5 }
   },
@@ -20,24 +20,24 @@
     "armor": 1,
     "speed": 0.6,
     "gold": 3,
-    "vikings": 3,
+    "vikings": 2,
     "freeze_threshold": 6
   },
   "hel_raven": { "layer": "flying", "size": 1, "hp": 45, "armor": 0, "speed": 1.2, "gold": 1, "vikings": 1, "freeze_threshold": 3 },
   "smuggler": {
     "layer": "floating", "size": 1, "radius": 0.6, "hp": 150, "armor": 0, "speed": 0.6,
-    "gold": 5, "vikings": 3, "freeze_threshold": 6, "kin": "skiff"
+    "gold": 5, "vikings": 2, "freeze_threshold": 6, "kin": "skiff"
   },
   "flagship": {
     "layer": "floating", "size": 1, "radius": 0.7, "hp": 200, "armor": 1, "speed": 0.5,
-    "gold": 5, "vikings": 3, "freeze_threshold": 8, "kin": "shield_ship"
+    "gold": 5, "vikings": 2, "freeze_threshold": 8, "kin": "shield_ship"
   },
   "raven_chief": {
     "layer": "flying", "size": 1, "radius": 0.7, "hp": 360, "armor": 0, "speed": 0.65,
-    "gold": 5, "vikings": 3, "freeze_threshold": 8, "kin": "hel_raven"
+    "gold": 5, "vikings": 2, "freeze_threshold": 8, "kin": "hel_raven"
   },
   "elder_drake": {
     "layer": "flying", "size": 1, "radius": 0.8, "hp": 520, "armor": 2, "speed": 0.55,
-    "gold": 5, "vikings": 3, "freeze_threshold": 8, "kin": "hel_drake"
+    "gold": 5, "vikings": 2, "freeze_threshold": 8, "kin": "hel_drake"
   }
 }

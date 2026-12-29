@@ -57,12 +57,12 @@ func test_guardian_comes_last_and_alone_and_unlocks_when_beaten() -> void:
 	equal(s.phase, SimState.PHASE_INTERMISSION, "then the wave is over")
 
 
-func test_guardian_on_the_shore_costs_three_vikings_and_unlocks() -> void:
+func test_guardian_on_the_shore_costs_two_vikings_and_unlocks() -> void:
 	var simulation: Simulation = _simulation()
 	var s: SimState = simulation.state
 	simulation.apply({"type": "start_wave"})
 	_step_until(simulation, func() -> bool: return s.unlocked.has("catapult"))
-	equal(s.vikings.size(), 10 - 2 - 3, "vikings left")
+	equal(s.vikings.size(), 10 - 2 - 2, "vikings left")
 	equal(simulation.apply(BUILD), "", "build")
 
 

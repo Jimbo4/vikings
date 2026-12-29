@@ -154,6 +154,7 @@ static func _land(s: SimState, shot: Projectile) -> void:
 	var struck: Array[Enemy] = _struck_by(s, shot)
 	s.emit("impact", {
 		"projectile": shot.id, "kind": shot.kind, "generation": shot.generation, "pos": shot.pos, "hits": struck.size(),
+		"stopped": SimEffects.is_stopped(s, struck, shot.damage, shot.chain),
 	})
 	# Lightning goes first, so it can still use the statuses that the hit consumes.
 	if profile.chain_jumps > 0 and not struck.is_empty():

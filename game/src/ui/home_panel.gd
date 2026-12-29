@@ -103,7 +103,11 @@ func place_of(piece: Placement) -> Vector2:
 	return position
 
 
-## Called when a guardian leaves its tower.
+## A guardian has left its tower: it stays locked until `celebrate`.
+func await_party(type: String) -> void:
+	_parties[type] = INF
+
+
 func celebrate(type: String) -> void:
 	_parties[type] = _battle.real_clock
 
@@ -111,6 +115,8 @@ func celebrate(type: String) -> void:
 ## Also true while the lock is opening.
 func _is_locked(index: int) -> bool:
 	var type: String = _towers[index].type
+	if _parties.get(type, 0.0) == INF:
+		return true
 	if _parties.has(type):
 		if _towers[index].celebrate(_battle.real_clock - _parties[type]):
 			return true
