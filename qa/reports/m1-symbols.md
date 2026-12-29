@@ -1,8 +1,22 @@
 # M1: controllo dei simboli e della leggibilità
 
-**Esito finale: 10 simboli su 10 approvati, nessun blocco. Rune, bindrune e colpi possono entrare in `game/assets/`.** Ricontrollo del 29/12/2026 sul commit 91a8e20.
+**Esito attuale: tutto approvato, anche nello stile semplificato (commit 0188598). ART può togliere `bindrunes` e `layer_thurisaz` da `hold` in `art/export.toml`.** Un difetto da correggere che non riguarda D-006: Kenaz + Isa.
 
-## Ricontrollo
+## Stile semplificato (D-016), 29/12/2026
+
+| Disegno | Esito | Cosa ho visto |
+|---|---|---|
+| `aurora`, `loyly`, `muspell_fan`, `skadi_hail`, `surtr_rain` | **Approvati** | Dritti, specchiati, ruotati, a 2x e in grigio: nessuna forma esclusa. `loyly` è un tetto di vapore con fiamma e ghiaccio sotto |
+| `layer_thurisaz` | **Approvato** | Provato anche senza il corpo del colpo, in 4 direzioni, e affiancato con lo stesso fotogramma: sembra un rametto. I due rami opposti non ricordano il Wolfsangel perché non stanno alle estremità e non fanno gancio. Se si ridisegna, mantenere questa irregolarità |
+| Thurisaz + Berkano, due torri vicine | **Approvato** | Nessuna saetta doppia |
+| `effects/discharge` | **Approvato** | Sette bracci di lunghezza diversa, senza cerchio intorno e piegati in versi diversi. Regola per il futuro: mai 4, 6 o 12 bracci, mai un anello, mai pieghe tutte nello stesso verso, che ricorderebbero una ruota solare |
+| Segni delle rune singole | **Confermati** | Invariati; Hagalaz resta sempre dritta |
+
+**Da correggere, gravità alta (ART): Kenaz + Isa.** `layer_isa` sta sopra `layer_kenaz` nello stesso punto e lo copre: del fuoco resta solo un bordo rosso, su tutti e tre i colpi. La regola della somma chiede che entrambi gli effetti siano visibili. Proposta: ghiaccio più corto o ai lati, fuoco al centro. Si vede in `uv run pix scene shots`.
+
+**Chiusi nella schermata finta:** la carta scelta ora si distingue bene in grigio, il masso ha l'ombra staccata. Da rivedere nel gioco vero in Q3.
+
+## Primo ricontrollo (stile precedente, commit 91a8e20)
 
 | Punto | Esito | Cosa ho visto |
 |---|---|---|
