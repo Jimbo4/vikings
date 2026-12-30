@@ -39,7 +39,7 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	_open()
 	check(_battle._cover is TitleScreen, "the title comes first")
 	check(not _player.tap_button(tr("ui.continue")), "nothing to continue")
-	_tap(tr("ui.play"))
+	_tap(tr("ui.levels"))
 	_tap("level_medium")
 	check(_battle._cover is MapScreen, "medium is closed")
 	check(_player.has_text(tr("ui.win_first").format({"difficulty": tr("difficulty.easy")})), "and says why")
@@ -70,7 +70,7 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 
 func test_defeat_offers_another_try() -> void:
 	_open()
-	_tap(tr("ui.play"))
+	_tap(tr("ui.levels"))
 	_tap("level_easy")
 	var first: Simulation = _battle.simulation
 	_finish(0)
@@ -86,7 +86,7 @@ func test_defeat_offers_another_try() -> void:
 func test_match_left_in_pause_and_continued() -> void:
 	DirAccess.remove_absolute(FILE)
 	_open(SIZES[1], FILE)
-	_tap(tr("ui.play"))
+	_tap(tr("ui.levels"))
 	_tap("level_easy")
 	_battle.call_wave()
 	_player.play(5.0)
@@ -108,7 +108,7 @@ func test_buttons_are_large_and_inside() -> void:
 	for size: Vector2i in SIZES:
 		_open(size)
 		_check_buttons("title")
-		_tap(tr("ui.play"))
+		_tap(tr("ui.levels"))
 		_check_buttons("map")
 		_tap("level_easy")
 		_check_buttons("match")
@@ -143,7 +143,7 @@ func test_yggdrasil_is_bought_and_given_back() -> void:
 	for size: Vector2i in SIZES:
 		_open(size)
 		var tree: WorldTree = _grow(5, [])
-		_tap(tr("ui.play"))
+		_tap(tr("ui.levels"))
 		_tap(tr("ui.yggdrasil"))
 		check(_battle._cover is TreeScreen, "the tree")
 		_tap("tree/node_harpoon")
@@ -169,7 +169,7 @@ func test_hand_is_chosen_by_dragging_or_with_two_touches() -> void:
 	for size: Vector2i in SIZES:
 		_open(size)
 		var tree: WorldTree = _grow(8, ["sacred_oak", "war_horn"])
-		_tap(tr("ui.play"))
+		_tap(tr("ui.levels"))
 		_tap("level_easy")
 		var hand: HandScreen = _battle._cover as HandScreen
 		if hand == null:
@@ -205,7 +205,7 @@ func test_texts_of_the_tree_and_of_the_hand_fit() -> void:
 
 func test_next_difficulty_starts_right_after_a_victory() -> void:
 	_open()
-	_tap(tr("ui.play"))
+	_tap(tr("ui.levels"))
 	_tap("level_easy")
 	_battle.play({"type": "start_wave"})
 	_finish(10)

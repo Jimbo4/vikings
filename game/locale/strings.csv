@@ -156,7 +156,10 @@ ui.sell,Sell,Vendi
 ui.choose_rune,Choose a rune,Scegli una runa
 ui.new_bindrune,New bindrune!,Nuova bindrune!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
-ui.play,Play,Gioca
+ui.levels,Levels,Livelli
+layer.floating,Floating,Galleggianti
+layer.submerged,Underwater,Sommersi
+layer.flying,Flying,Volanti
 ui.replace,Which one goes?,Quale togli?
 ui.replace_note,The rune you replace is lost.,La runa sostituita va persa.
 ui.take_rune,Back into the bag,Torna nella sacca

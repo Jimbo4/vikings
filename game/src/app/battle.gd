@@ -77,6 +77,11 @@ func start(content: Content, level_id: String, match_seed: int, difficulty: Stri
 ## Shows a match, new or already begun.
 func open_match(new_simulation: Simulation) -> void:
 	simulation = new_simulation
+	save.seen.start(simulation)
+	# A fusion is a surprise only once.
+	for id: String in save.seen.ids("bindrune"):
+		if not simulation.state.known_bindrunes.has(id):
+			simulation.state.known_bindrunes.append(id)
 	placement = null
 	dragged.stop()
 	selected = null
@@ -233,6 +238,7 @@ func _handle_events() -> void:
 		selected_raft = SimGrid.NO_CELL
 	var must_keep := false
 	for event: Dictionary in simulation.take_events():
+		save.seen.learn(event)
 		must_keep = must_keep or event["type"] in KEPT_AFTER
 		if event["type"] == "match_ended":
 			cancel()

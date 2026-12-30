@@ -30,9 +30,16 @@ func _ready() -> void:
 
 
 func _open_title(note: String = "") -> void:
-	var title := TitleScreen.new(not _save.match_data.is_empty(), note)
-	title.play_pressed.connect(_open_map)
+	var title := TitleScreen.new(not _save.match_data.is_empty(), _save.tree.available(_content), _save.settings.is_on("sound"), note)
+	title.levels_pressed.connect(_open_map)
 	title.continue_pressed.connect(_continue_match)
+	title.tree_pressed.connect(_open_tree.bind(_go_to_title))
+	title.encyclopedia_pressed.connect(func() -> void:
+		battle.sounds.play("ui_open")
+		_open_encyclopedia("towers"))
+	title.sound_pressed.connect(func() -> void:
+		battle.toggle_setting("sound")
+		title.show_sound(_save.settings.is_on("sound")))
 	battle.cover(title)
 
 
@@ -44,14 +51,15 @@ func _open_map() -> void:
 func _show_map(level: String) -> void:
 	var map := MapScreen.new(_content, _save.progress, _save.tree, battle.sounds, level)
 	map.chosen.connect(_play)
-	map.closed.connect(_close_map)
-	map.tree_pressed.connect(func() -> void: _open_tree(map.level))
+	map.closed.connect(_go_to_title)
+	map.tree_pressed.connect(func() -> void: _open_tree(_go_back.bind(map.level)))
 	battle.cover(map)
 
 
-func _open_tree(level: String) -> void:
+## `back` is where the player comes from.
+func _open_tree(back: Callable) -> void:
 	var tree := TreeScreen.new(_content, _save.tree, battle.sounds, _save.write)
-	tree.closed.connect(_go_back.bind(level))
+	tree.closed.connect(back)
 	battle.cover(tree)
 	battle.sounds.play("ui_open")
 
@@ -61,9 +69,25 @@ func _go_back(level: String) -> void:
 	_show_map(level)
 
 
-func _close_map() -> void:
+func _go_to_title() -> void:
 	battle.sounds.play("ui_close")
 	_open_title()
+
+
+func _open_encyclopedia(tab: String) -> void:
+	var pages := EncyclopediaScreen.new(_content, _save.seen, battle.sounds, tab)
+	pages.closed.connect(_go_to_title)
+	pages.chosen.connect(_open_entry)
+	battle.cover(pages)
+
+
+func _open_entry(kind: String, id: String) -> void:
+	var entry := EntryScreen.new(_content, _save.seen, battle.sounds, kind, id)
+	entry.closed.connect(func() -> void:
+		battle.sounds.play("ui_close")
+		_open_encyclopedia(EncyclopediaScreen.tab_of(entry.kind)))
+	battle.cover(entry)
+	battle.sounds.play("ui_open")
 
 
 ## Who owns more towers than the guardians bring chooses them first.

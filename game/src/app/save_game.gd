@@ -15,6 +15,7 @@ static var file := "user://save.json"
 var progress := Progress.new()
 var settings := Settings.new()
 var tree := WorldTree.new(progress)
+var seen := Seen.new()
 ## See SavedMatch. Empty when there is none.
 var match_data: Dictionary = {}
 ## The last file could not be read: a copy is next to it.
@@ -36,6 +37,7 @@ static func open(path: String = file) -> SaveGame:
 	save.progress = Progress.from_data(data.get("progress"))
 	save.settings = Settings.from_data(data.get("settings"))
 	save.tree = WorldTree.new(save.progress, Loadout.from_data(data.get("tree")))
+	save.seen = Seen.from_data(data.get("seen"))
 	# The value can be of any type: the file is not trusted.
 	if not is_same(data.get("tree_season"), float(TREE_SEASON)):
 		save.tree.reset()
@@ -77,7 +79,7 @@ func open_match(content: Content) -> Simulation:
 func write() -> void:
 	if _path == "":
 		return
-	var text: String = JSON.stringify({"progress": progress.to_data(), "settings": settings.values, "tree": tree.loadout.to_data(), "tree_season": TREE_SEASON, "match": match_data})
+	var text: String = JSON.stringify({"progress": progress.to_data(), "settings": settings.values, "tree": tree.loadout.to_data(), "tree_season": TREE_SEASON, "seen": seen.to_data(), "match": match_data})
 	var draft: String = _path + ".tmp"
 	var output := FileAccess.open(draft, FileAccess.WRITE)
 	if output == null:

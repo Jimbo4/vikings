@@ -190,7 +190,7 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `A` e `B` lastre di ghiaccio.
 
-**Schermate prima della partita:** `Main` passa da titolo a carta (`MapScreen`), Yggdrasil (`TreeScreen`) e mano (`HandScreen`, solo per chi possiede più torri di quante la partita ne contenga). Pannelli e finestre della battaglia stanno in `BattlePanels`. Con `shoot.gd --title=1` i passi `marks:`, `nodes:` e `unlock:` portano in fretta alle schermate.
+**Schermate prima della partita:** `Main` passa dal menù (`TitleScreen`) a carta (`MapScreen`), Yggdrasil (`TreeScreen`), Enciclopedia (`EncyclopediaScreen` e `EntryScreen`; `Seen` ricorda le voci viste) e mano (`HandScreen`, solo per chi possiede più torri di quante la partita ne contenga). Pannelli e finestre della battaglia stanno in `BattlePanels`. Con `shoot.gd --title=1` i passi `marks:`, `seen:`, `nodes:` e `unlock:` portano in fretta alle schermate.
 
 **Spinte:** Laguz e il Corno di guerra rimandano i nemici indietro lungo la loro rotta (`SimMovement.push`, valori in `rules.json`, `push`). Come per il gelo, ogni spinta sullo stesso nemico è più corta e tra due spinte c'è una pausa, quindi nessuno resta bloccato per sempre. Le barche grandi si spostano di meno, i serpenti non si spostano. Il Corno (`delivery: wave`) colpisce tutti nel raggio con un anello.
 

@@ -439,7 +439,7 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	var rock: Vector2i = Placement.for_tower(battle.simulation, "spearman").free_cells()[0]
 	_touch(field, field)
 	check(battle.selected == null, "the field cannot be used yet")
-	var start: Vector2 = battle.layout.panel.position + Vector2(BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT) / 2.0
+	var start: Vector2 = battle.layout.panel.position + TitleScreen.MAIN.get_center()
 	_touch(start, start)
 	battle.advance(0.0)
 	check(battle._cover is MapScreen, "the map")

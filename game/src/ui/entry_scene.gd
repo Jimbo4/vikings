@@ -1,0 +1,120 @@
+class_name EntryScene
+extends Node2D
+## A small piece of fjord where an entry of the Encyclopedia shows what it does: a real
+## match in miniature, with nobody to lose.
+
+const COLUMNS := 11
+## Cells of the towers: one alone in the middle, or two side by side.
+const MIDDLE := Vector2i(5, 7)
+const PAIR: Array[Vector2i] = [Vector2i(4, 7), Vector2i(6, 7)]
+## Seconds between two guests, and those already gone when the entry opens.
+const EVERY := 2.4
+const HEAD_START := 9.0
+const RINGS := 60
+const ISLAND: Dictionary = {6: "....RRR....", 7: "....RRR....", 8: ".....RR...."}
+## A monster swims around two tongues of land.
+const BENDS: Dictionary = {4: "RRRRRRR....", 5: "RRRRRR.....", 9: "....RRRRRRR", 10: ".....RRRRRR"}
+const GUESTS: Dictionary = {"floating": ["skiff", "shield_ship"], "submerged": ["draugr"], "flying": ["hel_raven"]}
+## Guests last longer than in a match.
+const GUEST_HP := 3.0
+
+var _simulation: Simulation
+var _terrain := TerrainView.new()
+var _actors := ActorsView.new()
+var _layout: BattleLayout
+var _cast: Array[String] = []
+var _entries: Array[Vector2i] = []
+var _sent: int = 0
+var _wait: float = 0.0
+var _pending: float = 0.0
+var _clock: float = 0.0
+var _last: float = -1.0
+## Radius of the dotted ring, in cells, 0 for none.
+var _reach: float = 0.0
+## Enemies below this line go away.
+var _end: float
+
+
+## `middle` is where the tower stands on the canvas, `bottom` where the panel begins.
+func _init(content: Content, kind: String, id: String, layout: BattleLayout, middle: float, bottom: float) -> void:
+	_layout = BattleLayout.new(layout.size, Vector2i(COLUMNS, 15))
+	_layout.field = Vector2(layout.left + 3.0, middle - (MIDDLE.y + 0.5) * BattleLayout.CELL)
+	_end = (bottom - _layout.field.y) / BattleLayout.CELL + 1.5
+	var pieces: Dictionary = BENDS if kind == "enemy" else ISLAND
+	var map: Array[String] = []
+	for y: int in SimGrid.MAX_HEIGHT:
+		var last: bool = y == SimGrid.MAX_HEIGHT - 1
+		map.append("...E.E.E..." if y == 0 else ("SSSSSSSSSSS" if last else pieces.get(y, ".".repeat(COLUMNS))))
+	_simulation = Laboratory.create(content, 1, map)
+	_terrain.layout = _layout
+	_terrain.show_level(_simulation.state.grid, map)
+	_actors.layout = _layout
+	_actors.show_match(_simulation)
+	add_child(_terrain)
+	add_child(_actors)
+	match kind:
+		"enemy":
+			_cast = [id]
+			_entries = [Vector2i(5, 0)]
+		"tower":
+			var tower: Tower = Laboratory.add_tower(_simulation, id, MIDDLE)
+			_reach = tower.profile.attack_range
+			for target: String in content.towers[id]["attack"]["targets"]:
+				_cast.append_array(GUESTS[target])
+			_entries = [Vector2i(3, 0), Vector2i(7, 0)]
+		_:
+			var runes: Array = [id] if kind == "rune" else content.bindrunes[id]["runes"]
+			Laboratory.add_tower(_simulation, "spearman", PAIR[0], runes)
+			Laboratory.add_tower(_simulation, "archer", PAIR[1], runes)
+			_cast = ["skiff", "hel_raven"]
+			_entries = [Vector2i(3, 0), Vector2i(7, 0)]
+	for i: int in int(HEAD_START * SimState.TICK_RATE):
+		_step()
+	_simulation.take_events()
+
+
+func advance(now: float) -> void:
+	var delta: float = clampf(now - _last, 0.0, 0.1) if _last >= 0.0 else 0.0
+	_last = now
+	_clock += delta
+	_pending += delta * SimState.TICK_RATE
+	while _pending >= 1.0:
+		_pending -= 1.0
+		_actors.remember_positions()
+		_step()
+		for event: Dictionary in _simulation.take_events():
+			_actors.show_event(event)
+	_terrain.advance(now)
+	_actors.advance(_clock, _pending)
+
+
+
+func _step() -> void:
+	var s: SimState = _simulation.state
+	_wait -= 1.0 / SimState.TICK_RATE
+	# A monster comes back when it has left, guests come one after the other.
+	if _wait <= 0.0 and (_entries.size() > 1 or s.enemies.is_empty()):
+		_wait = EVERY
+		_send(s)
+	_simulation.step()
+	s.vikings.assign(s.content.vikings)
+	s.enemies = s.enemies.filter(func(enemy: Enemy) -> bool: return enemy.pos.y < _end or enemy.part not in ["", Serpent.HEAD])
+	if s.enemies.all(func(enemy: Enemy) -> bool: return enemy.part in [Serpent.BODY, Serpent.TAIL]):
+		s.enemies.clear()
+
+
+func _send(s: SimState) -> void:
+	var type: String = _cast[_sent % _cast.size()]
+	var entry: Vector2i = _entries[_sent % _entries.size()]
+	_sent += 1
+	var hp: float = s.content.enemies[type]["hp"] * GUEST_HP
+	var enemy: Enemy = Laboratory.add_enemy(_simulation, type, SimGrid.center(entry), {"hp": hp} if _entries.size() > 1 else {})
+	enemy.unlocks = Figure.tower_of(type, s.content)
+
+
+## Dots of the range, for the control that draws over the scene.
+func ring() -> PackedVector2Array:
+	var dots: PackedVector2Array = []
+	for i: int in RINGS if _reach > 0.0 else 0:
+		dots.append((_layout.to_canvas(SimGrid.center(MIDDLE)) + Vector2.from_angle(TAU * i / RINGS) * _reach * BattleLayout.CELL).round())
+	return dots

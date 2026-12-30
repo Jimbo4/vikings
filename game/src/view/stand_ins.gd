@@ -47,15 +47,35 @@ const COLOURS: Dictionary = {"raidho": Palette.SNOW, "uruz": Palette.GOLD}
 const FUSIONS: Dictionary = {"wild_hunt": ["raidho", "uruz"], "flock": ["raidho"], "long_wave": ["uruz"]}
 
 
+## The book of the Encyclopedia, closed.
+const BOOK: Array[String] = [
+	"##################",
+	"#ddrrrrrrrrrrrrrr#",
+	"#ddrrrrrrrrrrrrrr#",
+	"#ddrrrrrrrrrrrrrr#",
+	"#ddrrrrrjjjrrrrrr#",
+	"#ddrrrrrjjjrrrrrr#",
+	"#ddrrrrrjjjrrrrrr#",
+	"#ddrrrrrrrrrrrrrr#",
+	"#ddrrrrrrrrrrrrrr#",
+	"#ddrrrrrrrrrrrrrr#",
+	"#dd###############",
+	"#deeeeeeeeeeeeeee#",
+	"#deeeeeeeeeeeeeee#",
+	"##################",
+]
+
+
 ## A plain picture of a missing drawing, null when there is none.
 static func picture(path: String) -> Image:
-	if path != "enemies/draugr":
+	var rows: Array[String] = DRAUGR if path == "enemies/draugr" else BOOK
+	if not path in ["enemies/draugr", "ui/book"]:
 		return _glyph(path)
-	var colours: Dictionary = {"#": Palette.INK, "o": Palette.TIDE, "e": Palette.SNOW, "~": Palette.FOAM, ".": Color.TRANSPARENT}
-	var image := Image.create_empty(DRAUGR[0].length(), DRAUGR.size(), false, Image.FORMAT_RGBA8)
-	for y: int in DRAUGR.size():
-		for x: int in DRAUGR[y].length():
-			image.set_pixel(x, y, colours[DRAUGR[y][x]])
+	var colours: Dictionary = {"r": Palette.RED, "d": Palette.WOOD_DARK, "j": Palette.GOLD, "#": Palette.INK, "o": Palette.TIDE, "e": Palette.SNOW, "~": Palette.FOAM, ".": Color.TRANSPARENT}
+	var image := Image.create_empty(rows[0].length(), rows.size(), false, Image.FORMAT_RGBA8)
+	for y: int in rows.size():
+		for x: int in rows[y].length():
+			image.set_pixel(x, y, colours[rows[y][x]])
 	return image
 
 

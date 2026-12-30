@@ -26,6 +26,8 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
   press:MARK     Touch the button with that icon or text.
   marks:JSON     Set the progress (with --title), for example
                  {"rubies":4,"levels":{"fjord_01":{"easy":["won","feat"]}}}.
+  seen:JSON      Fill the Encyclopedia, for example {"tower":["catapult"],"rune":[]},
+                 or "all".
   nodes:JSON     Light nodes of Yggdrasil without paying, for
                  example {"aim":2}. With --title, before starting the match.
   end:N          Win with N vikings left; 0 is a defeat.
@@ -109,6 +111,8 @@ func _do(action: String, value: String) -> void:
 			_battle.save.progress._marks = progress._marks
 			if _battle._cover is MapScreen:
 				_battle._cover._build()
+		"seen":
+			_see(value)
 		"nodes":
 			_battle.save.tree.loadout.nodes = Loadout.from_data({"nodes": JSON.parse_string(value)}).nodes
 		"unlock":
@@ -133,3 +137,12 @@ func _do(action: String, value: String) -> void:
 func _frames(count: int) -> void:
 	for i: int in count:
 		await process_frame
+
+
+func _see(value: String) -> void:
+	var content: Content = Content.load_default()
+	var tables: Dictionary = {"tower": content.towers, "enemy": content.enemies, "rune": content.runes, "bindrune": content.bindrunes, "elite": content.runes}
+	var wanted: Dictionary = JSON.parse_string(value) if value != "all" else {}
+	for kind: String in tables:
+		for id: String in tables[kind].keys() if value == "all" else wanted.get(kind, []):
+			_battle.save.seen.add(kind, id)
