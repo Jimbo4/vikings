@@ -61,7 +61,7 @@ Albero vuoto, inesperto: livello 1 42% a medio e 0% a difficile; livello 2 100% 
    Allungare la sola portata non basta (-23 su 80 partite per livello). Il Corno di guerra è già equo (-3). Resta debole una coppia, Picco con Catapulta: -23 su 38 partite, con un errore di ±16.
 2. **Con la proposta l'albero pieno porta l'esperto al 100% a difficile.** Era già così per chi non pescava la Quercia: la sua debolezza lo nascondeva. Consiglio di accettarlo: servono 60 dei 66 rubini del gioco, quindi arriva chi ha già vinto quasi tutto, e una persona vince meno del bot.
 3. **La soglia "senza rune sotto il 50% a medio" non è raggiungibile:** l'esperto vince a medio anche senza albero. A difficile le rune sono decisive: 0% senza, circa metà con. Propongo di spostare lì la soglia: `no_runes` con l'albero pieno sotto il 50% a difficile.
-4. **Livello 2 a medio troppo facile per l'inesperto:** 57-65% in tre misure, traguardo 25-50%. Con 0,82 vince il 40% (80 partite).
+4. **Livello 2 a medio troppo facile per l'inesperto:** 57% e 65% in due misure da 40 partite, traguardo 25-50%. Con 0,82 vince il 40% (80 partite).
 
 ## Una ondata alla volta (D-045)
 
