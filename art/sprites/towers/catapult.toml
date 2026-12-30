@@ -1,68 +1,198 @@
-# Grades: 1 wood, 2 stone wheels, 3 also a gold frame. The attack starts with the stone already gone.
-size = [36, 38]
-pivot = [17, 32]
+# The catapult from above. Grades: 1 wood, 2 stone wheels and a flag, 3 gold frame. The attack starts with the stone already gone.
+size = [34, 46]
+pivot = [17, 39]
 size_class = "small"
-body = ["beam", "beam_3", "strut", "strut_3", "wheel", "wheel_2", "arm", "stone"]
-
+body = ["base_front", "base_top", "base_3_front", "base_3_top", "wheel", "wheel_2", "arm", "spoon"]
 [parts.shadow]
 outline = ""
 grid = """
-.~~~~~~~~~~~~~~~~~~~~~~~~.
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-.~~~~~~~~~~~~~~~~~~~~~~~~.
+........~~~~~~~~~~~~........
+....~~~~~~~~~~~~~~~~~~~~....
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+....~~~~~~~~~~~~~~~~~~~~....
+........~~~~~~~~~~~~........
 """
-[parts.beam]
+[parts.flag]
 grid = """
-pppppppppppppppppppp
-pppppppppppppppppppp
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+"""
+[parts.flag_3]
+like = "flag"
+swap = { M = "j" }
+[parts.base_front]
+grid = """
+.oooooooooooooooooo.
 oooooooooooooooooooo
 oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+oooooooooooooooooooo
+.oooooooooooooooooo.
 """
-[parts.strut]
+[parts.base_top]
 grid = """
-.....pp.....
-....ppoo....
-....ppoo....
-...ppppoo...
-...ppppoo...
-..pppppooo..
-..pppppooo..
-.ppppppoooo.
-pppppppooooo
+.pppppppppppppppppp.
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+pppppppppppppppppppp
+.pppppppppppppppppp.
+....................
+....................
+....................
+....................
+....................
+....................
+"""
+[parts.base_3_front]
+grid = """
+.iiiiiiiiiiiiiiiiii.
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiii
+.iiiiiiiiiiiiiiiiii.
+"""
+[parts.base_3_top]
+grid = """
+.jjjjjjjjjjjjjjjjjj.
+jjjjjjjjjjjjjjjjjjjj
+jjjppppppppppppppjjj
+jjppppppppppppppppjj
+jjppppppppppppppppjj
+jjppppppppppppppppjj
+jjppppppppppppppppjj
+jjppppppppppppppppjj
+jjppppppppppppppppjj
+jjppppppppppppppppjj
+jjppppppppppppppppjj
+jjjppppppppppppppjjj
+jjjjjjjjjjjjjjjjjjjj
+.jjjjjjjjjjjjjjjjjj.
+....................
+....................
+....................
+....................
+....................
+....................
 """
 [parts.wheel]
 grid = """
-..nnnn..
-.nnnnnn.
-nnnnnnnn
-nnnppnnn
-nnnppnnn
-nnnnnnnn
-.nnnnnn.
-..nnnn..
+nnnn
+nnnn
+nnnn
+nnnn
+nnnn
+nnnn
+nnnn
+nnnn
 """
+[parts.wheel_2]
+like = "wheel"
+swap = { n = "2" }
 [parts.arm]
 grid = """
-ooo............
-.ooo...........
-..ooo..........
-...ooo.........
-....ooo........
-.....ooo.......
-......ooo......
-.......ooo.....
-........ooo....
-.........ooo...
-..........ooo..
-...........ooo.
-............ooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
 """
-[parts.cup]
+[parts.arm_up]
 grid = """
-rr......rr
-rrr....rrr
-rrrrrrrrrr
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+oooo
+"""
+[parts.axle]
+grid = """
+nnnnnnnnnnnn
+nnnnnnnnnnnn
+nnnnnnnnnnnn
+"""
+[parts.axle_2]
+like = "axle"
+swap = { n = "2" }
+[parts.spoon]
+grid = """
 .rrrrrrrr.
+rrrrrrrrrr
+rrrrrrrrrr
+rrrrrrrrrr
+xxxxxxxxxx
+.xxxxxxxx.
 """
 [parts.stone]
 grid = """
@@ -70,85 +200,53 @@ grid = """
 .333333.
 33333322
 33333322
-33333222
+33333322
 33332222
-.332222.
+.322222.
 ..2222..
 """
-
-[parts.arm_up]
-grid = """
-ooo
-ooo
-ooo
-ooo
-ooo
-ooo
-ooo
-ooo
-ooo
-ooo
-ooo
-ooo
-ooo
-"""
-[parts.wheel_2]
-like = "wheel"
-swap = { n = "2", p = "3" }
-[parts.beam_3]
-like = "beam"
-swap = { p = "j", o = "i" }
-[parts.strut_3]
-like = "strut"
-swap = { p = "3", o = "2" }
 [animations.idle_1]
 fps = 2
-base = [["shadow", 4, 31]]
-over = [["strut", 11, 16], ["beam", 7, 24], ["wheel", 5, 25], ["wheel", 21, 25]]
+base = [["shadow", 3, 35], ["wheel", 4, 20], ["wheel", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel", 4, 31], ["wheel", 26, 31]]
 frames = [
-  [["arm", 7, 10], ["stone", 5, 3], ["cup", 4, 8]],
+  [["arm", 15, 13], ["axle", 11, 28], ["spoon", 12, 9], ["stone", 13, 4]],
 ]
 [animations.attack_1]
 fps = 12
 loop = false
-base = [["shadow", 4, 31]]
-over = [["strut", 11, 16], ["beam", 7, 24], ["wheel", 5, 25], ["wheel", 21, 25]]
+base = [["shadow", 3, 35], ["wheel", 4, 20], ["wheel", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel", 4, 31], ["wheel", 26, 31]]
 frames = [
-  [["arm", 14, 10, "flip"], ["cup", 22, 8]],
-  [["arm_up", 15, 6], ["cup", 12, 4]],
-  [["arm", 7, 10], ["cup", 4, 8]],
+  [["arm_up", 15, 27], ["axle", 11, 27], ["spoon", 12, 35]],
+  [["arm_up", 15, 20], ["axle", 11, 28], ["spoon", 12, 17]],
+  [["arm", 15, 13], ["axle", 11, 28], ["spoon", 12, 9]],
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 4, 31]]
-over = [["strut", 11, 16], ["beam", 7, 24], ["wheel_2", 5, 25], ["wheel_2", 21, 25]]
+base = [["shadow", 3, 35], ["flag", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
-  [["arm", 7, 10], ["stone", 5, 3], ["cup", 4, 8]],
+  [["arm", 15, 13], ["axle_2", 11, 28], ["spoon", 12, 9], ["stone", 13, 4]],
 ]
 [animations.attack_2]
 fps = 12
 loop = false
-base = [["shadow", 4, 31]]
-over = [["strut", 11, 16], ["beam", 7, 24], ["wheel_2", 5, 25], ["wheel_2", 21, 25]]
+base = [["shadow", 3, 35], ["flag", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
-  [["arm", 14, 10, "flip"], ["cup", 22, 8]],
-  [["arm_up", 15, 6], ["cup", 12, 4]],
-  [["arm", 7, 10], ["cup", 4, 8]],
+  [["arm_up", 15, 27], ["axle_2", 11, 27], ["spoon", 12, 35]],
+  [["arm_up", 15, 20], ["axle_2", 11, 28], ["spoon", 12, 17]],
+  [["arm", 15, 13], ["axle_2", 11, 28], ["spoon", 12, 9]],
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 4, 31]]
-over = [["strut_3", 11, 16], ["beam_3", 7, 24], ["wheel_2", 5, 25], ["wheel_2", 21, 25]]
+base = [["shadow", 3, 35], ["flag_3", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_3_front", 7, 20], ["base_3_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
-  [["arm", 7, 10], ["stone", 5, 3], ["cup", 4, 8]],
+  [["arm", 15, 13], ["axle_2", 11, 28], ["spoon", 12, 9], ["stone", 13, 4]],
 ]
 [animations.attack_3]
 fps = 12
 loop = false
-base = [["shadow", 4, 31]]
-over = [["strut_3", 11, 16], ["beam_3", 7, 24], ["wheel_2", 5, 25], ["wheel_2", 21, 25]]
+base = [["shadow", 3, 35], ["flag_3", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_3_front", 7, 20], ["base_3_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
-  [["arm", 14, 10, "flip"], ["cup", 22, 8]],
-  [["arm_up", 15, 6], ["cup", 12, 4]],
-  [["arm", 7, 10], ["cup", 4, 8]],
+  [["arm_up", 15, 27], ["axle_2", 11, 27], ["spoon", 12, 35]],
+  [["arm_up", 15, 20], ["axle_2", 11, 28], ["spoon", 12, 17]],
+  [["arm", 15, 13], ["axle_2", 11, 28], ["spoon", 12, 9]],
 ]

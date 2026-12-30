@@ -28,7 +28,6 @@ fjord = [
 ]
 size = [270, 585]
 origin = [3, 12]
-joined = true
 [[object]]
 sprite = "shield_ship"
 cell = [5, 11.2]

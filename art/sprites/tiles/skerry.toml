@@ -1,7 +1,7 @@
-# Buildable rock: green top means "build here".
+# Buildable ground: the green top, then the front.
 generator = "terrain.land"
 pivot = [12, 12]
 [params]
 top = "C"
 face = "2"
-height = 6
+height = 9

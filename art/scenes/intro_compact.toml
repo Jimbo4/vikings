@@ -20,7 +20,6 @@ fjord = [
 ]
 size = [270, 480]
 origin = [3, -48]
-joined = true
 rafts = []
 [anchors]
 panel = [0, 386]
@@ -179,7 +178,7 @@ at = [239, 36]
 tint = "K"
 [[ui]]
 anchor = "panel"
-sprite = "lookout"
+sprite = "spearman"
 animation = "idle_1"
 at = [17, 87]
 [[ui]]

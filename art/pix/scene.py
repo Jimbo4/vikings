@@ -16,7 +16,7 @@ from .canvas import Canvas
 CELL = 24
 LISTS = {"object", "ground", "effect", "ui", "rafts"}
 # Shot layers from back to front; Berkano fans out three complete shots instead of adding a layer.
-SHOT_ORDER = ["laguz", "kenaz", "isa", "thurisaz", "body", "hagalaz"]
+SHOT_ORDER = ["laguz", "raidho", "kenaz", "isa", "thurisaz", "body", "hagalaz", "uruz"]
 FAN = 22  # degrees
 DIM = .35  # opacity of a tower that costs too much
 # Sizes in cells of the mountains, largest first.
@@ -128,7 +128,7 @@ class Scene:
         solid = lambda c, r: self.cell(c, r) not in ".AB" or (c, r) in self.rafts
         self.dual("coast", f"step_{self.step % 4}", rows, solid)
         for key, name in LAND.items():
-            keys = "CR" if key == "C" and self.spec.get("joined") else key  # no water between rock and grass
+            keys = "CR" if key == "C" else key  # no water between rock and grass
             self.dual(name, "mask", rows, lambda c, r: self.cell(c, r) in keys)
         for (c, r), piece in self.rafts.items():
             around = ((c, r - 1), (c + 1, r), (c, r + 1), (c - 1, r))
@@ -144,7 +144,7 @@ class Scene:
                 r = i + self.first
                 if key in FLOES:
                     self.put({"sprite": "floe", "animation": f"{FLOES[key]}_{1 + (c + 2 * r) % 3}", "cell": [c, r]})
-                elif key == "R" and self.spec.get("next") and (n := (37 * c + 71 * r + 13 * c * r) % 19) < 4:
+                elif key == "R" and (n := (37 * c + 71 * r + 13 * c * r) % 19) < 4:
                     self.put({"sprite": "meadow", "frame": n - self.step, "cell": [c, r]})
 
     def dual(self, name: str, animation: str, rows: range, belongs) -> None:

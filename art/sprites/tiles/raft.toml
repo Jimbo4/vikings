@@ -1,2 +1,5 @@
+# Raft with a thicker front.
 generator = "terrain.raft"
 pivot = [12, 12]
+[params]
+front = 6

@@ -20,12 +20,11 @@ fjord = [
 ]
 size = [270, 585]
 origin = [3, -18]
-joined = true
 rafts = [[[5, 10], [6, 10]]]
 [anchors]
 panel = [0, 454]
 [[object]]
-sprite = "lookout"
+sprite = "spearman"
 cell = [7, 7]
 animation = "idle_2"
 offset = [0, 5]
@@ -40,12 +39,12 @@ cell = [3, 10]
 animation = "idle_1"
 offset = [0, 5]
 [[object]]
-sprite = "lookout"
+sprite = "spearman"
 cell = [5, 14]
 animation = "idle_1"
 offset = [0, 5]
 [[object]]
-sprite = "lookout"
+sprite = "spearman"
 cell = [5, 10]
 animation = "idle_1"
 offset = [0, 5]

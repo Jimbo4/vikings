@@ -10,11 +10,9 @@ boat = [20, 38, 28, 40]       # skiff in three quarters: narrow towards the view
 swimmer = [16, 32, 13, 22]    # who swims: head and arms out of the foam
 ship = [26, 60, 28, 56]       # larger boats in three quarters
 flyer = [18, 46, 12, 34]      # raven: as wide as a skiff, wings open
-large = [32, 40, 32, 40]      # shield ship
 large_flyer = [26, 64, 16, 48] # drake: twice a raven
 segment = [16, 32, 13, 34]     # one piece of the serpent, about a cell
 guardian = [44, 94, 36, 84]    # large golden enemy with a tower on board
-boss = [56, 96, 56, 96]
 
 [parts]
 # Shared people: whoever they are and wherever they stand, these never change size.

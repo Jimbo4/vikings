@@ -1,4 +1,4 @@
 # Ids or categories kept out of game/assets, each with the reason as a comment.
 # New symbols go here until QA has checked them (D-006).
-# next: every asset in three quarters (D-043), until GM approves the whole series.
+# next: new versions of sprites, until GM approves them.
 hold = ["next"]

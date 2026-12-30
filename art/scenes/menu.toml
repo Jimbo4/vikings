@@ -20,8 +20,6 @@ fjord = [
 ]
 size = [270, 585]
 origin = [3, -6]
-joined = true
-next = true
 [anchors]
 hud = [0, 30]
 panel = [0, 456]

@@ -1,7 +1,4 @@
-# Beach where the vikings wait. Not buildable.
-generator = "terrain.land"
+# Beach where the vikings wait: it slopes into the sea, so there is no front, only wet sand.
+generator = "terrain.beach"
 pivot = [12, 12]
 [params]
-top = "q"
-face = "p"
-height = 3

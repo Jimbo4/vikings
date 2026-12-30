@@ -1,0 +1,48 @@
+{
+  "frame": [
+    34,
+    46
+  ],
+  "pivot": [
+    17,
+    39
+  ],
+  "animations": {
+    "idle_1": {
+      "from": 0,
+      "count": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "attack_1": {
+      "from": 2,
+      "count": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "idle_2": {
+      "from": 5,
+      "count": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "attack_2": {
+      "from": 7,
+      "count": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "idle_3": {
+      "from": 10,
+      "count": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "attack_3": {
+      "from": 12,
+      "count": 3,
+      "fps": 10,
+      "loop": false
+    }
+  }
+}

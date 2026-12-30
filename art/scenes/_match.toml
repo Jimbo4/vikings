@@ -18,7 +18,7 @@ fjord = [
 ]
 rafts = [[[4, 6], [5, 6], [5, 7]], [[3, 10]]]
 [[object]]
-sprite = "lookout"
+sprite = "spearman"
 animation = "idle_2"
 cell = [3, 3]
 offset = [0, 5]
@@ -28,7 +28,7 @@ animation = "idle_1"
 cell = [8, 5]
 offset = [0, 5]
 [[object]]
-sprite = "lookout"
+sprite = "spearman"
 animation = "idle_1"
 cell = [5, 7]
 offset = [0, 5]

@@ -28,9 +28,8 @@ fjord = [
 ]
 size = [270, 480]
 origin = [-7, -18]
-joined = true
 [[object]]
-sprite = "lookout"
+sprite = "spearman"
 cell = [7, 7]
 animation = "idle_1"
 offset = [0, 5]

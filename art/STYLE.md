@@ -1,12 +1,12 @@
 # Stile grafico
 
-Schermata di riferimento: `uv run pix scene battle` (sorgente `scenes/battle.toml`). È composta solo con gli sprite veri, disegnati come dovrà fare il gioco. `uv run pix compare battle` la affianca alla prima versione.
+Schermate di riferimento: `uv run pix scene field_1`, `field_2` (i due livelli) e `field_3` (élite, runa che cade, colpi). Sono composte solo con gli sprite veri, disegnati come deve fare il gioco.
 
 **In una frase:** forme grandi e piatte, pochi colori, contorno netto, umorismo nelle facce.
 
 ## Prospettiva (D-043)
 
-**Una sola camera: alta, frontale, a 45 gradi.** Esempi: `uv run pix scene field_1` e `field_2`. I disegni nuovi stanno in `sprites/next/<categoria>` con il nome definitivo e non si esportano finché GM non approva tutta la serie; le scene li mostrano con `next = true`.
+**Una sola camera: alta, frontale, a 45 gradi.** Esempi: `uv run pix scene field_1` e `field_2`.
 
 - **Ogni cosa è un solido con due facce.** Prima si disegna la faccia superiore vista dall'alto, poi la stessa sagoma scesa di N px: la parte che spunta sotto è il davanti. Mai un profilo, mai una punta: anche la roccia più alta ha una cima piana.
 - **Chiaro sopra, scuro davanti.** Sopra il tono chiaro del materiale, davanti quello scuro. Le sfaccettature rivolte a destra sono ancora più scure.
@@ -92,18 +92,22 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 - `skerry`, `shore`, `scree` e `coast` usano una **griglia doppia**: caselle sfalsate di 12 px in entrambe le direzioni, scelte guardando le quattro celle intorno. Indice: 1 alto a sinistra, 2 alto a destra, 4 basso a sinistra, 8 basso a destra.
 - `raft` sta sulla griglia normale. Indice: 1 su, 2 destra, 4 giù, 8 sinistra, se il pezzo continua da quella parte.
 - **Montagne:** poche e grandi, ognuna con una sola macchia di neve. `mountain_3x2`, `mountain_2x2` e `mountain_2x1` coprono un blocco di celle, `cliff` una sola; il pivot è il centro del blocco. `Scene.mountains` in `pix/scene.py` è il riferimento per scegliere i blocchi. Si disegnano dall'alto in basso sopra `scree`.
-- **Lastre di ghiaccio** (`tiles/floe`, scena `ice`): una per casella sulla griglia normale, contorno `ink` perché sono solide; il ghiaccio passeggero (`zone_frozen`) non ce l'ha. Tre forme, `<stato>_1..3`, scelte da riga e colonna e poi sempre la stessa: `whole`, `crack` (due avvisi), `melt`, `trace` (dove tornerà), `form`. Niente `coast` intorno.
+- **Lastre di ghiaccio** (`tiles/floe`, scena `field_1`): una per casella sulla griglia normale, contorno `ink` perché sono solide; il ghiaccio passeggero (`zone_frozen`) non ce l'ha. Tre forme, `<stato>_1..3`, scelte da riga e colonna e poi sempre la stessa: `whole`, `crack` (due avvisi), `melt`, `trace` (dove tornerà), `form`. Niente `coast` intorno.
 - Ordine: `water`, `coast` intorno a tutto ciò che non è acqua, terreni, zattere, segni a terra, oggetti ordinati per y, effetti, interfaccia.
 
 ## Colpi a strati
 
 `uv run pix scene shots` mostra le combinazioni. Tutti gli sprite in `projectiles` hanno stesso formato e stesso pivot, puntano a destra e si ruotano sulla griglia a bassa risoluzione.
 
-Ordine dal fondo: `layer_laguz` (l'onda spinta davanti al colpo), `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`arrow`, `boulder`, `ember`), `layer_hagalaz`. Berkano non è uno strato: sono tre colpi completi, aperti di 22 gradi. Kenaz + Berkano mostra quindi tre colpi infuocati senza disegni nuovi. La funzione `Scene.shot` in `pix/scene.py` è il riferimento.
+Ordine dal fondo: `layer_laguz` (l'onda spinta davanti al colpo), `layer_raidho` (due ali corte), `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`spear` del Lanciere, `arrow`, `boulder`, `ember`), `layer_hagalaz`, `layer_uruz` (corna attorno alla punta). Berkano non è uno strato: sono tre colpi completi, aperti di 22 gradi. Kenaz + Berkano mostra quindi tre colpi infuocati senza disegni nuovi. La funzione `Scene.shot` in `pix/scene.py` è il riferimento.
 
 **Fotogramma iniziale:** ogni colpo parte da un fotogramma scelto dal proprio identificativo, non dal tempo. Così due colpi vicini non mostrano mai scariche parallele uguali (D-006).
 
-**Corno di guerra:** non lancia colpi. `effects/horn_wave` (160x160, scena `new_towers`) è bianca e si apre di 9 px a fotogramma, da 16 a 70 px di raggio: il gioco si ferma al fotogramma della portata e la tinge con la prima runa (Kenaz `i`, Isa `e`, Thurisaz `y`, Hagalaz `3`, Laguz `M`). Mai ingrandirla.
+**Corno di guerra:** non lancia colpi. `effects/horn_wave` (160x160) è bianca e si apre di 9 px a fotogramma, da 16 a 70 px di raggio: il gioco si ferma al fotogramma della portata e la tinge con la prima runa (Kenaz `i`, Isa `e`, Thurisaz `y`, Hagalaz `3`, Laguz `M`). Mai ingrandirla.
+
+## Élite
+
+`effects/elite_<runa>` si disegna **sopra** il nemico, sul suo pivot: mezzo anello aperto dietro, con due oggetti della runa sulle punte. Mai un anello chiuso, mai raggi (D-006). `small` per barche piccole, nuotatori e volanti, `large` da `shield_ship` in su. La runa resta sopra la testa. Alla morte `effects/rune_drop` una volta sotto la runa, poi `effects/rune_trail` lungo il volo verso la sacca.
 
 ## Rune e bindrune (D-006)
 
@@ -116,7 +120,7 @@ Ordine dal fondo: `layer_laguz` (l'onda spinta davanti al colpo), `layer_kenaz`,
 
 ## Interfaccia
 
-Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune`, `battle_rune_odin` e `battle_tower`.
+Minimale (D-021). Riferimento: le scene `panel`, `panel_tower` e `panel_pause`, con le `_compact`.
 
 - **Piani:** uno solo, scuro (`k`), sopra e sotto il campo. `ui/plane` è bianco e si tinge: `k` fondo, `1` scelta corrente e azioni secondarie, `j` azione principale. Mai bordi, mai un riquadro dentro un altro.
 - **Sull'oro** testo e simboli sono piatti e scuri (`K`), senza contorno.

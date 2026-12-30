@@ -1,78 +1,88 @@
-# One hump of the fjord serpent. Round, so that pieces 19 px apart join at any angle: curves need no drawing of their own.
-size = [30, 28]
-pivot = [15, 16]
+# A coil of the serpent: back above, flank in front, foam where it enters the water.
+size = [34, 30]
+pivot = [17, 17]
 size_class = "segment"
 body = ["hump"]
-
 [parts.foam]
 outline = ""
 grid = """
-..ffffffffffffffffffff..
-ffffffffffffffffffffffff
-.ffffffffffffffffffffff.
+..........ffffffffffff..........
+......ffffffffffffffffffff......
+....ffffffffffffffffffffffff....
+..ffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffff..
+....ffffffffffffffffffffffff....
+......ffffffffffffffffffff......
+..........ffffffffffff..........
 """
-[parts.foam_low]
+[parts.foam_2]
 outline = ""
 grid = """
-...ffffffffffffffffff...
-.ffffffffffffffffffffff.
-...ffffffffffffffffff...
+........ffffffffffff........
+.....ffffffffffffffffff.....
+...ffffffffffffffffffffff...
+.ffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffff.
+...ffffffffffffffffffffff...
+.....ffffffffffffffffff.....
+........ffffffffffff........
 """
 [parts.hump]
 grid = """
-........CCCCCC........
-.....CCCCCCCCCCCC.....
-....CCCCCCCCCCCCCC....
-...CCCCCCCCCCCCCCCC...
-..CCCCCCCCCCCCCCCCCC..
-.CCCCCCCCCCCCCCCCCCCC.
-.CCCCCCCCCCCCCCCCCCCC.
-.CCCCCCCCCCCCCCCCCCCC.
-CCCCCCCCCCCCCCCCCCCCCC
-BBBBBBBBBBBBBBBBBBBBBB
-BBBBBBBBBBBBBBBBBBBBBB
-BBBBBBBBBBBBBBBBBBBBBB
-BBBBBBBBBBBBBBBBBBBBBB
-BBBBBBBBBBBBBBBBBBBBBB
-.BBBBBBBBBBBBBBBBBBBB.
+.......CCCCCCCCCC.......
+.....CCCCCCCCCCCCCC.....
+...CCCCCCCCCCCCCCCCCC...
+..CCCCCCCCCCCCCCCCCCCC..
+.CCCCCCCCCCCCCCCCCCCCCC.
+.CCCCCCCCCCCCCCCCCCCCCC.
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+BBCCCCCCCCCCCCCCCCCCCCBB
+BBBCCCCCCCCCCCCCCCCCCBBB
+BBBBBCCCCCCCCCCCCCCBBBBB
+BBBBBBBCCCCCCCCCCBBBBBBB
+.BBBBBBBBBBBBBBBBBBBBBB.
+.BBBBBBBBBBBBBBBBBBBBBB.
+..BBBBBBBBBBBBBBBBBBBB..
+...BBBBBBBBBBBBBBBBBB...
+.....BBBBBBBBBBBBBB.....
+.......BBBBBBBBBB.......
 """
-[parts.crest]
+[parts.fin]
 grid = """
-...j........
-..jjj.......
-..jjjj......
-.jjjjjj.....
-.jjjjjjjj...
-.jjjjjjjjj..
-jjjjjjjjjjj.
-"""
-[parts.crest_front]
-grid = """
-jj
-jj
-jj
-jj
-jj
-jj
+.jj.
+jjjj
+jjjj
+jjjj
+.jj.
 """
 [animations.side]
 fps = 3
 frames = [
-  [["foam", 3, 22], ["crest", 9, 3], ["hump", 4, 8]],
-  [["foam_low", 3, 22], ["crest", 9, 4], ["hump", 4, 9]],
+  [["foam", 1, 13], ["hump", 5, 3], ["fin", 10, 6], ["fin", 19, 6]],
+  [["foam_2", 3, 14], ["hump", 5, 4], ["fin", 10, 7], ["fin", 19, 7]],
 ]
 [animations.down]
 fps = 3
 frames = [
-  [["foam", 3, 22], ["crest_front", 14, 4], ["hump", 4, 8]],
-  [["foam_low", 3, 22], ["crest_front", 14, 5], ["hump", 4, 9]],
+  [["foam", 1, 13], ["hump", 5, 3], ["fin", 15, 4], ["fin", 15, 10]],
+  [["foam_2", 3, 14], ["hump", 5, 4], ["fin", 15, 5], ["fin", 15, 11]],
 ]
 [animations.up]
 fps = 3
 frames = [
-  [["foam", 3, 22], ["hump", 4, 8], ["crest_front", 14, 5]],
-  [["foam_low", 3, 22], ["hump", 4, 9], ["crest_front", 14, 6]],
+  [["foam", 1, 13], ["hump", 5, 3], ["fin", 15, 4], ["fin", 15, 10]],
+  [["foam_2", 3, 14], ["hump", 5, 4], ["fin", 15, 5], ["fin", 15, 11]],
 ]
-
-[lint]
-outline = "the wake has no ink edge"

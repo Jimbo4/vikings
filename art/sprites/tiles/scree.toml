@@ -1,7 +1,7 @@
-# Dark ground under the mountains. Not buildable.
+# Ground under the massifs.
 generator = "terrain.land"
 pivot = [12, 12]
 [params]
 top = "1"
-face = "k"
-height = 5
+face = "1"
+height = 9

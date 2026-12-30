@@ -1,136 +1,216 @@
-# A pointed, snowy mountain. High on its shoulder, a large nest and a branch to perch on.
-# Pale stone and wood tell it from the mountains of the landscape.
-# The eagle is a separate sprite (projectiles/eagle), always in flight.
-# Grades: 1 nest and perch, 2 red pennant, 3 gold nest.
-size = [32, 40]
-pivot = [16, 34]
+# A cliff with a nest on top; the eagle is a sprite of its own. Grades: 1 plain, 2 one more egg and a flag, 3 gold nest.
+size = [34, 46]
+pivot = [17, 39]
 size_class = "small"
-
+body = ["rock", "nest_front", "nest_top", "nest_3_front", "nest_3_top"]
 [parts.shadow]
 outline = ""
 grid = """
-.~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+........~~~~~~~~~~~~........
+....~~~~~~~~~~~~~~~~~~~~....
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+....~~~~~~~~~~~~~~~~~~~~....
+........~~~~~~~~~~~~........
 """
 [parts.rock]
 grid = """
-........66................
-........66................
-.......6666...............
-.......6666...............
-.......6666...............
-.......66666..............
-......666666..............
-......666666..............
-......6666663.............
-.....66666663.............
-.....66663333.............
-.....666633333............
-.....333333333............
-....3333333333............
-....33333333332...........
-....33333333332...........
-....33333333332222222222..
-...333333333333222222222..
-...333333333333222222222..
-...333333333333222222222..
-...3333333333332222222222.
-..33333333333332222222222.
-..33333333333333222222222.
-..33333333333333222222222.
-.333333333333333222222222.
-.333333333333333222222222.
-.333333333333333222222222.
-.333333333333333322222222.
-33333333333333333222222222
-33333333333333333222222222
-33333333333333333222222222
-33333333333333333222222222
+.....2222222221111111.....
+.....2222222221111111.....
+.....2222222221111111.....
+.....2222222221111111.....
+.....2222222221111111.....
+.....2222222221111111.....
+.....2222222221111111.....
+.....2222222221111111.....
+.....2222222221111111.....
+...22222222211111111111...
+...22222222211111111111...
+...22222222211111111111...
+...22222222211111111111...
+...22222222211111111111...
+...22222222211111111111...
+...22222222211111111111...
+...22222222211111111111...
+22222222222222222111111111
+22222222222222222111111111
+22222222222222222111111111
+22222222222222222111111111
+22222222222222222111111111
+22222222222222222111111111
+22222222222222222111111111
+22222222222222222111111111
+22222222222222222111111111
+.222222222222222211111111.
 """
-[parts.nest]
+[parts.nest_front]
 grid = """
-oo............oo
-ooo..........ooo
-.ooo.oo..oo.ooo.
-oooooooooooooooo
-oooooooooooooooo
-oooooooooooooooo
-.nnnnnnnnnnnnnn.
-.nnnnnnnnnnnnnn.
-...nnnnnnnnnn...
+.......nnnnnnnnnn.......
+....nnnnnnnnnnnnnnnn....
+...nnnnnnnnnnnnnnnnnn...
+.nnnnnnnnnnnnnnnnnnnnnn.
+.nnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnnnn.
+.nnnnnnnnnnnnnnnnnnnnnn.
+...nnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnn....
+.......nnnnnnnnnn.......
 """
-[parts.perch]
+[parts.nest_top]
 grid = """
-pppppppppppppp
-pppppppppppppp
-oooooooooooooo
-oooooooooooooo
+.......oooooooooo.......
+....oooooooooooooooo....
+...oooooooooooooooooo...
+.ooooooooonnnnooooooooo.
+.oooooonnnnnnnnnnoooooo.
+oooooonnnnnnnnnnnnoooooo
+oooonnnnnnnnnnnnnnnnoooo
+oooooonnnnnnnnnnnnoooooo
+.oooooonnnnnnnnnnoooooo.
+.ooooooooonnnnooooooooo.
+...oooooooooooooooooo...
+....oooooooooooooooo....
+.......oooooooooo.......
+........................
+........................
+........................
+........................
+........................
 """
-[parts.post]
+[parts.nest_3_front]
 grid = """
-oo
-oo
-oo
-oo
-oo
-oo
-oo
-oo
-oo
-oo
+.......iiiiiiiiii.......
+....iiiiiiiiiiiiiiii....
+...iiiiiiiiiiiiiiiiii...
+.iiiiiiiiiiiiiiiiiiiiii.
+.iiiiiiiiiiiiiiiiiiiiii.
+iiiiiiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiiiiiii
+iiiiiiiiiiiiiiiiiiiiiiii
+.iiiiiiiiiiiiiiiiiiiiii.
+.iiiiiiiiiiiiiiiiiiiiii.
+...iiiiiiiiiiiiiiiiii...
+....iiiiiiiiiiiiiiii....
+.......iiiiiiiiii.......
 """
-[parts.nest_3]
-like = "nest"
-swap = { o = "j", n = "i" }
-[parts.pennant]
+[parts.nest_3_top]
 grid = """
-rrrr
-rrrr
-rrrr
-rrrr
-.rr.
-.rr.
+.......jjjjjjjjjj.......
+....jjjjjjjjjjjjjjjj....
+...jjjjjjjjjjjjjjjjjj...
+.jjjjjjjjjnnnnjjjjjjjjj.
+.jjjjjjnnnnnnnnnnjjjjjj.
+jjjjjjnnnnnnnnnnnnjjjjjj
+jjjjnnnnnnnnnnnnnnnnjjjj
+jjjjjjnnnnnnnnnnnnjjjjjj
+.jjjjjjnnnnnnnnnnjjjjjj.
+.jjjjjjjjjnnnnjjjjjjjjj.
+...jjjjjjjjjjjjjjjjjj...
+....jjjjjjjjjjjjjjjj....
+.......jjjjjjjjjj.......
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.egg]
+grid = """
+.66.
+6666
+6666
+6666
+"""
+[parts.flag]
+grid = """
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+"""
+[parts.flag_3]
+like = "flag"
+swap = { M = "j" }
+[parts.twig]
+grid = """
+oo..
+ooo.
+.ooo
+..oo
+"""
+[parts.snow]
+outline = ""
+grid = """
+666666.
+6666666
+.66666.
+..66...
 """
 [animations.idle_1]
-fps = 2
-base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["rock", 3, 2]]
+fps = 0
+base = [["shadow", 3, 35], ["rock", 4, 13]]
 frames = [
-  [["nest", 13, 12]],
-]
-[animations.idle_2]
-fps = 2
-base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["pennant", 23, 8], ["rock", 3, 2]]
-frames = [
-  [["nest", 13, 12]],
-]
-[animations.idle_3]
-fps = 2
-base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["pennant", 23, 8], ["rock", 3, 2]]
-frames = [
-  [["nest_3", 13, 12]],
+  [["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_front", 5, 7], ["nest_top", 5, 7], ["egg", 11, 11], ["egg", 17, 12]],
 ]
 [animations.attack_1]
-fps = 10
+fps = 8
 loop = false
-base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["rock", 3, 2]]
+base = [["shadow", 3, 35], ["rock", 4, 13]]
 frames = [
-  [["nest", 13, 13]],
-  [["nest", 13, 12]],
+  [["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_front", 5, 8], ["nest_top", 5, 8], ["egg", 11, 12], ["egg", 17, 13]],
+  [["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_front", 5, 7], ["nest_top", 5, 7], ["egg", 11, 11], ["egg", 17, 12]],
+]
+[animations.idle_2]
+fps = 0
+base = [["shadow", 3, 35], ["rock", 4, 13]]
+frames = [
+  [["flag", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_front", 5, 7], ["nest_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
 ]
 [animations.attack_2]
-fps = 10
+fps = 8
 loop = false
-base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["pennant", 23, 8], ["rock", 3, 2]]
+base = [["shadow", 3, 35], ["rock", 4, 13]]
 frames = [
-  [["nest", 13, 13]],
-  [["nest", 13, 12]],
+  [["flag", 25, 1], ["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_front", 5, 8], ["nest_top", 5, 8], ["egg", 14, 10], ["egg", 11, 12], ["egg", 17, 13]],
+  [["flag", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_front", 5, 7], ["nest_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+]
+[animations.idle_3]
+fps = 0
+base = [["shadow", 3, 35], ["rock", 4, 13]]
+frames = [
+  [["flag_3", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_3_front", 5, 7], ["nest_3_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
 ]
 [animations.attack_3]
-fps = 10
+fps = 8
 loop = false
-base = [["shadow", 1, 33], ["post", 20, 8], ["perch", 13, 4], ["pennant", 23, 8], ["rock", 3, 2]]
+base = [["shadow", 3, 35], ["rock", 4, 13]]
 frames = [
-  [["nest_3", 13, 13]],
-  [["nest_3", 13, 12]],
+  [["flag_3", 25, 1], ["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_3_front", 5, 8], ["nest_3_top", 5, 8], ["egg", 14, 10], ["egg", 11, 12], ["egg", 17, 13]],
+  [["flag_3", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_3_front", 5, 7], ["nest_3_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
 ]

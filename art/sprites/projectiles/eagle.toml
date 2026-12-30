@@ -1,73 +1,193 @@
-# The eagle of the eagle peak: a companion, never an enemy (white head, dark eyes, no green).
-# Always turned right: the game mirrors it, never rotates it, and draws its shadow.
+# The eagle of the eagle peak from above: white head, dark eyes, no green, so never an enemy. The game mirrors it and draws its shadow.
 # `circle` flies over the nest, `dive` falls on the target with its talons out.
-size = [34, 28]
-pivot = [17, 14]
+size = [34, 34]
+pivot = [17, 16]
 size_class = "flyer"
-body = ["torso_side", "beak_side", "wing_side_up", "wing_side_down"]
-
-[parts.torso_side]
+body = ["back_side", "face", "tail_side", "far", "near", "far_up", "near_up", "far_low", "near_low"]
+[parts.wing]
 grid = """
-............666666..
-...........66666666.
-...........666KK6666
-...........666KK6666
-nnn.......o66666666.
-nnnnnn.oooooo66666..
-nnnnnoooooooooooo...
-.nnnooooooooooooo...
-..nnnnoooooooooo....
-...nnnnnnnnnnnn.....
-.....nnnnnnnn.......
+...........o
+.........ooo
+.......ooooo
+.....ooooooo
+...ooooooooo
+oooooooooooo
+oooooooooooo
+.ooo.nnn.nnn
+.nnn.nnn.n..
+.nnn.nnn.n..
 """
-[parts.beak_side]
+[parts.wing_up]
 grid = """
-jj..
-jjjj
-jjj.
-jj..
+.........o
+........oo
+.......ooo
+......oooo
+.....ooooo
+....oooooo
+...ooooooo
+..nnn.nnnn
+.nnnn.nn..
+.nnnn.nn..
+"""
+[parts.wing_low]
+grid = """
+.........o
+....oooooo
+oooooooooo
+oooooooooo
+oooooooooo
+oooooooooo
+.ooo.nn.nn
+.nnn.nn...
+.nnn.nn...
+"""
+[parts.back]
+grid = """
+...oooo...
+..oooooo..
+.oooooooo.
+.oooooooo.
+oooooooooo
+oooooooooo
+oooooooooo
+oooooooooo
+oooooooooo
+oooooooooo
+.oooooooo.
+.oooooooo.
+..oooooo..
+...oooo...
+"""
+[parts.back_side]
+grid = """
+....oooooooo....
+..oooooooooooo..
+.oooooooooooooo.
+oooooooooooooooo
+noooooooooooooon
+nnoooooooooooonn
+.nnnoooooooonnn.
+..nnnnnnnnnnnn..
+....nnnnnnnn....
+"""
+[parts.tail]
+grid = """
+nnnnnn
+nnnnnn
+nnnnnn
+nnnnnn
+.nnnn.
+..nn..
+"""
+[parts.tail_side]
+grid = """
+nnnnn..
+nnnnnnn
+nnnnnnn
+nnnnnnn
+nnnnnnn
+nnnnn..
+"""
+[parts.far]
+grid = """
+nnooo.....
+.nnoo.....
+.nnoooo...
+..nnoooo..
+..nnoooo..
+...nnooo..
+...nnoooo.
+...nnoooo.
+....nnoooo
+....nnoooo
+"""
+[parts.far_up]
+grid = """
+nnooo.....
+.nnoo.....
+..nnooo...
+..nnoooo..
+...nnoooo.
+...nnoooo.
+....nnoooo
+"""
+[parts.far_low]
+grid = """
+nnooo.....
+.nnoo.....
+..nnooo...
+..nnoooo..
+...nnooo..
+...nnoooo.
+....nnooo.
+....nnoooo
+"""
+[parts.near]
+grid = """
+....nnoooo
+....nnoooo
+...nnoooo.
+...nnoooo.
+...nnooo..
+..nnoooo..
+..nnoooo..
+.nnoooo...
+.nnoo.....
+nnooo.....
+"""
+[parts.near_up]
+grid = """
+....nnoooo
+...nnoooo.
+...nnoooo.
+..nnoooo..
+..nnooo...
+.nnoo.....
+nnooo.....
+"""
+[parts.near_low]
+grid = """
+....nnoooo
+....nnooo.
+...nnoooo.
+...nnooo..
+..nnoooo..
+..nnooo...
+.nnoo.....
+nnooo.....
+"""
+[parts.face]
+grid = """
+.66666.
+6666666
+6666KK6
+6666KK6
+6666666
+.66666.
+"""
+[parts.beak]
+grid = """
+jjj..
+jjjjj
+jjj..
 """
 [parts.talons]
 grid = """
 jj..jj
 jj..jj
-jj..jj
-"""
-[parts.wing_side_up]
-grid = """
-nn......
-nnnn....
-nnnnn...
-oonnnn..
-ooonnnn.
-.ooonnnn
-.ooonnnn
-..ooonnn
-..oooonn
-...ooonn
-"""
-[parts.wing_side_down]
-grid = """
-oooooooo
-oooooooo
-ooooooo.
-ooooooo.
-nnoooo..
-nnnooo..
-nnnnn...
-.nnnn...
 """
 [animations.circle]
 fps = 8
 frames = [
-  [["beak_side", 26, 12], ["torso_side", 6, 9], ["wing_side_up", 11, 3]],
-  [["beak_side", 26, 11], ["torso_side", 6, 8], ["wing_side_down", 12, 14]],
-  [["beak_side", 26, 10], ["torso_side", 6, 7], ["wing_side_down", 12, 14]],
-  [["beak_side", 26, 11], ["torso_side", 6, 8], ["wing_side_down", 12, 14]],
+  [["far_up", 9, 8], ["tail_side", 2, 14], ["back_side", 7, 12], ["face", 19, 11], ["beak", 25, 13], ["near_up", 9, 17]],
+  [["far", 9, 4], ["tail_side", 2, 13], ["back_side", 7, 11], ["face", 19, 10], ["beak", 25, 12], ["near", 9, 16]],
+  [["far_low", 9, 5], ["tail_side", 2, 12], ["back_side", 7, 10], ["face", 19, 9], ["beak", 25, 11], ["near_low", 9, 16]],
+  [["far", 9, 4], ["tail_side", 2, 13], ["back_side", 7, 11], ["face", 19, 10], ["beak", 25, 12], ["near", 9, 16]],
 ]
 [animations.dive]
 fps = 10
 frames = [
-  [["talons", 18, 18], ["beak_side", 26, 12], ["torso_side", 6, 9], ["wing_side_up", 9, 2]],
-  [["talons", 18, 19], ["beak_side", 26, 13], ["torso_side", 6, 10], ["wing_side_up", 9, 3]],
+  [["talons", 18, 20], ["far_up", 9, 8], ["tail_side", 2, 14], ["back_side", 7, 12], ["face", 19, 11], ["beak", 25, 13], ["near_up", 9, 17]],
+  [["talons", 18, 21], ["far_up", 9, 9], ["tail_side", 2, 15], ["back_side", 7, 13], ["face", 19, 12], ["beak", 25, 14], ["near_up", 9, 18]],
 ]

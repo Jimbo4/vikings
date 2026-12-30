@@ -1,128 +1,107 @@
-# Heals the boats around with a pot of green soup. `side` faces right.
+# The shaman of Hel stirs a green brew that heals whoever is near.
 extends = "../_people"
-size = [46, 50]
-pivot = [23, 40]
-size_class = "large"
-body = ["hull_side", "hull_front", "robe", "hood", "hood_back", "antlers", "pot"]
+size = [54, 56]
+pivot = [27, 37]
+size_class = "ship"
+body = ["d_front", "d_top", "u_front", "u_top", "s_front", "s_top", "body", "robe", "robe_back"]
 [lint]
-outline = "wakes and glints have no ink edge"
-[parts.hull_side]
-grid = """
-oooo..............................oooo
-ooo................................ooo
-oooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooooooooooo
-nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
-.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
-..nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
-...nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
-....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
-"""
-[parts.hull_front]
-grid = """
-oooo......................oooo
-ooo........................ooo
-oooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooo
-oooooooooooooooooooooooooooooo
-nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
-.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
-.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
-..nnnnnnnnnnnnnnnnnnnnnnnnnn..
-...nnnnnnnnnnnnnnnnnnnnnnnn...
-....nnnnnnnnnnnnnnnnnnnnnn....
-"""
-[parts.stem]
-grid = """
-oo
-oo
-oo
-oo
-oo
-nn
-nn
-nn
-nn
-nn
-"""
-[parts.wake]
-outline = ""
-grid = """
-ff......................................ff
-ffffffffffffffffffffffffffffffffffffffffff
-ffffffffffffffffffffffffffffffffffffffffff
-....ffffffffffff........ffffffffffffff....
-"""
-[parts.wake_front]
-outline = ""
-grid = """
-ff................................ff
-fffff..........................fffff
-...fffffff................fffffff...
-......fffffffff......fffffffff......
-.........ffffffffffffffffff.........
-............ffffffffffff............
-"""
+tones = "rim, inner wall and floor of a boat are three planes"
+outline = "drops of brew are light, they have no ink"
 [parts.head]
+swap = { T = "1", K = "F" }
 grid = """
-11111111
-11111111
-11111111
-11F11F11
-11F11F11
-11111111
-11111111
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
 """
-[parts.robe]
-like = "body"
+[parts.body]
 swap = { M = "V", L = "U" }
+grid = """
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+"""
 [parts.hood]
 grid = """
-.VVVVVVVV.
-VVVVVVVVVV
-VVVVVVVVVV
-VV......VV
-VV......VV
-VV......VV
-VV......VV
-VV......VV
-VV......VV
+.22222222.
+2222222222
+2222222222
+22......22
+22......22
+22......22
+22......22
+22......22
+22......22
 """
 [parts.hood_back]
 grid = """
-.VVVVVVVV.
-VVVVVVVVVV
-VVVVVVVVVV
-VVVVVVVVVV
-VVVVVVVVVV
-VVVVVVVVVV
-VVVVVVVVVV
-VVVVVVVVVV
-VVVVVVVVVV
+.22222222.
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+.22222211.
 """
+[parts.robe]
+like = "hood"
+swap = { 2 = "V", 1 = "U" }
+[parts.robe_back]
+like = "hood_back"
+swap = { 2 = "V", 1 = "U" }
 [parts.antlers]
-mirror = "even"
 grid = """
-qq..qq...
-qq..qq...
-qqqqqq...
-.qqqqq...
-....qq...
-....qqqqq
-....qqqqq
+qq.qq....qq.qq
+qq.qq....qq.qq
+qqqqq....qqqqq
+.qqqq....qqqq.
+...qq....qq...
 """
-[parts.pot]
+[parts.pot_front]
 grid = """
-.FFFFFFFFFFFF.
-.FFFFFFFFFFFF.
-11111111111111
-11111111111111
-.221111111111.
-.221111111111.
-.221111111111.
-..1111111111..
-...11111111...
+.....kkkkkk.....
+..kkkkkkkkkkkk..
+.kkkkkkkkkkkkkk.
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+.kkkkkkkkkkkkkk.
+..kkkkkkkkkkkk..
+.....kkkkkk.....
+"""
+[parts.pot_top]
+grid = """
+.....111111.....
+..111111111111..
+.111111FF111111.
+1111FFFFFFFF1111
+111FFFFFFFFFF111
+111FFFFFFFFFF111
+1111FFFFFFFF1111
+.111111FF111111.
+..111111111111..
+.....111111.....
+................
+................
+................
+................
+................
+................
 """
 [parts.ladle]
 grid = """
@@ -132,48 +111,304 @@ pp
 pp
 pp
 pp
-pp
-pp
-pp
-pp
-pp
 """
-[parts.bubble]
-grid = """
-FFF
-FFF
-FFF
-"""
-[parts.puff]
+[parts.drop]
 outline = ""
 grid = """
 FF
 FF
 """
+[parts.d_front]
+grid = """
+....nnnnnnnnnnnnnnnnnn....
+...nnnnnnnnnnnnnnnnnnnn...
+..nnnnnnnnnnnnnnnnnnnnnn..
+.nnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnn...
+...nnnnnnnnnnnnnnnnnnnn...
+.....nnnnnnnnnnnnnnnn.....
+......nnnnnnnnnnnnnn......
+.......nnnnnnnnnnnn.......
+........nnnnnnnnnn........
+.........nnnnnnnn.........
+...........nnnn...........
+............nn............
+"""
+[parts.d_top]
+grid = """
+....oooooooooooooooooo....
+...oooooooooooooooooooo...
+..oooonnnnnnnnnnnnnnoooo..
+.oooonnnnnnnnnnnnnnnnoooo.
+oooonnnnnnnnnnnnnnnnnnoooo
+ooonnnppppppppppppppnnnooo
+oonnnppppppppppppppppnnnoo
+oonnppppppppppppppppppnnoo
+oonppppppppppppppppppppnoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+oooppppppppppppppppppppooo
+ooooppppppppppppppppppoooo
+.ooooppppppppppppppppoooo.
+..oooppppppppppppppppooo..
+...ooooppppppppppppoooo...
+...oooooppppppppppooooo...
+.....ooooppppppppoooo.....
+......ooooppppppoooo......
+.......ooooppppoooo.......
+........oooooooooo........
+.........oooooooo.........
+...........oooo...........
+............oo............
+"""
+[parts.u_front]
+grid = """
+............nn............
+...........nnnn...........
+.........nnnnnnnn.........
+........nnnnnnnnnn........
+.......nnnnnnnnnnnn.......
+......nnnnnnnnnnnnnn......
+.....nnnnnnnnnnnnnnnn.....
+...nnnnnnnnnnnnnnnnnnnn...
+...nnnnnnnnnnnnnnnnnnnn...
+..nnnnnnnnnnnnnnnnnnnnnn..
+.nnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnnnn....
+"""
+[parts.u_top]
+grid = """
+............oo............
+...........oooo...........
+.........oooooooo.........
+........oooooooooo........
+.......oooonnnnoooo.......
+......oooonnnnnnoooo......
+.....oooonnnnnnnnoooo.....
+...ooooonnnppppnnnooooo...
+...oooonnnppppppnnnoooo...
+..ooonnnnppppppppnnnnooo..
+.oooonnnppppppppppnnnoooo.
+oooonnnppppppppppppnnnoooo
+ooonnppppppppppppppppnnooo
+oonnnppppppppppppppppnnnoo
+oonnppppppppppppppppppnnoo
+oonppppppppppppppppppppnoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+ooppppppppppppppppppppppoo
+oooppppppppppppppppppppooo
+ooooppppppppppppppppppoooo
+.ooooppppppppppppppppoooo.
+..ooooppppppppppppppoooo..
+...oooooooooooooooooooo...
+....oooooooooooooooooo....
+"""
+[parts.s_front]
+grid = """
+.......nnnnnnnnnnnnnnnnnnnnnnnnn..............
+.....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...........
+...nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.........
+..nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn........
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn......
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn......
+..nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn........
+...nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.........
+.....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...........
+.......nnnnnnnnnnnnnnnnnnnnnnnnn..............
+"""
+[parts.s_top]
+grid = """
+.......ooooooooooooooooooooooooo..............
+.....oooooooooooooooooooooooooooooo...........
+...oooooonnnnnnnnnnnnnnnnnnnnnooooooo.........
+..ooooonnnnnnnnnnnnnnnnnnnnnnnnnnooooo........
+.oooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnooooo......
+.ooonnnnnpppppppppppppppppppppnnnnnnooooo.....
+ooonnnnppppppppppppppppppppppppppnnnnnoooo....
+ooonnppppppppppppppppppppppppppppppnnnnoooo...
+oonnppppppppppppppppppppppppppppppppnnnnoooo..
+oonpppppppppppppppppppppppppppppppppppnnnooooo
+oonppppppppppppppppppppppppppppppppppppnnooooo
+ooppppppppppppppppppppppppppppppppppppppoooo..
+oooppppppppppppppppppppppppppppppppppppoooo...
+ooopppppppppppppppppppppppppppppppppppoooo....
+.oooppppppppppppppppppppppppppppppppooooo.....
+.ooooppppppppppppppppppppppppppppppooooo......
+..oooooppppppppppppppppppppppppppooooo........
+...oooooopppppppppppppppppppppooooooo.........
+.....oooooooooooooooooooooooooooooo...........
+.......ooooooooooooooooooooooooo..............
+"""
+[parts.foam]
+outline = ""
+grid = """
+..........ffffffffffff..........
+.......ffffffffffffffffff.......
+....ffffffffffffffffffffffff....
+...ffffffffffffffffffffffffff...
+..ffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffff..
+...ffffffffffffffffffffffffff...
+....ffffffffffffffffffffffff....
+.......ffffffffffffffffff.......
+..........ffffffffffff..........
+"""
+[parts.foam_2]
+outline = ""
+grid = """
+.........ffffffffff.........
+.....ffffffffffffffffff.....
+...ffffffffffffffffffffff...
+..ffffffffffffffffffffffff..
+.ffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffff.
+..ffffffffffffffffffffffff..
+...ffffffffffffffffffffff...
+.....ffffffffffffffffff.....
+.........ffffffffff.........
+"""
+[parts.foam_side]
+outline = ""
+grid = """
+.................ffffffffffffffffff.................
+..........ffffffffffffffffffffffffffffffff..........
+.......ffffffffffffffffffffffffffffffffffffff.......
+....ffffffffffffffffffffffffffffffffffffffffffff....
+..ffffffffffffffffffffffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffffffffffffffffffffff..
+....ffffffffffffffffffffffffffffffffffffffffffff....
+.......ffffffffffffffffffffffffffffffffffffff.......
+..........ffffffffffffffffffffffffffffffff..........
+.................ffffffffffffffffff.................
+"""
+[parts.foam_side_2]
+outline = ""
+grid = """
+...............ffffffffffffffffff...............
+.........ffffffffffffffffffffffffffffff.........
+.....ffffffffffffffffffffffffffffffffffffff.....
+...ffffffffffffffffffffffffffffffffffffffffff...
+.ffffffffffffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffffffffffffff.
+...ffffffffffffffffffffffffffffffffffffffffff...
+.....ffffffffffffffffffffffffffffffffffffff.....
+.........ffffffffffffffffffffffffffffff.........
+...............ffffffffffffffffff...............
+"""
 [animations.side]
 fps = 4
-base = [["wake", 2, 38]]
 frames = [
-  [["antlers", 5, 6], ["robe", 10, 24], ["head", 10, 17], ["hood", 9, 15], ["ladle", 23, 11], ["puff", 24, 17], ["bubble", 28, 18], ["pot", 20, 21], ["hull_side", 4, 29]],
-  [["antlers", 5, 6], ["robe", 10, 24], ["head", 10, 17], ["hood", 9, 15], ["ladle", 25, 11], ["bubble", 23, 18], ["puff", 30, 15], ["pot", 20, 21], ["hull_side", 4, 29]],
-  [["antlers", 5, 5], ["robe", 10, 23], ["head", 10, 16], ["hood", 9, 14], ["ladle", 27, 10], ["bubble", 27, 16], ["puff", 23, 13], ["pot", 20, 20], ["hull_side", 4, 28]],
-  [["antlers", 5, 5], ["robe", 10, 23], ["head", 10, 16], ["hood", 9, 14], ["ladle", 25, 10], ["puff", 27, 12], ["bubble", 24, 17], ["pot", 20, 20], ["hull_side", 4, 28]],
+  [["foam_side", 1, 34], ["s_front", 4, 20], ["s_top", 4, 20], ["body", 14, 27], ["head", 14, 20], ["robe", 13, 18], ["antlers", 11, 14], ["pot_front", 26, 22], ["pot_top", 26, 22], ["ladle", 36, 15], ["drop", 30, 18]],
+  [["foam_side", 1, 34], ["s_front", 4, 20], ["s_top", 4, 20], ["body", 14, 27], ["head", 14, 20], ["robe", 13, 18], ["antlers", 11, 14], ["pot_front", 26, 22], ["pot_top", 26, 22], ["ladle", 36, 15], ["drop", 35, 15]],
+  [["foam_side_2", 3, 35], ["s_front", 4, 21], ["s_top", 4, 21], ["body", 14, 28], ["head", 14, 21], ["robe", 13, 19], ["antlers", 11, 15], ["pot_front", 26, 23], ["pot_top", 26, 23], ["ladle", 36, 16], ["drop", 31, 13]],
+  [["foam_side_2", 3, 35], ["s_front", 4, 21], ["s_top", 4, 21], ["body", 14, 28], ["head", 14, 21], ["robe", 13, 19], ["antlers", 11, 15], ["pot_front", 26, 23], ["pot_top", 26, 23], ["ladle", 36, 16], ["drop", 36, 18]],
 ]
 [animations.down]
 fps = 4
-base = [["wake_front", 5, 36]]
 frames = [
-  [["antlers", 14, 4], ["robe", 19, 20], ["head", 19, 13], ["hood", 18, 11], ["ladle", 30, 13], ["bubble", 13, 19], ["pot", 16, 23], ["hull_front", 8, 29], ["stem", 22, 29]],
-  [["antlers", 14, 4], ["robe", 19, 20], ["head", 19, 13], ["hood", 18, 11], ["ladle", 31, 13], ["puff", 12, 16], ["pot", 16, 23], ["hull_front", 8, 29], ["stem", 22, 29]],
-  [["antlers", 14, 3], ["robe", 19, 19], ["head", 19, 12], ["hood", 18, 10], ["ladle", 32, 12], ["puff", 14, 11], ["bubble", 14, 19], ["pot", 16, 22], ["hull_front", 8, 28], ["stem", 22, 28]],
-  [["antlers", 14, 3], ["robe", 19, 19], ["head", 19, 12], ["hood", 18, 10], ["ladle", 31, 12], ["puff", 12, 8], ["pot", 16, 22], ["hull_front", 8, 28], ["stem", 22, 28]],
+  [["foam", 11, 35], ["d_front", 14, 14], ["d_top", 14, 14], ["body", 23, 22], ["head", 23, 15], ["robe", 22, 13], ["antlers", 20, 9], ["pot_front", 19, 26], ["pot_top", 19, 26], ["ladle", 30, 20], ["drop", 24, 22]],
+  [["foam", 11, 35], ["d_front", 14, 14], ["d_top", 14, 14], ["body", 23, 22], ["head", 23, 15], ["robe", 22, 13], ["antlers", 20, 9], ["pot_front", 19, 26], ["pot_top", 19, 26], ["ladle", 30, 20], ["drop", 29, 19]],
+  [["foam_2", 13, 36], ["d_front", 14, 15], ["d_top", 14, 15], ["body", 23, 23], ["head", 23, 16], ["robe", 22, 14], ["antlers", 20, 10], ["pot_front", 19, 27], ["pot_top", 19, 27], ["ladle", 30, 21], ["drop", 25, 17]],
+  [["foam_2", 13, 36], ["d_front", 14, 15], ["d_top", 14, 15], ["body", 23, 23], ["head", 23, 16], ["robe", 22, 14], ["antlers", 20, 10], ["pot_front", 19, 27], ["pot_top", 19, 27], ["ladle", 30, 21], ["drop", 30, 22]],
 ]
 [animations.up]
 fps = 4
-base = [["wake_front", 5, 36]]
 frames = [
-  [["puff", 28, 16], ["bubble", 32, 17], ["ladle", 27, 12], ["pot", 22, 19], ["robe", 12, 24], ["antlers", 7, 8], ["hood_back", 11, 15], ["hull_front", 8, 29]],
-  [["bubble", 27, 17], ["puff", 34, 14], ["ladle", 28, 12], ["pot", 22, 19], ["robe", 12, 24], ["antlers", 7, 8], ["hood_back", 11, 15], ["hull_front", 8, 29]],
-  [["bubble", 31, 15], ["puff", 27, 12], ["ladle", 29, 11], ["pot", 22, 18], ["robe", 12, 23], ["antlers", 7, 7], ["hood_back", 11, 14], ["hull_front", 8, 28]],
-  [["puff", 31, 11], ["bubble", 28, 16], ["ladle", 28, 11], ["pot", 22, 18], ["robe", 12, 23], ["antlers", 7, 7], ["hood_back", 11, 14], ["hull_front", 8, 28]],
+  [["foam", 11, 35], ["u_front", 14, 14], ["u_top", 14, 14], ["pot_front", 19, 16], ["pot_top", 19, 16], ["body", 23, 33], ["robe_back", 22, 24], ["antlers", 20, 20], ["drop", 24, 12]],
+  [["foam", 11, 35], ["u_front", 14, 14], ["u_top", 14, 14], ["pot_front", 19, 16], ["pot_top", 19, 16], ["body", 23, 33], ["robe_back", 22, 24], ["antlers", 20, 20], ["drop", 29, 9]],
+  [["foam_2", 13, 36], ["u_front", 14, 15], ["u_top", 14, 15], ["pot_front", 19, 17], ["pot_top", 19, 17], ["body", 23, 34], ["robe_back", 22, 25], ["antlers", 20, 21], ["drop", 25, 7]],
+  [["foam_2", 13, 36], ["u_front", 14, 15], ["u_top", 14, 15], ["pot_front", 19, 17], ["pot_top", 19, 17], ["body", 23, 34], ["robe_back", 22, 25], ["antlers", 20, 21], ["drop", 30, 12]],
 ]

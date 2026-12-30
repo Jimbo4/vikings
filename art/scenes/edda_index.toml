@@ -46,7 +46,7 @@ colour = "n"
 outline = ""
 align = "right"
 [[ui]]
-sprite = "lookout"
+sprite = "spearman"
 at = [45, 156]
 animation = "idle_1"
 [[ui]]

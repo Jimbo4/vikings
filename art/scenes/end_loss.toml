@@ -5,12 +5,6 @@ origin = [3, 42]
 [anchors]
 hud = [0, 30]
 panel = [0, 456]
-[[object]]
-sprite = "pine"
-at = [8, 414]
-[[object]]
-sprite = "pine"
-at = [262, 414]
 [[ui]]
 anchor = "hud"
 plane = "k"

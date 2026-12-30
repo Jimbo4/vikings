@@ -1,248 +1,282 @@
-# A horn too large for anybody"s lips. Its call pushes everybody back. Grades: 1 wooden stand, 2 stone, gold band and tassels, 3 all gold.
-size = [34, 42]
-pivot = [17, 36]
+# A horn too large for anybody's lips, its mouth towards the viewer. Grades: 1 wooden base, 2 stone base and blue band, 3 gold.
+size = [34, 46]
+pivot = [17, 39]
 size_class = "small"
-body = ["horn", "horn_2", "horn_3", "foot", "foot_2"]
+body = ["foot_front", "foot_top", "foot_2_front", "foot_2_top", "foot_3_front", "foot_3_top", "horn", "horn_3", "bell", "bell_3"]
 [parts.shadow]
 outline = ""
 grid = """
-.~~~~~~~~~~~~~~~~~~~~~~~~.
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-.~~~~~~~~~~~~~~~~~~~~~~~~.
+........~~~~~~~~~~~~........
+....~~~~~~~~~~~~~~~~~~~~....
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+....~~~~~~~~~~~~~~~~~~~~....
+........~~~~~~~~~~~~........
+"""
+[parts.foot_front]
+grid = """
+..oooooooooooooooooooooo..
+.oooooooooooooooooooooooo.
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+oooooooooooooooooooooooooo
+.oooooooooooooooooooooooo.
+..oooooooooooooooooooooo..
+"""
+[parts.foot_top]
+grid = """
+..pppppppppppppppppppppp..
+.pppppppppppppppppppppppp.
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+pppppppppppppppppppppppppp
+.pppppppppppppppppppppppp.
+..pppppppppppppppppppppp..
+..........................
+..........................
+..........................
+..........................
+..........................
+"""
+[parts.foot_2_front]
+grid = """
+..2222222222222222222222..
+.222222222222222222222222.
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+.222222222222222222222222.
+..2222222222222222222222..
+"""
+[parts.foot_2_top]
+grid = """
+..3333333333333333333333..
+.333333333333333333333333.
+33333333333333333333333333
+33333333333333333333333333
+33333333333333333333333333
+33333333333333333333333333
+33333333333333333333333333
+33333333333333333333333333
+33333333333333333333333333
+33333333333333333333333333
+.333333333333333333333333.
+..3333333333333333333333..
+..........................
+..........................
+..........................
+..........................
+..........................
+"""
+[parts.foot_3_front]
+grid = """
+..2222222222222222222222..
+.222222222222222222222222.
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+22222222222222222222222222
+.222222222222222222222222.
+..2222222222222222222222..
+"""
+[parts.foot_3_top]
+grid = """
+..jjjjjjjjjjjjjjjjjjjjjj..
+.jjjjjjjjjjjjjjjjjjjjjjjj.
+jjjj333333333333333333jjjj
+jjj33333333333333333333jjj
+jj3333333333333333333333jj
+jj3333333333333333333333jj
+jj3333333333333333333333jj
+jj3333333333333333333333jj
+jjj33333333333333333333jjj
+jjjj333333333333333333jjjj
+.jjjjjjjjjjjjjjjjjjjjjjjj.
+..jjjjjjjjjjjjjjjjjjjjjj..
+..........................
+..........................
+..........................
+..........................
+..........................
 """
 [parts.horn]
 grid = """
-.............................
-.............................
-.............................
-.............................
-.............................
-.qq...........jjjjjjj........
-.qqq..........jjnnnjjjj......
-.qqq..........jjnnnnnjj......
-..qqq.........jjnnnnnnn......
-..qqq.........jjjnnnnnnn.....
-..qqqq........qqjjjnnnnnjj...
-..ppqq........qqqjjjjnnnjj...
-..ppqqq......qqqqqqjjjjjjj...
-...ppqqq.....qqqqqqpppp......
-...ppqqqq...qqqqqqppppp......
-.....qqqqqqqqqqqqqpppp.......
-.....ppqqqqqqqqqqpppp........
-.....pppqqqqqqqqpppp.........
-......pppqqqqqppppp..........
-.......ppppppppppp...........
-........ppppppppp............
-...........ppp...............
-.............................
-.............................
-.............................
-.............................
-.............................
-"""
-[parts.horn_2]
-grid = """
-.............................
-.............................
-.............................
-.............................
-...............jjj...........
-.qq..........jjjjj...........
-.qqq.........jjnnnnnn........
-.qqq.........jjnnnnnnnnjj....
-.qqqq........jjnnnnnnnnjj....
-.ppqq.........jjjnnnnnnnnjj..
-.ppqqq........jjjjnnnnnnnjj..
-..ppqq.......qqqqjjjnnnnnjj..
-..ppqqq......qqqqqqjjjjjjjj..
-...ppqq.....qqqqqqqpppjjj....
-...ppqqjj...qqqqqqpppp.......
-.....jjjjqqqqqqqqqpppp.......
-.....jjjjqqqqqqqqpppp........
-.....jjjjqqqqqqqppppp........
-......jjjqqqqqpppppp.........
-........pppppppppp...........
-........ppppppppp............
-..........ppppp..............
-.............................
-.............................
-.............................
-.............................
-.............................
-"""
-[parts.horn_blow]
-grid = """
-.............................
-.............................
-.............................
-.............................
-.............jjjjjjj.........
-.qq.........jjjnnnjjjjj......
-.qqq........jjnnnnnnnjj......
-.qqq........jjnnnnnnnnnnjj...
-.qqqq........jjnnnnnnnnnjjj..
-.ppqq........jjjnnnnnnnnnjj..
-.ppqqq.......jjjjnnnnnnnnnjj.
-..ppqq......qqqqjjjnnnnnnnjj.
-..ppqqq.....qqqqqjjjjjnnnjjj.
-...ppqqq....qqqqqqqjjjjjjjj..
-...ppqqqq..qqqqqqqqpppp......
-....ppqqqqqqqqqqqqppppp......
-....pppqqqqqqqqqqppppp.......
-.....pppqqqqqqqqppppp........
-......pppqqqqqqppppp.........
-.......pppppppppppp..........
-........pppppppppp...........
-.........ppppppp.............
-.............................
-.............................
-.............................
-.............................
-.............................
-"""
-[parts.horn_blow_2]
-grid = """
-.............................
-.............................
-.............................
-.............................
-.............jjjjjjjj........
-.qq.........jjjnnnjjjjj......
-.qqq........jjnnnnnnnjj......
-.qqq........jjnnnnnnnnnnjj...
-.qqqq.......jjjnnnnnnnnnjjj..
-.ppqq........jjjnnnnnnnnnjjj.
-.ppqqq.......jjjjnnnnnnnnnjj.
-..ppqq......qqqqjjjnnnnnnnjj.
-..ppqqq.....qqqqqjjjjjnnnjjj.
-...ppqq....qqqqqqqqjjjjjjjj..
-...ppqqjj..qqqqqqqqpppp......
-.....jjjjqqqqqqqqqppppp......
-.....jjjjqqqqqqqqpppppp......
-.....jjjjqqqqqqqpppppp.......
-......jjjqqqqqqpppppp........
-........pppppppppppp.........
-........pppppppppp...........
-.........ppppppp.............
-.............................
-.............................
-.............................
-.............................
-.............................
+........................
+.......qq...............
+......qqqq..............
+.....qqqqq..............
+.....qqqq...............
+....qqqqq...............
+....qqqqq...............
+...qqqqq................
+..qqqqqq................
+..qqqqqq................
+.qqqqqqq................
+.qqqqqq......qqqqqq.....
+.qqqqqq....qqqqqqqqq....
+qqqqqqqqqqqqqqqqqqqqq...
+qqqqqqqqqqqqqqqqqqqqqq..
+qqqqqqqqqqqqqqqqqqqqqqp.
+qqqqqqqqqqqqqqqqqqqqqqp.
+pqqqqqqqqqqqqqqqqqqqqpp.
+ppqqqqqqqqqqqqqqqqqqppp.
+.pppqqqqqqqqqqqqqqqpppp.
+.pppppqqqqqqqqqqqqppppp.
+..pppppppppppppppppppp..
+...pppppppppppppppppp...
+.....ppppppppppppppp....
+.......pppppppppppp.....
+........................
+........................
 """
 [parts.horn_3]
-like = "horn_2"
-swap = { q = "j", p = "i", j = "6" }
-[parts.horn_blow_3]
-like = "horn_blow_2"
-swap = { q = "j", p = "i", j = "6" }
-[parts.leg]
+like = "horn"
+swap = { q = "j", p = "i" }
+[parts.bell]
 grid = """
-oo......
-ooo.....
-.ooo....
-..ooo...
-...ooo..
-....ooo.
-.....ooo
-......oo
+.....jjjjjj.....
+...jjjjjjjjjj...
+..jjjjjnnjjjjj..
+.jjjjnnnnnnjjjj.
+.jjjnnnnnnnnjjj.
+jjjnnnnnnnnnnjjj
+jjjnnnnnnnnnnjjj
+jjjnnnnnnnnnnjjj
+jjjnnnnnnnnnnjjj
+.jjjnnnnnnnnjjj.
+.jjjjnnnnnnjjjj.
+..jjjjjnnjjjjj..
+...jjjjjjjjjj...
+.....jjjjjj.....
 """
-[parts.foot]
+[parts.bell_3]
+like = "bell"
+swap = { j = "6" }
+[parts.bell_big]
 grid = """
-pppppppppppppppppppp
-pppppppppppppppppppp
-oooooooooooooooooooo
-oooooooooooooooooooo
-oooooooooooooooooooo
+......jjjjjj......
+....jjjjjjjjjj....
+..jjjjjjnnjjjjjj..
+..jjjjnnnnnnjjjj..
+.jjjnnnnnnnnnnjjj.
+jjjjnnnnnnnnnnjjjj
+jjjnnnnnnnnnnnnjjj
+jjnnnnnnnnnnnnnnjj
+jjnnnnnnnnnnnnnnjj
+jjjnnnnnnnnnnnnjjj
+jjjjnnnnnnnnnnjjjj
+.jjjnnnnnnnnnnjjj.
+..jjjjnnnnnnjjjj..
+..jjjjjjnnjjjjjj..
+....jjjjjjjjjj....
+......jjjjjj......
 """
-[parts.foot_2]
+[parts.bell_big_3]
+like = "bell_big"
+swap = { j = "6" }
+[parts.band]
 grid = """
-33333333333333333333
-33333333333333333333
-22222222222222222222
-22222222222222222222
-22222222222222222222
+MMMM
+MMMM
+MMMM
 """
+[parts.band_3]
+like = "band"
+swap = { M = "r" }
 [parts.post]
 grid = """
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-pppooo
-"""
-[parts.tassel]
-grid = """
-rr
-rr
-rr
-rr
-rr
-"""
-[parts.puff]
-outline = ""
-grid = """
-66.
-666
-666
-.66
+oooooo
+oooooo
+oooooo
+oooooo
+oooooo
+oooooo
 """
 [animations.idle_1]
 fps = 2
-base = [["shadow", 4, 34]]
+base = [["shadow", 3, 35], ["foot_front", 4, 22], ["foot_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["post", 14, 19], ["horn", 3, 3], ["foot", 7, 30]],
-  [["post", 14, 19], ["horn", 3, 4], ["foot", 7, 30]],
+  [["horn", 4, 6], ["bell", 13, 15]],
+  [["horn", 4, 7], ["bell", 13, 16]],
 ]
 [animations.attack_1]
 fps = 10
 loop = false
-base = [["shadow", 4, 34]]
+base = [["shadow", 3, 35], ["foot_front", 4, 22], ["foot_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["post", 14, 19], ["horn", 2, 4], ["foot", 7, 30]],
-  [["post", 14, 19], ["horn_blow", 3, 3], ["foot", 7, 30]],
-  [["post", 14, 19], ["horn_blow", 2, 4], ["foot", 7, 30]],
-  [["post", 14, 19], ["horn", 3, 3], ["foot", 7, 30]],
+  [["horn", 4, 6], ["bell_big", 12, 14]],
+  [["horn", 4, 5], ["bell_big", 12, 13]],
+  [["horn", 4, 6], ["bell_big", 12, 14]],
+  [["horn", 4, 6], ["bell", 13, 15]],
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 4, 34]]
+base = [["shadow", 3, 35], ["foot_2_front", 4, 22], ["foot_2_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["post", 14, 19], ["horn_2", 3, 3], ["foot_2", 7, 30], ["tassel", 8, 22], ["tassel", 11, 24]],
-  [["post", 14, 19], ["horn_2", 3, 4], ["foot_2", 7, 30], ["tassel", 8, 23], ["tassel", 11, 25]],
+  [["horn", 4, 6], ["band", 7, 12], ["bell", 13, 15]],
+  [["horn", 4, 7], ["band", 7, 13], ["bell", 13, 16]],
 ]
 [animations.attack_2]
 fps = 10
 loop = false
-base = [["shadow", 4, 34]]
+base = [["shadow", 3, 35], ["foot_2_front", 4, 22], ["foot_2_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["post", 14, 19], ["horn_2", 2, 4], ["foot_2", 7, 30], ["tassel", 8, 23], ["tassel", 11, 25]],
-  [["post", 14, 19], ["horn_blow_2", 3, 3], ["foot_2", 7, 30], ["tassel", 8, 22], ["tassel", 11, 24]],
-  [["post", 14, 19], ["horn_blow_2", 2, 4], ["foot_2", 7, 30], ["tassel", 8, 23], ["tassel", 11, 25]],
-  [["post", 14, 19], ["horn_2", 3, 3], ["foot_2", 7, 30], ["tassel", 8, 22], ["tassel", 11, 24]],
+  [["horn", 4, 6], ["band", 7, 12], ["bell_big", 12, 14]],
+  [["horn", 4, 5], ["band", 7, 11], ["bell_big", 12, 13]],
+  [["horn", 4, 6], ["band", 7, 12], ["bell_big", 12, 14]],
+  [["horn", 4, 6], ["band", 7, 12], ["bell", 13, 15]],
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 4, 34]]
+base = [["shadow", 3, 35], ["foot_3_front", 4, 22], ["foot_3_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["post", 14, 19], ["horn_3", 3, 3], ["foot_2", 7, 30], ["tassel", 8, 22], ["tassel", 11, 24]],
-  [["post", 14, 19], ["horn_3", 3, 4], ["foot_2", 7, 30], ["tassel", 8, 23], ["tassel", 11, 25]],
+  [["horn_3", 4, 6], ["band_3", 7, 12], ["bell_3", 13, 15]],
+  [["horn_3", 4, 7], ["band_3", 7, 13], ["bell_3", 13, 16]],
 ]
 [animations.attack_3]
 fps = 10
 loop = false
-base = [["shadow", 4, 34]]
+base = [["shadow", 3, 35], ["foot_3_front", 4, 22], ["foot_3_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["post", 14, 19], ["horn_3", 2, 4], ["foot_2", 7, 30], ["tassel", 8, 23], ["tassel", 11, 25]],
-  [["post", 14, 19], ["horn_blow_3", 3, 3], ["foot_2", 7, 30], ["tassel", 8, 22], ["tassel", 11, 24]],
-  [["post", 14, 19], ["horn_blow_3", 2, 4], ["foot_2", 7, 30], ["tassel", 8, 23], ["tassel", 11, 25]],
-  [["post", 14, 19], ["horn_3", 3, 3], ["foot_2", 7, 30], ["tassel", 8, 22], ["tassel", 11, 24]],
+  [["horn_3", 4, 6], ["band_3", 7, 12], ["bell_big_3", 12, 14]],
+  [["horn_3", 4, 5], ["band_3", 7, 11], ["bell_big_3", 12, 13]],
+  [["horn_3", 4, 6], ["band_3", 7, 12], ["bell_big_3", 12, 14]],
+  [["horn_3", 4, 6], ["band_3", 7, 12], ["bell_3", 13, 15]],
 ]

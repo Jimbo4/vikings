@@ -1,5 +1,4 @@
 # Level 3 with the new series of assets (D-043).
-next = true
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",
@@ -21,7 +20,6 @@ fjord = [
 ]
 size = [270, 454]
 origin = [3, -18]
-joined = true
 rafts = [[[5, 10], [6, 10]], [[4, 4]]]
 ui = []
 [anchors]

@@ -5,11 +5,11 @@
 ```sh
 cd art
 uv run pix check                      # controlla tutti gli sprite
-uv run pix preview lookout skiff      # fotogrammi ingranditi
-uv run pix scene battle               # schermata finta, 5x
-uv run pix scene battle --scale 8 --crop 0 285 216 455
-uv run pix scene shots                # come si sommano i colpi; `beasts` drago e serpente, `title` logo, `guardians` Guardiani
-uv run pix compare battle             # la scena com'era (--rev) accanto a com'è
+uv run pix preview spearman skiff     # fotogrammi ingranditi
+uv run pix scene field_1              # schermata finta, 5x
+uv run pix scene field_1 --scale 8 --crop 0 285 216 455
+uv run pix scene shots                # come si sommano i colpi; `field_2` Guardiani, `field_3` élite, `title` logo
+uv run pix compare field_1            # la scena com'era (--rev) accanto a com'è
 uv run pix symbols                    # simboli dritti, specchiati e ruotati (D-006)
 uv run pix build                      # controlla ed esporta in game/assets, font compresi
 uv run pix build ui fonts             # solo alcune categorie

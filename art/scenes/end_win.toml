@@ -55,12 +55,6 @@ sprite = "viking_06"
 animation = "cheer"
 frame = 9
 at = [214, 443]
-[[object]]
-sprite = "pine"
-at = [8, 414]
-[[object]]
-sprite = "pine"
-at = [262, 414]
 [[ui]]
 anchor = "hud"
 plane = "k"
