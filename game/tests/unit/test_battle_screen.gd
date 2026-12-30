@@ -275,6 +275,8 @@ func test_locked_tower_opens_with_a_party() -> void:
 	var s: SimState = _battle.simulation.state
 	s.gold = 100
 	var type: String = s.hand[1]
+	# As many coins as the number of its wave: the price must still take the place of it.
+	s.content.towers[type]["cost"] = 4
 	_battle.advance(0.0)
 	check(_player.tap_button("?"), "nobody knows which one")
 	check(_player.has_text(tr("ui.guardian_brings").format({"guardian": tr("enemy.smuggler.name"), "wave": 4})), "who brings it, and when")
@@ -288,6 +290,8 @@ func test_locked_tower_opens_with_a_party() -> void:
 	_play(0.3)
 	check(not _player.tap_button("towers/" + type), "the party comes first")
 	_play(1.0)
+	var row: Array[Node] = _battle._panels.home._prices[1].get_children()
+	check(not row.any(func(node: Node) -> bool: return node is Icon and node.symbol == "wave"), "price instead of the wave")
 	check(_player.drag_card("towers/" + type, Vector2i(3, 5)), "its card")
 	equal(s.towers.size(), 1, "built")
 	_close()

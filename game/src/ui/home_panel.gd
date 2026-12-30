@@ -88,7 +88,7 @@ func refresh() -> void:
 		var cost: int = simulation.build_cost(type)
 		if _is_locked(i):
 			continue
-		var shown: Array = [cost]
+		var shown: Array = ["price", cost]
 		if _shown[i] != shown:
 			_shown[i] = shown
 			_towers[i].show_price(_prices[i], cost, s.content.towers[type]["attack"]["targets"])
@@ -134,8 +134,9 @@ func _is_locked(index: int) -> bool:
 		_parties.erase(type)
 	elif not _battle.simulation.state.unlocked.has(type):
 		var wave: int = _battle.simulation.guardian_of(type)["wave"] + 1
-		if _shown[index] != [wave]:
-			_shown[index] = [wave]
+		var shown: Array = ["wave", wave]
+		if _shown[index] != shown:
+			_shown[index] = shown
 			_towers[index].show_wave(_prices[index], wave)
 		return true
 	return false
