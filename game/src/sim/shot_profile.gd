@@ -15,6 +15,8 @@ var swoop: bool
 var orbit: float
 ## A ring around the tower that strikes everybody in range at once.
 var wave: bool
+## It flies straight through everybody as far as the range.
+var pierce: bool
 ## A stare or a bolt: it strikes at once.
 var gaze: bool
 var bolt: bool
@@ -53,6 +55,8 @@ var shard_factor: float
 var shard_range: float
 ## Tiles that a hit pushes back, and whether it wets.
 var push: float
+## More tiles for the first one that a shot strikes.
+var drag: float
 var soaks: bool
 var volley: int = 1
 var volley_factor: float = 1.0
@@ -91,6 +95,8 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	if profile.wave:
 		profile.area = profile.attack_range
 	profile.push = stats["push"]
+	profile.pierce = attack["delivery"] == "pierce"
+	profile.drag = stats["drag"]
 	profile.heavy = attack["heavy"]
 	profile.seeks = attack["seeks"]
 	profile.spreads = attack["spreads"]

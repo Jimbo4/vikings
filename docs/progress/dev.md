@@ -5,7 +5,7 @@
 **In corso:** M2, gruppo C (`docs/m2.md`, D-047), un commit con push per passo. Grafica e suoni di ART sono già su main (6cb04d6, uso in `art.md`, "Per DEV, dal gruppo C"). Tentacoli e acque profonde sono campi dei dati, non casi speciali:
 - [x] 0) valori di D-047; avvisare GM (t6) e QA (t7)
 - [x] 1) acque profonde, livello 3 con le tre difficoltà, sblocco
-- [ ] 2) Arpione e il suo nodo
+- [x] 2) Arpione e il suo nodo
 - [ ] 3) Kraken, tentacoli, anteprime, Edda; avvisare GM e QA
 - [ ] 4) rifiniture (tentacolo e la sua barra sopra tutte le torri, `qa/reports/m2-group-c.md`; Kraken sott'acqua nella scheda del livello), prova finale unica
 
@@ -34,7 +34,7 @@
 - Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni: `effects/elite_<runa>` (grande da 60 px di riquadro in su) e runa sopra la barra della vita.
 - Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.
-- Yggdrasil: `after` in `yggdrasil.json` dice chi scopre un nodo (`WorldTree.is_known`), i posti sono in `TreeScreen.PLACES` a 585 e si avvicinano sugli schermi bassi. Un nodo con effetto `coming` (Arpione) resta nascosto.
+- Yggdrasil: `after` in `yggdrasil.json` dice chi scopre un nodo (`WorldTree.is_known`), i posti sono in `TreeScreen.PLACES` a 585 e si avvicinano sugli schermi bassi.
 - `TREE_SEASON` in `src/app/save_game.gd`: alzarlo restituisce una volta tutti i rubini spesi.
 - Difficoltà e durata: misure in `qa/reports/m2-group-r.md`, valori decisi in D-040. Portata sulle zattere: `raft_reach` in `data/rules.json` (quota in più, 0.25), `ShotProfile.reach`.
 - Torri di un livello: `towers` (da subito); quelle dei Guardiani le estrae `Loadout.entrust` dal seme, tra tutte le possedute. `guardian.answers` nel livello e `answers` nella torre dicono a quale quota rispondono; `ContentChecks` rifiuta volanti e immersioni prima della risposta (`SimWaves.threat_from`).

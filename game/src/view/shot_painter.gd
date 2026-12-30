@@ -2,7 +2,7 @@ class_name ShotPainter
 extends RefCounted
 ## Draws shots and eagles with the layers of their runes.
 
-const SHOT_BODIES: Dictionary = {"spearman": "spear", "archer": "arrow", "catapult": "boulder", "brazier": "ember", "sacred_oak": "leaf", "shard": "shard"}
+const SHOT_BODIES: Dictionary = {"spearman": "spear", "archer": "arrow", "catapult": "boulder", "brazier": "ember", "sacred_oak": "leaf", "harpoon": "harpoon", "shard": "shard"}
 const LAYERS_UNDER: Array[String] = ["laguz", "raidho", "kenaz", "isa", "thurisaz"]
 const LAYERS_OVER: Array[String] = ["hagalaz", "uruz"]
 const IDLE: Array[String] = ["idle"]
@@ -15,6 +15,8 @@ const FLUTTERING: Array[String] = ["sacred_oak"]
 const FAN_ANGLE := deg_to_rad(22.0)
 const FAN_START := 34.0
 const EAGLE_HEIGHT := 30.0
+## From the pivot of the harpoon to its tail, where the rope is tied.
+const TAIL := 21.0
 
 var canvas: CanvasItem
 var motion: Motion
@@ -34,7 +36,10 @@ func draw(shot: Projectile) -> void:
 	var direction: Vector2 = shot.destination - shot.origin
 	var drawn: Vector2 = ground
 	var in_fan: bool = shot.generation == 1 and shot.profile.volley > 1 and not shot.profile.swoop
-	if shot.guided:
+	if shot.way != Vector2.ZERO:
+		direction = shot.way
+		_draw_rope(motion.layout.to_canvas(shot.origin), drawn - direction * TAIL, direction)
+	elif shot.guided:
 		var length: float = maxf(direction.length(), 0.01)
 		var progress: float = clampf((shot.pos - shot.origin).length() / length, 0.0, 1.0)
 		var side: Vector2 = direction.orthogonal() / length
@@ -71,6 +76,13 @@ func draw(shot: Projectile) -> void:
 		canvas.draw_circle(drawn, 2.0, Palette.SNOW)
 	if shot.generation == 1:
 		_draw_rune_layers(LAYERS_OVER, shot.profile, drawn, direction.angle(), shot.id)
+
+
+## From the tower to the tail of the harpoon, once it is out.
+func _draw_rope(from: Vector2, to: Vector2, way: Vector2) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("effects/rope")
+	if sheet != null and (to - from).dot(way) > 1.0:
+		sheet.draw_along(canvas, 0, from, to)
 
 
 func draw_eagle(tower: Tower, eagle: Eagle) -> void:

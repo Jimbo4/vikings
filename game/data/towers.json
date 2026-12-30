@@ -89,5 +89,15 @@
       { "cost": 9, "damage": 18, "range": 2.3, "cooldown": 2.4, "push": 0.7 },
       { "cost": 15, "damage": 31, "range": 2.6, "cooldown": 2.2, "push": 0.9 }
     ]
+  },
+  "harpoon": {
+    "cost": 8,
+    "answers": ["submerged"],
+    "attack": { "targets": ["floating", "submerged"], "delivery": "pierce", "speed": 14.0, "area": 0.2 },
+    "grades": [
+      { "cost": 0, "damage": 20, "range": 3.8, "cooldown": 2.2, "drag": 0.6 },
+      { "cost": 9, "damage": 35, "range": 4.2, "cooldown": 2.0, "drag": 0.8 },
+      { "cost": 15, "damage": 60, "range": 4.6, "cooldown": 1.8, "drag": 1.0 }
+    ]
   }
 }

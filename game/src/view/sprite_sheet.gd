@@ -141,6 +141,18 @@ func height(animation: String) -> float:
 	return _heights[animation]
 
 
+## Repeats a frame from one point to another, cutting the last one.
+func draw_along(canvas: CanvasItem, frame: int, from: Vector2, to: Vector2) -> void:
+	canvas.draw_set_transform(from, from.angle_to_point(to))
+	var length: float = from.distance_to(to)
+	var x: float = 0.0
+	while x < length:
+		var part := Rect2(region(frame).position, Vector2(minf(frame_size.x, length - x), frame_size.y))
+		canvas.draw_texture_rect_region(texture, Rect2(Vector2(x, -pivot.y), part.size), part)
+		x += part.size.x
+	canvas.draw_set_transform(Vector2.ZERO)
+
+
 ## Draws a frame with its pivot on `pos`, mirrored or turned around the pivot.
 func draw(canvas: CanvasItem, frame: int, pos: Vector2, flip: bool = false, angle: float = 0.0, modulate: Color = Color.WHITE) -> void:
 	pos = pos.round()

@@ -38,7 +38,7 @@ func test_every_node_can_be_reached() -> void:
 		for id: String in _known(tree, content):
 			tree.buy(content, id)
 	var missing: Array = content.yggdrasil.keys().filter(func(id: String) -> bool: return not tree.loadout.nodes.has(id))
-	equal(missing, ["harpoon"], "only what is still to come")
+	equal(missing, [], "nothing is left out")
 
 
 func _known(tree: WorldTree, content: Content) -> Array:

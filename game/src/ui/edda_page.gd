@@ -20,7 +20,7 @@ const SCENE_GROWTH := 58.0
 const LOOSE := 3.0
 ## Numbers of a tower: those that every tower has, then those of a few.
 const STATS: Array[String] = ["damage", "cooldown", "range"]
-const SPECIAL_STATS: Array[String] = ["burn_dps", "slow", "jumps", "push"]
+const SPECIAL_STATS: Array[String] = ["burn_dps", "slow", "jumps", "push", "drag"]
 
 var kind: String
 var id: String

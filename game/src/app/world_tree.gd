@@ -60,7 +60,7 @@ func price(content: Content, id: String) -> int:
 ## True for the nodes that the player can see.
 func is_known(content: Content, id: String) -> bool:
 	var before: String = content.yggdrasil[id]["after"]
-	return content.yggdrasil[id]["effect"] != "coming" and (before == "" or loadout.grade(content, before) > 0)
+	return before == "" or loadout.grade(content, before) > 0
 
 
 ## OK or why the next grade cannot be bought.

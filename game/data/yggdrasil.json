@@ -8,7 +8,7 @@
   "big_clan": { "after": "foundations", "costs": [4], "effect": "clan" },
   "heavy_gaze": { "after": "aim", "costs": [3], "effect": "gaze", "slow": 0.1 },
   "extra_spark": { "after": "aim", "costs": [3], "effect": "spark", "amount": 1 },
-  "harpoon": { "after": "war_horn", "costs": [3], "effect": "coming" },
+  "harpoon": { "after": "war_horn", "costs": [3], "effect": "tower", "tower": "harpoon" },
   "laguz": { "after": "nest_egg", "costs": [4], "effect": "rune", "rune": "laguz" },
   "odins_eye": { "after": "second_thoughts", "costs": [4], "effect": "offer", "amount": 1 },
   "second_thoughts": { "after": "nest_egg", "costs": [2], "effect": "reroll", "amount": 1 },

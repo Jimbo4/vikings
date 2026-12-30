@@ -16,6 +16,8 @@ var fan: int
 ## Distance from the target where a shot of a fan lands.
 var aside: Vector2
 var guided: bool
+## Direction of a shot that pierces, zero for the others.
+var way: Vector2
 ## Shards without an enemy to strike.
 var stray: bool
 
@@ -27,3 +29,6 @@ var target: Enemy
 var speed: float
 var ticks_left: int
 var ticks_total: int
+## Ids of who a piercing shot has already met, and how many it has struck.
+var passed: Array[int] = []
+var strikes: int

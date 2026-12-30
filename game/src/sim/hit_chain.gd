@@ -10,6 +10,8 @@ extends RefCounted
 var armor_scale := 1.0
 ## Share of the armor that the strength of the shot leaves.
 var armor_share := 1.0
+## Tiles that the next enemy struck by the shot itself is dragged back.
+var drag: float
 
 ## Kind of effect -> enemy and generation already struck. Kinds are the damage
 ## sources: "shot", "shard", "lightning" or the id of a reaction.

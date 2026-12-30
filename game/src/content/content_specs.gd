@@ -75,7 +75,7 @@ static func _rules() -> Dictionary:
 static func _tower() -> Dictionary:
 	var attack: Dictionary = S.object({
 		"targets": S.list(S.text(LAYERS), 1, 3),
-		"delivery": S.text(["guided", "lob", "swoop", "wave", "gaze", "bolt"]),
+		"delivery": S.text(["guided", "lob", "swoop", "wave", "gaze", "bolt", "pierce"]),
 	}, {
 		"speed": [S.num(1.0, 19.0), 9.0],
 		"flight_time": [_seconds(), 0.5],
@@ -99,6 +99,8 @@ static func _tower() -> Dictionary:
 		"cooldown": [_seconds(), 0.0],
 		"burn_dps": [S.num(), 0.0],
 		"push": [S.num(0.0, 5.0), 0.0],
+		# Tiles that the first enemy struck is pushed back, beyond the "push" of everybody.
+		"drag": [S.num(0.0, 5.0), 0.0],
 		"slow": [S.num(0.0, 0.9), 0.0],
 		"jumps": [S.integer(0, 20), 0],
 	})
@@ -282,11 +284,10 @@ static func _difficulties(wave: Dictionary) -> Array:
 	return [S.object({}, fields), unchanged]
 
 
-## "costs" has the price of each grade. A node that is "coming" can only be seen.
+## "costs" has the price of each grade.
 static func _node() -> Dictionary:
 	var amount: Dictionary = {"amount": S.integer(1, 10)}
 	return _effects({"after": S.text(), "costs": S.list(S.integer(1, 100), 1, 3)}, {
-		"coming": {},
 		"tower": {"tower": S.text()},
 		"rune": {"rune": S.text()},
 		"gold": amount,

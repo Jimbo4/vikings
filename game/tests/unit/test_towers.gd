@@ -95,3 +95,48 @@ func test_thurisaz_strengthens_the_bolt_of_the_totem() -> void:
 			runes.fill("thurisaz")
 			factors.append(ShotProfile.build(content_with(), "storm_totem", grade, runes).chain_factor)
 		check(factors[0] < factors[1] and factors[1] < factors[2] and factors[2] < 1.0, "grade %d: %s" % [grade, factors])
+
+
+func _harpoon(runes: Array = []) -> Simulation:
+	var lab: Simulation = _lab()
+	Laboratory.add_tower(lab, "harpoon", CELL, runes)
+	return lab
+
+
+## As long as its range, on and under the water, and only what is in line.
+func test_harpoon_goes_through_a_whole_line() -> void:
+	var lab: Simulation = _harpoon()
+	var line: Array[Enemy] = []
+	for i: int in 3:
+		line.append(Laboratory.add_enemy(lab, "draugr" if i == 1 else "skiff", Vector2(4.5, 5.5 - i), STILL))
+	line[1].dive_down = 0
+	line[1].under = true
+	var aside: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(6.0, 5.0), STILL)
+	var far: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 1.5), STILL)
+	var flier: Enemy = Laboratory.add_enemy(lab, "hel_raven", Vector2(4.5, 5.0), STILL)
+	aside.remaining = 99.0
+	lab.step(20)
+	equal(line.map(func(enemy: Enemy) -> float: return enemy.hp), [980.0, 980.0, 980.0], "each of them once")
+	equal([aside.hp, far.hp, flier.hp], [1000.0, 1000.0, 1000.0], "aside, too far, in the air")
+
+
+func test_harpoon_drags_only_the_first_one() -> void:
+	for runes: Array in [[], ["laguz"]]:
+		var lab: Simulation = _harpoon(runes)
+		var first: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 5.5), {"hp": 1000.0, "speed": 0.01})
+		var second: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 4.5), {"hp": 1000.0, "speed": 0.01})
+		var drag: float = lab.state.towers[0].profile.drag + lab.state.towers[0].profile.push
+		lab.step(25)
+		check(absf(first.pos.y - (5.5 - drag)) < 0.05, "%s: dragged to %.2f instead of %.2f" % [runes, first.pos.y, 5.5 - drag])
+		equal(second.push_count, runes.size(), "the second one feels only the rune")
+
+
+## A boat at full speed does not slip away, whatever its way.
+func test_harpoon_hits_who_moves() -> void:
+	for way: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT]:
+		for from: Vector2 in [Vector2(3.0, 4.0), Vector2(4.5, 4.0), Vector2(5.5, 4.5)]:
+			var lab: Simulation = _harpoon()
+			var boat: Enemy = Laboratory.add_enemy(lab, "skiff", from, {"hp": 1000.0})
+			boat.heading = way
+			lab.step(12)
+			check(boat.hp < 1000.0, "from %s towards %s" % [from, way])

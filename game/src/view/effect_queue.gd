@@ -152,13 +152,4 @@ static func _draw_bolt(canvas: CanvasItem, layout: BattleLayout, item: Dictionar
 	if sheet == null:
 		canvas.draw_line(from, to, Palette.SNOW, 1.0)
 		return
-	var length: float = from.distance_to(to)
-	var frame: int = sheet.frame_at(sheet.pick(["loop"]), clock - item["start"], item["id"])
-	canvas.draw_set_transform(from, from.angle_to_point(to))
-	var x: float = 0.0
-	while x < length:
-		var width: float = minf(sheet.frame_size.x, length - x)
-		var part := Rect2(sheet.region(frame).position, Vector2(width, sheet.frame_size.y))
-		canvas.draw_texture_rect_region(sheet.texture, Rect2(Vector2(x, -sheet.pivot.y), part.size), part)
-		x += width
-	canvas.draw_set_transform(Vector2.ZERO)
+	sheet.draw_along(canvas, sheet.frame_at(sheet.pick(["loop"]), clock - item["start"], item["id"]), from, to)

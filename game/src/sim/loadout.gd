@@ -32,9 +32,9 @@ func copy() -> Loadout:
 	return from_data(to_data().duplicate(true))
 
 
-## Grade of a node that works in this version of the game, 0 when it is not lit.
+## Grade of a node, 0 when it is not lit.
 func grade(content: Content, id: String) -> int:
-	if not content.yggdrasil.has(id) or content.yggdrasil[id]["effect"] == "coming":
+	if not content.yggdrasil.has(id):
 		return 0
 	return mini(nodes.get(id, 0), content.yggdrasil[id]["costs"].size())
 

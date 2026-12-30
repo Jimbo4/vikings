@@ -207,7 +207,7 @@ func test_yggdrasil_grows_from_one_point() -> void:
 		_tap("tree/node_nest_egg")
 		check(not _player.tap_button("tree/node_laguz"), "the lines are still running")
 		_player.play(TreeScreen.REVEAL_SECONDS + 0.1)
-		check(not _player.tap_button("tree/node_harpoon"), "still to come")
+		check(not _player.tap_button("tree/node_harpoon"), "after the war horn")
 		_tap("tree/node_laguz")
 		check(_player.has_text(tr("node.laguz.effect")) and not tree.loadout.nodes.has("laguz"), "the first touch explains")
 		_tap("tree/node_laguz")

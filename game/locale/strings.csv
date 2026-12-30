@@ -19,6 +19,8 @@ tower.sacred_oak.name,Sacred Oak,Quercia sacra
 tower.sacred_oak.desc,"Many light leaves chase the fliers, and only them.","Tante foglie leggere inseguono i volanti, e solo loro."
 tower.war_horn.name,War Horn,Corno di guerra
 tower.war_horn.desc,"Its wave hits and pushes back everyone in range, on or under the water.","La sua onda colpisce e respinge tutti nel raggio, sopra e sott'acqua."
+tower.harpoon.name,Harpoon,Arpione
+tower.harpoon.desc,"Pierces everyone in a straight line, even underwater, and drags the first one back.","Trafigge tutti in linea retta, anche sott'acqua, e trascina indietro il primo."
 rune.kenaz.name,Kenaz,Kenaz
 rune.kenaz.desc,The shot sets fire.,Il colpo incendia.
 rune.kenaz.numbers,"{dps} damage a second + {damage_ratio} of the hit, {duration} s","{dps} danni al secondo + {damage_ratio} del colpo, {duration} s"

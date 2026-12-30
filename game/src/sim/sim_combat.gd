@@ -7,6 +7,8 @@ const SHARD_SPEED := 7.0 / SimState.TICK_RATE
 ## Towers do not aim at who is still out of sight.
 const TOP_EDGE := -0.6
 const STRAY_SHARD_TICKS := 6
+## Tiles between the shots of a piercing volley when they leave.
+const ABREAST := 0.35
 ## Between two rings of the same volley.
 const WAVE_GAP := 4
 ## Secondary effects reach every altitude, except under water: see SimDiving.
@@ -137,6 +139,8 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 		shot.fan = (i + 1) / 2 * (-1 if i % 2 == 1 else 1)
 		if profile.guided:
 			_chase(shot, target, profile.speed)
+		elif profile.pierce:
+			_throw(shot, target, profile)
 		elif profile.wave:
 			shot.destination = tower.pos
 			_set_flight(shot, profile.flight_ticks + i * WAVE_GAP)
@@ -192,6 +196,19 @@ static func _chase(shot: Projectile, target: Enemy, speed: float) -> void:
 	_set_flight(shot, SimState.TICK_RATE * 5)
 
 
+## Straight on beyond the target. The shots of a volley leave side by side and cross on it.
+static func _throw(shot: Projectile, target: Enemy, profile: ShotProfile) -> void:
+	shot.origin += shot.origin.direction_to(target.pos).orthogonal() * shot.fan * ABREAST
+	shot.pos = shot.origin
+	shot.way = shot.origin.direction_to(target.pos)
+	shot.destination = shot.origin + shot.way * profile.attack_range
+	shot.speed = profile.speed
+	shot.chain.drag = profile.drag
+	if profile.seek_range > 0.0:
+		shot.target = target
+	_set_flight(shot, ceili(profile.attack_range / profile.speed))
+
+
 static func _set_flight(shot: Projectile, flight_ticks: int) -> void:
 	shot.ticks_left = flight_ticks
 	shot.ticks_total = flight_ticks
@@ -201,6 +218,9 @@ static func _step_projectile(s: SimState, shot: Projectile) -> void:
 	shot.ticks_left -= 1
 	if shot.target != null and not shot.target.alive:
 		shot.target = _closest(s, shot.pos, shot.profile.seek_range, shot.profile.targets, shot.chain) if shot.generation == 1 and shot.profile.seek_range > 0.0 else null
+	if shot.way != Vector2.ZERO:
+		_pierce(s, shot)
+		return
 	if not shot.guided:
 		if shot.target != null:
 			shot.destination = shot.target.pos + shot.aside
@@ -216,23 +236,52 @@ static func _step_projectile(s: SimState, shot: Projectile) -> void:
 		_land(s, shot)
 
 
-## Impact: lightning, direct hits, ground, then shards.
+## Everybody on the way, one after the other. A shot that seeks bends towards its target
+## until it goes through it.
+static func _pierce(s: SimState, shot: Projectile) -> void:
+	if shot.target != null:
+		if shot.chain.has_struck(shot.target, 1, "shot"):
+			shot.target = null
+		elif shot.pos != shot.target.pos:
+			shot.way = shot.pos.direction_to(shot.target.pos)
+	var from: Vector2 = shot.pos
+	shot.pos += shot.way * shot.speed
+	shot.destination = shot.pos + shot.way * shot.speed * shot.ticks_left
+	var met: Array[Enemy] = s.enemies.filter(func(enemy: Enemy) -> bool:
+		return enemy.alive and enemy.current_layer() & shot.profile.targets and not shot.passed.has(enemy.id) \
+				and Geometry2D.get_closest_point_to_segment(enemy.pos, from, shot.pos).distance_to(enemy.pos) <= shot.area + enemy.radius)
+	met.sort_custom(func(a: Enemy, b: Enemy) -> bool:
+		var gap: float = (a.pos - b.pos).dot(shot.way)
+		return gap < 0.0 if gap != 0.0 else a.id < b.id)
+	for enemy: Enemy in met:
+		shot.passed.append(enemy.id)
+		if enemy.alive and (shot.profile.seeks or not SimElites.dodges(s, enemy)):
+			_strike(s, shot, [enemy], enemy.pos, shot.strikes == 0)
+			shot.strikes += 1
+
+
 static func _land(s: SimState, shot: Projectile) -> void:
-	var profile: ShotProfile = shot.profile
 	var struck: Array[Enemy] = _struck_by(s, shot)
-	if shot.generation == 1 and not profile.seeks and not profile.wave:
+	if shot.generation == 1 and not shot.profile.seeks and not shot.profile.wave:
 		struck = struck.filter(func(enemy: Enemy) -> bool: return not SimElites.dodges(s, enemy))
+	_strike(s, shot, struck, shot.pos, true)
+
+
+## Impact: lightning, direct hits, ground, then shards. Lightning and shards come only
+## from the first one of a shot.
+static func _strike(s: SimState, shot: Projectile, struck: Array[Enemy], pos: Vector2, is_first: bool) -> void:
+	var profile: ShotProfile = shot.profile
 	s.emit("impact", {
-		"projectile": shot.id, "kind": shot.kind, "generation": shot.generation, "pos": shot.pos, "hits": struck.size(),
+		"projectile": shot.id, "kind": shot.kind, "generation": shot.generation, "pos": pos, "hits": struck.size(),
 		"stopped": SimEffects.is_stopped(s, struck, shot.damage, shot.chain),
 	})
 	if profile.bolt and shot.generation == 1 and not struck.is_empty():
 		s.emit("lightning", {"from": shot.origin, "to": struck[0].pos, "enemy": struck[0].id, "generation": 1})
 	# Lightning goes first, so it can still use the statuses that the hit consumes.
-	if profile.chain_jumps > 0 and not struck.is_empty():
+	if is_first and profile.chain_jumps > 0 and not struck.is_empty():
 		_lightning(s, struck[0], shot, profile)
 	# A ring leaves its element under every boat, a shot where it lands.
-	var places: Array[Vector2] = [shot.pos]
+	var places: Array[Vector2] = [pos]
 	if profile.wave and shot.generation == 1:
 		places.assign(struck.map(func(enemy: Enemy) -> Vector2: return enemy.pos))
 	var on_water: bool = not shot.guided and not shot.stray
@@ -245,8 +294,8 @@ static func _land(s: SimState, shot: Projectile) -> void:
 	if profile.chill > 0 and on_water:
 		for place: Vector2 in places:
 			SimZones.strike(s, place, "cold", profile, shot.damage, shot.chain, shot.generation)
-	if profile.shard_count > 0 and shot.generation == 1 and s.content.rules["max_generations"] > 1:
-		_scatter(s, profile, shot.pos, shot.chain, profile.shard_count, shot.damage * profile.shard_factor, 2)
+	if is_first and profile.shard_count > 0 and shot.generation == 1 and s.content.rules["max_generations"] > 1:
+		_scatter(s, profile, pos, shot.chain, profile.shard_count, shot.damage * profile.shard_factor, 2)
 
 
 static func _source(shot: Projectile) -> String:

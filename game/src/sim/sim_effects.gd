@@ -97,7 +97,11 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 	# Last, so that the water of a hit helps the next one and not itself.
 	if profile.soaks and enemy.alive:
 		soak(s, enemy)
-	SimMovement.push(s, enemy, profile.push, profile.soaks)
+	var tiles: float = profile.push
+	if generation == 1:
+		tiles += chain.drag
+		chain.drag = 0.0
+	SimMovement.push(s, enemy, tiles, profile.soaks)
 	if profile.specials.has("sweep") and generation == 1:
 		SimCombat.sweep(s, enemy, profile)
 
