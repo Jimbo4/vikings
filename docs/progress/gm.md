@@ -8,9 +8,11 @@
 
 **Fatto:** gruppi B e R online con la grafica provvisoria (26.12.30-bf7aeb3), controllati da GM dall'avvio vero e sul sito. GM ha corretto il pulsante dell'ondata, che era quasi invisibile (`UiKit.lower_top` leggeva il tema di Godot).
 
-**In corso:** gruppo S (D-042). DEV ha finito (66d97c5) e GM l'ha provato; manca il giro di QA sui valori: con quelli di partenza il bot inesperto perde sempre.
+**Fatto:** gruppo S online (26.12.30-5031f8f) con i valori di D-044, controllato sul sito con tocchi simulati.
 
-**Prossimo passo:** decidere sulla proposta di QA, DEV la applica, prova breve, pubblicazione, controllo del sito, avviso all'utente. L'utente ha scelto i tre quarti (D-043): ART lavora al gruppo G, che esce dopo il gruppo S.
+**In corso:** gruppo G, ridisegno a tre quarti (D-043). ART ha consegnato terreno e torri, approvati, e prosegue con i nemici. DEV e QA sono fermi.
+
+**Prossimo passo:** approvare la tavola finale di ART, poi esportazione unica, integrazione di DEV, giro unico di QA (riconoscibilità, Yggdrasil con Quercia e Corno nel sorteggio), pubblicazione. Raccogliere i pareri dell'utente sul gruppo S. Da sistemare con il gruppo G: numero di versione poco leggibile sul menù.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
