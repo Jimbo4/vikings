@@ -9,7 +9,7 @@
 - [x] 4) via il conto alla rovescia, ritmo al 75%; QA avvisato
 - [x] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; GM avvisato
 - [x] 6a) pannello unico in basso (`panel`, `panel_pause`, `panel_tower`)
-- [ ] 6b) livelli a rettangoli (`level_cards*`), via la carta nautica
+- [x] 6b) livelli a rettangoli (`level_cards*`), via la carta nautica
 - [ ] 6c) Yggdrasil che si scopre (`tree_1`-`3`), `TREE_SEASON` alzato, via la riassegnazione
 - [ ] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
 - [ ] 7) prova finale unica: avvio vero e browser
@@ -21,6 +21,7 @@
 **Da sapere:**
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
 - Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna torri e nemici (prospettiva ancora da scegliere). Arciere e Totem cambiano un colore, per non sembrare Lanciere e Quercia.
+- Livelli: `LevelsScreen` (scorrimento) e `LevelCard` (una scheda, con le viste vere della partita ferme all'inizio). Un livello di `voyage.json` senza dati ha una mappa finta e "In arrivo".
 - Pannello: `BattleLayout` (misure di ART a 480 e 585, in mezzo si interpola), `Hud` prima riga, `HomePanel` le altre due, `PausePanel` in pausa. Un tocco su chi arriva spiega l'ondata; lì sta anche il cambio di runa di Ripensamento. "Ricomincia" chiede conferma al primo tocco.
 - Spiegazione al tocco: `Battle.explained` e `src/ui/info_panel.gd`; numeri delle rune in `rune.<id>.numbers`, riempiti dai dati per una e due copie. Il gioco non si ferma.
 - Storia: `src/ui/story.gd`, frasi `story.<livello>.<n>`, chi parla in `narrator` del livello. Si racconta entrando dalla scelta dei livelli, non con "Riprova". Nelle prove `ScreenPlayer.hear_story()` la salta.

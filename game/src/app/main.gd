@@ -1,6 +1,6 @@
 class_name Main
 extends Control
-## Entry point: checks the data, then moves between title, map and match.
+## Entry point: checks the data, then moves between title, levels and match.
 
 var battle := Battle.new()
 
@@ -31,9 +31,9 @@ func _ready() -> void:
 
 func _open_title(note: String = "") -> void:
 	var title := TitleScreen.new(not _save.match_data.is_empty(), _save.tree.available(_content), _save.settings.is_on("sound"), note)
-	title.levels_pressed.connect(_open_map)
+	title.levels_pressed.connect(_open_levels)
 	title.continue_pressed.connect(_continue_match)
-	title.tree_pressed.connect(_open_tree.bind(_go_to_title))
+	title.tree_pressed.connect(_open_tree)
 	title.encyclopedia_pressed.connect(func() -> void:
 		battle.sounds.play("ui_open")
 		_open_encyclopedia("towers"))
@@ -43,30 +43,23 @@ func _open_title(note: String = "") -> void:
 	battle.cover(title)
 
 
-func _open_map() -> void:
-	_show_map(battle.simulation.state.level_id)
+func _open_levels() -> void:
+	_show_levels(battle.simulation.state.level_id)
 	battle.sounds.play("ui_open")
 
 
-func _show_map(level: String) -> void:
-	var map := MapScreen.new(_content, _save.progress, _save.tree, battle.sounds, level)
-	map.chosen.connect(_play)
-	map.closed.connect(_go_to_title)
-	map.tree_pressed.connect(func() -> void: _open_tree(_go_back.bind(map.level)))
-	battle.cover(map)
+func _show_levels(level: String) -> void:
+	var levels := LevelsScreen.new(_content, _save.progress, _save.tree.available(_content), battle.sounds, level)
+	levels.chosen.connect(_play)
+	levels.closed.connect(_go_to_title)
+	battle.cover(levels)
 
 
-## `back` is where the player comes from.
-func _open_tree(back: Callable) -> void:
+func _open_tree() -> void:
 	var tree := TreeScreen.new(_content, _save.tree, battle.sounds, _save.write)
-	tree.closed.connect(back)
+	tree.closed.connect(_go_to_title)
 	battle.cover(tree)
 	battle.sounds.play("ui_open")
-
-
-func _go_back(level: String) -> void:
-	battle.sounds.play("ui_close")
-	_show_map(level)
 
 
 func _go_to_title() -> void:
@@ -100,7 +93,7 @@ func _play(level: String, difficulty: String) -> void:
 func _continue_match() -> void:
 	var simulation: Simulation = _save.open_match(_content)
 	if simulation == null:
-		_open_map()
+		_open_levels()
 		return
 	battle.open_match(simulation)
 	battle.uncover()
@@ -109,6 +102,6 @@ func _continue_match() -> void:
 
 func _leave_battle() -> void:
 	if battle.simulation.is_over():
-		_open_map()
+		_open_levels()
 	else:
 		_open_title()

@@ -106,12 +106,12 @@ func _do(action: String, value: String) -> void:
 		"press":
 			_player.tap_button(value)
 		"marks":
-			# The map keeps the object it was given.
+			# The screen keeps the object it was given.
 			var progress: Progress = Progress.from_data(JSON.parse_string(value))
 			_battle.save.progress.rubies = progress.rubies
 			_battle.save.progress._marks = progress._marks
-			if _battle._cover is MapScreen:
-				_battle._cover._build()
+			if _battle._cover is LevelsScreen:
+				_battle._cover.arrange(_battle.layout)
 		"seen":
 			_see(value)
 		"nodes":

@@ -3,7 +3,7 @@ extends Control
 ## The game screen: runs the simulation in real time, turns the choices of the
 ## player into moves and keeps views and panels up to date.
 
-## The player goes back to the map or to the title.
+## The player goes back to the levels or to the title.
 signal left
 
 ## Longest catch-up after a stall, in simulation steps.
@@ -51,7 +51,7 @@ var _veil := ColorRect.new()
 ## Null until the first match.
 var _panels: BattlePanels
 var _touches := FieldTouches.new(self)
-## Title or map in front of the battle, null while playing.
+## Title or levels in front of the battle, null while playing.
 var _cover: Screen
 
 

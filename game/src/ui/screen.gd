@@ -1,6 +1,6 @@
 class_name Screen
 extends Control
-## A page that covers the battle: title, map. The battle waits behind it.
+## A page that covers the battle: title, levels, tree. The battle waits behind it.
 
 
 ## Places everything again when the canvas changes shape.

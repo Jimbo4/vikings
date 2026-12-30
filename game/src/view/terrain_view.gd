@@ -17,6 +17,8 @@ var grid: SimGrid
 var map: Array
 ## Rows of shore drawn below the map.
 var shore_rows: int = 3
+## Symbol of everything below the map.
+var below: String = "V"
 
 var _step: int = -1
 var _mountains: Array[Mountains] = []
@@ -56,7 +58,7 @@ func advance(seconds: float) -> void:
 ## Symbol of a cell; outside the map the border repeats, below it is the shore.
 func _symbol(cell: Vector2i) -> String:
 	if cell.y >= grid.height:
-		return "V"
+		return below
 	return map[maxi(cell.y, 0)][clampi(cell.x, 0, grid.width - 1)]
 
 

@@ -189,9 +189,10 @@ ui.victory,Victory!,Vittoria!
 ui.defeat,Fjord fallen,Fiordo caduto
 ui.again,Try again,Riprova
 ui.next,Onward,Avanti
-ui.map,Map,Mappa
+ui.map,Levels,Livelli
 ui.continue,Continue,Continua
 ui.coming,Coming soon,In arrivo
+ui.win_level_first,First win {level},Prima vinci {level}
 ui.win_first,First win on {difficulty},Prima vinci a {difficulty}
 ui.damaged_save,The save file was damaged: starting over.,Salvataggio rovinato: si riparte da zero.
 difficulty.easy,Easy,Facile
