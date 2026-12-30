@@ -6,7 +6,7 @@
 1. [x] Quattro gradini per le dieci torri: semplice, blu, viola con bandiera a punta, oro (`idle_1..4`, `attack_1..4`). `ui/upgrade` (freccia sopra la torre, perno alla base), `ui/slot_empty`, `projectiles/layer_ansuz`. Esportati.
 2. [x] Ansuz in tre misure, `bindrunes/odin_spear`, `bindrunes/open_sky`, `tree/node_big_clan`: approvati da QA ed esportati.
    - **Colore delle rune (D-050):** dato unico in `art/runes.toml`, esportato in `game/assets/runes.json` (`{"kenaz": "#d23a47", ...}`). Lo usano già le tessere.
-   - [ ] Quando DEV ha tolto gli archi: cancellare `sprites/effects/elite_*` e i file esportati.
+   - [x] Archi delle élite cancellati (sorgenti ed esportati): tinta e aura le disegna il gioco.
 3. [x] Tavola di prova dei tre mondi: approvata da GM (correzioni in fondo a `docs/m2.md`).
 4. [x] **Scelta del livello (T1), esportata.** Riferimenti: `uv run pix scene level_choice_1` (schermo corto), `_2`, `_3` (lungo), `_locked`, `_tablet`.
    - `views/home_fjord`, `views/ice_sea`, `views/kraken_mouth`: 360x640. Orizzontale: centrate. Verticale: la riga 466 dell'illustrazione coincide con il bordo superiore dei pannelli, così barca e Kraken restano sempre visibili. Se lo schermo è più grande, fuori si continua con il colore della prima e dell'ultima riga.

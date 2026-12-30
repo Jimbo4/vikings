@@ -135,66 +135,26 @@ animation = "idle"
 frame = 1
 at = [247, 415]
 [[effect]]
-sprite = "elite_kenaz"
-cell = [4.9, 2.5]
-animation = "small"
-frame = 0
-[[effect]]
 sprite = "runes/kenaz"
 cell = [4.9, 0.7916666666666667]
-[[effect]]
-sprite = "elite_thurisaz"
-cell = [7.2, 4.9]
-animation = "large"
-frame = 0
 [[effect]]
 sprite = "runes/thurisaz"
 cell = [7.2, 2.65]
 [[effect]]
-sprite = "elite_isa"
-cell = [2.6, 5.6]
-animation = "small"
-frame = 0
-[[effect]]
 sprite = "runes/isa"
 cell = [2.6, 4.391666666666667]
-[[effect]]
-sprite = "elite_berkano"
-cell = [2.9, 8.2]
-animation = "small"
-frame = 1
 [[effect]]
 sprite = "runes/berkano"
 cell = [2.9, 6.2]
 [[effect]]
-sprite = "elite_hagalaz"
-cell = [8.2, 8.9]
-animation = "small"
-frame = 0
-[[effect]]
 sprite = "runes/hagalaz"
 cell = [8.2, 6.858333333333334]
-[[effect]]
-sprite = "elite_raidho"
-cell = [7.6, 15.1]
-animation = "small"
-frame = 1
 [[effect]]
 sprite = "runes/raidho"
 cell = [7.6, 12.391666666666666]
 [[effect]]
-sprite = "elite_uruz"
-cell = [6.4, 11.8]
-animation = "large"
-frame = 0
-[[effect]]
 sprite = "runes/uruz"
 cell = [6.4, 9.55]
-[[effect]]
-sprite = "elite_laguz"
-cell = [2.6, 14]
-animation = "small"
-frame = 1
 [[effect]]
 sprite = "runes/laguz"
 cell = [2.6, 12.291666666666666]

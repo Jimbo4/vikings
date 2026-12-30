@@ -107,7 +107,7 @@ Ordine dal fondo: `layer_ansuz` (due scie bianche lunghe), `layer_laguz` (l'onda
 
 ## Élite
 
-`effects/elite_<runa>` si disegna **sopra** il nemico, sul suo pivot: mezzo anello aperto dietro, con due oggetti della runa sulle punte. Mai un anello chiuso, mai raggi (D-006). `small` per barche piccole, nuotatori e volanti, `large` da `shield_ship` in su. La runa resta sopra la testa. Alla morte `effects/rune_drop` una volta sotto la runa, poi `effects/rune_trail` lungo il volo verso la sacca.
+Il gioco le tinge con il colore della loro runa (`runes.json`, D-050): velo sullo sprite, contorno e alone che respira, tutti ricavati dalla sagoma. Non servono disegni dedicati: basta che lo sprite abbia un bordo pulito, perché il contorno lo segue. La runa resta sopra la testa. Alla morte `effects/rune_drop` una volta sotto la runa, poi `effects/rune_trail` lungo il volo verso la sacca.
 
 ## Rune e bindrune (D-006)
 
