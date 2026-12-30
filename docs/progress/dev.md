@@ -16,7 +16,6 @@
 - Un dito manda due pressioni (mouse simulato e tocco vero): ciò che si chiude con un tocco va chiuso al rilascio, altrimenti la seconda arriva a quello che c'è sotto (era successo con la storia).
 - `tests/qa/real_launch.gd` va adeguato da QA a schede dei livelli e storia; provato con una copia adattata fuori dal repository.
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
-- Lanciere, Arciere, Idolo, Totem e Draugr usano suoni di altri: `SHARED` in `src/audio/sound_bank.gd`. Un suono con il loro nome ha la precedenza.
 - Montagne: sporgono di 14 px sulla casella dietro, quindi prati e zattere si disegnano dopo (`TerrainView._draw_land`): una casella libera non è mai coperta.
 - Livelli: `LevelsScreen` (scorrimento) e `LevelCard` (una scheda, con le viste vere della partita ferme all'inizio). Un livello di `voyage.json` senza dati ha una mappa finta e "In arrivo".
 - Pannello: `BattleLayout` (misure di ART a 480 e 585, in mezzo si interpola), `Hud` prima riga, `HomePanel` le altre due, `PausePanel` in pausa. Un tocco su chi arriva spiega l'ondata; lì sta anche il cambio di runa di Ripensamento. "Ricomincia" chiede conferma al primo tocco.
