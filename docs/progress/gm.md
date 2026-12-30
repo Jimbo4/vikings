@@ -8,9 +8,9 @@
 
 **Fatto:** gruppi B e R online con la grafica provvisoria (26.12.30-bf7aeb3), controllati da GM dall'avvio vero e sul sito. GM ha corretto il pulsante dell'ondata, che era quasi invisibile (`UiKit.lower_top` leggeva il tema di Godot).
 
-**In corso:** gruppo S (D-042, secondo giro di pareri), piano in `docs/m2.md`. Assegnato a DEV e ART; QA parte al passo 4 di DEV.
+**In corso:** gruppo S (D-042). DEV ha finito (66d97c5) e GM l'ha provato; manca il giro di QA sui valori: con quelli di partenza il bot inesperto perde sempre.
 
-**Prossimo passo:** mostrare all'utente `art/build/compare_views.png` (tre quarti contro vista dall'alto) e chiedere quale preferisce; approvare le schermate finte di ART; poi, a passi di DEV finiti, prova di GM e pubblicazione.
+**Prossimo passo:** decidere sulla proposta di QA, DEV la applica, prova breve, pubblicazione, controllo del sito, avviso all'utente. L'utente deve ancora scegliere la prospettiva (`art/build/compare_views.png`; GM e ART consigliano tre quarti con rocce più basse): fino ad allora nessun ridisegno.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
