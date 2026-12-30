@@ -379,3 +379,10 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Aquile:** non si toccano. La soglia "una torre sola" (30%) passa da medio a difficile e diventa "mai meglio dell'esperto con tutte le torri".
 - **Zattere e lastre:** nei livelli 1 e 2 non fanno vincere di più perché le mappe non hanno stretti da chiudere (ipotesi di QA, che questo gruppo verifica). Si rivedono le due mappe; G-29 resta valido per tutti i livelli.
 - **Difficile:** 2,5 / 2,4 / 2,5 e ondata 11 più dolce, come proposto; si ricontrolla nello stesso giro.
+
+## D-055: tre classi di nemici, e una lista unica delle attività
+**Data:** 30/12/2026. Richieste dell'utente.
+- **1, 2 o 3 cuori:** piccoli 1 (Barchino, Corvo di Hel, Anguilla), medi 2 (Barca dello sciamano, Nave incendiaria), grandi 3 (Nave scudata, Drago di Hel). Serpente del fiordo da 1 a 3, secondo i pezzi rimasti. Sostituisce il massimo di 2 chiesto in precedenza.
+- **Scelta di GM:** i Guardiani con la torre restano a 2, perché arrivano comunque e sono un premio; i boss tolgono un cuore per tacca intera. La grandezza si deve capire dal disegno, e la scheda del nemico mostra i cuori.
+- **Il Draugr nuotatore diventa un'anguilla:** stesse regole.
+- **`docs/backlog.md`** è l'unico elenco di ciò che resta da fare.

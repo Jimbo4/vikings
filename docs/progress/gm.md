@@ -18,6 +18,8 @@
 
 **Prossimo passo:** pareri dell'utente, che hanno la precedenza; decidere sui valori di QA per il gruppo U, provarlo dall'avvio vero, pubblicare, avvisare. Poi piano del gruppo D (tutorial, accessibilità, musica, telefoni veri). Se Godot resta fermo all'avvio sul Mac è il servizio audio bloccato: `--audio-driver Dummy`.
 
+**Lista completa di ciò che resta da fare: `docs/backlog.md`.** Dopo il gruppo U vengono V (nemici e boss finali) e W (Yggdrasil e torri nuove), poi D.
+
 **Da sapere:**
 - **L'utente è lontano dal computer per qualche giorno dal 30/12/2026:** niente file locali; tutto ciò che deve vedere o sentire va dentro il gioco online, senza pagine a parte (D-046).
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.

@@ -72,7 +72,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | ID | M | Requisito | Verifica |
 |---|---|---|---|
 | A-01 | M2 | Campo di gioco: caselle da 32x32 px; interfaccia, ciurma e riva alla base di 270x585 (minimo 270x480). Il campo si mostra a 3/4 della scala dell'interfaccia; tavolozza unica e limitata, contorno blu notte | Controllo automatico dei colori |
-| G-33 | M2 | Un boss che arriva a riva porta via tanti vichinghi quante sono le tacche ancora intere; la barra lo mostra per tutta la lotta | Test su ogni numero di tacche; prova dall'avvio vero |
+| G-34 | M2 | Un boss che arriva a riva porta via tanti vichinghi quante sono le tacche ancora intere; la barra lo mostra per tutta la lotta | Test su ogni numero di tacche; prova dall'avvio vero |
 | A-10 | M2 | Ogni livello ha un mondo proprio, secondo `vision.md`; torri e nemici si leggono su tutti e tre | Miniature affiancate e in grigio |
 | A-02 | M1 | Strumento riutilizzabile per creare, animare, controllare ed esportare gli sprite | Tutti gli asset si rigenerano con un comando, con risultato identico |
 | A-03 | M1 | Torri, nemici e quote si distinguono a grandezza reale | QA li riconosce in miniatura e in scala di grigi |

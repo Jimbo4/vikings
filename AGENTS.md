@@ -2,7 +2,7 @@
 
 **Next Stop Valhalla** (nome del progetto: `vikings`) è un tower defense roguelike in pixel art, a tema vichingo, per iOS e Android. È gratuito, con pubblicità a fine livello e un acquisto unico da 2,99 € che la toglie per sempre.
 
-**Se riprendi un lavoro interrotto, parti da `docs/progress/<ruolo>.md`.** Altrimenti leggi nell'ordine: questo file, `docs/vision.md`, `docs/requirements.md`, `docs/decisions.md` e il piano della milestone in corso (`docs/m1.md`). Gli altri documenti servono solo se riguardano il tuo compito.
+**Tutto ciò che resta da fare è in `docs/backlog.md`.** Se riprendi un lavoro interrotto, parti da lì e da `docs/progress/<ruolo>.md`. Altrimenti leggi nell'ordine: questo file, `docs/vision.md`, `docs/requirements.md`, `docs/decisions.md` e il piano della milestone in corso (`docs/m2.md`). Gli altri documenti servono solo se riguardano il tuo compito.
 
 ## Ruoli
 

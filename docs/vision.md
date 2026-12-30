@@ -224,18 +224,18 @@ I nemici si dividono in **classi**: grandezza e modo di muoversi dicono subito c
 | Classe | Nemico | Quota | Domanda alla difesa | Vichinghi persi | Milestone |
 |---|---|---|---|---|---|
 | Piccoli | Barchino | galleggiante | Hai abbastanza colpi? | 1 | M1 |
-| Grandi | Nave scudata | galleggiante | Hai abbastanza danno? Tantissima vita, e ogni colpo conta per intero (D-049) | 2 | M1 |
-| A pezzi | **Serpente del fiordo** | galleggiante | Sai colpire più punti insieme? | 1 o 2 | M1 |
+| Grandi | Nave scudata | galleggiante | Hai abbastanza danno? Tantissima vita, e ogni colpo conta per intero (D-049) | 3 | M1 |
+| A pezzi | **Serpente del fiordo** | galleggiante | Sai colpire più punti insieme? | da 1 a 3, secondo i pezzi rimasti | M1 |
 | Volanti piccoli | Corvo di Hel | volante | Copri l'aria? Arrivano a stormi | 1 | M1 |
-| Volanti grandi | **Drago di Hel** | volante | Hai danno contro l'aria, non solo copertura? | 2 | M1 |
-| Piccoli | **Draugr nuotatore** | si immerge | Sai colpire sott'acqua, o aspettare che riemerga? | 1 | livello 1 |
-| Grandi | Barca dello sciamano | galleggiante | Sai chi eliminare prima? Cura i vicini | 2 | M2 |
-| Grandi | Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | 2 | M2 |
+| Volanti grandi | **Drago di Hel** | volante | Hai danno contro l'aria, non solo copertura? | 3 | M1 |
+| Piccoli | **Anguilla** (era il Draugr) | si immerge | Sai colpire sott'acqua, o aspettare che riemerga? | 1 | livello 1 |
+| Medi | Barca dello sciamano | galleggiante | Sai chi eliminare prima? Cura i vicini | 2 | M2 |
+| Medi | Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | 2 | M2 |
 | **Boss** | Kraken in ferie | si immerge | Sai liberare le torri che spegne con i tentacoli? Dettagli in `docs/m2.md`, gruppo C | 5 | livello 3 |
 
 ### Chi si immerge
 
-Un nemico immerso si vede come una sagoma scura con le bolle: lo colpiscono solo le torri che arrivano ai **sommersi** (Catapulta, Corno, Arpione). Il Draugr alterna pochi secondi sopra e sotto; il Serpente del fiordo si immerge tutto intero a tratti. Nessun nemico comune resta sott'acqua per sempre, quindi il Lanciere ha sempre un momento buono. Il vapore (fuoco + gelo) li fa emergere.
+Un nemico immerso si vede come una sagoma scura con le bolle: lo colpiscono solo le torri che arrivano ai **sommersi** (Catapulta, Corno, Arpione). L'Anguilla alterna pochi secondi sopra e sotto; il Serpente del fiordo si immerge tutto intero a tratti. Nessun nemico comune resta sott'acqua per sempre, quindi il Lanciere ha sempre un momento buono. Il vapore (fuoco + gelo) li fa emergere.
 
 ### I Guardiani
 
