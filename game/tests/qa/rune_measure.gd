@@ -3,6 +3,8 @@ extends RefCounted
 
 const Together := preload("res://tests/qa/together.gd")
 const SECONDS := 20
+## Early enough for the whole wave, too late for a second one within SECONDS.
+const FIRST_CHARGE := 0.9
 const TOWER_CELL := Vector2i(4, 6)
 const AHEAD := Vector2(4.5, 5.0)
 const TOUGH: Dictionary = {"hp": 1000000.0}
@@ -159,7 +161,8 @@ func _work(index: int) -> void:
 		job["effects"].append("uruz")
 	if inscribed.seeks and (inscribed.attack_range > plain.attack_range or inscribed.cooldown_ticks < plain.cooldown_ticks):
 		job["effects"].append("raidho")
-	if inscribed.attack_range > plain.attack_range * FAR:
+	# A tower that already sees everything charges in less time instead.
+	if inscribed.attack_range > plain.attack_range * FAR or (is_inf(plain.attack_range) and inscribed.cooldown_ticks < plain.cooldown_ticks):
 		job["effects"].append("ansuz")
 	job["scenes"] = {}
 	job["peak"] = 0
@@ -180,6 +183,11 @@ func _work(index: int) -> void:
 func _measure(job: Dictionary, scene: String, speed: float) -> Dictionary:
 	var lab: Simulation = Laboratory.create(_content, 1)
 	Laboratory.add_tower(lab, job["tower"], TOWER_CELL, job["runes"])
+	# A tower that gathers its strength strikes at once, or its wave would come too late to
+	# show what a rune does.
+	var tower: Tower = lab.state.towers[-1]
+	if "charge" in tower:
+		tower.set("charge", FIRST_CHARGE)
 	_populate(lab, scene, _content.towers[job["tower"]]["attack"]["targets"].has("floating"), speed)
 	var control: float = 0.0
 	var volley: int = 0
