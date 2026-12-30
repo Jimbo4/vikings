@@ -22,13 +22,14 @@
 - M2 gruppo R, punto 1: il tocco su Medio perso dopo la vittoria è un difetto della prova, non del gioco. Se il mouse vero si muove sulla finestra tra pressione e rilascio, Godot annulla il tocco (riprodotto sempre, anche in e65d6c1). `real_launch.gd` ora ignora il puntatore vero.
 - M2 gruppo R, punto 2: `qa/reports/m2-group-r.md`, su 6b5c9ce. Bot adeguato (rune sulla singola torre, élite, immersione, Idolo e Totem), stili `random_cells` e `detour`, nuovo `rune_worth.gd`. Proposta accettata (D-040). `real_launch.gd` adeguato a menù, sacca e sostituzione delle rune.
 - Misura breve sui valori di D-040 fatta: stesso rapporto, ultima sezione.
+- M2 gruppo S, giro unico: `qa/reports/m2-group-s.md`, su 1e2797f e dde94d0. Il bot valuta ogni rotta e ogni linea di volo per conto suo, `balance.py` confronta le torri estratte e usa un inesperto che si difende dai volanti. `real_launch.gd` adeguato a schede, storia ed élite a sorpresa.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Aspettare GM su `raft_reach` 0,85 (in fondo a `qa/reports/m2-group-r.md`): porta `mixed` a difficile al 77%, quindi forse va ritoccato anche `hp_factor`.
-- [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
+- [ ] Aspettare GM sulla proposta del gruppo S (valori in cima al rapporto). Se approvata la applica DEV.
+- [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali, e Yggdrasil con le regole nuove.
 
 ## Da sapere
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
