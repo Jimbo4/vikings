@@ -8,9 +8,9 @@
 
 **Fatto:** gruppi B e R online con la grafica provvisoria (26.12.30-bf7aeb3), controllati da GM dall'avvio vero e sul sito. GM ha corretto il pulsante dell'ondata, che era quasi invisibile (`UiKit.lower_top` leggeva il tema di Godot).
 
-**In corso:** nulla. DEV, ART e QA sono fermi. Zattere ancora poco utili: vedi D-041.
+**In corso:** gruppo S (D-042, secondo giro di pareri), piano in `docs/m2.md`. Assegnato a DEV e ART; QA parte al passo 4 di DEV.
 
-**Prossimo passo:** parere dell'utente sulla prospettiva (`uv run pix scene view45`), poi ART punto 3 del gruppo R: tutti gli asset. Raccogliere i pareri sul gioco nuovo. Da sistemare: numero di versione poco leggibile sul menù.
+**Prossimo passo:** mostrare all'utente `art/build/compare_views.png` (tre quarti contro vista dall'alto) e chiedere quale preferisce; approvare le schermate finte di ART; poi, a passi di DEV finiti, prova di GM e pubblicazione.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.

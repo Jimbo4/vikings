@@ -273,3 +273,20 @@ Rapporto di QA in `qa/reports/m2-group-r.md` (b249186). **Proposta accettata per
 
 ## D-041: zattere, si aspetta il parere di chi gioca
 QA (b9dec70) ha misurato che +25% di portata non basta al bot per vincere di più, e che servirebbe +85%. Non lo applichiamo: quasi il doppio della portata renderebbe la zattera obbligatoria e porterebbe il difficile al 77% per l'esperto. Resta +25% nella versione online (bf7aeb3), **G-29 resta aperto**, e si decide dopo che l'utente ha provato la mappa nuova. Raidho da sola non fa vincere: accettato, serve a combinarsi con le altre rune.
+
+## D-042: un tentativo sempre diverso, tutto in basso, più calma
+**Data:** 30/12/2026. Parere dell'utente dopo aver provato bf7aeb3. Regole in `vision.md`, piano in `docs/m2.md`, gruppo S.
+
+**Chiesto dall'utente:** rotte casuali; oro iniziale per una sola scelta; solo il Lanciere all'inizio e torri estratte a caso (ondate 4, 8, 12, 16; la prima contro i volanti, la seconda contro i sommersi, e i nemici corrispondenti solo da lì); 20 ondate; élite casuali con garanzia alla terza ondata; gioco più lento; meno terra in alto; ondate solo a comando; spiegazione al tocco; pannello unico in basso; livelli come rettangoli da scorrere; Yggdrasil che si scopre da un punto solo, senza riassegnazione; libro antico al posto dell'Enciclopedia, con i numeri e senza battute; storia a inizio livello; ciurma sparsa e con i nomi.
+
+**Scelte di GM per realizzarlo:**
+- **I Guardiani restano** e chiudono l'ondata prima di ogni sblocco (3, 7, 11, 15): la torre estratta è a bordo.
+- **Totem:** colpisce galleggianti e sommersi, non più i volanti, che la scossa raggiunge saltando. Senza, contro i sommersi ci sarebbe solo la Catapulta e la terza torre sarebbe sempre la stessa. L'Idolo non conta come risposta ai volanti: fa troppo poco danno.
+- **Il Braciere** entra nel sorteggio di ogni livello. Spariscono la scelta della mano e la sua schermata.
+- **Le zattere si comprano dopo la prima torre**, altrimenti chi spende tutto in una zattera ha perso prima di cominciare.
+- **Rotte casuali e zattere (chiude D-041):** ora chiudere un passaggio concentra i nemici, quindi la zattera ha un compito che prima non aveva. `raft_reach` resta 0,25 e si rimisura.
+- **Rubini:** un numero solo per difficoltà (4, 7, 11). Il premio per l'impresa sparisce e il totale resta 66.
+- **"Uno quattro di lato"** in Yggdrasil è letto come quattro rami: due a sinistra e due a destra.
+- **Nome:** L'Edda perduta. L'Edda è la vera raccolta di miti norreni, e le pagine mancanti sono le cose non ancora viste.
+- L'icona incomprensibile accanto al muto era quella delle scosse dello schermo: ora ha una parola accanto.
+- **Prospettiva ancora aperta:** ART prepara la versione vista dall'alto, da confrontare con quella a tre quarti. Nessun ridisegno prima della scelta dell'utente.

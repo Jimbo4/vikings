@@ -11,15 +11,15 @@ Ogni idea deve rafforzarne almeno uno. In caso di conflitto vince quello più in
 1. **Le rune si fondono.** Il momento più bello è "aspetta, cosa succede se metto insieme queste due?". Ogni combinazione ha senso, si vede e può sorprendere.
 2. **Il mare è un'arma.** L'acqua conduce i fulmini, si ghiaccia, brucia, spinge. Non è solo la strada dei nemici.
 3. **Ogni casella conta.** Tanta terra dove costruire e poco oro: le posizioni sono molto diverse tra loro e il percorso si può modificare. Dove metti una torre conta quanto quale torre scegli.
-4. **Si perde ridendo.** Livelli brevi, sconfitte comprensibili e spettacolari, voglia immediata di riprovare.
+4. **Si perde ridendo.** Ogni partita è diversa, sconfitte comprensibili e spettacolari, voglia immediata di riprovare.
 
 ## Una partita
 
-La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e difficile**. Un livello dura 4-6 minuti. Vincendo si ottengono **rubini**, da spendere nell'albero **Yggdrasil** per talenti, torri e potenziamenti permanenti.
+La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e difficile**. Un livello ha 20 ondate e dura 10-14 minuti a velocità normale; si riprende dall'ultima ondata, quindi si può interrompere quando si vuole. Vincendo si ottengono **rubini**, da spendere nell'albero **Yggdrasil** per talenti, torri e potenziamenti permanenti.
 
-1. **Prepara.** Guarda chi arriva nella prossima ondata, trascina torri e zattere sul fiordo. La pausa è sempre disponibile e si può costruire mentre è attiva.
-2. **Difendi.** 10 ondate: la prima ha 1 o 2 nemici, l'ultima al massimo 14. Pochi nemici, ognuno riconoscibile e importante. Chi chiama l'ondata in anticipo riceve oro.
-3. **Fondi e sblocca.** In ogni ondata c'è un nemico **d'élite** che lascia cadere una runa: la incidi su **una singola torre**. Alla fine delle ondate 2, 4, 6 e 8 arriva un **Guardiano**: battilo e sblocchi una torre nuova. Tutto vale per quel livello: ogni tentativo è una build nuova.
+1. **Prepara.** Guarda chi arriva nella prossima ondata, trascina torri e zattere sul fiordo. **Nessun conto alla rovescia:** l'ondata parte solo quando lo decidi tu. All'inizio l'oro basta per una cosa sola.
+2. **Difendi.** 20 ondate: la prima ha 1 o 2 nemici, l'ultima al massimo 16. Pochi nemici, ognuno riconoscibile e importante. Chi chiama l'ondata con nemici ancora in campo riceve una moneta.
+3. **Fondi e sblocca.** A sorpresa arriva un nemico **d'élite** che lascia cadere una runa: la incidi su **una singola torre**. Alle ondate 4, 8, 12 e 16 si aggiunge una **torre estratta a caso**: ogni tentativo è una build nuova.
 4. **Cresci.** A fine livello incassi i rubini, sblocchi qualcosa in Yggdrasil e riparti, con un livello nuovo o con una difficoltà più alta.
 
 ### I tre livelli
@@ -44,11 +44,12 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 
 ### Il fiordo
 
-- Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Tanta terra (D-038):** circa 70 caselle edificabili nel livello 1, coste irregolari e una penisola in mezzo al canale, come in Viking Defense. A limitare è l'oro, non lo spazio: la domanda è *quale* casella.
-- I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. I volanti vanno dritti.
-- **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri, a cui danno **+25% di portata** (D-040), e deviano le barche. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
-- **Si compra trascinando:** torri e zattere si trascinano dal pannello al fiordo; rilasciando su una casella valida si paga e si posa, altrimenti l'oggetto torna al suo posto. Un tocco sulla zattera la ruota, un tocco sulla torre la descrive. L'ultima posa si può annullare finché non se ne fa un'altra o parte l'ondata.
+- Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Terra soprattutto a metà e in basso (D-042):** circa 50 caselle edificabili nel livello 1, coste irregolari. Nelle prime cinque righe, dove arrivano i nemici e la posizione è più forte, al massimo due o tre: chi vuole difendere lì compra le zattere.
+- I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. **Ogni nemico sceglie a caso una rotta tra quelle aperte** (D-042): i passaggi intorno alle isole si usano tutti. Anche i volanti scelgono a caso da dove entrare e dove puntare. Chiudere un passaggio con una zattera toglie quella rotta a tutti.
+- **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri, a cui danno **+25% di portata** (D-040), e deviano le barche. Si comprano dopo aver posato la prima torre, per non restare senza difesa. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
+- **Si compra trascinando:** torri e zattere si trascinano dal pannello al fiordo; rilasciando su una casella valida si paga e si posa, altrimenti l'oggetto torna al suo posto. Un tocco sulla zattera la ruota. **Un tocco su una torre del pannello, su una runa o su un posto bloccato apre la spiegazione**, con i numeri. L'ultima posa si può annullare finché non se ne fa un'altra o parte l'ondata.
 - **Oro in numeri piccoli:** solo interi, da 1 a poche decine. Una torre costa meno di 10, un nemico comune vale 1.
+- **Ritmo tranquillo:** la velocità base è il 75% di quella di prima (D-042). Il pulsante veloce la raddoppia.
 - **Il percorso non è mai mostrato:** il giocatore legge il fiordo e immagina dove passeranno i nemici. Capire come una zattera cambierà la rotta è parte del divertimento.
 - **Caselle speciali:** poche per mappa, con un effetto semplice (per esempio: portata maggiore, oppure "la prima runa vale doppio").
 
@@ -56,6 +57,8 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 
 I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla riva e impazienti di combattere. Quando un nemico supera le difese, uno di loro (o più, se il nemico è grosso) gli salta addosso gridando qualcosa di assurdo, lo porta via con sé e parte per il Valhalla. Per loro è una bella notizia; per te no, perché quando la riva resta vuota il fiordo cade.
 
+- **Sparsi e con un nome (D-042):** niente file ordinate, ma gruppetti disuguali, chi seduto, chi di spalle, chi in disparte. Il nome compare nel fumetto ogni volta che uno parla o salta.
+- **Raccontano la storia:** ogni livello si apre con uno di loro che dice una frase su cosa succede; nel primo sono due, e spiegano obiettivo e comandi.
 - Finché aspettano, reagiscono: esultano, si annoiano, affilano le asce, litigano per chi va prima. **Se li tocchi, parlano:** ognuno ha dieci battute da toccato e dieci da salto, basate su carattere e passioni.
 - **Il grido del salto:** appare in un fumetto, senza fermare il gioco. Le battute escono in ordine casuale e non si ripetono finché non sono finite. L'ultimo rimasto, chiunque sia, grida "Prossima fermata: Valhalla!". I nomi sono in `game/locale/strings.csv`, le battute in `game/locale/vikings.csv`.
 - Ogni livello riparte da dieci.
@@ -75,24 +78,24 @@ I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla 
 
 ## Torri
 
-**Si comincia con due torri complementari:** il Lanciere colpisce solo sull'acqua, l'Arciere solo in aria. Nessuna torre di base copre tutto: guardare *chi* arriva decide *cosa* costruire. Altre 4 si vedono in ombra, con l'ondata in cui arrivano, e si sbloccano battendo i Guardiani. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più; non c'è un numero massimo.
+**Si comincia con una torre sola, il Lanciere (D-042).** Le altre quattro si sbloccano battendo i Guardiani e sono estratte a caso, una volta per partita, tra tutte quelle disponibili: la seconda sa sempre colpire i volanti, la terza i sommersi. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più; non c'è un numero massimo.
 
 Il punto di partenza sono le torri di Viking Defense, reinterpretate con nomi, aspetto e regole nostri. Ognuna ha una **forma d'attacco diversa**, riconoscibile guardando solo il movimento, e simboli chiari per le quote che colpisce.
 
 | Torre | ID | Bersagli | Forma d'attacco | Ispirazione | Quando |
 |---|---|---|---|---|---|
-| **Lanciere** | `spearman` | galleggianti | Lancia rapida su un bersaglio, debole contro le armature | Watchtower | da subito |
-| **Arciere** | `archer` | volanti | Frecce rapide verso l'alto | Sacred Oak | da subito |
-| **Catapulta** | `catapult` | galleggianti, sommersi | Masso ad arco, colpisce un'area, manca i veloci | Catapult | Guardiano |
-| **Idolo di pietra** | `stone_idol` | galleggianti, volanti | Sguardo che insegue e **rallenta**; poco danno | Stone Head | Guardiano |
-| **Totem della tempesta** | `storm_totem` | galleggianti, volanti | **Scossa che si concatena** ai nemici vicini | Sparkling Pillar | Guardiano |
-| **Picco dell'aquila** | `eagle_peak` | volanti, galleggianti | Montagna con un'aquila che piomba, artiglia (**sanguinamento**) e torna a girare | Falcon Cliff | Guardiano |
-| **Braciere** | `brazier` | galleggianti | Portata corta, lascia acqua in fiamme, scioglie il ghiaccio | Greek Fire | dal livello 2 |
-| **Quercia sacra** | `sacred_oak` | volanti | Tante foglie leggere che inseguono bersagli diversi | Sacred Oak | Yggdrasil |
-| **Corno di guerra** | `war_horn` | galleggianti, sommersi | Onda sonora che colpisce e respinge **tutti** nel raggio | Bastion | Yggdrasil |
+| **Lanciere** | `spearman` | galleggianti | Lancia rapida su un bersaglio, debole contro le armature | Watchtower | da subito, sempre |
+| **Arciere** | `archer` | volanti | Frecce rapide verso l'alto | Sacred Oak | estratta, risponde ai **volanti** |
+| **Catapulta** | `catapult` | galleggianti, sommersi | Masso ad arco, colpisce un'area, manca i veloci | Catapult | estratta, risponde ai **sommersi** |
+| **Idolo di pietra** | `stone_idol` | galleggianti, volanti | Sguardo che insegue e **rallenta**; poco danno | Stone Head | estratta |
+| **Totem della tempesta** | `storm_totem` | galleggianti, sommersi | Il fulmine corre nell'acqua; la **scossa si concatena** ai nemici vicini, volanti compresi | Sparkling Pillar | estratta, risponde ai **sommersi** |
+| **Picco dell'aquila** | `eagle_peak` | volanti, galleggianti | Montagna con un'aquila che piomba, artiglia (**sanguinamento**) e torna a girare | Falcon Cliff | estratta, risponde ai **volanti** |
+| **Braciere** | `brazier` | galleggianti | Portata corta, lascia acqua in fiamme, scioglie il ghiaccio | Greek Fire | estratta |
+| **Quercia sacra** | `sacred_oak` | volanti | Tante foglie leggere che inseguono bersagli diversi | Sacred Oak | Yggdrasil, poi estratta; risponde ai **volanti** |
+| **Corno di guerra** | `war_horn` | galleggianti, sommersi | Onda sonora che colpisce e respinge **tutti** nel raggio | Bastion | Yggdrasil, poi estratta; risponde ai **sommersi** |
 | **Arpione** | `harpoon` | galleggianti, sommersi | Trafigge in linea retta e trascina indietro | nostra | Yggdrasil, gruppo C |
 
-Il Menhir è eliminato: una torre che non attacca non piace. Con più di 4 torri da sbloccare, prima di partire si sceglie quali affidare ai Guardiani.
+Il Menhir è eliminato: una torre che non attacca non piace. Le torri comprate in Yggdrasil si aggiungono al sorteggio. Non si sceglie più prima di partire quali affidare ai Guardiani.
 
 **Rune e torri particolari:** la regola della somma vale per ogni forma d'attacco. Per esempio, sul Picco dell'aquila Kenaz dà un'aquila infuocata, Berkano tre aquile, Isa artigli che congelano; sul Totem Thurisaz allunga la catena.
 
@@ -102,7 +105,9 @@ Il Menhir è eliminato: una torre che non attacca non piace. Con più di 4 torri
 
 ### Come si ottengono: i nemici d'élite
 
-In ogni ondata **un nemico è d'élite**: più grosso, con la runa che brilla addosso e un comportamento che anticipa cosa fa quella runa. La striscia della prossima ondata mostra quale runa porta, così ci si può preparare.
+In alcune ondate **un nemico è d'élite**: più grosso, con la runa che brilla addosso e un comportamento che anticipa cosa fa quella runa. L'annuncio della prossima ondata mostra se c'è e quale runa porta.
+
+**Quando arriva (D-042):** dalla seconda ondata, il 35% delle volte. Dopo due ondate di fila senza élite, la successiva ne ha una di sicuro: in 20 ondate le rune sono **almeno 6**, in media circa 9. Le ondate sono estratte all'inizio della partita, quindi riaprire il gioco non cambia nulla. L'élite che si immerge arriva solo dall'ondata 8.
 
 | Runa | L'élite che la porta |
 |---|---|
@@ -117,7 +122,7 @@ In ogni ondata **un nemico è d'élite**: più grosso, con la runa che brilla ad
 
 - La runa cade dove muore l'élite e vola da sola nella **sacca**, nel pannello. Da lì si trascina su una torre, in qualsiasi momento, anche durante l'ondata o in pausa.
 - Se l'élite arriva a riva, chi gli salta addosso recupera la runa: la si ottiene lo stesso, ma è costata vichinghi.
-- La runa di ogni ondata è estratta a caso tra quelle conosciute, senza ripetere la precedente; le prime tre sono sempre diverse tra loro, così una bindrune è possibile presto.
+- La runa di ogni élite è estratta a caso tra quelle conosciute, senza ripetere la precedente; le prime tre sono sempre diverse tra loro, così una bindrune è possibile presto.
 - Vendendo una torre le sue rune tornano nella sacca. Incidere sopra una runa già presente la sostituisce, e la vecchia va persa.
 
 ### Regola della somma
@@ -152,7 +157,7 @@ Regole generali, valide per qualunque fonte. Gli stati appartengono anche alle *
 
 ### Bindrune
 
-Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui sono le nostre sinergie: tutte le coppie funzionano grazie alla regola della somma, e alcune ottengono anche un nome, un simbolo e un tocco in più. Alla prima scoperta il gioco si ferma un istante, mostra il nuovo simbolo e lo scrive nell'**Enciclopedia**.
+Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui sono le nostre sinergie: tutte le coppie funzionano grazie alla regola della somma, e alcune ottengono anche un nome, un simbolo e un tocco in più. Alla prima scoperta il gioco si ferma un istante, mostra il nuovo simbolo e lo scrive nell'**Edda perduta**.
 
 | Fusione | Nome | Somma dei due effetti | Tocco in più |
 |---|---|---|---|
@@ -175,20 +180,22 @@ Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui s
 
 ## Rubini e Yggdrasil
 
-Yggdrasil, l'albero che nella mitologia norrena regge i nove mondi, è la schermata di crescita permanente. Cresce davvero: ogni nodo acceso fa spuntare foglie, luci e abitanti. Lo scoiattolo **Ratatoskr**, che nel mito porta insulti su e giù per il tronco, spiega i nodi e commenta le scelte.
+Yggdrasil, l'albero che nella mitologia norrena regge i nove mondi, è la schermata di crescita permanente. **Si scopre poco a poco (D-042):** all'inizio c'è un solo punto e nient'altro. Comprandolo partono delle linee verso i potenziamenti seguenti, e così via. Non è il disegno di un albero: sono punti e linee luminose, con le radici sotto, i rami di lato e la chioma sopra. Lo scoiattolo **Ratatoskr**, che nel mito porta insulti su e giù per il tronco, sbuca dal bordo del pannello, ci si appoggia e commenta.
 
 ### Rubini
 
-| Difficoltà | Prima vittoria | Impresa: nessun vichingo perso | Vittorie successive |
-|---|---|---|---|
-| Facile | 3 | +1 | 1 |
-| Medio | 5 | +2 | 1 |
-| Difficile | 8 | +3 | 2 |
+| Difficoltà | Prima vittoria | Vittorie successive |
+|---|---|---|
+| Facile | 4 | 1 |
+| Medio | 7 | 1 |
+| Difficile | 11 | 2 |
 
-- Con tutte le prime vittorie e le imprese si ottengono 66 rubini. L'albero intero ne costa 60: si completa giocando bene, senza ripetere livelli per forza.
-- Una sconfitta dopo metà livello dà 1 rubino, al massimo una volta per livello e difficoltà: chi è bloccato riceve una spinta.
+Sulla schermata si vede **un solo numero**, quello che si guadagna vincendo adesso. Il premio per l'impresa non esiste più: era un secondo simbolo che non si capiva.
+
+- Con tutte le prime vittorie si ottengono 66 rubini. L'albero intero ne costa 60: si completa giocando bene, senza ripetere livelli per forza.
+- Una sconfitta dopo l'ondata 10 dà 1 rubino, al massimo una volta per livello e difficoltà: chi è bloccato riceve una spinta.
 - I rubini **non si comprano** e non si ottengono guardando pubblicità.
-- Si possono riassegnare tutti in ogni momento, gratis: sperimentare non deve costare.
+- Le scelte non si riassegnano (D-042). Nessuna è sbagliata, e l'albero intero si può completare.
 
 ### I tre rami
 
@@ -227,14 +234,16 @@ Un nemico immerso si vede come una sagoma scura con le bolle: lo colpiscono solo
 
 ### I Guardiani
 
-Chiudono le ondate 2, 4, 6 e 8. Sono versioni grandi e dorate di nemici che il giocatore sta per incontrare spesso, e portano a bordo, ben visibile, la torre che sbloccano.
+Chiudono le ondate 3, 7, 11 e 15. Portano a bordo, ben visibile, la torre che sbloccano: è estratta a caso, si usa dall'ondata dopo e fino a quel momento il pannello mostra solo un "?" con il numero dell'ondata.
 
-| Ondata | Guardiano | ID | Sblocca |
-|---|---|---|---|
-| 2 | Barcone del contrabbandiere | `smuggler` | Catapulta |
-| 4 | Ammiraglia scudata | `flagship` | Idolo di pietra |
-| 6 | Capostormo di Hel | `raven_chief` | Totem della tempesta |
-| 8 | Drago anziano | `elder_drake` | Picco dell'aquila |
+| Ondata | Guardiano | ID | La torre arriva all'ondata | Quale | Nemici nuovi da lì |
+|---|---|---|---|---|---|
+| 3 | Barcone del contrabbandiere | `smuggler` | 4 | una che risponde ai **volanti** | volanti |
+| 7 | Ammiraglia scudata | `flagship` | 8 | una che risponde ai **sommersi** | chi si immerge |
+| 11 | Capostormo di Hel | `raven_chief` | 12 | una qualsiasi delle rimaste | combinazioni |
+| 15 | Drago anziano | `elder_drake` | 16 | una qualsiasi delle rimaste | combinazioni |
+
+Prima dell'ondata 4 non vola nessuno, prima dell'ondata 8 nessuno si immerge: a ogni minaccia nuova il giocatore ha già la risposta in mano. Si gioca quindi con 5 torri, il Lanciere più quattro sempre diverse.
 
 - Arrivano per ultimi, da soli, con una breve presentazione che non ferma il gioco.
 - La torre si sblocca appena il Guardiano cade. Se arriva alla riva servono **due vichinghi** per abbatterlo: la torre si sblocca lo stesso, ma è costata cara. Così un errore pesa senza rendere impossibile il resto del livello.
@@ -258,9 +267,12 @@ Idee conservate, da riprendere solo se la 1.0 piace. Non si progettano ora:
 
 **Una sola camera per tutto, come in King Crusher:** alta, frontale, a circa 45 gradi. Di ogni oggetto si vedono la **faccia superiore** e la **faccia davanti**, mai il profilo puro. Vale per terra, montagne, torri, barche, mostri, zattere e ghiaccio. La luce arriva dall'alto a sinistra, l'ombra cade sotto. Regole ed esempi in `art/STYLE.md`.
 
-## Menù e Enciclopedia
+## Menù ed Edda perduta
 
-Dopo il titolo, tre scelte: **Livelli** (la carta nautica), **Yggdrasil**, **Enciclopedia**. L'Enciclopedia raccoglie torri, mostri e rune con le bindrune: ciò che non si è ancora visto è una sagoma con "???". Ogni voce mostra il disegno animato, le quote, i punti forti e una riga ironica. Sostituisce il Codice.
+Dopo il titolo, tre scelte: **Livelli**, **Yggdrasil**, **Edda perduta**.
+
+- **Livelli:** ogni livello è un rettangolo a tutto schermo con il suo mare; si scorre verso destra. Toccandolo compaiono le tre difficoltà, ognuna con il numero di rubini che si guadagna vincendo. Quelli chiusi si vedono in ombra. Sostituisce la carta nautica.
+- **Edda perduta** (`The Lost Edda`): il vecchio libro delle saghe, con pagine di pergamena consumate che si **sfogliano**. Raccoglie torri, mostri, rune e fusioni; ciò che non si è ancora visto è una pagina strappata. Ogni pagina mostra il disegno animato e i **numeri veri**, letti dai dati del gioco: danno, cadenza, portata, quote ed effetti per ogni grado; vita, armatura, velocità e vichinghi persi per i nemici; valori delle rune ai due livelli. Niente battute: qui si viene a capire.
 
 ## Interfaccia
 
@@ -268,7 +280,8 @@ Dopo il titolo, tre scelte: **Livelli** (la carta nautica), **Yggdrasil**, **Enc
 
 - Niente riquadri dentro riquadri e niente doppi bordi. Si separa con lo spazio e con pochi piani di colore.
 - Un solo colore d'accento, l'oro, per l'unica azione importante del momento.
-- In alto solo simboli e numeri: vichinghi, oro, ondata. In basso una fila di torri e una di zattere.
+- **Tutto in basso (D-042):** vichinghi, oro, ondata, prossimi nemici, velocità, pausa, torri, zattere e rune stanno nel pannello. Sopra c'è solo il gioco: niente barra in alto, niente finestre sul fiordo durante l'ondata.
+- Le impostazioni si aprono con la pausa e hanno **una parola accanto al simbolo**: Suono, Scosse dello schermo.
 - Un simbolo chiaro invece di una parola, quando non è ambiguo. I testi lunghi compaiono solo toccando.
 - Schede che scorrono dal basso, risposte immediate al tocco, movimenti brevi (circa 0,15 secondi).
 - Il carattere arriva dai dettagli: un solo font in pixel, le rune come decorazione, le facce dei vichinghi.
