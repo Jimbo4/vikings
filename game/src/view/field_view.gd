@@ -1,8 +1,8 @@
 class_name FieldView
 extends SubViewportContainer
 ## The world: water, land, towers and enemies, drawn at one pixel per unit of the field
-## and enlarged without blur: see BattleLayout.FIELD_SCALE. The vikings on the shore
-## stand in front of it, at the scale of the interface.
+## and enlarged without blur: see BattleLayout.FIELD_SCALE. What is there to be read and
+## the vikings on the shore stand in front of it, at the scale of the interface.
 
 var terrain := TerrainView.new()
 var ice := IceView.new()
@@ -24,6 +24,7 @@ func _init() -> void:
 		_viewport.add_child(view)
 	scale = Vector2.ONE * BattleLayout.FIELD_SCALE
 	shore.scale = Vector2.ONE / BattleLayout.FIELD_SCALE
+	add_child(actors.signs)
 	add_child(shore)
 
 
@@ -49,10 +50,11 @@ func arrange(layout: BattleLayout) -> void:
 ## between the last two simulation steps.
 func advance(clock: float, real_clock: float, blend: float) -> void:
 	_viewport.canvas_transform = Transform2D(0.0, actors.feel.offset())
-	shore.position = actors.feel.offset()
+	for view: Node2D in [actors.signs, shore]:
+		view.position = actors.feel.offset()
 	terrain.advance(real_clock)
 	ice.advance(clock)
 	planning.advance(real_clock)
-	actors.real_clock = real_clock
+	actors.signs.real_clock = real_clock
 	actors.advance(clock, blend)
 	shore.advance(clock)

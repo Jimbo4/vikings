@@ -19,7 +19,7 @@
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
-**T2, preparato senza cambiare il gioco:** `BattleLayout.FIELD_CELL` (pixel di una casella nei disegni, oggi 24) e `FIELD_SCALE` (quanto si rimpicciolisce il campo, oggi 1); `for_field()` dà le misure alle viste del campo; `world` nei dati del livello è la cartella dei terreni (oggi `tiles`). Provato in una copia con 32 px: caselle, tocchi, mano, riva ed Edda sono al posto giusto. Quando T1 è pubblicata: portare `FIELD_CELL` a 32 insieme ai terreni di ART, riscrivere `TerrainView` con le sue regole (`docs/progress/art.md`, "Per DEV, da T2"). Da decidere allora: numeri del danno, rune ai piedi delle torri e frecce stanno nel campo, quindi si vedrebbero a 3/4.
+**T2, preparato senza cambiare il gioco:** `BattleLayout.FIELD_CELL` (pixel di una casella nei disegni, oggi 24) e `FIELD_SCALE` (quanto si rimpicciolisce il campo, oggi 1); `for_field()` dà le misure alle viste del campo; `world` nei dati del livello è la cartella dei terreni (oggi `tiles`). Provato in una copia con 32 px: caselle, tocchi, mano, riva ed Edda sono al posto giusto. Quando T1 è pubblicata: portare `FIELD_CELL` a 32 insieme ai terreni di ART, riscrivere `TerrainView` con le sue regole (`docs/progress/art.md`, "Per DEV, da T2"). Vita, danno, rune delle élite e frecce sono già alla scala dell'interfaccia, sopra il campo (`SignsView`, deciso con ART). Da fare allora: portare lì anche le rune ai piedi delle torri (`ActorsView._draw_runes`), che oggi passano dietro a chi sta davanti; `effects/zone_*` e `horn_wave` arrivano da ART a 32 px insieme ai terreni, con gli stessi nomi (rivedere `EffectQueue.WAVE_START` e `WAVE_GROWTH`).
 
 **Da sapere:**
 - Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
@@ -29,7 +29,7 @@
 - Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.
 - Se `godot` con finestra resta fermo prima del primo fotogramma, è il servizio audio del Mac bloccato: aggiungere `--audio-driver Dummy`.
 - Una ondata alla volta: `SimWaves.can_start` accetta solo `ready` e `intermission`. Il pulsante aspetta anche l'ultimo nemico ancora visibile a riva (`Battle.can_call_wave`).
-- Vista del campo: `ActorsView` (ordine di disegno, torri, zone), `EnemyPainter`, `ShotPainter`, `Motion` (posizioni tra due passi, volanti alzati dall'ombra).
+- Vista del campo: `ActorsView` (ordine di disegno, torri, zone), `EnemyPainter`, `ShotPainter`, `SignsView`, `Motion` (posizioni tra due passi, volanti alzati dall'ombra).
 - `Motion.raised` passa per ogni evento: non deve scorrere tutti i nemici (triplicava il tempo di disegno). Dopo una modifica alle viste confrontare `bench.gd` con la versione precedente.
 - Mano delle zattere: almeno una non supera `raft_small_cells` quadretti (`rules.json`); l'ultima pescata è piccola se le altre non lo sono.
 - Un dito manda due pressioni (mouse simulato e tocco vero): ciò che si chiude con un tocco va chiuso al rilascio, altrimenti la seconda arriva a quello che c'è sotto (era successo con la storia).

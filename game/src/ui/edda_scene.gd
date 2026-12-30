@@ -58,6 +58,7 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 	_actors.show_match(_simulation)
 	add_child(_terrain)
 	add_child(_actors)
+	add_child(_actors.signs)
 	add_child(_ring)
 	_ring.draw.connect(_draw_ring)
 	match kind:

@@ -22,15 +22,10 @@ const SINK_DEPTH := 10.0
 
 ## The tower of this cell is still in the air: see DraggedPiece.
 var falling_cell := SimGrid.NO_CELL
-## An arrow over the towers that the gold in hand can upgrade: the player has time to look
-## at it. It moves also while the game is paused.
-var shows_upgrades := false
-var real_clock: float = 0.0
 ## Enemies on the shore, waiting for the vikings to land on them.
 var arrivals := Arrivals.new()
 var motion := Motion.new()
 var effects := EffectQueue.new()
-var numbers := DamageNumbers.new()
 var feel := ImpactFeel.new()
 ## Shared with the other views of the field: see FieldView.
 var layout: BattleLayout:
@@ -41,16 +36,24 @@ var layout: BattleLayout:
 
 var _enemies := EnemyPainter.new(self, motion, feel)
 var _shots := ShotPainter.new(self, motion)
+## What is there to be read: whoever shows the field puts it in front.
+var signs := SignsView.new(self, _enemies)
 var _attack_times: Dictionary[int, float] = {}
 var _facing_left: Dictionary[int, bool] = {}
 ## Cell -> when the ice there melted or came back.
 var _turned: Dictionary[Vector2i, float] = {}
 
 
+## Where nobody shows the signs, nobody else frees them.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(signs) and signs.get_parent() == null:
+		signs.free()
+
+
 func show_match(new_simulation: Simulation) -> void:
 	motion.show_match(new_simulation)
 	effects.clear()
-	numbers.clear()
+	signs.numbers.clear()
 	_attack_times.clear()
 	_facing_left.clear()
 	_turned.clear()
@@ -61,6 +64,7 @@ func advance(seconds: float, blend: float) -> void:
 	motion.clock = seconds
 	motion.blend = blend
 	queue_redraw()
+	signs.queue_redraw()
 
 
 func show_event(event: Dictionary) -> void:
@@ -79,7 +83,7 @@ func show_event(event: Dictionary) -> void:
 	if event["type"] == "tower_wrapped":
 		_enemies.risen[event["enemy"]] = motion.clock
 	if event["type"] == "damage":
-		numbers.add(seen, motion.clock)
+		signs.numbers.add(seen, motion.clock)
 
 
 func _tower(id: int) -> Tower:
@@ -89,9 +93,9 @@ func _tower(id: int) -> Tower:
 	return null
 
 
-## Height on the screen of the highest head.
+## Height on the canvas of the highest head.
 func top_of(enemies: Array[Enemy]) -> float:
-	return enemies.reduce(func(top: float, enemy: Enemy) -> float: return minf(top, _enemies.head_of(enemy).y), INF)
+	return enemies.reduce(func(top: float, enemy: Enemy) -> float: return minf(top, _enemies.head_of(enemy).y * BattleLayout.FIELD_SCALE), INF)
 
 
 func _draw() -> void:
@@ -136,23 +140,6 @@ func _draw() -> void:
 		for shot: Projectile in s.projectiles:
 			_shots.draw(shot)
 	effects.draw(self, layout, motion.clock)
-	for enemy: Enemy in s.enemies:
-		if enemy.hp < enemy.max_hp or enemy.holds != null:
-			_enemies.draw_health(enemy)
-		if enemy.elite != "":
-			_enemies.draw_elite_rune(enemy)
-	if shows_upgrades:
-		_draw_upgrades()
-	numbers.draw(self, layout, motion.clock)
-
-
-func _draw_upgrades() -> void:
-	var arrow: SpriteSheet = SpriteSheet.find("ui/upgrade")
-	for tower: Tower in motion.simulation.state.towers:
-		if tower.cell != falling_cell and motion.simulation.check({"type": "upgrade", "cell": tower.cell}) == "":
-			var sheet: SpriteSheet = SpriteSheet.find("towers/" + tower.type)
-			var head: float = sheet.height(sheet.of_grade("idle", tower.grade))
-			arrow.draw(self, arrow.frame_at("idle", real_clock), layout.to_canvas(tower.pos) + TOWER_DROP - Vector2(0.0, head + 1.0))
 
 
 func _draw_zone(zone: Zone) -> void:

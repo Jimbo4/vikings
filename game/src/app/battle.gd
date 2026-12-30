@@ -208,7 +208,7 @@ func advance(delta: float) -> void:
 	dragged.advance(real_clock)
 	_field.actors.falling_cell = dragged.falling_cell()
 	_field.planning.selected = selected
-	_field.actors.shows_upgrades = not simulation.is_over() and (paused or simulation.state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION])
+	_field.actors.signs.shows_upgrades = not simulation.is_over() and (paused or simulation.state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION])
 	_field.planning.raft_cells = simulation.state.grid.raft_cells(simulation.state.grid.raft_at(selected_raft)) if selected_raft != SimGrid.NO_CELL else ([] as Array[Vector2i])
 	_field.advance(_clock, real_clock, _pending)
 	_panels.shouts.advance(real_clock)

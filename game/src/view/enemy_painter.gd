@@ -1,18 +1,13 @@
 class_name EnemyPainter
 extends RefCounted
-## Draws an enemy with all that it wears: tower on board, colour and rune of an elite,
-## statuses and health.
+## Draws an enemy with all that it wears: tower on board, colour of an elite and
+## statuses. Health and rune are up to SignsView.
 
 const LOOP: Array[String] = ["loop"]
 const STATUSES: Array[String] = ["burning", "chilled", "frozen", "wet", "bleeding", "slowed"]
-const BAR_WIDTH := 18.0
-const GUARDIAN_BAR_WIDTH := 40.0
 ## Colour multiplier of an enemy that has just been hit.
 const LIT := Color(2.2, 2.2, 2.2)
 const ELUSIVE_SWAY := 6.0
-## Space between a health bar and the head under it, and between the rune of an elite and the bar.
-const BAR_GAP := 6.0
-const RUNE_GAP := 14.0
 ## Middle of the drawing of a status, above its foot.
 const STATUS_RISE := 9.0
 ## An elite takes the colour of its rune: share of it over the sprite but not over its
@@ -97,23 +92,6 @@ func draw_under_water(enemy: Enemy) -> void:
 		way = "loop"
 	var sheet: SpriteSheet = SpriteSheet.find(sprite)
 	_draw_body(enemy, sprite, sheet.frame_at(sheet.pick([way]), motion.clock, enemy.id), _place_of(enemy))
-
-
-func draw_health(enemy: Enemy) -> void:
-	var width: float = BAR_WIDTH
-	if enemy.unlocks != "" or not motion.simulation.state.content.enemies[enemy.type]["limbs"].is_empty():
-		width = GUARDIAN_BAR_WIDTH
-	if enemy.part in [Serpent.BODY, Serpent.TAIL]:
-		width = BAR_WIDTH * 0.6
-	var corner: Vector2 = (head_of(enemy) - Vector2(width / 2.0, BAR_GAP)).round()
-	canvas.draw_rect(Rect2(corner, Vector2(width, 4.0)), Palette.INK)
-	canvas.draw_rect(Rect2(corner + Vector2.ONE, Vector2(maxf(1.0, roundf((width - 2.0) * enemy.hp / enemy.max_hp)), 2.0)),
-			Palette.GREEN_LIGHT if enemy.hp > enemy.max_hp * 0.35 else Palette.RED_LIGHT)
-
-
-## The rune that it carries, over its head.
-func draw_elite_rune(enemy: Enemy) -> void:
-	SpriteSheet.find("runes/" + enemy.elite).draw(canvas, 0, head_of(enemy) - Vector2(0.0, RUNE_GAP))
 
 
 ## A guardian is drawn in two halves with the tower that it brings between them.

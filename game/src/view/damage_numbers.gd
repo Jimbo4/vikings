@@ -49,6 +49,6 @@ func draw(canvas: CanvasItem, layout: BattleLayout, clock: float) -> void:
 		var progress: float = (clock - item["start"]) / SECONDS
 		var text: String = str(roundi(item["amount"]))
 		var width: float = UiKit.text_width(text, UiKit.SAGA)
-		var pos: Vector2 = layout.to_canvas(item["pos"]) - Vector2(width / 2.0, 20.0 + RISE * sqrt(progress))
+		var pos: Vector2 = layout.to_canvas(item["pos"]) * BattleLayout.FIELD_SCALE - Vector2(width / 2.0, 20.0 + RISE * sqrt(progress))
 		canvas.draw_string(UiKit.SAGA, pos.round(), text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE,
 				Color(Palette.FOAM if item["strong"] else Palette.SNOW, clampf(3.0 * (1.0 - progress), 0.0, 1.0)))
