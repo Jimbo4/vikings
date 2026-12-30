@@ -1,6 +1,17 @@
-# Node: the harpoon.
+# Node: the harpoon, with its rope. The rope never crosses the shaft: it would look like hammer and sickle (QA, D-006).
 size = [21, 21]
 pivot = [10, 10]
+[parts.rope]
+grid = """
+..................
+.........qqqqqq...
+........qqqqqqqq..
+......qqqqq..qqq..
+qqq..qqqq.....qqq.
+qqqqqqqq.......qq.
+..qqqqq...........
+..................
+"""
 [parts.shaft]
 grid = """
 ..........oo
@@ -28,5 +39,5 @@ grid = """
 [animations.idle]
 fps = 6
 frames = [
-  [["shaft", 2, 7], ["barbs", 11, 2]],
+  [["rope", 2, 12], ["shaft", 2, 6], ["barbs", 11, 1]],
 ]

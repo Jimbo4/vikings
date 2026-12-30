@@ -4,13 +4,13 @@
 
 **Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`, `level_card_kraken`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.
 
-**In attesa di QA:** `sprites/next/tree`, tre icone ridisegnate e non esportate (D-006): `node_harpoon` con la corda, `node_master_axeman` con una lama sola, `node_carpenters_eye` con la zattera a L. Nel gioco restano le precedenti. Dopo il via: spostarle in `sprites/tree` ed esportare.
+**Simboli approvati da QA** (`qa/reports/m2-group-c.md`) ed esportati: `node_harpoon`, `node_master_axeman`, `node_carpenters_eye`. La corda dell'Arpione non deve mai incrociare l'asta.
 
 **Per DEV, dal gruppo C:**
 - `tiles/deep`: griglia doppia sotto `coast`, sulle caselle `P`.
 - `enemies/kraken`: `down`, `side` (verso destra), `up`. Sott'acqua si usa `enemies/kraken_under`, stesse animazioni, **senza** la tinta dei sommersi: il cappello resta a galla.
 - `effects/kraken_sunk`, stesso perno del Kraken: `sink` una volta (8 fotogrammi, circa 1,1 s), poi `hat` in ciclo finché serve.
-- `enemies/tentacle`, sopra la torre e sullo stesso perno (5 px più in basso, come le torri): `water_rise` o `land_rise` una volta, poi `water` o `land` in ciclo. Specchiato se esce a destra. Quando è tagliato: `effects/tentacle_cut`, `water` o `land` una volta. La torre avvolta si scurisce con 0,68 0,64 0,74.
+- `enemies/tentacle`, **sopra tutte le torri** e non in ordine di riga (come `effects/tentacle_cut`), altrimenti la torre nella casella sotto lo copre; sullo stesso perno della torre avvolta (5 px più in basso, come le torri): `water_rise` o `land_rise` una volta, poi `water` o `land` in ciclo. Specchiato se esce a destra. Quando è tagliato: `effects/tentacle_cut`, `water` o `land` una volta. La torre avvolta si scurisce con 0,68 0,64 0,74.
 - `towers/harpoon`; `projectiles/harpoon` verso destra, stesso riquadro degli altri colpi; `effects/rope` si ripete ogni 24 px e si gira come `effects/arc`, dalla balestra alla coda dell'arpione (21 px dietro il perno).
 - `ui/enemy_kraken`, `ui/enemy_tentacle`. Scheda del livello 3: il Kraken sott'acqua sta fermo al centro del bacino.
 - Suoni: `kraken` (arrivo), `tentacle` (spunta), `kill_tentacle` (taglio), `kill_kraken` (sconfitta), `fire_harpoon`, `hit_harpoon`.
