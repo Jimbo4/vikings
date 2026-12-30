@@ -15,7 +15,7 @@ Piano in fondo a `m2.md`, regole in D-054 e D-055.
 | Boss con la vita a tacche, tre duelli a medio | DEV, ART | pronta |
 | Mappe 1 e 2 con stretti da chiudere con le zattere | DEV | pronta |
 | U1. Tre classi di nemici: 1, 2 o 3 cuori | DEV | pronta |
-| U2. Ali dei volanti girate nel verso giusto | ART | da fare |
+| U2. Ali dei volanti girate nel verso giusto | ART | pronta |
 | U3. Il Draugr nuotatore diventa un'anguilla | ART, DEV | pronta |
 | Misure: medio con 2-4 vichinghi salvi, Kraken a ogni difficoltà, resa delle zattere | QA | in corso |
 | Prova di GM: barra del boss in una partita vera, Kraken che perde le tacche; poi pubblicazione | GM | da fare |
