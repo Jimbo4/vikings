@@ -4,6 +4,8 @@ extends RefCounted
 
 const KINDS: Array[String] = ["tower", "enemy", "rune", "bindrune", "elite"]
 const MAX_IDS := 200
+## Ids that older versions of the game wrote with another name.
+const RENAMED: Dictionary[String, String] = {"draugr": "eel"}
 
 var _ids: Dictionary[String, Dictionary] = {}
 
@@ -22,7 +24,7 @@ static func from_data(data: Variant) -> Seen:
 		if data.get(kind) is Array:
 			for id: Variant in data[kind].slice(0, MAX_IDS):
 				if id is String and id.is_valid_ascii_identifier():
-					seen.add(kind, id)
+					seen.add(kind, RENAMED.get(id, id))
 	return seen
 
 

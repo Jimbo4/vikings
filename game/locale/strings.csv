@@ -91,8 +91,8 @@ bindrune.long_wave.name,Long Wave,Onda lunga
 bindrune.long_wave.desc,A strong shot that wets and pushes back also who comes right behind.,Un colpo potente che bagna e spinge. Travolge anche chi sta subito dietro.
 enemy.skiff.name,Skiff,Barchino
 enemy.skiff.desc,The most common boat in the fjord.,La barca più comune del fiordo.
-enemy.draugr.name,Draugr,Draugr nuotatore
-enemy.draugr.desc,"Now above the water, now below.",Nuota un po' sopra e un po' sotto l'acqua.
+enemy.eel.name,Eel,Anguilla
+enemy.eel.desc,"Now above the water, now below.",Nuota un po' sopra e un po' sotto l'acqua.
 enemy.shield_ship.name,Shield Ship,Nave scudata
 enemy.shield_ship.desc,Its shields take a lot of hits.,Gli scudi reggono tantissimi colpi.
 enemy.hel_raven.name,Raven of Hel,Corvo di Hel

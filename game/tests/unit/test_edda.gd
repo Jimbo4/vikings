@@ -55,6 +55,7 @@ func test_a_match_teaches() -> void:
 	equal(seen.ids("enemy"), ["skiff"], "enemies")
 	equal([seen.ids("elite"), seen.ids("rune")], [[simulation.state.planned_runes[0]], [simulation.state.planned_runes[0]]], "the elite and its rune")
 	equal(Seen.from_data(seen.to_data()).to_data(), seen.to_data(), "saved and read")
+	equal(Seen.from_data({"enemy": ["skiff", "draugr"]}).ids("enemy"), ["skiff", "eel"], "met with its old name (D-055)")
 	for data: Variant in [null, 3, [], {"tower": 5}, {"tower": [1, null, "a/b", {}]}]:
 		check(Seen.from_data(data).ids("tower").is_empty(), "wrong data: %s" % [data])
 

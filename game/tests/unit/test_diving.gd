@@ -9,7 +9,7 @@ func _diver(tower: String, runes: Array = [], under: bool = true) -> Array:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
 	if tower != "":
 		Laboratory.add_tower(lab, tower, CELL, runes)
-	var enemy: Enemy = Laboratory.add_enemy(lab, "draugr", AHEAD, {"speed": 0.0, "hp": 1000.0})
+	var enemy: Enemy = Laboratory.add_enemy(lab, "eel", AHEAD, {"speed": 0.0, "hp": 1000.0})
 	enemy.under = under
 	return [lab, enemy]
 
@@ -50,7 +50,7 @@ func test_runes_do_not_reach_under_water() -> void:
 
 
 func test_nobody_stays_under_for_ever() -> void:
-	for type: String in ["draugr", "sea_serpent"]:
+	for type: String in ["eel", "sea_serpent"]:
 		var lab: Simulation = Laboratory.create(content_with(), 1)
 		var enemy: Enemy = Laboratory.add_enemy(lab, type, AHEAD, {"speed": 0.0})
 		var stays: Array[int] = _longest_stays(lab, enemy)
@@ -92,7 +92,7 @@ func _basin() -> Simulation:
 
 
 func test_divers_never_come_up_in_the_deep() -> void:
-	for type: String in ["draugr", "sea_serpent"]:
+	for type: String in ["eel", "sea_serpent"]:
 		var lab: Simulation = _basin()
 		var enemy: Enemy = Laboratory.add_enemy(lab, type, Vector2(4.5, 3.5), {"speed": 0.4})
 		SimZones.add(lab.state, "steam", SimGrid.index(Vector2i(4, 5)), ShotProfile.new())

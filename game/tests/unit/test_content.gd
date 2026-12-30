@@ -29,7 +29,7 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"levels.fjord_01.waves.2.guardian.enemy": "submarine",
 		"levels.fjord_01.waves.2.guardian.answers": "floating",
 		"levels.fjord_01.waves.2.groups.0.enemy": "hel_raven",
-		"levels.fjord_01.waves.6.groups.0.enemy": "draugr",
+		"levels.fjord_01.waves.6.groups.0.enemy": "eel",
 		"enemies.smuggler.kin": "submarine",
 		"levels.fjord_01.difficulties.easy.hp_factor": -3,
 		"levels.fjord_01.difficulties.hard.final_waves.0.groups.0.enemy": "submarine",
@@ -164,7 +164,7 @@ func test_enemies_are_of_three_classes() -> void:
 	var classes: Dictionary[int, Array] = {}
 	for id: String in content.enemies:
 		classes.get_or_add(content.enemies[id]["vikings"], []).append(id)
-	equal(classes[1], ["skiff", "draugr", "hel_raven"], "small")
+	equal(classes[1], ["skiff", "eel", "hel_raven"], "small")
 	equal(classes[2], ["shaman_boat", "fire_ship", "smuggler", "flagship", "raven_chief", "elder_drake"], "medium, and guardians")
 	equal(classes[3], ["shield_ship", "sea_serpent", "hel_drake"], "large")
 

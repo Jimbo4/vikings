@@ -108,9 +108,10 @@ func _refresh_wave() -> void:
 		UiKit.line(_page, Vector2(12, 20), tr("ui.notches"))
 	# One or two have room for their names.
 	var columns: int = 1 if types.size() <= 2 else 4
+	var place: int = 0
 	for i: int in types.size():
 		@warning_ignore("integer_division")
-		var middle := Vector2(24.0 + i % columns * 62.0, first + i / columns * step)
+		var middle := Vector2(24.0 + place % columns * 62.0, first + place / columns * step)
 		middle.x += Hud.sign_width(types[i])
 		if columns == 1:
 			UiKit.line(_page, middle + Vector2(48, -4), tr("enemy.%s.name" % types[i]["enemy"]))
@@ -121,10 +122,12 @@ func _refresh_wave() -> void:
 		var beside: float = 21.0 if types[i]["guardian"] else 27.0
 		LayerMarks.create(_page, middle + Vector2(beside + (layers.size() - 1) * LayerMarks.STEP / 2.0, -3.0), layers)
 		UiKit.hearts(_page, middle + Vector2(beside - 3.0, 6.0), data["vikings"])
+		# A long row of hearts takes the next place too.
+		place += 2 if data["vikings"] > 3 and columns > 1 else 1
 	if rune == "":
 		return
 	var text: String = "%s: %s" % [tr("elite.%s.name" % rune), tr("elite.%s.desc" % rune)]
-	var top: float = first + (16.0 if types.size() <= columns else 13.0 + step)
+	var top: float = first + (16.0 if place <= columns else 13.0 + step)
 	UiKit.paragraph(_page, Rect2(12, top, 246, UiKit.line_count(text, 246.0) * LINE), text)
 	if can_change:
 		var change: Button = UiKit.button(_page, Rect2(BattleLayout.WIDTH - 2.0 * UiKit.TOUCH, 0, UiKit.TOUCH, UiKit.TOUCH), _battle.reroll)

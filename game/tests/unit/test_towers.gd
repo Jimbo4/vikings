@@ -103,7 +103,7 @@ func test_harpoon_goes_through_a_whole_line() -> void:
 	var lab: Simulation = _harpoon()
 	var line: Array[Enemy] = []
 	for i: int in 3:
-		line.append(Laboratory.add_enemy(lab, "draugr" if i == 1 else "skiff", Vector2(4.5, 5.5 - i), STILL))
+		line.append(Laboratory.add_enemy(lab, "eel" if i == 1 else "skiff", Vector2(4.5, 5.5 - i), STILL))
 	line[1].dive_down = 0
 	line[1].under = true
 	var aside: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(6.0, 5.0), STILL)

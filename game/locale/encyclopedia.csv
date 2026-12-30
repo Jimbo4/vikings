@@ -41,9 +41,9 @@ tower.harpoon.bad.01,Slow to reload,Lento a ricaricare
 enemy.skiff.good.01,Fast,Veloce
 enemy.skiff.good.02,Comes in groups,Arriva in gruppo
 enemy.skiff.bad.01,Sinks with a few hits,Affonda con pochi colpi
-enemy.draugr.good.01,Safe from most towers while it dives,"Quando si immerge, quasi nessuna torre lo colpisce"
-enemy.draugr.good.02,"Below for {down} seconds, above for {up}","Sotto per {down} secondi, sopra per {up}"
-enemy.draugr.bad.01,Has to come up for air,Deve tornare su a respirare
+enemy.eel.good.01,Safe from most towers while it dives,"Quando si immerge, quasi nessuna torre lo colpisce"
+enemy.eel.good.02,"Below for {down} seconds, above for {up}","Sotto per {down} secondi, sopra per {up}"
+enemy.eel.bad.01,Keeps coming back to the surface,Torna sempre a galla
 enemy.shield_ship.good.01,Its shields take a lot of hits,Gli scudi reggono tantissimi colpi
 enemy.shield_ship.bad.01,Slow,Lenta
 enemy.sea_serpent.good.01,Speeds up by {haste} with every piece it loses,A ogni pezzo perso accelera del {haste}

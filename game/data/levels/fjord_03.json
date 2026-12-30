@@ -85,14 +85,14 @@
       "bonus": 3,
       "hp_factor": 1.0,
       "groups": [
-        { "enemy": "draugr", "count": 3, "interval": 2.5 }
+        { "enemy": "eel", "count": 3, "interval": 2.5 }
       ]
     },
     {
       "bonus": 3,
       "hp_factor": 1.1,
       "groups": [
-        { "enemy": "draugr", "count": 2, "interval": 2 },
+        { "enemy": "eel", "count": 2, "interval": 2 },
         { "enemy": "hel_raven", "count": 3, "interval": 1.5, "delay": 5 }
       ]
     },
@@ -101,7 +101,7 @@
       "hp_factor": 1.1,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 2 },
-        { "enemy": "draugr", "count": 2, "interval": 2.5, "delay": 3 },
+        { "enemy": "eel", "count": 2, "interval": 2.5, "delay": 3 },
         { "enemy": "tentacle", "count": 1, "interval": 1, "delay": 6 }
       ]
     },
@@ -110,7 +110,7 @@
       "hp_factor": 1.0,
       "groups": [
         { "enemy": "shield_ship", "count": 2, "interval": 4 },
-        { "enemy": "draugr", "count": 2, "interval": 2.5, "delay": 4 },
+        { "enemy": "eel", "count": 2, "interval": 2.5, "delay": 4 },
         { "enemy": "hel_raven", "count": 2, "interval": 1.5, "delay": 8 }
       ],
       "guardian": { "enemy": "raven_chief" }
@@ -129,7 +129,7 @@
       "bonus": 4,
       "hp_factor": 1.5,
       "groups": [
-        { "enemy": "draugr", "count": 3, "interval": 2 },
+        { "enemy": "eel", "count": 3, "interval": 2 },
         { "enemy": "fire_ship", "count": 1, "interval": 1, "delay": 4 },
         { "enemy": "hel_raven", "count": 3, "interval": 1.2, "delay": 9 }
       ]
@@ -147,7 +147,7 @@
       "bonus": 4,
       "hp_factor": 1.9,
       "groups": [
-        { "enemy": "draugr", "count": 3, "interval": 2 },
+        { "enemy": "eel", "count": 3, "interval": 2 },
         { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 4 },
         { "enemy": "hel_raven", "count": 3, "interval": 1.2, "delay": 10 },
         { "enemy": "tentacle", "count": 1, "interval": 1, "delay": 8 }
@@ -158,7 +158,7 @@
       "bonus": 4,
       "hp_factor": 2.1,
       "groups": [
-        { "enemy": "draugr", "count": 3, "interval": 2 },
+        { "enemy": "eel", "count": 3, "interval": 2 },
         { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 4 },
         { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 7 },
         { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 11 }
@@ -178,7 +178,7 @@
       "bonus": 4,
       "hp_factor": 2.5,
       "groups": [
-        { "enemy": "draugr", "count": 3, "interval": 1.8 },
+        { "enemy": "eel", "count": 3, "interval": 1.8 },
         { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 3 },
         { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 6 },
         { "enemy": "hel_raven", "count": 4, "interval": 1, "delay": 12 }
@@ -191,7 +191,7 @@
         { "enemy": "shield_ship", "count": 2, "interval": 3.5 },
         { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 3 },
         { "enemy": "fire_ship", "count": 2, "interval": 3, "delay": 9 },
-        { "enemy": "draugr", "count": 2, "interval": 2, "delay": 12 },
+        { "enemy": "eel", "count": 2, "interval": 2, "delay": 12 },
         { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 15 }
       ]
     },
@@ -199,7 +199,7 @@
       "bonus": 0,
       "hp_factor": 3.0,
       "groups": [
-        { "enemy": "draugr", "count": 4, "interval": 1.6 },
+        { "enemy": "eel", "count": 4, "interval": 1.6 },
         { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 3 },
         { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 8 },
         { "enemy": "hel_raven", "count": 4, "interval": 1, "delay": 12 }
@@ -236,7 +236,7 @@
           "bonus": 4,
           "hp_factor": 1.5,
           "groups": [
-            { "enemy": "draugr", "count": 4, "interval": 1.8 },
+            { "enemy": "eel", "count": 4, "interval": 1.8 },
             { "enemy": "fire_ship", "count": 2, "interval": 2.5, "delay": 4 },
             { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 10 }
           ]
@@ -255,7 +255,7 @@
           "bonus": 4,
           "hp_factor": 1.9,
           "groups": [
-            { "enemy": "draugr", "count": 3, "interval": 1.8 },
+            { "enemy": "eel", "count": 3, "interval": 1.8 },
             { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 3 },
             { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 12 },
             { "enemy": "tentacle", "count": 1, "interval": 1, "delay": 8 }
@@ -266,7 +266,7 @@
           "bonus": 4,
           "hp_factor": 2.1,
           "groups": [
-            { "enemy": "draugr", "count": 4, "interval": 1.6 },
+            { "enemy": "eel", "count": 4, "interval": 1.6 },
             { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 4 },
             { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 7 },
             { "enemy": "hel_raven", "count": 4, "interval": 0.9, "delay": 11 }
@@ -286,7 +286,7 @@
           "bonus": 4,
           "hp_factor": 2.5,
           "groups": [
-            { "enemy": "draugr", "count": 4, "interval": 1.6 },
+            { "enemy": "eel", "count": 4, "interval": 1.6 },
             { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 3 },
             { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 6 },
             { "enemy": "hel_raven", "count": 4, "interval": 0.9, "delay": 13 }
@@ -299,7 +299,7 @@
             { "enemy": "shield_ship", "count": 3, "interval": 3 },
             { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 3 },
             { "enemy": "fire_ship", "count": 2, "interval": 2.5, "delay": 9 },
-            { "enemy": "draugr", "count": 3, "interval": 1.6, "delay": 12 },
+            { "enemy": "eel", "count": 3, "interval": 1.6, "delay": 12 },
             { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 17 }
           ]
         },
@@ -307,7 +307,7 @@
           "bonus": 0,
           "hp_factor": 3.0,
           "groups": [
-            { "enemy": "draugr", "count": 4, "interval": 1.4 },
+            { "enemy": "eel", "count": 4, "interval": 1.4 },
             { "enemy": "shield_ship", "count": 3, "interval": 2.6, "delay": 3 },
             { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 9 },
             { "enemy": "hel_raven", "count": 5, "interval": 0.8, "delay": 13 }

@@ -16,7 +16,7 @@ const RINGS := 60
 const ISLAND: Dictionary = {6: "....RRR....", 7: "....RRR....", 8: ".....RR...."}
 ## A monster swims around two tongues of land.
 const BENDS: Dictionary = {4: "RRRRRRR....", 5: "RRRRRR.....", 9: "....RRRRRRR", 10: ".....RRRRRR"}
-const GUESTS: Dictionary = {"floating": ["skiff", "shield_ship"], "submerged": ["draugr"], "flying": ["hel_raven"]}
+const GUESTS: Dictionary = {"floating": ["skiff", "shield_ship"], "submerged": ["eel"], "flying": ["hel_raven"]}
 ## Guests last longer than in a match.
 const GUEST_HP := 3.0
 
