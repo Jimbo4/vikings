@@ -126,7 +126,7 @@ func _compare(found: PackedStringArray, id: String, whole: Dictionary, rune: Str
 			var now: float = whole["scenes"][scene][measure]
 			var before: float = part["scenes"][scene][measure]
 			var tolerance: float = STREAM_TOLERANCE if scene in ["stream", "mortal"] else TOLERANCE
-			if now < before * tolerance and not (scene == "stream" and _is_no_loss(measure, whole["scenes"][scene], part["scenes"][scene])):
+			if now < before * tolerance and not _is_no_loss(scene, measure, whole["scenes"][scene], part["scenes"][scene]):
 				found.append("%s: %s in scene %s falls to %d%% by adding %s" % [id, measure, scene, roundi(100.0 * now / before), rune])
 			different = different or absf(now - before) > DIFFERENCE * before
 	if not different:
@@ -134,9 +134,15 @@ func _compare(found: PackedStringArray, id: String, whole: Dictionary, rune: Str
 
 
 ## Enemies held back come later within reach, and a longer reach stays longer on the
-## same one: fewer are struck, and it is no loss.
-static func _is_no_loss(measure: String, now: Dictionary, before: Dictionary) -> bool:
-	return now["control"] > before["control"] * (1.0 + DIFFERENCE) or (measure == "struck" and now["damage"] >= before["damage"] * TOLERANCE)
+## same one: fewer are struck, and it is no loss. Where they fall, a tower that stays on the
+## same one sets fewer on fire: it is no loss either, when it stops as many.
+static func _is_no_loss(scene: String, measure: String, now: Dictionary, before: Dictionary) -> bool:
+	match scene:
+		"stream":
+			return now["control"] > before["control"] * (1.0 + DIFFERENCE) or (measure == "struck" and now["damage"] >= before["damage"] * TOLERANCE)
+		"mortal":
+			return now["fallen"] >= before["fallen"]
+	return false
 
 
 func _work(index: int) -> void:
@@ -166,7 +172,7 @@ func _work(index: int) -> void:
 		var sum: Dictionary = {}
 		for speed: float in speeds:
 			var measured: Dictionary = _measure(job, scene, speed)
-			for measure: String in MEASURES:
+			for measure: String in MEASURES + (["fallen"] as Array[String]):
 				sum[measure] = sum.get(measure, 0.0) + float(measured[measure]) / speeds.size()
 		job["scenes"][scene] = sum
 
@@ -205,11 +211,12 @@ func _measure(job: Dictionary, scene: String, speed: float) -> Dictionary:
 			job["effects"].append(rune)
 	job["peak"] = maxi(job["peak"], lab.state.stats.peak_projectiles)
 	job["generation"] = maxi(job["generation"], lab.state.stats.highest_generation)
+	var fallen: int = lab.state.stats.kills_by_tower.get(job["tower"], 0)
 	# G-08: once the tower stops, everything must fade out.
 	lab.state.towers.clear()
 	lab.step(10 * SimState.TICK_RATE)
 	job["shots_left"] = maxi(job["shots_left"], lab.state.projectiles.size())
-	return {"damage": damage, "struck": struck.size(), "control": control}
+	return {"damage": damage, "struck": struck.size(), "control": control, "fallen": fallen}
 
 
 ## Share of its way that an enemy lost in this tick, whatever the cause: more than 1
