@@ -78,7 +78,7 @@ var rune_pool: Array[String] = []
 var rerolls: int = 0
 ## Waves started when a rune last went back into the bag: one for each pause.
 var rune_taken_at: int = -1
-## The rune that comes with each wave.
+## The rune that comes with each wave, empty when no elite does.
 var planned_runes: Array[String] = []
 var known_bindrunes: Array[String] = []
 

@@ -21,8 +21,10 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"levels.test.rafts": ["titanic"],
 		"rules.rubies.easy": {"won": 3},
 		"levels.fjord_01.towers": ["spearman", "sacred_oak"],
-		"levels.fjord_01.waves.1.guardian.enemy": "submarine",
-		"levels.fjord_01.waves.1.guardian.answers": "floating",
+		"levels.fjord_01.waves.2.guardian.enemy": "submarine",
+		"levels.fjord_01.waves.2.guardian.answers": "floating",
+		"levels.fjord_01.waves.2.groups.0.enemy": "hel_raven",
+		"levels.fjord_01.waves.6.groups.0.enemy": "draugr",
 		"enemies.smuggler.kin": "submarine",
 		"levels.fjord_01.difficulties.easy.hp_factor": -3,
 		"levels.fjord_01.difficulties.hard.final_waves.0.groups.0.enemy": "submarine",
@@ -136,7 +138,7 @@ func test_shipped_numbers_stay_small() -> void:
 			var price: int = content.towers["spearman"]["cost"]
 			check(level["gold"] >= price and level["gold"] < price * 2, "coins for one tower: %d" % level["gold"])
 			var waves: Array = content.level(id, difficulty)["waves"]
-			equal(waves.size(), 10, "waves")
+			equal(waves.size(), 20, "waves")
 			var counts: Array = waves.map(func(wave: Dictionary) -> int:
 				return wave["groups"].reduce(func(sum: int, group: Dictionary) -> int: return sum + group["count"], int(not wave["guardian"].is_empty())))
-			check(counts[0] <= 2 and counts[-1] <= 14, "enemies per wave: %s" % [counts])
+			check(counts[0] <= 2 and counts.max() <= 16 and counts[-1] == counts.max(), "enemies per wave: %s" % [counts])

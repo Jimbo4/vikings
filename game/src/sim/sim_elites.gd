@@ -1,6 +1,6 @@
 class_name SimElites
 extends RefCounted
-## The enemy of each wave that carries the rune: stronger, and with a behaviour that
+## The enemy of some waves that carries a rune: stronger, and with a behaviour that
 ## tells what the rune does (D-038). What each one does is in data/elites.json.
 
 ## Between two copies of the same elite.
@@ -16,7 +16,7 @@ static func group_of(content: Content, wave: Dictionary, rune: String) -> int:
 	for i: int in wave["groups"].size():
 		var type: String = wave["groups"][i]["enemy"]
 		var data: Dictionary = content.enemies[type]
-		if not data["segments"].is_empty() or (wave["elite"] != "" and wave["elite"] != type):
+		if not data["segments"].is_empty():
 			continue
 		if not content.elites[rune]["floats"] or data["layer"] == "floating":
 			return i

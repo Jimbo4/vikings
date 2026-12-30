@@ -1,5 +1,5 @@
 extends TestCase
-## G-18: the enemy that carries the rune of each wave.
+## G-18: the enemies that carry a rune.
 
 const CELL := Vector2i(4, 6)
 const AHEAD := Vector2(4.5, 5.0)
@@ -33,7 +33,7 @@ func _kill_all(simulation: Simulation) -> void:
 	simulation.step()
 
 
-func test_every_wave_has_its_elite() -> void:
+func test_every_wave_has_someone_for_a_rune() -> void:
 	var content: Content = Content.load_default()
 	for level: String in content.levels:
 		for difficulty: String in Difficulty.ALL:
@@ -168,3 +168,25 @@ func test_new_bindrunes() -> void:
 		sea.step(15)
 		return last.has_status("wet"))
 	equal(behind, [false, true], "long wave: who is behind")
+
+
+## At least six in twenty waves, whatever the seed, and about nine as a rule.
+func test_elites_come_by_surprise_but_come() -> void:
+	var content: Content = Content.load_default()
+	var laguz: Loadout = Loadout.from_data({"nodes": {"laguz": 1}})
+	for level: String in content.levels:
+		var total: int = 0
+		var first_dives: int = 100
+		for match_seed: int in 1000:
+			var s: SimState = Simulation.new(content, level, match_seed, {"loadout": laguz, "record_events": false}).state
+			var waves: Array = range(s.planned_runes.size()).filter(func(wave: int) -> bool: return s.planned_runes[wave] != "")
+			var runes: Array = waves.map(func(wave: int) -> String: return s.planned_runes[wave])
+			total += waves.size()
+			check(waves.size() >= 6 and waves[0] in [1, 2], "seed %d: waves %s" % [match_seed, waves])
+			for i: int in range(1, waves.size()):
+				check(waves[i] - waves[i - 1] <= 3 and runes[i] != runes[i - 1], "seed %d: %s in %s" % [match_seed, runes, waves])
+			check(runes[0] != runes[2], "seed %d: the first three: %s" % [match_seed, runes])
+			if runes.has("laguz"):
+				first_dives = mini(first_dives, waves[runes.find("laguz")])
+		check(total > 8000 and total < 10000, "%s: %d in a thousand matches" % [level, total])
+		equal(first_dives, 7, level + ": who dives waits for the eighth wave")

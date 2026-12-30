@@ -25,6 +25,8 @@ const LEVEL_DATA: Dictionary = {
 		]},
 	],
 }
+## Change for `content_with`: an elite in every wave, also the first.
+const ELITES_ALWAYS: Dictionary = {"rules.elites": {"first_wave": 1, "chance": 1.0, "longest_gap": 0}}
 
 var failures: PackedStringArray = []
 

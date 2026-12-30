@@ -105,14 +105,16 @@ func test_reach_and_clan() -> void:
 
 func test_runes_of_the_elites() -> void:
 	equal(_simulation({}).check({"type": "reroll"}), "no_reroll", "without the node")
+	var always: Content = content_with(ELITES_ALWAYS)
 	for match_seed: int in 30:
-		var fickle := Simulation.new(content_with(), TEST_LEVEL, match_seed, {"loadout": Loadout.from_data({"nodes": {"second_thoughts": 1}})})
+		var fickle := Simulation.new(always, TEST_LEVEL, match_seed, {"loadout": Loadout.from_data({"nodes": {"second_thoughts": 1}})})
 		var before: Array[String] = fickle.state.planned_runes.duplicate()
 		equal(fickle.apply({"type": "reroll"}), "", "changed once")
 		check(not before.slice(0, 3).has(fickle.next_rune()), "%s instead of %s" % [fickle.next_rune(), before])
 		equal(fickle.state.planned_runes.slice(1), before.slice(1), "only the next one")
 		equal(fickle.check({"type": "reroll"}), "no_reroll", "only once")
-	var wise: Simulation = _with("odins_eye")
+	equal(_with("second_thoughts").check({"type": "reroll"}), "no_reroll", "no elite in the next wave")
+	var wise := Simulation.new(always, TEST_LEVEL, 1, {"loadout": Loadout.from_data({"nodes": {"odins_eye": 1}})})
 	SimRunes.fall(wise.state, 0, Vector2.ZERO)
 	var offer: Array = wise.state.offers[0]
 	check(offer.size() == 2 and offer[0] == wise.next_rune() and offer[1] != offer[0], "one of two: %s" % [offer])

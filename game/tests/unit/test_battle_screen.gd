@@ -13,7 +13,7 @@ func _open(size: Vector2i = PHONE) -> void:
 	_screen = SubViewport.new()
 	_screen.size = size
 	(Engine.get_main_loop() as SceneTree).root.add_child(_screen)
-	_player = ScreenPlayer.new(_screen, content_with(), 1, TEST_LEVEL)
+	_player = ScreenPlayer.new(_screen, content_with(ELITES_ALWAYS), 1, TEST_LEVEL)
 	_battle = _player.battle
 
 
@@ -478,7 +478,7 @@ func test_next_rune_can_be_changed_with_its_node() -> void:
 	_battle.advance(0.0)
 	check(not _player.tap_button("retry"), "not without the node")
 	_battle.save.tree.loadout.nodes.assign({"second_thoughts": 1})
-	_battle.start(content_with(), "fjord_01", 1)
+	_battle.start(content_with(ELITES_ALWAYS), "fjord_01", 1)
 	_play(0.1)
 	var before: String = _battle.simulation.next_rune()
 	_tap_button("retry")

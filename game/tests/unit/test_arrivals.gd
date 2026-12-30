@@ -76,7 +76,7 @@ func test_news_wait_for_the_explosion() -> void:
 	_battle.simulation.state.phase = SimState.PHASE_SPAWNING
 	var s: SimState = _battle.simulation.state
 	s.vikings.resize(1)
-	s.waves_started = 7
+	s.waves_started = 11
 	_arrive("skiff")
 	check(_battle.simulation.is_over() and _battle.awards.size() == 1, "the match is over and paid")
 	equal(_battle._ended_at, INF, "the result waits")

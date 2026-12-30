@@ -142,13 +142,12 @@ static func _check_waves(content: Content, level: Dictionary, path: String, erro
 		if wave >= level["waves"].size():
 			errors.append("%s.ice_turns_after_waves: nothing comes after wave %d" % [path, wave])
 	for i: int in level["waves"].size():
-		if level["waves"][i]["elite"] != "":
-			_reference(content.enemies, level["waves"][i]["elite"], "%s.waves[%d].elite" % [path, i], "enemy", errors)
 		for group: Dictionary in level["waves"][i]["groups"]:
 			_reference(content.enemies, group["enemy"], "%s.waves[%d]" % [path, i], "enemy", errors)
 	_check_unlocks(content, level, path, errors)
 	if not errors.is_empty():
 		return
+	_check_threats(content, level, path, errors)
 	var grid := SimGrid.new(level["map"])
 	for size: int in SimGrid.sizes_in_level(content, level):
 		if not grid.has_route(size, grid.raft):
@@ -174,6 +173,17 @@ static func _check_unlocks(content: Content, level: Dictionary, path: String, er
 			return guardian["answers"] == "" or content.towers[type]["answers"].has(guardian["answers"]))
 		if suited.size() < (asked.size() if asked.has("") else asked.count(guardian["answers"])):
 			errors.append("%s.waves[%d].guardian: not enough towers for it" % [path, i])
+
+
+## Nobody flies or dives before the guardian that brings the answer.
+static func _check_threats(content: Content, level: Dictionary, path: String, errors: PackedStringArray) -> void:
+	for threat: String in ["flying", "submerged"]:
+		for i: int in SimWaves.threat_from(level, threat):
+			var guardian: Dictionary = level["waves"][i]["guardian"]
+			for group: Dictionary in level["waves"][i]["groups"] + ([guardian] if not guardian.is_empty() else []):
+				var enemy: Dictionary = content.enemies[group["enemy"]]
+				if enemy["layer"] == threat or (threat == "submerged" and not enemy["dive"].is_empty()):
+					errors.append("%s.waves[%d]: too early for \"%s\"" % [path, i, group["enemy"]])
 
 
 static func _reference(table: Dictionary, id: String, path: String, kind: String, errors: PackedStringArray) -> void:

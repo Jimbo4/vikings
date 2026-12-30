@@ -6,6 +6,15 @@ extends RefCounted
 const GUARDIAN_DELAY := 1.5
 
 
+## First wave, from 0, where an altitude can come: the one after the guardian that
+## answers it, or the first of all when nobody does.
+static func threat_from(level: Dictionary, layer: String) -> int:
+	for i: int in level["waves"].size():
+		if level["waves"][i]["guardian"].get("answers", "") == layer:
+			return i + 1
+	return 0
+
+
 static func can_start(s: SimState) -> bool:
 	return s.phase in [SimState.PHASE_READY, SimState.PHASE_CLEARING, SimState.PHASE_INTERMISSION] \
 			and s.waves_started < s.level["waves"].size() and _active_waves(s) < s.content.rules["max_active_waves"]
@@ -26,7 +35,7 @@ static func start_next(s: SimState) -> void:
 	var wave_index: int = s.waves_started
 	var total: int = 0
 	var rune: String = s.planned_runes[wave_index]
-	var elite_group: int = SimElites.group_of(s.content, s.level["waves"][wave_index], rune)
+	var elite_group: int = SimElites.group_of(s.content, s.level["waves"][wave_index], rune) if rune != "" else -1
 	for number: int in s.level["waves"][wave_index]["groups"].size():
 		var group: Dictionary = s.level["waves"][wave_index]["groups"][number]
 		var spawns: Array[Dictionary] = []
@@ -84,7 +93,8 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	s.gold += bonus
 	s.stats.gold_earned += bonus
 	s.emit("wave_cleared", {"wave": number, "gold": bonus})
-	if SimElites.group_of(s.content, s.level["waves"][enemy.wave], s.planned_runes[enemy.wave]) < 0:
+	var rune: String = s.planned_runes[enemy.wave]
+	if rune != "" and SimElites.group_of(s.content, s.level["waves"][enemy.wave], rune) < 0:
 		SimRunes.fall(s, enemy.wave, enemy.pos)
 
 

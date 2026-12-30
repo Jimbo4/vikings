@@ -4,7 +4,7 @@
 
 **In corso:** M2, gruppo S (`docs/m2.md`, regole in `docs/vision.md` e D-042), un commit con push per passo, solo i test della parte toccata:
 - [x] 1) solo il Lanciere, 5 monete, torri dei Guardiani estratte dal seme; via la mano
-- [ ] 2) 20 ondate, volanti dalla 4, immersioni dalla 8, élite a caso con garanzia
+- [x] 2) 20 ondate, volanti dalla 4, immersioni dalla 8, élite a caso con garanzia
 - [ ] 3) rotte casuali, mappe nuove, zattere dopo la prima torre
 - [ ] 4) via il conto alla rovescia, ritmo al 75%; poi avvisare QA (t7)
 - [ ] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; poi avvisare GM (t6)

@@ -7,13 +7,14 @@
   "raft_reach": 0.25,
   "intermission": 8.0,
   "early_call_gold": 1,
+  "elites": { "first_wave": 2, "chance": 0.35, "longest_gap": 2 },
   "elite_gold": 2,
   "rubies": {
     "easy": { "won": 3, "feat": 1, "again": 1 },
     "medium": { "won": 5, "feat": 2, "again": 1 },
     "hard": { "won": 8, "feat": 3, "again": 2 },
     "defeat": 1,
-    "defeat_after_wave": 5
+    "defeat_after_wave": 10
   },
   "max_active_waves": 2,
   "min_damage": 1.0,

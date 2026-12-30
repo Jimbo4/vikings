@@ -56,6 +56,8 @@ static func _rules() -> Dictionary:
 		"raft_reach": S.num(0.0, 2.0),
 		"intermission": S.num(1.0, 120.0),
 		"early_call_gold": S.integer(),
+		# When an elite comes: "longest_gap" waves without one are followed by a sure one.
+		"elites": S.object({"first_wave": S.integer(1, 100), "chance": S.num(0.0, 1.0), "longest_gap": S.integer(0, 100)}),
 		# Coins of an elite, beyond those of its type, for who sinks it.
 		"elite_gold": S.integer(),
 		"rubies": S.object(rubies),
@@ -248,8 +250,6 @@ static func _level() -> Dictionary:
 	var wave: Dictionary = S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {
 		"hp_factor": [S.num(0.1, 100.0), 1.0],
 		"guardian": [guardian, {}],
-		# Type of the enemy that carries the rune; empty for the first group that can.
-		"elite": [S.text(), ""],
 	})
 	return S.object({
 		"gold": S.integer(),

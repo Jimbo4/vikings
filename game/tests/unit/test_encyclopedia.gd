@@ -38,7 +38,7 @@ func _tap(button_name: String) -> void:
 
 func test_a_match_teaches() -> void:
 	var seen := Seen.new()
-	var simulation := Simulation.new(content_with(), "fjord_01", 1)
+	var simulation := Simulation.new(content_with(ELITES_ALWAYS), "fjord_01", 1)
 	seen.start(simulation)
 	equal(seen.ids("tower"), ["spearman"], "tower of the start")
 	check(seen.ids("enemy").is_empty(), "nobody has come yet")

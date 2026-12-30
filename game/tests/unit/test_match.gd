@@ -78,23 +78,8 @@ func test_legal_moves_are_all_accepted() -> void:
 		equal(_simulation().apply(move), "", str(move))
 
 
-## G-18: one rune for each wave, never twice in a row, the first three all different.
-func test_runes_of_the_waves() -> void:
-	var content: Content = content_with()
-	var seen: Dictionary = {}
-	for match_seed: int in 300:
-		var runes: Array[String] = Simulation.new(content, "fjord_01", match_seed).state.planned_runes
-		equal(runes.size(), 10, "runes")
-		check(runes[0] != runes[1] and runes[1] != runes[2] and runes[0] != runes[2], "start %s" % [runes.slice(0, 3)])
-		for i: int in range(1, runes.size()):
-			check(runes[i] != runes[i - 1], "twice in a row: %s" % [runes])
-		for rune: String in runes:
-			seen[rune] = true
-	equal(seen.size(), Loadout.new().owned(content, "rune").size(), "runes of 300 matches")
-
-
 func test_the_rune_of_a_wave_goes_in_the_bag() -> void:
-	var simulation: Simulation = _simulation()
+	var simulation := Simulation.new(content_with(ELITES_ALWAYS), TEST_LEVEL, 1)
 	var rune: String = simulation.next_rune()
 	simulation.apply({"type": "start_wave"})
 	for i: int in 4000:

@@ -1,19 +1,27 @@
 class_name SimRunes
 extends RefCounted
-## Runes of a match: which one comes with each wave, the bag of the player and the
+## Runes of a match: which waves bring one, the bag of the player and the
 ## slots of each single tower, one for each grade (D-038).
 
 ## Runes at the start that are all different, so that a bindrune is possible soon.
 const DIFFERENT_AT_START := 3
 
 
-## One rune for each wave, never the same twice in a row. They use their own random
-## stream: they depend on the seed, not on the play.
+## Draws at the start the waves with an elite and its rune (D-042), never the same rune
+## twice in a row. They use their own random stream: they depend on the seed, not on
+## the play.
 static func plan(s: SimState) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([s.match_seed, "runes"])
+	var rule: Dictionary = s.content.rules["elites"]
+	var gap: int = 0
 	for wave: int in s.level["waves"].size():
-		s.planned_runes.append(_draw(s, wave, "", rng))
+		gap += 1
+		var comes: bool = wave + 1 >= rule["first_wave"] and (gap > rule["longest_gap"] or rng.randf() < rule["chance"])
+		s.planned_runes.append("")
+		if comes:
+			s.planned_runes[wave] = _draw(s, wave, "", rng)
+			gap = 0
 
 
 ## Another rune for the next wave.
@@ -45,7 +53,7 @@ static func fall(s: SimState, wave: int, pos: Vector2) -> void:
 
 
 static func check_reroll(s: SimState) -> String:
-	return "" if s.rerolls > 0 and s.waves_started < s.planned_runes.size() and s.rune_pool.size() > 1 else "no_reroll"
+	return "" if s.rerolls > 0 and s.waves_started < s.planned_runes.size() and s.planned_runes[s.waves_started] != "" and s.rune_pool.size() > 1 else "no_reroll"
 
 
 ## Without "slot" the rune goes in the first free one.
@@ -106,13 +114,19 @@ static func discover(s: SimState, rune_list: Array[String], type: String) -> voi
 			s.emit("bindrune_discovered", {"bindrune": id, "tower_type": type})
 
 
-## A rune for a wave that suits the ones around it, different from `refused`.
+## A rune for a wave that suits those of the elites before and after, different from
+## `refused`. Who dives waits for the towers that can answer.
 static func _draw(s: SimState, wave: int, refused: String, rng: RandomNumberGenerator) -> String:
+	var others: Array = range(s.planned_runes.size()).filter(func(other: int) -> bool: return other != wave and s.planned_runes[other] != "")
+	var place: int = others.filter(func(other: int) -> bool: return other < wave).size()
 	var avoided: Array[String] = [refused]
-	for other: int in s.planned_runes.size():
-		if other != wave and (absi(other - wave) == 1 or maxi(other, wave) < DIFFERENT_AT_START):
-			avoided.append(s.planned_runes[other])
-	var pool: Array = s.rune_pool.filter(func(id: String) -> bool: return not avoided.has(id))
+	for i: int in others.size():
+		var other_place: int = i if i < place else i + 1
+		if absi(other_place - place) == 1 or maxi(other_place, place) < DIFFERENT_AT_START:
+			avoided.append(s.planned_runes[others[i]])
+	var known: Array = s.rune_pool.filter(func(id: String) -> bool:
+		return id != refused and (s.content.elites[id]["dive"].is_empty() or wave >= SimWaves.threat_from(s.level, "submerged")))
+	var pool: Array = known.filter(func(id: String) -> bool: return not avoided.has(id))
 	if pool.is_empty():
-		pool = s.rune_pool.filter(func(id: String) -> bool: return id != refused)
+		pool = known
 	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else refused

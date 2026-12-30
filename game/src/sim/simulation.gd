@@ -219,7 +219,7 @@ func fusions(tower: Tower, rune: String) -> Array[String]:
 	return after.filter(func(id: String) -> bool: return not before.has(id))
 
 
-## Rune that comes with the next wave, empty after the last one.
+## Rune that comes with the next wave, empty when no elite does.
 func next_rune() -> String:
 	return state.planned_runes[state.waves_started] if state.waves_started < state.planned_runes.size() else ""
 
