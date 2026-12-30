@@ -144,7 +144,7 @@ func test_numbers_come_from_the_data() -> void:
 					expected.append_array([grade["damage"], grade["range"], grade["cooldown"] / pace, grade["burn_dps"] * pace, grade["push"]])
 			"enemy":
 				var enemy: Dictionary = content.enemies[id]
-				expected.append_array([enemy["vikings"], enemy["gold"], enemy["armor"], enemy["speed"] * pace])
+				expected.append_array([enemy["vikings"], enemy["gold"], enemy["speed"] * pace])
 				if enemy["segments"].is_empty():
 					expected.append(enemy["hp"])
 			_:

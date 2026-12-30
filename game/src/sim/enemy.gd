@@ -34,7 +34,6 @@ var elite_ticks: int
 
 var max_hp: float
 var hp: float
-var armor: float
 ## Share of their range within which the towers see it.
 var sight: float = 1.0
 ## Tiles per tick before slowdowns.

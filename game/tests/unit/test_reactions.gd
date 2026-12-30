@@ -1,7 +1,7 @@
 extends TestCase
 
 const POS := Vector2(4.5, 4.5)
-const STILL: Dictionary = {"speed": 0.0, "hp": 100000.0, "armor": 0.0}
+const STILL: Dictionary = {"speed": 0.0, "hp": 100000.0}
 
 
 func _lab(changes: Dictionary = {}) -> Simulation:

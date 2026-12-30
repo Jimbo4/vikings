@@ -125,8 +125,6 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 	for i: int in profile.volley:
 		var target: Enemy = chosen[i % chosen.size()]
 		var chain := HitChain.new()
-		chain.armor_scale = profile.volley_factor
-		chain.armor_share = profile.armor_share
 		var origin: Vector2 = tower.eagles[i].pos if profile.swoop else tower.pos
 		var damage: float = profile.damage * profile.volley_factor
 		if profile.specials.has("far_strike"):
@@ -276,7 +274,6 @@ static func _strike(s: SimState, shot: Projectile, struck: Array[Enemy], pos: Ve
 	var profile: ShotProfile = shot.profile
 	s.emit("impact", {
 		"projectile": shot.id, "kind": shot.kind, "generation": shot.generation, "pos": pos, "hits": struck.size(),
-		"stopped": SimEffects.is_stopped(s, struck, shot.damage, shot.chain),
 	})
 	if profile.bolt and shot.generation == 1 and not struck.is_empty():
 		s.emit("lightning", {"from": shot.origin, "to": struck[0].pos, "enemy": struck[0].id, "generation": 1})

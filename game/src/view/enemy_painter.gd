@@ -78,7 +78,7 @@ func draw_under_water(enemy: Enemy) -> void:
 
 
 func draw_health(enemy: Enemy) -> void:
-	var width: float = BAR_WIDTH + (6.0 if enemy.armor > 0.0 else 0.0)
+	var width: float = BAR_WIDTH
 	if enemy.unlocks != "" or not motion.simulation.state.content.enemies[enemy.type]["limbs"].is_empty():
 		width = GUARDIAN_BAR_WIDTH
 	if enemy.part in [Serpent.BODY, Serpent.TAIL]:

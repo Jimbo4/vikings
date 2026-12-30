@@ -9,7 +9,7 @@ const STARE_SECONDS := 0.3
 const STARE_EYES := Vector2(0.0, 0.5)
 const LIMIT := 120
 const BLAST_FLAMES := 6
-## Grey spark of a hit that the armour stops (D-035).
+## Grey spark of a hit on a crust of ice.
 const SPARK := Palette.STONE_LIGHT
 
 ## Colour of the ring of a horn, from its first rune that has one.
@@ -62,8 +62,6 @@ func _add_stare(tower: Tower, target: int, clock: float, simulation: Simulation)
 func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> void:
 	match event["type"]:
 		"impact":
-			if event["stopped"]:
-				add("hit", event["pos"], clock, true)
 			match event["kind"]:
 				"catapult":
 					add("splash", event["pos"], clock)
@@ -72,7 +70,7 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 				"brazier":
 					add("fire_burst", event["pos"], clock)
 				_:
-					if event["hits"] > 0 and not event["stopped"]:
+					if event["hits"] > 0:
 						add("hit", event["pos"], clock)
 		"shot_fired":
 			for tower: Tower in simulation.state.towers:

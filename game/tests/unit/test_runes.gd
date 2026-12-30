@@ -2,7 +2,7 @@ extends TestCase
 
 const TOWER_CELL := Vector2i(4, 6)
 const AHEAD := Vector2(4.5, 5.0)
-const STILL: Dictionary = {"speed": 0.0, "hp": 100000.0, "armor": 0.0}
+const STILL: Dictionary = {"speed": 0.0, "hp": 100000.0}
 
 
 ## Total damage, enemies struck and movement prevented, on motionless enemies.

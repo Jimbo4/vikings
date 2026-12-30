@@ -41,7 +41,7 @@
   },
   "uruz": {
     "effect": "might",
-    "levels": [{ "damage_factor": 1.45, "armor_factor": 0.5 }, { "damage_factor": 1.9, "armor_factor": 0.25 }]
+    "levels": [{ "damage_factor": 1.45 }, { "damage_factor": 1.9 }]
   },
   "ansuz": {
     "effect": "reach",

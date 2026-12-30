@@ -116,8 +116,8 @@ Ogni evento ha `type` e `tick`.
 | `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; l'arrivo aggiunge `elite` (la runa che porta, o vuoto); la morte aggiunge `part`, `gold`, `source`, `tower_type` |
 | `enemy_leaked` | `enemy`, `enemy_type`, `pos`, `vikings` (id partiti), `left` |
 | `shot_fired` | `tower`, `projectiles` (più di uno con Berkano), `target` |
-| `impact` | `projectile`, `kind`, `generation`, `pos`, `hits`, `stopped` (l'armatura di tutti i colpiti toglie almeno metà del danno) |
-| `damage` | `enemy`, `amount`, `source`, `tower_type`, `runes`, `generation`, `pos`, `stopped` (l'armatura toglie almeno metà del colpo) |
+| `impact` | `projectile`, `kind`, `generation`, `pos`, `hits` |
+| `damage` | `enemy`, `amount`, `source`, `tower_type`, `runes`, `generation`, `pos` |
 | `lightning` | `from`, `to`, `enemy`, `generation` |
 | `status_applied` | `enemy`, `status` |
 | `reaction` | `reaction`, `pos` |
@@ -160,12 +160,11 @@ lab.step(200)
 
 - 20 passi al secondo. La grafica interpola le posizioni.
 - **Catene:** ogni colpo di torre apre una `HitChain`. Il colpo è la generazione 1; schegge, salti e frantumi sono la successiva, fino a 3. In ogni generazione ciascun tipo di effetto colpisce un nemico al massimo una volta, quindi salti e schegge non si ostacolano (D-020). A 300 colpi attivi si scartano prima le generazioni più alte (`stats.dropped_projectiles`).
-- **Armatura:** si toglie a ogni colpo. I colpi di una raffica di Berkano se la dividono, altrimenti tre colpi deboli varrebbero meno di uno.
 - **Fulmine** (`SimLightning`): dal nemico colpito al più vicino della stessa quota, un salto ogni due passi, misurando la distanza dall'ultimo colpito e mai due volte lo stesso. Chi è bagnato gli dà `wet_jumps` salti in più, una volta sola. I fulmini in corso sono in `state.bolts`.
 - **Colpi `guided`** (Vedetta, schegge): raggiungono sempre il bersaglio, ma si perdono se muore prima. I colpi `lob` cadono dove il bersaglio era al momento del lancio.
 - **Colpi `swoop`** (Picco dell'aquila): sono le picchiate delle aquile in `tower.eagles`, una per colpo della raffica. La torre riattacca quando sono tornate tutte. Con `prefers` sceglie prima i nemici di quel livello.
 - **Colpi `pierce`** (Arpione): vanno dritti fino in fondo alla portata e colpiscono una volta ciascuno tutti quelli sulla traiettoria, larga `area` per lato. Il primo arretra anche di `drag` caselle, che si sommano a `push`. Salti e schegge delle rune partono dal primo. Quelli di una raffica partono affiancati e si incrociano sul bersaglio; con Raidho curvano fino a raggiungerlo.
-- **Sanguinamento:** ignora l'armatura e si somma fino a `max_stacks` ferite piene. Lo apre solo la picchiata, non schegge e salti.
+- **Sanguinamento:** si somma fino a `max_stacks` ferite piene. Lo apre solo la picchiata, non schegge e salti.
 - **Serpente:** con `segments` un nemico è fatto di pezzi, ognuno un `Enemy` in `state.enemies` con `part` (`head`, `body`, `tail`) e `serpent` in comune. I pezzi seguono la scia della testa; la velocità è la media di quella che gli stati lasciano a ciascuno, più `haste` per ogni pezzo perso. L'arrivo della testa conta per tutto il serpente.
 - **Guardiani:** il campo `guardian` di un'ondata. Arriva quando il resto dell'ondata è finito; la torre in `unlocks` si sblocca quando muore o tocca riva. `kin` è il nemico comune di cui riprende il suono.
 - **Capacità dei nemici** (`SimAbilities`): `heal` cura i vicini di una parte della loro vita massima, mai chi cura; `blast` scatta quando la nave affonda e ferma le torri nel raggio (`tower.disabled_ticks`), non quando tocca riva.

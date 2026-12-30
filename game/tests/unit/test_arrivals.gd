@@ -1,6 +1,5 @@
 extends TestCase
 ## D-034: the enemy stays until the last viking lands, then it blows up, then the beam.
-## D-035: hits that the armour stops are told apart.
 
 var _screen: SubViewport
 var _player: ScreenPlayer
@@ -101,26 +100,6 @@ func test_news_wait_for_the_explosion() -> void:
 	_player.play(4.5)
 	check(ScreenPlayer._find_button(_battle, "towers/" + type) != null, "then open")
 	_close()
-
-
-func test_armour_stops_light_hits() -> void:
-	for case: Array in [["spearman", "shield_ship", true], ["spearman", "skiff", false], ["catapult", "shield_ship", false]]:
-		var lab: Simulation = Laboratory.create(content_with(), 1)
-		Laboratory.add_tower(lab, case[0], Vector2i(4, 6), [], 1)
-		Laboratory.add_enemy(lab, case[1], Vector2(4.5, 5.0), {"speed": 0.0, "hp": 1000.0})
-		var feel := ImpactFeel.new()
-		var was_lit := false
-		var events: Array = []
-		for i: int in 100:
-			feel.advance(i / 20.0)
-			lab.step()
-			for event: Dictionary in lab.take_events():
-				feel.show_event(event, lab)
-				was_lit = was_lit or event["type"] == "damage" and feel.is_lit(event["enemy"])
-				events.append(event)
-		equal(was_lit, not case[2], "%s lights up %s" % [case[0], case[1]])
-		var hits: Array = events.filter(func(event: Dictionary) -> bool: return event["type"] == "impact" and event["hits"] > 0)
-		check(not hits.is_empty() and hits.all(func(event: Dictionary) -> bool: return event["stopped"] == case[2]), "%s on %s" % [case[0], case[1]])
 
 
 func test_spark_has_no_colour() -> void:

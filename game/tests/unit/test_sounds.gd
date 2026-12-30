@@ -52,8 +52,8 @@ func test_events_have_their_sound() -> void:
 	var tower: Tower = Laboratory.add_tower(lab, "eagle_peak", Vector2i(4, 6))
 	var expected: Dictionary = {
 		"fire_eagle_peak": {"type": "shot_fired", "tower": tower.id},
-		"hit_shard": {"type": "impact", "kind": "shard", "hits": 1, "stopped": false},
-		"hit_catapult": {"type": "impact", "kind": "catapult", "hits": 0, "stopped": false},
+		"hit_shard": {"type": "impact", "kind": "shard", "hits": 1},
+		"hit_catapult": {"type": "impact", "kind": "catapult", "hits": 0},
 		"kill_skiff": {"type": "enemy_killed", "enemy_type": "skiff", "part": ""},
 		"kill_sea_serpent": {"type": "enemy_killed", "enemy_type": "sea_serpent", "part": "head"},
 		"kill_sea_serpent_part": {"type": "enemy_killed", "enemy_type": "sea_serpent", "part": "tail"},
@@ -66,4 +66,4 @@ func test_events_have_their_sound() -> void:
 	for id: String in expected:
 		equal(EventSounds.id_for(expected[id], lab), id, "sound")
 		check(bank.sounds.has(id), id + " is in the index")
-	equal(EventSounds.id_for({"type": "impact", "kind": "shard", "hits": 0, "stopped": false}, lab), "", "a stray shard")
+	equal(EventSounds.id_for({"type": "impact", "kind": "shard", "hits": 0}, lab), "", "a stray shard")

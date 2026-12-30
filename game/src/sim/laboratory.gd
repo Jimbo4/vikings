@@ -38,7 +38,7 @@ static func add_tower(simulation: Simulation, type: String, cell: Vector2i, rune
 	return tower
 
 
-## Puts an enemy anywhere on the grid. `changes` replaces "hp", "armor", "speed"
+## Puts an enemy anywhere on the grid. `changes` replaces "hp", "speed"
 ## (tiles per second) or "freeze_threshold". For a serpent `pos` and the result
 ## are those of the head, `changes` apply to every piece.
 static func add_enemy(simulation: Simulation, type: String, pos: Vector2, changes: Dictionary = {}) -> Enemy:
@@ -47,7 +47,6 @@ static func add_enemy(simulation: Simulation, type: String, pos: Vector2, change
 	for piece: Enemy in SimWaves.pieces_of(enemy):
 		piece.max_hp = changes.get("hp", piece.max_hp)
 		piece.hp = piece.max_hp
-		piece.armor = changes.get("armor", piece.armor)
 		piece.speed = changes.get("speed", piece.speed * SimState.TICK_RATE) / SimState.TICK_RATE
 		piece.freeze_threshold = changes.get("freeze_threshold", piece.freeze_threshold)
 	enemy.pos = pos

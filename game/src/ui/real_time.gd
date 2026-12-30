@@ -7,7 +7,7 @@ extends RefCounted
 const SECONDS: Array[String] = ["cooldown", "duration", "burn_duration", "bleed_duration", "slow_duration", "interval", "up", "down"]
 const EACH_SECOND: Array[String] = ["speed", "dps", "burn_dps", "damage_ratio", "bleed_ratio"]
 ## Shares of the damage of a hit, or of another value.
-const SHARES: Array[String] = ["damage_ratio", "bleed_ratio", "damage_factor", "armor_factor", "slow", "reach", "haste", "share", "toll", "per_cell"]
+const SHARES: Array[String] = ["damage_ratio", "bleed_ratio", "damage_factor", "slow", "reach", "haste", "share", "toll", "per_cell"]
 
 
 ## `field` is the name of the value in the data: those that are not times stay the same.
@@ -29,8 +29,7 @@ static func fill(sentence: String, data: Dictionary, content: Content) -> String
 	for field: String in data:
 		if data[field] is float or data[field] is int:
 			values[field] = text(content, field, data[field])
-	if data.has("armor_factor"):
-		# The text tells what is left out.
-		values["armor_factor"] = "%d%%" % roundi((1.0 - data["armor_factor"]) * 100.0)
+	if data.get("damage_factor", 0.0) > 1.0:
+		# The text tells what is added.
 		values["damage_factor"] = "%d%%" % roundi((data["damage_factor"] - 1.0) * 100.0)
 	return sentence.format(values)

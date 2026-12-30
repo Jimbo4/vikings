@@ -3,7 +3,7 @@ extends TestCase
 
 const CELL := Vector2i(4, 6)
 const AHEAD := Vector2(4.5, 5.0)
-const STILL: Dictionary = {"speed": 0.0, "hp": 1000.0, "armor": 0.0}
+const STILL: Dictionary = {"speed": 0.0, "hp": 1000.0}
 
 
 func _lab() -> Simulation:

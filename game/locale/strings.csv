@@ -44,7 +44,7 @@ rune.raidho.desc,"Chases, and shoots faster.",Insegue e tira più in fretta.
 rune.raidho.numbers,"Rate +{haste}, looks for others within {range}","Cadenza +{haste}, ne cerca altri entro {range}"
 rune.uruz.name,Uruz,Uruz
 rune.uruz.desc,Much more damage.,Molto più danno.
-rune.uruz.numbers,"+{damage_factor} damage, ignores {armor_factor} of armor","+{damage_factor} danno, ignora il {armor_factor} dell'armatura"
+rune.uruz.numbers,+{damage_factor} damage,+{damage_factor} danno
 rune.ansuz.name,Ansuz,Ansuz
 rune.ansuz.desc,Doubles the range.,Raddoppia la portata.
 rune.ansuz.numbers,Range +{reach},Portata +{reach}
@@ -63,7 +63,7 @@ elite.laguz.desc,It dives and comes back up all the time.,Si immerge e riemerge 
 elite.raidho.name,Elusive,Sfuggente
 elite.raidho.desc,"It swerves: shots that do not chase it often miss.","Scarta di lato: i colpi che non inseguono spesso lo mancano."
 elite.uruz.name,Mighty,Possente
-elite.uruz.desc,"Much more health and armor, but slow.","Molta più vita e armatura, ma lento."
+elite.uruz.desc,"A huge amount of health, but slow.","Moltissima vita, ma lento."
 elite.ansuz.name,Veiled,Velato
 elite.ansuz.desc,Towers see it only within half of their range.,Le torri lo vedono solo a metà della loro portata.
 bindrune.unknown.name,???,???
@@ -94,7 +94,7 @@ enemy.skiff.desc,The most common boat in the fjord.,La barca più comune del fio
 enemy.draugr.name,Draugr,Draugr nuotatore
 enemy.draugr.desc,"Now above the water, now below.",Nuota un po' sopra e un po' sotto l'acqua.
 enemy.shield_ship.name,Shield Ship,Nave scudata
-enemy.shield_ship.desc,Its armor weakens every hit.,L'armatura indebolisce ogni colpo.
+enemy.shield_ship.desc,Its shields take a lot of hits.,Gli scudi reggono tantissimi colpi.
 enemy.hel_raven.name,Raven of Hel,Corvo di Hel
 enemy.hel_raven.desc,Heads for the shore and ignores the rafts.,Punta alla riva e ignora le zattere.
 enemy.hel_drake.name,Hel Drake,Drago di Hel

@@ -260,7 +260,7 @@ func _handle_events() -> void:
 ## Sights, sounds and news of an event.
 func _show_event(event: Dictionary) -> void:
 	_field.actors.show_event(event)
-	sounds.play(EventSounds.id_for(event, simulation), EventSounds.pitch_for(event))
+	sounds.play(EventSounds.id_for(event, simulation))
 	match event["type"]:
 		"raft_placed", "raft_removed":
 			_field.terrain.refresh()

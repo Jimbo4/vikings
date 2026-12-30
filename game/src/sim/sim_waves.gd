@@ -246,7 +246,6 @@ static func _create_piece(s: SimState, type: String, data: Dictionary) -> Enemy:
 	enemy.type = type
 	enemy.max_hp = data["hp"]
 	enemy.hp = enemy.max_hp
-	enemy.armor = data["armor"]
 	enemy.speed = data["speed"] / SimState.TICK_RATE
 	enemy.layer = Enemy.LAYER_BITS[data["layer"]]
 	enemy.size = data["size"]

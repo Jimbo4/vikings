@@ -50,17 +50,13 @@ func test_fliers_come_first() -> void:
 	equal(lab.state.projectiles[0].target.type, "hel_raven", "prey")
 
 
-func test_bleeding_ignores_armor_and_has_a_ceiling() -> void:
-	var amounts: Array[float] = []
-	for armor: float in [0.0, 1000.0]:
-		var lab: Simulation = _lab([], [])
-		Laboratory.add_enemy(lab, "shield_ship", Vector2(4.5, 4.5), {"speed": 0.0, "hp": 1.0e6, "armor": armor})
-		lab.step(600)
-		amounts.append(_bleeding(lab))
-		var enemy: Enemy = lab.state.enemies[0]
-		var profile: ShotProfile = lab.state.towers[0].profile
-		check(enemy.bleed_dps <= profile.damage * profile.bleed_ratio * 3.0 + 0.001, "wounds without a ceiling")
-	check(amounts[0] > 0.0 and is_equal_approx(amounts[0], amounts[1]), "bleeding %s" % [amounts])
+func test_bleeding_has_a_ceiling() -> void:
+	var lab: Simulation = _lab([], [])
+	Laboratory.add_enemy(lab, "shield_ship", Vector2(4.5, 4.5), {"speed": 0.0, "hp": 1.0e6})
+	lab.step(600)
+	check(_bleeding(lab) > 0.0, "no wounds")
+	var profile: ShotProfile = lab.state.towers[0].profile
+	check(lab.state.enemies[0].bleed_dps <= profile.damage * profile.bleed_ratio * 3.0 + 0.001, "wounds without a ceiling")
 	var quiet: Simulation = _lab()
 	quiet.step(100)
 	quiet.state.towers.clear()

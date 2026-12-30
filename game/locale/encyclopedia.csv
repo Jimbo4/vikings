@@ -2,7 +2,7 @@ keys,en,it
 tower.spearman.short,Throws spears at whatever floats.,Scaglia lance contro ciò che galleggia.
 tower.spearman.good.01,Fast and cheap,Rapido ed economico
 tower.spearman.good.02,Always ready for whoever surfaces,Sempre pronto per chi riemerge
-tower.spearman.bad.01,Spears bounce off armour,Le lance rimbalzano sulle armature
+tower.spearman.bad.01,One target at a time,Un bersaglio alla volta
 tower.archer.short,Shoots arrows at whatever flies.,Scaglia frecce contro chi vola.
 tower.archer.good.01,Fast against flocks,Rapido contro gli stormi
 tower.archer.good.02,Reaches far,Arriva lontano
@@ -23,7 +23,7 @@ tower.brazier.short,Throws embers that burn the boats.,Lancia braci che bruciano
 tower.brazier.good.01,"Burns for {burn_duration} s, water included","Brucia per {burn_duration} s, anche l'acqua"
 tower.brazier.good.02,Melts the ice nearby,Scioglie il ghiaccio vicino
 tower.brazier.bad.01,Very short range,Portata molto corta
-tower.eagle_peak.short,Its eagle dives on an enemy and opens a wound that ignores armour.,La sua aquila piomba su un nemico e apre una ferita che ignora l'armatura.
+tower.eagle_peak.short,Its eagle dives on an enemy and makes it bleed.,La sua aquila piomba su un nemico e lo fa sanguinare.
 tower.eagle_peak.good.01,Wound: {bleed_ratio} of the hit a second for {bleed_duration} s,Ferita: {bleed_ratio} del colpo al secondo per {bleed_duration} s
 tower.eagle_peak.good.02,Hunts fliers first,Caccia prima i volanti
 tower.eagle_peak.bad.01,One prey at a time,Una preda alla volta
@@ -45,9 +45,8 @@ enemy.skiff.bad.01,Sinks with a few hits,Affonda con pochi colpi
 enemy.draugr.good.01,Safe from most towers while it dives,"Quando si immerge, quasi nessuna torre lo colpisce"
 enemy.draugr.good.02,"Below for {down} seconds, above for {up}","Sotto per {down} secondi, sopra per {up}"
 enemy.draugr.bad.01,Has to come up for air,Deve tornare su a respirare
-enemy.shield_ship.good.01,Spears bounce off its shields,Le lance rimbalzano sugli scudi
-enemy.shield_ship.good.02,Tough hull,Scafo resistente
-enemy.shield_ship.bad.01,Slow: heavy hits crush it,Lenta: i colpi pesanti la schiacciano
+enemy.shield_ship.good.01,Its shields take a lot of hits,Gli scudi reggono tantissimi colpi
+enemy.shield_ship.bad.01,Slow,Lenta
 enemy.sea_serpent.good.01,Speeds up by {haste} with every piece it loses,A ogni pezzo perso accelera del {haste}
 enemy.sea_serpent.good.02,"Below for {down} seconds, above for {up}","Sotto per {down} secondi, sopra per {up}"
 enemy.sea_serpent.bad.01,"Suffers lightning, shards and areas","Soffre fulmini, schegge e aree"
@@ -65,13 +64,13 @@ enemy.fire_ship.good.02,Puts out the towers within {range} cells for {duration} 
 enemy.fire_ship.bad.01,Harmless if stopped far away,Innocua se fermata lontano
 enemy.smuggler.good.01,"Big hull, a lot of life","Scafo grosso, tanta vita"
 enemy.smuggler.good.02,Carries a tower for you,Ti porta una torre
-enemy.smuggler.bad.01,No armour,Nessuna armatura
-enemy.flagship.good.01,Armoured,Corazzata
+enemy.smuggler.bad.01,Slow,Lento
+enemy.flagship.good.01,The toughest on the water,La più resistente sull'acqua
 enemy.flagship.good.02,Carries a tower for you,Ti porta una torre
 enemy.flagship.bad.01,Very slow,Molto lenta
 enemy.raven_chief.good.01,Flies over every defence on the water,Sorvola ogni difesa d'acqua
 enemy.raven_chief.good.02,Carries a tower for you,Ti porta una torre
-enemy.raven_chief.bad.01,No armour: arrows are enough,Nessuna armatura: bastano le frecce
+enemy.raven_chief.bad.01,Arrows are enough,Bastano le frecce
 enemy.elder_drake.good.01,The most life of all the Guardians,Il Guardiano con più vita
 enemy.elder_drake.good.02,Carries a tower for you,Ti porta una torre
 enemy.elder_drake.bad.01,So slow you can prepare,Così lento che puoi prepararti
@@ -84,7 +83,7 @@ rune.thurisaz.short,Lightning jumps from the target to a nearby enemy.,Un fulmin
 rune.thurisaz.good.01,One more jump if it meets someone wet,Un salto in più se incontra chi è bagnato
 rune.thurisaz.bad.01,Needs enemies close together,Vuole nemici vicini tra loro
 rune.hagalaz.good.01,Turns one hit into many,Trasforma un colpo in tanti
-rune.hagalaz.bad.01,Each shard is weak against armour,Ogni scheggia è debole contro le armature
+rune.hagalaz.bad.01,Each shard is weak,Ogni scheggia è debole
 rune.berkano.short,Three shots in a fan.,Tre colpi a ventaglio.
 rune.berkano.good.01,Multiplies the other runes too,Moltiplica anche le altre rune
 rune.berkano.bad.01,Each shot is weaker,Ogni colpo è più debole
@@ -112,7 +111,7 @@ bindrune.loyly.numbers,Steam: {dps} damage a second + {damage_ratio} of the hit,
 bindrune.aurora.numbers,Between frozen enemies the jump is {range_factor} times as long,Tra nemici congelati il salto è lungo {range_factor} volte tanto
 bindrune.thor_tide.numbers,{jumps} more jumps,{jumps} salti in più
 bindrune.wild_hunt.numbers,Looks for the next one within {range} cells,Cerca il successivo entro {range} caselle
-bindrune.flock.numbers,Each shot: {damage_factor} of the damage of Berkano,Ogni colpo: {damage_factor} del danno di Berkano
+bindrune.flock.numbers,Each shot: +{damage_factor} damage over Berkano,Ogni colpo: +{damage_factor} di danno rispetto a Berkano
 bindrune.odin_spear.numbers,+{per_cell} damage for each cell of distance,+{per_cell} di danno per ogni casella di distanza
 bindrune.open_sky.numbers,Jumps reach {range_factor} times as far,I salti arrivano {range_factor} volte più lontano
 bindrune.long_wave.numbers,Sweeps whoever is within {radius} cells behind,Travolge chi è dietro entro {radius} caselle
@@ -153,7 +152,6 @@ encyclopedia.vikings,Vikings it takes away,Vichinghi che porta via
 encyclopedia.gold,Coins,Monete
 encyclopedia.hp,Life,Vita
 encyclopedia.hp_parts,"Life: head, body, tail","Vita: testa, corpo, coda"
-encyclopedia.armor,Armour,Armatura
 encyclopedia.speed,Cells each second,Caselle al secondo
 encyclopedia.hp_grows,Life grows with the waves and the difficulty.,La vita cresce con le ondate e la difficoltà.
 encyclopedia.carried_by,Carried by: {elite},La porta: {elite}

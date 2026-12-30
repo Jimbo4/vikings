@@ -40,7 +40,6 @@ static func crown(s: SimState, enemy: Enemy, rune: String) -> void:
 	enemy.elite = rune
 	enemy.max_hp *= data["hp_factor"]
 	enemy.hp = enemy.max_hp
-	enemy.armor += data["armor"]
 	enemy.speed *= data["speed_factor"]
 	enemy.crust = data["crust"]
 	enemy.fireproof = data["fireproof"]

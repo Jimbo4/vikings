@@ -5,11 +5,6 @@ extends RefCounted
 ## generation an enemy is struck at most once by each kind of effect, so jumps and
 ## shards never take the place of one another (D-020).
 
-## Share of the enemy armor that applies: the shots of a volley split it, so that
-## a volley is never worse than a single shot.
-var armor_scale := 1.0
-## Share of the armor that the strength of the shot leaves.
-var armor_share := 1.0
 ## Tiles that the next enemy struck by the shot itself is dragged back.
 var drag: float
 

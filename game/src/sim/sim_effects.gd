@@ -15,7 +15,7 @@ static func step(s: SimState) -> void:
 
 ## Damage over time has no `chain`, so it cannot cause further effects.
 static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String, profile: ShotProfile,
-		chain: HitChain = null, generation: int = 0, was_frozen: bool = false, stopped: bool = false) -> void:
+		chain: HitChain = null, generation: int = 0, was_frozen: bool = false) -> void:
 	if not enemy.alive or amount <= 0.0:
 		return
 	if enemy.serpent != null:
@@ -26,7 +26,7 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 	if s.record_events:
 		s.emit("damage", {
 			"enemy": enemy.id, "amount": dealt, "source": source, "tower_type": profile.tower,
-			"runes": profile.runes.keys(), "generation": generation, "pos": enemy.pos, "stopped": stopped,
+			"runes": profile.runes.keys(), "generation": generation, "pos": enemy.pos,
 		})
 	if enemy.hp > 0.0:
 		return
@@ -63,17 +63,7 @@ static func _lose_piece(s: SimState, piece: Enemy, source: String, profile: Shot
 	piece.serpent.pieces.clear()
 
 
-static func after_armor(s: SimState, enemy: Enemy, amount: float, chain: HitChain) -> float:
-	return maxf(amount - enemy.armor * chain.armor_scale * chain.armor_share, s.content.rules["min_damage"] * chain.armor_scale)
-
-
-## True when the armor of everybody struck takes at least half of the damage.
-static func is_stopped(s: SimState, struck: Array[Enemy], amount: float, chain: HitChain) -> bool:
-	return not struck.is_empty() and struck.all(func(enemy: Enemy) -> bool:
-		return enemy.armor > 0.0 and after_armor(s, enemy, amount, chain) <= amount / 2.0)
-
-
-## One hit of a chain: armor, direct damage, then the elements it carries.
+## One hit of a chain: direct damage, then the elements it carries.
 static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profile: ShotProfile, chain: HitChain, generation: int) -> void:
 	if not enemy.alive or not chain.claim(enemy, generation, source):
 		return
@@ -83,8 +73,7 @@ static func hit(s: SimState, enemy: Enemy, amount: float, source: String, profil
 		return
 	if SimElites.breaks_crust(s, enemy, profile.burn_dps > 0.0):
 		return
-	deal_damage(s, enemy, after_armor(s, enemy, amount, chain), source, profile, chain, generation, false,
-			s.record_events and is_stopped(s, [enemy], amount, chain))
+	deal_damage(s, enemy, amount, source, profile, chain, generation)
 	if profile.bleed_ratio > 0.0 and generation == 1:
 		wound(s, enemy, profile, amount)
 	if profile.slow > 0.0 and generation == 1:
@@ -163,7 +152,7 @@ static func freeze(s: SimState, enemy: Enemy) -> void:
 	s.emit("status_applied", {"enemy": enemy.id, "status": "frozen"})
 
 
-## Wounds ignore armor and add up, until they are worth a few full hits.
+## Wounds add up, until they are worth a few full hits.
 static func wound(s: SimState, enemy: Enemy, profile: ShotProfile, amount: float) -> void:
 	if not enemy.alive:
 		return

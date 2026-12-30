@@ -156,7 +156,6 @@ func _add_enemy_numbers(y: float) -> float:
 		y = _add_row(y, "hp", "", [UiKit.number(data["hp"])])
 	else:
 		y = _add_row(y, "hp_parts", "", [" / ".join([data["hp"], parts["body_hp"], parts["tail_hp"]].map(UiKit.number))])
-	y = _add_row(y, "armor", "", [UiKit.number(data["armor"])])
 	y = _add_row(y, "speed", "", [RealTime.text(_content, "speed", data["speed"])])
 	_line(Vector2(LEFT, y + 1.0), tr("encyclopedia.hp_grows"), Palette.WOOD_DARK)
 	return y + 20.0 + _loose

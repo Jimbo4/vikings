@@ -6,7 +6,7 @@
 - [x] 1) prezzo fisso, tre potenziamenti, via `raft_reach`, Clan numeroso, portata +10% da 7 monete; già qui tre incavi (`rune_slots`) e cadenza di Raidho
 - [x] 2) Ansuz con élite (`veil`) e fusioni (`odin_spear`, `open_sky`: id concordati con ART)
 - [x] 3) fulmine a catena, via `conduct`
-- [ ] 5) via l'armatura (D-049), testi pronti in `docs/m2.md`
+- [x] 5) via l'armatura (D-049), testi pronti in `docs/m2.md`
 - [ ] 8) mappa del livello 3; poi avvisare QA (t7)
 - [ ] 9) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
 - [ ] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)

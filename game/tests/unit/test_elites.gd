@@ -133,7 +133,7 @@ func test_elusive_is_missed_unless_the_shot_chases() -> void:
 
 func test_mighty_is_tough_and_slow() -> void:
 	var scene: Array = _lab_elite("uruz", "", [], {"speed": 1.0})
-	check(scene[1].max_hp > 2000.0 and scene[1].armor > 0.0 and scene[1].speed < 1.0 / SimState.TICK_RATE, "health, armor, speed")
+	check(scene[1].max_hp > 2000.0 and scene[1].speed < 1.0 / SimState.TICK_RATE, "health, speed")
 
 
 ## D-048: the spearman reaches 2.5 cells, and sees who is veiled at half of that.

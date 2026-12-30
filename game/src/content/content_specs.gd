@@ -64,7 +64,6 @@ static func _rules() -> Dictionary:
 		"rubies": S.object(rubies),
 		# More jumps for the lightning that meets someone wet.
 		"wet_jumps": S.integer(0, 5),
-		"min_damage": S.num(0.0, 100.0),
 		# Tiles of a push shrink each time on the same enemy, after "rest" seconds.
 		"push": S.object({"rest": _seconds(), "repeat_factor": S.num(0.0, 1.0), "min_factor": S.num(0.0, 1.0)}),
 		"max_projectiles": S.integer(1, 300),
@@ -118,7 +117,6 @@ static func _enemy() -> Dictionary:
 		"layer": S.text(LAYERS),
 		"size": S.integer(1, 2),
 		"hp": S.num(1.0),
-		"armor": S.num(),
 		# None only for who "grips".
 		"speed": S.num(0.0, 5.0),
 		"gold": S.integer(),
@@ -211,7 +209,7 @@ static func _rune() -> Dictionary:
 		"surge": {"levels": _levels({"push": S.num(0.0, 5.0)})},
 		"seek": {"levels": _levels({"range": S.num(0.1, 12.0), "haste": S.num(0.0, 5.0)})},
 		"reach": {"levels": _levels({"reach": S.num(0.0, 5.0)})},
-		"might": {"levels": _levels({"damage_factor": S.num(1.0, 10.0), "armor_factor": _factor()})},
+		"might": {"levels": _levels({"damage_factor": S.num(1.0, 10.0)})},
 	})
 
 
@@ -235,7 +233,6 @@ static func _bindrune() -> Dictionary:
 ## See SimElites.
 static func _elite() -> Dictionary:
 	return S.object({"hp_factor": S.num(0.1, 20.0)}, {
-		"armor": [S.num(), 0.0],
 		"speed_factor": [S.num(0.1, 5.0), 1.0],
 		"fireproof": [S.flag(), false],
 		# Times its speed below half of its health.

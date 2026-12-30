@@ -28,8 +28,6 @@ var seeks: bool
 var spreads: bool
 ## How far a shot looks for another enemy when its target dies, 0 when it does not.
 var seek_range: float
-## Share of the enemy armor that counts.
-var armor_share: float = 1.0
 ## Layer to attack first, 0 for none.
 var prefers: int
 var speed: float
@@ -154,7 +152,6 @@ func _add_might(content: Content) -> void:
 		if content.runes[rune]["effect"] == "might":
 			var level: Dictionary = content.runes[rune]["levels"][runes[rune] - 1]
 			damage *= level["damage_factor"]
-			armor_share *= level["armor_factor"]
 
 
 func _add_runes(content: Content, rune_list: Array[String]) -> void:
