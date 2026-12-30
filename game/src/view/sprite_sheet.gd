@@ -8,6 +8,7 @@ const FOLDER := "res://assets"
 static var _cache: Dictionary[String, SpriteSheet] = {}
 static var _grey_cache: Dictionary[String, SpriteSheet] = {}
 static var _shape_cache: Dictionary[String, SpriteSheet] = {}
+static var _filling_cache: Dictionary[String, SpriteSheet] = {}
 static var _atlas: SpriteAtlas
 
 var texture: Texture2D
@@ -44,8 +45,16 @@ static func find_grey(path: String) -> SpriteSheet:
 static func find_shape(path: String) -> SpriteSheet:
 	if not _shape_cache.has(path):
 		var sheet: SpriteSheet = find(path)
-		_shape_cache[path] = sheet._to_shape() if sheet != null else null
+		_shape_cache[path] = sheet._to_shape(true) if sheet != null else null
 	return _shape_cache[path]
+
+
+## The same without the ink: a colour over it leaves the outlines dark.
+static func find_filling(path: String) -> SpriteSheet:
+	if not _filling_cache.has(path):
+		var sheet: SpriteSheet = find(path)
+		_filling_cache[path] = sheet._to_shape(false) if sheet != null else null
+	return _filling_cache[path]
 
 
 ## The description of a sheet, empty when it is missing or wrong.
@@ -86,11 +95,12 @@ func _to_grey() -> SpriteSheet:
 
 
 ## Shadows, which are half transparent, are not part of the shape.
-func _to_shape() -> SpriteSheet:
+func _to_shape(has_ink: bool) -> SpriteSheet:
 	return _repainted(func(image: Image) -> void:
 		for y: int in image.get_height():
 			for x: int in image.get_width():
-				image.set_pixel(x, y, Color(1.0, 1.0, 1.0, float(image.get_pixel(x, y).a > 0.9))))
+				var pixel: Color = image.get_pixel(x, y)
+				image.set_pixel(x, y, Color(1.0, 1.0, 1.0, float(pixel.a > 0.9 and (has_ink or not pixel.is_equal_approx(Palette.INK))))))
 
 
 ## A copy in a strip of its own, changed by `paint`.

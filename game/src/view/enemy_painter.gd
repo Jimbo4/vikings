@@ -15,8 +15,8 @@ const BAR_GAP := 6.0
 const RUNE_GAP := 14.0
 ## Middle of the drawing of a status, above its foot.
 const STATUS_RISE := 9.0
-## An elite takes the colour of its rune: share of it over the sprite, then a line around
-## the shape, and a glow that breathes slowly further out.
+## An elite takes the colour of its rune: share of it over the sprite but not over its
+## ink, then a line around the shape, and a glow that breathes slowly further out.
 const ELITE_TINT := 0.4
 const ELITE_LINE := 0.9
 const ELITE_GLOW := Vector2(0.12, 0.34)
@@ -67,7 +67,7 @@ func _draw_body(enemy: Enemy, sprite: String, frame: int, pos: Vector2, tint: Co
 	for side: Vector2 in LINE_SIDES:
 		shape.draw(canvas, frame, pos + side, is_left, 0.0, Color(colour, ELITE_LINE))
 	sheet.draw(canvas, frame, pos, is_left, 0.0, tint)
-	shape.draw(canvas, frame, pos, is_left, 0.0, Color(colour, ELITE_TINT))
+	SpriteSheet.find_filling(sprite).draw(canvas, frame, pos, is_left, 0.0, Color(colour, ELITE_TINT))
 
 
 ## Around the tower that it holds, on the same foot.

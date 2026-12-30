@@ -134,3 +134,11 @@ func test_every_rune_has_its_colour_and_every_enemy_a_shape() -> void:
 			var shape: SpriteSheet = SpriteSheet.find_shape(path)
 			equal([shape.frame_size, shape.pivot], [sheet.frame_size, sheet.pivot], path + ": same place")
 			check(shape._image.get_used_rect().has_area(), path + ": something to colour")
+			var filling: Image = SpriteSheet.find_filling(path)._image
+			var original: Image = sheet._repainted(func(_image: Image) -> void: pass)._image
+			var stained: int = 0
+			for i: int in filling.get_width() * filling.get_height():
+				@warning_ignore("integer_division")
+				var at := Vector2i(i % filling.get_width(), i / filling.get_width())
+				stained += int(filling.get_pixelv(at).a > 0.0 and original.get_pixelv(at).is_equal_approx(Palette.INK))
+			equal(stained, 0, path + ": the outlines stay dark")

@@ -21,7 +21,7 @@
 
 **Da sapere:**
 - Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
-- Colore delle rune: `RuneColours` legge `assets/runes.json` (tinta e aura delle élite, luce della runa che cade). Niente shader: `SpriteSheet.find_shape` dà la sagoma bianca, disegnata 14 volte solo per le élite (`EnemyPainter._draw_body`). Costo con 80 nemici da misurare nella prova finale.
+- Colore delle rune: `RuneColours` legge `assets/runes.json` (tinta e aura delle élite, luce della runa che cade). Niente shader: `SpriteSheet.find_shape` dà la sagoma bianca e `find_filling` la stessa senza inchiostro per il velo (idea di ART): 14 disegni, solo per le élite (`EnemyPainter._draw_body`). Costo con 80 nemici da misurare nella prova finale.
 - Fulmine: `SimLightning`, un salto ogni 2 passi, quindi il danno arriva quando si vede il lampo.
 - Tentacoli: `SimTentacles`, campi `limbs` (chi li mette fuori) e `grips` (chi avvolge), `Tower.held_by`. Il Kraken è un Guardiano con `"boss": true`. `wide` nei dati = solo rotte senza strozzature di una casella (`SimGrid.wide_ways`): nella mappa 3 nessuna rotta ammette un corpo 2x2, agli angoli si stringono.
 - Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.
