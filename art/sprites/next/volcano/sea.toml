@@ -1,0 +1,6 @@
+# Volcano: open sea.
+generator = "worlds.sea"
+pivot = [0, 0]
+[params]
+water = "s"
+crest = "t"

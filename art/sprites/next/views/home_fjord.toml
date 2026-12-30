@@ -1,0 +1,8 @@
+# Choice of the level: the home fjord.
+generator = "views.spring"
+pivot = [0, 0]
+[lint]
+colours = "a picture"
+tones = "a picture"
+detail = "leaves, snow and lava end in points"
+[params]

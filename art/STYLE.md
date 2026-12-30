@@ -173,3 +173,11 @@ Dove dice altro rispetto alle righe sopra, vale questo. Ogni scena ha la version
 Animazioni comuni: `idle` (batte il piede), `talk` (dice una battuta: in ciclo finché c'è il fumetto), `cheer` (esulta), `charge` (corre), `leap` (salta sul nemico; senza ombra, la traiettoria la dà il gioco). Mentre urlano gli occhi restano staccati dalla bocca.
 
 Il verde della faccia di Helga (`sick`) è spento e serve solo a lei; quello acceso (`hel`) è solo dei nemici.
+
+## Worlds (D-048)
+
+Trial in `sprites/next/{spring,winter,volcano,views}` and in the scenes `world_*`, `view_*`; code in `pix/world.py`, `pix/gen/{worlds,heights,views}.py`.
+
+- Cells of 32 px, shown at 3/4 of the scale of the interface. The land is drawn 6 px lower than its cells (`DROP`): the front hangs over the water and the cell stays free.
+- Every world has three kinds of bank with one coastline: any can stand next to any other, a boulder hides the seam. Detail lives on banks, cliffs and water next to the land, never inside a cell where one builds.
+- Towers must stand out in grey too: the ground is at least 20 points (of 255) away from their mean value.

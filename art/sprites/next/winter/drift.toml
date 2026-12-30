@@ -1,0 +1,5 @@
+# Winter: what floats near the land.
+generator = "heights.drift"
+pivot = [14, 10]
+[params]
+kind = "snow"

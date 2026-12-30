@@ -1,0 +1,6 @@
+# Volcano: raft.
+generator = "worlds.raft"
+pivot = [16, 16]
+[lint]
+detail = "gaps between the planks"
+[params]

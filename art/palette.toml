@@ -67,6 +67,9 @@ M = ["blue_2", "#4a7cea"]
 a = ["blossom_1", "#dd6f9b"]
 b = ["blossom_2", "#f9b6cd"]
 
+[meadow]
+H = ["meadow_1", "#94d068"]
+
 [drift]
 5 = ["drift_1", "#a9c4e0"]
 7 = ["drift_2", "#dce8f4"]

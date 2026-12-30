@@ -1,0 +1,6 @@
+# Spring: a landing stage.
+generator = "heights.jetty"
+pivot = [10, 17]
+[lint]
+detail = "gaps between the planks"
+[params]

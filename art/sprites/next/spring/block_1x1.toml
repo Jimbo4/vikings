@@ -1,0 +1,11 @@
+# Spring: what covers 1x1 cells of cliff. Pivot: centre of the cells.
+generator = "heights.block"
+pivot = [18, 42]
+[lint]
+tones = "three planes"
+detail = "leaves, snow and lava end in points"
+colours = "a small landscape"
+[params]
+world = "spring"
+w = 1
+h = 1

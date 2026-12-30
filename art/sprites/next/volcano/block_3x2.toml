@@ -1,0 +1,11 @@
+# Volcano: what covers 3x2 cells of cliff. Pivot: centre of the cells.
+generator = "heights.block"
+pivot = [50, 58]
+[lint]
+tones = "three planes"
+detail = "leaves, snow and lava end in points"
+colours = "a small landscape"
+[params]
+world = "volcano"
+w = 3
+h = 2

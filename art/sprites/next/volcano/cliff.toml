@@ -1,0 +1,12 @@
+# Volcano: ground under what stands on the cliffs.
+generator = "worlds.bank"
+pivot = [16, 16]
+[lint]
+tones = "ground, front and what grows or flows on it"
+detail = "ragged edges, only on the banks"
+[params]
+top = "u"
+rim = "v"
+front = "columns"
+tones = "vu"
+height = 15

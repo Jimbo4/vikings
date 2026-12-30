@@ -24,6 +24,7 @@ def rock(out: Canvas, x: float, y: float, w: float, d: float, high: int, tones: 
     cut = min(w, d) * .3
     face = [[x + cut, y], [x + w - cut * 1.3, y], [x + w, y + cut], [x + w, y + d - cut], [x + w * .68, y + d],
             [x + w * .3, y + d], [x, y + d - cut * 1.2], [x, y + cut * .9]]
+    face = [[a + (_hash(k, int(x), int(y), 1) - .5) * w * .13, b + (_hash(k, int(x), int(y), 2) - .5) * d * .13] for k, (a, b) in enumerate(face)]
     top, light, dark = tones
     c = Canvas(out.w, out.h)
     for i in range(out.w):
@@ -31,7 +32,8 @@ def rock(out: Canvas, x: float, y: float, w: float, d: float, high: int, tones: 
         if column:
             for j in range(column[0], min(column[-1] + high + 1, out.h)):
                 turned = i > x + w * .68 or i < x + w * .12
-                flat = cap if cap and (j - y) + (i - x) * .5 < d * .62 else top
+                grown = math.hypot((i - x - w * .36) / w, (j - y - d * .3) / d) < .36 + .05 * math.sin(i * .45)
+                flat = cap if cap and grown else top
                 c.set(i, j, flat if j <= column[-1] else dark if turned else light)
     _stamp(out, c)
 
@@ -121,7 +123,7 @@ def volcano(out: Canvas, x: float, foot: float, half: float, high: float, seed: 
         end = (.92, .6, .78)[(k + seed) % 3]
         for j in range(round(top + 2), round(top + high * end)):
             t = (j - top) / high
-            at = x + side * edge(j) * 1.05 + math.sin(t * 9 + k * 2 + seed) * 2
+            at = x + side * edge(j) * min(1.05, .5 + t * 2) + math.sin(t * 9 + k * 2 + seed) * 2
             wide = 3 if t < end - .12 else 2
             for i in range(round(at - wide), round(at + wide)):
                 c.set(i, j, "y" if abs(i + .5 - at) < wide - 1.4 else "i")
@@ -150,22 +152,22 @@ def columns(out: Canvas, x: float, y: float, spots: list, wide: int = 9) -> None
 def _spring(c, w, h, n):
     foot = c.h - 3
     if (w, h) == (3, 2):
-        rock(c, 4, 30, 56, 34, 20, "321", "C"), rock(c, 52, 22, 42, 38, 22, "321")
+        rock(c, 4, 30, 56, 34, 20, "321", "H"), rock(c, 52, 22, 42, 38, 22, "321")
         cherry(c, 30, 52, 23) if n % 2 else cherry(c, 72, 48, 22)
         rock(c, 60, 62, 26, 14, 9, "321"), bush(c, 22, foot - 1, 9)
     elif (w, h) == (2, 2):
         if n % 2:
-            rock(c, 6, 40, 52, 30, 14, "321", "C"), cherry(c, 33, 66, 27)
+            rock(c, 6, 40, 52, 30, 14, "321", "H"), cherry(c, 33, 66, 27)
         else:
-            rock(c, 3, 22, 48, 34, 24, "321", "C"), rock(c, 36, 48, 26, 20, 14, "321"), cherry(c, 22, 44, 17)
+            rock(c, 3, 22, 48, 34, 24, "321", "H"), rock(c, 36, 48, 26, 20, 14, "321"), cherry(c, 22, 44, 17)
     elif (w, h) == (2, 1):
-        rock(c, 4, 26, 36, 16, 11, "321"), (cherry(c, 48, foot, 15) if n % 2 else rock(c, 36, 32, 24, 12, 8, "321", "C"))
+        rock(c, 4, 26, 36, 16, 11, "321"), (cherry(c, 48, foot, 15) if n % 2 else rock(c, 36, 32, 24, 12, 8, "321", "H"))
     elif (w, h) == (1, 2):
         cherry(c, 18, foot - 2, 16), rock(c, 6, 70, 14, 8, 5, "321")
     elif n % 3 == 0:
         cherry(c, 18, foot, 15)
     elif n % 3 == 1:
-        rock(c, 4, 28, 26, 15, 10, "321", "C")
+        rock(c, 4, 28, 26, 15, 10, "321", "H")
     else:
         rock(c, 8, 32, 20, 11, 8, "321"), bush(c, 10, foot, 7)
 
@@ -189,16 +191,31 @@ def _winter(c, w, h, n):
         fir(c, 11, foot - 4, 24), fir(c, 24, foot, 20)
 
 
+def pool(out: Canvas, x: float, y: float, w: float, d: float) -> None:
+    """A pool of lava in the rock."""
+    c = Canvas(out.w, out.h)
+    for j in range(out.h):
+        for i in range(out.w):
+            r = math.hypot((i + .5 - x) / w, (j + .5 - y) / d) + .07 * math.sin(i * .5 + j)
+            if r < 1:
+                c.set(i, j, "w" if r > .82 else "i" if r > .5 else "y")
+    _stamp(out, c)
+
+
 def _volcano(c, w, h, n):
     foot = c.h - 9
     if (w, h) == (3, 2):
-        volcano(c, 50, foot - 4, 46, 62, n), columns(c, 4, foot + 5, [(0, 0, 12), (1, .4, 7)]), columns(c, 78, foot + 5, [(0, 0, 9), (1, -.4, 15)])
+        volcano(c, 52, foot - 6, 46, 66, n), columns(c, 4, foot + 5, [(0, 0, 12), (1, .4, 7)]), pool(c, 82, foot, 10, 5)
     elif (w, h) == (2, 2):
-        volcano(c, 34, foot - 2, 31, 58, n) if n % 2 else columns(c, 4, foot + 4, [(1, -5, 34), (3, -5, 40), (5, -5, 28), (0, -3, 28), (2, -3, 36), (4, -3, 30), (6, -3, 18), (1, -1, 22), (3, -1, 18), (5, -1, 14), (2, .6, 8), (4, .6, 5)])
+        volcano(c, 34, foot - 8, 31, 60, n)
+        columns(c, 5, foot + 5, [(0, 0, 9), (1, .4, 5)]) if n % 2 else pool(c, 44, foot + 1, 11, 5)
     elif (w, h) == (2, 1):
-        volcano(c, 24, foot, 22, 34, n) if n % 2 else columns(c, 5, foot + 5, [(0, -2, 14), (2, -2, 22), (4, -2, 15), (1, 0, 10), (3, 0, 13), (5, 0, 7)])
+        if n % 2:
+            volcano(c, 24, foot, 21, 34, n), rock(c, 46, 38, 15, 8, 6, "wvu")
+        else:
+            rock(c, 4, 26, 30, 15, 12, "wvu"), pool(c, 48, foot - 2, 12, 6)
     elif (w, h) == (1, 2):
-        columns(c, 5, foot + 4, [(1, -5, 34), (0, -3, 26), (2, -3, 30), (1, -1, 18), (0, .6, 7), (2, .6, 10)])
+        rock(c, 4, 26, 27, 20, 26, "wvu"), columns(c, 6, foot + 5, [(0, 0, 14), (1, .4, 9), (2, .2, 5)])
     elif n % 3 == 0:
         columns(c, 5, foot + 5, [(0, -2, 13), (2, -2, 18), (1, 0, 9)])
     elif n % 3 == 1:
@@ -228,3 +245,35 @@ def boulder(tones: str, cap: str = ""):
         rock(c, 12 - w / 2, 3, w, d, high, tones, cap)
         frames.append(c)
     return frames, {"variant": {"from": 0, "count": 3, "fps": 0, "loop": False}}
+
+
+def jetty():
+    """A narrow landing stage: too small to be taken for a raft."""
+    c = Canvas(20, 34)
+    for y in range(2, 30):
+        for x in range(4, 16):
+            c.set(x, y, "o" if y > 26 or y % 6 in (0, 1) else "p")
+    for x, y in ((2, 9), (15, 9), (2, 24), (15, 24)):
+        for j in range(8):
+            for i in range(3):
+                c.set(x + i, y - 3 + j, "p" if j < 2 else "o")
+    return [c.outlined()], {"idle": {"from": 0, "count": 1, "fps": 0, "loop": False}}
+
+
+def drift(kind: str):
+    """What floats on the water near the land: petals, snow, hot bubbles. A few pixels, many empty cells between."""
+    frames = []
+    for n in range(4):
+        c = Canvas(28, 20)
+        for k in range(4 if kind != "bubbles" else 3):
+            x, y = 2 + int(_hash(n, k, 1) * 22), 2 + int(_hash(n, k, 2) * 14)
+            if kind == "bubbles":
+                spots = [(i, j) for i in range(5) for j in range(4) if (i in (0, 4)) + (j in (0, 3)) < 2]
+                for i, j in spots:
+                    c.set(x + i, y + j, "z" if j < 2 else "t")
+            else:
+                for i in range(2 + k % 2):
+                    for j in (0, 1):
+                        c.set(x + i, y + j, {"petals": "ab"[k % 2], "snow": "6"}[kind])
+        frames.append(c)
+    return frames, {"variant": {"from": 0, "count": 4, "fps": 0, "loop": False}}

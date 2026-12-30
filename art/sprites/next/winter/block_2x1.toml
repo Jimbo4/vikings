@@ -1,0 +1,11 @@
+# Winter: what covers 2x1 cells of cliff. Pivot: centre of the cells.
+generator = "heights.block"
+pivot = [34, 42]
+[lint]
+tones = "three planes"
+detail = "leaves, snow and lava end in points"
+colours = "a small landscape"
+[params]
+world = "winter"
+w = 2
+h = 1

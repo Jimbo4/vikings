@@ -7,7 +7,10 @@
 2. [x] Ansuz in tre misure, `bindrunes/odin_spear`, `bindrunes/open_sky`, `tree/node_big_clan`: approvati da QA ed esportati.
    - **Colore delle rune (D-050):** dato unico in `art/runes.toml`, esportato in `game/assets/runes.json` (`{"kenaz": "#d23a47", ...}`). Lo usano già le tessere.
    - [ ] Quando DEV ha tolto gli archi: cancellare `sprites/effects/elite_*` e i file esportati.
-3. [ ] Tavola di prova dei tre mondi a caselle da 32 px e tre illustrazioni. Poi fermarsi per il via di GM.
+3. [x] Tavola di prova dei tre mondi a caselle da 32 px e tre illustrazioni: sorgenti in `sprites/next`, non esportati. **Fermo in attesa del via di GM.**
+   - Si vede con `uv run pix scene world_spring` (`world_winter`, `world_volcano`, `view_1..3`), da `art/`.
+   - Da fare dopo il via: spiaggia, lastre di ghiaccio, animazioni di petali, neve, bolle e fumo; frecce grandi; riduzione degli sprite oltre A-08 (otto torri di 1-4 px in altezza; barca, corvo, nave scudata, sciamano, brulotto e draghetto in larghezza).
+   - In grigio alcuni nemici hanno quasi il valore dell'acqua: ammiraglia e contrabbandiere nel mondo 2, brulotto e draghetto nell'1. Li staccano contorno e schiuma: da rivedere insieme alla riduzione.
 4. [ ] Dopo il via: tutti i terreni, lastre, zattere, rive, dettagli animati.
 
 **Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`, `level_card_kraken`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.

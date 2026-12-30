@@ -52,6 +52,7 @@ class Scene:
         self.spec, self.step = spec, step
         self.img = Image.new("RGBA", tuple(spec["size"]), palette.rgba("K"))
         self.ox, self.oy = spec["origin"]
+        self.unit = spec.get("unit", CELL)
         self.first = spec.get("first_row", 0)
         self.rows = spec.get("map", ".").split()
         self.rafts = {tuple(cell): i for i, cells in enumerate(spec.get("rafts", [])) for cell in cells}
@@ -70,7 +71,7 @@ class Scene:
         self.img.alpha_composite(layer)
 
     def centre(self, c: float, r: float) -> tuple[int, int]:
-        return int(self.ox + c * CELL + CELL / 2), int(self.oy + r * CELL + CELL / 2)
+        return int(self.ox + c * self.unit + self.unit / 2), int(self.oy + r * self.unit + self.unit / 2)
 
     def named(self, name: str) -> sprite.Sprite:
         """`next = true` in a scene shows the new sprites of sprites/next in place of those of the game."""
@@ -122,7 +123,7 @@ class Scene:
                       "at": [round(x + reach * math.cos(way)), round(y + reach * math.sin(way))]})
 
     def terrain(self) -> None:
-        water = self.named("water").frame("idle", self.step)
+        water = self.named("tiles/water").frame("idle", self.step)
         for y in range(self.oy % water.h - water.h, self.img.height, water.h):
             for x in range(0, self.img.width, water.w):
                 self.draw(water, x, y)
@@ -137,7 +138,7 @@ class Scene:
         for (c, r), piece in self.rafts.items():
             around = ((c, r - 1), (c + 1, r), (c, r + 1), (c - 1, r))
             mask = sum(1 << i for i, n in enumerate(around) if self.rafts.get(n) == piece)
-            self.draw(self.named("raft").frames[mask], self.ox + c * CELL, self.oy + r * CELL)
+            self.draw(self.named("tiles/raft").frames[mask], self.ox + c * self.unit, self.oy + r * self.unit)
 
         self.on_cells()
 
@@ -153,12 +154,19 @@ class Scene:
 
     def dual(self, name: str, animation: str, rows: range, belongs) -> None:
         for r in rows:
-            for c in range(-1, self.img.width // CELL + 1):
+            for c in range(-1, self.img.width // self.unit + 1):
                 mask = sum(1 << i for i, (dc, dr) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1)))
                            if belongs(c + dc, r + dr))
                 if mask:
                     x, y = self.centre(c, r)
-                    self.draw(self.named(name).frame(animation, mask), x, y)
+                    self.draw(self.named(f"tiles/{name}").frame(animation, mask), x, y)
+
+    def blocks(self, c: int, r: int) -> list:
+        """Sizes of mountains to try from this cell, in order."""
+        return BLOCKS
+
+    def block(self, w: int, h: int) -> str:
+        return "tiles/cliff" if (w, h) == (1, 1) else f"tiles/mountain_{w}x{h}"
 
     def mountains(self) -> list[dict]:
         """Few large mountains instead of one per cell.
@@ -172,7 +180,7 @@ class Scene:
         columns = sorted(range(-side, len(self.rows[0]) + side), key=lambda c: (abs(c - middle), c))
         for r in range(bottom, self.first - 3, -1):
             for c in columns:
-                for w, h in BLOCKS:
+                for w, h in self.blocks(c, r):
                     away = -1 if c < middle else 1
                     fits = None
                     for step in (away, -away):
@@ -184,8 +192,7 @@ class Scene:
                     if fits:
                         taken |= fits
                         x = sum(cell[0] for cell in fits) / len(fits)
-                        name = "cliff" if (w, h) == (1, 1) else f"mountain_{w}x{h}"
-                        out.append({"sprite": name, "cell": [x, r - (h - 1) / 2], "z": (h - 1) * CELL // 2,
+                        out.append({"sprite": self.block(w, h), "cell": [x, r - (h - 1) / 2], "z": (h - 1) * self.unit // 2,
                                     "frame": (x > middle) + 2 * ((r + 3 * c + 2 * (x > middle)) % 60) - self.step})
                         break
         return out
@@ -236,12 +243,12 @@ class Scene:
     def ring(self, spec: dict) -> None:
         """Dotted circle: range of the selected tower."""
         x, y = self.centre(*spec["cell"])
-        count = round(spec["ring"] * CELL * math.tau / 7)
+        count = round(spec["ring"] * self.unit * math.tau / 7)
         for i in range(count):
             way = i / count * math.tau
             dot = Canvas(2, 2)
             dot.px = [["6", "6"], ["6", "6"]]
-            self.draw(dot, round(x + math.cos(way) * spec["ring"] * CELL), round(y + math.sin(way) * spec["ring"] * CELL))
+            self.draw(dot, round(x + math.cos(way) * spec["ring"] * self.unit), round(y + math.sin(way) * spec["ring"] * self.unit))
 
     def line(self, spec: dict) -> None:
         """A straight line 2 px wide between two points; `step` leaves only one dot every so many pixels."""
@@ -294,7 +301,9 @@ class Scene:
 
 
 def render(path: Path, step: int = 0) -> Image.Image:
-    s = Scene(read(path), step)
+    from .world import World
+    spec = read(path)
+    s = (World if "world" in spec else Scene)(spec, step)
     s.terrain()
     for o in s.spec.get("ground", []):
         s.put(o)

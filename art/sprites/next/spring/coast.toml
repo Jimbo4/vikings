@@ -1,0 +1,6 @@
+# Spring: foam and shallow water around the land.
+generator = "worlds.coast"
+pivot = [16, 16]
+[params]
+foam = "f"
+shallow = "d"

@@ -1,0 +1,4 @@
+# Winter: deep water.
+generator = "worlds.deep"
+pivot = [16, 16]
+[params]

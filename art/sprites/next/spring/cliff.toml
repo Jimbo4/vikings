@@ -1,0 +1,12 @@
+# Spring: ground under what stands on the cliffs.
+generator = "worlds.bank"
+pivot = [16, 16]
+[lint]
+tones = "ground, front and what grows or flows on it"
+detail = "ragged edges, only on the banks"
+[params]
+top = "2"
+rim = "3"
+front = "rock"
+tones = "21"
+height = 15

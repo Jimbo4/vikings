@@ -1,0 +1,8 @@
+# Choice of the level: the mouth of the Kraken.
+generator = "views.volcano_view"
+pivot = [0, 0]
+[lint]
+colours = "a picture"
+tones = "a picture"
+detail = "leaves, snow and lava end in points"
+[params]

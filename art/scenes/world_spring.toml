@@ -1,0 +1,92 @@
+# Level 1 in its own world (D-048): cells of 32 px, shown at 3/4 of the scale of the interface.
+next = true
+world = "spring"
+phase = 0
+unit = 32
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX...XXXX",
+  "XXX.....XXX",
+  "XR.......RX",
+  "X...XXX...X",
+  "R..RXXXR..R",
+  "R...RRR...R",
+  "RR.......RR",
+  "RRRR....RRR",
+  "XRRRR....RR",
+  "RRR.......R",
+  "RR...RR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+size = [360, 544]
+origin = [4, 0]
+rafts = [[[4, 9], [5, 9]]]
+effect = []
+ui = []
+[[object]]
+sprite = "spring/jetty"
+cell = [3.4, 12.1]
+[[object]]
+sprite = "towers/spearman"
+cell = [3, 10]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "towers/archer"
+cell = [9, 10]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
+sprite = "towers/catapult"
+cell = [5, 14]
+animation = "idle_3"
+offset = [0, 5]
+[[object]]
+sprite = "towers/brazier"
+cell = [1, 12]
+animation = "idle_4"
+offset = [0, 5]
+[[object]]
+sprite = "towers/stone_idol"
+cell = [0, 9]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "towers/storm_totem"
+cell = [5, 8]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
+sprite = "towers/sacred_oak"
+cell = [10, 11]
+animation = "idle_3"
+offset = [0, 5]
+[[object]]
+sprite = "enemies/skiff"
+cell = [5, 4]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/shield_ship"
+cell = [8, 6]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/draugr"
+cell = [2, 8]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/hel_raven"
+cell = [4, 5]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/skiff"
+cell = [5, 12]
+animation = "down"
+frame = 1

@@ -81,8 +81,8 @@ def _soft(x, up, high, variant, a, b):
 FRONTS = {"rock": _rock, "columns": _columns, "ice": _ice, "soft": _soft}
 
 
-def bank(top: str, rim: str, front: str, tones: str, height: int = 13, beside: str = "", fall: bool = False):
-    """Ground that ends with a front. `beside` names what stands in the water along it, `fall` lets lava run over it."""
+def bank(top: str, rim: str, front: str, tones: str, height: int = 13, beside: str = "", glow: bool = False):
+    """Ground that ends with a front. `beside` names what stands in the water along it, `glow` lets lava run along the edge and over it."""
     def draw(c, mask, variant):
         def inside(x, y):
             return distance(mask, x + .5, y + .5, variant=variant) < 0
@@ -99,9 +99,12 @@ def bank(top: str, rim: str, front: str, tones: str, height: int = 13, beside: s
                     c.set(x, y, rim if up > height - hang else INK if up == height - hang
                           else FRONTS[front](x, up, height, variant, *tones))
                 else:
+                    if glow and distance(mask, x + .5, y + .5, variant=variant) > -2.4 - _notch(x - y, variant, 4, 2):
+                        c.set(x, y, "i")
+                        continue
                     near = distance(mask, x + .5, y + .5, variant=variant) > -3 - _notch(x + y, variant, 5, 1)
                     c.set(x, y, rim if near or not inside(x, y + height + 2) else top)
-        if fall and mask in (3, 7, 11):
+        if glow and mask in (3, 7, 11):
             _lava_fall(c, inside, height, 9 + 6 * variant)
         if beside:
             BESIDE[beside](c, mask, variant)
@@ -110,25 +113,32 @@ def bank(top: str, rim: str, front: str, tones: str, height: int = 13, beside: s
 
 
 def _lava_fall(c: Canvas, inside, height: int, at: int) -> None:
-    """A stream that comes out of the ground, runs over the front and spreads on the water."""
+    """A pool in the ground that runs over the front and spreads on the water."""
     foot = next((y for y in range(TILE - 1, -1, -1) if inside(at, y)), 0)
-    for y in range(max(0, foot - height - 5), min(TILE, foot + 4)):
-        half = 5 if y >= foot else 3 if y > foot - height else 4 - (y == foot - height - 5) * 2
-        for x in range(at - half - 1, at + half + 1):
-            edge = x in (at - half - 1, at + half)
-            c.set(x, y, "r" if edge else "y" if abs(x + .5 - at) < half - 1.6 and y < foot + 1 else "i")
+    for y in range(TILE):
+        for x in range(TILE):
+            aside = abs(x + .5 - at)
+            source = math.hypot(aside / 8, (y + .5 - foot + height + 2) / 5)
+            splash = math.hypot(aside / 7, (y + .5 - foot - 1) / 3)
+            stream = aside / 4 if foot - height - 1 <= y <= foot else 9
+            depth = min(source, splash, stream)
+            if depth <= 1:
+                c.set(x, y, "y" if depth < .55 else "i")
 
 
 def _reeds(c: Canvas, mask: int, variant: int) -> None:
-    for k in range(9):
-        x = 2 + (k * 7 + variant * 3) % 28
-        y = 6 + int(_hash(k, variant, 7) * 24)
-        if not 2 < distance(mask, x + 1, y, variant=variant) < 8:
+    """Tufts of reeds with their feet in the water."""
+    tufts = 0
+    for k in range(60):
+        x, y = 5 + int(_hash(k, variant, 7) * 20), 14 + int(_hash(k, variant, 6) * 15)
+        if tufts == 2 or not 2 < distance(mask, x + 1, y, variant=variant) < 7:
             continue
-        tall = 8 + int(_hash(k, variant, 8) * 5)
-        for j in range(tall):
-            for i in (0, 1):
-                c.set(x + i, y - j, "o" if tall - 5 <= j < tall - 1 and k % 2 else "B" if j < 3 else "C")
+        tufts += 1
+        for i, tall, lean in ((-4, 8, -1), (0, 13, 0), (4, 10, 1)):
+            for j in range(tall):
+                at = x + i + (lean if j > tall * .6 else 0)
+                for d in (0, 1):
+                    c.set(at + d, y - j, "o" if i == 0 and j >= tall - 5 else "B" if j < 3 else "C")
 
 
 def _shards(c: Canvas, mask: int, variant: int) -> None:

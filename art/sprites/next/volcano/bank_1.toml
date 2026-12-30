@@ -1,0 +1,12 @@
+# Volcano: columns of basalt
+generator = "worlds.bank"
+pivot = [16, 16]
+[lint]
+tones = "ground, front and what grows or flows on it"
+detail = "ragged edges, only on the banks"
+[params]
+top = "v"
+rim = "w"
+front = "columns"
+tones = "vu"
+height = 14

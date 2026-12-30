@@ -1,0 +1,8 @@
+# Spring: hides the seam between two kinds of bank.
+generator = "heights.boulder"
+pivot = [12, 10]
+[lint]
+tones = "three planes"
+[params]
+tones = "321"
+cap = "H"

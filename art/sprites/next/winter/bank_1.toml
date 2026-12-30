@@ -1,0 +1,12 @@
+# Winter: a bank of snow
+generator = "worlds.bank"
+pivot = [16, 16]
+[lint]
+tones = "ground, front and what grows or flows on it"
+detail = "ragged edges, only on the banks"
+[params]
+top = "7"
+rim = "6"
+front = "soft"
+tones = "65"
+height = 11

@@ -1,0 +1,6 @@
+# Spring: open sea.
+generator = "worlds.sea"
+pivot = [0, 0]
+[params]
+water = "c"
+crest = "d"

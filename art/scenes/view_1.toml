@@ -1,0 +1,70 @@
+# Choice of the level 1 (D-048): the picture with the texts over it.
+next = true
+fjord = [
+  ".",
+]
+size = [270, 480]
+origin = [0, 0]
+[[ground]]
+sprite = "views/home_fjord"
+at = [0, 0]
+[[ui]]
+text = "SCEGLI IL LIVELLO"
+at = [135, 34]
+align = "centre"
+scale = 2
+[[ui]]
+text = "LIVELLO 1"
+at = [135, 58]
+align = "centre"
+colour = "j"
+[[ui]]
+text = "FIORDO DI CASA"
+at = [135, 74]
+align = "centre"
+[[ui]]
+sprite = "ui/back"
+at = [22, 240]
+[[ui]]
+sprite = "ui/back"
+at = [248, 240]
+flip = true
+[[ui]]
+line = [123, 366, 125, 366]
+colour = "j"
+[[ui]]
+line = [135, 366, 137, 366]
+colour = "6"
+[[ui]]
+line = [147, 366, 149, 366]
+colour = "6"
+[[ui]]
+plane = "k"
+rect = [7, 384, 82, 58]
+[[ui]]
+sprite = "ui/level_easy"
+at = [48, 404]
+[[ui]]
+text = "FACILE"
+at = [48, 432]
+align = "centre"
+[[ui]]
+plane = "L"
+rect = [94, 384, 82, 58]
+[[ui]]
+sprite = "ui/level_medium"
+at = [135, 404]
+[[ui]]
+text = "MEDIO"
+at = [135, 432]
+align = "centre"
+[[ui]]
+plane = "k"
+rect = [181, 384, 82, 58]
+[[ui]]
+sprite = "ui/level_hard"
+at = [222, 404]
+[[ui]]
+text = "DIFFICILE"
+at = [222, 432]
+align = "centre"
