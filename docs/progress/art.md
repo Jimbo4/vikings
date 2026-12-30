@@ -21,7 +21,7 @@
    - [x] Tavola finale per GM: `art/build/sheet_t_3.png`, tre schermate nelle proporzioni vere.
    - [x] Quattro correzioni di GM alla tavola (docs/m2.md): torre vera sott'acqua, niente sopra le caselle edificabili, cenere chiara nel vulcano, pulsante dell'ondata senza "+1".
    - [x] Effetti a misura di casella: `zone_*` e `horn_wave` a 32 px, stessi nomi.
-   - [x] Esportazione: sorgenti al loro posto, classi di `sizes.toml` ai valori di A-08, STYLE aggiornato. Tolti `tiles`, `pix/gen/terrain.py`, le scene `field_1` e `field_2`; `field_3` ora è `battle`. Tutte le scene con il fiordo usano i mondi nuovi.
+   - [x] Esportazione: sorgenti al loro posto, classi di `sizes.toml` ai valori di A-08, STYLE aggiornato. Tolti `tiles` (anche da `game/assets`), `pix/gen/terrain.py`, le scene `field_1` e `field_2`; `field_3` ora è `battle`. Tutte le scene con il fiordo usano i mondi nuovi.
    - [x] `ui/cell_mark`, `cell_ok`, `cell_no` a 32 px, perché stanno nel campo.
 
 **Per DEV, da T2** (riferimento nel codice: `pix/world.py`):
