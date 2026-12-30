@@ -133,6 +133,8 @@ static func _sail(s: SimState, enemy: Enemy, distance: float) -> void:
 			return
 		enemy.heading = next - enemy.cell
 		enemy.next = next
+		if SimActs.meets_raft(s, enemy):
+			break
 	update_remaining(enemy)
 
 

@@ -22,6 +22,8 @@ const BANKS := 3
 ## Share of the water next to the land with something afloat, and its salt for CellNoise.
 const ADRIFT := 0.4
 const ADRIFT_SALT := 21
+## Drawings of a raft that somebody eats, one after the other.
+const BITES := 3
 
 var layout: BattleLayout:
 	set(value):
@@ -35,6 +37,8 @@ var world: String = "spring"
 var bank_phase: int = 0
 ## Slabs of ice are drawn by IceView.
 var has_slabs := false
+## Raft that somebody is eating -> which of its drawings.
+var _bites: Dictionary[int, int] = {}
 var mountains: Array[Mountains] = []
 
 var _step: int = -1
@@ -79,6 +83,16 @@ func refresh() -> void:
 			_drifts.append(cell)
 	_land.queue_redraw()
 	_draw_sea()
+
+
+## Rafts that somebody is eating -> how much is gone, from 0 to 1.
+func show_gnawed(rafts: Dictionary[int, float]) -> void:
+	var bites: Dictionary[int, int] = {}
+	for raft: int in rafts:
+		bites[raft] = clampi(floori(rafts[raft] * BITES), 0, BITES - 1)
+	if bites != _bites:
+		_bites = bites
+		_land.queue_redraw()
 
 
 func advance(seconds: float) -> void:
@@ -218,12 +232,16 @@ func _draw_tile(canvas: CanvasItem, sheet: SpriteSheet, animation: String, tile:
 
 
 func _draw_rafts() -> void:
-	var sheet: SpriteSheet = _sheet("raft")
+	var whole: SpriteSheet = _sheet("raft")
+	var gnawed: SpriteSheet = _sheet("raft_gnawed") if not _bites.is_empty() else null
 	for y: int in grid.height:
 		for x: int in grid.width:
 			var raft: int = _raft(Vector2i(x, y))
-			if raft >= 0:
-				draw_piece_cell(_land, layout, sheet, "mask", Vector2i(x, y), func(other: Vector2i) -> bool: return _raft(other) == raft)
+			if raft < 0:
+				continue
+			var is_bitten: bool = _bites.has(raft) and gnawed != null
+			draw_piece_cell(_land, layout, gnawed if is_bitten else whole, "bite_%d" % _bites[raft] if is_bitten else "mask", Vector2i(x, y),
+					func(other: Vector2i) -> bool: return _raft(other) == raft)
 
 
 ## A cell of a raft or of a slab, joined to the others of its piece. Shared with IceView

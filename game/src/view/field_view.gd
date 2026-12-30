@@ -53,6 +53,7 @@ func arrange(layout: BattleLayout) -> void:
 func advance(clock: float, real_clock: float, blend: float) -> void:
 	for part: Node2D in [_ground, shore.beach, _life, actors.signs, shore]:
 		part.position = actors.feel.offset()
+	terrain.show_gnawed(SimActs.gnawed(actors.motion.simulation.state) if actors.motion.simulation != null else ({} as Dictionary[int, float]))
 	terrain.advance(real_clock)
 	ice.advance(clock)
 	planning.advance(real_clock)

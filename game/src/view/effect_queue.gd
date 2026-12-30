@@ -88,6 +88,9 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 				add(REACTIONS[event["reaction"]], event["pos"], clock)
 		"dived", "surfaced":
 			add("splash", event["pos"], clock)
+		"raft_eaten":
+			for cell: Vector2i in event["cells"]:
+				add("splash", SimGrid.center(cell), clock)
 		"spout":
 			add("spout", event["pos"], clock)
 		"flex":

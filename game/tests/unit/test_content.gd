@@ -172,7 +172,7 @@ func test_enemies_are_of_three_classes() -> void:
 ## D-056: what is not ready stays out of the waves and of the Edda.
 func test_who_is_still_to_come_is_nowhere() -> void:
 	var met: Array[String] = Content.load_default().enemies_in_play()
-	for id: String in ["werewolf", "whale", "phoenix"]:
+	for id: String in ["werewolf", "whale", "phoenix", "king_beaver"]:
 		check(not met.has(id), id + " is already in play")
 	check(met.has("tentacle") and met.has("kraken") and met.has("elder_drake"), "limbs and bosses are")
 

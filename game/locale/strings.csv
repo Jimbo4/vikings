@@ -123,6 +123,9 @@ enemy.elder_drake.desc,"Old, golden and in no hurry.","Vecchio, dorato e senza f
 enemy.elder_drake.coming,The Elder Drake! It flies slowly: don't waste a second.,Il Drago anziano! Vola piano: non sprecate un secondo.
 enemy.sea_serpent.name,Fjord Serpent,Serpente del fiordo
 enemy.sea_serpent.desc,Its body shields the head. Without the head it dies.,Il corpo protegge la testa. Senza testa muore.
+enemy.king_beaver.name,King Beaver,Re Castoro
+enemy.king_beaver.desc,"A crown of flowers, a napkin and a huge appetite.","Corona di fiori, tovagliolo e una gran fame."
+enemy.king_beaver.coming,King Beaver! He stops to eat empty rafts.,Re Castoro! Si ferma a mangiare le zattere vuote.
 enemy.kraken.name,Kraken,Kraken
 enemy.kraken.desc,It was on holiday. Somebody woke it up.,Era in ferie. Qualcuno l'ha svegliato.
 enemy.kraken.coming,The Kraken! Cut its tentacles to free the towers.,Il Kraken! Taglia i tentacoli per liberare le torri.

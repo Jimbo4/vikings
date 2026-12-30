@@ -191,6 +191,12 @@ static func _choose_way(s: SimState, enemy: Enemy, luck: Array) -> void:
 		enemy.cell = Vector2i(FLIGHT_MARGIN + int(luck[0] * columns), 0)
 		enemy.landing = SimGrid.center(Vector2i(FLIGHT_MARGIN + int(luck[1] * columns), s.grid.height - 1))
 		return
+	if s.content.enemies[enemy.type]["gnaws"] > 0.0:
+		enemy.way = SimActs.shortest_way(s, enemy)
+		for entry: Vector2i in s.grid.entries:
+			if enemy.cell == Vector2i.ZERO or enemy.way[SimGrid.index(entry)] < enemy.way[SimGrid.index(enemy.cell)]:
+				enemy.cell = entry
+		return
 	var ways: Array = s.grid.wide_ways(enemy.size) if s.content.enemies[enemy.type]["wide"] else []
 	if ways.is_empty():
 		ways = s.grid.ways(enemy.size)
@@ -209,7 +215,7 @@ static func pieces_of(enemy: Enemy) -> Array[Enemy]:
 ## the shortest one, or flies to the closest shore.
 static func enter(s: SimState, enemy: Enemy) -> void:
 	if enemy.way.is_empty():
-		enemy.way = s.grid.field(enemy.size)
+		enemy.way = SimActs.shortest_way(s, enemy)
 	if enemy.landing == Vector2.INF:
 		for cell: Vector2i in s.grid.shore:
 			if enemy.pos.distance_to(SimGrid.center(cell)) < enemy.pos.distance_to(enemy.landing):

@@ -135,6 +135,8 @@ static func _enemy() -> Dictionary:
 		"blast": [S.object({"range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
 		# See SimActs. "duration" is how long the towers around stay off.
 		"flex": [S.object({"interval": _seconds(), "pose": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
+		# Seconds to eat an empty raft on its way, 0 for who goes around.
+		"gnaws": [S.num(0.0, 60.0), 0.0],
 		# See SimVisitor. "gold" is for who has nobody to bring back.
 		"crosses": [S.flag(), false],
 		"gift": [S.object({"gold": S.integer()}), {}],

@@ -269,7 +269,7 @@ func _show_event(event: Dictionary) -> void:
 	_field.actors.show_event(event)
 	sounds.play(EventSounds.id_for(event, simulation))
 	match event["type"]:
-		"raft_placed", "raft_removed", "ice_melted", "ice_formed":
+		"raft_placed", "raft_removed", "raft_eaten", "ice_melted", "ice_formed":
 			_field.terrain.refresh()
 		"placement_undone":
 			if event["raft"]:
