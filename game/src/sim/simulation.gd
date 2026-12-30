@@ -102,6 +102,8 @@ func legal_moves() -> Array[Dictionary]:
 				for type: String in state.hand:
 					candidates.append({"type": "build", "tower": type, "cell": cell})
 				candidates.append({"type": "remove_raft", "cell": cell})
+			elif is_melted(cell):
+				candidates.append({"type": "remove_raft", "cell": cell})
 			elif state.grid.is_open_water(SimGrid.index(cell)):
 				for raft: int in state.rafts.size():
 					for rotation: int in 4:
@@ -152,9 +154,14 @@ func raft_cost(raft: int) -> int:
 	return SimCommands.raft_cost(state, raft)
 
 
-## Waves that the slab of ice over this cell still lasts, 0 where there is none.
+## Waves before the slab of ice over this cell melts, or forms again; 0 where there is none.
 func raft_waves_left(cell: Vector2i) -> int:
 	return state.slabs.get(state.grid.raft_at(cell), 0)
+
+
+## A slab that is water now, and will come back.
+func is_melted(cell: Vector2i) -> bool:
+	return state.grid.melted.has(state.grid.raft_at(cell))
 
 
 ## Preview for dragging a raft: {"error", "cells", "blocked", "routes"}. `blocked`
@@ -284,7 +291,7 @@ func state_hash() -> int:
 	if not s.farewells.is_empty() or s.rerolls > 0:
 		parts.append([s.farewells, s.rerolls])
 	if not s.slabs.is_empty():
-		parts.append(s.slabs)
+		parts.append([s.slabs, s.grid.melted])
 	return hash(parts)
 
 

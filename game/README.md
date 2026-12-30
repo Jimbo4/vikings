@@ -136,8 +136,7 @@ Ogni evento ha `type` e `tick`.
 | `rune_found` | `rune`, `pos`: entra nella sacca |
 | `pushed` | `enemy`, `pos`, `way` (verso), `by_water` (true con Laguz) |
 | `raft_removed` | `cells`, `gold` |
-| `ice_cracking`, `ice_melted` | la seconda `cells` |
-| `tower_recovered` | `tower`, `tower_type`, `pos`, `gold`, `runes`: la lastra sotto si è sciolta |
+| `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |
 | `guardian_coming` | `enemy_type`, `tower_type` (vuoto per un boss) |
 | `tower_unlocked` | `tower_type`, `pos` |
 | `tower_wrapped`, `tower_freed` | `enemy`, `tower`, `pos`; la liberazione aggiunge `enemy_type` e `side` (da che lato usciva, zero sulla terra) |
@@ -197,10 +196,10 @@ Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` s
 
 **Acque profonde:** si attraversano come le altre, ma le zattere non ci si posano (`raft_on_deep`). Chi ha `dive`, nei dati del nemico o dell'élite, lì resta sempre sotto, anche con il vapore, e riemerge appena ne esce (`SimDiving`).
 
-**Schermate prima della partita:** `Main` passa dal menù (`TitleScreen`) a livelli (`LevelsScreen`, una `LevelCard` ciascuno), Yggdrasil (`TreeScreen`) ed Edda perduta (`EddaScreen` è il libro, `EddaIndex` e `EddaPage` le pagine, `EddaScene` la scena animata; `Seen` ricorda le voci viste). `Swipe` distingue uno scorrimento da un tocco. Pannelli e finestre della battaglia stanno in `BattlePanels`. Con `shoot.gd --title=1` i passi `marks:`, `seen:`, `nodes:` e `unlock:` portano in fretta alle schermate.
+**Schermate prima della partita:** `Main` passa dal menù (`TitleScreen`) a livelli (`LevelsScreen`, una `LevelPage` ciascuno, con l'illustrazione `view` del livello), Yggdrasil (`TreeScreen`) ed Edda perduta (`EddaScreen` è il libro, `EddaIndex` e `EddaPage` le pagine, `EddaScene` la scena animata; `Seen` ricorda le voci viste). `Swipe` distingue uno scorrimento da un tocco. Pannelli e finestre della battaglia stanno in `BattlePanels`. Con `shoot.gd --title=1` i passi `marks:`, `seen:`, `nodes:` e `unlock:` portano in fretta alle schermate.
 
 **Spinte:** Laguz e il Corno di guerra rimandano i nemici indietro lungo la loro rotta (`SimMovement.push`, valori in `rules.json`, `push`). Come per il gelo, ogni spinta sullo stesso nemico è più corta e tra due spinte c'è una pausa, quindi nessuno resta bloccato per sempre. Le barche grandi si spostano di meno, i serpenti non si spostano. Il Corno (`delivery: wave`) colpisce tutti nel raggio con un anello.
 
 **Yggdrasil:** i nodi sono in `data/yggdrasil.json`: ramo, prezzo di ogni grado ed effetto (tipi in `ContentSpecs._node`). Torri e rune nominate da un nodo non sono disponibili dall'inizio. `WorldTree` compra e riassegna, `Loadout` è ciò che la partita riceve (`nodes`, `clan`, `first_rune`, `hand`) e `Boons` gli effetti pronti per le regole. La partita in corso conserva la propria copia. Per le prove: `play.gd --loadout=all` oppure un oggetto JSON.
 
-**Lastre di ghiaccio (D-051):** in un livello con `raft_waves` le zattere sono lastre e durano quel numero di ondate (`state.slabs`, `simulation.raft_waves_left(cell)`). Si sciolgono a fine ondata, a campo vuoto (`SimIce`); chi ci sta sopra torna per intero in oro e rune (`tower_recovered`). Finché sopra c'è una torre con una runa di gelo, il conto è fermo.
+**Lastre di ghiaccio (D-052):** in un livello con `raft_waves` le zattere sono lastre (`SimIce`): intere per quel numero di ondate, acqua per `raft_melted_waves`, poi si riformano nello stesso posto, e così via. Il cambio avviene a fine ondata, a campo vuoto. `simulation.raft_waves_left(cell)` dice quante ondate mancano al cambio, `simulation.is_melted(cell)` se ora è acqua. Una torre su una lastra sciolta è spenta (`Tower.sunk`, `is_off()`) e torna com'era. `grid.raft` contiene solo le lastre intere, `grid.melted` le altre; per posarne una nuova contano tutte come intere (`with_every_raft`). Il conto è fermo finché su una lastra intera c'è una torre con una runa di gelo.

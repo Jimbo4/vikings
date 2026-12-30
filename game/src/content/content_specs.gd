@@ -276,8 +276,10 @@ static func _level() -> Dictionary:
 		"waves": S.list(wave, 1, 20),
 	}, {
 		"difficulties": _difficulties(wave),
-		# Waves that a raft lasts, 0 for ever: with any it is a slab of ice, see SimIce.
+		# Waves that a raft lasts, 0 for ever: with any it is a slab of ice, see SimIce. Then
+		# the waves before it comes back.
 		"raft_waves": [S.integer(0, 20), 0],
+		"raft_melted_waves": [S.integer(1, 20), 1],
 		# Picture of the choice of the level, in assets/views.
 		"view": [S.text(), "home_fjord"],
 	})

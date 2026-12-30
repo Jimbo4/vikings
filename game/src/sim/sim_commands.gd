@@ -117,7 +117,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			var cost: int = raft_cost(s, command["raft"])
 			s.gold -= cost
 			s.stats.gold_spent += cost
-			s.last_placement = {"raft": command["raft"], "cells": cells, "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost}
+			s.last_placement = {"raft": command["raft"], "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost}
 			s.grid.place_raft(s.rafts_bought, cells)
 			if s.level["raft_waves"] > 0:
 				s.slabs[s.rafts_bought] = s.level["raft_waves"]
@@ -145,7 +145,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			var number: int = s.grid.raft_at(command["cell"])
 			var cells: Array[Vector2i] = s.grid.raft_cells(number)
 			s.slabs.erase(number)
-			s.grid.remove_raft(cells)
+			s.grid.remove_raft(number)
 			s.gold += refund
 			s.last_placement = {}
 			s.emit("raft_removed", {"cells": cells, "gold": refund})
@@ -172,8 +172,8 @@ static func _undo(s: SimState) -> void:
 		remove_tower(s, tower)
 	else:
 		gold = last["gold"]
-		s.grid.remove_raft(last["cells"])
 		s.rafts_bought -= 1
+		s.grid.remove_raft(s.rafts_bought)
 		s.slabs.erase(s.rafts_bought)
 		s.raft_costs.pop_back()
 		s.rafts.assign(last["hand"])
@@ -264,7 +264,7 @@ static func raft_cell_error(s: SimState, cell: Vector2i) -> String:
 		return "raft_reserved_cell"
 	if s.grid.is_deep(SimGrid.index(cell)):
 		return "raft_on_deep"
-	return "" if s.grid.is_open_water(SimGrid.index(cell)) else "raft_not_on_water"
+	return "" if s.grid.is_open_water(SimGrid.index(cell)) and s.grid.raft_at(cell) < 0 else "raft_not_on_water"
 
 
 static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int) -> String:
@@ -279,7 +279,7 @@ static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int)
 		var error: String = raft_cell_error(s, cell)
 		if error != "":
 			return error
-	var layer: PackedInt32Array = s.grid.with_raft(cells)
+	var layer: PackedInt32Array = s.grid.with_every_raft(cells)
 	for size: int in s.enemy_sizes:
 		if not s.grid.has_route(size, layer):
 			return "raft_blocks_path"

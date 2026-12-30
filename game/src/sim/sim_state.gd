@@ -65,7 +65,7 @@ var rafts: Array[String] = []
 var rafts_bought: int = 0
 ## Price paid for each raft, by its number.
 var raft_costs: Array[int] = []
-## Number of each slab of ice -> waves that it still lasts: see SimIce.
+## Number of each slab of ice -> waves before it melts, or forms again: see SimIce.
 var slabs: Dictionary[int, int] = {}
 ## Draws the shapes: combat never changes what is on sale.
 var raft_rng := RandomNumberGenerator.new()

@@ -27,7 +27,7 @@ static func sunk(s: SimState, enemy: Enemy) -> void:
 		return
 	var hit: Array[int] = []
 	for tower: Tower in s.towers:
-		if tower.pos.distance_to(enemy.pos) <= data["range"]:
+		if not tower.sunk and tower.pos.distance_to(enemy.pos) <= data["range"]:
 			tower.disabled_ticks = maxi(tower.disabled_ticks, SimState.ticks(data["duration"]))
 			hit.append(tower.id)
 	s.emit("blast", {"enemy": enemy.id, "pos": enemy.pos, "range": data["range"], "towers": hit})

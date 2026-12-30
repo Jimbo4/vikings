@@ -1,6 +1,6 @@
 class_name RaftPanel
 extends Control
-## Bottom panel for a slab of ice, with the waves that it still lasts, or for an empty
+## Bottom panel for a slab of ice, with the waves before it melts or comes back, or for an empty
 ## raft that can be removed. Touching the field elsewhere closes it.
 
 var _battle: Battle
@@ -27,8 +27,20 @@ func refresh() -> void:
 	var simulation: Simulation = _battle.simulation
 	var left: int = simulation.raft_waves_left(_battle.selected_raft)
 	_title.text = tr("ui.slab" if left > 0 else "ui.raft")
-	_waves.text = tr("ui.waves_left").format({"waves": left}) if left > 0 else ""
-	_note.text = tr("ui.slab_hint").format({"waves": simulation.state.level["raft_waves"]}) if left > 0 else tr("ui.raft_note")
+	_waves.text = slab_news(simulation, _battle.selected_raft)
+	_note.text = tr("ui.slab_hint" if left > 0 else "ui.raft_note")
 	_remove.visible = simulation.check({"type": "remove_raft", "cell": _battle.selected_raft}) == ""
 	if _remove.visible:
 		_price.text = "+%d" % simulation.raft_refund(_battle.selected_raft)
+
+
+## When the slab over this cell changes; empty when there is none.
+static func slab_news(simulation: Simulation, cell: Vector2i) -> String:
+	var waves: int = simulation.raft_waves_left(cell)
+	if waves == 0:
+		return ""
+	var s: SimState = simulation.state
+	if SimIce.is_held(s, s.grid.raft_at(cell)):
+		return TranslationServer.translate("ui.slab_held")
+	var key: String = "ui.slab_returns" if simulation.is_melted(cell) else "ui.slab_melts"
+	return TranslationServer.translate(key + ("_next" if waves == 1 else "")).format({"waves": waves})

@@ -187,9 +187,12 @@ ui.at_once,At once,Subito
 ui.raft,Raft,Zattera
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
 ui.slab,Ice slab,Lastra
-ui.slab_hint,Holds towers and blocks boats. Melts after {waves} waves.,Regge le torri e blocca le barche. Si scioglie dopo {waves} ondate.
+ui.slab_hint,"Holds towers and blocks boats. It melts now and then, and comes back.","Regge le torri e blocca le barche. Ogni tanto si scioglie, poi torna."
 ui.slab_held,Isa keeps this slab frozen,Isa tiene ghiacciata la lastra
-ui.waves_left,Waves left: {waves},Ondate rimaste: {waves}
+ui.slab_melts,Melts in {waves} waves,Si scioglie tra {waves} ondate
+ui.slab_melts_next,Melts in 1 wave,Si scioglie tra 1 ondata
+ui.slab_returns,Back in {waves} waves,Si riforma tra {waves} ondate
+ui.slab_returns_next,Back in 1 wave,Si riforma tra 1 ondata
 ui.remove,Remove,Togli
 ui.sell,Sell,Vendi
 ui.upgrade,Upgrade,Potenzia

@@ -22,6 +22,7 @@
   ],
   "rafts": ["single", "duo", "trio", "bend", "square", "hook", "tee", "zigzag"],
   "raft_waves": 4,
+  "raft_melted_waves": 1,
   "waves": [
     {
       "bonus": 3,

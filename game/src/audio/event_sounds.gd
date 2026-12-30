@@ -39,7 +39,9 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			return "ice_crack"
 		"raft_placed" when event["melts"]:
 			return "ice_form"
-		"raft_removed", "tower_recovered":
+		"ice_formed":
+			return "ice_form"
+		"raft_removed":
 			return "tower_sold"
 		"rune_found", "rune_taken":
 			return "rune_chosen"

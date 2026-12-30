@@ -121,7 +121,3 @@ static func portrait(enemy: String) -> Control:
 	Icon.create(window, -corner, sprite, "down")
 	return window
 
-
-## Where the coins go, on the canvas.
-func gold_place() -> Vector2:
-	return position + GOLD

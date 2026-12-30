@@ -132,7 +132,7 @@ static func _strike(s: SimState, enemy: Enemy, data: Dictionary) -> bool:
 	var best: Tower = null
 	for tower: Tower in s.towers:
 		var distance: float = tower.pos.distance_to(enemy.pos)
-		if distance <= data["range"] and (best == null or distance < best.pos.distance_to(enemy.pos)):
+		if not tower.sunk and distance <= data["range"] and (best == null or distance < best.pos.distance_to(enemy.pos)):
 			best = tower
 	if best == null:
 		return false

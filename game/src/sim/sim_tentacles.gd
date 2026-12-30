@@ -94,7 +94,7 @@ static func _choose(s: SimState, from: Vector2, reach: float) -> Tower:
 	for tower: Tower in s.towers:
 		# Rafts first, then the distance.
 		var place := Vector2(int(not s.grid.has_raft(tower.cell)), tower.pos.distance_to(from))
-		if tower.held_by == 0 and place.y <= reach and (best == null or place < best_place) and _can_be_cut(s, tower):
+		if tower.held_by == 0 and not tower.sunk and place.y <= reach and (best == null or place < best_place) and _can_be_cut(s, tower):
 			best = tower
 			best_place = place
 	return best
@@ -105,7 +105,7 @@ static func _choose(s: SimState, from: Vector2, reach: float) -> Tower:
 static func _can_be_cut(s: SimState, taken: Tower) -> bool:
 	return s.towers.all(func(wrapped: Tower) -> bool:
 		return (wrapped.held_by == 0 and wrapped != taken) or s.towers.any(func(other: Tower) -> bool:
-			return other.held_by == 0 and other != taken and other.profile.targets & Enemy.LAYER_FLOATING \
+			return other.held_by == 0 and not other.sunk and other != taken and other.profile.targets & Enemy.LAYER_FLOATING \
 					and other.pos.distance_to(wrapped.pos) + ASIDE <= other.profile.attack_range))
 
 

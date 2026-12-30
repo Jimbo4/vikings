@@ -268,11 +268,6 @@ func _show_event(event: Dictionary) -> void:
 		"placement_undone":
 			if event["raft"]:
 				_field.terrain.refresh()
-		"tower_recovered":
-			var from: Vector2 = layout.to_canvas(event["pos"])
-			_panels.flight.launch_coins(event["gold"], from, real_clock)
-			for rune: String in event["runes"]:
-				_panels.flight.launch(rune, from, real_clock)
 		"ice_cracking":
 			notify(tr("ui.ice_cracking"))
 		"guardian_coming":
@@ -365,8 +360,7 @@ func hold_rune(id: String) -> void:
 func touch_card(piece: Placement) -> void:
 	if piece.is_raft():
 		raft_turns[piece.raft] = (piece.rotation + 1) % 4
-		var waves: int = simulation.state.level["raft_waves"]
-		notify(tr("ui.slab_hint").format({"waves": waves}) if waves > 0 else tr("ui.raft_hint"))
+		notify(tr("ui.slab_hint" if simulation.state.level["raft_waves"] > 0 else "ui.raft_hint"))
 		sounds.play("ui_rotate")
 	else:
 		explained = piece
@@ -456,7 +450,7 @@ func sell_selected() -> void:
 		cancel()
 
 
-## A raft worth a look: it can be removed, or it melts.
+## A raft worth a look: it can be removed, or it is a slab that comes and goes.
 func has_news(cell: Vector2i) -> bool:
 	return simulation.raft_waves_left(cell) > 0 or simulation.check({"type": "remove_raft", "cell": cell}) == ""
 

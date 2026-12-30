@@ -13,6 +13,9 @@ const TOWER_DROP := Vector2(0.0, 5.0)
 ## Top of the stone with the runes from the centre of the cell, and room of each rune.
 const RUNES_Y := 4.0
 const RUNE_STEP := 10.0
+## A tower goes under with its slab of ice, or comes back.
+const SINK_SECONDS := 0.5
+const SINK_DEPTH := 10.0
 
 ## The tower of this cell is still in the air: see DraggedPiece.
 var falling_cell := SimGrid.NO_CELL
@@ -37,6 +40,8 @@ var _enemies := EnemyPainter.new(self, motion, feel)
 var _shots := ShotPainter.new(self, motion)
 var _attack_times: Dictionary[int, float] = {}
 var _facing_left: Dictionary[int, bool] = {}
+## Cell -> when the ice there melted or came back.
+var _turned: Dictionary[Vector2i, float] = {}
 
 
 func show_match(new_simulation: Simulation) -> void:
@@ -45,6 +50,7 @@ func show_match(new_simulation: Simulation) -> void:
 	numbers.clear()
 	_attack_times.clear()
 	_facing_left.clear()
+	_turned.clear()
 	_enemies.risen.clear()
 
 
@@ -61,6 +67,9 @@ func show_event(event: Dictionary) -> void:
 		for enemy: Enemy in motion.simulation.state.enemies:
 			if tower != null and enemy.id == event["target"]:
 				_facing_left[tower.id] = enemy.pos.x < tower.pos.x
+	if event["type"] in ["ice_melted", "ice_formed"]:
+		for cell: Vector2i in event["cells"]:
+			_turned[cell] = motion.clock
 	var seen: Dictionary = motion.raised(event)
 	effects.add_for_event(seen, motion.clock, motion.simulation)
 	feel.show_event(event, motion.simulation)
@@ -89,6 +98,10 @@ func _draw() -> void:
 	for zone: Zone in s.zones:
 		if not zone.kind.ends_with("steam"):
 			_draw_zone(zone)
+	var silhouette: SpriteSheet = SpriteSheet.find("effects/tower_under")
+	for tower: Tower in s.towers:
+		if tower.sunk:
+			silhouette.draw(self, silhouette.frame_at(silhouette.pick(["loop"]), motion.clock, tower.id), layout.to_canvas(tower.pos) + TOWER_DROP)
 	var enemies: Array[Enemy] = s.enemies + arrivals.enemies(motion.clock)
 	for enemy: Enemy in enemies:
 		if enemy.under:
@@ -152,9 +165,15 @@ func _draw_zone(zone: Zone) -> void:
 func _draw_tower(tower: Tower) -> void:
 	if tower.cell == falling_cell:
 		return
-	draw_tower(self, tower.type, tower.grade, layout.to_canvas(tower.pos), motion.clock,
+	var change: float = clampf((motion.clock - _turned.get(tower.cell, -INF)) / SINK_SECONDS, 0.0, 1.0)
+	var above: float = 1.0 - change if tower.sunk else change
+	if above == 0.0:
+		return
+	draw_tower(self, tower.type, tower.grade, layout.to_canvas(tower.pos) + Vector2(0.0, roundf(SINK_DEPTH * (1.0 - above))), motion.clock,
 			motion.clock - _attack_times.get(tower.id, -INF), _facing_left.get(tower.id, false), tower.id,
-			_tint(tower))
+			Color(_tint(tower), above))
+	if tower.sunk:
+		return
 	_draw_runes(tower)
 	if tower.disabled_ticks > 0 and tower.held_by == 0:
 		var smoke: SpriteSheet = SpriteSheet.find("effects/zone_steam")

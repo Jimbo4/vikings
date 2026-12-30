@@ -21,6 +21,8 @@ var last_target: int = -1
 var disabled_ticks: int
 ## Id of the tentacle around it, 0 for none.
 var held_by: int
+## Under water, where its slab of ice has melted: see SimIce.
+var sunk := false
 ## What a shot does, runes included.
 var profile: ShotProfile
 ## Only for towers with the "swoop" delivery.
@@ -29,4 +31,4 @@ var eagles: Array[Eagle] = []
 
 ## Neither shoots nor reloads.
 func is_off() -> bool:
-	return disabled_ticks > 0 or held_by > 0
+	return disabled_ticks > 0 or held_by > 0 or sunk

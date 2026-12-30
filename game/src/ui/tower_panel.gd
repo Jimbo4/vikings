@@ -58,8 +58,8 @@ func _show_details(tower: Tower) -> void:
 	var simulation: Simulation = _battle.simulation
 	var s: SimState = simulation.state
 	var can_take: bool = simulation.check({"type": "take_rune", "cell": tower.cell, "slot": 0}) == ""
-	var waves: int = simulation.raft_waves_left(tower.cell)
-	var shown: Array = [tower.id, tower.grade, tower.runes.duplicate(), s.gold, can_take, waves, simulation.sell_value(tower), s.known_bindrunes.size(), _battle.layout.size]
+	var ice: String = RaftPanel.slab_news(simulation, tower.cell)
+	var shown: Array = [tower.id, tower.grade, tower.runes.duplicate(), s.gold, can_take, ice, simulation.sell_value(tower), s.known_bindrunes.size(), _battle.layout.size]
 	if shown == _shown:
 		return
 	_shown = shown
@@ -70,8 +70,8 @@ func _show_details(tower: Tower) -> void:
 	var fusions: Array = ShotProfile.bindrunes_of(s.content, tower.runes).map(func(id: String) -> String: return tr("bindrune.%s.name" % id))
 	if not fusions.is_empty():
 		news.append([", ".join(fusions), Palette.GOLD])
-	if waves > 0:
-		news.append([tr("ui.slab_held" if SimIce.is_held(s, s.grid.raft_at(tower.cell)) else "ui.waves_left").format({"waves": waves}), Palette.ICE])
+	if ice != "":
+		news.append([ice, Palette.ICE])
 	var y: float = minf(6.0 + loose, _battle.layout.gap * 2.0 + _battle.layout.below - news.size() * LINE + 4.0)
 	if y < 0.0:
 		UiKit.panel(_details, Rect2(0.0, y - 6.0, BattleLayout.WIDTH, 12.0 - y), Palette.INK_SOFT, UiKit.PLANE_MARGIN)

@@ -58,7 +58,7 @@ func refresh(now: float) -> void:
 		if panel.visible:
 			panel.call("refresh")
 	notice.advance(now)
-	flight.advance(home.bag_place(), hud.gold_place(), now)
+	flight.advance(home.bag_place(), now)
 	if end.visible:
 		end.advance(now)
 

@@ -10,11 +10,6 @@ var symbol: String:
 			queue_redraw()
 ## Animation of the sprite; empty for the first one.
 var animation: String = ""
-## Another colour in place of its own ones.
-var tint := Color.WHITE:
-	set(value):
-		tint = value
-		queue_redraw()
 ## Seconds since the start of the animation.
 var seconds: float = 0.0:
 	set(value):
@@ -37,6 +32,6 @@ func _draw() -> void:
 	if symbol == "":
 		return
 	var path: String = symbol if symbol.contains("/") else "ui/" + symbol
-	var sheet: SpriteSheet = SpriteSheet.find(path) if tint == Color.WHITE else SpriteSheet.find_grey(path)
+	var sheet: SpriteSheet = SpriteSheet.find(path)
 	if sheet != null:
-		sheet.draw(self, sheet.frame_at(sheet.pick([animation]), seconds), Vector2.ZERO, false, 0.0, tint)
+		sheet.draw(self, sheet.frame_at(sheet.pick([animation]), seconds), Vector2.ZERO)

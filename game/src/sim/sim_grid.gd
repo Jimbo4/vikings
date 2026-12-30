@@ -21,8 +21,10 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEF
 var width: int
 var height: int
 var terrain: PackedByteArray
-## Raft index covering each cell, or -1.
+## Raft index covering each cell, or -1. Melted slabs are not here.
 var raft: PackedInt32Array
+## Number of each slab that is water now -> its cells: see SimIce.
+var melted: Dictionary[int, Array] = {}
 var entries: Array[Vector2i] = []
 var shore: Array[Vector2i] = []
 
@@ -123,8 +125,11 @@ func has_raft(cell: Vector2i) -> bool:
 	return raft[index(cell)] >= 0
 
 
-## Number of the raft over this cell, or -1.
+## Number of the raft over this cell, melted or not, or -1.
 func raft_at(cell: Vector2i) -> int:
+	for number: int in melted:
+		if melted[number].has(cell):
+			return number
 	return raft[index(cell)] if inside(cell) else -1
 
 
@@ -134,15 +139,29 @@ func place_raft(raft_index: int, cells: Array[Vector2i]) -> void:
 	_forget()
 
 
-func remove_raft(cells: Array[Vector2i]) -> void:
-	for cell: Vector2i in cells:
+func remove_raft(number: int) -> void:
+	for cell: Vector2i in raft_cells(number):
 		raft[index(cell)] = -1
+	melted.erase(number)
 	_forget()
 
 
-## Every cell of the raft with this number.
+## A slab becomes water, or ice again.
+func set_melted(number: int, is_melted: bool) -> void:
+	var cells: Array[Vector2i] = raft_cells(number)
+	if is_melted:
+		melted[number] = cells
+	else:
+		melted.erase(number)
+	for cell: Vector2i in cells:
+		raft[index(cell)] = -1 if is_melted else number
+	_forget()
+
+
+## Every cell of the raft with this number, melted or not.
 func raft_cells(number: int) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
+	cells.assign(melted.get(number, []))
 	for i: int in CELLS:
 		if raft[i] == number and number >= 0:
 			cells.append(cell_of(i))
@@ -155,6 +174,14 @@ func with_raft(cells: Array[Vector2i]) -> PackedInt32Array:
 	for cell: Vector2i in cells:
 		layer[index(cell)] = 0
 	return layer
+
+
+## The same with the melted slabs too, as if all were ice again.
+func with_every_raft(cells: Array[Vector2i]) -> PackedInt32Array:
+	var all: Array[Vector2i] = cells.duplicate()
+	for number: int in melted:
+		all.append_array(melted[number])
+	return with_raft(all)
 
 
 ## Steps to the shore from every cell for the current rafts.

@@ -8,7 +8,7 @@
 - [x] 3) fulmine a catena, via `conduct`
 - [x] 5) via l'armatura (D-049), testi pronti in `docs/m2.md`
 - [x] 8) mappa del livello 3: rotta media 24,3 passi, 51 caselle di terra, 8 affacciate sul bacino
-- [x] 11) lastre di ghiaccio del giocatore nel livello 2 (D-051, passo 10 di `m2.md`); poi avvisare QA (t7)
+- [x] 11) lastre di ghiaccio del giocatore nel livello 2 (D-051 e D-052, passo 10 di `m2.md`)
 - [ ] 9, dopo 7) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
 - [x] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
 - [x] 6) scelta del livello
@@ -20,7 +20,7 @@
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
-- Lastre (D-051): sono zattere con un conto di ondate (`SimState.slabs`, `SimIce`); durata in `raft_waves` del livello. Il conto è fermo se la torre sopra ha una runa di gelo (`profile.chill`). Le icone nel pannello sono quelle delle zattere ricolorate (`HomePanel.SLAB`).
+- Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
 - Fulmine: `SimLightning`, un salto ogni 2 passi, quindi il danno arriva quando si vede il lampo.
 - Tentacoli: `SimTentacles`, campi `limbs` (chi li mette fuori) e `grips` (chi avvolge), `Tower.held_by`. Il Kraken è un Guardiano con `"boss": true`. `wide` nei dati = solo rotte senza strozzature di una casella (`SimGrid.wide_ways`): nella mappa 3 nessuna rotta ammette un corpo 2x2, agli angoli si stringono.
 - Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.
@@ -33,7 +33,7 @@
 - `tests/qa/real_launch.gd` va adeguato da QA a schede dei livelli e storia; provato con una copia adattata fuori dal repository.
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
 - Montagne: sporgono di 14 px sulla casella dietro, quindi prati e zattere si disegnano dopo (`TerrainView._draw_land`): una casella libera non è mai coperta.
-- Livelli: `LevelsScreen` (scorrimento) e `LevelCard` (una scheda, con le viste vere della partita ferme all'inizio). Un livello di `voyage.json` senza dati ha una mappa finta e "In arrivo".
+- Livelli: `LevelsScreen` (frecce, scorrimento, puntini) e `LevelPage` (illustrazione da `assets/views`, tenute fuori dall'atlante). Un livello di `voyage.json` senza dati mostra "In arrivo".
 - Pannello: `BattleLayout` (misure di ART a 480 e 585, in mezzo si interpola), `Hud` prima riga, `HomePanel` le altre due, `PausePanel` in pausa. Un tocco su chi arriva spiega l'ondata; lì sta anche il cambio di runa di Ripensamento. "Ricomincia" chiede conferma al primo tocco.
 - Spiegazione al tocco: `Battle.explained` e `src/ui/info_panel.gd`; numeri delle rune in `rune.<id>.numbers`, riempiti dai dati per una e due copie. Il gioco non si ferma.
 - Storia: `src/ui/story.gd`, frasi `story.<livello>.<n>`, chi parla in `narrator` del livello. Si racconta entrando dalla scelta dei livelli, non con "Riprova". Nelle prove `ScreenPlayer.hear_story()` la salta.

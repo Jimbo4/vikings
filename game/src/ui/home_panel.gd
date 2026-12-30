@@ -4,8 +4,6 @@ extends Control
 ## towers are dragged from here to the field.
 
 ## Rows from the top of the panel, before the gaps of tall screens: see BattleLayout.
-## Brighter than the ice: it goes over a grey raft.
-const SLAB := Color(1.35, 2.1, 2.4)
 const SHOP_TOP := 20.0
 const TOWERS := Rect2(0, 53, BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT - 53.0)
 ## Width of a raft card, narrower with a fourth raft.
@@ -50,9 +48,7 @@ func setup(battle: Battle) -> void:
 	for i: int in s.rafts.size():
 		var raft: Button = UiKit.button(_shop, Rect2(i * raft_width, 0, raft_width, UiKit.TOUCH), Callable())
 		raft.button_down.connect(battle.hold_raft.bind(i))
-		var shape: Icon = Icon.create(raft, Vector2(14, 16), "")
-		if s.level["raft_waves"] > 0:
-			shape.tint = SLAB
+		Icon.create(raft, Vector2(14, 16), "")
 		UiKit.title(raft, Vector2(raft_width - 9.0, 13))
 		_rafts.append(raft)
 	var bag_left: float = s.rafts.size() * raft_width + 2.0
@@ -82,7 +78,7 @@ func refresh() -> void:
 	_bag.refresh()
 	for i: int in _rafts.size():
 		var cost: int = simulation.raft_cost(i)
-		_rafts[i].get_child(0).symbol = "raft_" + s.rafts[i]
+		_rafts[i].get_child(0).symbol = ("slab_" if s.level["raft_waves"] > 0 else "raft_") + s.rafts[i]
 		_rafts[i].get_child(1).text = str(cost)
 		_rafts[i].get_child(0).rotation_degrees = 90.0 * _battle.raft_turns.get(i, 0)
 		UiKit.dim(_rafts[i], s.has_enemies() or s.towers.is_empty() or s.gold < cost)
