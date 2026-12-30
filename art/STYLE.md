@@ -4,9 +4,9 @@ Schermata di riferimento: `uv run pix scene battle` (sorgente `scenes/battle.tom
 
 **In una frase:** forme grandi e piatte, pochi colori, contorno netto, umorismo nelle facce.
 
-## Prospettiva (D-038, in attesa del via)
+## Prospettiva (D-043)
 
-**Una sola camera: alta, frontale, a 45 gradi.** Esempi: `uv run pix scene view45`, bozze in `sprites/draft`. Gli altri sprite sono ancora da rifare.
+**Una sola camera: alta, frontale, a 45 gradi.** Esempi: `uv run pix scene field_1` e `field_2`. I disegni nuovi stanno in `sprites/next/<categoria>` con il nome definitivo e non si esportano finché GM non approva tutta la serie; le scene li mostrano con `next = true`.
 
 - **Ogni cosa è un solido con due facce.** Prima si disegna la faccia superiore vista dall'alto, poi la stessa sagoma scesa di N px: la parte che spunta sotto è il davanti. Mai un profilo, mai una punta: anche la roccia più alta ha una cima piana.
 - **Chiaro sopra, scuro davanti.** Sopra il tono chiaro del materiale, davanti quello scuro. Le sfaccettature rivolte a destra sono ancora più scure.
@@ -17,9 +17,11 @@ Schermata di riferimento: `uv run pix scene battle` (sorgente `scenes/battle.tom
 |---|---|---|
 | Ghiaccio | tutta la casella | 4 px |
 | Zattera | tutta la casella | 6 px |
-| Terra | tutta la casella | 9 px |
+| Terra | tutta la casella; su un quinto delle caselle un ciuffo o due sassi (`meadow`) | 9 px |
+| Riva | sabbia, con 4 px bagnati verso il mare | nessuno: scende in acqua, senza contorno |
 | Massiccio | cima piana, almeno metà dell'altezza | 12-20 px |
 | Torre | piano largo 20-24 e profondo 12-14; chi combatte ci sta **sopra**, piedi compresi | 9-16 px, qui si vedono le rune incise |
+| Gradi delle torri | 1 materiale semplice, 2 pietra e bandiera blu, 3 bordo d'oro | come sopra |
 | Barca | bordo, parete interna, ponte con l'equipaggio; la vela sta dietro e non copre il ponte | scafo di 6-8 px |
 | Chi nuota | dorso o testa dall'alto | circa un terzo, poi schiuma |
 | Chi vola | schiena e ali aperte; la testa si china verso chi guarda | solo muso e becco |
@@ -129,7 +131,6 @@ Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune
 - **Scelta della runa:** `runes_large` e, sotto le torri, `runes` con `ui/slot`. Il nome di una fusione compare solo se già scoperta, altrimenti "???".
 - **Menù** (`menu`, `menu_compact`): logo sul fiordo, vichinghi a riva. Oro a tutta larghezza per `Livelli`, oppure `Continua` se c'è una partita sospesa; le altre scelte sono piani `1`. Accanto a Yggdrasil i rubini da spendere.
 - **Quote:** `layer_water`, `layer_air`, `layer_deep`, larghe 9 px, una ogni 11.
-- **Sacca** (`view45`, `view45_compact`): tra zattere e pulsante d'oro, tre pile da toccare; Annulla sta nell'angolo della scogliera.
 - **Ratatoskr:** `tree/ratatoskr`, `talk` mentre appare il testo. Effetto in `6`, battuta in `q`.
 - **Caratteri:** `fonts/saga` per titoli e numeri (solo maiuscole: passare il testo in maiuscolo), `fonts/skald` per le frasi. Sempre a dimensione 12 o multipli interi. `_outline` ha già il contorno `ink`; la versione liscia serve sul bianco del fumetto.
 - **Fumetto:** `ui/plane` senza tinta, `ui/tail` sotto, testo `skald` color `K`.

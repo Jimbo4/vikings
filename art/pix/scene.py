@@ -21,6 +21,7 @@ FAN = 22  # degrees
 DIM = .35  # opacity of a tower that costs too much
 # Sizes in cells of the mountains, largest first.
 BLOCKS = [(3, 2), (2, 2), (2, 1), (1, 2), (1, 1)]
+FLOES = {"A": "whole", "B": "trace"}  # cells of ice: there at the start, or under water
 LAND = {"C": "scree", "R": "skerry", "V": "shore"}
 
 
@@ -72,8 +73,8 @@ class Scene:
         return int(self.ox + c * CELL + CELL / 2), int(self.oy + r * CELL + CELL / 2)
 
     def named(self, name: str) -> sprite.Sprite:
-        """`[instead]` in a scene shows other sprites in place of the usual ones, to compare drafts."""
-        return _sprite(self.spec.get("instead", {}).get(name, name))
+        """`next = true` in a scene shows the new sprites of sprites/next in place of those of the game."""
+        return _sprite(f"{sprite.NEXT}/{name}" if self.spec.get("next") else name)
 
     def frame(self, spec: dict) -> tuple[sprite.Sprite, Canvas]:
         s = self.named(spec["sprite"])
@@ -119,12 +120,12 @@ class Scene:
                       "at": [round(x + reach * math.cos(way)), round(y + reach * math.sin(way))]})
 
     def terrain(self) -> None:
-        water = _sprite("water").frame("idle", self.step)
+        water = self.named("water").frame("idle", self.step)
         for y in range(self.oy % water.h - water.h, self.img.height, water.h):
             for x in range(0, self.img.width, water.w):
                 self.draw(water, x, y)
         rows = range(self.first - 1, self.first + len(self.rows) + 1)
-        solid = lambda c, r: self.cell(c, r) != "." or (c, r) in self.rafts
+        solid = lambda c, r: self.cell(c, r) not in ".AB" or (c, r) in self.rafts
         self.dual("coast", f"step_{self.step % 4}", rows, solid)
         for key, name in LAND.items():
             keys = "CR" if key == "C" and self.spec.get("joined") else key  # no water between rock and grass
@@ -133,6 +134,18 @@ class Scene:
             around = ((c, r - 1), (c + 1, r), (c, r + 1), (c - 1, r))
             mask = sum(1 << i for i, n in enumerate(around) if self.rafts.get(n) == piece)
             self.draw(self.named("raft").frames[mask], self.ox + c * CELL, self.oy + r * CELL)
+
+        self.on_cells()
+
+    def on_cells(self) -> None:
+        """Slabs of ice, and what grows on a few cells of grass. Shapes depend on the cell only."""
+        for i, row in enumerate(self.rows):
+            for c, key in enumerate(row):
+                r = i + self.first
+                if key in FLOES:
+                    self.put({"sprite": "floe", "animation": f"{FLOES[key]}_{1 + (c + 2 * r) % 3}", "cell": [c, r]})
+                elif key == "R" and self.spec.get("next") and (n := (37 * c + 71 * r + 13 * c * r) % 19) < 4:
+                    self.put({"sprite": "meadow", "frame": n - self.step, "cell": [c, r]})
 
     def dual(self, name: str, animation: str, rows: range, belongs) -> None:
         for r in rows:

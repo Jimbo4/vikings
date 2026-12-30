@@ -1,7 +1,0 @@
-# Ground under the mountains, from above.
-generator = "terrain.land"
-pivot = [12, 12]
-[params]
-top = "1"
-face = "1"
-height = -1

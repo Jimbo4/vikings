@@ -1,0 +1,39 @@
+# What grows on some cells of grass: tufts and pebbles, under the towers.
+size = [24, 24]
+pivot = [12, 12]
+[parts.tuft]
+outline = ""
+grid = """
+..BB....
+..BB..BB
+BB.BB.BB
+BB.BBBBB
+.BBBBBB.
+..BBBB..
+"""
+[parts.low]
+outline = ""
+grid = """
+BB..BB
+BB.BBB
+.BBBB.
+"""
+[parts.stone]
+grid = """
+.333..
+333322
+333322
+"""
+[parts.chip]
+grid = """
+33
+33
+"""
+[animations.variant]
+fps = 0
+frames = [
+  [["tuft", 4, 5]],
+  [["low", 13, 4], ["tuft", 4, 8]],
+  [["stone", 12, 6], ["chip", 7, 10]],
+  [["low", 5, 5], ["stone", 12, 9]],
+]

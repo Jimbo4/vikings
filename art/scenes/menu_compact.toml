@@ -21,39 +21,37 @@ fjord = [
 size = [270, 480]
 origin = [3, -48]
 joined = true
-[instead]
-skerry = "land_45"
-scree = "scree_45"
-raft = "raft_45"
-cliff = "massif_1x1"
-mountain_2x1 = "massif_2x1"
-mountain_1x2 = "massif_1x2"
-mountain_2x2 = "massif_2x2"
-mountain_3x2 = "massif_3x2"
+next = true
 [anchors]
 hud = [0, 0]
 panel = [0, 383]
 [[object]]
-sprite = "spearman_45"
+sprite = "spearman"
+animation = "idle_1"
 cell = [3, 7]
 offset = [0, 6]
 [[object]]
-sprite = "catapult_45"
+sprite = "catapult"
+animation = "idle_1"
 cell = [5, 14]
 offset = [0, 6]
 [[object]]
-sprite = "archer_45"
+sprite = "archer"
+animation = "idle_1"
 cell = [7, 7]
 offset = [0, 6]
 [[object]]
-sprite = "spearman_45"
+sprite = "spearman"
+animation = "idle_1"
 cell = [9, 9]
 offset = [0, 6]
 [[object]]
-sprite = "skiff_down"
+sprite = "skiff"
+animation = "down"
 cell = [2, 12.4]
 [[object]]
-sprite = "shield_ship_45"
+sprite = "shield_ship"
+animation = "down"
 cell = [8.2, 12]
 [[object]]
 sprite = "viking_02"

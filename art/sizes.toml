@@ -6,6 +6,7 @@
 person = [10, 14, 16, 16]     # feet to forehead, without hat and weapon
 seated = [10, 14, 14, 14]     # the same person sitting: animations called `sit*`
 small = [20, 28, 24, 36]      # tower, skiff
+boat = [20, 38, 28, 40]       # skiff in three quarters: narrow towards the viewer, long to the side
 flyer = [24, 32, 12, 24]      # raven: as wide as a skiff, wings open
 large = [32, 40, 32, 40]      # shield ship
 large_flyer = [42, 58, 20, 40] # drake: twice a raven

@@ -42,14 +42,6 @@ def rune_large(strokes: list[list[list[float]]], colour: str, ink: str = "6", si
     return _single(c.outlined())
 
 
-def silhouette(tower: str, key: str = "2"):
-    """A tower not yet unlocked: its flat shape, on the feet of the real one."""
-    source = sprite.load(sprite.find(f"towers/{tower}"))
-    c = source.frame("idle_1").swapped({SHADOW: CLEAR})
-    c.px = [[CLEAR if k == CLEAR else key for k in row] for row in c.px]
-    return _single(c)
-
-
 def raft_piece(cells: list[list[int]], unit: int = 8):
     """Shape of a raft piece as an icon. Every cell is a separate square, so they can be counted at a glance."""
     w, h = (max(p[i] for p in cells) + 1 for i in (0, 1))

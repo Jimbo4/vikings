@@ -1,5 +1,0 @@
-# eagle_peak, still to be won: flat shape on the feet of the real tower. `ui/lock` goes on top.
-generator = "icons.silhouette"
-pivot = [16, 34]
-[params]
-tower = "eagle_peak"

@@ -21,19 +21,20 @@
 6. [x] Abitanti, uno per ramo completato: aquila (Asgard), cervo (Midgard), drago (Niflheim), in `tree/guest_*`. Scena: `yggdrasil_full`.
 7. [x] Guardiani senza torre: `enemies/<id>_back` e `_front` con `mounts`, torri a bordo in `carried/`. Formato in `art/README.md`.
 
-**In corso, gruppo R (D-038):** punto 1, camera unica a 45 gradi.
-1. [x] Consegnati, in attesa del via: regola in `STYLE.md` e schermata finta `view45` con le bozze di `art/sprites/draft` (in `hold`). GM ha approvato; non rifare gli asset prima del parere dell'utente.
-2. [x] Schermate finte di menù ed Enciclopedia (`menu`, `encyclopedia_*`, `entry_*`, con le `_compact`) e pannello con la sacca a 480 (`view45_compact`), mandate a GM e DEV.
-
-**Fatto, in attesa della scelta dell'utente:** confronto tra tre quarti (A) e dall'alto (B): `uv run pix views` scrive `build/compare_views.png`. Le scene `view45` e `view_top` hanno in comune `scenes/_view.toml`: cambia solo il disegno. Bozze B in `sprites/draft/*_top.toml` e `crest_*`, in `hold`. Scelta la prospettiva, le bozze dell'altra si cancellano.
-
 **Fatto:** gruppo S (D-042) esportato: pose `sit`, `back`, `sit_back` dei vichinghi, `ui/page*`, `ui/book`, `ui/layer_*`, `tree/paws`, icone `node_rich_prey`, `node_wandering_rune`, `node_heavy_gaze`, `node_extra_spark`, punteggiatura di `skald`. Regole in `STYLE.md`, "Gruppo S". Tolte le scene superate (carta dei livelli, vecchio albero, mano, Enciclopedia).
 
 **Fatto:** tolto cio' che il gioco non usa piu' dopo il passo 6 di DEV: vecchio albero e abitanti, carta dei livelli, `ui/locked_*`, `ui/feat`, suono `tree_reset`. `ui/locked_eagle_peak` e' ora una bozza, serve solo al confronto delle prospettive. Nuovo suono `page_turn` per l'Edda. `pix build --verify` segnala anche i file esportati senza sorgente.
 
 **Appunti di GM per gli asset:** prati un po' vuoti: pochi ciuffi e sassolini, senza trama.
 
-**Prossimo passo dopo la scelta della prospettiva:** punti 2 e 3 di `docs/m2.md`, gruppo R. Prima era: aspettare il prossimo compito da GM. Per il gruppo C mancano le rune Raidho e Uruz.
+**In corso, gruppo G (D-043):** ridisegno a tre quarti. Sorgenti in `sprites/next` con il nome definitivo, in `hold`: **nessuna esportazione prima del via di GM**. Un commit per famiglia.
+1. [x] Terreno: `skerry`, `scree`, `raft`, `shore`, `meadow` (nuovo), `cliff` e `mountain_*`. `water`, `coast` e `floe` vanno gia' bene.
+2. [ ] Torri nei 3 gradi: [x] `spearman`, `archer`, `catapult`; [ ] `stone_idol`, `storm_totem`, `brazier`, `eagle_peak`, `sacred_oak`, `war_horn`.
+3. [ ] Nemici in `side`, `down`, `up`: [x] `skiff`; [ ] `draugr`, `shield_ship`, `hel_raven`, `hel_drake`, `sea_serpent_*`, `shaman_boat`, `fire_ship`; sagoma immersa; Guardiani `smuggler`, `flagship`, `raven_chief`, `elder_drake`.
+4. [ ] Segni delle otto elite, runa che cade, stato `slowed`, lancia, colpi ed effetti che stonano; icone `ui/enemy_*`; Raidho e Uruz.
+5. [ ] Scene `field_1` e `field_2` con tutto, da approvare; poi spostamento dei file ed esportazione unica.
+
+**Per DEV, all'esportazione:** `scree` e `skerry` senza `coast` in mezzo (tra roccia ed erba niente acqua); `tiles/meadow` sulle caselle `R` con `n = (37c + 71r + 13cr) % 19 < 4`; le navi si allungano di lato, quindi i riquadri cambiano.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (270x585), `battle_compact` (270x480), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.

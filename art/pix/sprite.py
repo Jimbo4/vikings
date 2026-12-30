@@ -8,6 +8,7 @@ from . import SPRITES
 from .canvas import Canvas
 from .palette import CLEAR, SHADOW
 
+NEXT = "next"
 KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint",
          "size_class", "body", "squares", "carries"}
 
@@ -24,6 +25,7 @@ class Sprite:
     lint: dict = field(default_factory=dict)
     parts: dict[str, Canvas] = field(default_factory=dict)  # as drawn, before the outline
     size_class: str = ""
+    waiting: bool = False  # in sprites/next: it takes the place of the sprite with the same name when it is approved
     squares: list[int] = field(default_factory=list)  # sides of the PNG files, for icons outside the game
     extent: dict[str, tuple[int, int]] = field(default_factory=dict)  # animation -> size of the body
     mounts: list[tuple[int, int]] | None = None  # for each frame, where the pivot of the tower on board goes
@@ -116,7 +118,10 @@ def _read(path: Path) -> dict:
     """Read a source. `extends = "../_people"` starts from another file: tables are merged, the rest is replaced."""
     raw = tomllib.loads(path.read_text())
     if parent := raw.pop("extends", None):
-        base = _read(path.parent / f"{parent}.toml")
+        source = path.parent / f"{parent}.toml"
+        if not source.exists():  # a new sprite may build on a base of the game: the path is that of its final place
+            source = SPRITES / path.parent.name / f"{parent}.toml"
+        base = _read(source)
         for key, value in raw.items():
             base[key] = {**base[key], **value} if isinstance(value, dict) and key in base else value
         return base
@@ -128,7 +133,7 @@ def _load(path: Path) -> Sprite:
     if unknown := set(raw) - KNOWN:
         raise ValueError(f"unknown fields {sorted(unknown)}")
     common = dict(id=path.stem, category=path.parent.name, margins=raw.get("margins"), lint=raw.get("lint", {}),
-                  squares=raw.get("squares", []))
+                  squares=raw.get("squares", []), waiting=NEXT in path.parts)
     if "generator" in raw:
         module, func = raw["generator"].rsplit(".", 1)
         frames, animations = getattr(importlib.import_module(f"pix.gen.{module}"), func)(**raw.get("params", {}))
@@ -138,6 +143,8 @@ def _load(path: Path) -> Sprite:
     size = tuple(raw["size"])
     outline = raw.get("outline", "K")
     parts = raw["parts"]
+    if common["waiting"]:  # what it borrows comes from the same series, when it is already there
+        parts = {n: {**p, "sprite": f"{NEXT}/{p['sprite']}"} if "sprite" in p else p for n, p in parts.items()}
     built, drawn = {}, {}
     for name, spec in parts.items():
         try:
@@ -168,20 +175,24 @@ def _load(path: Path) -> Sprite:
 
 
 def find(sprite_id: str) -> Path:
-    """Accept "lookout" or "towers/lookout"."""
-    hits = [p for p in all_paths() if sprite_id in (p.stem, f"{p.parent.name}/{p.stem}")]
+    """Accept "catapult" or "towers/catapult"; "next/catapult" prefers the new one in sprites/next, if any."""
+    name = sprite_id.removeprefix(f"{NEXT}/")
+    hits = [p for p in all_paths() if name in (p.stem, f"{p.parent.name}/{p.stem}")]
+    wanted = [p for p in hits if (NEXT in p.parts) == (name != sprite_id)]
+    hits = wanted or hits
     if len(hits) != 1:
         raise ValueError(f"{sprite_id}: {'not found' if not hits else 'ambiguous, use category/id'}")
     return hits[0]
 
 
 def select(names: list[str]) -> list[Path]:
-    """Sprites by id, "category/id" or whole category. No names means everything."""
+    """Sprites by id, "category/id" or whole category; "next" or "next/category" for the new ones. No names means everything."""
     if not names:
         return all_paths()
     out = []
     for name in names:
-        group = [p for p in all_paths() if p.parent.name == name]
+        folder = SPRITES / name
+        group = [p for p in all_paths() if p.is_relative_to(folder)]
         out += group or [find(name)]
     return list(dict.fromkeys(out))
 

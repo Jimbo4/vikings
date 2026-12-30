@@ -15,6 +15,7 @@ OUTLINED = {"towers", "enemies", "vikings"}
 # Categories that must declare a size class.
 SIZED = {"towers", "enemies", "vikings"}
 EYES = {INK, "F"}
+FOAM = "f"  # never outlined
 
 
 @cache
@@ -62,7 +63,7 @@ def check(s: Sprite) -> list[str]:
             out.append(f"frame {i}: size {(f.w, f.h)} differs from {s.size}")
         if s.category in OUTLINED and "outline" not in s.lint:
             holes = [(x, y) for y in range(f.h) for x in range(f.w)
-                     if f.solid(x, y) and f.get(x, y) != INK
+                     if f.solid(x, y) and f.get(x, y) not in (INK, FOAM)
                      and any(not f.solid(x + dx, y + dy) for dx, dy in NEIGHBOURS)]
             if holes:
                 out.append(f"frame {i}: outline open at {holes[:3]} ({len(holes)} px)")

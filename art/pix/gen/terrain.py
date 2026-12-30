@@ -54,7 +54,7 @@ def _distance(mask: int, x: float, y: float, inset: float) -> float:
 def land(top: str, face: str, foot: str = "", height: int = 6, inset: float = 1):
     """Raised ground: flat top, plain vertical face towards the viewer, ink outline.
 
-    `foot` colours the lower half of the face, two tones at most. Seen straight from above there is no face: height -1.
+    `foot` colours the lower half of the face, two tones at most.
     """
     frames = []
     for mask in range(16):
@@ -73,6 +73,20 @@ def land(top: str, face: str, foot: str = "", height: int = 6, inset: float = 1)
                     c.set(x, y, INK)
                 else:
                     c.set(x, y, foot if foot and not inside(x, y + (height + 1) // 2) else face)
+        frames.append(c)
+    return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}
+
+
+def beach(sand: str = "q", wet: str = "p", depth: int = 4, inset: float = -1):
+    """Ground that slopes into the sea: no front and no ink, a wet strip instead."""
+    frames = []
+    for mask in range(16):
+        c = Canvas(TILE, TILE)
+        for y in range(TILE):
+            for x in range(TILE):
+                d = _distance(mask, x + .5, y + .5, inset)
+                if d < 0:
+                    c.set(x, y, wet if d > -depth else sand)
         frames.append(c)
     return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}
 
@@ -140,46 +154,6 @@ def massif(variants: list[list[list]], size: list[int], top: str = "3", light: s
     return frames, {"variant": {"from": 0, "count": len(frames), "fps": 0, "loop": False}}
 
 
-def _nearest(line: list[list[int]], x: float, y: float) -> tuple[float, int]:
-    """Distance from an open line, and which of its segments is the nearest."""
-    found = []
-    for i, ((x0, y0), (x1, y1)) in enumerate(zip(line, line[1:])):
-        dx, dy = x1 - x0, y1 - y0
-        k = min(1, max(0, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)))
-        found.append((math.dist((x0 + k * dx, y0 + k * dy), (x, y)), i))
-    return min(found)
-
-
-def crest(variants: list[list[list]], size: list[int], snow: float = .42):
-    """Mountains seen straight from above: each one is its outline and the line of its crest.
-
-    Every side of the outline is one slope, light if it looks up or left. Snow lies along the crest and ends in
-    broad teeth. Every variant gives two frames, itself and its mirror image, always lit from the left.
-    """
-    frames, w = [], size[0]
-    for peaks in variants:
-        for flip in (False, True):
-            out = Canvas(*size)
-            for shapes in peaks:
-                # A mirrored outline is read backwards, so that its sides keep the same direction.
-                foot, top = [[[w - x, y] for x, y in shape][::-1] if flip else shape for shape in shapes]
-                sides = [*foot, foot[0]]
-                c = Canvas(*size)
-                for y in range(size[1]):
-                    for x in range(w):
-                        if not _holds(foot, x + .5, y + .5):
-                            continue
-                        up, down = _nearest(top, x + .5, y + .5)[0], _nearest(sides, x + .5, y + .5)
-                        (x0, y0), (x1, y1) = sides[down[1]], sides[down[1] + 1]
-                        light = (y1 - y0) * 1.0 - (x1 - x0) * .8 < 0  # the side looks up or left
-                        tooth = abs((x + y if light else x - y) % 10 - 5) / 5 - .5
-                        white = up / (up + down[0]) < snow + .16 * tooth
-                        c.set(x, y, ("6" if light else "3") if white else "2" if light else "1")
-                out.blit(c.cleaned().outlined(), -1, -1, clip=True)
-            frames.append(out)
-    return frames, {"variant": {"from": 0, "count": len(frames), "fps": 0, "loop": False}}
-
-
 def coast(steps: int = 4, inset: float = 1):
     """A ring of foam and one of shallow water around any land. One 16-tile set per animation step."""
     frames, animations = [], {}
@@ -219,7 +193,6 @@ def water(size: int = 72, steps: int = 4):
 
 def raft(front: int = 4):
     """Raft cell: one square platform per cell, tied to the next ones with rope, so cells can be counted.
-    Seen straight from above there is no front: -1.
 
     Index bits say where the same piece continues: 1 = up, 2 = right, 4 = down, 8 = left.
     """

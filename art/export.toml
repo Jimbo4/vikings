@@ -1,4 +1,4 @@
 # Ids or categories kept out of game/assets, each with the reason as a comment.
 # New symbols go here until QA has checked them (D-006).
-# draft: examples of the 45 degree view (D-038), waiting for approval.
-hold = ["draft"]
+# next: every asset in three quarters (D-043), until GM approves the whole series.
+hold = ["next"]

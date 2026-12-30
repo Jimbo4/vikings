@@ -35,13 +35,13 @@ class SourceTest(unittest.TestCase):
         cls.sprites = [sprite.load(p) for p in sprite.all_paths()]
 
     def test_every_source_passes_the_checks(self):
-        self.assertEqual({s.id: p for s in self.sprites if (p := lint.check(s))}, {})
+        self.assertEqual({(s.waiting, s.id): p for s in self.sprites if (p := lint.check(s))}, {})
 
     def test_export_is_repeatable(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             for s in self.sprites:
                 one = export.write(s, Path(a))
-                two = export.write(sprite.load(sprite.find(f"{s.category}/{s.id}")), Path(b))
+                two = export.write(sprite.load(sprite.find(f"{'next/' if s.waiting else ''}{s.category}/{s.id}")), Path(b))
                 for ext in (".png", ".json"):
                     self.assertEqual(one.with_suffix(ext).read_bytes(), two.with_suffix(ext).read_bytes(), s.id)
 

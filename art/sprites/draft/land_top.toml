@@ -1,7 +1,0 @@
-# Buildable ground from above: flat, no front.
-generator = "terrain.land"
-pivot = [12, 12]
-[params]
-top = "C"
-face = "2"
-height = -1
