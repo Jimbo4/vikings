@@ -10,7 +10,7 @@
 - [x] 5) mappe e ondate dei due livelli, menù, Enciclopedia, nodi cambiati; QA (t7) avvisata
 - [ ] 6) grafica di ART, una sola prova finale: avvio vero e browser, con la lista qui sotto
 
-**Prossimo passo:** passo 6, quando ART consegna gli asset della nuova prospettiva: togliere le voci corrispondenti da `src/view/stand_ins.gd`, poi la prova finale. Nel frattempo, correggere ciò che segnala QA.
+**Prossimo passo:** aspettare l'avviso di GM: valori proposti da QA, poi la prova finale (avvio vero e browser, lista qui sotto) con la grafica provvisoria (D-039). Gli asset di ART arrivano dopo: allora si svuota `src/view/stand_ins.gd`.
 
 **Da provare nel passo 6:**
 - Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`) con le regole nuove.
@@ -22,7 +22,7 @@
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
 - Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna. Le quote sono disegnate da `src/ui/layer_marks.gd` finché mancano `ui/layer_air`, `ui/layer_water`, `ui/layer_deep`.
 - Runa di Eredità: si sceglie nel pannello di Yggdrasil dopo l'acquisto, ogni tocco passa alla successiva.
-- Enciclopedia: `EncyclopediaScreen` (pagine), `EntryScreen` (voce), `EntryScene` (una vera partita di laboratorio sopra il testo), `Seen` (voci viste, nel salvataggio). Una fusione già scoperta non riapre la finestra nelle partite seguenti. Molte descrizioni ripetono le righe + e -: da accorciare, se GM vuole.
+- Enciclopedia: `EncyclopediaScreen` (pagine), `EntryScreen` (voce), `EntryScene` (una vera partita di laboratorio sopra il testo), `Seen` (voci viste, nel salvataggio). Una fusione già scoperta non riapre la finestra nelle partite seguenti. `.short` in `encyclopedia.csv` sostituisce lì la descrizione `.desc`, che in battaglia deve bastare da sola.
 - Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni provvisori: anello d'oro e runa sopra la testa.
 - Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.

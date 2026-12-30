@@ -98,7 +98,9 @@ func _fill(page: Control) -> float:
 			y = _add_layers(page, y, [data["layer"]] + ([] if data["dive"].is_empty() else ["submerged"]))
 		"bindrune":
 			y = _add_ingredients(page, y)
-	y = _add_text(page, y, tr("%s.%s.desc" % [kind, id]), Color.WHITE) + 3.0
+	# In a match the description stands alone, here the points below say the rest.
+	var short: String = "%s.%s.short" % [kind, id]
+	y = _add_text(page, y, tr(short if tr(short) != short else "%s.%s.desc" % [kind, id]), Color.WHITE) + 3.0
 	for tone: String in ["good", "bad"]:
 		for i: int in range(1, 4):
 			var key: String = "%s.%s.%s.%02d" % [kind, id, tone, i]

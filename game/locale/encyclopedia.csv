@@ -1,36 +1,45 @@
 keys,en,it
+tower.spearman.short,Throws spears at whatever floats.,Scaglia lance contro ciò che galleggia.
 tower.spearman.good.01,Fast and cheap,Rapido ed economico
 tower.spearman.good.02,Always ready for whoever surfaces,Sempre pronto per chi riemerge
 tower.spearman.bad.01,Spears bounce off armour,Le lance rimbalzano sulle armature
 tower.spearman.line,He has never missed. He has never looked up either.,Non ha mai sbagliato mira. Non ha nemmeno mai alzato lo sguardo.
+tower.archer.short,Shoots arrows at whatever flies.,Scaglia frecce contro chi vola.
 tower.archer.good.01,Fast against flocks,Rapido contro gli stormi
 tower.archer.good.02,Reaches far,Arriva lontano
 tower.archer.bad.01,Ignores everything on the water,Ignora tutto ciò che è in acqua
 tower.archer.line,Boats? What boats?,Barche? Quali barche?
+tower.catapult.short,Slow and heavy.,Lenta e pesante.
 tower.catapult.good.01,Hits everyone in an area,Colpisce tutti in un'area
 tower.catapult.good.02,Shatters the frozen,Manda in frantumi chi è congelato
 tower.catapult.bad.01,Fast boats slip away,Le barche veloci le sfuggono
 tower.catapult.line,"Rough aim, total enthusiasm.","Mira approssimativa, entusiasmo totale."
+tower.stone_idol.short,Its stare follows one enemy at a time.,Il suo sguardo insegue un nemico alla volta.
 tower.stone_idol.good.01,Slows boats and fliers,Rallenta barche e volanti
 tower.stone_idol.good.02,Gives time to the towers nearby,Regala tempo alle torri vicine
 tower.stone_idol.bad.01,Hurts very little on its own,Da solo fa pochissimo male
 tower.stone_idol.line,It isn't angry. That's just its face.,Non è arrabbiato. È proprio la sua faccia.
+tower.storm_totem.short,Strikes boats and fliers with a bolt.,Scarica un fulmine su barche e volanti.
 tower.storm_totem.good.01,The shock jumps between close enemies,La scossa salta tra nemici vicini
 tower.storm_totem.good.02,Best against groups,Dà il meglio contro i gruppi
 tower.storm_totem.bad.01,Wasted on a lonely enemy,Sprecato contro un nemico solo
 tower.storm_totem.line,Do not lean on it.,Non appoggiarsi.
+tower.brazier.short,Throws embers that burn the boats.,Lancia braci che bruciano le barche.
 tower.brazier.good.01,Sets the water on fire,Incendia anche l'acqua
 tower.brazier.good.02,Melts the ice nearby,Scioglie il ghiaccio vicino
 tower.brazier.bad.01,Very short range,Portata molto corta
 tower.brazier.line,Also good for sausages.,Ottimo anche per le salsicce.
+tower.eagle_peak.short,Its eagle dives on an enemy and leaves it bleeding.,La sua aquila piomba su un nemico e lo lascia sanguinante.
 tower.eagle_peak.good.01,Wounds ignore armour,Le ferite ignorano le armature
 tower.eagle_peak.good.02,Hunts fliers first,Caccia prima i volanti
 tower.eagle_peak.bad.01,One prey at a time,Una preda alla volta
 tower.eagle_peak.line,The mountain was free. The eagle wants a salary.,La montagna era gratis. L'aquila vuole uno stipendio.
+tower.sacred_oak.short,Throws many light leaves.,Lancia tante foglie leggere.
 tower.sacred_oak.good.01,Its leaves never lose the target,Le foglie non perdono il bersaglio
 tower.sacred_oak.good.02,Strikes many fliers together,Colpisce tanti volanti insieme
 tower.sacred_oak.bad.01,Useless against boats,Inutile contro le barche
 tower.sacred_oak.line,In autumn it's even more dangerous.,In autunno è ancora più pericolosa.
+tower.war_horn.short,Blows a wave across the water.,Soffia un'onda che corre sull'acqua.
 tower.war_horn.good.01,Hits everyone in range,Colpisce tutti nel raggio
 tower.war_horn.good.02,"Pushes them back, even underwater","Li respinge, anche sott'acqua"
 tower.war_horn.bad.01,Can't be heard in the sky,In cielo non si sente
@@ -86,21 +95,26 @@ enemy.elder_drake.line,Remembers when this fjord was a puddle.,Si ricorda quando
 rune.kenaz.good.01,Keeps burning for a few seconds,Brucia ancora per qualche secondo
 rune.kenaz.bad.01,Fire elites don't feel it,L'élite del fuoco non lo sente
 rune.kenaz.line,"Warms the place, and whoever is in it.","Scalda l'ambiente, e chi c'è dentro."
+rune.isa.short,The shot chills and slows down.,Il colpo raffredda e rallenta.
 rune.isa.good.01,Hit after hit it freezes the target,Colpo dopo colpo congela il bersaglio
 rune.isa.bad.01,Big enemies take longer,Con i nemici grandi ci vuole di più
 rune.isa.line,Chill out. It's an order.,Stai fresco. È un ordine.
+rune.thurisaz.short,Lightning jumps from the target to a nearby enemy.,Un fulmine salta dal bersaglio a un nemico vicino.
 rune.thurisaz.good.01,Spreads far on water,Sull'acqua si propaga lontano
 rune.thurisaz.bad.01,Needs enemies close together,Vuole nemici vicini tra loro
 rune.thurisaz.line,Thor denies everything.,Thor nega tutto.
 rune.hagalaz.good.01,Turns one hit into many,Trasforma un colpo in tanti
 rune.hagalaz.bad.01,Each shard is weak against armour,Ogni scheggia è debole contro le armature
 rune.hagalaz.line,Sharing is caring.,Condividere è importante.
+rune.berkano.short,Three shots in a fan.,Tre colpi a ventaglio.
 rune.berkano.good.01,Multiplies the other runes too,Moltiplica anche le altre rune
 rune.berkano.bad.01,Each shot is weaker,Ogni colpo è più debole
 rune.berkano.line,Why choose?,Perché scegliere?
+rune.laguz.short,The shot wets its target.,Il colpo bagna il bersaglio.
 rune.laguz.good.01,Pushes back and prepares lightning and ice,Respinge e prepara fulmini e gelo
 rune.laguz.bad.01,Serpents don't move an inch,I serpenti non si spostano
 rune.laguz.line,"Free bath, no towel.","Bagno gratis, asciugamano escluso."
+rune.raidho.short,"The shot chases its target, even farther away.","Il colpo insegue il bersaglio, anche più lontano."
 rune.raidho.good.01,Doesn't waste shots on the dead,Non spreca colpi su chi è già morto
 rune.raidho.bad.01,Adds no damage by itself,Da sola non aggiunge danno
 rune.raidho.line,It knows where you live.,Sa dove abiti.

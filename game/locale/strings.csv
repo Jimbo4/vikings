@@ -71,29 +71,29 @@ bindrune.flock.desc,"Three shots that chase, each one a different enemy.","Tre c
 bindrune.long_wave.name,Long Wave,Onda lunga
 bindrune.long_wave.desc,A strong shot that wets and pushes back also who comes right behind.,Un colpo potente che bagna e spinge. Travolge anche chi sta subito dietro.
 enemy.skiff.name,Skiff,Barchino
-enemy.skiff.desc,Fast and fragile. Never alone.,Veloce e fragile. Mai da solo.
+enemy.skiff.desc,The most common boat in the fjord.,La barca più comune del fiordo.
 enemy.draugr.name,Draugr,Draugr nuotatore
-enemy.draugr.desc,"Now above the water, now below. Down there only some towers reach it.","Nuota un po' sopra e un po' sotto. Sotto lo colpisce solo chi arriva ai sommersi."
+enemy.draugr.desc,"Now above the water, now below.",Nuota un po' sopra e un po' sotto l'acqua.
 enemy.shield_ship.name,Shield Ship,Nave scudata
-enemy.shield_ship.desc,Slow. Its armor weakens every hit: use heavy ones. Takes two vikings.,"Lenta. L'armatura indebolisce ogni colpo: servono colpi pesanti. Porta via due vichinghi."
+enemy.shield_ship.desc,Its armor weakens every hit.,L'armatura indebolisce ogni colpo.
 enemy.hel_raven.name,Raven of Hel,Corvo di Hel
-enemy.hel_raven.desc,Flies straight to the shore and ignores the rafts.,Vola dritto verso la riva e ignora le zattere.
+enemy.hel_raven.desc,Heads for the shore and ignores the rafts.,Punta alla riva e ignora le zattere.
 enemy.hel_drake.name,Hel Drake,Drago di Hel
-enemy.hel_drake.desc,"Large flier. Covering the sky is not enough, it takes real damage. Takes two vikings.","Grande volante. Coprire il cielo non basta, serve danno vero. Porta via due vichinghi."
+enemy.hel_drake.desc,"Covering the sky is not enough, it takes real damage.",Coprire il cielo non basta: serve danno vero.
 enemy.shaman_boat.name,Shaman's Boat,Barca dello sciamano
-enemy.shaman_boat.desc,"Its broth heals every enemy around, never itself. Sink it first. Takes two vikings.","Il suo brodo cura tutti i nemici vicini, mai se stessa. Affondala per prima. Porta via due vichinghi."
+enemy.shaman_boat.desc,Its broth works wonders. Sink it first.,Il suo brodo fa miracoli. Affondala per prima.
 enemy.fire_ship.name,Fire Ship,Nave incendiaria
-enemy.fire_ship.desc,"It blows up when it sinks and silences the closest towers for a while. Better far away. Takes two vikings.","Quando affonda esplode e zittisce per un po' le torri vicine. Meglio lontano. Porta via due vichinghi."
+enemy.fire_ship.desc,Loaded with fire up to the brim.,Carica di fuoco fino all'orlo.
 enemy.smuggler.name,Smuggler's Barge,Barcone del contrabbandiere
-enemy.smuggler.desc,Slow and stubborn. It carries a tower that fell off someone else's ship. Takes two vikings.,Lento e testardo. Trasporta una torre caduta da una nave altrui. Porta via due vichinghi.
+enemy.smuggler.desc,Slow and stubborn. He swears the goods are his.,Lento e testardo. Giura che la merce è sua.
 enemy.flagship.name,Shield Flagship,Ammiraglia scudata
-enemy.flagship.desc,"More shields than crew. Heavy hits, or many of them. Takes two vikings.","Più scudi che equipaggio. Servono colpi pesanti, o tanti. Porta via due vichinghi."
+enemy.flagship.desc,More shields than crew.,Più scudi che equipaggio.
 enemy.raven_chief.name,Hel's Flock Leader,Capostormo di Hel
-enemy.raven_chief.desc,Flies above every raft with a whole tower under its claws. Takes two vikings.,Vola sopra ogni zattera con una torre intera tra gli artigli. Porta via due vichinghi.
+enemy.raven_chief.desc,Its cargo hangs from its claws.,Il suo carico pende dagli artigli.
 enemy.elder_drake.name,Elder Drake,Drago anziano
-enemy.elder_drake.desc,"Old, golden and in no hurry. Takes two vikings.","Vecchio, dorato e senza fretta. Porta via due vichinghi."
+enemy.elder_drake.desc,"Old, golden and in no hurry.","Vecchio, dorato e senza fretta."
 enemy.sea_serpent.name,Fjord Serpent,Serpente del fiordo
-enemy.sea_serpent.desc,"Its body shields the head. Every lost piece makes it shorter and faster. Without the head it dies.","Il corpo protegge la testa. A ogni pezzo perso si accorcia e accelera. Senza testa muore."
+enemy.sea_serpent.desc,Its body shields the head. Without the head it dies.,Il corpo protegge la testa. Senza testa muore.
 status.burning.name,Burning,In fiamme
 status.chilled.name,Chilled,Raffreddato
 status.frozen.name,Frozen,Congelato
