@@ -7,30 +7,17 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-## 1. In corso: gruppo U
-Piano in fondo a `m2.md`, regole in D-054 e D-055.
+## 1. In corso: gruppo V
+Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, ali, stretti).
 
 | Attività | Chi | Stato |
 |---|---|---|
-| Boss con la vita a tacche, tre duelli a medio | DEV, ART | pronta |
-| Mappe 1 e 2 con stretti da chiudere con le zattere | DEV | pronta |
-| U1. Tre classi di nemici: 1, 2 o 3 cuori | DEV | pronta |
-| U2. Ali dei volanti girate nel verso giusto | ART | pronta |
-| U3. Il Draugr nuotatore diventa un'anguilla | ART, DEV | pronta |
-| Valori di D-057, navi boss con stendardo e nome proprio | DEV, ART | in corso |
-| Prova di GM: barra del boss in una partita vera, Kraken che perde le tacche; poi pubblicazione | GM | da fare |
+| Passo 4: ondate, Edda, annunci, piuma della fenice | DEV | in corso |
+| Giro unico sui valori | QA | da fare |
+| Prova e pubblicazione | GM | da fare |
 
 ## 2. Richieste dell'utente del 30/12/2026
 Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.
-
-**U1.** "dividere i nemici in 3 classi: quelli che tolgono 1 cuore (piccoli) 2 cuori (medi) 3 cuori (grandi)"
-- Sostituisce il massimo di 2 chiesto in precedenza. Valori in D-055.
-
-**U2.** "i nemici volanti hanno le ali al contrario: con questa prospettiva la parte frastagliata con le piume dovrebbe stare dietro, non davanti"
-- Vale per corvi, draghi, i due Guardiani volanti e l'aquila della torre, in ogni direzione.
-
-**U3.** "cambia la skin del nemico draugr nuotatore con un'anguilla"
-- Stesse regole, disegno e nome nuovi, anche in Edda e anteprime.
 
 ### Gruppo V: nemici e boss finali
 Piano in fondo a `m2.md`.

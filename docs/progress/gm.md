@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** online dal 30/12/2026 la versione `26.12.30-2093efb` (T1, livello 3, tre mondi, correzioni sulla neve), controllata sul sito. Gruppo U (D-054, in fondo a `docs/m2.md`): DEV su boss a tacche, ondate di medio e mappe con stretti; ART sulla barra; QA parte dopo il passo 3 di DEV.
+**In corso:** online dal 30/12/2026 la versione `26.12.30-4b24fac` (gruppo U), controllata sul sito. Gruppo V: DEV sul passo 4, poi il giro di QA. Gruppo W: disegni approvati, ART aspetta il parere di QA su Algiz.
 
-**Prossimo passo:** pareri dell'utente, che hanno la precedenza; decidere sui valori di QA per il gruppo U, provarlo dall'avvio vero, pubblicare, avvisare. Poi piano del gruppo D (tutorial, accessibilità, musica, telefoni veri). Se Godot resta fermo all'avvio sul Mac è il servizio audio bloccato: `--audio-driver Dummy`.
+**Prossimo passo:** pareri dell'utente, che hanno la precedenza; valori di V, prova dall'avvio vero, pubblicazione; poi W. Se Godot resta fermo all'avvio sul Mac è il servizio audio bloccato: `--audio-driver Dummy`.
 
 **Lista completa di ciò che resta da fare: `docs/backlog.md`.** Dopo il gruppo U vengono V (nemici e boss finali) e W (Yggdrasil e torri nuove), poi D.
 
