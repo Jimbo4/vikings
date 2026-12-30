@@ -100,6 +100,8 @@ static func _tower() -> Dictionary:
 		"jumps": [S.integer(0, 20), 0],
 	})
 	return S.object({"cost": S.integer(1), "attack": attack, "grades": S.list(grade, 3, 3)}, {
+		# Altitudes against which it is enough: a guardian can ask for one of them.
+		"answers": [S.list(S.text(LAYERS), 0, 3), []],
 		# Ice floes in its range stay water: see SimIce.
 		"melts_ice": [S.flag(), false],
 	})
@@ -240,8 +242,9 @@ static func _level() -> Dictionary:
 		"delay": [S.num(0.0, 120.0), 0.0],
 		"entry": [S.integer(0, 8), -1],
 	})
-	# Comes alone after the rest of its wave and brings a tower.
-	var guardian: Dictionary = S.object({"enemy": S.text(), "unlocks": S.text()})
+	# Comes alone after the rest of its wave and brings a tower, any or one that answers
+	# an altitude: see Loadout.entrust.
+	var guardian: Dictionary = S.object({"enemy": S.text()}, {"answers": [S.text(LAYERS), ""]})
 	var wave: Dictionary = S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {
 		"hp_factor": [S.num(0.1, 100.0), 1.0],
 		"guardian": [guardian, {}],
@@ -256,8 +259,6 @@ static func _level() -> Dictionary:
 		"waves": S.list(wave, 1, 20),
 	}, {
 		"difficulties": _difficulties(wave),
-		# Beside those of the guardians and of the nodes, the player can entrust these.
-		"more_towers": [S.list(S.text(), 0, 10), []],
 		"ice_turns_after_waves": [S.list(S.integer(1, 100)), []],
 	})
 

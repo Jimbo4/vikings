@@ -40,7 +40,7 @@ func test_a_match_teaches() -> void:
 	var seen := Seen.new()
 	var simulation := Simulation.new(content_with(), "fjord_01", 1)
 	seen.start(simulation)
-	equal(seen.ids("tower"), ["spearman", "archer"], "towers of the start")
+	equal(seen.ids("tower"), ["spearman"], "tower of the start")
 	check(seen.ids("enemy").is_empty(), "nobody has come yet")
 	simulation.apply({"type": "start_wave"})
 	simulation.step(200)
@@ -56,6 +56,7 @@ func test_a_match_teaches() -> void:
 
 func test_unknown_things_stay_shapes() -> void:
 	_open(SIZES[1])
+	_battle.save.seen.add("tower", "archer")
 	_player.tap_button(tr("encyclopedia.title"))
 	check(_battle._cover is EncyclopediaScreen, "the pages")
 	check(_player.has_text("2/9") and _player.has_text("???"), "two towers are known")

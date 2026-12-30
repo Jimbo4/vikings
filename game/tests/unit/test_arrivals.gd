@@ -87,13 +87,14 @@ func test_news_wait_for_the_explosion() -> void:
 	_battle.start(content_with(), "fjord_01", 1)
 	_battle.simulation.state.phase = SimState.PHASE_SPAWNING
 	_arrive("smuggler")
-	_battle.simulation.state.unlocked.append("catapult")
-	_battle.simulation.state.emit("tower_unlocked", {"tower_type": "catapult", "pos": Vector2(4, 11)})
+	var type: String = _battle.simulation.state.hand[1]
+	_battle.simulation.state.unlocked.append(type)
+	_battle.simulation.state.emit("tower_unlocked", {"tower_type": type, "pos": Vector2(4, 11)})
 	_battle._handle_events()
 	_battle.advance(0.0)
-	check(ScreenPlayer._find_button(_battle, "ui/locked_catapult") != null, "locked during the jumps")
+	check(ScreenPlayer._find_button(_battle, "towers/" + type) == null, "unknown during the jumps")
 	_player.play(3.5)
-	check(ScreenPlayer._find_button(_battle, "towers/catapult") != null, "then open")
+	check(ScreenPlayer._find_button(_battle, "towers/" + type) != null, "then open")
 	_close()
 
 

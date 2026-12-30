@@ -37,10 +37,10 @@ static func enemy(parent: Control, at: Vector2, id: String, content: Content, ti
 	return figure
 
 
-## The tower that a guardian usually brings.
+## A tower that a guardian can bring, always the same.
 static func tower_of(guardian: String, content: Content) -> String:
 	for level: String in content.levels:
-		for wave: Dictionary in content.levels[level]["waves"]:
+		for wave: Dictionary in Loadout.new().entrust(content, content.levels[level], 0)["waves"]:
 			if wave["guardian"].get("enemy", "") == guardian:
 				return wave["guardian"]["unlocks"]
 	return ""

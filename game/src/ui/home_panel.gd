@@ -130,7 +130,7 @@ func _is_locked(index: int) -> bool:
 			return true
 		_parties.erase(type)
 	elif not _battle.simulation.state.unlocked.has(type):
-		var wave: int = _battle.simulation.guardian_of(type)["wave"]
+		var wave: int = _battle.simulation.guardian_of(type)["wave"] + 1
 		if _shown[index] != [wave]:
 			_shown[index] = [wave]
 			_towers[index].show_wave(_prices[index], PRICE_Y, wave)

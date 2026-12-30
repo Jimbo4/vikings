@@ -8,7 +8,7 @@ tower.archer.desc,"Quick arrows, only in the air.","Frecce rapide, solo in aria.
 tower.stone_idol.name,Stone Idol,Idolo di pietra
 tower.stone_idol.desc,"Its stare follows an enemy and slows it. Little damage.","Il suo sguardo insegue un nemico e lo rallenta. Poco danno."
 tower.storm_totem.name,Storm Totem,Totem della tempesta
-tower.storm_totem.desc,"A bolt that jumps from one enemy to the next.","Una scossa che salta da un nemico al vicino."
+tower.storm_totem.desc,"A bolt that runs through the water and jumps to whoever is close, even in the air.","Un fulmine che corre nell'acqua e salta su chi è vicino, anche in volo."
 tower.catapult.name,Catapult,Catapulta
 tower.catapult.desc,"Slow and heavy. Hits an area on or under the water, but fast boats slip away. Shatters frozen enemies.","Lenta e pesante. Colpisce un'area sopra e sott'acqua, ma le barche veloci le sfuggono. Manda in frantumi i nemici congelati."
 tower.brazier.name,Brazier,Braciere
@@ -139,15 +139,14 @@ error.rune_stays,The runes stay where they are for now.,Per ora le rune restano 
 error.raft_in_use,There is a tower on this raft. Sell it first.,Su questa zattera c'è una torre. Prima vendila.
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
-ui.guardian_brings,"{tower}: {guardian} brings it, wave {wave}.","{tower}: la porta {guardian}, ondata {wave}."
+ui.guardian_brings,"A surprise tower, from wave {wave}. On board of the guardian: {guardian}.","Una torre a sorpresa, dall'ondata {wave}. È a bordo del Guardiano: {guardian}."
+ui.answers_flying,It hits those who fly.,Colpisce chi vola.
+ui.answers_submerged,It hits those who dive.,Colpisce chi si immerge.
 ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
 ui.ice_cracking,The ice is cracking. After this wave it changes.,Il ghiaccio scricchiola: dopo questa ondata cambia.
 ui.raft_hint,"Drag it onto the water, a touch turns it. Towers reach farther from it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Da lì le torri arrivano più lontano e le barche devono girarle attorno."
 ui.yggdrasil,Yggdrasil,Yggdrasil
 ui.reassign,Reassign,Riassegna
-ui.guardians_bring,What do guardians bring?,Cosa portano i Guardiani?
-ui.hand_hint,Drag it onto the raft you prefer.,Trascinala sulla zattera che preferisci.
-ui.set_sail,Set sail,Si parte
 ui.at_once,At once,Subito
 ui.raft,Raft,Zattera
 ui.raft_reach,On a raft: +{share}% range,Su zattera: +{share}% di portata

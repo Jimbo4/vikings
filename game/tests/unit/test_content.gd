@@ -20,10 +20,11 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"levels.test.waves.0.groups.0.enemy": "submarine",
 		"levels.test.rafts": ["titanic"],
 		"rules.rubies.easy": {"won": 3},
-		"levels.fjord_01.towers": ["spearman", "catapult"],
+		"levels.fjord_01.towers": ["spearman", "sacred_oak"],
 		"levels.fjord_01.waves.1.guardian.enemy": "submarine",
+		"levels.fjord_01.waves.1.guardian.answers": "floating",
 		"enemies.smuggler.kin": "submarine",
-		"levels.fjord_01.difficulties.easy.gold": -3,
+		"levels.fjord_01.difficulties.easy.hp_factor": -3,
 		"levels.fjord_01.difficulties.hard.final_waves.0.groups.0.enemy": "submarine",
 	}
 	for path: String in cases:
@@ -130,6 +131,10 @@ func test_shipped_numbers_stay_small() -> void:
 			check(grade["cost"] < 100, "upgrade of " + id)
 	for id: String in content.levels:
 		for difficulty: String in Difficulty.ALL:
+			var level: Dictionary = content.level(id, difficulty)
+			equal(level["towers"], ["spearman"], "one tower to start with")
+			var price: int = content.towers["spearman"]["cost"]
+			check(level["gold"] >= price and level["gold"] < price * 2, "coins for one tower: %d" % level["gold"])
 			var waves: Array = content.level(id, difficulty)["waves"]
 			equal(waves.size(), 10, "waves")
 			var counts: Array = waves.map(func(wave: Dictionary) -> int:

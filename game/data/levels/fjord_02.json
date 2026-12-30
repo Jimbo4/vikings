@@ -1,7 +1,6 @@
 {
-  "gold": 20,
-  "towers": ["spearman", "archer"],
-  "more_towers": ["stone_idol"],
+  "gold": 5,
+  "towers": ["spearman"],
   "map": [
     "XXXR.E.RXXX",
     "XRRR...RRXX",
@@ -35,7 +34,7 @@
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 2.5 }
       ],
-      "guardian": { "enemy": "smuggler", "unlocks": "catapult" }
+      "guardian": { "enemy": "smuggler", "answers": "flying" }
     },
     {
       "bonus": 2,
@@ -45,7 +44,7 @@
         { "enemy": "draugr", "count": 1, "interval": 1, "delay": 3 },
         { "enemy": "hel_raven", "count": 1, "interval": 1, "delay": 6 }
       ],
-      "guardian": { "enemy": "flagship", "unlocks": "brazier" }
+      "guardian": { "enemy": "flagship", "answers": "submerged" }
     },
     {
       "bonus": 3,
@@ -73,7 +72,7 @@
         { "enemy": "shield_ship", "count": 2, "interval": 4.0, "delay": 2 },
         { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 4 }
       ],
-      "guardian": { "enemy": "raven_chief", "unlocks": "storm_totem" }
+      "guardian": { "enemy": "raven_chief" }
     },
     {
       "bonus": 4,
@@ -94,7 +93,7 @@
         { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 4 },
         { "enemy": "hel_raven", "count": 4, "interval": 0.9, "delay": 9 }
       ],
-      "guardian": { "enemy": "elder_drake", "unlocks": "eagle_peak" }
+      "guardian": { "enemy": "elder_drake" }
     },
     {
       "bonus": 5,
@@ -122,7 +121,7 @@
     }
   ],
   "difficulties": {
-    "easy": { "gold": 25, "hp_factor": 0.6, "thin_groups_from": 3 },
+    "easy": { "hp_factor": 0.6, "thin_groups_from": 3 },
     "medium": { "hp_factor": 1.05 },
     "hard": {
       "hp_factor": 2.5,
@@ -147,7 +146,7 @@
             { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 4 },
             { "enemy": "hel_raven", "count": 3, "interval": 1.0, "delay": 9 }
           ],
-          "guardian": { "enemy": "raven_chief", "unlocks": "storm_totem" }
+          "guardian": { "enemy": "raven_chief" }
         },
         {
           "bonus": 4,
@@ -169,7 +168,7 @@
             { "enemy": "shield_ship", "count": 2, "interval": 3.0, "delay": 5 },
             { "enemy": "shaman_boat", "count": 1, "interval": 1, "delay": 7 }
           ],
-          "guardian": { "enemy": "elder_drake", "unlocks": "eagle_peak" }
+          "guardian": { "enemy": "elder_drake" }
         },
         {
           "bonus": 5,

@@ -90,22 +90,7 @@ func _open_entry(kind: String, id: String) -> void:
 	battle.sounds.play("ui_open")
 
 
-## Who owns more towers than the guardians bring chooses them first.
 func _play(level: String, difficulty: String) -> void:
-	var data: Dictionary = _content.level(level, difficulty)
-	if not _save.tree.needs_hand(_content, data):
-		_start(level, difficulty)
-		return
-	var hand := HandScreen.new(_content, _save.tree, battle.sounds, data)
-	hand.closed.connect(_go_back.bind(level))
-	hand.started.connect(func() -> void:
-		_save.write()
-		battle.sounds.play("ui_open")
-		_start(level, difficulty))
-	battle.cover(hand)
-
-
-func _start(level: String, difficulty: String) -> void:
 	battle.start(_content, level, randi(), difficulty)
 	battle.uncover()
 

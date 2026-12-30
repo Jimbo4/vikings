@@ -353,9 +353,8 @@ func touch_card(piece: Placement) -> void:
 		sounds.play("ui_tap")
 	elif piece.refusal() == "tower_locked":
 		var guardian: Dictionary = simulation.guardian_of(piece.tower_type)
-		notify(tr("ui.guardian_brings").format({
-			"guardian": tr("enemy.%s.name" % guardian["enemy"]), "tower": tr("tower.%s.name" % piece.tower_type), "wave": guardian["wave"],
-		}))
+		var text: String = tr("ui.guardian_brings").format({"guardian": tr("enemy.%s.name" % guardian["enemy"]), "wave": guardian["wave"] + 1})
+		notify(text + (" " + tr("ui.answers_" + guardian["answers"]) if guardian["answers"] != "" else ""))
 		sounds.play("ui_tap")
 	else:
 		notify("%s: %s" % [tr("tower.%s.name" % piece.tower_type), tr("tower.%s.desc" % piece.tower_type)])

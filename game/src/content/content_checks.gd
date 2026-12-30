@@ -155,21 +155,25 @@ static func _check_waves(content: Content, level: Dictionary, path: String, erro
 			errors.append("%s.map: enemies of size %d cannot reach the shore" % [path, size])
 
 
-## A tower of the level is there from the start, comes with one guardian or can be
-## entrusted; those of Yggdrasil only take the place of others.
+## Without any node there is a tower for each guardian, and one that suits what it asks.
 static func _check_unlocks(content: Content, level: Dictionary, path: String, errors: PackedStringArray) -> void:
-	var found: Array = level["towers"].duplicate()
+	for type: String in level["towers"]:
+		_reference(content.towers, type, path + ".towers", "tower", errors)
+		if content.node_of("tower", type) != "":
+			errors.append("%s.towers: \"%s\" comes from a node" % [path, type])
+	var arsenal: Array[String] = Loadout.new().arsenal(content, level)
+	var asked: Array[String] = []
 	for i: int in level["waves"].size():
 		var guardian: Dictionary = level["waves"][i]["guardian"]
-		if not guardian.is_empty():
-			_reference(content.enemies, guardian["enemy"], "%s.waves[%d].guardian" % [path, i], "enemy", errors)
-			found.append(guardian["unlocks"])
-	found.append_array(level["more_towers"])
-	for type: String in found:
-		_reference(content.towers, type, path + ".towers", "tower", errors)
-	for type: String in content.towers:
-		if found.count(type) > int(content.node_of("tower", type) == ""):
-			errors.append("%s.towers: \"%s\" can come only once, and never when a node gives it" % [path, type])
+		if guardian.is_empty():
+			continue
+		_reference(content.enemies, guardian["enemy"], "%s.waves[%d].guardian" % [path, i], "enemy", errors)
+		asked.append(guardian["answers"])
+		# Whatever the guardians before have taken.
+		var suited: Array[String] = arsenal.filter(func(type: String) -> bool:
+			return guardian["answers"] == "" or content.towers[type]["answers"].has(guardian["answers"]))
+		if suited.size() < (asked.size() if asked.has("") else asked.count(guardian["answers"])):
+			errors.append("%s.waves[%d].guardian: not enough towers for it" % [path, i])
 
 
 static func _reference(table: Dictionary, id: String, path: String, kind: String, errors: PackedStringArray) -> void:

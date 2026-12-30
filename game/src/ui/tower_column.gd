@@ -3,15 +3,15 @@ extends Button
 ## A tower type of the bottom panel: the figure standing on the plane and a row
 ## below it. The whole column can be touched.
 
-## Place of the lock from the feet of the figure.
-const LOCK := Vector2(13.0, -5.0)
+## Place of the question mark from the feet of the figure.
+const UNKNOWN := Vector2(0.0, -20.0)
 ## Place of the altitudes from the price.
 const LAYERS_Y := 15.0
 
 var type: String
 
 var _figure: Icon
-var _lock: Icon
+var _unknown: Label
 var _party: Icon
 
 
@@ -44,28 +44,26 @@ func show_figure(is_there: bool) -> void:
 	_figure.visible = is_there
 
 
-## Shadow of the figure with a lock on it.
+## A tower still to be drawn from the sea: nobody knows which one.
 func lock() -> void:
-	_figure.symbol = "ui/locked_" + type
-	_lock = Icon.create(self, _figure.position + LOCK, "lock", "idle")
+	_figure.symbol = ""
+	_unknown = UiKit.title(self, _figure.position + UNKNOWN, "?", UiKit.CENTER)
 
 
-## One frame of the party that opens the lock. False when it is over.
+## One frame of the party that reveals the tower. False when it is over.
 func celebrate(seconds: float) -> bool:
 	if _party == null:
 		_party = Icon.create(self, _figure.position, "effects/unlock", "play")
-		_lock.animation = "open"
-	_lock.seconds = seconds
+		_unknown.queue_free()
 	_party.seconds = seconds
 	if seconds < SpriteSheet.find("effects/unlock").duration("play"):
 		return true
 	_figure.symbol = "towers/" + type
-	_lock.queue_free()
 	_party.queue_free()
 	return false
 
 
-## Wave of the guardian that brings the tower.
+## Wave from which the tower can be built.
 func show_wave(row: Control, y: float, wave: int) -> void:
 	UiKit.clear(row)
 	Icon.create(row, Vector2(middle() - 6.0, y + 6.0), "wave")

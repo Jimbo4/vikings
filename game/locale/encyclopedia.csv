@@ -19,8 +19,8 @@ tower.stone_idol.good.01,Slows boats and fliers,Rallenta barche e volanti
 tower.stone_idol.good.02,Gives time to the towers nearby,Regala tempo alle torri vicine
 tower.stone_idol.bad.01,Hurts very little on its own,Da solo fa pochissimo male
 tower.stone_idol.line,It isn't angry. That's just its face.,Non è arrabbiato. È proprio la sua faccia.
-tower.storm_totem.short,Strikes boats and fliers with a bolt.,Scarica un fulmine su barche e volanti.
-tower.storm_totem.good.01,The shock jumps between close enemies,La scossa salta tra nemici vicini
+tower.storm_totem.short,"Its lightning runs through the water, over boats and those below.","Il suo fulmine corre nell'acqua: colpisce le barche e chi sta sotto."
+tower.storm_totem.good.01,"The shock jumps between close enemies, fliers too","La scossa salta tra nemici vicini, anche in volo"
 tower.storm_totem.good.02,Best against groups,Dà il meglio contro i gruppi
 tower.storm_totem.bad.01,Wasted on a lonely enemy,Sprecato contro un nemico solo
 tower.storm_totem.line,Do not lean on it.,Non appoggiarsi.

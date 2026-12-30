@@ -18,7 +18,7 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	if options.has("loadout"):
 		s.loadout = options["loadout"].copy()
 	s.boons = Boons.of(content, s.loadout)
-	var level: Dictionary = s.loadout.entrust(content, content.level(level_id, difficulty))
+	var level: Dictionary = s.loadout.entrust(content, content.level(level_id, difficulty), match_seed)
 	s.content = content
 	s.level_id = level_id
 	s.difficulty = difficulty
@@ -34,7 +34,9 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	s.record_events = options.get("record_events", true)
 	s.known_bindrunes.assign(options.get("known_bindrunes", []))
 	s.hand.assign(level["towers"])
-	s.hand.append_array(s.loadout.guardian_towers(content, level))
+	for wave: Dictionary in level["waves"]:
+		if not wave["guardian"].is_empty():
+			s.hand.append(wave["guardian"]["unlocks"])
 	s.rune_pool = s.loadout.owned(content, "rune")
 	s.rerolls = s.boons.rerolls
 	if s.boons.first_rune != "":
@@ -201,12 +203,12 @@ func next_wave() -> Array:
 	return wave["groups"] + ([guardian.merged({"count": 1})] if not guardian.is_empty() else [])
 
 
-## Guardian that brings a locked tower: {"enemy", "wave"}, with waves from 1.
+## Guardian that brings a locked tower: {"enemy", "wave", "answers"}, with waves from 1.
 func guardian_of(tower_type: String) -> Dictionary:
 	for i: int in state.level["waves"].size():
 		var guardian: Dictionary = state.level["waves"][i]["guardian"]
 		if guardian.get("unlocks") == tower_type:
-			return {"enemy": guardian["enemy"], "wave": i + 1}
+			return {"enemy": guardian["enemy"], "wave": i + 1, "answers": guardian["answers"]}
 	return {}
 
 
@@ -234,6 +236,7 @@ func summary() -> Dictionary:
 		"waves_started": state.waves_started,
 		"vikings_left": state.vikings.size(),
 		"gold": state.gold,
+		"hand": state.hand.duplicate(),
 		"towers": state.towers.map(func(tower: Tower) -> Dictionary:
 			return {"type": tower.type, "grade": tower.grade, "runes": tower.runes.duplicate()}),
 		"rafts_bought": state.rafts_bought,

@@ -66,10 +66,10 @@ func test_wrong_trees_are_repaired() -> void:
 	var content: Content = content_with()
 	var progress := Progress.new()
 	progress.rubies = 6
-	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"aim": 7, "harpoon": 1, "ghost": 1, "nest_egg": "x", 3: 1}, "first_rune": 5, "hand": [1, "brazier"]}))
+	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"aim": 7, "harpoon": 1, "ghost": 1, "nest_egg": "x", 3: 1}, "first_rune": 5}))
 	tree.repair(content)
 	equal(tree.loadout.nodes.keys(), ["aim"], "only what exists")
-	equal([tree.available(content), tree.loadout.first_rune, tree.loadout.hand.size()], [2, "", 1], "grades and choices")
+	equal([tree.available(content), tree.loadout.first_rune], [2, ""], "grades and choices")
 	progress.rubies = 3
 	tree.repair(content)
 	equal(tree.available(content), 3, "worth more than the rubies earned: it starts again")
@@ -156,16 +156,6 @@ func test_farewell_and_restless_waters() -> void:
 		var sea: Simulation = _simulation({"nodes": {node: 1}})
 		SimZones.add(sea.state, "burning", SimGrid.index(Vector2i(4, 4)), ShotProfile.build(sea.state.content, "brazier", 1, []))
 		equal(sea.state.zones[0].ticks_left, 50 if node == "" else 75, "burning sea")
-
-
-func test_guardians_bring_the_chosen_hand() -> void:
-	var hand: Array = ["eagle_peak", "storm_totem", "stone_idol", "catapult"]
-	var simulation: Simulation = _simulation({"hand": hand}, "fjord_01")
-	equal(simulation.guardian_of("eagle_peak"), {"enemy": "smuggler", "wave": 2}, "the first one")
-	equal(simulation.state.hand, ["spearman", "archer"] + hand, "towers of the match")
-	equal(content_with().level("fjord_01", Difficulty.MEDIUM)["waves"][1]["guardian"]["unlocks"], "catapult", "the data stay as they are")
-	for wrong: Array in [["eagle_peak"], ["eagle_peak", "eagle_peak", "stone_idol", "catapult"], ["spearman", "storm_totem", "stone_idol", "catapult"], ["ghost", "storm_totem", "stone_idol", "catapult"]]:
-		equal(_simulation({"hand": wrong}, "fjord_01").guardian_of("catapult")["wave"], 2, "wrong hand %s" % [wrong])
 
 
 func test_rubies_come_back_when_the_nodes_change() -> void:

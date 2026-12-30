@@ -70,8 +70,3 @@ func buy(content: Content, id: String) -> bool:
 ## Every ruby comes back. The choices stay, for when their nodes are lit again.
 func reset() -> void:
 	loadout.nodes.clear()
-
-
-## More towers than the match can hold: the player has to choose the hand.
-func needs_hand(content: Content, level: Dictionary) -> bool:
-	return loadout.arsenal(content, level).size() > loadout.guardian_towers(content, level).size()

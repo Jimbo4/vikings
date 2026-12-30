@@ -1,6 +1,6 @@
 {
-  "gold": 20,
-  "towers": ["spearman", "archer"],
+  "gold": 5,
+  "towers": ["spearman"],
   "map": [
     "XXXR.E.RXXX",
     "XRRR...RRRX",
@@ -33,7 +33,7 @@
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 2.5 }
       ],
-      "guardian": { "enemy": "smuggler", "unlocks": "catapult" }
+      "guardian": { "enemy": "smuggler", "answers": "flying" }
     },
     {
       "bonus": 2,
@@ -52,7 +52,7 @@
         { "enemy": "draugr", "count": 1, "interval": 2.5, "delay": 3 },
         { "enemy": "shield_ship", "count": 1, "interval": 1, "delay": 6 }
       ],
-      "guardian": { "enemy": "flagship", "unlocks": "stone_idol" }
+      "guardian": { "enemy": "flagship", "answers": "submerged" }
     },
     {
       "bonus": 3,
@@ -70,7 +70,7 @@
         { "enemy": "shield_ship", "count": 2, "interval": 4.0, "delay": 2 },
         { "enemy": "draugr", "count": 2, "interval": 2.0, "delay": 6 }
       ],
-      "guardian": { "enemy": "raven_chief", "unlocks": "storm_totem" }
+      "guardian": { "enemy": "raven_chief" }
     },
     {
       "bonus": 4,
@@ -89,7 +89,7 @@
         { "enemy": "shield_ship", "count": 2, "interval": 3.5, "delay": 2 },
         { "enemy": "hel_raven", "count": 4, "interval": 0.9, "delay": 8 }
       ],
-      "guardian": { "enemy": "elder_drake", "unlocks": "eagle_peak" }
+      "guardian": { "enemy": "elder_drake" }
     },
     {
       "bonus": 5,
@@ -115,7 +115,7 @@
     }
   ],
   "difficulties": {
-    "easy": { "gold": 25, "hp_factor": 0.6, "thin_groups_from": 3 },
+    "easy": { "hp_factor": 0.6, "thin_groups_from": 3 },
     "medium": { "hp_factor": 1.05 },
     "hard": {
       "hp_factor": 2.5,
@@ -138,7 +138,7 @@
             { "enemy": "shield_ship", "count": 2, "interval": 3.0, "delay": 2 },
             { "enemy": "draugr", "count": 3, "interval": 1.8, "delay": 6 }
           ],
-          "guardian": { "enemy": "raven_chief", "unlocks": "storm_totem" }
+          "guardian": { "enemy": "raven_chief" }
         },
         {
           "bonus": 4,
@@ -157,7 +157,7 @@
             { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 3 },
             { "enemy": "shield_ship", "count": 3, "interval": 3.0, "delay": 5 }
           ],
-          "guardian": { "enemy": "elder_drake", "unlocks": "eagle_peak" }
+          "guardian": { "enemy": "elder_drake" }
         },
         {
           "bonus": 5,

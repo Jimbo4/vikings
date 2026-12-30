@@ -38,13 +38,18 @@ func test_idol_slows_who_it_stares_at() -> void:
 	check(not seen.has_status("slowed") and seen.slow == 0.0, "then it is over")
 
 
+## The bolt starts from a boat and reaches the fliers by jumping.
 func test_totem_bolt_jumps_farther_with_grade_and_rune() -> void:
 	for case: Array in [[1, [], 3], [2, [], 4], [1, ["thurisaz"], 4]]:
 		var lab: Simulation = _lab()
 		Laboratory.add_tower(lab, "storm_totem", CELL, case[1], case[0])
 		var ravens: Array[Enemy] = []
+		Laboratory.add_enemy(lab, "hel_raven", Vector2(4.5, 5.5), STILL)
+		lab.step(40)
+		equal(count_events(lab.take_events(), "shot_fired"), 0, "a lonely flier is out of its reach")
+		lab.state.enemies.clear()
 		for i: int in 7:
-			ravens.append(Laboratory.add_enemy(lab, "hel_raven", Vector2(4.5, 5.0 - i * 0.7), STILL))
+			ravens.append(Laboratory.add_enemy(lab, "hel_raven" if i > 0 else "skiff", Vector2(4.5, 5.0 - i * 0.7), STILL))
 		lab.step(1)
 		var struck: Array = ravens.filter(func(enemy: Enemy) -> bool: return enemy.hp < 1000.0)
 		equal(struck.size(), case[2], "enemies struck at grade %d with %s" % [case[0], case[1]])

@@ -1,17 +1,17 @@
 # Avanzamento: DEV
 
-**Fatto:** M1 e M2 gruppo A, online (e65d6c1). M2 gruppo B, passi 1-5 (c2357ce): non esce da solo, esce con il gruppo R (D-038).
+**Fatto:** M1 e M2 gruppi A, B e R, online (bf7aeb3).
 
-**In corso:** M2, gruppo R (`docs/m2.md`, regole in `docs/vision.md`), un commit con push per passo, solo i test della parte toccata:
-- [x] 1) rune sulla singola torre, sacca nel pannello, incisione trascinando; via le offerte
-- [x] 2) Lanciere, Arciere, Idolo, Totem; via Vedetta, Menhir e limite per tipo; simboli delle quote
-- [x] 3) élite e rune che cadono; Raidho, Uruz e le nuove bindrune
-- [x] 4) immersione: Draugr, Serpente, élite di Laguz
-- [x] 5) mappe e ondate dei due livelli, menù, Enciclopedia, nodi cambiati; QA (t7) avvisata
-- [x] 6a) valori di D-040, prova finale con la grafica provvisoria: avvio vero e browser
-- [ ] 6b) grafica di ART
+**In corso:** M2, gruppo S (`docs/m2.md`, regole in `docs/vision.md` e D-042), un commit con push per passo, solo i test della parte toccata:
+- [x] 1) solo il Lanciere, 5 monete, torri dei Guardiani estratte dal seme; via la mano
+- [ ] 2) 20 ondate, volanti dalla 4, immersioni dalla 8, élite a caso con garanzia
+- [ ] 3) rotte casuali, mappe nuove, zattere dopo la prima torre
+- [ ] 4) via il conto alla rovescia, ritmo al 75%; poi avvisare QA (t7)
+- [ ] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; poi avvisare GM (t6)
+- [ ] 6) pannello unico, livelli a rettangoli, Yggdrasil, Edda perduta: dopo le schermate di ART approvate
+- [ ] 7) prova finale unica: avvio vero e browser
 
-**Prossimo passo:** la prova finale con la grafica provvisoria è fatta (7e7dbdb): pubblica GM. Poi, quando ART consegna gli asset, svuotare `src/view/stand_ins.gd` e i simboli di `src/ui/layer_marks.gd`, e guardare di nuovo tutte le schermate.
+**Prossimo passo:** il primo passo senza segno qui sopra. I valori di oro e vita li corregge QA dopo il passo 4.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 

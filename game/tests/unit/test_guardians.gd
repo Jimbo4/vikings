@@ -2,9 +2,9 @@ extends TestCase
 ## G-28: towers to conquer.
 
 const CHANGES: Dictionary = {
-	"levels.test.towers": ["spearman", "brazier", "eagle_peak", "archer"],
+	"levels.test.towers": ["spearman", "brazier", "eagle_peak", "archer", "storm_totem"],
 	"levels.test.waves": [
-		{"bonus": 2, "groups": [{"enemy": "skiff", "count": 2, "interval": 1.0}], "guardian": {"enemy": "smuggler", "unlocks": "catapult"}},
+		{"bonus": 2, "groups": [{"enemy": "skiff", "count": 2, "interval": 1.0}], "guardian": {"enemy": "smuggler", "answers": "submerged"}},
 		{"bonus": 0, "groups": [{"enemy": "skiff", "count": 1, "interval": 1.0}]},
 	],
 }
@@ -28,7 +28,7 @@ func _step_until(simulation: Simulation, done: Callable) -> void:
 func test_locked_tower_cannot_be_bought() -> void:
 	var simulation: Simulation = _simulation()
 	equal(simulation.apply(BUILD), "tower_locked", "build")
-	equal(simulation.guardian_of("catapult"), {"enemy": "smuggler", "wave": 1}, "who brings it")
+	equal(simulation.guardian_of("catapult"), {"enemy": "smuggler", "wave": 1, "answers": "submerged"}, "who brings it")
 	equal(simulation.next_wave()[-1]["enemy"], "smuggler", "announced")
 	check(simulation.legal_moves().all(func(move: Dictionary) -> bool: return move.get("tower") != "catapult" or move["type"] != "build"), "legal moves")
 
@@ -72,3 +72,29 @@ func test_early_call_keeps_the_guardian() -> void:
 	_step_until(simulation, func() -> bool: return simulation.apply({"type": "start_wave"}) == "")
 	_step_until(simulation, simulation.is_over)
 	check(simulation.is_won() and simulation.state.unlocked.has("catapult"), "won with the tower")
+
+
+## G-28: the first tower answers the fliers, the second who dives, and nothing is
+## drawn twice. Every tower has its chance.
+func test_towers_are_drawn_from_the_seed() -> void:
+	var content: Content = Content.load_default()
+	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1}})
+	for level_id: String in content.levels:
+		for loadout: Loadout in [Loadout.new(), grown]:
+			var level: Dictionary = content.level(level_id, Difficulty.HARD)
+			var counts: Dictionary[String, int] = {}
+			for match_seed: int in 1000:
+				var drawn: Array = _drawn(loadout.entrust(content, level, match_seed))
+				check(drawn.size() == 4 and content.towers[drawn[0]]["answers"].has("flying") and content.towers[drawn[1]]["answers"].has("submerged"),
+						"seed %d: %s" % [match_seed, drawn])
+				for type: String in drawn:
+					check(drawn.count(type) == 1 and type != "spearman", "seed %d: %s" % [match_seed, drawn])
+					counts[type] = counts.get(type, 0) + 1
+			equal(counts.size(), 6 if loadout != grown else 8, "all of them, sooner or later")
+			check(counts.values().min() > 300, "a fair draw: %s" % [counts])
+			equal(_drawn(loadout.entrust(content, level, 7)), _drawn(loadout.entrust(content, level, 7)), "same seed, same towers")
+
+
+static func _drawn(level: Dictionary) -> Array:
+	return level["waves"].filter(func(wave: Dictionary) -> bool: return not wave["guardian"].is_empty()) \
+			.map(func(wave: Dictionary) -> String: return wave["guardian"]["unlocks"])

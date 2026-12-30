@@ -13,12 +13,12 @@ func test_towers_and_rune_come_only_with_their_nodes() -> void:
 	var content: Content = Content.load_default()
 	var plain := Loadout.new()
 	equal([plain.owned(content, "tower").size(), plain.owned(content, "rune").size()], [7, 7], "without nodes")
-	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1, "laguz": 1}, "hand": ["sacred_oak", "war_horn", "catapult", "eagle_peak"]})
+	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1, "laguz": 1}})
 	equal([grown.owned(content, "tower").size(), grown.owned(content, "rune").size()], [9, 8], "with nodes")
 	var simulation := Simulation.new(content, "fjord_01", 1, {"loadout": grown})
-	equal(simulation.state.hand.slice(2, 4), ["sacred_oak", "war_horn"], "on the guardians")
 	check(simulation.state.rune_pool.has("laguz"), "laguz can be offered")
-	equal(simulation.check({"type": "build", "tower": "storm_totem", "cell": [3, 7]}), "unknown_tower", "left at home")
+	var other: String = content.towers.keys().filter(func(type: String) -> bool: return not simulation.state.hand.has(type))[0]
+	equal(simulation.check({"type": "build", "tower": other, "cell": [3, 7]}), "unknown_tower", "not drawn")
 
 
 func test_oak_strikes_only_fliers() -> void:
