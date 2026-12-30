@@ -1,0 +1,254 @@
+# After the first purchase: the trunk grows up and down, three branches and three roots to choose from.
+size = [270, 585]
+origin = [0, 0]
+next = true
+extends = ["_yggdrasil"]
+[anchors]
+panel = [0, 469]
+[[ui]]
+line = [135, 235, 81, 221, 45, 189]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 229, 144, 215, 135, 173]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 219, 189, 205, 225, 179]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 299, 81, 313, 45, 340]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 289, 126, 303, 135, 345]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 283, 189, 297, 225, 330]
+colour = "M"
+step = 6
+[[ui]]
+line = [137, 217, 137, 301]
+colour = "n"
+thick = 6
+[[ui]]
+line = [135, 217, 135, 259]
+colour = "p"
+thick = 6
+[[ui]]
+line = [135, 259, 135, 301]
+colour = "o"
+thick = 6
+[[ui]]
+sprite = "tree/node"
+at = [135, 259]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_nest_egg"
+at = [135, 259]
+[[ui]]
+text = "2"
+at = [162, 256]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [170, 260]
+[[ui]]
+plane = "y"
+rect = [128, 239, 6, 6]
+[[ui]]
+plane = "2"
+rect = [136, 239, 6, 6]
+[[ui]]
+sprite = "tree/node"
+at = [45, 189]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_foundations"
+at = [45, 189]
+[[ui]]
+plane = "K"
+rect = [34, 204, 24, 12]
+[[ui]]
+text = "2"
+at = [43, 207]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [51, 211]
+[[ui]]
+sprite = "tree/node"
+at = [135, 173]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_second_thoughts"
+at = [135, 173]
+[[ui]]
+plane = "K"
+rect = [124, 188, 24, 12]
+[[ui]]
+text = "2"
+at = [133, 191]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [141, 195]
+[[ui]]
+sprite = "tree/node"
+at = [225, 179]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_aim"
+at = [225, 179]
+[[ui]]
+plane = "K"
+rect = [214, 194, 24, 12]
+[[ui]]
+text = "2"
+at = [223, 197]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [231, 201]
+[[ui]]
+plane = "2"
+rect = [218, 159, 6, 6]
+[[ui]]
+plane = "2"
+rect = [226, 159, 6, 6]
+[[ui]]
+sprite = "tree/node"
+at = [45, 340]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_sacred_oak"
+at = [45, 340]
+[[ui]]
+plane = "K"
+rect = [34, 355, 24, 12]
+[[ui]]
+text = "4"
+at = [43, 358]
+align = "right"
+colour = "2"
+[[ui]]
+sprite = "ui/ruby"
+at = [51, 362]
+dim = true
+[[ui]]
+sprite = "tree/node"
+at = [135, 345]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_war_horn"
+at = [135, 345]
+[[ui]]
+plane = "K"
+rect = [124, 360, 24, 12]
+[[ui]]
+text = "4"
+at = [133, 363]
+align = "right"
+colour = "2"
+[[ui]]
+sprite = "ui/ruby"
+at = [141, 367]
+dim = true
+[[ui]]
+sprite = "tree/chosen"
+at = [225, 330]
+[[ui]]
+sprite = "tree/node"
+at = [225, 330]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_harpoon"
+at = [225, 330]
+[[ui]]
+text = "MONETE"
+at = [45, 160]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "RUNE"
+at = [135, 144]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "TORRI"
+at = [225, 150]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "TORRI NUOVE"
+at = [45, 372]
+align = "centre"
+colour = "3"
+[[ui]]
+plane = "K"
+rect = [-6, -6, 282, 52]
+[[ui]]
+sprite = "back"
+at = [14, 39]
+[[ui]]
+text = "3"
+at = [246, 36]
+align = "right"
+[[ui]]
+sprite = "ui/ruby"
+at = [255, 40]
+[[ui]]
+text = "YGGDRASIL"
+at = [135, 36]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "tree/ratatoskr"
+animation = "talk"
+at = [26, 13]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+sprite = "tree/paws"
+at = [31, 2]
+[[ui]]
+anchor = "panel"
+text = "ARPIONE"
+at = [12, 11]
+[[ui]]
+anchor = "panel"
+text = "L'Arpione può uscire tra le torri nuove."
+font = "skald"
+width = 246
+at = [12, 25]
+[[ui]]
+anchor = "panel"
+text = "È legato a una corda. La corda è legata a me?"
+font = "skald"
+colour = "q"
+width = 246
+at = [12, 37]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [4, 53, 262, 35]
+[[ui]]
+anchor = "panel"
+text = "3"
+at = [133, 68]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [143, 72]

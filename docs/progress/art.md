@@ -42,6 +42,11 @@
    - Niente stendardo sui due boss: hanno già corona e slittino. Suoni in `sounds/beasts.toml`, mai ascoltati.
    - [x] Tolte le bozze e la scena `ideas_v`.
    - [x] Guardato tutto nel gioco: posa e onda, tuffo e spruzzo, coda della fenice, morsi alla zattera, mira, scivolata e stordimento, resti del Castoro. Non ancora visti: ritorno del vichingo con la fenice, resti del Tricheco, `stars` sulle torri spente (arriva con il passo 4 di DEV).
+8. [ ] **Gruppo W (`docs/backlog.md`, W1-W3), solo tavola: poi si aspetta il via di GM.** Bozze in `sprites/next`, che non si esporta.
+   - [x] `next/towers/ragnarok` (nome provvisorio): quattro gradi, carica sugli artigli, onda e dissolvenza bianca.
+   - [x] `next/towers/little_kraken`: quattro gradi, in acqua. Entrambe sul campo: scena `towers_new`.
+   - [x] Yggdrasil in tre momenti: scene `yggdrasil_1`, `_2`, `_3` e `_compact`. I rami lasciano il tronco ad altezze diverse: tre bracci da un punto solo sarebbero la runa Algiz, diritta e rovesciata (D-006). Da mostrare a QA prima dell'esportazione.
+   - [x] Tavola unica `art/build/sheet_w.png`, poi messaggio a GM. **Prossimo passo:** aspettare il suo via, poi gradi, suoni ed esportazione.
 
 **Per DEV, dal gruppo U** (tutto alla scala dell'interfaccia, tranne lo stendardo):
 - **Targa:** `ui/plane` tinta `ink_soft`, alta 35, 3 px sotto il margine sicuro, centrata, 6 px più larga del contenuto per lato. Nome in `saga` 5 px sotto il suo bordo. `ui/boss` a cavallo del bordo sinistro, perno 2 px fuori e 10 px sotto il bordo alto.

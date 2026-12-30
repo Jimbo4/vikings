@@ -1,0 +1,105 @@
+# Arms are thin gear, like the wings of the totem: they are not measured.
+# Draft of W3: a small violet kraken that serves on our side, in the water and without a raft. The helmet, too big, tells the grade.
+size = [34, 46]
+pivot = [17, 39]
+size_class = "small"
+body = ["mantle", "helm_1", "helm_2", "helm_3", "helm_4"]
+[lint]
+outline = "foam has no ink"
+colours = "helmets of four grades"
+detail = "tips of the horns and of the arms"
+[parts.foam]
+outline = ""
+shapes = [["oval", "f", 17, 38, 16, 6]]
+[parts.foam_2]
+outline = ""
+shapes = [["oval", "f", 17, 38, 14.5, 5.2]]
+[parts.mantle]
+shapes = [["oval", "V", 17, 27, 9, 10], ["on_box", "U", 23, 14, 4, 26], ["on_box", "U", 8, 35, 18, 4]]
+[parts.eye]
+outline = ""
+shapes = [["box", "6", 10, 22, 6, 7], ["box", "K", 13, 24, 2, 4]]
+[parts.smile]
+outline = ""
+shapes = [["box", "K", 14, 32, 6, 2], ["box", "K", 12, 30, 2, 2], ["box", "K", 20, 30, 2, 2]]
+[parts.arm]
+shapes = [["poly", "V", 10,33, 6,37, 3,35, 1,36, 2,40, 7,41, 13,38], ["on_box", "U", 0, 39, 14, 4]]
+[parts.arm_up]
+shapes = [["poly", "V", 9,33, 4,31, 1,26, 2,20, 6,18, 8,21, 5,23, 5,26, 7,29, 11,30], ["on_poly", "U", 9,33, 4,31, 1,26, 3,26, 6,30, 11,31]]
+[parts.arm_low]
+shapes = [["poly", "V", 9,33, 4,33, 1,29, 1,24, 5,22, 7,25, 5,26, 5,28, 7,30, 11,30], ["on_poly", "U", 9,33, 4,33, 1,29, 3,29, 6,31, 11,31]]
+[parts.arm_high]
+shapes = [["poly", "V", 10,33, 4,28, 2,20, 3,11, 5,5, 9,5, 8,12, 7,20, 8,25, 12,29], ["on_poly", "U", 10,33, 4,28, 2,20, 4,20, 6,27, 12,31]]
+[parts.arm_slam]
+shapes = [["poly", "V", 11,29, 6,29, 3,33, 1.2,39, 3.5,42, 6,39, 7,35, 12,34], ["on_poly", "U", 12,34, 7,35, 6,39, 3,42, 1,41, 5,34, 8,32, 12,32]]
+[parts.splash]
+outline = ""
+shapes = [["poly", "6", 0,38, 2,31, 4,37, 7,33, 8,40, 4,44]]
+[parts.horn]
+shapes = [["poly", "6", 8,18, 4,16, 3,10, 6,11, 7,13, 10,14]]
+[parts.helm_1]
+shapes = [["oval", "p", 17, 19, 10, 9.5], ["on_box", "o", 22, 8, 6, 12], ["box", ".", 0, 20, 34, 12], ["on_box", "2", 6, 17, 22, 3]]
+[parts.helm_2]
+shapes = [["oval", "3", 17, 19, 10, 9.5], ["on_box", "2", 22, 8, 6, 12], ["box", ".", 0, 20, 34, 12], ["on_box", "M", 6, 17, 22, 3]]
+[parts.helm_3]
+shapes = [["oval", "3", 17, 19, 10, 9.5], ["on_box", "2", 22, 8, 6, 12], ["box", ".", 0, 20, 34, 12], ["on_box", "V", 6, 17, 22, 3]]
+[parts.helm_4]
+shapes = [["oval", "j", 17, 19, 10, 9.5], ["on_box", "i", 22, 8, 6, 12], ["box", ".", 0, 20, 34, 12], ["on_box", "r", 6, 17, 22, 3]]
+[parts.pennant]
+shapes = [["box", "o", 16, 2, 2, 9], ["poly", "V", 18,2, 26,5, 18,8]]
+[animations.idle_1]
+fps = 3
+frames = [
+  [["foam", 0, 0], ["arm_up", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_1", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+  [["foam_2", 0, 0], ["arm_low", 0, 0], ["arm_up", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_1", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+]
+[animations.attack_1]
+fps = 10
+loop = false
+frames = [
+  [["foam", 0, 0], ["arm_high", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_1", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+  [["foam", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_1", 0, 0], ["arm", 0, 0, "flip"], ["splash", 0, 0], ["arm_slam", 0, 0]],
+  [["foam_2", 0, 0], ["arm_low", 0, 0], ["arm_up", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_1", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+]
+[animations.idle_2]
+fps = 3
+frames = [
+  [["foam", 0, 0], ["arm_up", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_2", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+  [["foam_2", 0, 0], ["arm_low", 0, 0], ["arm_up", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_2", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+]
+[animations.attack_2]
+fps = 10
+loop = false
+frames = [
+  [["foam", 0, 0], ["arm_high", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_2", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+  [["foam", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_2", 0, 0], ["arm", 0, 0, "flip"], ["splash", 0, 0], ["arm_slam", 0, 0]],
+  [["foam_2", 0, 0], ["arm_low", 0, 0], ["arm_up", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_2", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+]
+[animations.idle_3]
+fps = 3
+frames = [
+  [["foam", 0, 0], ["arm_up", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["pennant", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_3", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+  [["foam_2", 0, 0], ["arm_low", 0, 0], ["arm_up", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["pennant", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_3", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+]
+[animations.attack_3]
+fps = 10
+loop = false
+frames = [
+  [["foam", 0, 0], ["arm_high", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["pennant", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_3", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+  [["foam", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["pennant", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_3", 0, 0], ["arm", 0, 0, "flip"], ["splash", 0, 0], ["arm_slam", 0, 0]],
+  [["foam_2", 0, 0], ["arm_low", 0, 0], ["arm_up", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["pennant", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_3", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+]
+[animations.idle_4]
+fps = 3
+frames = [
+  [["foam", 0, 0], ["arm_up", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_4", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+  [["foam_2", 0, 0], ["arm_low", 0, 0], ["arm_up", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_4", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+]
+[animations.attack_4]
+fps = 10
+loop = false
+frames = [
+  [["foam", 0, 0], ["arm_high", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_4", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+  [["foam", 0, 0], ["arm_low", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_4", 0, 0], ["arm", 0, 0, "flip"], ["splash", 0, 0], ["arm_slam", 0, 0]],
+  [["foam_2", 0, 0], ["arm_low", 0, 0], ["arm_up", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm_4", 0, 0], ["arm", 0, 0], ["arm", 0, 0, "flip"]],
+]

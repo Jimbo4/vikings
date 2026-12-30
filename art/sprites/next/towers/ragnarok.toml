@@ -1,0 +1,175 @@
+# Draft of W2, name to be decided: a black tower with three claws. Heat climbs the claws while it charges, then one great wave.
+# `charge_N` has five steps, chosen by how full it is; `attack_N` is the moment of the wave.
+size = [34, 46]
+pivot = [17, 39]
+size_class = "small"
+body = ["drum", "drum_2", "drum_3", "drum_4", "claw", "claw_back"]
+[lint]
+outline = "heat is light, it has no ink"
+colours = "claws, heat and rims of four grades"
+tones = "black stone and rim"
+[parts.shadow]
+outline = ""
+shapes = [["oval", "~", 17, 38, 14, 5]]
+[parts.drum]
+shapes = [["oval", "k", 17, 33, 12, 5.5], ["box", "k", 5, 28, 24, 5], ["oval", "3", 17, 28, 12, 5.5], ["on_oval", "k", 17, 28, 8.5, 3.2]]
+[parts.drum_2]
+like = "drum"
+swap = { 3 = "M" }
+[parts.drum_3]
+like = "drum"
+swap = { 3 = "V" }
+[parts.drum_4]
+like = "drum"
+swap = { 3 = "j" }
+[parts.claw]
+shapes = [["poly", "k", 8,30, 4,24.4, 4,18, 7,13.2, 12,9.2, 11,14.8, 9,18.8, 9,22.8, 13,28.4], ["on_poly", "1", 4,25.2, 4,18, 7,13.2, 12,9.2, 9,14, 6,18.8, 6,25.2]]
+[parts.claw_back]
+shapes = [["poly", "k", 13,26.8, 13,15.6, 17,6.8, 21,15.6, 21,26.8], ["on_poly", "1", 13,26.8, 13,15.6, 17,6.8, 16,15.6, 16,26.8]]
+[parts.band_2]
+outline = ""
+shapes = [["poly", "M", 8,30, 4,24.4, 4,18, 7,13.2, 12,9.2, 11,14.8, 9,18.8, 9,22.8, 13,28.4], ["box", ".", 0, 0, 34, 22], ["box", ".", 0, 25, 34, 21]]
+[parts.band_3]
+outline = ""
+shapes = [["poly", "V", 8,30, 4,24.4, 4,18, 7,13.2, 12,9.2, 11,14.8, 9,18.8, 9,22.8, 13,28.4], ["box", ".", 0, 0, 34, 22], ["box", ".", 0, 25, 34, 21]]
+[parts.band_4]
+outline = ""
+shapes = [["poly", "j", 8,30, 4,24.4, 4,18, 7,13.2, 12,9.2, 11,14.8, 9,18.8, 9,22.8, 13,28.4], ["box", ".", 0, 0, 34, 22], ["box", ".", 0, 25, 34, 21]]
+[parts.tip]
+outline = ""
+shapes = [["poly", "j", 8,30, 4,24.4, 4,18, 7,13.2, 12,9.2, 11,14.8, 9,18.8, 9,22.8, 13,28.4], ["box", ".", 0, 13, 34, 33]]
+[parts.heat_1]
+outline = ""
+shapes = [["poly", "r", 9,28.4, 6,23.6, 6,18.8, 8,14, 11,10.8, 10,15.6, 8,18.8, 8,22.8, 12,28.4], ["box", ".", 0, 0, 34, 23]]
+[parts.heat_back_1]
+outline = ""
+shapes = [["poly", "r", 15,26.8, 15,15.6, 17,9.2, 19,15.6, 19,26.8], ["box", ".", 0, 0, 34, 23]]
+[parts.heat_2]
+outline = ""
+shapes = [["poly", "i", 9,28.4, 6,23.6, 6,18.8, 8,14, 11,10.8, 10,15.6, 8,18.8, 8,22.8, 12,28.4], ["box", ".", 0, 0, 34, 19]]
+[parts.heat_back_2]
+outline = ""
+shapes = [["poly", "i", 15,26.8, 15,15.6, 17,9.2, 19,15.6, 19,26.8], ["box", ".", 0, 0, 34, 19]]
+[parts.heat_3]
+outline = ""
+shapes = [["poly", "i", 9,28.4, 6,23.6, 6,18.8, 8,14, 11,10.8, 10,15.6, 8,18.8, 8,22.8, 12,28.4], ["box", ".", 0, 0, 34, 15]]
+[parts.heat_back_3]
+outline = ""
+shapes = [["poly", "i", 15,26.8, 15,15.6, 17,9.2, 19,15.6, 19,26.8], ["box", ".", 0, 0, 34, 15]]
+[parts.heat_4]
+outline = ""
+shapes = [["poly", "y", 9,28.4, 6,23.6, 6,18.8, 8,14, 11,10.8, 10,15.6, 8,18.8, 8,22.8, 12,28.4], ["box", ".", 0, 0, 34, 9]]
+[parts.heat_back_4]
+outline = ""
+shapes = [["poly", "y", 15,26.8, 15,15.6, 17,9.2, 19,15.6, 19,26.8], ["box", ".", 0, 0, 34, 9]]
+[parts.orb_2]
+outline = "i"
+shapes = [["oval", "y", 17, 20, 3, 3, 2]]
+[parts.orb_3]
+outline = "i"
+shapes = [["oval", "y", 17, 20, 4, 4, 2]]
+[parts.orb_4]
+outline = "y"
+shapes = [["oval", "6", 17, 20, 5, 5, 2]]
+[parts.ember]
+outline = ""
+shapes = [["box", "r", 15, 27, 4, 2]]
+[parts.burst]
+outline = "y"
+shapes = [["oval", "6", 17, 18, 9, 8, 2]]
+[animations.idle_1]
+fps = 2
+frames = [
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["ember", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"]],
+]
+[animations.charge_1]
+fps = 2
+loop = false
+frames = [
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["heat_back_1", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["heat_1", 0, 0], ["heat_1", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["heat_back_2", 0, 0], ["orb_2", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["heat_2", 0, 0], ["heat_2", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["heat_back_3", 0, 0], ["orb_3", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["heat_3", 0, 0], ["heat_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["heat_back_4", 0, 0], ["orb_4", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["heat_4", 0, 0], ["heat_4", 0, 0, "flip"]],
+]
+[animations.attack_1]
+fps = 10
+loop = false
+frames = [
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["heat_back_4", 0, 0], ["orb_4", 0, 0], ["burst", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["heat_4", 0, 0], ["heat_4", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["heat_back_3", 0, 0], ["orb_3", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["heat_3", 0, 0], ["heat_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum", 0, 0], ["claw_back", 0, 0], ["heat_back_1", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["heat_1", 0, 0], ["heat_1", 0, 0, "flip"]],
+]
+[animations.idle_2]
+fps = 2
+frames = [
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["ember", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"]],
+]
+[animations.charge_2]
+fps = 2
+loop = false
+frames = [
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["heat_back_1", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"], ["heat_1", 0, 0], ["heat_1", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["heat_back_2", 0, 0], ["orb_2", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"], ["heat_2", 0, 0], ["heat_2", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["heat_back_3", 0, 0], ["orb_3", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"], ["heat_3", 0, 0], ["heat_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["heat_back_4", 0, 0], ["orb_4", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"], ["heat_4", 0, 0], ["heat_4", 0, 0, "flip"]],
+]
+[animations.attack_2]
+fps = 10
+loop = false
+frames = [
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["heat_back_4", 0, 0], ["orb_4", 0, 0], ["burst", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"], ["heat_4", 0, 0], ["heat_4", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["heat_back_3", 0, 0], ["orb_3", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"], ["heat_3", 0, 0], ["heat_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_2", 0, 0], ["claw_back", 0, 0], ["heat_back_1", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_2", 0, 0], ["band_2", 0, 0, "flip"], ["heat_1", 0, 0], ["heat_1", 0, 0, "flip"]],
+]
+[animations.idle_3]
+fps = 2
+frames = [
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["ember", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"]],
+]
+[animations.charge_3]
+fps = 2
+loop = false
+frames = [
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["heat_back_1", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"], ["heat_1", 0, 0], ["heat_1", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["heat_back_2", 0, 0], ["orb_2", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"], ["heat_2", 0, 0], ["heat_2", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["heat_back_3", 0, 0], ["orb_3", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"], ["heat_3", 0, 0], ["heat_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["heat_back_4", 0, 0], ["orb_4", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"], ["heat_4", 0, 0], ["heat_4", 0, 0, "flip"]],
+]
+[animations.attack_3]
+fps = 10
+loop = false
+frames = [
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["heat_back_4", 0, 0], ["orb_4", 0, 0], ["burst", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"], ["heat_4", 0, 0], ["heat_4", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["heat_back_3", 0, 0], ["orb_3", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"], ["heat_3", 0, 0], ["heat_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_3", 0, 0], ["claw_back", 0, 0], ["heat_back_1", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_3", 0, 0], ["band_3", 0, 0, "flip"], ["heat_1", 0, 0], ["heat_1", 0, 0, "flip"]],
+]
+[animations.idle_4]
+fps = 2
+frames = [
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["ember", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"]],
+]
+[animations.charge_4]
+fps = 2
+loop = false
+frames = [
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["heat_back_1", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"], ["heat_1", 0, 0], ["heat_1", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["heat_back_2", 0, 0], ["orb_2", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"], ["heat_2", 0, 0], ["heat_2", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["heat_back_3", 0, 0], ["orb_3", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"], ["heat_3", 0, 0], ["heat_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["heat_back_4", 0, 0], ["orb_4", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"], ["heat_4", 0, 0], ["heat_4", 0, 0, "flip"]],
+]
+[animations.attack_4]
+fps = 10
+loop = false
+frames = [
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["heat_back_4", 0, 0], ["orb_4", 0, 0], ["burst", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"], ["heat_4", 0, 0], ["heat_4", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["heat_back_3", 0, 0], ["orb_3", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"], ["heat_3", 0, 0], ["heat_3", 0, 0, "flip"]],
+  [["shadow", 0, 0], ["drum_4", 0, 0], ["claw_back", 0, 0], ["heat_back_1", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["band_4", 0, 0], ["band_4", 0, 0, "flip"], ["tip", 0, 0], ["tip", 0, 0, "flip"], ["heat_1", 0, 0], ["heat_1", 0, 0, "flip"]],
+]

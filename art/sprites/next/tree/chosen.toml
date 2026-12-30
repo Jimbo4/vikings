@@ -1,0 +1,8 @@
+# Around the node that has been touched.
+size = [43, 43]
+pivot = [21, 21]
+outline = ""
+[parts.r]
+shapes = [["oval", "y", 21.5, 21.5, 21.5, 21.5, 2], ["oval", ".", 21.5, 21.5, 18.5, 18.5, 2]]
+[animations.idle]
+frames = [[["r", 0, 0]]]

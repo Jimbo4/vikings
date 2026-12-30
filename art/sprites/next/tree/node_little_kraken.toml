@@ -1,0 +1,21 @@
+# Node: the little violet kraken with its helmet.
+size = [21, 21]
+pivot = [10, 10]
+[lint]
+detail = "tips of the horns"
+[parts.arm]
+shapes = [["poly", "V", 7,20, 2,18, 1,12, 4,11, 5,15, 9,16]]
+[parts.mantle]
+shapes = [["oval", "V", 10.5, 12, 6, 7.5], ["on_box", "U", 14, 6, 4, 14]]
+[parts.eye]
+outline = ""
+shapes = [["box", "6", 6, 9, 4, 5], ["box", "K", 8, 11, 2, 2]]
+[parts.smile]
+outline = ""
+shapes = [["box", "K", 8, 16, 5, 2]]
+[parts.horn]
+shapes = [["poly", "6", 6,8, 2,7, 1,2, 4,3, 6,5]]
+[parts.helm]
+shapes = [["oval", "p", 10.5, 8, 6.5, 6.5], ["on_box", "o", 14, 1, 5, 9], ["box", ".", 0, 8, 21, 13], ["on_box", "2", 3, 6, 15, 2]]
+[animations.idle]
+frames = [[["arm", 0, 0], ["arm", 0, 0, "flip"], ["mantle", 0, 0], ["eye", 0, 0], ["eye", 5, 0], ["smile", 0, 0], ["horn", 0, 0], ["horn", 0, 0, "flip"], ["helm", 0, 0]]]

@@ -1,0 +1,9 @@
+# Node: hard hitting, more damage for every tower. A war hammer.
+size = [21, 21]
+pivot = [10, 10]
+[parts.handle]
+shapes = [["box", "o", 9, 8, 4, 12]]
+[parts.hammer]
+shapes = [["box", "3", 2, 2, 17, 8], ["on_box", "2", 2, 7, 17, 3], ["on_box", "j", 8, 2, 6, 8]]
+[animations.idle]
+frames = [[["handle", 0, 0], ["hammer", 0, 0]]]

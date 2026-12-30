@@ -202,13 +202,18 @@ class Scene:
             self.draw(dot, round(x + math.cos(way) * spec["ring"] * self.unit), round(y + math.sin(way) * spec["ring"] * self.unit))
 
     def line(self, spec: dict) -> None:
-        """A straight line 2 px wide between two points; `step` leaves only one dot every so many pixels."""
-        x0, y0, x1, y1 = spec["line"]
-        dot, step = Canvas(2, 2), spec.get("step", 1)
-        dot.px = [[spec["colour"]] * 2] * 2
-        count = max(1, round(math.hypot(x1 - x0, y1 - y0) / step))
+        """A line between two points, or a curve with one more in the middle that pulls it: `line = [x0, y0, (px, py,) x1, y1]`.
+        `thick` is 2 px unless told otherwise; `step` leaves only one dot every so many pixels."""
+        (x0, y0), *pull, (x1, y1) = zip(spec["line"][::2], spec["line"][1::2])
+        px, py = pull[0] if pull else ((x0 + x1) / 2, (y0 + y1) / 2)
+        thick, step = spec.get("thick", 2), spec.get("step", 1)
+        dot = Canvas(thick, thick)
+        dot.px = [[spec["colour"]] * thick for _ in range(thick)]
+        count = max(1, round((math.hypot(px - x0, py - y0) + math.hypot(x1 - px, y1 - py)) / step))
         for i in range(count + 1):
-            self.draw(dot, round(x0 + (x1 - x0) * i / count) - 1, round(y0 + (y1 - y0) * i / count) - 1)
+            t = i / count
+            x, y = ((1 - t) ** 2 * a + 2 * t * (1 - t) * p + t ** 2 * b for a, p, b in ((x0, px, x1), (y0, py, y1)))
+            self.draw(dot, round(x) - thick // 2, round(y) - thick // 2)
 
     def interface(self) -> None:
         entries = [self.anchored(u) for u in self.spec.get("ui", [])]

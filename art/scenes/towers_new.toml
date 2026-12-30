@@ -1,0 +1,110 @@
+# The two new towers of group W on the field: every grade, charging, and the little krakens in the water without rafts.
+next = true
+world = "spring"
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX...XXXX",
+  "XXX.....XXX",
+  "XR.......RX",
+  "X...XXX...X",
+  "R..RXXXR..R",
+  "R...RRR...R",
+  "RR.......RR",
+  "RRRR....RRR",
+  "XRRRR....RR",
+  "RRR.......R",
+  "RR...RR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+size = [270, 454]
+origin = [3, -18]
+rafts = []
+
+[[object]]
+sprite = "towers/ragnarok"
+cell = [3, 8]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/ragnarok"
+cell = [7, 8]
+animation = "charge_2"
+frame = 1
+offset = [0, 5]
+[[object]]
+sprite = "towers/ragnarok"
+cell = [1, 10]
+animation = "charge_3"
+frame = 3
+offset = [0, 5]
+[[object]]
+sprite = "towers/ragnarok"
+cell = [5, 14]
+animation = "charge_4"
+frame = 4
+offset = [0, 5]
+[[object]]
+sprite = "towers/archer"
+cell = [4, 14]
+animation = "idle_2"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/stone_idol"
+cell = [5, 8]
+animation = "idle_3"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/little_kraken"
+cell = [2, 7]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/little_kraken"
+cell = [8, 6]
+animation = "idle_2"
+frame = 1
+offset = [0, 5]
+[[object]]
+sprite = "towers/little_kraken"
+cell = [5, 11]
+animation = "attack_3"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/little_kraken"
+cell = [8, 14]
+animation = "idle_4"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "enemies/shield_ship"
+cell = [4, 5]
+animation = "down"
+frame = 0
+offset = [0, 0]
+[[object]]
+sprite = "enemies/skiff"
+cell = [7.4, 9.6]
+animation = "side"
+frame = 0
+offset = [0, 0]
+[[object]]
+sprite = "enemies/skiff"
+cell = [4.3, 9.8]
+animation = "side"
+frame = 0
+offset = [0, 0]
+[[object]]
+sprite = "enemies/fire_ship"
+cell = [7, 12.4]
+animation = "side"
+frame = 0
+offset = [0, 0]

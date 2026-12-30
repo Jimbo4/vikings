@@ -1,0 +1,254 @@
+# The same tree on a short screen: nothing to scroll yet.
+size = [270, 480]
+origin = [0, 0]
+next = true
+extends = ["_yggdrasil"]
+[anchors]
+panel = [0, 364]
+[[ui]]
+line = [135, 178, 81, 164, 45, 132]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 172, 144, 158, 135, 116]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 162, 189, 148, 225, 122]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 242, 81, 256, 45, 283]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 232, 126, 246, 135, 288]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 226, 189, 240, 225, 273]
+colour = "M"
+step = 6
+[[ui]]
+line = [137, 160, 137, 244]
+colour = "n"
+thick = 6
+[[ui]]
+line = [135, 160, 135, 202]
+colour = "p"
+thick = 6
+[[ui]]
+line = [135, 202, 135, 244]
+colour = "o"
+thick = 6
+[[ui]]
+sprite = "tree/node"
+at = [135, 202]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_nest_egg"
+at = [135, 202]
+[[ui]]
+text = "2"
+at = [162, 199]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [170, 203]
+[[ui]]
+plane = "y"
+rect = [128, 182, 6, 6]
+[[ui]]
+plane = "2"
+rect = [136, 182, 6, 6]
+[[ui]]
+sprite = "tree/node"
+at = [45, 132]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_foundations"
+at = [45, 132]
+[[ui]]
+plane = "K"
+rect = [34, 147, 24, 12]
+[[ui]]
+text = "2"
+at = [43, 150]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [51, 154]
+[[ui]]
+sprite = "tree/node"
+at = [135, 116]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_second_thoughts"
+at = [135, 116]
+[[ui]]
+plane = "K"
+rect = [124, 131, 24, 12]
+[[ui]]
+text = "2"
+at = [133, 134]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [141, 138]
+[[ui]]
+sprite = "tree/node"
+at = [225, 122]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_aim"
+at = [225, 122]
+[[ui]]
+plane = "K"
+rect = [214, 137, 24, 12]
+[[ui]]
+text = "2"
+at = [223, 140]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [231, 144]
+[[ui]]
+plane = "2"
+rect = [218, 102, 6, 6]
+[[ui]]
+plane = "2"
+rect = [226, 102, 6, 6]
+[[ui]]
+sprite = "tree/node"
+at = [45, 283]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_sacred_oak"
+at = [45, 283]
+[[ui]]
+plane = "K"
+rect = [34, 298, 24, 12]
+[[ui]]
+text = "4"
+at = [43, 301]
+align = "right"
+colour = "2"
+[[ui]]
+sprite = "ui/ruby"
+at = [51, 305]
+dim = true
+[[ui]]
+sprite = "tree/node"
+at = [135, 288]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_war_horn"
+at = [135, 288]
+[[ui]]
+plane = "K"
+rect = [124, 303, 24, 12]
+[[ui]]
+text = "4"
+at = [133, 306]
+align = "right"
+colour = "2"
+[[ui]]
+sprite = "ui/ruby"
+at = [141, 310]
+dim = true
+[[ui]]
+sprite = "tree/chosen"
+at = [225, 273]
+[[ui]]
+sprite = "tree/node"
+at = [225, 273]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_harpoon"
+at = [225, 273]
+[[ui]]
+text = "MONETE"
+at = [45, 103]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "RUNE"
+at = [135, 87]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "TORRI"
+at = [225, 93]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "TORRI NUOVE"
+at = [45, 315]
+align = "centre"
+colour = "3"
+[[ui]]
+plane = "K"
+rect = [-6, -6, 282, 52]
+[[ui]]
+sprite = "back"
+at = [14, 39]
+[[ui]]
+text = "3"
+at = [246, 36]
+align = "right"
+[[ui]]
+sprite = "ui/ruby"
+at = [255, 40]
+[[ui]]
+text = "YGGDRASIL"
+at = [135, 36]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "tree/ratatoskr"
+animation = "talk"
+at = [26, 13]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+sprite = "tree/paws"
+at = [31, 2]
+[[ui]]
+anchor = "panel"
+text = "ARPIONE"
+at = [12, 11]
+[[ui]]
+anchor = "panel"
+text = "L'Arpione può uscire tra le torri nuove."
+font = "skald"
+width = 246
+at = [12, 25]
+[[ui]]
+anchor = "panel"
+text = "È legato a una corda. La corda è legata a me?"
+font = "skald"
+colour = "q"
+width = 246
+at = [12, 37]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [4, 53, 262, 35]
+[[ui]]
+anchor = "panel"
+text = "3"
+at = [133, 68]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [143, 72]

@@ -1,0 +1,16 @@
+# Node: the black tower with three claws, charged.
+size = [21, 21]
+pivot = [10, 10]
+[lint]
+outline = "heat has no ink"
+[parts.back]
+shapes = [["poly", "2", 8,14, 8,6, 10.5,1, 13,6, 13,14]]
+[parts.claw]
+shapes = [["poly", "2", 5,17, 1,12, 2,6, 6,2, 6,6, 5,10, 8,15]]
+[parts.drum]
+shapes = [["box", "1", 4, 15, 13, 5], ["on_box", "2", 4, 15, 13, 2]]
+[parts.orb]
+outline = "i"
+shapes = [["oval", "y", 10.5, 10.5, 3, 3, 2]]
+[animations.idle]
+frames = [[["back", 0, 0], ["claw", 0, 0], ["claw", 0, 0, "flip"], ["drum", 0, 0], ["orb", 0, 0]]]

@@ -1,0 +1,85 @@
+# Yggdrasil the first time (W1): one point in the middle and nothing else.
+size = [270, 585]
+origin = [0, 0]
+next = true
+extends = ["_yggdrasil"]
+[anchors]
+panel = [0, 469]
+[[ui]]
+sprite = "tree/chosen"
+at = [135, 259]
+[[ui]]
+sprite = "tree/node"
+at = [135, 259]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_nest_egg"
+at = [135, 259]
+[[ui]]
+plane = "2"
+rect = [128, 239, 6, 6]
+[[ui]]
+plane = "2"
+rect = [136, 239, 6, 6]
+[[ui]]
+plane = "K"
+rect = [-6, -6, 282, 52]
+[[ui]]
+sprite = "back"
+at = [14, 39]
+[[ui]]
+text = "4"
+at = [246, 36]
+align = "right"
+[[ui]]
+sprite = "ui/ruby"
+at = [255, 40]
+[[ui]]
+text = "YGGDRASIL"
+at = [135, 36]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "tree/ratatoskr"
+animation = "talk"
+at = [26, 13]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+sprite = "tree/paws"
+at = [31, 2]
+[[ui]]
+anchor = "panel"
+text = "TESORETTO"
+at = [12, 11]
+[[ui]]
+anchor = "panel"
+text = "Inizi con 1 moneta in più per grado."
+font = "skald"
+width = 246
+at = [12, 25]
+[[ui]]
+anchor = "panel"
+text = "Il mio l'ho sepolto. Qui intorno. Credo."
+font = "skald"
+colour = "q"
+width = 246
+at = [12, 37]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [4, 53, 262, 35]
+[[ui]]
+anchor = "panel"
+text = "1"
+at = [133, 68]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [143, 72]

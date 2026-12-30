@@ -1,0 +1,7 @@
+# Behind a node of the crown that is owned: the tree grows leaves where the player has been.
+size = [47, 43]
+pivot = [23, 21]
+[parts.leaves]
+shapes = [["oval", "C", 9, 13, 7, 7, 2], ["oval", "C", 20, 7, 8, 6, 2], ["oval", "B", 38, 27, 6, 7, 2]]
+[animations.idle]
+frames = [[["leaves", 0, 0]]]
