@@ -25,9 +25,9 @@
    - [x] `ui/cell_mark`, `cell_ok`, `cell_no` a 32 px, perché stanno nel campo. `cell_mark` ha il contorno: sulla neve il solo bianco spariva.
    - [x] Guardato nel gioco vero, tre mondi e menu. Per rifarlo: `godot --audio-driver Dummy --path game --script res://tools/shoot.gd -- --help` (senza `--audio-driver Dummy` può restare fermo; dopo un `pix build` serve `--import`).
 
-6. [ ] **Gruppo U: boss a tacche (D-054).** Riferimenti: `uv run pix scene boss_2` (2 tacche, i due boss con lo stendardo) e `boss_5` (Kraken).
+6. [x] **Gruppo U: boss a tacche (D-054).** Riferimenti: `uv run pix scene boss_2` (2 tacche, i due boss con lo stendardo) e `boss_5` (Kraken).
    - [x] Barra, segno da boss e suono, esportati.
-   - [ ] Dopo il passo 3 di DEV: uno sguardo alle due mappe nuove.
+   - [x] Guardati nel gioco (c6748ae): mappe nuove 1 e 2, barra con 2 e 5 tacche, stendardo, anteprima e scheda dell'ondata. Nulla da correggere.
 
 **Per DEV, dal gruppo U** (tutto alla scala dell'interfaccia, tranne lo stendardo):
 - **Targa:** `ui/plane` tinta `ink_soft`, alta 35, 3 px sotto il margine sicuro, centrata, 6 px più larga del contenuto per lato. Nome in `saga` 5 px sotto il suo bordo. `ui/boss` a cavallo del bordo sinistro, perno 2 px fuori e 10 px sotto il bordo alto.
@@ -35,7 +35,7 @@
 - **Vita:** `ui/boss_fill`, nove parti, alta 7, dentro la tacca a 3 px da ogni lato: si accorcia da destra, minimo 4 px finché la tacca è viva. Si svuota prima l'ultima tacca a destra.
 - **Tacca spezzata:** `ui/boss_notch_broken` al posto di quella intera (nove parti con il centro vuoto: restano i monconi), `effects/notch_break` una volta con il perno al centro della tacca, `ui/boss_viking` passa da `held` a `saved` (una volta) e poi a `free`. Suono `notch_break`.
 - **Stendardo:** `carried/war_banner` (`idle`) sta dove starebbe la torre: stesso punto `mounts`, tra `_back` e `_front`. Per ogni boss che ha `mounts`; il Kraken non ne ha bisogno. Non va specchiato oltre a ciò che già fa la torre.
-- **Altrove:** `ui/boss` nell'angolo dell'icona nella prossima ondata e nella scheda, come la runa delle élite. Con la barra in alto, sopra la testa del boss la barra piccola non serve.
+- **Altrove:** `ui/boss` accanto al ritratto nella prossima ondata e nella scheda (nell'angolo copriva metà del Kraken). Con la barra in alto, sopra la testa del boss la barra piccola non serve.
 
 **Per DEV, da T2** (riferimento nel codice: `pix/world.py`):
 - Ogni mondo è una cartella: `spring`, `winter`, `volcano`, con gli stessi nomi. Ordine: `sea` (96x96, si ripete), `deep`, `coast` (`step_0..3`), `cliff` sotto le caselle `X` e `R`, `bank_1..3` sotto le `R`, `boulder`, `drift`, zattere o lastre, poi oggetti per riga con i blocchi delle scogliere.
