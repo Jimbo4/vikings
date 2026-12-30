@@ -1,0 +1,7 @@
+# Winter: a flake in the air. The game decides where it starts and how it moves.
+generator = "heights.speck"
+pivot = [2, 2]
+[lint]
+detail = "a few pixels in the air"
+[params]
+kind = "flake"

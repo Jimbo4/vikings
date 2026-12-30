@@ -1,0 +1,7 @@
+# Volcano: a smoke in the air. The game decides where it starts and how it moves.
+generator = "heights.speck"
+pivot = [10, 10]
+[lint]
+detail = "a few pixels in the air"
+[params]
+kind = "smoke"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgx8xhv1tvexi"
-path="res://.godot/imported/discharge.png-e4590275dda0ccba8e6711a132a464a2.ctex"
+uid="uid://trep4enl72ey"
+path="res://.godot/imported/slab_tee.png-4dc3588dda5a69311f73b1d1a61fafef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/effects/discharge.png"
-dest_files=["res://.godot/imported/discharge.png-e4590275dda0ccba8e6711a132a464a2.ctex"]
+source_file="res://assets/ui/slab_tee.png"
+dest_files=["res://.godot/imported/slab_tee.png-4dc3588dda5a69311f73b1d1a61fafef.ctex"]
 
 [params]
 

@@ -121,27 +121,6 @@ def _outlined_inside(c: Canvas, key: str) -> Canvas:
     return trimmed
 
 
-def discharge(radius: int = 30, arms: int = 7, steps: int = 5, fps: int = 14):
-    """Lightning running over the water around a hit.
-
-    Many nearly straight arms, evenly spread: few bent ones would look like a triskele (D-006).
-    """
-    side, frames = radius * 2 + 6, []
-    for step in range(steps):
-        c, mid = Canvas(side, side), side // 2
-        reach = radius * (.5, .85, 1, 1, 1)[step % 5]
-        start = radius * (.08, .15, .3, .5, .72)[step % 5]
-        for arm in range(arms):
-            way = (arm + .3 * _hash(arm, step) + step * .4) / arms * math.tau
-            points, bend = [], 0.0
-            for i in range(int(start), int(reach * (.8 + .2 * _hash(arm, step, 1)))):
-                bend += (_hash(i // 2, arm, step) - .5) * .09
-                points.append((round(mid + math.cos(way + bend) * i), round(mid + math.sin(way + bend) * i * .75)))
-            _crackle(c, points, arm * 7 + step, branch=99)
-        frames.append(_outlined_inside(c, "V"))
-    return _strip(frames, fps)
-
-
 def arc(length: int = 24, steps: int = 4, fps: int = 14):
     """Jump between two enemies: segments join end to end, then turn towards the target."""
     frames, h = [], 13

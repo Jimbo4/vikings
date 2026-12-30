@@ -44,7 +44,9 @@ class World(Scene):
         for (c, r), piece in self.rafts.items():
             around = ((c, r - 1), (c + 1, r), (c, r + 1), (c - 1, r))
             mask = sum(1 << i for i, n in enumerate(around) if self.rafts.get(n) == piece)
-            self.draw(self.mine("raft").frames[mask], self.ox + c * self.unit, self.oy + r * self.unit)
+            s = self.mine(self.spec.get("float", "raft"))
+            state = self.spec.get("states", {}).get(str(piece), next(iter(s.animations)))
+            self.draw(s.frame(state, mask), self.ox + c * self.unit, self.oy + r * self.unit)
 
     def corners(self):
         for r in range(self.first - 1, self.first + len(self.rows) + 1):
@@ -57,7 +59,7 @@ class World(Scene):
             mask = sum(1 << i for i, (dc, dr) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))) if belongs(c + dc, r + dr))
             if mask:
                 x, y = self.centre(c, r)
-                self.draw(self.mine(name(c, r)).frame(animation, mask + 16 * ((c * 3 + r) % 2)), x, y + DROP)
+                self.draw(self.mine(name(c, r)).frame(animation, mask + 16 * ((c * 3 + r) % 2)), x, y + (name(c, r) != "deep") * DROP)
 
     def seams(self, ground) -> None:
         """A boulder where the coast passes from one kind of bank to another."""
@@ -76,4 +78,4 @@ class World(Scene):
             near = any(solid(c + dc, r + dr) for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)))
             if near and not solid(c, r) and _hash(c, r, 21) < .4:
                 x, y = self.centre(c, r)
-                self.draw(s.frame("variant", c + r), x - s.pivot[0], y - s.pivot[1])
+                self.draw(s.frame(f"idle_{1 + (c + r) % 4}", self.step), x - s.pivot[0], y - s.pivot[1])

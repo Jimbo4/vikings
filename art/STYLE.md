@@ -92,7 +92,7 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 - `skerry`, `shore`, `scree` e `coast` usano una **griglia doppia**: caselle sfalsate di 12 px in entrambe le direzioni, scelte guardando le quattro celle intorno. Indice: 1 alto a sinistra, 2 alto a destra, 4 basso a sinistra, 8 basso a destra.
 - `raft` sta sulla griglia normale. Indice: 1 su, 2 destra, 4 giù, 8 sinistra, se il pezzo continua da quella parte.
 - **Montagne:** poche e grandi, ognuna con una sola macchia di neve. `mountain_3x2`, `mountain_2x2` e `mountain_2x1` coprono un blocco di celle, `cliff` una sola; il pivot è il centro del blocco. `Scene.mountains` in `pix/scene.py` è il riferimento per scegliere i blocchi. Si disegnano dall'alto in basso sopra `scree`.
-- **Lastre di ghiaccio** (`tiles/floe`, scena `field_1`): una per casella sulla griglia normale, contorno `ink` perché sono solide; il ghiaccio passeggero (`zone_frozen`) non ce l'ha. Tre forme, `<stato>_1..3`, scelte da riga e colonna e poi sempre la stessa: `whole`, `crack` (due avvisi), `melt`, `trace` (dove tornerà), `form`. Niente `coast` intorno.
+- **Lastre di ghiaccio** (`tiles/floe`, scena `field_1`): una per casella sulla griglia normale, contorno `ink` perché sono solide; il ghiaccio passeggero (`zone_frozen`) non ce l'ha. Tre forme, `<stato>_1..3`, scelte da riga e colonna e poi sempre la stessa: `whole`, `crack` (due avvisi), `melt`, `form` (quando si posa). Niente `coast` intorno.
 - Ordine: `water`, `coast` intorno a tutto ciò che non è acqua, terreni, zattere, segni a terra, oggetti ordinati per y, effetti, interfaccia.
 
 ## Colpi a strati

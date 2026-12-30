@@ -5,6 +5,7 @@ A block covers w x h cells of 32 px; its drawing rises above them. Light comes f
 import math
 
 from ..canvas import Canvas
+from ..palette import CLEAR
 from .terrain import _hash, _holds
 
 TILE = 32
@@ -12,7 +13,22 @@ RISE = 26  # how far a drawing may rise above its cells
 
 
 def _stamp(out: Canvas, c: Canvas) -> None:
-    out.blit(c.cleaned().outlined(), -1, -1, clip=True)
+    """Clean, outline and lay a piece. Only the box that holds it is worked on: pictures are large."""
+    rows = [j for j, row in enumerate(c.px) if any(key != CLEAR for key in row)]
+    if not rows:
+        return
+    columns = [i for i in range(c.w) if any(c.px[j][i] != CLEAR for j in rows)]
+    x0, x1 = max(0, columns[0] - 2), min(c.w, columns[-1] + 3)
+    y0, y1 = max(0, rows[0] - 2), min(c.h, rows[-1] + 3)
+    box = Canvas(x1 - x0, y1 - y0)
+    box.px = [row[x0:x1] for row in c.px[y0:y1]]
+    out.blit(box.cleaned().outlined(), x0 - 1, y0 - 1, clip=True)
+
+
+def _around(out: Canvas, x: float, y: float, rx: float, ry: float) -> list[tuple[int, int]]:
+    """Pixels of a box inside the canvas."""
+    return [(i, j) for j in range(max(0, int(y - ry)), min(out.h, int(y + ry) + 2))
+            for i in range(max(0, int(x - rx)), min(out.w, int(x + rx) + 2))]
 
 
 def _block(w: int, h: int) -> Canvas:
@@ -27,8 +43,8 @@ def rock(out: Canvas, x: float, y: float, w: float, d: float, high: int, tones: 
     face = [[a + (_hash(k, int(x), int(y), 1) - .5) * w * .13, b + (_hash(k, int(x), int(y), 2) - .5) * d * .13] for k, (a, b) in enumerate(face)]
     top, light, dark = tones
     c = Canvas(out.w, out.h)
-    for i in range(out.w):
-        column = [j for j in range(out.h) if _holds(face, i + .5, j + .5)]
+    for i in range(max(0, int(x - w * .1)), min(out.w, int(x + w * 1.1) + 2)):
+        column = [j for j in range(max(0, int(y - d * .1) - 1), min(out.h, int(y + d * 1.1) + 2)) if _holds(face, i + .5, j + .5)]
         if column:
             for j in range(column[0], min(column[-1] + high + 1, out.h)):
                 turned = i > x + w * .68 or i < x + w * .12
@@ -41,12 +57,10 @@ def rock(out: Canvas, x: float, y: float, w: float, d: float, high: int, tones: 
 def _balls(out: Canvas, balls: list, light: str, dark: str, spots: str = "") -> None:
     """A crown of leaves: circles lit from the upper left."""
     c = Canvas(out.w, out.h)
-    for j in range(out.h):
-        for i in range(out.w):
-            near = [(math.hypot(i + .5 - x, (j + .5 - y) * 1.1) - r, x, y, r) for x, y, r in balls]
-            if min(near)[0] < 0:
-                lit = any(math.hypot(i + .5 - x + r * .28, (j + .5 - y) * 1.1 + r * .34) < r * .74 for x, y, r in balls)
-                c.set(i, j, light if lit else dark)
+    for i, j in {at for x, y, r in balls for at in _around(out, x, y, r, r)}:
+        if any(math.hypot(i + .5 - x, (j + .5 - y) * 1.1) < r for x, y, r in balls):
+            lit = any(math.hypot(i + .5 - x + r * .28, (j + .5 - y) * 1.1 + r * .34) < r * .74 for x, y, r in balls)
+            c.set(i, j, light if lit else dark)
     if spots:
         for k, (x, y, r) in enumerate(balls):
             i, j = int(x - r * .4 + 3 * (k % 2)), int(y - r * .35)
@@ -129,11 +143,10 @@ def volcano(out: Canvas, x: float, foot: float, half: float, high: float, seed: 
                 c.set(i, j, "y" if abs(i + .5 - at) < wide - 1.4 else "i")
     _stamp(out, c)
     c = Canvas(out.w, out.h)
-    for j in range(out.h):
-        for i in range(out.w):
-            r = math.hypot((i + .5 - x) / (mouth + 1), (j + .5 - top - 1) / (mouth * .42 + 1))
-            if r < 1:
-                c.set(i, j, "w" if r > .76 else "i" if r > .5 else "y")
+    for i, j in _around(out, x, top + 1, mouth + 1, mouth * .42 + 1):
+        r = math.hypot((i + .5 - x) / (mouth + 1), (j + .5 - top - 1) / (mouth * .42 + 1))
+        if r < 1:
+            c.set(i, j, "w" if r > .76 else "i" if r > .5 else "y")
     _stamp(out, c)
 
 
@@ -150,26 +163,27 @@ def columns(out: Canvas, x: float, y: float, spots: list, wide: int = 9) -> None
 
 
 def _spring(c, w, h, n):
+    """Bare rock and fallen petals: green means that one can build there."""
     foot = c.h - 3
     if (w, h) == (3, 2):
-        rock(c, 4, 30, 56, 34, 20, "321", "H"), rock(c, 52, 22, 42, 38, 22, "321")
+        rock(c, 4, 30, 56, 34, 20, "321", "b"), rock(c, 52, 22, 42, 38, 22, "321")
         cherry(c, 30, 52, 23) if n % 2 else cherry(c, 72, 48, 22)
-        rock(c, 60, 62, 26, 14, 9, "321"), bush(c, 22, foot - 1, 9)
+        rock(c, 60, 62, 26, 14, 9, "321"), bush(c, 22, foot - 1, 9, "b", "a", "6")
     elif (w, h) == (2, 2):
         if n % 2:
-            rock(c, 6, 40, 52, 30, 14, "321", "H"), cherry(c, 33, 66, 27)
+            rock(c, 6, 40, 52, 30, 14, "321", "b"), cherry(c, 33, 66, 27)
         else:
-            rock(c, 3, 22, 48, 34, 24, "321", "H"), rock(c, 36, 48, 26, 20, 14, "321"), cherry(c, 22, 44, 17)
+            rock(c, 3, 22, 48, 34, 24, "321", "b"), rock(c, 36, 48, 26, 20, 14, "321"), cherry(c, 22, 44, 17)
     elif (w, h) == (2, 1):
-        rock(c, 4, 26, 36, 16, 11, "321"), (cherry(c, 48, foot, 15) if n % 2 else rock(c, 36, 32, 24, 12, 8, "321", "H"))
+        rock(c, 4, 26, 36, 16, 11, "321"), (cherry(c, 48, foot, 15) if n % 2 else rock(c, 36, 32, 24, 12, 8, "321", "b"))
     elif (w, h) == (1, 2):
         cherry(c, 18, foot - 2, 16), rock(c, 6, 70, 14, 8, 5, "321")
     elif n % 3 == 0:
         cherry(c, 18, foot, 15)
     elif n % 3 == 1:
-        rock(c, 4, 28, 26, 15, 10, "321", "H")
+        rock(c, 4, 28, 26, 15, 10, "321", "b")
     else:
-        rock(c, 8, 32, 20, 11, 8, "321"), bush(c, 10, foot, 7)
+        rock(c, 8, 32, 20, 11, 8, "321"), bush(c, 10, foot, 7, "b", "a", "6")
 
 
 def _winter(c, w, h, n):
@@ -260,20 +274,48 @@ def jetty():
     return [c.outlined()], {"idle": {"from": 0, "count": 1, "fps": 0, "loop": False}}
 
 
-def drift(kind: str):
-    """What floats on the water near the land: petals, snow, hot bubbles. A few pixels, many empty cells between."""
-    frames = []
+def drift(kind: str, steps: int = 4):
+    """What floats on the water near the land: petals, snow, hot bubbles. Few pixels; four drawings, each animated."""
+    frames, animations = [], {}
     for n in range(4):
-        c = Canvas(28, 20)
-        for k in range(4 if kind != "bubbles" else 3):
-            x, y = 2 + int(_hash(n, k, 1) * 22), 2 + int(_hash(n, k, 2) * 14)
-            if kind == "bubbles":
-                spots = [(i, j) for i in range(5) for j in range(4) if (i in (0, 4)) + (j in (0, 3)) < 2]
-                for i, j in spots:
-                    c.set(x + i, y + j, "z" if j < 2 else "t")
-            else:
-                for i in range(2 + k % 2):
-                    for j in (0, 1):
-                        c.set(x + i, y + j, {"petals": "ab"[k % 2], "snow": "6"}[kind])
-        frames.append(c)
-    return frames, {"variant": {"from": 0, "count": 4, "fps": 0, "loop": False}}
+        animations[f"idle_{n + 1}"] = {"from": len(frames), "count": steps, "fps": 3, "loop": True}
+        for step in range(steps):
+            c = Canvas(28, 20)
+            for k in range(3 if kind == "bubbles" else 4):
+                x, y = 1 + k % 2 * 13 + int(_hash(n, k, 1) * 7), 1 + k // 2 * 9 + int(_hash(n, k, 2) * 5)
+                if kind == "bubbles":  # each one swells, then bursts
+                    for j, row in enumerate(((), ("zz", "zz"), (".zz.", "zzzz", "tttt", ".tt."), ("zz..zz", "zz..zz"))[(step + k) % steps]):
+                        for i, key in enumerate(row):
+                            c.set(x + i, y + j, key)
+                else:
+                    sway = (0, 1, 2, 1)[(step + k) % steps]
+                    for i in range(2 + k % 2):
+                        for j in (0, 1):
+                            c.set(x + sway + i, y + j, {"petals": "ab"[k % 2], "snow": "6"}[kind])
+            frames.append(c)
+    return frames, animations
+
+
+def speck(kind: str):
+    """What crosses the air, one at a time: a petal that tumbles, a flake, a spark that dies, a puff of smoke."""
+    shapes = {"petal": (["bb.", "bbb", ".ab"], ["bbb", "abb"], [".bb", "bbb", "ba."], ["bb", "bb", "aa"]),
+              "flake": (["66", "66"], ["666", "666", "666"]),
+              "spark": (["yy", "yy"], ["yy", "ii"], ["ii", "ii"], ["rr", "rr"])}
+    frames = []
+    if kind == "smoke":
+        for step in range(6):
+            c, r = Canvas(20, 20), (2.5, 4, 5.5, 6.5, 6, 4)[step]
+            for y in range(20):
+                for x in range(20):
+                    blobs = [math.hypot(x + .5 - 10 - dx * r, y + .5 - 10 - dy * r) < q * r for dx, dy, q in ((-.4, .2, .8), (.45, 0, .75), (0, -.4, .7))]
+                    if any(blobs) and (step < 4 or (x // 3 + y // 3) % 2 == 0):
+                        c.set(x, y, "w")
+            frames.append(c)
+    else:
+        for rows in shapes[kind]:
+            c = Canvas(5, 5)
+            for y, row in enumerate(rows):
+                for x, key in enumerate(row):
+                    c.set(1 + x, 1 + y, key)
+            frames.append(c)
+    return frames, {"idle": {"from": 0, "count": len(frames), "fps": 6, "loop": kind != "smoke"}}

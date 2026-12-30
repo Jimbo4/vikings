@@ -21,7 +21,6 @@ FAN = 22  # degrees
 DIM = .35  # opacity of a tower that costs too much
 # Sizes in cells of the mountains, largest first.
 BLOCKS = [(3, 2), (2, 2), (2, 1), (1, 2), (1, 1)]
-FLOES = {"A": "whole", "B": "trace"}  # cells of ice: there at the start, or under water
 LAND = {"C": "scree", "R": "skerry", "V": "shore"}
 
 
@@ -147,8 +146,8 @@ class Scene:
         for i, row in enumerate(self.rows):
             for c, key in enumerate(row):
                 r = i + self.first
-                if key in FLOES:
-                    self.put({"sprite": "floe", "animation": f"{FLOES[key]}_{1 + (c + 2 * r) % 3}", "cell": [c, r]})
+                if key == "A":
+                    self.put({"sprite": "floe", "animation": f"whole_{1 + (c + 2 * r) % 3}", "cell": [c, r]})
                 elif key == "R" and (n := (37 * c + 71 * r + 13 * c * r) % 19) < 4:
                     self.put({"sprite": "meadow", "frame": n - self.step, "cell": [c, r]})
 

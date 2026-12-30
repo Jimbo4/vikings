@@ -259,22 +259,14 @@ def _slab(cuts, seeds, gap: float = 0, part: bool = False) -> Canvas:
 def floe():
     """A slab of ice, one per cell, in three shapes. The ink outline says it is solid, unlike a frozen zone.
 
-    For each shape: `whole`, `crack` (one frame per warning), `melt`, `trace` (where it will be back), `form`.
+    For each shape: `whole`, `crack` (one frame per warning), `melt`, `form` when it is laid.
     """
-    def under(c: Canvas) -> Canvas:
-        out = Canvas(TILE, TILE)
-        out.blit(c.swapped({"f": "d", "e": "d"}), 1, 1)
-        return out
-
     frames, animations = [], {}
     for n, shape in enumerate(FLOES, 1):
-        whole, first, cracked, *apart = (_slab(*shape, *how).cleaned() for how in
-                                                ((), (1, True), (1,), (2,), (3,), (4,)))
-        whole, first, cracked, *apart = (c.outlined() for c in (whole, first, cracked, *apart))
-        trace = [under(_slab(*shape, gap).cleaned()) for gap in (2, 3)]
-        for name, group, fps, loop in (("whole", [whole], 0, False), ("crack", [first, cracked], 0, False),
-                                       ("melt", [*apart, trace[0]], 8, False), ("trace", trace, 2, True),
-                                       ("form", [*apart[::-1], cracked, whole], 8, False)):
-            animations[f"{name}_{n}"] = {"from": len(frames), "count": len(group), "fps": fps, "loop": loop}
+        whole, first, cracked, *apart = (_slab(*shape, *how).cleaned().outlined() for how in
+                                         ((), (1, True), (1,), (2,), (3,), (4,)))
+        for name, group, fps in (("whole", [whole], 0), ("crack", [first, cracked], 0), ("melt", apart, 8),
+                                 ("form", [*apart[::-1], cracked, whole], 8)):
+            animations[f"{name}_{n}"] = {"from": len(frames), "count": len(group), "fps": fps, "loop": False}
             frames += group
     return frames, animations

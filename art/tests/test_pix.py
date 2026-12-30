@@ -154,10 +154,9 @@ class FloeTest(unittest.TestCase):
     def test_every_shape_goes_through_every_state(self):
         frames, animations = terrain.floe()
         for n in (1, 2, 3):
-            whole, trace = (frames[animations[f"{state}_{n}"]["from"]] for state in ("whole", "trace"))
+            whole = frames[animations[f"whole_{n}"]["from"]]
             form = animations[f"form_{n}"]
             self.assertEqual(frames[form["from"] + form["count"] - 1].px, whole.px)
-            self.assertFalse(any("K" in row for row in trace.px), "what is under water is not solid")
         self.assertEqual({(c.w, c.h) for c in frames}, {(24, 24)})
 
 

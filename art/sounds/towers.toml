@@ -49,19 +49,6 @@ fm = [2.7, 0.7]
 volume = 0.4
 decay = 0.16
 
-[conduct]
-about = "Lightning spreads on the water: a buzzing sweep"
-kind = "act"
-level = -22
-longest = 0.6
-[[conduct.layer]]
-wave = "square"
-freq = [310, 760]
-low = [1200, 2600]
-vibrato = [38, 0.2]
-attack = 0.02
-decay = 0.34
-
 [zone_steam]
 about = "Fire meets ice: a long, soft pssh. For zones of steam"
 kind = "act"

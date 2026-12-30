@@ -11,22 +11,23 @@ fjord = [
   "XXX.....XXX",
   "XR.......RX",
   "R...XXX...X",
-  "RAAARRR...R",
+  "R...RRR...R",
   "R..RRRRR..R",
   "RR..RRR..RR",
   "RR.......RX",
   "RRR....RRRR",
   "RR.....RRRR",
   "R...RR....R",
-  "R..RRRBBBRR",
+  "R..RRR...RR",
   "XR......RRX",
   "XXXR.S.RXXX",
 ]
 size = [360, 544]
 origin = [4, 0]
-rafts = [[[2, 9], [3, 9]]]
+rafts = [[[2, 9], [3, 9]], [[7, 12], [8, 12], [8, 13]], [[5, 11], [6, 11], [5, 12], [6, 12]], [[3, 6]]]
 effect = []
 ui = []
+float = "slab"
 [[object]]
 sprite = "towers/spearman"
 cell = [3, 8]
@@ -92,3 +93,6 @@ sprite = "enemies/skiff"
 cell = [4, 11.5]
 animation = "down"
 frame = 1
+[states]
+1 = "crack"
+3 = "melt_1"

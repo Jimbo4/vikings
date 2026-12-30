@@ -74,6 +74,10 @@ H = ["meadow_1", "#94d068"]
 5 = ["drift_1", "#a9c4e0"]
 7 = ["drift_2", "#dce8f4"]
 
+[aurora]
+N = ["aurora_1", "#c4f0d6"]
+O = ["aurora_2", "#dccdf4"]
+
 [cold]
 g = ["cold_1", "#5ba3cc"]
 h = ["cold_2", "#8fcbe2"]

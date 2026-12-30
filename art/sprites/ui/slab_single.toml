@@ -1,0 +1,7 @@
+# Slab of ice "single" for the interface: one square per cell.
+generator = "slabs.piece"
+pivot = [4, 4]
+[lint]
+detail = "light in the corner"
+[params]
+cells = [[0, 0]]

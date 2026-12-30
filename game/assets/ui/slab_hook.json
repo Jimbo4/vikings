@@ -1,17 +1,17 @@
 {
   "frame": [
-    66,
-    66
+    25,
+    17
   ],
   "pivot": [
-    33,
-    33
+    12,
+    8
   ],
   "animations": {
-    "play": {
+    "idle": {
       "from": 0,
-      "count": 5,
-      "fps": 14,
+      "count": 1,
+      "fps": 0,
       "loop": false
     }
   }

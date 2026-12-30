@@ -1,0 +1,7 @@
+# Winter: the slab that the player lays in place of a raft (D-051).
+generator = "slabs.slab"
+pivot = [16, 16]
+[lint]
+detail = "splinters along the cracks"
+tones = "top, light and front"
+[params]

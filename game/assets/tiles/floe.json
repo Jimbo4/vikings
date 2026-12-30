@@ -22,78 +22,60 @@
     },
     "melt_1": {
       "from": 3,
-      "count": 4,
+      "count": 3,
       "fps": 8,
       "loop": false
     },
-    "trace_1": {
-      "from": 7,
-      "count": 2,
-      "fps": 2,
-      "loop": true
-    },
     "form_1": {
-      "from": 9,
+      "from": 6,
       "count": 5,
       "fps": 8,
       "loop": false
     },
     "whole_2": {
-      "from": 14,
+      "from": 11,
       "count": 1,
       "fps": 0,
       "loop": false
     },
     "crack_2": {
-      "from": 15,
+      "from": 12,
       "count": 2,
       "fps": 0,
       "loop": false
     },
     "melt_2": {
-      "from": 17,
-      "count": 4,
+      "from": 14,
+      "count": 3,
       "fps": 8,
       "loop": false
     },
-    "trace_2": {
-      "from": 21,
-      "count": 2,
-      "fps": 2,
-      "loop": true
-    },
     "form_2": {
-      "from": 23,
+      "from": 17,
       "count": 5,
       "fps": 8,
       "loop": false
     },
     "whole_3": {
-      "from": 28,
+      "from": 22,
       "count": 1,
       "fps": 0,
       "loop": false
     },
     "crack_3": {
-      "from": 29,
+      "from": 23,
       "count": 2,
       "fps": 0,
       "loop": false
     },
     "melt_3": {
-      "from": 31,
-      "count": 4,
+      "from": 25,
+      "count": 3,
       "fps": 8,
       "loop": false
     },
-    "trace_3": {
-      "from": 35,
-      "count": 2,
-      "fps": 2,
-      "loop": true
-    },
     "form_3": {
-      "from": 37,
+      "from": 28,
       "count": 5,
       "fps": 8,
       "loop": false
