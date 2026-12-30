@@ -61,6 +61,45 @@ func test_a_slab_stops_it_and_cracks() -> void:
 	check(walrus.alive and walrus.act == "", "and it goes on")
 
 
+## A slab as wide as the pool, but for the column at its end.
+const WIDE: Array[Vector2i] = [Vector2i(2, 5), Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5), Vector2i(6, 5)]
+
+
+func _struck(times: int, runes: Array) -> Simulation:
+	var lab: Simulation = _lab(POOL, [WIDE])[0]
+	Laboratory.add_tower(lab, "spearman", WIDE[0], runes)
+	for i: int in times:
+		var walrus: Enemy = Laboratory.add_enemy(lab, "great_walrus", Vector2(4.5, 1.5), {"speed": 1.0, "hp": 1.0e9})
+		walrus.heading = Vector2i.DOWN
+		walrus.act_wait = 1000
+		for tick: int in 400:
+			lab.step()
+			if walrus.act == SimActs.STUN:
+				break
+		equal(walrus.act, SimActs.STUN, "run %d" % i)
+		if i < times - 1:
+			walrus.alive = false
+			lab.step()
+	return lab
+
+
+func test_the_second_blow_breaks_the_slab_and_sinks_its_tower() -> void:
+	var lab: Simulation = _struck(1, [])
+	check(not lab.state.towers[0].sunk and SimIce.is_cracking(lab.state, 0), "the first only cracks it")
+	lab = _struck(2, [])
+	check(lab.state.towers[0].sunk and lab.is_melted(WIDE[0]), "the second sends it under, tower and all")
+	equal(count_events(lab.take_events(), "ice_melted"), 1, "seen and heard")
+	var walrus: Enemy = lab.state.enemies[-1]
+	check(SimGrid.route(walrus.way, walrus.cell).has(Vector2i(4, 5)) or SimGrid.route(walrus.way, walrus.cell).has(Vector2i(5, 5)), "and he goes that way")
+	SimIce.wave_over(lab.state)
+	check(lab.is_melted(WIDE[0]), "still water in the next wave")
+
+
+func test_a_rune_of_cold_saves_the_slab() -> void:
+	var lab: Simulation = _struck(3, ["isa"])
+	equal([lab.is_melted(WIDE[0]), lab.state.slabs[0], lab.state.towers[0].sunk], [false, 4, false], "as before")
+
+
 func test_ice_holds_the_aim() -> void:
 	var scene: Array = _lab()
 	scene[1].act_wait = 1000

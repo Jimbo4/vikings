@@ -128,7 +128,8 @@ static func slide_on(s: SimState, enemy: Enemy) -> bool:
 		return true
 	var slab: int = s.grid.raft_at(ahead)
 	if slab >= 0:
-		SimIce.crack(s, slab)
+		SimIce.strike(s, slab)
+		enemy.way = shortest_way(s, enemy)
 	_begin(s, enemy, STUN, s.content.enemies[enemy.type]["charge"]["stun"])
 	enemy.next = SimGrid.next_cell(enemy.way, enemy.cell, enemy.heading)
 	s.emit("crashed", {"enemy": enemy.id, "pos": enemy.pos + Vector2(enemy.heading) * 0.5, "slab": slab >= 0})

@@ -2,7 +2,8 @@ class_name SimIce
 extends RefCounted
 ## Ice slabs (D-052): the rafts of a level with "raft_waves". Each one stays whole for that
 ## many waves, is water for "raft_melted_waves", then forms again in the same place, and
-## so on. It changes only when nobody is left on the field. Slabs count as whole when a
+## so on. It changes only when nobody is left on the field, unless something big breaks it:
+## that can only open ways. Slabs count as whole when a
 ## new one is placed, so that a way is always there: see SimGrid.with_every_raft.
 
 
@@ -27,10 +28,17 @@ static func is_cracking(s: SimState, raft: int) -> bool:
 	return s.slabs.get(raft, 0) == 1 and not s.grid.melted.has(raft) and not is_held(s, raft)
 
 
-## Something big has hit it: it will not outlive this wave, unless it is held.
-static func crack(s: SimState, raft: int) -> void:
-	if s.slabs.has(raft) and not s.grid.melted.has(raft) and not is_held(s, raft):
+## Something big has hit it: a whole slab cracks, a cracked one breaks at once. The cold of
+## a rune saves it.
+static func strike(s: SimState, raft: int) -> void:
+	if not s.slabs.has(raft) or s.grid.melted.has(raft) or is_held(s, raft):
+		return
+	if not is_cracking(s, raft):
 		s.slabs[raft] = 1
+		return
+	_turn(s, raft)
+	# The wave that is going on does not count.
+	s.slabs[raft] += 1
 
 
 ## Water becomes ice, or the other way round. Whoever stands there goes under, off, and
