@@ -4,6 +4,8 @@ extends TestCase
 func test_every_sheet_is_in_the_atlas_unchanged() -> void:
 	var count: int = 0
 	for folder: String in DirAccess.get_directories_at(SpriteSheet.FOLDER):
+		if folder in SpriteAtlas.APART:
+			continue
 		for file: String in DirAccess.get_files_at(SpriteSheet.FOLDER.path_join(folder)):
 			var path: String = folder.path_join(file.get_basename())
 			if file.get_extension() != "json" or SpriteSheet.read(path).is_empty():

@@ -25,20 +25,13 @@ func _tap(mark: String) -> void:
 	check(_player.tap_button(mark), "no visible button for " + mark)
 
 
-## Touches the card in the middle and chooses a difficulty.
-func _choose(mark: String) -> void:
-	_tap("card_" + _battle._cover.level)
-	_player.play(0.3)
-	_tap(mark)
-
-
-## The same, and then listens to the story.
+## Chooses a difficulty, then listens to the story.
 func _begin(mark: String) -> void:
-	_choose(mark)
+	_tap(mark)
 	_player.hear_story()
 
 
-## Drags the cards sideways, from the middle of the screen.
+## Drags the pages sideways, from the middle of the screen.
 func _swipe(distance: float) -> void:
 	var middle: Vector2 = Vector2(_screen.size) / 2.0
 	_player.drag(middle, middle + Vector2(distance, 0.0))
@@ -60,15 +53,14 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	check(_battle._cover is TitleScreen, "the title comes first")
 	check(not _player.tap_button(tr("ui.continue")), "nothing to continue")
 	_tap(tr("ui.levels"))
-	_choose("level_medium")
+	_tap("level_medium")
 	check(_battle._cover is LevelsScreen, "medium is closed")
 	check(_player.has_text(tr("ui.win_first").format({"difficulty": tr("difficulty.easy")})), "and says why")
 	_swipe(-90.0)
 	equal(_battle._cover.level, "fjord_02", "the next one")
-	_tap("card_fjord_02")
 	check(not _player.tap_button("level_easy"), "it is closed")
 	_swipe(90.0)
-	_choose("level_easy")
+	_tap("level_easy")
 	check(_battle._cover == null, "the match starts")
 	check(_player.has_text(tr("viking.viking_09.name")) and _player.has_text(tr("story.fjord_01.1")), "somebody tells the story")
 	var press := InputEventMouseButton.new()
@@ -106,20 +98,26 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 func test_swipe_over_a_difficulty() -> void:
 	_open()
 	_tap(tr("ui.levels"))
-	_tap("card_fjord_01")
-	_player.play(0.3)
+	_player.play(0.1)
 	var easy: Vector2 = ScreenPlayer._find_button(_battle, "level_easy").get_global_rect().get_center()
 	_player.drag(easy, easy + Vector2(12, 0))
 	_player.play(0.3)
 	check(_battle._cover is LevelsScreen and _battle._cover.level == "fjord_01", "a short one goes back")
-	check(not _player.tap_button("level_easy"), "and hides the difficulties")
-	_tap("card_fjord_01")
-	_player.play(0.3)
 	_player.drag(easy + Vector2(60, 0), easy)
 	_player.play(0.5)
 	equal(_battle._cover.level, "fjord_02", "a long one goes on")
-	_player.tap(Vector2(4, 300))
-	equal(_battle._cover.level, "fjord_01", "a touch on the neighbour goes to it")
+	_close()
+
+
+func test_arrows_turn_the_pages() -> void:
+	_open()
+	_tap(tr("ui.levels"))
+	for step: Array in [["previous", "fjord_01"], ["next", "fjord_02"], ["next", "fjord_03"], ["next", "fjord_03"], ["previous", "fjord_02"]]:
+		_player.tap_button(step[0])
+		_player.play(0.5)
+		equal(_battle._cover.level, step[1], "after " + step[0])
+		var dots: Array = _battle._cover._dots.map(func(dot: Icon) -> bool: return dot.animation == "current")
+		equal([dots.count(true), dots.find(true)], [1, _battle._cover._content.voyage.find(step[1])], "the dot of this level")
 	_close()
 
 
@@ -183,8 +181,7 @@ func _check_buttons(step: String) -> void:
 		if not button.is_visible_in_tree():
 			continue
 		var rect: Rect2 = button.get_global_rect()
-		var is_neighbour: bool = button.name.begins_with("card_") and not button.name.ends_with(_battle._cover.level)
-		check(screen.encloses(rect) or is_neighbour, "%s at %s: outside %s" % [step, _screen.size, rect])
+		check(screen.encloses(rect), "%s at %s: outside %s" % [step, _screen.size, rect])
 		check(minf(rect.size.x, rect.size.y) >= UiKit.TOUCH, "%s at %s: small %s" % [step, _screen.size, rect])
 
 

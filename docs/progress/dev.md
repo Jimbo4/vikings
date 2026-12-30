@@ -11,7 +11,7 @@
 - [x] 11) lastre di ghiaccio del giocatore nel livello 2 (D-051, passo 10 di `m2.md`); poi avvisare QA (t7)
 - [ ] 9, dopo 7) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
 - [x] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
-- [ ] 6) scelta del livello
+- [x] 6) scelta del livello
 - [ ] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
 - [ ] 10) valori approvati e prova finale unica: avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa
 

@@ -5,6 +5,8 @@ extends RefCounted
 ## enemies cost as much as a few.
 
 const WIDTH := 1024
+## Pictures as large as the screen stay out.
+const APART: Array[String] = ["views"]
 ## Empty pixels between frames, so that turned sprites do not show their neighbours.
 const GAP := 1
 
@@ -22,6 +24,8 @@ static func build() -> SpriteAtlas:
 	# One entry for each frame: [sheet path, index, place in its strip].
 	var waiting: Array[Array] = []
 	for folder: String in DirAccess.get_directories_at(SpriteSheet.FOLDER):
+		if folder in APART:
+			continue
 		for file: String in DirAccess.get_files_at(SpriteSheet.FOLDER.path_join(folder)):
 			if file.get_extension() == "json":
 				atlas._cut(folder.path_join(file.get_basename()), images, waiting)

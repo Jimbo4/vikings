@@ -197,6 +197,7 @@ ui.choose_rune,Choose a rune,Scegli una runa
 ui.new_bindrune,New bindrune!,Nuova bindrune!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
 ui.levels,Levels,Livelli
+ui.choose_level,Choose the level,Scegli il livello
 layer.floating,Floating,Galleggianti
 layer.submerged,Underwater,Sommersi
 layer.flying,Flying,Volanti
