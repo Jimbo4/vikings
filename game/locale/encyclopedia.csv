@@ -1,0 +1,123 @@
+keys,en,it
+tower.spearman.good.01,Fast and cheap,Rapido ed economico
+tower.spearman.good.02,Always ready for whoever surfaces,Sempre pronto per chi riemerge
+tower.spearman.bad.01,Spears bounce off armour,Le lance rimbalzano sulle armature
+tower.spearman.line,He has never missed. He has never looked up either.,Non ha mai sbagliato mira. Non ha nemmeno mai alzato lo sguardo.
+tower.archer.good.01,Fast against flocks,Rapido contro gli stormi
+tower.archer.good.02,Reaches far,Arriva lontano
+tower.archer.bad.01,Ignores everything on the water,Ignora tutto ciò che è in acqua
+tower.archer.line,Boats? What boats?,Barche? Quali barche?
+tower.catapult.good.01,Hits everyone in an area,Colpisce tutti in un'area
+tower.catapult.good.02,Shatters the frozen,Manda in frantumi chi è congelato
+tower.catapult.bad.01,Fast boats slip away,Le barche veloci le sfuggono
+tower.catapult.line,"Rough aim, total enthusiasm.","Mira approssimativa, entusiasmo totale."
+tower.stone_idol.good.01,Slows boats and fliers,Rallenta barche e volanti
+tower.stone_idol.good.02,Gives time to the towers nearby,Regala tempo alle torri vicine
+tower.stone_idol.bad.01,Hurts very little on its own,Da solo fa pochissimo male
+tower.stone_idol.line,It isn't angry. That's just its face.,Non è arrabbiato. È proprio la sua faccia.
+tower.storm_totem.good.01,The shock jumps between close enemies,La scossa salta tra nemici vicini
+tower.storm_totem.good.02,Best against groups,Dà il meglio contro i gruppi
+tower.storm_totem.bad.01,Wasted on a lonely enemy,Sprecato contro un nemico solo
+tower.storm_totem.line,Do not lean on it.,Non appoggiarsi.
+tower.brazier.good.01,Sets the water on fire,Incendia anche l'acqua
+tower.brazier.good.02,Melts the ice nearby,Scioglie il ghiaccio vicino
+tower.brazier.bad.01,Very short range,Portata molto corta
+tower.brazier.line,Also good for sausages.,Ottimo anche per le salsicce.
+tower.eagle_peak.good.01,Wounds ignore armour,Le ferite ignorano le armature
+tower.eagle_peak.good.02,Hunts fliers first,Caccia prima i volanti
+tower.eagle_peak.bad.01,One prey at a time,Una preda alla volta
+tower.eagle_peak.line,The mountain was free. The eagle wants a salary.,La montagna era gratis. L'aquila vuole uno stipendio.
+tower.sacred_oak.good.01,Its leaves never lose the target,Le foglie non perdono il bersaglio
+tower.sacred_oak.good.02,Strikes many fliers together,Colpisce tanti volanti insieme
+tower.sacred_oak.bad.01,Useless against boats,Inutile contro le barche
+tower.sacred_oak.line,In autumn it's even more dangerous.,In autunno è ancora più pericolosa.
+tower.war_horn.good.01,Hits everyone in range,Colpisce tutti nel raggio
+tower.war_horn.good.02,"Pushes them back, even underwater","Li respinge, anche sott'acqua"
+tower.war_horn.bad.01,Can't be heard in the sky,In cielo non si sente
+tower.war_horn.line,The neighbours have complained.,I vicini si sono lamentati.
+enemy.skiff.good.01,Fast,Veloce
+enemy.skiff.good.02,Comes in groups,Arriva in gruppo
+enemy.skiff.bad.01,Sinks with a few hits,Affonda con pochi colpi
+enemy.skiff.line,"Two oars, one brain. Shared.","Due remi, un cervello. In comune."
+enemy.draugr.good.01,Safe from most towers while it dives,"Quando si immerge, quasi nessuna torre lo colpisce"
+enemy.draugr.good.02,Small and stubborn,Piccolo e testardo
+enemy.draugr.bad.01,Has to come up for air,Deve tornare su a respirare
+enemy.draugr.line,"Dead for centuries, still can't do the backstroke.","Morto da secoli, il dorso ancora non gli viene."
+enemy.shield_ship.good.01,Spears bounce off its shields,Le lance rimbalzano sugli scudi
+enemy.shield_ship.good.02,Tough hull,Scafo resistente
+enemy.shield_ship.bad.01,Slow: heavy hits crush it,Lenta: i colpi pesanti la schiacciano
+enemy.shield_ship.line,"Forty shields, no brakes.","Quaranta scudi, nessun freno."
+enemy.sea_serpent.good.01,Speeds up with every piece it loses,A ogni pezzo perso accelera
+enemy.sea_serpent.good.02,Dives from time to time,Ogni tanto si immerge tutto intero
+enemy.sea_serpent.bad.01,"Suffers lightning, shards and areas","Soffre fulmini, schegge e aree"
+enemy.sea_serpent.line,Nobody has ever seen where it ends. Not even itself.,Nessuno ha mai visto dove finisce. Nemmeno lui.
+enemy.hel_drake.good.01,A lot of life,Tantissima vita
+enemy.hel_drake.good.02,Flies over everything,Sorvola qualsiasi difesa
+enemy.hel_drake.bad.01,Slow and easy to see,Lento e ben visibile
+enemy.hel_drake.line,Breathes fire only at birthdays.,Sputa fuoco solo ai compleanni.
+enemy.hel_raven.good.01,"Fast, in a straight line","Veloce, in linea retta"
+enemy.hel_raven.good.02,Comes in flocks,Arriva a stormi
+enemy.hel_raven.bad.01,Fragile,Fragile
+enemy.hel_raven.line,Reports everything to Hel. Mostly gossip.,Riferisce tutto a Hel. Soprattutto pettegolezzi.
+enemy.shaman_boat.good.01,Heals its neighbours,Cura i vicini
+enemy.shaman_boat.good.02,Hides behind the big ones,Si nasconde dietro i più grossi
+enemy.shaman_boat.bad.01,Can't heal itself,Non sa curare se stesso
+enemy.shaman_boat.line,The secret ingredient is swamp.,L'ingrediente segreto è la palude.
+enemy.fire_ship.good.01,Explodes when it sinks,Esplode quando affonda
+enemy.fire_ship.good.02,Puts out the towers nearby for a while,Spegne per un po' le torri vicine
+enemy.fire_ship.bad.01,Harmless if stopped far away,Innocua se fermata lontano
+enemy.fire_ship.line,The rower has asked for a transfer.,Il rematore ha chiesto il trasferimento.
+enemy.smuggler.good.01,"Big hull, a lot of life","Scafo grosso, tanta vita"
+enemy.smuggler.good.02,Carries a tower for you,Ti porta una torre
+enemy.smuggler.bad.01,No armour,Nessuna armatura
+enemy.smuggler.line,It fell off the back of a longship.,È caduta da un drakkar in corsa.
+enemy.flagship.good.01,Armoured,Corazzata
+enemy.flagship.good.02,Carries a tower for you,Ti porta una torre
+enemy.flagship.bad.01,Very slow,Molto lenta
+enemy.flagship.line,The admiral gets seasick.,L'ammiraglio soffre il mal di mare.
+enemy.raven_chief.good.01,Flies over every defence on the water,Sorvola ogni difesa d'acqua
+enemy.raven_chief.good.02,Carries a tower for you,Ti porta una torre
+enemy.raven_chief.bad.01,No armour: arrows are enough,Nessuna armatura: bastano le frecce
+enemy.raven_chief.line,The crown is stolen. The attitude is his.,La corona è rubata. La boria è sua.
+enemy.elder_drake.good.01,The most life of all the Guardians,Il Guardiano con più vita
+enemy.elder_drake.good.02,Carries a tower for you,Ti porta una torre
+enemy.elder_drake.bad.01,So slow you can prepare,Così lento che puoi prepararti
+enemy.elder_drake.line,Remembers when this fjord was a puddle.,Si ricorda quando questo fiordo era una pozzanghera.
+rune.kenaz.good.01,Keeps burning for a few seconds,Brucia ancora per qualche secondo
+rune.kenaz.bad.01,Fire elites don't feel it,L'élite del fuoco non lo sente
+rune.kenaz.line,"Warms the place, and whoever is in it.","Scalda l'ambiente, e chi c'è dentro."
+rune.isa.good.01,Hit after hit it freezes the target,Colpo dopo colpo congela il bersaglio
+rune.isa.bad.01,Big enemies take longer,Con i nemici grandi ci vuole di più
+rune.isa.line,Chill out. It's an order.,Stai fresco. È un ordine.
+rune.thurisaz.good.01,Spreads far on water,Sull'acqua si propaga lontano
+rune.thurisaz.bad.01,Needs enemies close together,Vuole nemici vicini tra loro
+rune.thurisaz.line,Thor denies everything.,Thor nega tutto.
+rune.hagalaz.good.01,Turns one hit into many,Trasforma un colpo in tanti
+rune.hagalaz.bad.01,Each shard is weak against armour,Ogni scheggia è debole contro le armature
+rune.hagalaz.line,Sharing is caring.,Condividere è importante.
+rune.berkano.good.01,Multiplies the other runes too,Moltiplica anche le altre rune
+rune.berkano.bad.01,Each shot is weaker,Ogni colpo è più debole
+rune.berkano.line,Why choose?,Perché scegliere?
+rune.laguz.good.01,Pushes back and prepares lightning and ice,Respinge e prepara fulmini e gelo
+rune.laguz.bad.01,Serpents don't move an inch,I serpenti non si spostano
+rune.laguz.line,"Free bath, no towel.","Bagno gratis, asciugamano escluso."
+rune.raidho.good.01,Doesn't waste shots on the dead,Non spreca colpi su chi è già morto
+rune.raidho.bad.01,Adds no damage by itself,Da sola non aggiunge danno
+rune.raidho.line,It knows where you live.,Sa dove abiti.
+rune.uruz.good.01,Goes well with every tower,Sta bene su ogni torre
+rune.uruz.bad.01,No special effect,Nessun effetto speciale
+rune.uruz.line,"If it doesn't work, hit harder.","Se non funziona, picchia più forte."
+bindrune.muspell_fan.line,"Three candles, no birthday.","Tre candeline, nessun compleanno."
+bindrune.surtr_rain.line,Umbrella not recommended.,Ombrello sconsigliato.
+bindrune.skadi_hail.line,Forecast: pointy.,Previsioni: appuntite.
+bindrune.loyly.line,Sauna for everyone. Mandatory.,Sauna per tutti. Obbligatoria.
+bindrune.aurora.line,Pretty from far away.,"Bella, da lontano."
+bindrune.thor_tide.line,Never swim during a storm.,Mai fare il bagno col temporale.
+bindrune.wild_hunt.line,Running only makes it angrier.,Scappare la fa solo arrabbiare.
+bindrune.flock.line,"One each, no fighting.","Uno a testa, senza litigare."
+bindrune.long_wave.line,Surfers welcome.,Surfisti benvenuti.
+encyclopedia.title,Encyclopedia,Enciclopedia
+encyclopedia.towers,Towers,Torri
+encyclopedia.enemies,Monsters,Mostri
+encyclopedia.runes,Runes,Rune
+encyclopedia.carried_by,Carried by: {elite},La porta: {elite}
