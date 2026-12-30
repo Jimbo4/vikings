@@ -170,11 +170,14 @@ static func _way(enemy: Enemy) -> String:
 	return "side" if enemy.heading.y == 0 else ("down" if enemy.heading.y > 0 else "up")
 
 
+## The first half for who has something between its halves, and for who has no whole sheet:
+## a ship has both, and needs the halves only as a boss, for its banner.
 static func sprite_of(enemy: Enemy) -> String:
+	var whole: String = "enemies/" + (enemy.type if enemy.part == "" else enemy.type + "_" + enemy.part)
 	var back: String = "enemies/%s_back" % enemy.type
-	if SpriteSheet.find(back) != null:
+	if SpriteSheet.find(back) != null and (_cargo_of(enemy) != null or SpriteSheet.find(whole) == null):
 		return back
-	return "enemies/" + (enemy.type if enemy.part == "" else enemy.type + "_" + enemy.part)
+	return whole
 
 
 static func mount_of(sheet: SpriteSheet, frame: int, flip: bool) -> Vector2:

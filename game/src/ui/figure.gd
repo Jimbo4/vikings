@@ -20,7 +20,7 @@ static func tower(parent: Control, at: Vector2, id: String, tint: Color = Color.
 static func enemy(parent: Control, at: Vector2, id: String, content: Content, tint: Color = Color.TRANSPARENT) -> Figure:
 	var figure: Figure = _create(parent, at)
 	var back: SpriteSheet = SpriteSheet.find("enemies/%s_back" % id)
-	if back != null:
+	if back != null and SpriteSheet.find("enemies/" + id) == null:
 		# Its halves and its tower move together only in a match.
 		figure._is_animated = false
 		figure._add("enemies/%s_back" % id, Vector2.ZERO, "down", tint)

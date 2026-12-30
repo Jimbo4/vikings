@@ -54,6 +54,24 @@ func test_guardians_carry_the_tower_of_the_hand() -> void:
 				check(Rect2(-back.pivot, back.frame_size).has_point(right), "%s: mount %s out of the frame" % [id, right])
 
 
+## D-057: only the ship that comes as a boss is drawn in halves, around its banner.
+func test_boss_ships_carry_the_banner() -> void:
+	for id: String in ["fire_ship", "shield_ship", "flagship"]:
+		var ship := Enemy.new()
+		ship.type = id
+		ship.vikings = 2
+		if id != "flagship":
+			equal(EnemyPainter.sprite_of(ship), "enemies/" + id, "a common one is whole")
+		ship.become_boss()
+		equal(EnemyPainter.sprite_of(ship), "enemies/%s_back" % id, "first half")
+		var back: SpriteSheet = SpriteSheet.find("enemies/%s_back" % id)
+		var front: SpriteSheet = SpriteSheet.find("enemies/%s_front" % id)
+		if back == null or front == null:
+			continue
+		equal([front.pivot, front.frame_size, front.animations], [back.pivot, back.frame_size, back.animations], id + ": the halves match")
+		equal(back.mounts.size(), back._regions.size(), id + ": a mount for each frame")
+
+
 ## There are no stand-ins any more: whatever is in the data must have its own drawing.
 func test_everything_in_the_data_is_drawn() -> void:
 	var content: Content = Content.load_default()

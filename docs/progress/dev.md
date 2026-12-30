@@ -8,13 +8,13 @@
 3. [x] Mappe 1 e 2 con stretti (`tools/straits.gd`): tre barriere, ognuna con uno stretto da una casella vicino e un'apertura lontana. Da 22 passi in media a 30 con uno stretto chiuso, 33-35 con due.
 5. [x] U1, cuori per classe (D-055): dati 1/2/3, cuori nella scheda dell'ondata e nell'Edda (`UiKit.hearts`).
 6. [x] U3: `draugr` è `eel` ovunque. Il vecchio nome nei salvataggi si traduce in `Seen.RENAMED`.
-4. [ ] Valori approvati e prova finale unica, dopo il giro di QA.
+4. [x] Valori approvati (D-057), navi boss con nome, annuncio e stendardo (`EnemyPainter.sprite_of`: metà `_back` e `_front` solo per chi porta qualcosa), prova finale.
 
 **In corso, gruppo V** (`docs/m2.md`, D-056). Finché U non è online niente di V nelle ondate; l'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
 2. [x] Re Castoro: campo `gnaws`, `SimActs.shortest_way` (zattere vuote come acqua, sempre la strada più breve: così si sa dove passa), `TerrainView.show_gnawed`. Guardato nel livello 1.
 3. [x] Gran Tricheco: campo `charge` (`aim`, `slide`, `stun` in `SimActs`), `SimIce.strike` (l'urto rompe subito la lastra, salvo runa di gelo). Guardato nel livello 2; stelle `effects/stars_big` quando è stordito.
-4. [ ] Dopo l'uscita di U: ondate, `visitor` nei tre livelli, pagine dell'Edda (frasi `good`/`bad`, `pose` e simili in `RealTime.SECONDS`), annunci, `effects/stars` sopra le torri spente al posto del fumo. Poi avvisare QA.
+4. [ ] Dopo l'uscita di U: la fenice annunciata da una piuma infuocata nell'anteprima dell'ondata e presa di mira per prima da chi colpisce i volanti (richiesta di GM, dettagli in `docs/m2.md`); ondate, `visitor` nei tre livelli, pagine dell'Edda (frasi `good`/`bad`, `pose` e simili in `RealTime.SECONDS`), annunci, `effects/stars` sopra le torri spente al posto del fumo. Poi avvisare QA.
 5. [ ] Valori e prova finale unica.
 
 **Prossimo passo:** aspettare GM; i valori di QA per U passano avanti appena arrivano (passo 4 di U, che aspetta il giro di QA e i valori di GM). Gli eventuali pareri dell'utente passano avanti.
