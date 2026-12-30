@@ -360,3 +360,12 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 **Data:** 30/12/2026. L'utente semplifica D-051: quando la lastra si scioglie la torre resta sott'acqua, spenta, e torna com'era quando la lastra si riforma.
 - Decadono il rimborso e il dover riposare le lastre. Le lastre si riformano da sole nello stesso posto.
 - **Scelte di GM:** 4 ondate intera, 1 sciolta, valori che QA misura. Ogni lastra ha il suo conto: posarle in momenti diversi evita che le torri si spengano tutte insieme, ed è la decisione del livello. Restano la regola di Isa e il Braciere che non scioglie.
+
+## D-053: valori del gruppo T
+**Data:** 30/12/2026. Proposta di QA in `qa/reports/m2-group-t.md` (cb226b5). **Approvata**, con queste differenze:
+- **Fusioni:** ogni fusione attiva aggiunge +100% al danno della torre. Approvata perché l'utente vuole che a difficile le combo contino. Si deve leggere: nella scheda della torre e nell'Edda, accanto alla fusione, "Danno +100%" / "Damage +100%".
+- **Facile:** `hp_factor` 0,5 invece di 0,7. L'utente, che è una persona e non un bot, lo trovava difficile: qui si sbaglia per eccesso di generosità.
+- **Picco dell'aquila:** resta il danno di oggi (11 / 19 / 32 / 51) e **niente metà danno sulle navi**. Sarebbe un'altra penalità nascosta, come l'armatura tolta con D-049. Se vince ancora troppo da solo si agisce su prezzo o cadenza.
+- **Vichinghi a medio:** il traguardo di 2-4 **resta**, lo ha chiesto l'utente. Con questi valori sono circa 7: T1 esce così, dichiarandolo, e QA cerca la soluzione nella forma della partita, non nella vita dei nemici: prime ondate più facili, ultime più dure, con perdite distribuite invece che fatali. Il Kraken, che non passa mai, deve diventare una vera minaccia.
+- **Inesperto a difficile nel livello 2** (4 su 30): si ricontrolla nelle partite di fine milestone.
+- **Lastre e zattere** rendono poco (45% contro 39%, G-29 chiede 20 punti): aperto, si riguarda nello stesso giro.

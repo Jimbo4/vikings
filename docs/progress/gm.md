@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** gruppo T (D-048, terzo giro di pareri dell'utente), piano in `docs/m2.md`. DEV su T1, ART sui simboli per T1 e poi sulla tavola dei tre mondi; QA parte al passo 3 di DEV. Il livello 3 è programmato e ha la grafica, ma esce con T1.
+**In corso:** gruppo T. T1 è tutto programmato; DEV applica i valori di D-053 e fa la prova finale. T2 (tre mondi, caselle da 32 px) è disegnato e approvato, fermo in `art/sprites/next`.
 
-**Prossimo passo:** approvare la tavola dei tre mondi; decidere sui valori di QA; provare T1 dall'avvio vero, pubblicare e avvisare l'utente con il numero di versione. Poi T2.
+**Prossimo passo:** provare T1 dall'avvio vero, pubblicare con `gh workflow run pages.yml`, controllare il sito e avvisare l'utente con il numero di versione. Poi T2 con DEV e ART, e QA sulla forma della partita a medio (`docs/m2.md`, "Dopo T1").
 
 **Da sapere:**
 - **L'utente è lontano dal computer per qualche giorno dal 30/12/2026:** niente file locali; tutto ciò che deve vedere o sentire va dentro il gioco online, senza pagine a parte (D-046).
