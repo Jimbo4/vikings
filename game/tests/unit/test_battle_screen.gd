@@ -137,10 +137,10 @@ func test_every_card_closes_with_a_touch() -> void:
 		var s: SimState = _battle.simulation.state
 		s.gold = 1000
 		s.runes.assign(["isa"])
-		_battle.play({"type": "build", "tower": "spearman", "cell": Vector2i(5, 6)})
+		_battle.play({"type": "build", "tower": "spearman", "cell": Vector2i(5, 5)})
 		s.rafts.assign(["single", "single", "single"])
 		_battle.play({"type": "place_raft", "raft": 0, "cell": Vector2i(5, 1), "rotation": 0})
-		s.tower_at[Vector2i(5, 6)].runes.assign(["kenaz", "isa", "hagalaz"])
+		s.tower_at[Vector2i(5, 5)].runes.assign(["kenaz", "isa", "hagalaz"])
 		SimCommands.refresh_profiles(s)
 		_battle.simulation.take_events()
 		_play(1.0)
@@ -148,7 +148,7 @@ func test_every_card_closes_with_a_touch() -> void:
 		var shore: Rect2 = _battle.layout.shore
 		var viking: Vector2 = _battle.voices.head_of("viking_09") + Vector2(0, 6)
 		var cards: Dictionary[String, Callable] = {
-			"tower": _tap_cell.bind(Vector2i(5, 6)), "slab": _tap_cell.bind(Vector2i(5, 1)),
+			"tower": _tap_cell.bind(Vector2i(5, 5)), "slab": _tap_cell.bind(Vector2i(5, 1)),
 			"tower of the shop": _tap_button.bind("towers/spearman"), "rune": _tap_button.bind("runes/isa"),
 		}
 		for card: String in cards:

@@ -1,8 +1,16 @@
 extends TestCase
 
+const Straits := preload("res://tools/straits.gd")
+
 const DIAGONAL: Array[String] = [
 	"XXX.E.XXX", "X.......X", "X.......X", "X.......X", "X.......X", "X.......X",
 	"X.......X", "X.......X", "X.......X", "X.......X", "X.......X", "XXX.S.XXX",
+]
+
+## Two islands, one below the other, each with a passage on both sides.
+const ISLANDS: Array[String] = [
+	"XXXX.E.XXXX", "XXXX...XXXX", "XXX.....XXX", "XR.......RX", "X...XXX...X", "R..RXXXR..R", "R...RRR...R", "RR.......RR",
+	"RRRR....RRR", "XRRRR....RR", "RRR.......R", "RR...RR...R", "R...RRR..RR", "XRR.....RRX", "XXXR.S.RXXX",
 ]
 
 
@@ -186,8 +194,8 @@ func test_every_passage_is_used() -> void:
 		var used: Dictionary[Vector2i, int] = {}
 		for i: int in 400:
 			var boat: Enemy = SimWaves.create_enemy(simulation.state, "skiff")
-			var luck: RandomNumberGenerator = SimWaves._luck(simulation.state, i, "groups")
-			SimWaves._choose_way(simulation.state, boat, [luck.randf(), luck.randf()])
+			# Every chance once, and not a draw: some passages are used by a quarter exactly.
+			SimWaves._choose_way(simulation.state, boat, [(i + 0.5) / 400.0, 0.0])
 			for cell: Vector2i in SimGrid.route(boat.way, boat.cell):
 				used[cell] = used.get(cell, 0) + 1
 		# In a row with land in the middle, each stretch of water that leads somewhere.
@@ -202,7 +210,7 @@ func test_every_passage_is_used() -> void:
 
 
 func test_routes_change_with_the_seed_and_with_the_rafts() -> void:
-	var content: Content = Content.load_default()
+	var content: Content = content_with({"levels.fjord_01.map": ISLANDS})
 	var chosen: Array = [1, 1, 2].map(func(match_seed: int) -> Array:
 		var simulation := Simulation.new(content, "fjord_01", match_seed)
 		return range(20).map(func(wave: int) -> float: return SimWaves._luck(simulation.state, wave, "groups").randf()))
@@ -218,3 +226,21 @@ func test_routes_change_with_the_seed_and_with_the_rafts() -> void:
 		check(not SimGrid.route(boat.way, boat.cell).any(func(cell: Vector2i) -> bool: return cell.y == 6 and cell.x < 4), "nobody goes there")
 	s.grid.place_raft(1, [Vector2i(6, 9)] as Array[Vector2i])
 	check(simulation.routes().size() > 2, "a raft in the middle of the water is an island too")
+
+
+## G-29: in the first two levels one small raft in the right place sends the boats a long
+## way round, in two different places at least. Both together still leave a passage.
+func test_small_rafts_close_straits() -> void:
+	var content: Content = Content.load_default()
+	for level: String in ["fjord_01", "fjord_02"]:
+		var grid := SimGrid.new(content.levels[level]["map"])
+		var before: float = Straits.mean(Straits.lengths(grid, []))
+		var found: Array[Dictionary] = Straits.straits(grid, 0.3)
+		check(not found.is_empty(), "%s: no strait" % level)
+		var both: float = 0.0
+		for strait: Dictionary in found:
+			equal(strait["cells"].size(), 1, "%s: one cell is enough" % level)
+			# Two rafts in the same strait are worth one.
+			var ways: Array = Straits.lengths(grid, found[0]["cells"] + strait["cells"])
+			both = maxf(both, Straits.mean(ways) / before - 1.0 if not ways.is_empty() else 0.0)
+		check(both >= 0.45, "%s: two straits closed add %.2f" % [level, both])
