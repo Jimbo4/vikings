@@ -171,12 +171,33 @@ func test_enemies_are_of_three_classes() -> void:
 	equal(classes[3], ["shield_ship", "sea_serpent", "hel_drake", "werewolf", "whale"], "large")
 
 
-## D-056: what is not ready stays out of the waves and of the Edda.
-func test_who_is_still_to_come_is_nowhere() -> void:
-	var met: Array[String] = Content.load_default().enemies_in_play()
-	for id: String in ["werewolf", "whale", "phoenix", "king_beaver", "great_walrus"]:
-		check(not met.has(id), id + " is already in play")
-	check(met.has("tentacle") and met.has("kraken") and met.has("elder_drake"), "limbs and bosses are")
+## D-056: every level ends with a boss of its own at every difficulty, with its own health.
+func test_every_level_has_its_final_boss() -> void:
+	var content: Content = Content.load_default()
+	var expected: Dictionary[String, String] = {"fjord_01": "king_beaver", "fjord_02": "great_walrus", "fjord_03": "kraken"}
+	for id: String in content.levels:
+		var health: Array[float] = []
+		for difficulty: String in Difficulty.ALL:
+			var guardian: Dictionary = content.level(id, difficulty)["waves"][-1]["guardian"]
+			check(guardian.get("boss", false) and guardian["enemy"] == expected[id], "%s %s: %s" % [id, difficulty, guardian])
+			health.append(guardian["hp_factor"])
+		check(health[0] != health[1] and health[1] != health[2] and health[0] != health[2], "%s: %s" % [id, health])
+
+
+## D-056: when the new enemies come, at every difficulty.
+func test_new_enemies_come_when_they_should() -> void:
+	var content: Content = Content.load_default()
+	var first: Dictionary[String, Array] = {"werewolf": [0, 13, 13], "whale": [0, 20, 11]}
+	for difficulty: String in Difficulty.ALL:
+		for enemy: String in first:
+			for i: int in content.voyage.size():
+				if not content.levels.has(content.voyage[i]):
+					continue
+				var waves: Array = content.level(content.voyage[i], difficulty)["waves"]
+				var met: Array = range(1, waves.size() + 1).filter(func(wave: int) -> bool:
+					return waves[wave - 1]["groups"].any(func(group: Dictionary) -> bool: return group["enemy"] == enemy))
+				equal(met[0] if not met.is_empty() else 0, first[enemy][i], "%s, %s, %s" % [enemy, content.voyage[i], difficulty])
+	equal(content.enemies_in_play().size(), content.enemies.size(), "nobody is left out")
 
 
 ## G-26, G-27: small whole numbers of gold, few enemies per wave.

@@ -2,7 +2,9 @@ class_name SimVisitor
 extends RefCounted
 ## A rare flier that some matches meet, once (D-056): it crosses the fjord from one side to
 ## the other ("crosses") and leaves, without hurting anybody. Whoever brings it down has its
-## "gift": a fallen viking stands up again, or some gold when nobody is missing.
+## "gift": a fallen viking stands up again, or some gold when nobody is missing. The forecast
+## announces it, and the towers that reach fliers aim at it first. It never comes with a
+## boss: it would call them away from the duel.
 
 ## It starts and ends this far out of the map, in tiles, beyond the edges of a wide screen.
 const OUTSIDE := 2.5
@@ -19,9 +21,10 @@ static func plan(s: SimState) -> void:
 	if visitor.is_empty():
 		return
 	var luck: RandomNumberGenerator = SimWaves.luck_of(s, 0, "visitor")
-	var wave: int = luck.randi_range(visitor["first_wave"], visitor["last_wave"]) - 1
-	if luck.randf() < visitor["chance"]:
-		s.visitor_wave = wave
+	var waves: Array = range(visitor["first_wave"] - 1, visitor["last_wave"]).filter(func(wave: int) -> bool:
+		return wave < s.level["waves"].size() and not s.level["waves"][wave]["guardian"].get("boss", false))
+	if not waves.is_empty() and luck.randf() < visitor["chance"]:
+		s.visitor_wave = waves[luck.randi_range(0, waves.size() - 1)]
 
 
 ## Joins the queue of its wave. Returns how many come.
@@ -47,6 +50,11 @@ static func place(s: SimState, enemy: Enemy, luck: Array) -> void:
 	enemy.heading = Vector2i.RIGHT if goes_right else Vector2i.LEFT
 	enemy.cell = Vector2i(enemy.pos.floor())
 	enemy.next = enemy.cell
+
+
+## Over the map, where the player sees it.
+static func is_in_sight(s: SimState) -> bool:
+	return s.visitor.pos.x >= 0.0 and s.visitor.pos.x <= s.grid.width
 
 
 ## On the other side: it is gone, and nothing has happened.

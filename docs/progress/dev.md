@@ -2,7 +2,7 @@
 
 **Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf). T2 online (2093efb).
 
-**Finito e provato, da pubblicare:** gruppo U (`docs/m2.md`, D-054, D-057), codice in 70b0752.
+**Online (4b24fac):** gruppo U (`docs/m2.md`, D-054, D-057).
 1. [x] Boss a tacche: `hp_factor` del guardiano, `Enemy.notches`, evento `notch_broken`, barra in alto (`src/ui/boss_bar.gd`, sotto `BattleLayout.safe_top`), reazione di un vichingo (`viking.all.cheer`), testi. `summary()` ha `left` e `bosses` per QA.
 2. [x] Medio e difficile secondo `qa/reports/m2-medium-shape.md`: la forma comune in `data/shapes.json`, i duelli nel livello.
 3. [x] Mappe 1 e 2 con stretti (`tools/straits.gd`): tre barriere, ognuna con uno stretto da una casella vicino e un'apertura lontana. Da 22 passi in media a 30 con uno stretto chiuso, 33-35 con due.
@@ -10,14 +10,15 @@
 6. [x] U3: `draugr` è `eel` ovunque. Il vecchio nome nei salvataggi si traduce in `Seen.RENAMED`.
 4. [x] Valori approvati (D-057), navi boss con nome, annuncio e stendardo (`EnemyPainter.sprite_of`: metà `_back` e `_front` solo per chi porta qualcosa), prova finale.
 
-**In corso, gruppo V** (`docs/m2.md`, D-056). Finché U non è online niente di V nelle ondate; l'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
+**In corso, gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
 2. [x] Re Castoro: campo `gnaws`, `SimActs.shortest_way` (zattere vuote come acqua, sempre la strada più breve: così si sa dove passa), `TerrainView.show_gnawed`. Guardato nel livello 1.
 3. [x] Gran Tricheco: campo `charge` (`aim`, `slide`, `stun` in `SimActs`), `SimIce.strike` (l'urto rompe subito la lastra, salvo runa di gelo). Guardato nel livello 2; stelle `effects/stars_big` quando è stordito.
-4. [ ] Dopo l'uscita di U: la fenice annunciata da una piuma infuocata nell'anteprima dell'ondata e presa di mira per prima da chi colpisce i volanti (richiesta di GM, dettagli in `docs/m2.md`); ondate, `visitor` nei tre livelli, pagine dell'Edda (frasi `good`/`bad`, `pose` e simili in `RealTime.SECONDS`), annunci, `effects/stars` sopra le torri spente al posto del fumo. Poi avvisare QA.
-5. [ ] Valori e prova finale unica.
+4. [x] Ondate: Castoro (livello 1) e Tricheco (livello 2) boss finali a ogni difficoltà, lupo dall'ondata 13 nei livelli 2 e 3, balena dall'11 nel livello 3 e una nel finale del 2, Balena di Hel nel duello 17 del livello 3 a medio. Fenice in circa metà delle partite, ondate 8-18, mai con un boss: piuma nell'anteprima, spiegazione al tocco, precedenza di mira. Edda, annunci, `effects/stars` sulle torri spente. Valori di partenza miei, da misurare: Castoro 15/35/20, Tricheco 16/42/24 (facile/medio/difficile), Balena 40.
+5. [ ] Valori di QA approvati da GM e prova finale unica.
+6. [ ] Prima dell'uscita di V, se arrivano: quattro brani in ciclo di ART (menu, preparazione, battaglia, boss), passaggio morbido e a tempo, volume separato dagli effetti nelle opzioni (U-10).
 
-**Prossimo passo:** la pubblicazione di U la lancia GM; poi il passo 4 di V. I pareri dell'utente passano avanti.
+**Prossimo passo:** aspettare la misura di QA sul passo 4 di V. Il gruppo W (albero nuovo, Ragnarok, Piccolo kraken: grafica pronta, note di ART in `docs/progress/art.md` punto 8) parte solo dopo l'uscita di V. I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

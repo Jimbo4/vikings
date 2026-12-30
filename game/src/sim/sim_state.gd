@@ -39,6 +39,8 @@ var spawn_queue: Array[Dictionary] = []
 var wave_enemies: Array[int] = []
 ## The wave of the rare visitor, -1 in a match without: see SimVisitor.
 var visitor_wave: int = -1
+## The visitor, once it has come.
+var visitor: Enemy = null
 ## Last wave whose guardian has been called.
 var guardian_wave: int = -1
 

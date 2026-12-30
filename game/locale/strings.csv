@@ -110,9 +110,12 @@ enemy.fire_ship.desc,Loaded with fire up to the brim.,Carica di fuoco fino all'o
 enemy.werewolf.name,Werewolf,Lupo mannaro
 enemy.werewolf.desc,"Swims little, trains a lot. His pose leaves the towers speechless.",Nuota poco e si allena molto. La sua posa lascia le torri senza parole.
 enemy.whale.name,Whale,Balena
+enemy.whale.boss,Whale of Hel,Balena di Hel
+enemy.whale.coming,The Whale of Hel! Strike when it comes up to breathe.,La Balena di Hel! Colpitela quando riemerge.
 enemy.whale.desc,A long time below. Its spout tells you where it comes up.,Sta sotto a lungo. Lo spruzzo dice dove torna su.
 enemy.phoenix.name,Phoenix,Fenice
 enemy.phoenix.desc,"Just passing by. Its tail brings back a fallen viking.",È solo di passaggio. La sua coda riporta un vichingo caduto.
+enemy.phoenix.hint,Phoenix: bring it down and a fallen viking gets up.,Fenice: abbattila e un vichingo caduto si rialza.
 enemy.phoenix.coming,A phoenix! Bring it down before it leaves.,Una fenice! Abbattila prima che se ne vada.
 ui.tail_gold,The crew is complete: {gold} gold.,Ciurma al completo: {gold} monete.
 enemy.smuggler.name,Smuggler's Barge,Barcone del contrabbandiere

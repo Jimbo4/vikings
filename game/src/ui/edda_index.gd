@@ -16,7 +16,7 @@ const ROWS: Dictionary[String, Array] = {
 	"bindrune": [Vector2(321, 392), Vector2(345, 418), Vector2(30, 36)],
 }
 ## Middle of the first column, step to the next one and how many they are.
-const COLUMNS: Dictionary[String, Vector3] = {"tower": Vector3(45, 44, 5), "enemy": Vector3(43, 36, 6), "rune": Vector3(33, 25, 9), "bindrune": Vector3(33, 25, 9)}
+const COLUMNS: Dictionary[String, Vector3] = {"tower": Vector3(45, 44, 5), "enemy": Vector3(40, 31, 7), "rune": Vector3(33, 25, 9), "bindrune": Vector3(33, 25, 9)}
 const HOLES: Dictionary[String, Vector2] = {"tower": Vector2(26, 28), "enemy": Vector2(24, 18), "rune": Vector2(15, 15), "bindrune": Vector2(21, 21)}
 ## From the middle of a tower to its feet.
 const FEET := 14.0

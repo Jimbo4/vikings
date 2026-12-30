@@ -28,16 +28,20 @@ static func step(s: SimState) -> void:
 			SimEagles.step(s, tower)
 
 
-## The enemy closest to the shore among those in range, first on the `prefers` layer.
+## The enemy closest to the shore among those in range, first on the `prefers` layer. A
+## visitor comes before everybody.
 static func pick_target(s: SimState, pos: Vector2, reach: float, targets: int, prefers: int = 0,
 		spared: Array[Enemy] = []) -> Enemy:
+	var visitor: Enemy = s.visitor
+	if visitor != null and visitor.alive and visitor.current_layer() & targets and SimVisitor.is_in_sight(s) and visitor.pos.distance_to(pos) <= reach * visitor.sight and not spared.has(visitor):
+		return visitor
 	if targets & prefers:
 		var preferred: Enemy = pick_target(s, pos, reach, prefers, 0, spared)
 		if preferred != null:
 			return preferred
 	var best: Enemy = null
 	for enemy: Enemy in s.enemies:
-		if enemy.alive and enemy.pos.y > TOP_EDGE and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
+		if enemy.alive and enemy != visitor and enemy.pos.y > TOP_EDGE and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
 				and enemy.pos.distance_to(pos) <= reach * enemy.sight and not spared.has(enemy):
 			best = enemy
 	return best

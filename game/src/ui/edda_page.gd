@@ -180,8 +180,9 @@ func _next_row(y: float) -> float:
 ## Numbers of what an enemy can do, all together.
 func _abilities() -> Dictionary:
 	var result: Dictionary = {}
-	for ability: String in ["segments", "dive", "heal", "blast", "limbs"]:
+	for ability: String in ["segments", "dive", "heal", "blast", "limbs", "flex", "charge", "gift"]:
 		result.merge(_content.enemies[id][ability])
+	result["gnaws"] = _content.enemies[id]["gnaws"]
 	return result
 
 

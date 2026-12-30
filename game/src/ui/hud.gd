@@ -10,6 +10,7 @@ const FORECAST := Rect2(187, TOUCH_TOP, 83, UiKit.TOUCH)
 ## Room of the forecast in its button, and between who comes and the next one.
 const FORECAST_WIDTH := 80.0
 const FORECAST_GAP := 4.0
+const FEATHER := "ui/feather"
 ## A number starts over the corner of its portrait.
 const NUMBER_OVERLAP := 3.0
 ## The sign of a boss covers only the edge of its portrait, on the left.
@@ -57,11 +58,12 @@ func refresh() -> void:
 		_show_forecast(coming(_battle.simulation))
 
 
-## Who comes with the next wave: {"enemy", "count", "guardian", "boss", "rune"}, one for each
-## type and one for the boss, the guardian first and then the one that carries the rune.
+## Who comes with the next wave: {"enemy", "count", "guardian", "boss", "rune", "visitor"}, one for each
+## type and one for the boss, the visitor first, then the guardian and the one that carries the rune.
 static func coming(simulation: Simulation) -> Array[Dictionary]:
 	var groups: Array = simulation.next_wave()
 	var result: Array[Dictionary] = []
+	var first: Array[Dictionary] = []
 	if groups.is_empty():
 		return result
 	var rune: String = simulation.next_rune()
@@ -72,13 +74,14 @@ static func coming(simulation: Simulation) -> Array[Dictionary]:
 		var is_boss: bool = groups[i].get("boss", false)
 		var same: Array = result.filter(func(item: Dictionary) -> bool: return item["enemy"] == type and item["boss"] == is_boss)
 		if same.is_empty():
-			same = [{"enemy": type, "count": 0, "guardian": false, "boss": is_boss, "rune": ""}]
+			same = [{"enemy": type, "count": 0, "guardian": false, "boss": is_boss, "rune": "", "visitor": false}]
 			result.append(same[0])
 		same[0]["count"] += groups[i]["count"]
 		same[0]["guardian"] = same[0]["guardian"] or groups[i].has("unlocks")
 		if i == carrier:
 			same[0]["rune"] = rune
-	var first: Array[Dictionary] = []
+	if s.waves_started == s.visitor_wave:
+		first.append({"enemy": s.level["visitor"]["enemy"], "count": 1, "guardian": false, "boss": false, "rune": "", "visitor": true})
 	for wanted: Callable in [func(item: Dictionary) -> bool: return item["guardian"], func(item: Dictionary) -> bool: return item["rune"] != "" and not item["guardian"], func(item: Dictionary) -> bool: return item["rune"] == "" and not item["guardian"]]:
 		first.append_array(result.filter(wanted))
 	return first
@@ -95,7 +98,7 @@ func _show_forecast(types: Array[Dictionary]) -> void:
 		shown -= 1
 	var at := Vector2(FORECAST_WIDTH - _forecast_width(types, shown), 10.0 - TOUCH_TOP)
 	for i: int in shown:
-		add_portrait(_next, at + Vector2(portrait_size(types[i]["enemy"]).x / 2.0 + sign_width(types[i]), 0.0), types[i])
+		add_portrait(_next, at + Vector2(_picture_size(types[i]).x / 2.0 + sign_width(types[i]), 0.0), types[i])
 		at.x += _width(types[i]) + FORECAST_GAP
 	if shown < types.size():
 		UiKit.title(_next, at - Vector2(0.0, 3.0), _others(types, shown))
@@ -117,8 +120,12 @@ static func _others(types: Array[Dictionary], shown: int) -> String:
 
 ## A portrait with its number.
 static func _width(item: Dictionary) -> float:
-	var number: float = 0.0 if item["guardian"] else UiKit.text_width(str(item["count"]), UiKit.SAGA) - NUMBER_OVERLAP
-	return portrait_size(item["enemy"]).x + number + sign_width(item)
+	var number: float = 0.0 if item["guardian"] or item["visitor"] else UiKit.text_width(str(item["count"]), UiKit.SAGA) - NUMBER_OVERLAP
+	return _picture_size(item).x + number + sign_width(item)
+
+
+static func _picture_size(item: Dictionary) -> Vector2:
+	return SpriteSheet.find(FEATHER).frame_size if item["visitor"] else portrait_size(item["enemy"])
 
 
 static func sign_width(item: Dictionary) -> float:
@@ -126,7 +133,11 @@ static func sign_width(item: Dictionary) -> float:
 
 
 ## Portrait with the number on the right and the rune of the elite on the left.
+## A visitor is announced only by a feather.
 static func add_portrait(parent: Control, middle: Vector2, item: Dictionary) -> void:
+	if item["visitor"]:
+		Icon.create(parent, middle.round(), "feather")
+		return
 	var picture: Control = portrait(item["enemy"])
 	parent.add_child(picture)
 	picture.position = (middle - picture.size / 2.0).round()

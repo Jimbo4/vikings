@@ -144,7 +144,8 @@ func test_kraken_takes_the_wide_passages_while_there_are() -> void:
 	for is_closed: bool in [false, true]:
 		var seen: Dictionary = {}
 		for match_seed: int in 20:
-			var simulation := Simulation.new(content_with({"levels.fjord_03.waves": waves, "levels.fjord_03.difficulties": {}}), "fjord_03", match_seed)
+			var simulation := Simulation.new(content_with({"levels.fjord_03.waves": waves, "levels.fjord_03.difficulties": {},
+					"levels.fjord_03.visitor": {"enemy": "phoenix", "chance": 0.0, "first_wave": 1, "last_wave": 1}}), "fjord_03", match_seed)
 			if is_closed:
 				simulation.state.grid.place_raft(0, [Vector2i(1, 4), Vector2i(2, 4), Vector2i(8, 4), Vector2i(9, 4)] as Array[Vector2i])
 			simulation.apply({"type": "start_wave"})

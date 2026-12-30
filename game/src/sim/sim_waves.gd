@@ -214,6 +214,8 @@ static func pieces_of(enemy: Enemy) -> Array[Enemy]:
 ## Puts on the field an enemy whose position is already set. Without a route it takes
 ## the shortest one, or flies to the closest shore.
 static func enter(s: SimState, enemy: Enemy) -> void:
+	if s.content.enemies[enemy.type]["crosses"]:
+		s.visitor = enemy
 	if enemy.way.is_empty():
 		enemy.way = SimActs.shortest_way(s, enemy)
 	if enemy.landing == Vector2.INF:

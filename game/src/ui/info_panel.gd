@@ -100,12 +100,17 @@ func _refresh_wave() -> void:
 		return
 	UiKit.title(_page, Vector2(12, 8), tr("ui.wave").format({"wave": simulation.state.waves_started + 1}))
 	var types: Array[Dictionary] = Hud.coming(simulation)
-	# A line for the boss leaves less room to the others.
-	var has_boss: bool = types.any(func(item: Dictionary) -> bool: return item["boss"])
-	var first: float = 38.0 if has_boss else 32.0
-	var step: float = 18.0 if has_boss else 21.0
-	if has_boss:
-		UiKit.line(_page, Vector2(12, 20), tr("ui.notches"))
+	# A line for the boss or for the visitor, never together, leaves less room to the others.
+	var news: String = ""
+	for item: Dictionary in types:
+		if item["boss"]:
+			news = tr("ui.notches")
+		elif item["visitor"]:
+			news = tr("enemy.%s.hint" % item["enemy"])
+	var first: float = 38.0 if news != "" else 32.0
+	var step: float = 18.0 if news != "" else 21.0
+	if news != "":
+		UiKit.line(_page, Vector2(12, 20), news)
 	# One or two have room for their names.
 	var columns: int = 1 if types.size() <= 2 else 4
 	var place: int = 0
@@ -119,7 +124,7 @@ func _refresh_wave() -> void:
 		var data: Dictionary = simulation.state.content.enemies[types[i]["enemy"]]
 		var layers: Array = [data["layer"]] + ([] if data["dive"].is_empty() else ["submerged"])
 		# Who has no number leaves its place.
-		var beside: float = 21.0 if types[i]["guardian"] else 27.0
+		var beside: float = 21.0 if types[i]["guardian"] or types[i]["visitor"] else 27.0
 		LayerMarks.create(_page, middle + Vector2(beside + (layers.size() - 1) * LayerMarks.STEP / 2.0, -3.0), layers)
 		UiKit.hearts(_page, middle + Vector2(beside - 3.0, 6.0), data["vikings"])
 		# A long row of hearts takes the next place too.

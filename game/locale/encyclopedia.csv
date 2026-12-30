@@ -76,7 +76,6 @@ enemy.raven_chief.bad.01,Arrows are enough,Bastano le frecce
 enemy.elder_drake.good.01,The most life of all the Guardians,Il Guardiano con più vita
 enemy.elder_drake.good.02,Carries a tower for you,Ti porta una torre
 enemy.elder_drake.bad.01,So slow you can prepare,Così lento che puoi prepararti
-enemy.elder_drake.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"
 rune.kenaz.good.01,Keeps burning for a few seconds,Brucia ancora per qualche secondo
 rune.kenaz.bad.01,Fire elites don't feel it,L'élite del fuoco non lo sente
 rune.isa.short,The shot chills and slows down.,Il colpo raffredda e rallenta.
@@ -118,6 +117,24 @@ bindrune.flock.numbers,Each shot: +{damage_factor} damage over Berkano,Ogni colp
 bindrune.odin_spear.numbers,+{per_cell} damage for each cell of distance,+{per_cell} di danno per ogni casella di distanza
 bindrune.open_sky.numbers,Jumps reach {range_factor} times as far,I salti arrivano {range_factor} volte più lontano
 bindrune.long_wave.numbers,Sweeps whoever is within {radius} cells behind,Travolge chi è dietro entro {radius} caselle
+enemy.werewolf.good.01,"Every {interval} s it poses: {pose} s later the towers within {range} cells go out for {duration} s","Ogni {interval} s si mette in posa: {pose} s dopo spegne per {duration} s le torri entro {range} caselle"
+enemy.werewolf.bad.01,Ice or a push during the pose spoil it,Gelo e spinte durante la posa la rovinano
+enemy.whale.good.01,"Below for {down} seconds, above for {up}","Sotto per {down} secondi, sopra per {up}"
+enemy.whale.bad.01,A spout warns you {spout} s before it comes up,Uno spruzzo avvisa {spout} s prima che riemerga
+enemy.whale.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"
+enemy.phoenix.good.01,"Brought down, it brings a fallen viking back","Abbattuta, fa rialzare un vichingo caduto"
+enemy.phoenix.good.02,"With the whole crew on the shore, it leaves {gold} coins","Con la ciurma al completo, lascia {gold} monete"
+enemy.phoenix.bad.01,"Once in a match at most, and a feather announces it","Al massimo una a partita, e la annuncia una piuma"
+enemy.phoenix.bad.02,"It leaves, without hurting anybody","Se ne va, senza far male a nessuno"
+enemy.king_beaver.good.01,"Takes the shortest way, as if empty rafts were water","Fa la strada più corta, come se le zattere vuote fossero acqua"
+enemy.king_beaver.good.02,"Pushes don't move it, ice only slows it down","Le spinte non lo muovono, il gelo lo rallenta soltanto"
+enemy.king_beaver.bad.01,"Stops {gnaws} s to eat an empty raft, never one with a tower","Si ferma {gnaws} s a mangiare una zattera vuota, mai una con una torre"
+enemy.king_beaver.bad.02,Every notch you break saves a viking,Ogni tacca spezzata salva un vichingo
+enemy.great_walrus.good.01,"Aims for {aim} s, then slides straight on","Prende la mira per {aim} s, poi scivola dritto"
+enemy.great_walrus.good.02,"Breaks the slab it hits, unless Isa holds it","Rompe la lastra che colpisce, se Isa non la tiene"
+enemy.great_walrus.good.03,"Pushes don't move it, ice only slows it down","Le spinte non lo muovono, il gelo lo rallenta soltanto"
+enemy.great_walrus.bad.01,The first bank or slab stuns it for {stun} s,La prima sponda o lastra lo stordisce per {stun} s
+enemy.great_walrus.bad.02,Every notch you break saves a viking,Ogni tacca spezzata salva un vichingo
 enemy.kraken.good.01,"A tentacle every {interval} seconds, {most} at most","Un tentacolo ogni {interval} secondi, al massimo {most}"
 enemy.kraken.good.02,"Pushes don't move it, ice only slows it down","Le spinte non lo muovono, il gelo lo rallenta soltanto"
 enemy.kraken.bad.01,Each tentacle you cut costs it {toll} of its life,Ogni tentacolo tagliato gli costa il {toll} della vita

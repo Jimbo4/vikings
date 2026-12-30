@@ -151,11 +151,11 @@ func _add_node(id: String) -> void:
 	Icon.create(button, middle, "tree/node_" + id)
 	if costs.size() > 1:
 		for i: int in costs.size():
-			UiKit.panel(button, Rect2(middle + Vector2(i * 8.0 - 7.0, -20.0), Vector2(6, 6)), Palette.SPARKS if i < grade else Palette.STONE_DARK)
+			UiKit.panel(button, Rect2(middle + Vector2(i * 8.0 - 7.0, -23.0), Vector2(6, 6)), Palette.SPARKS if i < grade else Palette.STONE_DARK)
 	# The price of the chosen one is on the button below.
 	if id != node and refusal != WorldTree.COMPLETE:
-		UiKit.dim(UiKit.title(button, middle + Vector2(-3, 16), str(_tree.price(_content, id)), UiKit.RIGHT), refusal == WorldTree.POOR)
-		UiKit.dim(Icon.create(button, middle + Vector2(5, 20), "ruby"), refusal == WorldTree.POOR)
+		UiKit.dim(UiKit.title(button, middle + Vector2(-3, 19), str(_tree.price(_content, id)), UiKit.RIGHT), refusal == WorldTree.POOR)
+		UiKit.dim(Icon.create(button, middle + Vector2(5, 23), "ruby"), refusal == WorldTree.POOR)
 
 
 ## Ratatoskr leans on the edge: he is behind it, his paws are in front.

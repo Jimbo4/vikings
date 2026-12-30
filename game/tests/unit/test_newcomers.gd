@@ -140,6 +140,47 @@ func test_it_comes_in_about_as_many_matches_as_it_should() -> void:
 	equal(_match(0.5, 7).state.visitor_wave, _match(0.5, 7).state.visitor_wave, "it depends on the seed")
 
 
+func test_a_feather_announces_it() -> void:
+	var simulation: Simulation = _match()
+	var is_announced: Callable = func() -> Array: return Hud.coming(simulation).map(func(item: Dictionary) -> bool: return item["visitor"])
+	equal(is_announced.call(), [false], "not the first wave")
+	simulation.state.waves_started = 1
+	equal(is_announced.call(), [true, false], "first of all in its own")
+	simulation.state.waves_started = 2
+	equal(is_announced.call(), [false], "nor the last")
+
+
+## Only who reaches fliers, and only once the player can see it.
+func test_towers_aim_at_it_first() -> void:
+	for type: String in ["archer", "catapult"]:
+		var lab: Simulation = Laboratory.create(content_with(), 1)
+		var s: SimState = lab.state
+		var tower: Tower = Laboratory.add_tower(lab, type, Vector2i(1, 7))
+		var skiff: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(2.5, 8.5), {"speed": 0.0, "hp": 100000.0})
+		var raven: Enemy = Laboratory.add_enemy(lab, "hel_raven", Vector2(2.5, 8.0), {"speed": 0.0, "hp": 100000.0})
+		var phoenix: Enemy = SimWaves.create_enemy(s, "phoenix")
+		SimVisitor.place(s, phoenix, [0.4, 0.4, 0.0])
+		SimWaves.enter(s, phoenix)
+		var target: Callable = func() -> Enemy: return SimCombat.pick_target(s, tower.pos, 6.0, tower.profile.targets, tower.profile.prefers)
+		check(target.call() in [skiff, raven], type + ": not yet over the map")
+		phoenix.pos = Vector2(0.5, 6.5)
+		equal(target.call() == phoenix, bool(tower.profile.targets & Enemy.LAYER_FLYING), type)
+		phoenix.alive = false
+		check(target.call() in [skiff, raven], type + ": then the others")
+
+
+func test_it_never_comes_with_a_boss() -> void:
+	var content: Content = Content.load_default()
+	for level: String in content.levels:
+		var count: int = 0
+		for match_seed: int in 100:
+			var s: SimState = Simulation.new(content, level, match_seed, {"difficulty": Difficulty.MEDIUM}).state
+			if s.visitor_wave >= 0:
+				count += 1
+				check(s.visitor_wave in range(7, 18) and not s.level["waves"][s.visitor_wave]["guardian"].get("boss", false), "%s: wave %d" % [level, s.visitor_wave + 1])
+		check(count in range(35, 66), "%s: %d of 100" % [level, count])
+
+
 func test_wrong_visitors_are_refused() -> void:
 	for change: Dictionary in [{"enemy": "hel_raven"}, {"first_wave": 3}, {"last_wave": 9}]:
 		check(not _with_visitor(change).is_valid(), "accepted %s" % change)

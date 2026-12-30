@@ -127,6 +127,17 @@ func test_every_page_fits() -> void:
 	TranslationServer.set_locale("it")
 
 
+## Who is hit lights up for an instant, not until the page is turned.
+func test_a_hit_does_not_stay_white() -> void:
+	var scene := EddaScene.new(Content.load_default(), "tower", "archer", EddaPage.SCENE.size)
+	var lit: int = 0
+	for i: int in 200:
+		scene.advance(i * 0.05)
+		lit += int(scene._simulation.state.enemies.any(func(enemy: Enemy) -> bool: return scene._actors.feel.is_lit(enemy.id)))
+	check(lit > 0 and lit < 100, "white for %d moments of 200" % lit)
+	scene.free()
+
+
 ## G-15: what is written is what the game does, in seconds of a clock.
 func test_numbers_come_from_the_data() -> void:
 	var content: Content = Content.load_default()

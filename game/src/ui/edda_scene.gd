@@ -16,6 +16,11 @@ const RINGS := 60
 const ISLAND: Dictionary = {6: "....RRR....", 7: "....RRR....", 8: ".....RR...."}
 ## A monster swims around two tongues of land.
 const BENDS: Dictionary = {4: "RRRRRRR....", 5: "RRRRRR.....", 9: "....RRRRRRR", 10: ".....RRRRRR"}
+## Who slides runs into a bank before leaving the window.
+const BANK: Dictionary = {6: "RR.........", 7: "RR.........", 8: "R.........."}
+## Where the way of a monster is narrow: a raft here is on it, and a tower is close to it.
+const NARROW: Array[Vector2i] = [Vector2i(0, 9), Vector2i(1, 9), Vector2i(2, 9), Vector2i(3, 9)]
+const BESIDE := Vector2i(5, 9)
 const GUESTS: Dictionary = {"floating": ["skiff", "shield_ship"], "submerged": ["eel"], "flying": ["hel_raven"]}
 ## Guests last longer than in a match.
 const GUEST_HP := 3.0
@@ -47,6 +52,8 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 	_end = (_layout.size.y - _layout.field.y) / _layout.cell + 1.5
 	var grips: bool = kind == "enemy" and content.enemies[id]["grips"]
 	var pieces: Dictionary = BENDS if kind == "enemy" and not grips else ISLAND
+	if kind == "enemy" and not content.enemies[id]["charge"].is_empty():
+		pieces = BENDS.merged(BANK)
 	var map: Array[String] = []
 	for y: int in SimGrid.MAX_HEIGHT:
 		var last: bool = y == SimGrid.MAX_HEIGHT - 1
@@ -70,6 +77,8 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 			_entries = [PAIR[0]]
 		"enemy":
 			_cast = [id]
+			if not content.enemies[id]["flex"].is_empty():
+				Laboratory.add_tower(_simulation, "spearman", BESIDE)
 			# Just above the window, so that it is not empty for long.
 			_entries = [Vector2i(5, maxi(floori(-_layout.field.y / _layout.cell) - 2, 0))]
 		"tower":
@@ -87,7 +96,7 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 	for i: int in int((LONGEST_START if kind == "enemy" else HEAD_START) * SimState.TICK_RATE):
 		_step()
 		# The page of a monster opens with the monster in the middle.
-		if kind == "enemy" and _simulation.state.enemies.any(func(enemy: Enemy) -> bool: return enemy.pos.y >= MIDDLE.y):
+		if kind == "enemy" and _simulation.state.enemies.any(func(enemy: Enemy) -> bool: return enemy.pos.y >= MIDDLE.y and enemy.pos.x > 1.0):
 			break
 	_simulation.take_events()
 
@@ -103,7 +112,11 @@ func advance(now: float) -> void:
 		_step()
 		for event: Dictionary in _simulation.take_events():
 			_actors.show_event(event)
+			if event["type"] == "raft_eaten":
+				_terrain.refresh()
+	_terrain.show_gnawed(SimActs.gnawed(_simulation.state))
 	_terrain.advance(now)
+	_actors.feel.advance(now)
 	_actors.advance(_clock, _pending)
 
 
@@ -128,8 +141,18 @@ func _send(s: SimState) -> void:
 	if s.content.enemies[type]["grips"]:
 		SimTentacles.rise(s, SimWaves.create_enemy(s, type), SimGrid.center(entry) + Vector2.LEFT, INF)
 		return
+	if s.content.enemies[type]["gnaws"] > 0.0 and not s.grid.has_raft(NARROW[0]):
+		s.grid.place_raft(0, NARROW)
+		_terrain.refresh()
 	var hp: float = s.content.enemies[type]["hp"] * GUEST_HP
-	var enemy: Enemy = Laboratory.add_enemy(_simulation, type, SimGrid.center(entry), {"hp": hp} if _entries.size() > 1 else {})
+	var is_guest: bool = _entries.size() > 1 or not s.towers.is_empty()
+	if s.content.enemies[type]["crosses"]:
+		var visitor: Enemy = SimWaves.create_enemy(s, type)
+		var height: float = (MIDDLE.y + 0.5 - SimVisitor.ROWS_ABOVE) / (s.grid.height - SimVisitor.ROWS_ABOVE - SimVisitor.ROWS_BELOW)
+		SimVisitor.place(s, visitor, [height, height, 0.0])
+		SimWaves.enter(s, visitor)
+		return
+	var enemy: Enemy = Laboratory.add_enemy(_simulation, type, SimGrid.center(entry), {"hp": hp} if is_guest else {})
 	enemy.unlocks = Figure.tower_of(type, s.content)
 
 

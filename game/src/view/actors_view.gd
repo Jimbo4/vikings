@@ -172,15 +172,15 @@ func _draw_tower(tower: Tower) -> void:
 	if tower.sunk:
 		return
 	if tower.disabled_ticks > 0 and tower.held_by == 0:
-		var smoke: SpriteSheet = SpriteSheet.find("effects/zone_steam")
-		if smoke != null:
-			smoke.draw(self, smoke.frame_at(smoke.pick(["loop"]), motion.clock, tower.id), layout.to_canvas(tower.pos) - Vector2(0.0, 8.0))
+		var stars: SpriteSheet = SpriteSheet.find("effects/stars")
+		var sheet: SpriteSheet = SpriteSheet.find("towers/" + tower.type)
+		if stars != null and sheet != null:
+			var top: float = sheet.height("idle_%d" % tower.grade) - TOWER_DROP.y
+			stars.draw(self, stars.frame_at("loop", motion.clock, tower.id), layout.to_canvas(tower.pos) - Vector2(0.0, top))
 
 
 static func _tint(tower: Tower) -> Color:
-	if tower.held_by > 0:
-		return WRAPPED
-	return DISABLED if tower.disabled_ticks > 0 else Color.WHITE
+	return WRAPPED if tower.held_by > 0 or tower.disabled_ticks > 0 else Color.WHITE
 
 
 ## Shared with the placement preview.
