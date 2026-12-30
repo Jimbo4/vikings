@@ -20,14 +20,13 @@
 - M2 gruppo A approvato (088a6d7), difetti corretti (e65d6c1).
 - M2 gruppo B, punto 1: il bot gioca il livello 2 (valuta la rotta con entrambi i gruppi di lastre, sa che il Braciere scioglie), usa nodi, offerte di 1-3 rune e cambio d'offerta. `rune_measure.gd` prova Laguz, spinte e torri che colpiscono solo i volanti.
 - M2 gruppo R, punto 1: il tocco su Medio perso dopo la vittoria è un difetto della prova, non del gioco. Se il mouse vero si muove sulla finestra tra pressione e rilascio, Godot annulla il tocco (riprodotto sempre, anche in e65d6c1). `real_launch.gd` ora ignora il puntatore vero.
-- M2 gruppo R, punto 2: `qa/reports/m2-group-r.md`, su 6b5c9ce. Bot adeguato (rune sulla singola torre, élite, immersione, Idolo e Totem), stili `random_cells` e `detour`, nuovo `rune_worth.gd`.
+- M2 gruppo R, punto 2: `qa/reports/m2-group-r.md`, su 6b5c9ce. Bot adeguato (rune sulla singola torre, élite, immersione, Idolo e Totem), stili `random_cells` e `detour`, nuovo `rune_worth.gd`. Proposta accettata (D-040). `real_launch.gd` adeguato a menù, sacca e sostituzione delle rune.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Quando DEV applica i valori: controllo rapido di medio e difficile, livello 1, e del livello 2 a difficile (mai misurato con le regole nuove).
-- [ ] Adeguare `real_launch.gd` a Lanciere, sacca delle rune e menù nuovo, prima del passo 6 di DEV.
+- [ ] Quando DEV avvisa che i valori di D-040 sono su `main`: solo livello 1, 40 partite per caso: difficile `mixed` e `no_rafts`, medio `example`, difficile con solo Raidho e solo Uruz (`rune_worth.gd --only=runes`). Prima il bot deve contare la portata in più delle torri su zattera (`raft_reach`) in `tower_value.gd`. Se le zattere danno meno di 15 punti, proporre solo il valore giusto di `raft_reach`. Se `test_rune_sum.gd` fallisce ancora, dirlo a DEV.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere

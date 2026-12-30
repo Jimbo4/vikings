@@ -6,7 +6,7 @@ extends SceneTree
 ##
 ## With PREFIX it saves PREFIX_<step>.png. Useful sizes: 432x936, 450x800, 768x1024.
 ## Without --max-fps a covered window runs too fast and touches get lost.
-## Gold and the third set of runes are set by hand, to reach every panel.
+## Gold is set by hand, to reach every panel.
 ## The progress goes to a file of its own, never to the one of the player.
 
 const CALM_SECONDS := 0.6
@@ -15,6 +15,9 @@ const SAVE := "user://real_launch.json"
 var _battle: Battle
 var _prefix: String = ""
 var _failures: int = 0
+## Runes taken from the bag to the first tower, and those that they replaced.
+var _inscribed: int = 0
+var _replaced: int = 0
 
 
 func _initialize() -> void:
@@ -38,10 +41,12 @@ func _run() -> void:
 		_check(false, "the main scene opens the battle")
 	else:
 		await _look("title")
-		var play: Button = _button_with_text(tr("ui.play"))
-		_check(play != null, "the title offers to play")
-		if play != null:
-			await _touch(play.get_global_rect().get_center())
+		for page: String in ["ui.yggdrasil", "encyclopedia.title"]:
+			await _visit(page)
+		var levels: Button = _button_with_text(tr("ui.levels"))
+		_check(levels != null, "the title leads to the levels")
+		if levels != null:
+			await _touch(levels.get_global_rect().get_center())
 			await _calm()
 			await _look("map")
 			await _press("level_easy")
@@ -57,16 +62,31 @@ func _run() -> void:
 	quit(1 if _failures > 0 else 0)
 
 
+## A page of the menu, and back to the title (G-31).
+func _visit(page: String) -> void:
+	var button: Button = _button_with_text(tr(page))
+	_check(button != null, "the title leads to " + page)
+	if button == null:
+		return
+	await _touch(button.get_global_rect().get_center())
+	await _calm()
+	_check(_button_with_text(tr("ui.levels")) == null, page + " opens")
+	await _look(page.get_slice(".", 1) if page.begins_with("ui.") else "encyclopedia")
+	await _press("back")
+	await _calm()
+	_check(_button_with_text(tr("ui.levels")) != null, page + " goes back to the title")
+
+
 func _build_and_buy() -> void:
 	var state: SimState = _battle.simulation.state
 	state.gold += 60
 	await _frames(3)
 	var goal: Vector2 = SimGrid.center(_free_cell())
-	await _drag("lookout", goal, "dragging")
+	await _drag("spearman", goal, "dragging")
 	_check(state.towers.size() == 1, "tower dragged to the field")
 	await _press("undo")
 	_check(state.towers.is_empty(), "tower taken back")
-	await _drag("lookout", goal)
+	await _drag("spearman", goal)
 	_check(state.towers.size() == 1, "tower dragged again")
 	var move: Dictionary = _raft_move()
 	var card: String = "raft_" + state.rafts[0]
@@ -109,25 +129,25 @@ func _play_waves() -> void:
 	var state: SimState = _battle.simulation.state
 	_fortify()
 	Engine.time_scale = 6.0
-	var offers: int = 0
 	var limit: float = _battle.real_clock + 600.0
 	while not state.is_over() and _battle.real_clock < limit:
 		await _frames(2)
-		var window: Modal = _open_window()
-		if window is RuneWindow:
-			offers += 1
-			await _take_rune(offers)
-		elif window != null:
+		if _open_window() != null:
 			await _calm()
 			await _look("discovery")
 			await _touch(_buttons()[0].get_global_rect().get_center())
 		elif state.phase == SimState.PHASE_INTERMISSION:
 			_fortify()
 			await _frames(3)
-			await _press("play")
+			await _use_runes()
+			# A fusion may have opened its window, or the wait may be over.
+			if _open_window() == null and state.phase == SimState.PHASE_INTERMISSION:
+				await _press("play")
 	Engine.time_scale = 1.0
 	_check(state.is_over(), "the match ends")
-	_check(offers == state.level["rune_offers_after_waves"].size(), "%d rune offers" % offers)
+	_check(_inscribed == 3 and _replaced == 1, "runes dragged: %d in a free slot, %d in place of another" % [_inscribed, _replaced])
+	var found: int = state.runes.size() + _inscribed + _replaced
+	_check(found == state.waves_started, "%d runes found in %d waves" % [found, state.waves_started])
 
 
 ## Every free place gets a tower and every tower its best grade, to see all the waves.
@@ -142,31 +162,28 @@ func _fortify() -> void:
 				pass
 
 
-## From the third offer on the tower is full, so a rune has to be replaced.
-func _take_rune(number: int) -> void:
+## Drags runes from the bag to the first tower, until it is full and one is replaced.
+func _use_runes() -> void:
 	var state: SimState = _battle.simulation.state
-	var held: Array = state.inscriptions["lookout"]
-	if number >= 3:
-		held.assign(["kenaz", "berkano", "isa"])
-		state.offers[0].assign(["thurisaz", "hagalaz"])
-		_open_window().open_next()
-	await _calm()
-	await _look("offer%d" % number)
-	var rune: String = state.offers[0][0]
-	var before: int = held.size()
-	await _press("runes_large/" + rune)
-	await _look("rune%d" % number)
-	await _press("lookout")
-	if number >= 3:
-		await _look("replace%d" % number)
-		await _press("close")
-		_check(state.offers[0].has(rune) and state.runes.is_empty(), "leaving the exchange keeps the offer")
-		await _press("runes_large/" + rune)
-		await _press("lookout")
-		await _press("runes_large/kenaz")
-		_check(held == [rune, "berkano", "isa"], "rune replaced: %s" % [held])
-	else:
-		_check(held.size() == before + 1 and held[-1] == rune, "rune inscribed: %s" % [held])
+	var tower: Tower = state.towers[0]
+	for rune: String in state.runes.duplicate():
+		if _replaced > 0 or _open_window() != null:
+			return
+		if tower.runes.has(rune):
+			continue
+		var before: Array = tower.runes.duplicate()
+		await _drag("runes/" + rune, tower.pos, "rune%d" % (_inscribed + 1))
+		if before.size() < tower.grade:
+			_inscribed += 1
+			_check(tower.runes.size() == before.size() + 1 and tower.runes[-1] == rune, "rune inscribed: %s" % [tower.runes])
+		else:
+			_check(tower.runes == before, "a full tower asks which rune to replace")
+			await _look("replace")
+			await _press("runes_large/" + before[0])
+			_replaced += 1
+			_check(tower.runes[0] == rune and not state.runes.has(before[0]), "rune replaced: %s" % [tower.runes])
+		_battle.cancel()
+		await _frames(3)
 
 
 func _finish() -> void:
