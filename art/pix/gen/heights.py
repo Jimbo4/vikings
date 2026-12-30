@@ -178,7 +178,7 @@ def _spring(c, w, h, n):
     elif (w, h) == (2, 1):
         rock(c, 4, 26, 36, 16, 11, "321"), (cherry(c, 48, foot, 15) if n % 2 else rock(c, 36, 32, 24, 12, 8, "321", "b"))
     elif (w, h) == (1, 2):
-        cherry(c, 18, foot - 2, 16), rock(c, 6, 70, 14, 8, 5, "321")
+        cherry(c, 19, foot - 2, 15), rock(c, 2, 75, 11, 7, 5, "321")
     elif n % 3 == 0:
         cherry(c, 18, foot, 15)
     elif n % 3 == 1:

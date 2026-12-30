@@ -57,6 +57,13 @@ def _notch(x: int, variant: int, width: int = 4, most: int = 3) -> int:
     return int(_hash(x // width, variant, 5) * (most + 1))
 
 
+def _ripple(x: int, y: int) -> float:
+    """From 0 to 2: how much an edge drawn on the ground wavers. It changes by less than a pixel per pixel,
+    or bits of the edge come off, and it repeats with the tiles."""
+    turn = math.tau * 4 / TILE
+    return 1 + math.sin(x * turn) * math.cos(y * turn)
+
+
 # Fronts: colour of a pixel `up` px over the water on a front `high` px tall.
 
 def _rock(x, up, high, variant, a, b):
@@ -95,14 +102,14 @@ def bank(top: str, rim: str, front: str, tones: str, height: int = 13, beside: s
                     continue
                 up = next((k for k in range(1, height + 1) if not inside(x, y + k)), 0)
                 if up:
-                    hang = _notch(x, variant)
+                    hang = min(_notch(x, variant), height // 4)
                     c.set(x, y, rim if up > height - hang else INK if up == height - hang
                           else FRONTS[front](x, up, height, variant, *tones))
                 else:
-                    if glow and distance(mask, x + .5, y + .5, variant=variant) > -2.4 - _notch(x - y, variant, 4, 2):
+                    if glow and distance(mask, x + .5, y + .5, variant=variant) > -2.4 - _ripple(x, y):
                         c.set(x, y, "i")
                         continue
-                    near = distance(mask, x + .5, y + .5, variant=variant) > -3 - _notch(x + y, variant, 5, 1)
+                    near = distance(mask, x + .5, y + .5, variant=variant) > -3 - _ripple(x, y) / 2
                     c.set(x, y, rim if near or not inside(x, y + height + 2) else top)
         if glow and mask == 3:  # only where the front is as wide as the tile: at a corner it would fall on dry land
             _lava_fall(c, inside, height, 9 + 6 * variant)
@@ -163,7 +170,7 @@ def beach(top: str, rim: str, sand: str, wet: str, depth: int = 9):
         for y in range(TILE):
             for x in range(TILE):
                 d = distance(mask, x + .5, y + .5, -1, variant)
-                edge = depth + _notch(x + y, variant, 4, 2)
+                edge = depth + _ripple(x, y)
                 if d < 0:
                     c.set(x, y, wet if d > -3 else sand if d > -edge else rim if d > -edge - 3 else top)
     return _tiles(draw)
