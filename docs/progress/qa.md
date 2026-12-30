@@ -36,7 +36,7 @@
 
 - Gruppo U: `qa/reports/m2-group-u.md`, proposta unica per medio, difficile e Kraken con i tre cuori. Il bot ora stima giuste le Aquile (`SWOOP`); `tower_lab.gd` riparato.
 
-- Proposta del gruppo U approvata (D-057). Bot pronto al gruppo V: `boss_walk.gd` prevede dove Castoro e Tricheco si fermano (provato contro le regole vere, `test_boss_walk.gd`), così il bot compra zattere come esca o ostacolo; conta il tempo che il lupo ruba alle torri e dà più valore a Isa.
+- Proposta del gruppo U approvata (D-057). Bot pronto al gruppo V: `boss_walk.gd` prevede dove Castoro e Tricheco si fermano (provato contro le regole vere, `test_boss_walk.gd`), così il bot compra zattere come esca o ostacolo; conta il tempo che il lupo ruba alle torri e dà più valore a Isa. Prepara la contraerea per la fenice solo dall'ondata che la annuncia (`_visitor()` in `tower_value.gd`).
 
 ## In corso
 Niente. Il giro del gruppo V parte quando DEV avvisa, dopo il passo 4.

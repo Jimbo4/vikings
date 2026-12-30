@@ -2,6 +2,7 @@ extends TestCase
 ## Whole matches played by the QA bot. They check the match, not the balance.
 
 const StyleBot := preload("res://tests/qa/style_bot.gd")
+const TowerValue := preload("res://tests/qa/tower_value.gd")
 const Together := preload("res://tests/qa/together.gd")
 const LEVEL := "fjord_01"
 const LIMIT := 20 * 60 * SimState.TICK_RATE
@@ -79,6 +80,32 @@ func test_styles_keep_their_promise() -> void:
 	equal(plain.state.known_bindrunes, [] as Array[String], "bindrunes of who avoids them")
 	check(played.slice(2).any(func(expert: Simulation) -> bool: return not expert.state.known_bindrunes.is_empty()), "who looks for bindrunes finds one")
 	check(played[1].state.towers.all(func(tower: Tower) -> bool: return tower.grade == 1), "no upgrades")
+
+
+## D-056: the bot prepares for the phoenix when the game announces it, not before, and more
+## when a viking is missing.
+func test_the_visitor_counts_only_once_announced() -> void:
+	var wave: Dictionary = {"bonus": 0, "groups": [{"enemy": "skiff", "count": 1, "interval": 1.0}]}
+	var visitor: Dictionary = {"enemy": "phoenix", "chance": 1.0, "first_wave": 2, "last_wave": 2}
+	var content: Content = content_with({"levels.test": LEVEL_DATA.merged({"waves": [wave, wave, wave], "visitor": visitor}, true)})
+	var simulation := Simulation.new(content, TEST_LEVEL, 1)
+	var value := TowerValue.new(simulation, {})
+	var weights: Callable = func() -> Array: return value._threats().filter(func(threat: Dictionary) -> bool:
+		return threat["data"]["crosses"]).map(func(threat: Dictionary) -> float: return threat["weight"])
+	simulation.state.waves_started = 0
+	equal(weights.call(), [], "a wave before")
+	simulation.state.waves_started = 1
+	equal(weights.call(), [TowerValue.GOLD_GIFT], "nobody is missing")
+	simulation.state.vikings.pop_back()
+	equal(weights.call(), [1.0], "one could come back")
+	simulation.state.unlocked.assign(["archer", "catapult"])
+	simulation.state.hand.assign(["archer", "catapult"])
+	var strength: Callable = func(type: String) -> float:
+		var threats: Array[Dictionary] = value._threats()
+		return value._score([value._new_tower(type, value._free_cells()[0])] as Array[Dictionary], threats)
+	var with_it: float = strength.call("archer")
+	simulation.state.visitor_wave = -1
+	check(with_it > strength.call("archer"), "it makes a tower for fliers worth more")
 
 
 ## G-04: gold is never negative and is always accounted for.

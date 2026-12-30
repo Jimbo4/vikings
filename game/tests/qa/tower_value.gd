@@ -28,6 +28,11 @@ const WAVES_AHEAD := 2
 const DRAGGED := 0.3
 ## Number of the first way of a boss that stops, after those of everybody.
 const BOSS_LANE := 100
+## The same for the visitor, and its rows: from the left side and on the right one.
+const VISITOR_LANE := 200
+const CROSSINGS: Array[Vector2i] = [Vector2i(3, 3), Vector2i(7, 7), Vector2i(3, 10), Vector2i(10, 3)]
+## What bringing it down is worth, in vikings, when none is missing: only some gold.
+const GOLD_GIFT := 0.3
 ## Rafts are too many to try them all: a quick look keeps the most promising.
 const QUICK_REACH := 2.8
 const RAFTS_TRIED := 12
@@ -43,6 +48,8 @@ var _use_runes: bool
 var _ways: Array[Dictionary] = []
 ## The same for who flies.
 var _flights: Array[Dictionary] = []
+## The same for the visitor, from side to side.
+var _crossings: Array[Dictionary] = []
 var _exposure: Dictionary[Array, float] = {}
 ## Ways of the bosses that stop, by their data, with the raft that is being judged: its
 ## cells, and whether a tower stands on it.
@@ -76,6 +83,10 @@ func refresh() -> void:
 			cells.append(Vector2i(roundi(lerpf(columns.x, columns.y, float(y) / (grid.height - 1))), y))
 		flights.append(cells)
 	_flights = lanes(flights)
+	var crossings: Array[Array] = []
+	for rows: Vector2i in CROSSINGS:
+		crossings.append(range(grid.width).map(func(x: int) -> Vector2i: return Vector2i(x, roundi(lerpf(rows.x, rows.y, float(x) / (grid.width - 1))))))
+	_crossings = lanes(crossings)
 	_plan([])
 
 
@@ -349,11 +360,20 @@ func _threats() -> Array[Dictionary]:
 			found[key] = entry
 	var result: Array[Dictionary] = []
 	result.assign(found.values())
+	if _simulation.state.waves_started < waves.size() and _simulation.state.visitor_wave == first:
+		result.append(_visitor(waves[first]["hp_factor"]))
 	var rune: String = _simulation.next_rune()
 	var group: int = SimElites.group_of(_content, waves[first], rune) if rune != "" else -1
 	if group >= 0:
 		result.append(_elite(_content.enemies[waves[first]["groups"][group]["enemy"]], _content.elites[rune], waves[first]["hp_factor"]))
 	return result
+
+
+## Announced only with its wave (D-056): the bot must not know before.
+func _visitor(hp_factor: float) -> Dictionary:
+	var data: Dictionary = _content.enemies[_simulation.state.level["visitor"]["enemy"]]
+	var is_missed: bool = _simulation.state.vikings.size() < _content.vikings.size()
+	return {"data": data, "hp": data["hp"] * hp_factor, "weight": 1.0 if is_missed else GOLD_GIFT, "dodge": 0.0}
 
 
 func _elite(data: Dictionary, elite: Dictionary, hp_factor: float) -> Dictionary:
@@ -393,6 +413,9 @@ func _on_lanes(threats: Array[Dictionary]) -> Array[Dictionary]:
 		if BossWalk.is_needed(threat["data"]):
 			ways = _ways_of_boss(threat["data"])
 			first = BOSS_LANE
+		elif threat["data"]["crosses"]:
+			ways = _crossings
+			first = VISITOR_LANE
 		for i: int in ways.size():
 			var one: Dictionary = threat.duplicate()
 			one["weight"] *= ways[i]["share"]
