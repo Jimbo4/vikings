@@ -17,6 +17,12 @@ const FAN_START := 34.0
 const EAGLE_HEIGHT := 30.0
 ## From the pivot of the harpoon to its tail, where the rope is tied.
 const TAIL := 21.0
+## The ring of a nova: how flat it is, its colours, and its centre above that of the cell.
+const RING_FLATNESS := 0.9
+const RING_WIDTH := 7.0
+const RING_EDGE := 1.0
+const RING_HEIGHT := 14.0
+const RING_POINTS := 96
 
 var canvas: CanvasItem
 var motion: Motion
@@ -29,7 +35,9 @@ func _init(new_canvas: CanvasItem, new_motion: Motion) -> void:
 
 func draw(shot: Projectile) -> void:
 	# The ring of the horn is an effect: see EffectQueue.
-	if shot.profile.wave and shot.generation == 1:
+	if shot.generation == 1 and shot.profile.nova:
+		_draw_ring(shot)
+	if shot.generation == 1 and (shot.profile.wave or shot.profile.slap):
 		return
 	var before: Vector2 = motion.previous.get(shot.id, shot.origin)
 	var ground: Vector2 = motion.layout.to_canvas(before.lerp(shot.pos, motion.blend))
@@ -76,6 +84,18 @@ func draw(shot: Projectile) -> void:
 		canvas.draw_circle(drawn, 2.0, Palette.SNOW)
 	if shot.generation == 1:
 		_draw_rune_layers(LAYERS_OVER, shot.profile, drawn, direction.angle(), shot.id)
+
+
+func _draw_ring(shot: Projectile) -> void:
+	var radius: float = SimCombat.ring_of(shot, 1.0 - motion.blend) * motion.layout.cell
+	if radius < RING_WIDTH:
+		return
+	var center: Vector2 = motion.layout.to_canvas(shot.origin) - Vector2(0.0, RING_HEIGHT)
+	var points: PackedVector2Array = []
+	for i: int in RING_POINTS + 1:
+		points.append(center + Vector2.from_angle(TAU * i / RING_POINTS) * Vector2(radius, radius * RING_FLATNESS))
+	canvas.draw_polyline(points, Palette.SPARKS, RING_WIDTH + 2.0 * RING_EDGE)
+	canvas.draw_polyline(points, Palette.SNOW, RING_WIDTH)
 
 
 ## From the tower to the tail of the harpoon, once it is out.

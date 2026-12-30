@@ -38,6 +38,14 @@ tower.harpoon.short,Pierces in a line and drags the first one back.,Trafigge in 
 tower.harpoon.good.01,"The more in a row, the better",Più sono in fila e meglio è
 tower.harpoon.good.02,"Reaches far, even underwater","Arriva lontano, anche sott'acqua"
 tower.harpoon.bad.01,Slow to reload,Lento a ricaricare
+tower.ragnarok.short,"Charges for long, then hits everyone.","Carica a lungo, poi colpisce tutti."
+tower.ragnarok.good.01,"One wave for sea and sky, underwater too","Un'onda per mare e cielo, anche sott'acqua"
+tower.ragnarok.good.02,Ansuz shortens its charge,Ansuz ne accorcia la carica
+tower.ragnarok.bad.01,Charges only with enemies in sight,Carica solo con nemici in vista
+tower.little_kraken.short,Sits in the water and slaps passers-by.,Sta in acqua e schiaffeggia chi passa.
+tower.little_kraken.good.01,Shuts its cell like a raft,Chiude la sua casella come una zattera
+tower.little_kraken.good.02,Slaps more enemies at once,Schiaffeggia più nemici insieme
+tower.little_kraken.bad.01,Placed only between waves,Si posa solo tra un'ondata e l'altra
 enemy.skiff.good.01,Fast,Veloce
 enemy.skiff.good.02,Comes in groups,Arriva in gruppo
 enemy.skiff.bad.01,Sinks with a few hits,Affonda con pochi colpi
@@ -162,7 +170,7 @@ encyclopedia.layer_dives,Dives at times,A tratti sommerso
 encyclopedia.grade,Grade,Grado
 encyclopedia.cost,Cost,Costo
 encyclopedia.damage,Damage,Danno
-encyclopedia.cooldown,Seconds between shots,Secondi tra i colpi
+encyclopedia.cooldown,Seconds per shot,Secondi tra i colpi
 encyclopedia.range,Range in cells,Portata in caselle
 encyclopedia.burn_dps,Fire each second,Fuoco al secondo
 encyclopedia.slow,Slows by,Rallenta del

@@ -80,7 +80,7 @@ static func _rules() -> Dictionary:
 static func _tower() -> Dictionary:
 	var attack: Dictionary = S.object({
 		"targets": S.list(S.text(LAYERS), 1, 3),
-		"delivery": S.text(["guided", "lob", "swoop", "wave", "gaze", "bolt", "pierce"]),
+		"delivery": S.text(["guided", "lob", "swoop", "wave", "gaze", "bolt", "pierce", "slap", "nova"]),
 	}, {
 		"speed": [S.num(1.0, 19.0), 9.0],
 		"flight_time": [_seconds(), 0.5],
@@ -112,6 +112,10 @@ static func _tower() -> Dictionary:
 	return S.object({"cost": S.integer(1), "attack": attack, "grades": S.list(grade, 4, 4)}, {
 		# Altitudes against which it is enough: a guardian can ask for one of them.
 		"answers": [S.list(S.text(LAYERS), 0, 3), []],
+		# It stands in the water, and shuts its cell like a raft.
+		"in_water": [S.flag(), false],
+		# Finished but not in the game yet: no match, page or count has it.
+		"coming": [S.flag(), false],
 	})
 
 
@@ -222,7 +226,7 @@ static func _rune() -> Dictionary:
 		"volley": {"levels": _levels({"count": S.integer(2, 9), "damage_factor": _factor(), "spread": S.num(0.0, 3.0)})},
 		"surge": {"levels": _levels({"push": S.num(0.0, 5.0)})},
 		"seek": {"levels": _levels({"range": S.num(0.1, 12.0), "haste": S.num(0.0, 5.0)})},
-		"reach": {"levels": _levels({"reach": S.num(0.0, 5.0)})},
+		"reach": {"levels": _levels({"reach": S.num(0.0, 5.0), "charge": S.num(0.0, 5.0)})},
 		"might": {"levels": _levels({"damage_factor": S.num(1.0, 10.0)})},
 	})
 

@@ -3,6 +3,7 @@ extends TestCase
 
 const PHONE := Vector2i(270, 585)
 const ROCK := Vector2i(4, 2)
+const SEA := Vector2i(2, 9)
 
 var _screen: SubViewport
 var _player: ScreenPlayer
@@ -736,21 +737,23 @@ func test_tower_panel_tells_everything() -> void:
 			s.gold = 1000
 			s.hand.assign([type])
 			s.unlocked.assign([type])
-			_battle.play({"type": "build", "tower": type, "cell": ROCK})
+			var cell: Vector2i = SEA if s.content.towers[type]["in_water"] else ROCK
+			_battle.play({"type": "build", "tower": type, "cell": cell})
 			for runes: Array in [[], ["raidho", "berkano", "kenaz"], ["isa", "hagalaz", "laguz"], ["thurisaz", "ansuz", "uruz"], ["kenaz", "isa", "hagalaz"]]:
-				s.tower_at[ROCK].runes.assign(runes)
+				s.tower_at[cell].runes.assign(runes)
 				SimCommands.refresh_profiles(s)
 				_battle.simulation.take_events()
-				_battle.selected = s.tower_at[ROCK]
+				_battle.selected = s.tower_at[cell]
 				_battle.advance(0.0)
 				check(_player.has_text(tr("tower.%s.desc" % type)) and _player.has_text(tr("ui.upgrade")), "%s: line and button" % type)
 				for rune: String in runes:
-					check(_player.has_text(tr("rune.%s.desc" % rune)), "%s: %s" % [type, rune])
+					var is_charge: bool = type == "ragnarok" and rune == "ansuz"
+					check(_player.has_text(tr("rune.reach.charge" if is_charge else "rune.%s.desc" % rune)), "%s: %s" % [type, rune])
 				if runes.has("berkano"):
 					check(_player.has_text("%s, %s: %s" % [tr("bindrune.muspell_fan.name"), tr("bindrune.flock.name"), tr("ui.fusion_damage").format({"share": "200%"})]), "both fusions and their damage")
 				_check_labels(language + " " + type)
 			_battle.selected = null
-			_battle.play({"type": "sell", "cell": ROCK})
+			_battle.play({"type": "sell", "cell": cell})
 		_close()
 	TranslationServer.set_locale("it")
 

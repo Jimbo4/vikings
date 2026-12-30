@@ -74,12 +74,19 @@ func is_rune() -> bool:
 	return rune != ""
 
 
+## A tower that stands in the water: any cell may do, so none is marked.
+func is_afloat() -> bool:
+	return tower_type != "" and simulation.state.content.towers[tower_type]["in_water"]
+
+
 ## Why it cannot even be picked up; empty when it can.
 func refusal() -> String:
 	if is_rune():
 		return "" if simulation.state.runes.has(rune) else "rune_not_owned"
 	if is_raft() and simulation.state.has_enemies():
 		return "enemies_on_field"
+	if is_afloat() and simulation.state.has_enemies():
+		return "only_between_waves"
 	if is_raft() and simulation.state.towers.is_empty():
 		return "raft_before_tower"
 	if not is_raft() and not simulation.state.unlocked.has(tower_type):
@@ -133,6 +140,8 @@ func refresh() -> void:
 
 func free_cells() -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
+	if is_afloat():
+		return result
 	for y: int in simulation.state.grid.height:
 		for x: int in simulation.state.grid.width:
 			var candidate := Vector2i(x, y)
@@ -156,7 +165,7 @@ func _aim_rune(pos: Vector2) -> void:
 func _aim_tower(pos: Vector2) -> void:
 	var best := SimGrid.NO_CELL
 	var best_distance: float = SNAP_DISTANCE
-	for candidate: Vector2i in free_cells():
+	for candidate: Vector2i in _cells_around(pos) if is_afloat() else free_cells():
 		var distance: float = SimGrid.center(candidate).distance_to(pos)
 		if distance < best_distance:
 			best = candidate
@@ -168,6 +177,17 @@ func _aim_tower(pos: Vector2) -> void:
 		cell = best
 		cells = [best]
 		refresh()
+
+
+## Those near a point where a tower in the water can stand.
+func _cells_around(pos: Vector2) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for y: int in range(-1, 2):
+		for x: int in range(-1, 2):
+			var candidate: Vector2i = Vector2i(pos.floor()) + Vector2i(x, y)
+			if SimGrid.center(candidate).distance_to(pos) < SNAP_DISTANCE and SimCommands.water_error(simulation.state, candidate) == "":
+				result.append(candidate)
+	return result
 
 
 ## Tries the pointed position first, then the closest ones around it.

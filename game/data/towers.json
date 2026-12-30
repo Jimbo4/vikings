@@ -108,5 +108,29 @@
       { "cost": 15, "damage": 60, "range": 5.1, "cooldown": 1.8, "drag": 1.0 },
       { "cost": 24, "damage": 96, "range": 5.5, "cooldown": 1.6, "drag": 1.2 }
     ]
+  },
+  "ragnarok": {
+    "cost": 18,
+    "coming": true,
+    "attack": { "targets": ["floating", "submerged", "flying"], "delivery": "nova", "flight_time": 0.6 },
+    "grades": [
+      { "cost": 0, "damage": 120, "cooldown": 18.75 },
+      { "cost": 23, "damage": 210, "cooldown": 18.75 },
+      { "cost": 39, "damage": 360, "cooldown": 18.75 },
+      { "cost": 62, "damage": 580, "cooldown": 18.75 }
+    ]
+  },
+  "little_kraken": {
+    "cost": 6,
+    "coming": true,
+    "in_water": true,
+    "answers": ["submerged"],
+    "attack": { "targets": ["floating", "submerged"], "delivery": "slap", "flight_time": 0.1, "area": 0.8 },
+    "grades": [
+      { "cost": 0, "damage": 13, "range": 1.6, "cooldown": 1.3 },
+      { "cost": 8, "damage": 25, "range": 1.7, "cooldown": 1.3 },
+      { "cost": 13, "damage": 47, "range": 1.8, "cooldown": 1.3 },
+      { "cost": 21, "damage": 84, "range": 1.9, "cooldown": 1.3 }
+    ]
   }
 }

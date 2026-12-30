@@ -12,7 +12,7 @@ func test_index_is_valid_and_names_match_the_content() -> void:
 	var content: Content = content_with()
 	for type: String in content.towers:
 		if not content.towers[type]["attack"].is_empty():
-			var lands: bool = content.towers[type]["attack"]["delivery"] != "wave"
+			var lands: bool = content.towers[type]["attack"]["delivery"] not in ["wave", "nova"]
 			check(bank.sounds.has("fire_" + type) and (not lands or bank.sounds.has("hit_" + type)), "sounds of " + type)
 	for type: String in content.enemies_in_play():
 		var kin: String = content.enemies[type]["kin"]

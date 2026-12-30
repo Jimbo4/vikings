@@ -54,8 +54,10 @@ func _follow_reach(delta: float) -> void:
 	_reach = wanted if _reach == 0.0 else move_toward(_reach, wanted, delta * GROWTH)
 
 
-## Dots around what the tower can reach.
+## Dots around what the tower can reach, unless it is everything.
 func _draw_range(pos: Vector2, reach: float, colour: Color) -> void:
+	if is_inf(reach):
+		return
 	var center: Vector2 = layout.to_canvas(pos)
 	var radius: float = reach * layout.cell
 	var count: int = roundi(TAU * radius / DOT_STEP)

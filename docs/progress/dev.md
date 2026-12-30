@@ -18,7 +18,12 @@
 5. [ ] Valori di QA approvati da GM e prova finale unica.
 6. [x] Musica (U-10): `MusicPlayer`, quattro brani, volumi separati nella pausa; il pulsante del menù spegne o riaccende tutto. Provata nel browser registrando l'uscita e confrontandola con i brani: cambi entro 13 ms dalla posizione giusta, giro senza stacco, silenzio con la pagina nascosta e ripresa dallo stesso punto.
 
-**Prossimo passo:** aspettare la misura di QA sul passo 4 di V. Il gruppo W (albero nuovo, Ragnarok, Piccolo kraken: grafica pronta, note di ART in `docs/progress/art.md` punto 8) parte solo dopo l'uscita di V. I pareri dell'utente passano avanti.
+**In corso, gruppo W** (`docs/m2.md`, D-058; note di ART in `docs/progress/art.md` punto 8). Nulla di visibile finché V non è online.
+1. [x] Ragnarok (`nova`) e Piccolo kraken (`slap`, `in_water`), con testi, pagine dell'Edda, suoni e test. Nascosti da `"coming": true` in `towers.json`. Danni, prezzi dei gradi e Ansuz (carica 35% e 60% più svelta) sono valori di partenza miei. Il kraken colpisce ogni 1,3 s a ogni grado: più svelto, con Laguz e Raidho un colpo su due cadrebbe nel secondo di riposo dopo una spinta (trovato da QA).
+2. [ ] Schermata dell'albero. Con i nodi delle torri: togliere `coming`, aggiungere i nodi `tower` in `yggdrasil.json`, dire nella pagina di Ansuz che accorcia la carica di Ragnarok, chiamare "Scosse e lampi" la voce `ui.shake` (spenta attenua il bianco).
+3. [ ] Nodo del danno, rubini 4/8/14, differenza a chi ha già vinto; poi avviso a QA.
+
+**Prossimo passo:** i valori di V quando GM li approva (passo 5), poi il passo 2 di W. I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

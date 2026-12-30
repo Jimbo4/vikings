@@ -17,6 +17,10 @@ var orbit: float
 var wave: bool
 ## It flies straight through everybody as far as the range.
 var pierce: bool
+## A wave that crosses the whole map, after a long charge that needs enemies in sight.
+var nova: bool
+## It strikes around its target, and nothing flies there.
+var slap: bool
 ## A stare or a bolt: it strikes at once.
 var gaze: bool
 var bolt: bool
@@ -89,7 +93,11 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	profile.attack_range = reach(content, type, grade, boons)
 	profile.cooldown_ticks = stats["cooldown"] * SimState.TICK_RATE
 	profile.area = attack["area"]
-	profile.wave = attack["delivery"] == "wave"
+	profile.nova = attack["delivery"] == "nova"
+	profile.slap = attack["delivery"] == "slap"
+	profile.wave = attack["delivery"] == "wave" or profile.nova
+	if profile.nova:
+		profile.attack_range = INF
 	if profile.wave:
 		profile.area = profile.attack_range
 	profile.push = stats["push"]
@@ -188,6 +196,8 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 				seeks = true
 				seek_range = level["range"]
 				cooldown_ticks /= 1.0 + level["haste"]
+			"reach" when nova:
+				cooldown_ticks /= 1.0 + level["charge"]
 			"reach":
 				attack_range *= 1.0 + level["reach"]
 				if wave:

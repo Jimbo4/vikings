@@ -11,6 +11,10 @@ const STRAY_SHARD_TICKS := 6
 const ABREAST := 0.35
 ## Between two rings of the same volley.
 const WAVE_GAP := 4
+## Tiles that the ring of a nova crosses in its flight: the largest map, corner to corner.
+const NOVA_REACH := 18.0
+## Steps of a charge that can be seen and heard.
+const CHARGE_STEPS := 5
 ## Secondary effects reach every altitude, except under water: see SimDiving.
 const ALL_LAYERS := Enemy.LAYER_FLOATING | Enemy.LAYER_SUBMERGED | Enemy.LAYER_FLYING
 
@@ -111,6 +115,8 @@ static func _pick_targets(s: SimState, tower: Tower) -> Array[Enemy]:
 static func _step_tower(s: SimState, tower: Tower) -> void:
 	if tower.is_off():
 		return
+	if tower.profile.nova and not _charge(s, tower):
+		return
 	if tower.cooldown > 0:
 		tower.cooldown -= 1
 	if tower.cooldown > 0:
@@ -122,7 +128,8 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 	if chosen.is_empty():
 		return
 	tower.last_target = chosen[0].id
-	tower.cooldown += profile.cooldown_ticks
+	if not profile.nova:
+		tower.cooldown += profile.cooldown_ticks
 	if s.last_placement.get("tower") == tower.id:
 		s.last_placement = {}
 	var ids: Array[int] = []
@@ -131,7 +138,7 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 		var chain := HitChain.new()
 		var origin: Vector2 = tower.eagles[i].pos if profile.swoop else tower.pos
 		var damage: float = profile.damage * profile.volley_factor
-		if profile.specials.has("far_strike"):
+		if profile.specials.has("far_strike") and not profile.nova:
 			damage *= 1.0 + profile.specials["far_strike"]["per_cell"] * tower.pos.distance_to(target.pos)
 		var shot: Projectile = _spawn(s, tower.type, profile, origin, target.pos, damage, chain, 1)
 		if shot == null:
@@ -157,6 +164,28 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 				shot.target = target
 			_set_flight(shot, profile.flight_ticks)
 	s.emit("shot_fired", {"tower": tower.id, "projectiles": ids, "target": chosen[0].id})
+
+
+## Goes on only with somebody in sight, and keeps what it has between two waves. True when
+## it is full: it starts again from nothing.
+static func _charge(s: SimState, tower: Tower) -> bool:
+	var profile: ShotProfile = tower.profile
+	if pick_target(s, tower.pos, profile.attack_range, profile.targets) == null:
+		return false
+	var before: int = floori(tower.charge * CHARGE_STEPS)
+	tower.charge += 1.0 / profile.cooldown_ticks
+	if tower.charge >= 1.0:
+		tower.charge = 0.0
+		return true
+	var step: int = floori(tower.charge * CHARGE_STEPS)
+	if step > before:
+		s.emit("charge_step", {"tower": tower.id, "step": step})
+	return false
+
+
+## Radius of the ring of a nova, in tiles, now or some ticks ago.
+static func ring_of(shot: Projectile, ago: float = 0.0) -> float:
+	return NOVA_REACH * clampf(1.0 - (shot.ticks_left + ago) / shot.profile.flight_ticks, 0.0, 1.0)
 
 
 static func _spawn(s: SimState, kind: String, profile: ShotProfile, origin: Vector2, destination: Vector2, damage: float,
@@ -226,6 +255,9 @@ static func _step_projectile(s: SimState, shot: Projectile) -> void:
 	if shot.way != Vector2.ZERO:
 		_pierce(s, shot)
 		return
+	if shot.profile.nova and shot.generation == 1:
+		_spread(s, shot)
+		return
 	if not shot.guided:
 		if shot.target != null:
 			shot.destination = shot.target.pos + shot.aside
@@ -263,6 +295,21 @@ static func _pierce(s: SimState, shot: Projectile) -> void:
 		if enemy.alive and (shot.profile.seeks or not SimElites.dodges(s, enemy)):
 			_strike(s, shot, [enemy], enemy.pos, shot.strikes == 0)
 			shot.strikes += 1
+
+
+## The ring of a nova strikes everybody in sight as it goes over them, whatever their
+## altitude.
+static func _spread(s: SimState, shot: Projectile) -> void:
+	var damage: float = shot.damage
+	for enemy: Enemy in _enemies_near(s, shot.pos, INF if shot.ticks_left == 0 else ring_of(shot), shot.profile.targets):
+		if shot.passed.has(enemy.id) or not enemy.alive or enemy.pos.y <= TOP_EDGE or (enemy == s.visitor and not SimVisitor.is_in_sight(s)):
+			continue
+		shot.passed.append(enemy.id)
+		if shot.profile.specials.has("far_strike"):
+			shot.damage = damage * (1.0 + shot.profile.specials["far_strike"]["per_cell"] * shot.pos.distance_to(enemy.pos))
+		_strike(s, shot, [enemy], enemy.pos, shot.strikes == 0)
+		shot.strikes += 1
+	shot.damage = damage
 
 
 static func _land(s: SimState, shot: Projectile) -> void:

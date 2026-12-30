@@ -143,7 +143,7 @@ func _add_grades(y: float) -> float:
 	var grades: Array = tower["grades"]
 	y = _add_row(y, "cost", "coin", grades.map(func(grade: Dictionary) -> String: return str(tower["cost"] if grade == grades[0] else grade["cost"])))
 	for stat: String in STATS + SPECIAL_STATS:
-		if stat in STATS or grades[0][stat] > 0.0:
+		if grades[0][stat] > 0.0:
 			y = _add_row(y, stat, stat if stat in STATS else "", grades.map(func(grade: Dictionary) -> String: return RealTime.text(_content, stat, grade[stat])))
 	return y + 5.0
 

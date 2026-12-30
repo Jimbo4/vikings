@@ -3,6 +3,8 @@ extends RefCounted
 ## Which sound goes with each event of the simulation. Ids are made from the fields
 ## of the event, so new towers, enemies and zones need no code.
 
+const STEP_PITCH := 0.12
+
 
 static func id_for(event: Dictionary, simulation: Simulation) -> String:
 	match event["type"]:
@@ -23,6 +25,11 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			return event["enemy_type"] if has_voice else "wave_started"
 		"notch_broken":
 			return "notch_break"
+		"charge_step":
+			for tower: Tower in simulation.state.towers:
+				if tower.id == event["tower"]:
+					return tower.type + "_step"
+			return ""
 		"tower_wrapped":
 			return "tentacle"
 		"status_applied":
@@ -60,6 +67,11 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 		"placement_undone":
 			return "ui_close"
 	return event["type"]
+
+
+## Each step of a charge is higher than the one before.
+static func pitch_for(event: Dictionary) -> float:
+	return 1.0 + STEP_PITCH * (event["step"] - 1) if event["type"] == "charge_step" else 1.0
 
 
 ## Shots with an area are heard on the water too.

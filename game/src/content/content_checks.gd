@@ -31,7 +31,9 @@ static func _check_towers(content: Content, errors: PackedStringArray) -> void:
 		var tower: Dictionary = content.towers[id]
 		for i: int in tower["grades"].size():
 			for field: String in ["damage", "range", "cooldown"]:
-				if tower["grades"][i][field] <= 0.0:
+				# A wave that reaches everybody has no range.
+				var is_everywhere: bool = field == "range" and tower["attack"]["delivery"] == "nova"
+				if tower["grades"][i][field] <= 0.0 and not is_everywhere:
 					errors.append("towers.%s.grades[%d].%s: must be above 0 for a tower that attacks" % [id, i, field])
 
 

@@ -92,7 +92,8 @@ func refresh() -> void:
 		if _shown[i] != shown:
 			_shown[i] = shown
 			_towers[i].show_price(_prices[i], cost, s.content.towers[type]["attack"]["targets"])
-		UiKit.dim(_towers[i], s.gold < cost)
+		var must_wait: bool = s.content.towers[type]["in_water"] and s.has_enemies()
+		UiKit.dim(_towers[i], s.gold < cost or must_wait)
 		_towers[i].show_figure(not _battle.dragged.is_from_card(type, -1))
 	_refresh_wave()
 

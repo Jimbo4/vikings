@@ -45,6 +45,6 @@
   },
   "ansuz": {
     "effect": "reach",
-    "levels": [{ "reach": 1.0 }, { "reach": 1.5 }]
+    "levels": [{ "reach": 1.0, "charge": 0.35 }, { "reach": 1.5, "charge": 0.6 }]
   }
 }

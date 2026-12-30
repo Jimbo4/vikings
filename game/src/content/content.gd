@@ -127,6 +127,13 @@ func node_of(kind: String, id: String) -> String:
 	return _givers[kind].get(id, "")
 
 
+## The towers without those that are still to come.
+func towers_in_play() -> Array[String]:
+	var result: Array[String] = []
+	result.assign(towers.keys().filter(func(id: String) -> bool: return not towers[id]["coming"]))
+	return result
+
+
 ## Every enemy that some match can meet. The others are still to come: no wave has them.
 func enemies_in_play() -> Array[String]:
 	var met: Dictionary[String, bool] = {}

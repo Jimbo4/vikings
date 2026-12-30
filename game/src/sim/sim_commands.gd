@@ -25,7 +25,7 @@ const ERRORS: Array[String] = [
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
 	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_deep",
 	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
-	"rune_stays", "raft_before_tower",
+	"rune_stays", "raft_before_tower", "only_between_waves",
 ]
 
 
@@ -156,6 +156,8 @@ static func remove_tower(s: SimState, tower: Tower) -> void:
 	s.runes.append_array(tower.runes)
 	s.towers.erase(tower)
 	s.tower_at.erase(tower.cell)
+	if s.content.towers[tower.type]["in_water"]:
+		s.grid.set_taken(tower.cell, false)
 	if s.last_placement.get("tower") == tower.id:
 		s.last_placement = {}
 	refresh_profiles(s)
@@ -249,11 +251,26 @@ static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
 		return "unknown_tower"
 	if not s.unlocked.has(type):
 		return "tower_locked"
-	if not s.grid.is_buildable(cell):
-		return "not_buildable"
 	if s.tower_at.has(cell):
 		return "occupied"
+	var error: String = water_error(s, cell) if s.content.towers[type]["in_water"] else ("" if s.grid.is_buildable(cell) else "not_buildable")
+	if error != "":
+		return error
 	return "" if s.gold >= build_cost(s, type) else "not_enough_gold"
+
+
+## Why a tower that stands in the water cannot take this cell: it follows the rules of a raft.
+static func water_error(s: SimState, cell: Vector2i) -> String:
+	if s.has_enemies():
+		return "only_between_waves"
+	var error: String = raft_cell_error(s, cell)
+	return error if error != "" else _way_error(s, [cell])
+
+
+## Boats must still get through once these cells are covered.
+static func _way_error(s: SimState, cells: Array[Vector2i]) -> String:
+	var layer: PackedInt32Array = s.grid.with_every_raft(cells)
+	return "" if s.enemy_sizes.all(func(size: int) -> bool: return s.grid.has_route(size, layer)) else "raft_blocks_path"
 
 
 ## Why a raft cannot cover this cell; empty when it can.
@@ -276,13 +293,12 @@ static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int)
 		return "raft_before_tower"
 	var cells: Array[Vector2i] = raft_cells(s, raft, origin, rotation)
 	for cell: Vector2i in cells:
-		var error: String = raft_cell_error(s, cell)
-		if error != "":
-			return error
-	var layer: PackedInt32Array = s.grid.with_every_raft(cells)
-	for size: int in s.enemy_sizes:
-		if not s.grid.has_route(size, layer):
-			return "raft_blocks_path"
+		var cell_error: String = raft_cell_error(s, cell)
+		if cell_error != "":
+			return cell_error
+	var error: String = _way_error(s, cells)
+	if error != "":
+		return error
 	return "" if s.gold >= raft_cost(s, raft) else "not_enough_gold"
 
 
@@ -310,6 +326,8 @@ static func _build(s: SimState, type: String, cell: Vector2i) -> void:
 	_pay(s, tower, cost)
 	s.towers.append(tower)
 	s.tower_at[cell] = tower
+	if s.content.towers[type]["in_water"]:
+		s.grid.set_taken(cell, true)
 	SimStats.add(s.stats.towers_built, type, 1)
 	s.last_placement = {"tower": tower.id}
 	refresh_profiles(s)

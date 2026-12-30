@@ -59,7 +59,7 @@ static func shortest_way(s: SimState, enemy: Enemy) -> PackedInt32Array:
 		return s.grid.field(enemy.size)
 	var layer: PackedInt32Array = s.grid.raft.duplicate()
 	for i: int in SimGrid.CELLS:
-		if layer[i] >= 0 and not _has_tower(s, layer[i]):
+		if layer[i] >= 0 and layer[i] != SimGrid.TAKEN and not _has_tower(s, layer[i]):
 			layer[i] = -1
 	return s.grid.compute_field(enemy.size, layer)
 

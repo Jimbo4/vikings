@@ -204,7 +204,7 @@ func test_new_enemies_come_when_they_should() -> void:
 func test_shipped_numbers_stay_small() -> void:
 	var content: Content = Content.load_default()
 	for id: String in content.towers:
-		check(content.towers[id]["cost"] in range(4, 10), "cost of " + id)
+		check(content.towers[id]["cost"] in range(4, 19), "cost of " + id)
 		for grade: Dictionary in content.towers[id]["grades"]:
 			check(grade["cost"] < 100, "upgrade of " + id)
 	for id: String in content.levels:

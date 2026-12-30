@@ -13,6 +13,8 @@ const DROWNED := Color(0.6, 0.7, 0.9)
 const DEEP_BLUE := Color(0.122, 0.337, 0.561, 0.55)
 ## Towers stand a little below the centre of their cell, so they fill it.
 const TOWER_DROP := Vector2(0.0, 5.0)
+## Towers drawn while they strike to their left; the others strike to their right.
+const LEFT_HANDED: Array[String] = ["little_kraken"]
 ## A tower goes under with its slab of ice, or comes back.
 const SINK_SECONDS := 0.5
 const SINK_DEPTH := 10.0
@@ -36,7 +38,7 @@ var _shots := ShotPainter.new(self, motion)
 ## What is there to be read: whoever shows the field puts it in front.
 var signs := SignsView.new(self, _enemies)
 var _attack_times: Dictionary[int, float] = {}
-var _facing_left: Dictionary[int, bool] = {}
+var _mirrored: Dictionary[int, bool] = {}
 ## Cell -> when the ice there melted or came back.
 var _turned: Dictionary[Vector2i, float] = {}
 
@@ -52,7 +54,7 @@ func show_match(new_simulation: Simulation) -> void:
 	effects.clear()
 	signs.numbers.clear()
 	_attack_times.clear()
-	_facing_left.clear()
+	_mirrored.clear()
 	_turned.clear()
 	_enemies.risen.clear()
 
@@ -70,7 +72,7 @@ func show_event(event: Dictionary) -> void:
 		var tower: Tower = _tower(event["tower"])
 		for enemy: Enemy in motion.simulation.state.enemies:
 			if tower != null and enemy.id == event["target"]:
-				_facing_left[tower.id] = enemy.pos.x < tower.pos.x
+				_mirrored[tower.id] = (enemy.pos.x < tower.pos.x) != LEFT_HANDED.has(tower.type)
 	if event["type"] in ["ice_melted", "ice_formed"]:
 		for cell: Vector2i in event["cells"]:
 			_turned[cell] = motion.clock
@@ -153,10 +155,10 @@ func _draw_zone(zone: Zone) -> void:
 ## The tower itself, blue, to tell which one will come back, and a ripple over it.
 func _draw_under_water(tower: Tower) -> void:
 	var pos: Vector2 = layout.to_canvas(tower.pos)
-	draw_tower(self, tower.type, tower.grade, pos, 0.0, INF, _facing_left.get(tower.id, false), 0, DROWNED)
+	draw_tower(self, tower.type, tower.grade, pos, 0.0, INF, _mirrored.get(tower.id, false), 0, DROWNED)
 	var path: String = "towers/" + tower.type
 	var sheet: SpriteSheet = SpriteSheet.find(path)
-	SpriteSheet.find_shape(path).draw(self, sheet.frame_at(sheet.pick([sheet.of_grade("idle", tower.grade), "idle"]), 0.0), pos + TOWER_DROP, _facing_left.get(tower.id, false), 0.0, DEEP_BLUE)
+	SpriteSheet.find_shape(path).draw(self, sheet.frame_at(sheet.pick([sheet.of_grade("idle", tower.grade), "idle"]), 0.0), pos + TOWER_DROP, _mirrored.get(tower.id, false), 0.0, DEEP_BLUE)
 	var ripple: SpriteSheet = SpriteSheet.find("effects/tower_under")
 	ripple.draw(self, ripple.frame_at(ripple.pick(["loop"]), motion.clock, tower.id), pos + TOWER_DROP)
 
@@ -169,8 +171,8 @@ func _draw_tower(tower: Tower) -> void:
 	if above == 0.0:
 		return
 	draw_tower(self, tower.type, tower.grade, layout.to_canvas(tower.pos) + Vector2(0.0, roundf(SINK_DEPTH * (1.0 - above))), motion.clock,
-			motion.clock - _attack_times.get(tower.id, -INF), _facing_left.get(tower.id, false), tower.id,
-			Color(_tint(tower), above))
+			motion.clock - _attack_times.get(tower.id, -INF), _mirrored.get(tower.id, false), tower.id,
+			Color(_tint(tower), above), tower.charge)
 	if tower.sunk:
 		return
 	if tower.disabled_ticks > 0 and tower.held_by == 0:
@@ -187,7 +189,7 @@ static func _tint(tower: Tower) -> Color:
 
 ## Shared with the placement preview.
 static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector2, seconds: float,
-		since_attack: float = INF, flip: bool = false, offset: int = 0, tint: Color = Color.WHITE) -> void:
+		since_attack: float = INF, flip: bool = false, offset: int = 0, tint: Color = Color.WHITE, charge: float = 0.0) -> void:
 	pos += TOWER_DROP
 	var sheet: SpriteSheet = SpriteSheet.find("towers/" + type)
 	if sheet == null:
@@ -196,5 +198,8 @@ static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector
 	var attack: String = sheet.of_grade("attack", grade)
 	if sheet.animations.has(attack) and since_attack < sheet.duration(attack):
 		sheet.draw(canvas, sheet.frame_at(attack, since_attack), pos, flip, 0.0, tint)
+	elif charge > 0.0 and sheet.animations.has(sheet.of_grade("charge", grade)):
+		var steps: Dictionary = sheet.animations[sheet.of_grade("charge", grade)]
+		sheet.draw(canvas, steps["from"] + mini(floori(charge * steps["count"]), steps["count"] - 1), pos, flip, 0.0, tint)
 	else:
 		sheet.draw(canvas, sheet.frame_at(sheet.pick([sheet.of_grade("idle", grade), "idle"]), seconds, offset), pos, flip, 0.0, tint)

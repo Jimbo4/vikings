@@ -9,6 +9,8 @@ const MAX_HEIGHT := 24
 const CELLS := ROW * MAX_HEIGHT
 const UNREACHABLE := -1
 const NO_CELL := Vector2i(-1, -1)
+## In the layer of the rafts, a cell that a tower in the water keeps for itself.
+const TAKEN := 1 << 20
 
 enum Terrain { WATER, ROCK, CLIFF }
 
@@ -21,7 +23,7 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEF
 var width: int
 var height: int
 var terrain: PackedByteArray
-## Raft index covering each cell, or -1. Melted slabs are not here.
+## Raft index covering each cell, TAKEN or -1. Melted slabs are not here.
 var raft: PackedInt32Array
 ## Number of each slab that is water now -> its cells: see SimIce.
 var melted: Dictionary[int, Array] = {}
@@ -118,11 +120,11 @@ func is_buildable(cell: Vector2i) -> bool:
 	if not inside(cell):
 		return false
 	var i: int = index(cell)
-	return terrain[i] == Terrain.ROCK or raft[i] >= 0
+	return terrain[i] == Terrain.ROCK or has_raft(cell)
 
 
 func has_raft(cell: Vector2i) -> bool:
-	return raft[index(cell)] >= 0
+	return raft[index(cell)] >= 0 and raft[index(cell)] != TAKEN
 
 
 ## Number of the raft over this cell, melted or not, or -1.
@@ -130,12 +132,18 @@ func raft_at(cell: Vector2i) -> int:
 	for number: int in melted:
 		if melted[number].has(cell):
 			return number
-	return raft[index(cell)] if inside(cell) else -1
+	return raft[index(cell)] if inside(cell) and has_raft(cell) else -1
 
 
 func place_raft(raft_index: int, cells: Array[Vector2i]) -> void:
 	for cell: Vector2i in cells:
 		raft[index(cell)] = raft_index
+	_forget()
+
+
+## A tower in the water shuts its cell, or leaves it.
+func set_taken(cell: Vector2i, is_taken: bool) -> void:
+	raft[index(cell)] = TAKEN if is_taken else -1
 	_forget()
 
 

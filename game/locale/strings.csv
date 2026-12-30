@@ -21,6 +21,10 @@ tower.war_horn.name,War Horn,Corno di guerra
 tower.war_horn.desc,Pushes back everyone around.,Respinge tutti quelli intorno.
 tower.harpoon.name,Harpoon,Arpione
 tower.harpoon.desc,Pierces a line and pulls back.,Trafigge in fila e tira indietro.
+tower.ragnarok.name,Ragnarok,Ragnarok
+tower.ragnarok.desc,"Charges for long, then hits everyone.","Carica a lungo, poi colpisce tutti."
+tower.little_kraken.name,Little Kraken,Piccolo kraken
+tower.little_kraken.desc,Sits in the water and slaps passers-by.,Sta in acqua e schiaffeggia chi passa.
 rune.kenaz.name,Kenaz,Kenaz
 rune.kenaz.desc,Sets on fire.,Incendia.
 rune.kenaz.numbers,"{dps} damage a second + {damage_ratio} of the hit, {duration} s","{dps} danni al secondo + {damage_ratio} del colpo, {duration} s"
@@ -48,6 +52,7 @@ rune.uruz.numbers,+{damage_factor} damage,+{damage_factor} danno
 rune.ansuz.name,Ansuz,Ansuz
 rune.ansuz.desc,Doubles the range.,Raddoppia la portata.
 rune.ansuz.numbers,Range +{reach},Portata +{reach}
+rune.reach.charge,Shortens the charge.,Accorcia la carica.
 elite.kenaz.name,Ardent,Ardente
 elite.kenaz.desc,"Fire does nothing to it. Below half of its health it runs.","Immune al fuoco. Sotto metà vita divampa e accelera."
 elite.isa.name,Glacial,Glaciale
@@ -187,6 +192,7 @@ error.no_raft,There is nothing to remove here.,Qui non c'è niente da togliere.
 error.raft_fixed,It cannot be removed without Njörðr's Beard.,Senza la Barba di Njörðr non si toglie.
 error.rune_stays,The runes stay where they are for now.,Per ora le rune restano dove sono.
 error.raft_in_use,There is a tower on it. Sell it first.,Qui sopra c'è una torre. Prima vendila.
+error.only_between_waves,It can be placed only when there are no enemies.,Si posa solo quando non ci sono nemici.
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
 ui.guardian_brings,"It comes from wave {wave}, on board of the guardian: {guardian}.","Arriva dall'ondata {wave}, a bordo del Guardiano: {guardian}."
@@ -196,6 +202,7 @@ ui.pause,Pause,Pausa
 ui.resume,Resume,Riprendi
 ui.music,Music,Musica
 ui.sound,Effects,Effetti
+ui.everywhere,all,tutto
 ui.shake,Screen shake,Scosse dello schermo
 ui.yes,Yes,Sì
 ui.no,No,No

@@ -117,15 +117,15 @@ func _add_values(tower: Tower, y: float) -> void:
 	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons), s.content)
 	for value: String in VALUES:
 		Icon.create(_details, Vector2(VALUES[value], y + 4.0), value)
-		var text: String = UiKit.number(now[value])
+		var text: String = now[value]
 		UiKit.line(_details, Vector2(VALUES[value] + 8.0, y), text)
 		if next[value] != now[value]:
-			UiKit.line(_details, Vector2(VALUES[value] + 9.0 + UiKit.text_width(text), y), "→" + UiKit.number(next[value])).modulate = Palette.GREEN_LIGHT
+			UiKit.line(_details, Vector2(VALUES[value] + 9.0 + UiKit.text_width(text), y), "→" + next[value]).modulate = Palette.GREEN_LIGHT
 
 
 ## What the tower really does, runes included.
 static func _values_of(profile: ShotProfile, content: Content) -> Dictionary:
-	return {"damage": roundf(profile.damage), "range": snappedf(profile.attack_range, 0.1), "cooldown": RealTime.of(content, "cooldown", profile.cooldown_ticks / SimState.TICK_RATE)}
+	return {"damage": UiKit.number(roundf(profile.damage)), "range": RealTime.reach(profile.attack_range), "cooldown": RealTime.text(content, "cooldown", profile.cooldown_ticks / SimState.TICK_RATE)}
 
 
 ## One line for each slot. They are a button when a rune can go back into the bag.
@@ -137,7 +137,13 @@ func _add_slots(tower: Tower, top: float, step: float, can_take: bool) -> void:
 		var is_full: bool = i < tower.runes.size()
 		Icon.create(_details, Vector2(TEXT_LEFT + 6.0, middle), "runes_small/" + tower.runes[i] if is_full else "slot_empty")
 		if is_full:
-			UiKit.line(_details, Vector2(TEXT_LEFT + 16.0, middle - 4.0), tr("rune.%s.desc" % tower.runes[i]))
+			UiKit.line(_details, Vector2(TEXT_LEFT + 16.0, middle - 4.0), tr(_rune_text(tower, tower.runes[i])))
+
+
+## More range is of no use to who reaches everybody.
+func _rune_text(tower: Tower, rune: String) -> String:
+	var quickens: bool = tower.profile.nova and _battle.simulation.state.content.runes[rune]["effect"] == "reach"
+	return "rune.reach.charge" if quickens else "rune.%s.desc" % rune
 
 
 func _add_buttons(tower: Tower, top: float, bottom: float) -> void:

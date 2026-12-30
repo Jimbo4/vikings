@@ -63,7 +63,7 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 	match event["type"]:
 		"impact":
 			match event["kind"]:
-				"catapult":
+				"catapult", "little_kraken":
 					add("splash", event["pos"], clock)
 				"war_horn":
 					pass
@@ -76,7 +76,7 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 			for tower: Tower in simulation.state.towers:
 				if tower.id != event["tower"]:
 					continue
-				if tower.profile.wave:
+				if tower.profile.wave and not tower.profile.nova:
 					_add_waves(tower, event["projectiles"].size(), clock)
 				elif tower.profile.gaze:
 					_add_stare(tower, event["target"], clock, simulation)
@@ -129,7 +129,8 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 			var swims: bool = not data["dive"].is_empty() or not data["segments"].is_empty()
 			add("feathers" if data["layer"] == "flying" else ("splash" if swims else "sink"), event["pos"], clock)
 		"tower_built":
-			add("dust", SimGrid.center(event["cell"]), clock)
+			var in_water: bool = simulation.state.content.towers[event["tower_type"]]["in_water"]
+			add("splash" if in_water else "dust", SimGrid.center(event["cell"]), clock)
 		"tower_upgraded":
 			for tower: Tower in simulation.state.towers:
 				if tower.id == event["tower"]:

@@ -14,6 +14,10 @@ const HEAD_START := 9.0
 const LONGEST_START := 60.0
 const RINGS := 60
 const ISLAND: Dictionary = {6: "....RRR....", 7: "....RRR....", 8: ".....RR...."}
+## A tower in the water has the boats on both sides.
+const STRAIT: Dictionary = {6: "RRRR...RRRR", 7: "RRRR...RRRR", 8: "RRRR...RRRR"}
+## Charge of a tower that gathers its strength, when its page opens.
+const FIRST_CHARGE := 0.8
 ## A monster swims around two tongues of land.
 const BENDS: Dictionary = {4: "RRRRRRR....", 5: "RRRRRR.....", 9: "....RRRRRRR", 10: ".....RRRRRR"}
 ## Who slides runs into a bank before leaving the window.
@@ -54,6 +58,8 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 	var pieces: Dictionary = BENDS if kind == "enemy" and not grips else ISLAND
 	if kind == "enemy" and not content.enemies[id]["charge"].is_empty():
 		pieces = BENDS.merged(BANK)
+	if kind == "tower" and content.towers[id]["in_water"]:
+		pieces = STRAIT
 	var map: Array[String] = []
 	for y: int in SimGrid.MAX_HEIGHT:
 		var last: bool = y == SimGrid.MAX_HEIGHT - 1
@@ -83,7 +89,8 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 			_entries = [Vector2i(5, maxi(floori(-_layout.field.y / _layout.cell) - 2, 0))]
 		"tower":
 			var tower: Tower = Laboratory.add_tower(_simulation, id, MIDDLE)
-			_reach = tower.profile.attack_range
+			if not tower.profile.nova:
+				_reach = tower.profile.attack_range
 			for target: String in content.towers[id]["attack"]["targets"]:
 				_cast.append_array(GUESTS[target])
 			_entries = [Vector2i(3, 0), Vector2i(7, 0)]
@@ -98,6 +105,9 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 		# The page of a monster opens with the monster in the middle.
 		if kind == "enemy" and _simulation.state.enemies.any(func(enemy: Enemy) -> bool: return enemy.pos.y >= MIDDLE.y and enemy.pos.x > 1.0):
 			break
+	for tower: Tower in _simulation.state.towers:
+		if tower.profile.nova:
+			tower.charge = FIRST_CHARGE
 	_simulation.take_events()
 
 

@@ -15,6 +15,8 @@ var invested: int
 ## Ticks before the next shot; what is left below 0 shortens the following wait, so that
 ## the rate is exact.
 var cooldown: float
+## From 0 to 1, for a tower that gathers its strength before a "nova".
+var charge: float
 ## Enemy of the last shot, for the towers that look for a different one.
 var last_target: int = -1
 ## Out of action after the blast of a fire ship.

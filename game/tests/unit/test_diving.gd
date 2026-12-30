@@ -34,6 +34,7 @@ func test_every_tower_respects_the_water() -> void:
 		for under: bool in [true, false]:
 			var scene: Array = _diver(tower, ["thurisaz", "hagalaz"], under)
 			scene[1].dive_down = 0
+			scene[0].state.towers[0].charge = 0.9
 			scene[0].step(100)
 			var reached: bool = attack["targets"].has("submerged" if under else "floating")
 			equal(scene[1].hp < 1000.0, reached, "%s, under water %s" % [tower, under])

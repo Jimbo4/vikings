@@ -34,6 +34,8 @@ static func add_tower(simulation: Simulation, type: String, cell: Vector2i, rune
 	tower.runes.assign(runes)
 	s.towers.append(tower)
 	s.tower_at[cell] = tower
+	if s.content.towers[type]["in_water"]:
+		s.grid.set_taken(cell, true)
 	SimCommands.refresh_profiles(s)
 	return tower
 

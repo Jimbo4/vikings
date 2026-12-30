@@ -9,6 +9,11 @@ const FLASH_GAP := 0.4
 const FLASH_SECONDS := 0.12
 const FLASH_ALPHA := 0.22
 const LIT_SECONDS := 0.07
+## The white of a nova: one slow wave, never two close together, faint when switched off.
+const WHITE_RISE := 0.8
+const WHITE_FADE := 1.2
+const WHITE_GAP := 12.0
+const WHITE_FAINT := 0.2
 const SHAKE_SECONDS := 0.25
 const SHAKE_MAX := 2.0
 ## The offset changes this many times per second.
@@ -23,6 +28,7 @@ var _now: float = 0.0
 var _shake: float = 0.0
 var _shake_start: float = -INF
 var _flash_start: float = -INF
+var _white_start: float = -INF
 var _hold_start: float = -INF
 var _hold_end: float = -INF
 ## Enemy id -> when it lit up last.
@@ -47,6 +53,11 @@ func show_event(event: Dictionary, simulation: Simulation) -> void:
 		"impact":
 			if event["hits"] > 0 and content.towers.has(event["kind"]) and content.towers[event["kind"]]["attack"]["heavy"]:
 				shake(1.0)
+		"shot_fired":
+			for tower: Tower in simulation.state.towers:
+				if tower.id == event["tower"] and tower.profile.nova:
+					whiten()
+					shake(SHAKE_MAX)
 		"reaction":
 			if event["reaction"] == "shatter":
 				flash()
@@ -86,6 +97,11 @@ func flash() -> void:
 		_flash_start = _now
 
 
+func whiten() -> void:
+	if _now - _white_start >= WHITE_GAP:
+		_white_start = _now
+
+
 ## Stops the battle for a moment.
 func hold(seconds: float) -> void:
 	if enabled and _now - _hold_start >= HOLD_GAP:
@@ -108,6 +124,16 @@ func offset() -> Vector2:
 
 ## Opacity of the white veil over the field.
 func veil() -> float:
+	return maxf(_flash(), _white())
+
+
+func _white() -> float:
+	var since: float = _now - _white_start
+	var full: float = 1.0 if enabled else WHITE_FAINT
+	return full * clampf(minf(since / WHITE_RISE, 1.0 - (since - WHITE_RISE) / WHITE_FADE), 0.0, 1.0)
+
+
+func _flash() -> float:
 	return FLASH_ALPHA * clampf(1.0 - (_now - _flash_start) / FLASH_SECONDS, 0.0, 1.0) if enabled else 0.0
 
 

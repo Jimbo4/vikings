@@ -56,10 +56,10 @@ func _explain_tower(type: String, cost: int) -> void:
 	LayerMarks.create(_page, Vector2(marks + (layers.size() - 1) * LayerMarks.STEP / 2.0, 12), layers)
 	var y: float = _write(24.0, tr("tower.%s.desc" % type)) + 6.0
 	var profile: ShotProfile = ShotProfile.build(s.content, type, 1, [] as Array[String], s.boons)
-	var values: Dictionary = {"damage": roundf(profile.damage), "cooldown": RealTime.of(s.content, "cooldown", data["grades"][0]["cooldown"]), "range": snappedf(profile.attack_range, 0.1)}
+	var values: Dictionary = {"damage": UiKit.number(roundf(profile.damage)), "cooldown": RealTime.text(s.content, "cooldown", data["grades"][0]["cooldown"]), "range": RealTime.reach(profile.attack_range)}
 	for value: String in NUMBERS:
 		Icon.create(_page, Vector2(NUMBERS[value], y + 3.0), value)
-		UiKit.title(_page, Vector2(NUMBERS[value] + 10.0, y), UiKit.number(values[value]))
+		UiKit.title(_page, Vector2(NUMBERS[value] + 10.0, y), values[value])
 
 
 ## With one copy on a tower, then with two.
