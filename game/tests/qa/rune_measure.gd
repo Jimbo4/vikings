@@ -12,6 +12,8 @@ const STREAM_TOLERANCE := 0.9
 ## At a single speed the shots may fall in step with the enemies: their average tells
 ## the runes from chance, and does not change with the data of the enemies.
 const STREAM_SPEEDS: Array[float] = [0.9, 1.0, 1.1, 1.2, 1.3]
+## Health of the enemies that can fall, in the scene "mortal".
+const FRAIL := 40.0
 const DIFFERENCE := 0.1
 ## A longer range than any rune but Ansuz gives.
 const FAR := 1.6
@@ -63,7 +65,9 @@ static func key(tower: String, runes: Array) -> String:
 func run(largest: int) -> void:
 	for tower: String in attackers(_content):
 		for runes: Array in sets(_content, largest):
-			_jobs.append({"tower": tower, "runes": runes})
+			# The scene "mortal" compares a set with a longer range to the same without it.
+			var farther: bool = runes.any(func(rune: String) -> bool: return _content.runes[rune]["effect"] == "reach")
+			_jobs.append({"tower": tower, "runes": runes, "mortal": farther or runes.size() < largest})
 	var group: int = WorkerThreadPool.add_group_task(_work, _jobs.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
 	for job: Dictionary in _jobs:
@@ -96,11 +100,17 @@ func problems() -> PackedStringArray:
 ## The set against the same set without one rune: never worse, somewhere different.
 func _compare(found: PackedStringArray, id: String, whole: Dictionary, rune: String, part: Dictionary) -> void:
 	var different: bool = whole["reach"] > part["reach"] or whole["wait"] < part["wait"]
+	# A longer range keeps a tower on the enemy closest to the shore. In a row where nobody
+	# falls that takes hits from the others: only one where they fall tells if it is a loss.
+	var farther: bool = whole["reach"] > part["reach"]
 	for scene: String in whole["scenes"]:
-		for measure: String in MEASURES:
+		if scene == ("stream" if farther else "mortal"):
+			continue
+		# Who has fallen is neither slowed nor struck again: there only the damage counts.
+		for measure: String in MEASURES if scene != "mortal" else (["damage"] as Array[String]):
 			var now: float = whole["scenes"][scene][measure]
 			var before: float = part["scenes"][scene][measure]
-			var tolerance: float = STREAM_TOLERANCE if scene == "stream" else TOLERANCE
+			var tolerance: float = STREAM_TOLERANCE if scene in ["stream", "mortal"] else TOLERANCE
 			if now < before * tolerance and not (scene == "stream" and _is_no_loss(measure, whole["scenes"][scene], part["scenes"][scene])):
 				found.append("%s: %s in scene %s falls to %d%% by adding %s" % [id, measure, scene, roundi(100.0 * now / before), rune])
 			different = different or absf(now - before) > DIFFERENCE * before
@@ -134,8 +144,10 @@ func _work(index: int) -> void:
 	job["peak"] = 0
 	job["generation"] = 0
 	job["shots_left"] = 0
-	for scene: String in ["single", "group", "row", "stream", "serpent"]:
-		var speeds: Array[float] = STREAM_SPEEDS if scene == "stream" else ([0.0] as Array[float])
+	for scene: String in ["single", "group", "row", "stream", "mortal", "serpent"]:
+		if scene == "mortal" and not job["mortal"]:
+			continue
+		var speeds: Array[float] = STREAM_SPEEDS if scene in ["stream", "mortal"] else ([0.0] as Array[float])
 		var sum: Dictionary = {}
 		for speed: float in speeds:
 			var measured: Dictionary = _measure(job, scene, speed)
@@ -210,7 +222,7 @@ func _populate(lab: Simulation, scene: String, boats: bool, speed: float) -> voi
 			var head: Enemy = Laboratory.add_enemy(lab, "sea_serpent" if boats else "hel_drake", AHEAD, still)
 			# Always on the surface: when it dives would count more than the runes.
 			head.dive_down = 0
-		"stream":
+		"stream", "mortal":
 			# Enemies that go past the tower: slowdowns and misses count here.
 			for i: int in 10:
-				Laboratory.add_enemy(lab, small, Vector2(3.5, 0.5 - 0.9 * i), TOUGH.merged({"speed": speed}))
+				Laboratory.add_enemy(lab, small, Vector2(3.5, 0.5 - 0.9 * i), {"speed": speed, "hp": FRAIL if scene == "mortal" else TOUGH["hp"]})

@@ -32,7 +32,7 @@ Niente.
 
 ## Prossimo passo
 - [ ] Gruppo T (D-048): bot e traguardi pronti. Aspettare l'avviso di DEV a fine passo 3, che comprende la mappa nuova del livello 3 (passo 7). Poi, prima di misurare:
-  - provare che il bot valuta Ansuz: `worth_of_reach` in `tower_value.gd` legge `reach` da `runes.json`, scritto prima che la runa ci fosse;
+  - tarare `FUSION` in `style_bot.gd` (ora 1): quanto l'esperto preferisce una fusione a una torre più forte. Provare 1, 2 e 4 a difficile e tenere il migliore, altrimenti il confronto con `no_fusions` non dice nulla;
   - `real_launch.gd`: potenziamenti e incavi della scheda nuova.
 - [ ] Giro unico sui tre livelli, vichinghi rimasti compresi, e una sola proposta di valori (elenco in `docs/m2.md`, gruppo T).
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.

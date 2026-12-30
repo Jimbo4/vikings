@@ -1,5 +1,5 @@
 extends TestCase
-## G-05 and G-08 on single runes and pairs, in six scenes. Larger sets take
+## G-05 and G-08 on single runes and pairs, in every scene of rune_measure.gd. Larger sets take
 ## longer: run rune_lab.gd.
 
 const RuneMeasure := preload("res://tests/qa/rune_measure.gd")
