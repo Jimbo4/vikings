@@ -13,7 +13,9 @@ const NO_CELL := Vector2i(-1, -1)
 enum Terrain { WATER, ROCK, CLIFF }
 
 const LEGEND: Dictionary = {".": Terrain.WATER, "E": Terrain.WATER, "S": Terrain.WATER, "R": Terrain.ROCK, "X": Terrain.CLIFF,
-		"A": Terrain.WATER, "B": Terrain.WATER}
+		"A": Terrain.WATER, "B": Terrain.WATER, "P": Terrain.WATER}
+## Deep water: no raft holds there, and who can dive stays under. See SimDiving.
+const DEEP := "P"
 ## Symbols of the ice floes and their group: see SimIce.
 const FLOES: Dictionary = {"A": 1, "B": 2}
 ## Order used to break ties between routes of equal length.
@@ -30,6 +32,7 @@ var ice: PackedByteArray
 var entries: Array[Vector2i] = []
 var shore: Array[Vector2i] = []
 
+var _deep: PackedByteArray
 ## Group of each floe, 0 for the other cells.
 var _groups: PackedByteArray
 var _fields: Dictionary[int, PackedInt32Array] = {}
@@ -45,6 +48,7 @@ func _init(map: Array) -> void:
 	raft.resize(CELLS)
 	raft.fill(-1)
 	_groups.resize(CELLS)
+	_deep.resize(CELLS)
 	for y: int in height:
 		for x: int in width:
 			var symbol: String = map[y][x]
@@ -53,6 +57,8 @@ func _init(map: Array) -> void:
 				entries.append(Vector2i(x, y))
 			elif symbol == "S":
 				shore.append(Vector2i(x, y))
+			elif symbol == DEEP:
+				_deep[y * ROW + x] = 1
 			elif FLOES.has(symbol):
 				floes.append(Vector2i(x, y))
 				_groups[y * ROW + x] = FLOES[symbol]
@@ -121,6 +127,10 @@ func has_floes() -> bool:
 
 func is_floe(cell: Vector2i) -> bool:
 	return _groups[index(cell)] > 0
+
+
+func is_deep(cell_index: int) -> bool:
+	return cell_index >= 0 and _deep[cell_index] == 1
 
 
 ## Every floe of a group, solid.

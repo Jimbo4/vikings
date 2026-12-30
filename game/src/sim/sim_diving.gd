@@ -2,6 +2,7 @@ class_name SimDiving
 extends RefCounted
 ## Enemies that go under water and come back up, again and again: only the towers that
 ## reach the submerged ones hit them down there (G-30). A serpent does it all together.
+## In deep water they never come up, and they do it as soon as they leave it.
 
 
 static func step(s: SimState) -> void:
@@ -10,6 +11,15 @@ static func step(s: SimState) -> void:
 			continue
 		# Ice holds it where it is, and nobody dives before coming into view.
 		if enemy.pos.y < 0.0 or SimWaves.pieces_of(enemy).any(func(piece: Enemy) -> bool: return piece.frozen_ticks > 0):
+			continue
+		if s.grid.is_deep(SimGrid.index_at(enemy.pos)):
+			enemy.in_deep = true
+			if not enemy.under:
+				_turn(s, enemy, true)
+			continue
+		if enemy.in_deep:
+			enemy.in_deep = false
+			_turn(s, enemy, false)
 			continue
 		enemy.dive_ticks += 1
 		if enemy.dive_ticks >= (enemy.dive_down if enemy.under else enemy.dive_up):
@@ -23,10 +33,10 @@ static func teach(enemy: Enemy, dive: Dictionary) -> void:
 		enemy.dive_down = SimState.ticks(dive["down"])
 
 
-## Steam brings it back up, with a whole stay on the surface ahead.
+## Steam brings it back up, with a whole stay on the surface ahead. Not from the deep.
 static func bring_up(s: SimState, enemy: Enemy) -> void:
 	var leader: Enemy = enemy if enemy.serpent == null else enemy.serpent.head()
-	if leader.under:
+	if leader.under and not s.grid.is_deep(SimGrid.index_at(leader.pos)):
 		_turn(s, leader, false)
 
 

@@ -188,7 +188,9 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 
 **Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera) e `final_waves` (sostituisce altrettante ondate alla fine). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
-Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `A` e `B` lastre di ghiaccio.
+Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `A` e `B` lastre di ghiaccio, `P` acque profonde.
+
+**Acque profonde:** si attraversano come le altre, ma le zattere non ci si posano (`raft_on_deep`). Chi ha `dive`, nei dati del nemico o dell'élite, lì resta sempre sotto, anche con il vapore, e riemerge appena ne esce (`SimDiving`).
 
 **Schermate prima della partita:** `Main` passa dal menù (`TitleScreen`) a livelli (`LevelsScreen`, una `LevelCard` ciascuno), Yggdrasil (`TreeScreen`) ed Edda perduta (`EddaScreen` è il libro, `EddaIndex` e `EddaPage` le pagine, `EddaScene` la scena animata; `Seen` ricorda le voci viste). `Swipe` distingue uno scorrimento da un tocco. Pannelli e finestre della battaglia stanno in `BattlePanels`. Con `shoot.gd --title=1` i passi `marks:`, `seen:`, `nodes:` e `unlock:` portano in fretta alle schermate.
 

@@ -2,18 +2,20 @@
 
 **Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online.
 
-**In corso:** M2, gruppo C (`docs/m2.md`, D-047), un commit con push per passo, segnaposto dove manca la grafica. Tentacoli e acque profonde sono campi dei dati, non casi speciali:
+**In corso:** M2, gruppo C (`docs/m2.md`, D-047), un commit con push per passo. Grafica e suoni di ART sono già su main (6cb04d6, uso in `art.md`, "Per DEV, dal gruppo C"). Tentacoli e acque profonde sono campi dei dati, non casi speciali:
 - [x] 0) valori di D-047; avvisare GM (t6) e QA (t7)
-- [ ] 1) acque profonde, livello 3 con le tre difficoltà, sblocco
+- [x] 1) acque profonde, livello 3 con le tre difficoltà, sblocco
 - [ ] 2) Arpione e il suo nodo
 - [ ] 3) Kraken, tentacoli, anteprime, Edda; avvisare GM e QA
-- [ ] 4) grafica e suoni di ART, prova finale unica (aspettare la tavola approvata)
+- [ ] 4) rifiniture (tentacolo e la sua barra sopra tutte le torri, `qa/reports/m2-group-c.md`; Kraken sott'acqua nella scheda del livello), prova finale unica
 
 **Prossimo passo:** il primo senza spunta.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
+- Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.
+- Se `godot` con finestra resta fermo prima del primo fotogramma, è il servizio audio del Mac bloccato: aggiungere `--audio-driver Dummy`.
 - Una ondata alla volta: `SimWaves.can_start` accetta solo `ready` e `intermission`. Il pulsante aspetta anche l'ultimo nemico ancora visibile a riva (`Battle.can_call_wave`).
 - Vista del campo: `ActorsView` (ordine di disegno, torri, zone), `EnemyPainter`, `ShotPainter`, `Motion` (posizioni tra due passi, volanti alzati dall'ombra).
 - `Motion.raised` passa per ogni evento: non deve scorrere tutti i nemici (triplicava il tempo di disegno). Dopo una modifica alle viste confrontare `bench.gd` con la versione precedente.

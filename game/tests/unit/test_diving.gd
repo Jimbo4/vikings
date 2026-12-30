@@ -81,3 +81,51 @@ func test_steam_brings_them_up_and_ice_holds_them() -> void:
 	scene[1].frozen_ticks = 200
 	scene[0].step(150)
 	check(not scene[1].under, "frozen on the surface")
+
+
+## A strip of deep water between two of shallow water.
+func _basin() -> Simulation:
+	var map: Array = Laboratory.OPEN_SEA.duplicate()
+	for y: int in range(4, 8):
+		map[y] = "PPPPPPPPP"
+	return Laboratory.create(content_with(), 1, map)
+
+
+func test_divers_never_come_up_in_the_deep() -> void:
+	for type: String in ["draugr", "sea_serpent"]:
+		var lab: Simulation = _basin()
+		var enemy: Enemy = Laboratory.add_enemy(lab, type, Vector2(4.5, 3.5), {"speed": 0.4})
+		SimZones.add(lab.state, "steam", SimGrid.index(Vector2i(4, 5)), ShotProfile.new())
+		var crossed: int = 0
+		while enemy.pos.y < 8.2 and enemy.alive:
+			lab.step()
+			if enemy.pos.y > 4.05 and enemy.pos.y < 8.0:
+				crossed += 1
+				check(enemy.under, "%s up at %s" % [type, enemy.pos])
+			if not failures.is_empty():
+				return
+		check(crossed > 100, "a long way: %d" % crossed)
+		check(not enemy.under, type + " comes up as soon as it is out")
+		check(count_events(lab.take_events(), "surfaced") <= 3, "without going up and down all the time")
+
+
+func test_boats_and_fliers_ignore_the_deep() -> void:
+	var lab: Simulation = _basin()
+	var boat: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 3.5))
+	var flier: Enemy = Laboratory.add_enemy(lab, "hel_raven", Vector2(3.5, 3.5))
+	for i: int in 60:
+		lab.step()
+		check(not boat.under and not flier.under, "tick %d" % i)
+	check(boat.pos.y > 5.0, "the boat goes through")
+
+
+func test_no_raft_on_the_deep() -> void:
+	var simulation := Simulation.new(Content.load_default(), "fjord_03", 1)
+	simulation.state.gold = 100
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [5, 10]})
+	simulation.state.rafts.assign(["single", "duo", "trio"])
+	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [5, 7], "rotation": 0}), "raft_on_deep", "in the middle")
+	equal(simulation.check({"type": "place_raft", "raft": 1, "cell": [2, 7], "rotation": 0}), "raft_on_deep", "half of it")
+	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [2, 7], "rotation": 0}), "", "on the shallow water")
+	var preview: Dictionary = simulation.preview_raft(1, Vector2i(2, 7))
+	equal(preview["blocked"], [Vector2i(3, 7)] as Array[Vector2i], "only the deep cell is crossed out")

@@ -25,6 +25,7 @@ var _mountains: Array[Mountains] = []
 var _land := Node2D.new()
 ## Tiles of the coast: [mask, position].
 var _coast: Array[Array] = []
+var _deep: Array[Array] = []
 
 
 func _init() -> void:
@@ -44,6 +45,7 @@ func refresh() -> void:
 	if grid == null or layout == null:
 		return
 	_coast = _dual_tiles(_is_solid)
+	_deep = _dual_tiles(func(cell: Vector2i) -> bool: return _symbol(cell) == SimGrid.DEEP)
 	_land.queue_redraw()
 	queue_redraw()
 
@@ -74,6 +76,7 @@ func _draw() -> void:
 	if grid == null or layout == null:
 		return
 	_draw_water()
+	_draw_tiles(self, "tiles/deep", "mask", _deep)
 	_draw_tiles(self, "tiles/coast", "step_%d" % posmod(_step, 4), _coast)
 
 

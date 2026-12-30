@@ -133,6 +133,7 @@ error.raft_not_on_water,Rafts need open water.,Le zattere vanno posate su acqua 
 error.raft_reserved_cell,The entrance and the landing must stay free.,L'ingresso e l'approdo devono restare liberi.
 error.enemies_on_field,Rafts can be placed only when there are no enemies.,Le zattere si posano solo quando non ci sono nemici.
 error.raft_before_tower,"First a tower, then the rafts.","Prima una torre, poi le zattere."
+error.raft_on_deep,The water is too deep here for a raft.,Qui l'acqua è troppo profonda per una zattera.
 error.raft_on_floe,The ice comes back here. No rafts.,Qui torna il ghiaccio: niente zattere.
 error.raft_blocks_path,Boats would have no way through. They must be able to reach the shore.,Le barche non avrebbero più un passaggio: devono poter raggiungere la riva.
 error.rune_not_owned,You do not have this rune.,Non hai questa runa.

@@ -75,6 +75,8 @@ var dive_up: int
 var dive_down: int
 var dive_ticks: int
 var under := false
+## Under because of the deep water, and not of its own times.
+var in_deep := false
 ## Tiles still to drift back, ticks before another push and pushes received.
 var push_left: float
 var push_rest: int

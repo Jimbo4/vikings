@@ -23,7 +23,7 @@ const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
-	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_floe",
+	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_floe", "raft_on_deep",
 	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
 	"rune_stays", "raft_before_tower",
 ]
@@ -269,6 +269,8 @@ static func raft_cell_error(s: SimState, cell: Vector2i) -> String:
 		return "raft_reserved_cell"
 	if s.grid.is_floe(cell):
 		return "raft_on_floe"
+	if s.grid.is_deep(SimGrid.index(cell)):
+		return "raft_on_deep"
 	return "" if s.grid.is_open_water(SimGrid.index(cell)) else "raft_not_on_water"
 
 
