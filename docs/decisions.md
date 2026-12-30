@@ -290,3 +290,8 @@ QA (b9dec70) ha misurato che +25% di portata non basta al bot per vincere di pi�
 - **Nome:** L'Edda perduta. L'Edda è la vera raccolta di miti norreni, e le pagine mancanti sono le cose non ancora viste.
 - L'icona incomprensibile accanto al muto era quella delle scosse dello schermo: ora ha una parola accanto.
 - **Prospettiva ancora aperta:** ART prepara la versione vista dall'alto, da confrontare con quella a tre quarti. Nessun ridisegno prima della scelta dell'utente.
+
+## D-043: prospettiva a tre quarti per tutto
+**Data:** 30/12/2026. L'utente ha confrontato le due versioni (`compare_views`) e ha scelto **A, tre quarti**. Il riferimento è la metà A di quell'immagine, con la regola "Prospettiva" di `art/STYLE.md`. La vista dall'alto si abbandona e le sue bozze si tolgono.
+- Unica differenza dall'esempio: il cappuccio dell'Arciere cambia colore, perché il verde si perde sull'erba.
+- Il gruppo S esce prima, con la grafica attuale. Gli asset nuovi entrano nel gioco **tutti insieme**, per non mescolare due prospettive (A-09).

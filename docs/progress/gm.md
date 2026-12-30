@@ -10,7 +10,7 @@
 
 **In corso:** gruppo S (D-042). DEV ha finito (66d97c5) e GM l'ha provato; manca il giro di QA sui valori: con quelli di partenza il bot inesperto perde sempre.
 
-**Prossimo passo:** decidere sulla proposta di QA, DEV la applica, prova breve, pubblicazione, controllo del sito, avviso all'utente. L'utente deve ancora scegliere la prospettiva (`art/build/compare_views.png`; GM e ART consigliano tre quarti con rocce più basse): fino ad allora nessun ridisegno.
+**Prossimo passo:** decidere sulla proposta di QA, DEV la applica, prova breve, pubblicazione, controllo del sito, avviso all'utente. L'utente ha scelto i tre quarti (D-043): ART lavora al gruppo G, che esce dopo il gruppo S.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
