@@ -5,14 +5,14 @@
     "gold": 1, "vikings": 1, "freeze_threshold": 3,
     "dive": { "up": 2.5, "down": 2.0 }
   },
-  "shield_ship": { "layer": "floating", "size": 1, "hp": 260, "speed": 0.95, "gold": 2, "vikings": 2, "freeze_threshold": 6 },
+  "shield_ship": { "layer": "floating", "size": 1, "hp": 260, "speed": 0.95, "gold": 2, "vikings": 3, "freeze_threshold": 6 },
   "sea_serpent": {
     "layer": "floating",
     "size": 1,
     "hp": 120,
     "speed": 1.1,
     "gold": 4,
-    "vikings": 2,
+    "vikings": 3,
     "freeze_threshold": 4,
     "segments": { "body_count": 3, "body_hp": 75, "tail_hp": 60, "spacing": 0.8, "haste": 0.15, "head_guard": 0.5 },
     "dive": { "up": 5.0, "down": 2.5 }
@@ -24,7 +24,7 @@
     "hp": 215,
     "speed": 0.9,
     "gold": 3,
-    "vikings": 2,
+    "vikings": 3,
     "freeze_threshold": 6
   },
   "hel_raven": { "layer": "flying", "size": 1, "hp": 38, "speed": 1.2, "gold": 1, "vikings": 1, "freeze_threshold": 3 },

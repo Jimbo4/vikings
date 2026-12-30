@@ -135,14 +135,14 @@ func test_defeat_without_towers() -> void:
 	equal(simulation.apply({"type": "start_wave"}), "match_over", "after the end")
 
 
-func test_shield_ship_takes_two_vikings() -> void:
+func test_shield_ship_takes_three_vikings() -> void:
 	var simulation: Simulation = _simulation({
 		"levels.test.waves": [{"bonus": 0, "groups": [{"enemy": "shield_ship", "count": 1, "interval": 1.0}]}],
 	})
 	simulation.apply({"type": "start_wave"})
 	simulation.step(20 * 120)
 	check(simulation.is_won(), "the last wave is over")
-	equal(simulation.state.vikings.size(), 8, "vikings")
+	equal(simulation.state.vikings.size(), 7, "vikings")
 
 
 ## T-01: same seed and moves, same match; pauses and speed do not matter.

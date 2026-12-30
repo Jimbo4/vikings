@@ -36,7 +36,7 @@ func test_pieces_follow_the_wake_around_bends() -> void:
 				var gap: float = piece.pos.distance_to(serpent.pieces[j - 1].pos)
 				check(gap <= serpent.spacing + 0.01 and gap > serpent.spacing * 0.6, "gap %.2f" % gap)
 	check(serpent.pieces.is_empty(), "it reaches the shore")
-	equal(lab.state.vikings.size(), 8, "a whole serpent takes two vikings")
+	equal(lab.state.vikings.size(), 7, "a whole serpent takes three vikings")
 	equal(lab.state.enemies.size(), 0, "every piece leaves")
 
 
@@ -89,7 +89,7 @@ func test_shorter_serpents_take_fewer_vikings() -> void:
 			_hurt(lab, serpent.pieces[-1], 1000.0)
 		lab.step(200)
 		taken.append(10 - lab.state.vikings.size())
-	equal(taken, [2, 2, 1, 1, 1] as Array[int], "vikings lost")
+	equal(taken, [3, 2, 2, 1, 1] as Array[int], "vikings lost")
 
 
 func test_pieces_have_their_own_statuses() -> void:

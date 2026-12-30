@@ -158,6 +158,17 @@ func test_medium_ends_with_three_duels() -> void:
 		equal(range(20).filter(func(i: int) -> bool: return waves[i]["guardian"].get("boss", false)), [15, 17, 19], id)
 
 
+## D-055: small enemies take one viking, medium ones two, large ones three.
+func test_enemies_are_of_three_classes() -> void:
+	var content: Content = Content.load_default()
+	var classes: Dictionary[int, Array] = {}
+	for id: String in content.enemies:
+		classes.get_or_add(content.enemies[id]["vikings"], []).append(id)
+	equal(classes[1], ["skiff", "draugr", "hel_raven"], "small")
+	equal(classes[2], ["shaman_boat", "fire_ship", "smuggler", "flagship", "raven_chief", "elder_drake"], "medium, and guardians")
+	equal(classes[3], ["shield_ship", "sea_serpent", "hel_drake"], "large")
+
+
 ## G-26, G-27: small whole numbers of gold, few enemies per wave.
 func test_shipped_numbers_stay_small() -> void:
 	var content: Content = Content.load_default()
