@@ -13,9 +13,9 @@
     "answers": ["flying"],
     "attack": { "targets": ["flying"], "delivery": "guided", "speed": 11.0 },
     "grades": [
-      { "cost": 0, "damage": 5, "range": 2.8, "cooldown": 0.6 },
-      { "cost": 5, "damage": 9, "range": 3.1, "cooldown": 0.5 },
-      { "cost": 9, "damage": 15, "range": 3.4, "cooldown": 0.42 }
+      { "cost": 0, "damage": 7, "range": 3.4, "cooldown": 0.6 },
+      { "cost": 5, "damage": 13, "range": 3.8, "cooldown": 0.5 },
+      { "cost": 9, "damage": 23, "range": 4.2, "cooldown": 0.42 }
     ]
   },
   "catapult": {
@@ -65,9 +65,9 @@
       "bleed_ratio": 0.25, "bleed_duration": 3.0
     },
     "grades": [
-      { "cost": 0, "damage": 14, "range": 3.2, "cooldown": 1.6 },
-      { "cost": 9, "damage": 25, "range": 3.5, "cooldown": 1.4 },
-      { "cost": 15, "damage": 42, "range": 3.8, "cooldown": 1.2 }
+      { "cost": 0, "damage": 11, "range": 3.2, "cooldown": 1.6 },
+      { "cost": 9, "damage": 19, "range": 3.5, "cooldown": 1.4 },
+      { "cost": 15, "damage": 32, "range": 3.8, "cooldown": 1.2 }
     ]
   },
   "sacred_oak": {

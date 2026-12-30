@@ -22,37 +22,37 @@
   "rafts": ["single", "duo", "trio", "bend", "square", "hook", "tee", "zigzag"],
   "waves": [
     {
-      "bonus": 2,
-      "hp_factor": 0.6,
+      "bonus": 3,
+      "hp_factor": 0.5,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 4 }
       ]
     },
     {
-      "bonus": 2,
-      "hp_factor": 0.7,
+      "bonus": 3,
+      "hp_factor": 0.55,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 3 }
       ]
     },
     {
-      "bonus": 2,
-      "hp_factor": 0.8,
+      "bonus": 3,
+      "hp_factor": 0.65,
       "groups": [
         { "enemy": "skiff", "count": 3, "interval": 2.5 }
       ],
       "guardian": { "enemy": "smuggler", "answers": "flying" }
     },
     {
-      "bonus": 2,
-      "hp_factor": 0.8,
+      "bonus": 3,
+      "hp_factor": 0.7,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 2.5 },
         { "enemy": "hel_raven", "count": 2, "interval": 2, "delay": 4 }
       ]
     },
     {
-      "bonus": 2,
+      "bonus": 3,
       "hp_factor": 0.8,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 2.5 },
@@ -121,7 +121,7 @@
     },
     {
       "bonus": 4,
-      "hp_factor": 1.4,
+      "hp_factor": 1.5,
       "groups": [
         { "enemy": "skiff", "count": 3, "interval": 1.8 },
         { "enemy": "shield_ship", "count": 2, "interval": 3.5, "delay": 2 },
@@ -130,7 +130,7 @@
     },
     {
       "bonus": 4,
-      "hp_factor": 1.5,
+      "hp_factor": 1.7,
       "groups": [
         { "enemy": "draugr", "count": 3, "interval": 2 },
         { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 4 },
@@ -139,7 +139,7 @@
     },
     {
       "bonus": 4,
-      "hp_factor": 1.6,
+      "hp_factor": 1.9,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 1.8 },
         { "enemy": "shield_ship", "count": 2, "interval": 3.5, "delay": 2 },
@@ -149,7 +149,7 @@
     },
     {
       "bonus": 4,
-      "hp_factor": 1.7,
+      "hp_factor": 2.1,
       "groups": [
         { "enemy": "shield_ship", "count": 2, "interval": 3.5 },
         { "enemy": "draugr", "count": 3, "interval": 2, "delay": 3 },
@@ -158,7 +158,7 @@
     },
     {
       "bonus": 4,
-      "hp_factor": 1.8,
+      "hp_factor": 2.3,
       "groups": [
         { "enemy": "skiff", "count": 3, "interval": 1.6 },
         { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 3 },
@@ -168,7 +168,7 @@
     },
     {
       "bonus": 4,
-      "hp_factor": 1.9,
+      "hp_factor": 2.5,
       "groups": [
         { "enemy": "draugr", "count": 4, "interval": 1.8 },
         { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 3 },
@@ -177,7 +177,7 @@
     },
     {
       "bonus": 4,
-      "hp_factor": 2.0,
+      "hp_factor": 2.7,
       "groups": [
         { "enemy": "skiff", "count": 3, "interval": 1.5 },
         { "enemy": "sea_serpent", "count": 2, "interval": 9, "delay": 3 },
@@ -187,7 +187,7 @@
     },
     {
       "bonus": 0,
-      "hp_factor": 2.2,
+      "hp_factor": 3.0,
       "groups": [
         { "enemy": "skiff", "count": 3, "interval": 1.4 },
         { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 3 },
@@ -199,15 +199,15 @@
     }
   ],
   "difficulties": {
-    "easy": { "hp_factor": 0.6, "thin_groups_from": 3 },
-    "medium": { "hp_factor": 1.0 },
+    "easy": { "hp_factor": 0.45, "thin_groups_from": 3 },
+    "medium": { "hp_factor": 0.75 },
     "hard": {
-      "hp_factor": 1.6,
+      "hp_factor": 1.7,
       "raft_extra_cost": 1,
       "final_waves": [
         {
           "bonus": 3,
-          "hp_factor": 1.4,
+          "hp_factor": 1.3,
           "groups": [
             { "enemy": "draugr", "count": 2, "interval": 2 },
             { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 3 },
@@ -225,7 +225,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 1.6,
+          "hp_factor": 1.7,
           "groups": [
             { "enemy": "draugr", "count": 3, "interval": 1.8 },
             { "enemy": "hel_drake", "count": 2, "interval": 6, "delay": 3 },
@@ -234,7 +234,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 1.7,
+          "hp_factor": 1.9,
           "groups": [
             { "enemy": "skiff", "count": 3, "interval": 1.6 },
             { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 2 },
@@ -244,7 +244,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 1.8,
+          "hp_factor": 2.1,
           "groups": [
             { "enemy": "shield_ship", "count": 3, "interval": 3 },
             { "enemy": "draugr", "count": 3, "interval": 1.6, "delay": 3 },
@@ -253,7 +253,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 1.9,
+          "hp_factor": 2.3,
           "groups": [
             { "enemy": "skiff", "count": 2, "interval": 1.5 },
             { "enemy": "sea_serpent", "count": 2, "interval": 9, "delay": 2 },
@@ -263,7 +263,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 2.0,
+          "hp_factor": 2.5,
           "groups": [
             { "enemy": "draugr", "count": 4, "interval": 1.6 },
             { "enemy": "flagship", "count": 1, "interval": 1, "delay": 3 },
@@ -273,7 +273,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 2.1,
+          "hp_factor": 2.7,
           "groups": [
             { "enemy": "skiff", "count": 3, "interval": 1.4 },
             { "enemy": "sea_serpent", "count": 2, "interval": 9, "delay": 3 },
@@ -283,7 +283,7 @@
         },
         {
           "bonus": 0,
-          "hp_factor": 2.3,
+          "hp_factor": 3.0,
           "groups": [
             { "enemy": "skiff", "count": 2, "interval": 1.2 },
             { "enemy": "shield_ship", "count": 4, "interval": 2.6, "delay": 2 },

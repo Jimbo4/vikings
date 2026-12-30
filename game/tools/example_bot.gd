@@ -10,7 +10,9 @@ const RAFTS_AFTER := 2
 ## Cells of a new route that the towers must gain to make a raft worth its price.
 const RAFT_GAIN := 1.0
 
-var _order: Array = ["spearman", "archer", "spearman", "stone_idol", "catapult", "storm_totem"]
+## One purchase in three strikes who flies, as the game announces them. Same order as
+## BEGINNER in qa/balance.py.
+var _order: Array = ["spearman", "archer", "eagle_peak", "spearman", "archer", "eagle_peak", "stone_idol", "catapult", "storm_totem", "brazier"]
 var _main: String = "spearman"
 var _use_rafts := true
 var _call_early := false

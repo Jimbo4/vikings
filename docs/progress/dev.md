@@ -14,7 +14,7 @@
 - [x] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
 - [x] 7) prova finale unica: avvio vero e browser
 
-**Prossimo passo:** gruppo S approvato da GM. Applicare i valori che QA proporrà e GM approverà; poi, con la prospettiva scelta dall'utente, svuotare `src/view/stand_ins.gd`.
+**Prossimo passo:** gruppo S finito, con i valori di D-044 applicati; GM pubblica. Aspettare il gruppo G. ART ha consegnato le nove torri di tre quarti (2095319): quando GM lo chiede, collegarle e svuotare `src/view/stand_ins.gd`.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
