@@ -4,7 +4,7 @@
 
 **In corso, gruppo T (D-048, `docs/m2.md`):**
 1. [x] Quattro gradini per le dieci torri: semplice, blu, viola con bandiera a punta, oro (`idle_1..4`, `attack_1..4`). `ui/upgrade` (freccia sopra la torre, perno alla base), `ui/slot_empty`, `projectiles/layer_ansuz`. Esportati.
-2. [x] Ansuz in tre misure, `bindrunes/odin_spear`, `tree/node_big_clan`: approvati da QA ed esportati. [ ] `bindrunes/open_sky` rifatto, in `sprites/next` finché QA non lo approva.
+2. [x] Ansuz in tre misure, `bindrunes/odin_spear`, `bindrunes/open_sky`, `tree/node_big_clan`: approvati da QA ed esportati.
    - **Colore delle rune (D-050):** dato unico in `art/runes.toml`, esportato in `game/assets/runes.json` (`{"kenaz": "#d23a47", ...}`). Lo usano già le tessere.
    - [ ] Quando DEV ha tolto gli archi: cancellare `sprites/effects/elite_*` e i file esportati.
 3. [ ] Tavola di prova dei tre mondi a caselle da 32 px e tre illustrazioni. Poi fermarsi per il via di GM.
