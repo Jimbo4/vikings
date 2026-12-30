@@ -167,9 +167,17 @@ class HeightsTest(unittest.TestCase):
     def test_low_blocks_stay_inside_their_cells(self):
         for world in heights.WORLDS:
             for w, h in ((3, 2), (2, 2), (2, 1), (1, 2), (1, 1)):
-                frames, animations = heights.block(world, w, h)
+                frames, animations, _ = heights.block(world, w, h)
                 for c in frames[animations["low"]["from"]:]:
                     self.assertEqual({key for row in c.px[:heights.RISE] for key in row}, {"."}, (world, w, h))
+
+    def test_every_crater_has_fire_under_its_smoke(self):
+        for w, h in ((3, 2), (2, 2), (2, 1), (1, 2), (1, 1)):
+            frames, _, mounts = heights.block("volcano", w, h)
+            self.assertEqual(len(mounts), len(frames))
+            for c, (x, y) in ((c, at) for c, at in zip(frames, mounts) if at):
+                around = {c.get(x + i, y + j) for i in range(-3, 4) for j in range(-3, 4)}
+                self.assertTrue(around & set("ijy"), (w, h, x, y))
 
     def test_nothing_rises_over_a_cell_where_one_can_build(self):
         spec = {"world": "volcano", "unit": 32, "size": [160, 160], "origin": [0, 0],

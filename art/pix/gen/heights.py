@@ -308,7 +308,7 @@ WORLDS = {"spring": (_spring, _spring_low), "winter": (_winter, _winter_low), "v
 
 
 def block(world: str, w: int, h: int, variants: int = 4):
-    """What covers w x h cells of cliff, in some variants, tall and low."""
+    """What covers w x h cells of cliff, in some variants, tall and low, and the crater of each: none smokes when low."""
     frames = []
     for draw in WORLDS[world]:
         for n in range(variants):
@@ -316,7 +316,9 @@ def block(world: str, w: int, h: int, variants: int = 4):
             draw(c, w, h, n)
             frames.append(c)
     still = {"count": variants, "fps": 0, "loop": False}
-    return frames, {"tall": {"from": 0, **still}, "low": {"from": variants, **still}}
+    craters = [CRATERS.get((w, h, n)) for n in range(variants)] + [None] * variants
+    mounts = [at and (w * TILE // 2 + 2 + at[0], RISE + h * TILE // 2 + at[1]) for at in craters] if world == "volcano" else None
+    return frames, {"tall": {"from": 0, **still}, "low": {"from": variants, **still}}, mounts
 
 
 def boulder(tones: str, cap: str = ""):

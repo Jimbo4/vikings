@@ -1,5 +1,4 @@
 """A scene set in one of the worlds of the levels: `world = "spring"` and `unit = 32` in the scene file."""
-from .gen.heights import CRATERS
 from .gen.terrain import _hash
 from .scene import BLOCKS, Scene
 
@@ -35,9 +34,11 @@ class World(Scene):
     def smoke(self) -> None:
         """A puff over every crater, each at its own moment."""
         for k, block in enumerate(self.mountains()):
-            w, h = block["size"]
-            if self.spec["world"] == "volcano" and block["smokes"] and (at := CRATERS.get((w, h, (block["frame"] + self.step) % 4))):
-                x, y = self.centre(*block["cell"])
+            s = self.mine(block["sprite"].rsplit("/", 1)[1])
+            tall = s.animations["tall"]
+            at = s.mounts and s.mounts[tall["from"] + (block["frame"] + self.step) % tall["count"]]
+            if block["smokes"] and at:
+                x, y = (c - p for c, p in zip(self.centre(*block["cell"]), s.pivot))
                 for age in (0, 2, 4):
                     self.put({"sprite": "volcano/smoke", "at": [x + at[0] + age, y + at[1] - 6 - 4 * age], "frame": (age + k) % 5 - self.step})
 

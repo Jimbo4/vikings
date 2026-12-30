@@ -31,7 +31,8 @@
 - Scala dell'interfaccia, sopra tutto il campo, come oggi: numeri del danno, rune ai piedi delle torri, runa delle élite, freccia del potenziamento, barre della vita. Tutto il resto sta nel campo, a 3/4.
 - `horn_wave`: 11 fotogrammi invece di 7, primo raggio e crescita uguali (16 e 9 px), quindi `WAVE_START` e `WAVE_GROWTH` non cambiano. Ora copre anche la portata del quarto grado (3,2 caselle), che oggi supera l'ultimo fotogramma.
 - `shore` (360x72, 4 fotogrammi) è alla scala dell'interfaccia, centrata: sostituisce la sabbia.
-- Aria: `spring/petal`, `winter/flake`, `volcano/spark` cadono o salgono a caso, pochi; `volcano/smoke` esce dai crateri, posizioni in `CRATERS` (`pix/gen/heights.py`).
+- Aria: `spring/petal`, `winter/flake`, `volcano/spark` cadono o salgono a caso, pochi; `volcano/smoke` esce dai crateri, posizioni in `mounts` di `volcano/block_*.json`: una voce per fotogramma, `tall` poi `low`, `[x, y]` nel fotogramma o `null`. I `low` sono tutti `null`: il fumo coprirebbe la casella sopra. Lo sbuffo nasce 6 px sopra quel punto.
+- `phase`: 0 in primavera, 0 in inverno, 1 nel vulcano.
 - Niente `raft` in inverno: c'è `winter/slab`. Una lastra in stato `trace` non ha `coast` intorno; sopra la traccia `effects/tower_under`.
 
 **Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.

@@ -28,7 +28,7 @@ class Sprite:
     waiting: bool = False  # in sprites/next: it takes the place of the sprite with the same name when it is approved
     squares: list[int] = field(default_factory=list)  # sides of the PNG files, for icons outside the game
     extent: dict[str, tuple[int, int]] = field(default_factory=dict)  # animation -> size of the body
-    mounts: list[tuple[int, int]] | None = None  # for each frame, where the pivot of the tower on board goes
+    mounts: list[tuple[int, int] | None] | None = None  # for each frame, where the pivot of the tower on board goes, or smoke comes out
     derived: list["Sprite"] = field(default_factory=list)  # exported together with this one
 
     @property
@@ -136,9 +136,10 @@ def _load(path: Path) -> Sprite:
                   squares=raw.get("squares", []), waiting=NEXT in path.parts)
     if "generator" in raw:
         module, func = raw["generator"].rsplit(".", 1)
-        frames, animations = getattr(importlib.import_module(f"pix.gen.{module}"), func)(**raw.get("params", {}))
+        frames, animations, *mounts = getattr(importlib.import_module(f"pix.gen.{module}"), func)(**raw.get("params", {}))
         size = (frames[0].w, frames[0].h)
-        return Sprite(size=size, pivot=tuple(raw["pivot"]), frames=frames, animations=animations, **common)
+        return Sprite(size=size, pivot=tuple(raw["pivot"]), frames=frames, animations=animations,
+                      mounts=mounts[0] if mounts else None, **common)
 
     size = tuple(raw["size"])
     outline = raw.get("outline", "K")
