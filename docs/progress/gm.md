@@ -10,9 +10,9 @@
 
 **Fatto:** gruppo S online (26.12.30-5031f8f) con i valori di D-044, controllato sul sito con tocchi simulati.
 
-**In corso:** gruppo G, ridisegno a tre quarti (D-043). ART ha consegnato terreno e torri, approvati, e prosegue con i nemici. DEV e QA sono fermi.
+**In corso:** gruppo G (D-043). Tavole finali di ART approvate da GM (7b92029: `sheet_g_field`, `sheet_g_towers`, `sheet_g_enemies`), via all'esportazione unica. Poi DEV integra e QA fa il giro unico.
 
-**Prossimo passo:** approvare la tavola finale di ART, poi esportazione unica, integrazione di DEV, giro unico di QA (riconoscibilità, Yggdrasil con Quercia e Corno nel sorteggio), pubblicazione. Raccogliere i pareri dell'utente sul gruppo S. Da sistemare con il gruppo G: numero di versione poco leggibile sul menù.
+**Prossimo passo:** alla consegna di DEV, prova di GM dall'avvio vero; con il rapporto di QA, pubblicazione, controllo del sito, avviso all'utente. Raccogliere i pareri dell'utente sul gruppo S.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
