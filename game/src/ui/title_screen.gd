@@ -7,7 +7,7 @@ extends Screen
 signal levels_pressed
 signal continue_pressed
 signal tree_pressed
-signal encyclopedia_pressed
+signal edda_pressed
 signal sound_pressed
 
 const MAIN := Rect2(4, 5, 262, 42)
@@ -42,7 +42,7 @@ func _init(can_continue: bool, rubies: int, sound_on: bool, note: String = "") -
 	if can_continue:
 		_add_choice(0, 3, "won", tr("ui.levels"), levels_pressed.emit)
 	_add_choice(int(can_continue), 2 + int(can_continue), "tree/node_sacred_oak", tr("ui.yggdrasil"), tree_pressed.emit, rubies)
-	_add_choice(1 + int(can_continue), 2 + int(can_continue), "book", tr("encyclopedia.title"), encyclopedia_pressed.emit)
+	_add_choice(1 + int(can_continue), 2 + int(can_continue), "book", tr("encyclopedia.title"), edda_pressed.emit)
 	UiKit.line(_page, Vector2(BattleLayout.WIDTH / 2.0, -12.0), note, UiKit.CENTER)
 	var sound: Button = UiKit.button(_corner, Rect2(BattleLayout.WIDTH - UiKit.TOUCH, 0, UiKit.TOUCH, UiKit.TOUCH), sound_pressed.emit)
 	_sound = Icon.create(sound, Vector2(16, 14), "")

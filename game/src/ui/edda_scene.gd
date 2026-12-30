@@ -1,6 +1,6 @@
-class_name EntryScene
+class_name EddaScene
 extends Node2D
-## A small piece of fjord where an entry of the Encyclopedia shows what it does: a real
+## A small piece of fjord where a page of the Lost Edda shows what it does: a real
 ## match in miniature, with nobody to lose.
 
 const COLUMNS := 11
@@ -29,17 +29,18 @@ var _wait: float = 0.0
 var _pending: float = 0.0
 var _clock: float = 0.0
 var _last: float = -1.0
+var _ring := Node2D.new()
 ## Radius of the dotted ring, in cells, 0 for none.
 var _reach: float = 0.0
 ## Enemies below this line go away.
 var _end: float
 
 
-## `middle` is where the tower stands on the canvas, `bottom` where the panel begins.
-func _init(content: Content, kind: String, id: String, layout: BattleLayout, middle: float, bottom: float) -> void:
-	_layout = BattleLayout.new(layout.size, Vector2i(COLUMNS, 15))
-	_layout.field = Vector2(layout.left + 3.0, middle - (MIDDLE.y + 0.5) * BattleLayout.CELL)
-	_end = (bottom - _layout.field.y) / BattleLayout.CELL + 1.5
+## `area` is the size of the window: the tower stands in the middle.
+func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
+	_layout = BattleLayout.new(area, Vector2i(COLUMNS, 15))
+	_layout.field = Vector2(floorf((area.x - COLUMNS * BattleLayout.CELL) / 2.0), floorf(area.y / 2.0) - MIDDLE.y * BattleLayout.CELL)
+	_end = (area.y - _layout.field.y) / BattleLayout.CELL + 1.5
 	var pieces: Dictionary = BENDS if kind == "enemy" else ISLAND
 	var map: Array[String] = []
 	for y: int in SimGrid.MAX_HEIGHT:
@@ -52,6 +53,8 @@ func _init(content: Content, kind: String, id: String, layout: BattleLayout, mid
 	_actors.show_match(_simulation)
 	add_child(_terrain)
 	add_child(_actors)
+	add_child(_ring)
+	_ring.draw.connect(_draw_ring)
 	match kind:
 		"enemy":
 			_cast = [id]
@@ -88,7 +91,6 @@ func advance(now: float) -> void:
 	_actors.advance(_clock, _pending)
 
 
-
 func _step() -> void:
 	var s: SimState = _simulation.state
 	_wait -= 1.0 / SimState.TICK_RATE
@@ -112,9 +114,7 @@ func _send(s: SimState) -> void:
 	enemy.unlocks = Figure.tower_of(type, s.content)
 
 
-## Dots of the range, for the control that draws over the scene.
-func ring() -> PackedVector2Array:
-	var dots: PackedVector2Array = []
+func _draw_ring() -> void:
 	for i: int in RINGS if _reach > 0.0 else 0:
-		dots.append((_layout.to_canvas(SimGrid.center(MIDDLE)) + Vector2.from_angle(TAU * i / RINGS) * _reach * BattleLayout.CELL).round())
-	return dots
+		var dot: Vector2 = _layout.to_canvas(SimGrid.center(MIDDLE)) + Vector2.from_angle(TAU * i / RINGS) * _reach * BattleLayout.CELL
+		_ring.draw_rect(Rect2(dot.round() - Vector2.ONE, Vector2.ONE * 2.0), Palette.SNOW)

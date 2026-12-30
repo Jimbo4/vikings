@@ -27,7 +27,7 @@ game/tools/web.sh --help                  # versione web, servita solo sulla ret
 | `src/view/` | Disegno del campo, letto dallo stato della simulazione. `arrivals.gd` mostra il nemico a riva fino all'impatto, anche se la simulazione l'ha già tolto (D-034). Dimensioni e pivot degli sprite vengono dai loro JSON |
 | `src/ui/` | Barra in alto, pannelli in basso, fogli che salgono dal basso (`modal.gd`), secondo `art/STYLE.md`. `ui_kit.gd` ha tema, caratteri e piani |
 | `src/audio/` | Suoni. `event_sounds.gd` ricava il nome dai campi dell'evento, `sound_player.gd` rispetta i limiti di `assets/audio/sounds.json`. Un nome assente è silenzio voluto |
-| `src/app/` | `battle.gd` fa scorrere il tempo e esegue le mosse; `field_touches.gd` segue tocchi e trascinamenti; `placement.gd` è ciò che si sta trascinando e `dragged_piece.gd` come si vede; `main.gd` passa da titolo (`title_screen.gd`) a mappa (`map_screen.gd`) e partita, che aspetta dietro (`Battle.cover`); `save_game.gd` è l'unico file del giocatore (sotto) |
+| `src/app/` | `battle.gd` fa scorrere il tempo e esegue le mosse; `field_touches.gd` segue tocchi e trascinamenti; `placement.gd` è ciò che si sta trascinando e `dragged_piece.gd` come si vede; `main.gd` passa da titolo (`title_screen.gd`) a livelli (`levels_screen.gd`) e partita, che aspetta dietro (`Battle.cover`); `save_game.gd` è l'unico file del giocatore (sotto) |
 | `tools/` | Partite automatiche, bot di esempio, giocatore a tocchi (`screen_player.gd`), schermate, misura delle prestazioni (`bench.gd`), versione web |
 | `tests/unit/` | Test di DEV. Usano il livello fisso `TEST_LEVEL` di `test_case.gd`: cambiare i valori dei livelli veri non li rompe |
 | `tests/qa/` | Bot e test di QA: i file `test_*.gd` vengono eseguiti da `run.sh` |
@@ -190,7 +190,7 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `A` e `B` lastre di ghiaccio.
 
-**Schermate prima della partita:** `Main` passa dal menù (`TitleScreen`) a carta (`MapScreen`), Yggdrasil (`TreeScreen`), Enciclopedia (`EncyclopediaScreen` e `EntryScreen`; `Seen` ricorda le voci viste) e mano (`HandScreen`, solo per chi possiede più torri di quante la partita ne contenga). Pannelli e finestre della battaglia stanno in `BattlePanels`. Con `shoot.gd --title=1` i passi `marks:`, `seen:`, `nodes:` e `unlock:` portano in fretta alle schermate.
+**Schermate prima della partita:** `Main` passa dal menù (`TitleScreen`) a livelli (`LevelsScreen`, una `LevelCard` ciascuno), Yggdrasil (`TreeScreen`) ed Edda perduta (`EddaScreen` è il libro, `EddaIndex` e `EddaPage` le pagine, `EddaScene` la scena animata; `Seen` ricorda le voci viste). `Swipe` distingue uno scorrimento da un tocco. Pannelli e finestre della battaglia stanno in `BattlePanels`. Con `shoot.gd --title=1` i passi `marks:`, `seen:`, `nodes:` e `unlock:` portano in fretta alle schermate.
 
 **Spinte:** Laguz e il Corno di guerra rimandano i nemici indietro lungo la loro rotta (`SimMovement.push`, valori in `rules.json`, `push`). Come per il gelo, ogni spinta sullo stesso nemico è più corta e tra due spinte c'è una pausa, quindi nessuno resta bloccato per sempre. Le barche grandi si spostano di meno, i serpenti non si spostano. Il Corno (`delivery: wave`) colpisce tutti nel raggio con un anello.
 

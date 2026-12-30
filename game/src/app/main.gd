@@ -34,9 +34,7 @@ func _open_title(note: String = "") -> void:
 	title.levels_pressed.connect(_open_levels)
 	title.continue_pressed.connect(_continue_match)
 	title.tree_pressed.connect(_open_tree)
-	title.encyclopedia_pressed.connect(func() -> void:
-		battle.sounds.play("ui_open")
-		_open_encyclopedia("towers"))
+	title.edda_pressed.connect(_open_edda)
 	title.sound_pressed.connect(func() -> void:
 		battle.toggle_setting("sound")
 		title.show_sound(_save.settings.is_on("sound")))
@@ -67,19 +65,10 @@ func _go_to_title() -> void:
 	_open_title()
 
 
-func _open_encyclopedia(tab: String) -> void:
-	var pages := EncyclopediaScreen.new(_content, _save.seen, battle.sounds, tab)
-	pages.closed.connect(_go_to_title)
-	pages.chosen.connect(_open_entry)
-	battle.cover(pages)
-
-
-func _open_entry(kind: String, id: String) -> void:
-	var entry := EntryScreen.new(_content, _save.seen, battle.sounds, kind, id)
-	entry.closed.connect(func() -> void:
-		battle.sounds.play("ui_close")
-		_open_encyclopedia(EncyclopediaScreen.tab_of(entry.kind)))
-	battle.cover(entry)
+func _open_edda() -> void:
+	var edda := EddaScreen.new(_content, _save.seen, battle.sounds)
+	edda.closed.connect(_go_to_title)
+	battle.cover(edda)
 	battle.sounds.play("ui_open")
 
 

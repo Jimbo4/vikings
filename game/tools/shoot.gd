@@ -26,7 +26,7 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
   press:MARK     Touch the button with that icon or text.
   marks:JSON     Set the progress (with --title), for example
                  {"rubies":4,"levels":{"fjord_01":{"easy":["won"]}}}.
-  seen:JSON      Fill the Encyclopedia, for example {"tower":["catapult"],"rune":[]},
+  seen:JSON      Fill the Lost Edda, for example {"tower":["catapult"],"rune":[]},
                  or "all".
   nodes:JSON     Light nodes of Yggdrasil without paying, for
                  example {"aim":2}. With --title, before starting the match.

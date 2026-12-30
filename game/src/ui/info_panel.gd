@@ -9,8 +9,6 @@ const WIDTH := 214.0
 const LINE := 12.0
 const FIGURE := Vector2(21, 54)
 const NUMBERS: Dictionary = {"damage": 50.0, "cooldown": 112.0, "range": 182.0}
-## Numbers of a rune that are shares of the damage of the shot, or of a value.
-const SHARES: Array[String] = ["damage_ratio", "damage_factor", "armor_factor", "slow", "reach"]
 
 var _battle: Battle
 var _page := Control.new()
@@ -49,18 +47,6 @@ func refresh() -> void:
 		_explain_tower(piece.tower_type, cost)
 
 
-## `numbers` is the text of a rune with blanks, `level` what goes into them.
-static func fill(numbers: String, level: Dictionary, content: Content) -> String:
-	var values: Dictionary = {}
-	for key: String in level:
-		values[key] = "%d%%" % roundi(level[key] * 100.0) if key in SHARES else UiKit.number(RealTime.of(content, key, level[key]))
-	if level.has("armor_factor"):
-		# The text tells what is left out.
-		values["armor_factor"] = "%d%%" % roundi((1.0 - level["armor_factor"]) * 100.0)
-		values["damage_factor"] = "%d%%" % roundi((level["damage_factor"] - 1.0) * 100.0)
-	return numbers.format(values)
-
-
 func _explain_tower(type: String, cost: int) -> void:
 	var s: SimState = _battle.simulation.state
 	var data: Dictionary = s.content.towers[type]
@@ -86,7 +72,7 @@ func _explain_tower(type: String, cost: int) -> void:
 			var key: String = "tower.%s.%s.%02d" % [type, tone, i]
 			if tr(key) != key:
 				UiKit.title(_page, Vector2(LEFT, y), "+" if tone == "good" else "-").modulate = Palette.GREEN if tone == "good" else Palette.RED_LIGHT
-				UiKit.line(_page, Vector2(LEFT + 12.0, y), tr(key))
+				UiKit.line(_page, Vector2(LEFT + 12.0, y), RealTime.fill(tr(key), data["attack"], s.content))
 				y += LINE
 
 
@@ -99,7 +85,7 @@ func _explain_rune(id: String) -> void:
 	for i: int in levels.size():
 		for copy: int in i + 1:
 			Icon.create(_page, Vector2(LEFT + 4.0 + copy * 10.0, y + 4.0), "runes_small/" + id)
-		UiKit.line(_page, Vector2(LEFT + 24.0, y), fill(tr("rune.%s.numbers" % id), levels[i], _battle.simulation.state.content))
+		UiKit.line(_page, Vector2(LEFT + 24.0, y), RealTime.fill(tr("rune.%s.numbers" % id), levels[i], _battle.simulation.state.content))
 		y += LINE + 3.0
 
 

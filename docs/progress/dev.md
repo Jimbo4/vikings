@@ -11,7 +11,7 @@
 - [x] 6a) pannello unico in basso (`panel`, `panel_pause`, `panel_tower`)
 - [x] 6b) livelli a rettangoli (`level_cards*`), via la carta nautica
 - [x] 6c) Yggdrasil che si scopre (`tree_1`-`3`), `TREE_SEASON` alzato, via la riassegnazione
-- [ ] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
+- [x] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
 - [ ] 7) prova finale unica: avvio vero e browser
 
 **Prossimo passo:** il primo passo senza segno qui sopra. I valori di oro e vita li corregge QA dopo il passo 4.
@@ -27,7 +27,7 @@
 - Storia: `src/ui/story.gd`, frasi `story.<livello>.<n>`, chi parla in `narrator` del livello. Si racconta entrando dalla scelta dei livelli, non con "Riprova". Nelle prove `ScreenPlayer.hear_story()` la salta.
 - Posti e pose della ciurma: `CREW` in `src/view/shore_view.gd`, dalle scene `intro` e `intro_compact` di ART.
 - Runa di Eredità: si sceglie nel pannello di Yggdrasil dopo l'acquisto, ogni tocco passa alla successiva.
-- Enciclopedia: `EncyclopediaScreen` (pagine), `EntryScreen` (voce), `EntryScene` (una vera partita di laboratorio sopra il testo), `Seen` (voci viste, nel salvataggio). Una fusione già scoperta non riapre la finestra nelle partite seguenti. `.short` in `encyclopedia.csv` sostituisce lì la descrizione `.desc`, che in battaglia deve bastare da sola.
+- Edda perduta: `EddaScreen` (libro, pagina che gira, scorrimento), `EddaIndex`, `EddaPage`, `EddaScene` (una vera partita di laboratorio), `Seen` (voci viste, nel salvataggio). I testi restano in `encyclopedia.csv`: le parti tra graffe si riempiono dai dati con `RealTime.fill`, le righe `.short` sostituiscono la descrizione `.desc`. Una fusione già scoperta non riapre la finestra nelle partite seguenti.
 - Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni provvisori: anello d'oro e runa sopra la testa.
 - Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.

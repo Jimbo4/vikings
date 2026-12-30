@@ -93,9 +93,9 @@ func _show_forecast(types: Array[Dictionary]) -> void:
 
 ## Portrait with the number on the right and the rune of the elite on the left.
 static func add_portrait(parent: Control, middle: Vector2, item: Dictionary) -> void:
-	var portrait: Control = _portrait(item["enemy"])
-	parent.add_child(portrait)
-	portrait.position = (middle - portrait.size / 2.0).round()
+	var picture: Control = portrait(item["enemy"])
+	parent.add_child(picture)
+	picture.position = (middle - picture.size / 2.0).round()
 	if not item["guardian"]:
 		UiKit.title(parent, middle + Vector2(18, -1), str(item["count"]), UiKit.RIGHT)
 	if item["rune"] != "":
@@ -103,7 +103,7 @@ static func add_portrait(parent: Control, middle: Vector2, item: Dictionary) -> 
 
 
 ## "ui/enemy_<id>" when ART has drawn it, otherwise the top of the sprite.
-static func _portrait(enemy: String) -> Control:
+static func portrait(enemy: String) -> Control:
 	var window := Control.new()
 	window.clip_contents = true
 	window.mouse_filter = Control.MOUSE_FILTER_IGNORE

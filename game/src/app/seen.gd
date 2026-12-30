@@ -1,6 +1,6 @@
 class_name Seen
 extends RefCounted
-## What the player has met so far, for the Encyclopedia: ids by kind.
+## What the player has met so far, for the Lost Edda: ids by kind.
 
 const KINDS: Array[String] = ["tower", "enemy", "rune", "bindrune", "elite"]
 const MAX_IDS := 200

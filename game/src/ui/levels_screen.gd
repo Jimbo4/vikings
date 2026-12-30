@@ -14,10 +14,6 @@ const FIRST_LEFT := 10.0
 const LEFT := 20.0
 const BAND := 22.0
 const BELOW := 6.0
-## A finger that moves more than this is not touching a card.
-const DRAG_START := 6.0
-## Enough to turn to the next card.
-const SWIPE := 28.0
 const SLIDE_SPEED := 1600.0
 
 ## Level being looked at.
@@ -30,12 +26,9 @@ var _sounds: SoundPlayer
 var _layout: BattleLayout
 var _cards: Array[LevelCard] = []
 var _strip: Control
-## Horizontal place of the strip, and since when the finger holds it.
-var _press_at := Vector2.INF
+## Horizontal place of the strip when the finger took it.
 var _held_from: float = 0.0
-var _is_dragging := false
-## The last touch was a swipe: the button below it must do nothing.
-var _has_swiped := false
+var _swipe := Swipe.new()
 var _last: float = -1.0
 
 
@@ -81,7 +74,7 @@ func arrange(layout: BattleLayout) -> void:
 func advance(now: float) -> void:
 	var delta: float = maxf(now - _last, 0.0) if _last >= 0.0 else 0.0
 	_last = now
-	if not _is_dragging:
+	if not _swipe.is_dragging:
 		_strip.position.x = move_toward(_strip.position.x, _rest(), delta * SLIDE_SPEED)
 	for card: LevelCard in _cards:
 		card.visible = card.get_global_rect().intersects(Rect2(Vector2.ZERO, size))
@@ -95,33 +88,15 @@ func _rest() -> float:
 	return _layout.left + (FIRST_LEFT if index == 0 else LEFT) - index * STEP
 
 
-## A swipe can start anywhere, also on a button.
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and _press_at != Vector2.INF and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
-		var moved: float = event.position.x - _press_at.x
-		if not _is_dragging and absf(moved) >= DRAG_START:
-			_is_dragging = true
-			_has_swiped = true
-			_lower()
-		if _is_dragging:
-			_strip.position.x = roundf(_held_from + moved)
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			_press_at = event.position
+	var was_dragging: bool = _swipe.is_dragging
+	if _swipe.read(event):
+		_go_to(clampi(_content.voyage.find(level) + _swipe.direction(), 0, _cards.size() - 1))
+	elif _swipe.is_dragging:
+		if not was_dragging:
 			_held_from = _strip.position.x
-			_has_swiped = false
-			return
-		if _is_dragging:
-			_turn(event.position.x - _press_at.x)
-		_is_dragging = false
-		_press_at = Vector2.INF
-
-
-func _turn(moved: float) -> void:
-	var index: int = _content.voyage.find(level)
-	if absf(moved) >= SWIPE:
-		index = clampi(index - int(signf(moved)), 0, _cards.size() - 1)
-	_go_to(index)
+			_lower()
+		_strip.position.x = roundf(_held_from + _swipe.moved)
 
 
 func _go_to(index: int) -> void:
@@ -138,7 +113,7 @@ func _lower() -> void:
 
 
 func _touch_card(card: LevelCard) -> void:
-	if _has_swiped:
+	if _swipe.has_swiped:
 		return
 	if card.level != level:
 		_lower()
@@ -151,7 +126,7 @@ func _touch_card(card: LevelCard) -> void:
 
 
 func _pick(difficulty: String, card: LevelCard) -> void:
-	if _has_swiped or card.level != level:
+	if _swipe.has_swiped or card.level != level:
 		_touch_card(card)
 	elif _progress.is_open(_content, level, difficulty):
 		_sounds.play("ui_open")
