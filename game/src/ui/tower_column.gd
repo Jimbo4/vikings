@@ -7,6 +7,8 @@ extends Button
 const FEET := Vector2(17, 34)
 const PRICE := Vector2(33, 9)
 const LAYERS := Vector2(36, 26)
+## Between two rows of altitudes.
+const BELOW := 10.0
 const MYSTERY := Rect2(4, 4, 26, 31)
 const WAVE := Vector2(40, 11)
 
@@ -72,4 +74,11 @@ func show_wave(row: Control, wave: int) -> void:
 func show_price(row: Control, cost: int, layers: Array) -> void:
 	UiKit.clear(row)
 	UiKit.title(row, PRICE, str(cost))
-	LayerMarks.create(row, LAYERS + Vector2((layers.size() - 1) * LayerMarks.STEP / 2.0, 0.0), layers)
+	# Three do not fit beside each other: the last one goes below.
+	var sorted: Array = LayerMarks.SYMBOLS.keys().filter(layers.has)
+	var deep: Array = sorted.slice(2)
+	var first: Array = sorted.slice(0, 2)
+	var up: float = BELOW / 2.0 if not deep.is_empty() else 0.0
+	LayerMarks.create(row, LAYERS + Vector2((first.size() - 1) * LayerMarks.STEP / 2.0, -up), first)
+	if not deep.is_empty():
+		LayerMarks.create(row, LAYERS + Vector2(0.0, up), deep)
