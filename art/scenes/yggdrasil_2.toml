@@ -1,7 +1,6 @@
 # After the first purchase: the trunk grows up and down, three branches and three roots to choose from.
 size = [270, 585]
 origin = [0, 0]
-next = true
 extends = ["_yggdrasil"]
 [anchors]
 panel = [0, 469]

@@ -1,7 +1,6 @@
 # The same tree on a short screen: it already scrolls both ways.
 size = [270, 480]
 origin = [0, 0]
-next = true
 extends = ["_yggdrasil"]
 [anchors]
 panel = [0, 364]

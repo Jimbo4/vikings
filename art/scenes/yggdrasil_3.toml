@@ -1,7 +1,6 @@
 # A grown tree: money on the left, runes in the middle, every tower on the right; new towers in the roots.
 size = [270, 585]
 origin = [0, 0]
-next = true
 extends = ["_yggdrasil"]
 [anchors]
 panel = [0, 469]

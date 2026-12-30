@@ -1,4 +1,4 @@
-# Draft of W2, name to be decided: a black tower with three claws. Heat climbs the claws while it charges, then one great wave.
+# Ragnarok, a black tower with three claws. Heat climbs the claws while it charges, then one great wave.
 # `charge_N` has five steps, chosen by how full it is; `attack_N` is the moment of the wave.
 size = [34, 46]
 pivot = [17, 39]

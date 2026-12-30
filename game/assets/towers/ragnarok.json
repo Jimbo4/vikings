@@ -1,0 +1,84 @@
+{
+  "frame": [
+    34,
+    46
+  ],
+  "pivot": [
+    17,
+    39
+  ],
+  "animations": {
+    "idle_1": {
+      "from": 0,
+      "count": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "charge_1": {
+      "from": 2,
+      "count": 5,
+      "fps": 2,
+      "loop": false
+    },
+    "attack_1": {
+      "from": 7,
+      "count": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "idle_2": {
+      "from": 10,
+      "count": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "charge_2": {
+      "from": 12,
+      "count": 5,
+      "fps": 2,
+      "loop": false
+    },
+    "attack_2": {
+      "from": 17,
+      "count": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "idle_3": {
+      "from": 20,
+      "count": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "charge_3": {
+      "from": 22,
+      "count": 5,
+      "fps": 2,
+      "loop": false
+    },
+    "attack_3": {
+      "from": 27,
+      "count": 3,
+      "fps": 10,
+      "loop": false
+    },
+    "idle_4": {
+      "from": 30,
+      "count": 2,
+      "fps": 2,
+      "loop": true
+    },
+    "charge_4": {
+      "from": 32,
+      "count": 5,
+      "fps": 2,
+      "loop": false
+    },
+    "attack_4": {
+      "from": 37,
+      "count": 3,
+      "fps": 10,
+      "loop": false
+    }
+  }
+}

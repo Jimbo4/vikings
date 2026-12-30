@@ -1,7 +1,6 @@
 # A grown tree on a short screen, scrolled to the crown.
 size = [270, 480]
 origin = [0, 0]
-next = true
 extends = ["_yggdrasil"]
 [anchors]
 panel = [0, 364]

@@ -1,11 +1,11 @@
 {
   "frame": [
-    31,
-    31
+    33,
+    33
   ],
   "pivot": [
-    15,
-    15
+    16,
+    16
   ],
   "animations": {
     "idle": {
@@ -16,6 +16,12 @@
     },
     "owned": {
       "from": 1,
+      "count": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "closed": {
+      "from": 2,
       "count": 1,
       "fps": 6,
       "loop": true
