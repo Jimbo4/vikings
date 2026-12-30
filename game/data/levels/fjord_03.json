@@ -3,6 +3,8 @@
   "narrator": "viking_04",
   "gold": 10,
   "towers": ["spearman"],
+  "world": "volcano",
+  "bank_phase": 1,
   "map": [
     "XXXX.E.XXXX",
     "XXX.....XXX",

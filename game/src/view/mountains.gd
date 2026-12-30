@@ -1,14 +1,16 @@
 class_name Mountains
 extends RefCounted
 ## Covers the cliff cells with few large mountains instead of one per cell.
-## Same rule as Scene.mountains in art/pix/scene.py.
+## Same rule as World.mountains in art/pix/world.py.
 
 ## Sizes in cells, largest first; the last one always fits.
 const BLOCKS: Array[Vector2i] = [Vector2i(3, 2), Vector2i(2, 2), Vector2i(2, 1), Vector2i(1, 2), Vector2i(1, 1)]
 ## Cells covered beyond each side and above the map. Constant, so that the result
 ## does not depend on the screen.
-const SIDE := 8
+const SIDE := 12
 const ABOVE := 6
+## Tells the choice of the first size from the others of CellNoise.
+const FIRST_SALT := 31
 ## Every sheet has this many frames, or a divisor of it: left and right in turn.
 const VARIANTS := 60
 
@@ -17,6 +19,11 @@ var cells: Array[Vector2i]
 ## Centre of the block, in cells.
 var center: Vector2
 var variant: int
+## True when no tower can ever stand right above it: it may rise there, and never over a
+## cell where one can build.
+var is_tall: bool
+## The same for one more row, where its smoke goes.
+var smokes: bool
 
 
 ## From the bottom row up and from the middle columns outwards, each free cliff
@@ -41,6 +48,10 @@ static func arrange(is_cliff: Callable, map: Vector2i) -> Array[Mountains]:
 				var mountain: Mountains = _largest(Vector2i(x, y), -1 if x < middle else 1, free, map.x)
 				var right := int(mountain.center.x - 0.5 > middle)
 				mountain.variant = right + 2 * posmod(y + 3 * x + 2 * right, VARIANTS)
+				var above: Array = range(1, 3).map(func(rows: int) -> bool:
+					return mountain.cells.slice(-mountain.size.x).all(func(cell: Vector2i) -> bool: return is_cliff.call(cell + Vector2i.UP * rows)))
+				mountain.is_tall = above[0]
+				mountain.smokes = above[0] and above[1]
 				for cell: Vector2i in mountain.cells:
 					free.erase(cell)
 				result.append(mountain)
@@ -50,7 +61,9 @@ static func arrange(is_cliff: Callable, map: Vector2i) -> Array[Mountains]:
 
 
 static func _largest(corner: Vector2i, away: int, free: Dictionary[Vector2i, bool], width: int) -> Mountains:
-	for block: Vector2i in BLOCKS:
+	# The largest does not always come first, or a wall of cliffs becomes a pattern.
+	var first: Vector2i = BLOCKS[int(CellNoise.at(corner, FIRST_SALT) * 3.0)]
+	for block: Vector2i in [first] + BLOCKS:
 		for step: int in [away, -away]:
 			var mountain: Mountains = _block(corner, block, step)
 			var inside: int = 0
@@ -73,4 +86,9 @@ static func _block(corner: Vector2i, block: Vector2i, step: int) -> Mountains:
 
 
 func sprite() -> String:
-	return "cliff" if size == Vector2i.ONE else "mountain_%dx%d" % [size.x, size.y]
+	return "block_%dx%d" % [size.x, size.y]
+
+
+func frame(sheet: SpriteSheet) -> int:
+	var drawings: Dictionary = sheet.animations["tall" if is_tall else "low"]
+	return int(drawings["from"]) + variant % int(drawings["count"])

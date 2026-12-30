@@ -93,7 +93,7 @@ func test_piece_follows_the_finger_everywhere() -> void:
 			_slide(place)
 			check(_battle.dragged.piece != null and _battle.dragged.is_visible_in_tree(), "%s in sight at %s" % [card, place])
 			var above: float = BattleLayout.CELL * (1.5 if card == "raft_square" else 1.0)
-			check(_battle.dragged.point.distance_to(place - Vector2(0, above)) < 0.01, "%s at %s, finger at %s" % [card, _battle.dragged.point, place])
+			check((_battle.dragged.point * BattleLayout.FIELD_SCALE).distance_to(place - Vector2(0, above)) < 0.01, "%s at %s, finger at %s" % [card, _battle.dragged.point, place])
 		check(ScreenPlayer._find_button(_battle, card).get_children().any(func(child: Node) -> bool: return child is Icon and not child.visible), "empty card")
 		_player.press(places[-1], false)
 		_play(0.3)
@@ -563,6 +563,21 @@ func test_mountains_cover_each_cliff_once() -> void:
 	for y: int in map.size():
 		for x: int in map[0].length():
 			equal(covered.has(Vector2i(x, y)), is_cliff.call(Vector2i(x, y)), "cell %d, %d" % [x, y])
+
+
+## Peaks, trees and smoke never cover a cell where a tower or a raft can be.
+func test_nothing_rises_over_a_cell_to_build_on() -> void:
+	var levels: Dictionary = Content.load_default().levels
+	for level: String in levels:
+		var map: Array = levels[level]["map"]
+		var symbol: Callable = func(cell: Vector2i) -> String: return map[maxi(cell.y, 0)][clampi(cell.x, 0, map[0].length() - 1)]
+		for mountain: Mountains in Mountains.arrange(func(cell: Vector2i) -> bool: return symbol.call(cell) == "X", Vector2i(map[0].length(), map.size())):
+			var top: int = mountain.cells.map(func(cell: Vector2i) -> int: return cell.y).min()
+			for cell: Vector2i in mountain.cells:
+				if cell.y == top and symbol.call(cell + Vector2i.UP) != "X":
+					check(not mountain.is_tall, "%s: a peak over %s" % [level, cell + Vector2i.UP])
+				if cell.y == top and symbol.call(cell + Vector2i.UP * 2) != "X":
+					check(not mountain.smokes, "%s: smoke over %s" % [level, cell + Vector2i.UP * 2])
 
 
 ## Calls every wave and builds nothing.

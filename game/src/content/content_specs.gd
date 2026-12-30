@@ -4,6 +4,8 @@ extends RefCounted
 
 const LAYERS: Array[String] = ["floating", "submerged", "flying"]
 const ELEMENTS: Array[String] = ["fire", "cold", "heavy"]
+## Folders of assets with the drawings of land and sea.
+const WORLDS: Array[String] = ["spring", "winter", "volcano"]
 const S := preload("res://src/content/data_schema.gd")
 
 
@@ -285,7 +287,9 @@ static func _level() -> Dictionary:
 		# Picture of the choice of the level, in assets/views.
 		"view": [S.text(), "home_fjord"],
 		# Folder of the drawings of its land and sea, in assets.
-		"world": [S.text(), "tiles"],
+		"world": [S.text(WORLDS), "spring"],
+		# The kind of bank its coast starts with.
+		"bank_phase": [S.integer(0, 2), 0],
 	})
 
 

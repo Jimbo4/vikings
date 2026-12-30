@@ -25,23 +25,40 @@ const CREW: Dictionary = {
 ## How far from the middle of a viking a touch still reaches him.
 const TOUCH_DISTANCE := 17.0
 
-var layout: BattleLayout
+## Drawings of the waves on the beach per second.
+const WAVES_PER_SECOND := 3.0
+
+var layout: BattleLayout:
+	set(value):
+		layout = value
+		beach.queue_redraw()
 var simulation: Simulation
 ## Viking with a speech bubble.
 var talking: String = ""
+## The sand, or what a world has in its place: enemies stand in front of it.
+var beach := Node2D.new()
 ## Vikings that leave.
 var arrivals := Arrivals.new()
 
 var _clock: float = 0.0
+var _wave: int = 0
+
+
+func _init() -> void:
+	beach.draw.connect(_draw_beach)
 
 
 func show_match(new_simulation: Simulation) -> void:
 	simulation = new_simulation
 
 
-func advance(seconds: float) -> void:
-	_clock = seconds
+func advance(clock: float, real_clock: float) -> void:
+	_clock = clock
 	queue_redraw()
+	var wave: int = floori(real_clock * WAVES_PER_SECOND)
+	if wave != _wave:
+		_wave = wave
+		beach.queue_redraw()
 
 
 ## Every viking keeps the same place for the whole match.
@@ -74,6 +91,18 @@ func above_jump(viking: String, target: Vector2, top: float) -> Vector2:
 	var from: Vector2 = place_of(viking)
 	var to: Vector2 = layout.to_canvas(target)
 	return Vector2((from.x + to.x) / 2.0, minf(minf(from.y, to.y) - JUMP_HEIGHT - BODY_HEIGHT, top))
+
+
+## One strip in the middle; on a wide screen it goes on mirrored, without a seam.
+func _draw_beach() -> void:
+	if simulation == null or layout == null:
+		return
+	var sheet: SpriteSheet = SpriteSheet.find(simulation.state.level["world"] + "/shore")
+	var frame: int = sheet.frame_at("idle", _wave / WAVES_PER_SECOND + 0.01)
+	var middle := Vector2(layout.shore.get_center().x, layout.shore.position.y)
+	var strips: int = ceili(maxf(layout.size.x / sheet.frame_size.x - 1.0, 0.0) / 2.0)
+	for i: int in range(-strips, strips + 1):
+		sheet.draw(beach, frame, middle + Vector2(i * sheet.frame_size.x, 0.0), i % 2 != 0)
 
 
 func _draw() -> void:

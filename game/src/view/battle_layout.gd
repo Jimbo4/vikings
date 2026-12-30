@@ -7,7 +7,7 @@ extends RefCounted
 ## Side of a cell on the canvas, and in the pixels of the sprites of the field. The field
 ## is drawn at its own pixels and shown at FIELD_SCALE: see `for_field`.
 const CELL := 24.0
-const FIELD_CELL := 24.0
+const FIELD_CELL := 32.0
 const FIELD_SCALE := CELL / FIELD_CELL
 const WIDTH := 270.0
 const PANEL_HEIGHT := 94.0

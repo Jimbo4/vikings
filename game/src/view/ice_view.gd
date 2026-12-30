@@ -1,10 +1,11 @@
 class_name IceView
 extends Node2D
-## Ice slabs: they form, stay whole, crack in their last wave, melt, and leave a trace under
-## water until they come back. Shapes and states from art/STYLE.md.
+## Ice slabs: they form, stay whole, crack in their last wave, melt, and leave a trace
+## under water until they come back. Each one is a single piece, like a raft.
 
-const SHAPES := 3
-const REDRAWS_PER_SECOND := 8.0
+## Drawings of a slab that melts, from the first to the last; backwards when it forms.
+const MELTING := 4
+const SECONDS_EACH := 0.12
 
 var layout: BattleLayout:
 	set(value):
@@ -12,78 +13,59 @@ var layout: BattleLayout:
 		queue_redraw()
 var simulation: Simulation
 
-var _clock: float = 0.0
-var _drawn: Array = []
-## Cell -> number of its slab, melted ones apart.
-var _slabs: Dictionary[Vector2i, int] = {}
-## Cell -> when its slab came or went.
-var _changed: Dictionary[Vector2i, float] = {}
+## Slab -> true while it is water, to notice the change.
+var _melted: Dictionary[int, bool] = {}
+## Slab -> when it came or went.
+var _changed: Dictionary[int, float] = {}
+## Slab -> animations on show, one over the other.
+var _shown: Dictionary[int, Array] = {}
 
 
 func show_match(new_simulation: Simulation) -> void:
 	simulation = new_simulation
-	_slabs = _find()
 	_changed.clear()
-	_drawn = []
+	_melted.clear()
+	for raft: int in simulation.state.slabs:
+		_melted[raft] = simulation.state.grid.melted.has(raft)
+	queue_redraw()
 
 
 func advance(clock: float) -> void:
-	_clock = clock
-	var found: Dictionary[Vector2i, int] = _find()
-	for cell: Vector2i in found.merged(_slabs):
-		if found.has(cell) != _slabs.has(cell):
-			_changed[cell] = clock
-	_slabs = found
-	visible = not (simulation.state.slabs.is_empty() and _changed.is_empty())
-	var now: Array = [floori(clock * REDRAWS_PER_SECOND), _slabs, simulation.state.grid.melted.size()]
-	if visible and now != _drawn:
-		_drawn = now
+	var shown: Dictionary[int, Array] = {}
+	for raft: int in simulation.state.slabs:
+		var is_melted: bool = simulation.state.grid.melted.has(raft)
+		if not _melted.has(raft) or _melted[raft] != is_melted:
+			_melted[raft] = is_melted
+			_changed[raft] = clock
+		shown[raft] = _animations(raft, floori((clock - _changed.get(raft, -INF)) / SECONDS_EACH) if _changed.has(raft) else MELTING)
+	for raft: int in _melted.keys():
+		if not simulation.state.slabs.has(raft):
+			_melted.erase(raft)
+			_changed.erase(raft)
+	if shown != _shown:
+		_shown = shown
 		queue_redraw()
 
 
-func _find() -> Dictionary[Vector2i, int]:
-	var found: Dictionary[Vector2i, int] = {}
-	for raft: int in simulation.state.slabs:
-		if simulation.state.grid.melted.has(raft):
-			continue
-		for cell: Vector2i in simulation.state.grid.raft_cells(raft):
-			found[cell] = raft
-	return found
+## `step` counts the drawings since the slab changed.
+func _animations(raft: int, step: int) -> Array[String]:
+	if step < MELTING:
+		var melting: String = "melt_%d" % (step if _melted[raft] else MELTING - 1 - step)
+		return ["trace", melting] if _melted[raft] else [melting]
+	if _melted[raft]:
+		return ["trace"]
+	if not SimIce.is_cracking(simulation.state, raft):
+		return ["whole"]
+	# Two warnings: the second when the last enemies are here.
+	return ["melt_0" if simulation.state.phase == SimState.PHASE_CLEARING else "crack"]
 
 
 func _draw() -> void:
-	if simulation == null or layout == null:
+	if simulation == null or layout == null or _shown.is_empty():
 		return
-	var world: String = simulation.state.level["world"]
-	var sheet: SpriteSheet = SpriteSheet.find(world + "/floe")
-	for cells: Array in simulation.state.grid.melted.values():
-		for cell: Vector2i in cells:
-			sheet.draw(self, sheet.frame_at(sheet.pick(["trace_%d" % _shape(cell)]), _clock), layout.to_canvas(SimGrid.center(cell)))
-	for cell: Vector2i in _changed.keys():
-		var change: String = "%s_%d" % ["form" if _slabs.has(cell) else "melt", _shape(cell)]
-		if _clock - _changed[cell] >= sheet.duration(change):
-			_changed.erase(cell)
-		else:
-			sheet.draw(self, sheet.frame_at(change, _clock - _changed[cell]), layout.to_canvas(SimGrid.center(cell)))
-	for cell: Vector2i in _slabs:
-		if not _changed.has(cell):
-			draw_cell(self, layout, world, cell, _crack(_slabs[cell]))
-
-
-## 0 for a whole slab, then two warnings: the second when the last enemies are here.
-func _crack(raft: int) -> int:
-	if not SimIce.is_cracking(simulation.state, raft):
-		return 0
-	return 2 if simulation.state.phase == SimState.PHASE_CLEARING else 1
-
-
-## Shared with the piece in the hand.
-static func draw_cell(canvas: CanvasItem, where: BattleLayout, world: String, cell: Vector2i, crack: int = 0) -> void:
-	var sheet: SpriteSheet = SpriteSheet.find(world + "/floe")
-	var frame: int = sheet.frame_at("whole_%d" % _shape(cell), 0.0) if crack == 0 else int(sheet.animations["crack_%d" % _shape(cell)]["from"]) + crack - 1
-	sheet.draw(canvas, frame, where.to_canvas(SimGrid.center(cell)))
-
-
-## Always the same for a cell.
-static func _shape(cell: Vector2i) -> int:
-	return (cell.x * cell.x + cell.y * 5 + cell.x * cell.y) % SHAPES + 1
+	var sheet: SpriteSheet = SpriteSheet.find(simulation.state.level["world"] + "/slab")
+	for raft: int in _shown:
+		var cells: Array = simulation.state.grid.raft_cells(raft)
+		for animation: String in _shown[raft]:
+			for cell: Vector2i in cells:
+				TerrainView.draw_piece_cell(self, layout, sheet, animation, cell, cells.has)

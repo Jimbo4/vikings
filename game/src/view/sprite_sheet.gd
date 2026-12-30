@@ -15,7 +15,8 @@ var texture: Texture2D
 var frame_size: Vector2
 var pivot: Vector2
 var animations: Dictionary
-## Where a carried tower stands, from the pivot, for each frame. Only on guardians.
+## For each frame, from the pivot: where a carried tower stands on a guardian, where the
+## smoke comes out of a volcano. INF on the frames without one.
 var mounts: Array[Vector2] = []
 
 ## The same pixels of the texture, on this side.
@@ -81,8 +82,8 @@ static func _load(path: String) -> SpriteSheet:
 	sheet.frame_size = Vector2(data["frame"][0], data["frame"][1])
 	sheet.pivot = Vector2(data["pivot"][0], data["pivot"][1])
 	sheet.animations = data["animations"]
-	for mount: Array in data.get("mounts", []):
-		sheet.mounts.append(Vector2(mount[0], mount[1]) - sheet.pivot)
+	for mount: Variant in data.get("mounts", []):
+		sheet.mounts.append(Vector2(mount[0], mount[1]) - sheet.pivot if mount != null else Vector2.INF)
 	sheet._regions.assign(_atlas.frames_of(path))
 	if sheet._regions.is_empty():
 		push_error("%s.png cannot be read" % path)

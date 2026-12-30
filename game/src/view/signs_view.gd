@@ -6,6 +6,10 @@ extends Node2D
 
 const BAR_WIDTH := 18.0
 const GUARDIAN_BAR_WIDTH := 40.0
+## Top of the stone with the runes of a tower from the centre of its cell, and room of
+## each rune.
+const RUNES_Y := 1.0
+const RUNE_STEP := 10.0
 ## Space between a health bar and the head under it, and between the rune of an elite and the bar.
 const BAR_GAP := 6.0
 const RUNE_GAP := 14.0
@@ -30,6 +34,9 @@ func _draw() -> void:
 	var motion: Motion = _actors.motion
 	if motion.simulation == null:
 		return
+	for tower: Tower in motion.simulation.state.towers:
+		if not tower.runes.is_empty() and not tower.sunk and tower.cell != _actors.falling_cell:
+			_draw_runes(tower)
 	for enemy: Enemy in motion.simulation.state.enemies:
 		if enemy.hp < enemy.max_hp or enemy.holds != null:
 			_draw_health(enemy)
@@ -38,6 +45,15 @@ func _draw() -> void:
 	if shows_upgrades:
 		_draw_upgrades()
 	numbers.draw(self, motion.layout, motion.clock)
+
+
+## The letters of its runes, on a dark stone at the foot of the tower.
+func _draw_runes(tower: Tower) -> void:
+	var width: float = tower.runes.size() * RUNE_STEP + 1.0
+	var corner: Vector2 = (_actors.layout.to_canvas(tower.pos) * BattleLayout.FIELD_SCALE + Vector2(-width / 2.0, RUNES_Y)).round()
+	draw_rect(Rect2(corner, Vector2(width, RUNE_STEP + 1.0)), Palette.INK)
+	for i: int in tower.runes.size():
+		SpriteSheet.find("runes_small/" + tower.runes[i]).draw(self, 0, corner + Vector2(5.0 + i * RUNE_STEP, 5.0))
 
 
 func _head_of(enemy: Enemy) -> Vector2:

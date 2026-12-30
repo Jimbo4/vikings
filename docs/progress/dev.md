@@ -2,20 +2,18 @@
 
 **Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf).
 
-**In corso:** M2, T2 (`docs/m2.md`, "T2: DEV"; regole di disegno in `docs/progress/art.md`, "Per DEV, da T2"). Si lavora in una copia con i disegni esportati per prova; su main arriva tutto insieme ai disegni di ART.
-- [ ] a) `TerrainView` con le regole dei mondi, blocchi delle scogliere ordinati per riga con torri e nemici, lastre nuove
-- [ ] b) `FIELD_CELL` 32, nitidezza a 3/4 su larghezze di telefono diverse, rune ai piedi delle torri in `SignsView`
-- [ ] c) riva, aria (petali, neve, scintille, fumo), Edda e menu in primavera
-- [ ] d) ART esporta; via `tiles` e il codice che lo usava
-- [ ] e) prova finale unica: tocco e trascinamento, nitidezza, velocità sul web, serie completa; poi il commit a GM (t6)
+**In corso:** M2, T2 (`docs/m2.md`, "T2: DEV"; regole di disegno in `docs/progress/art.md`, "Per DEV, da T2").
+- [x] a) terreni dei tre mondi, blocchi delle scogliere, lastre nuove
+- [x] b) `FIELD_CELL` 32, nitidezza a 3/4, rune ai piedi delle torri in `SignsView`
+- [x] c) riva, aria, Edda e menu in primavera
+- [x] d) disegni di ART su main (dbcd13c, cbe6bd6); ART cancella `assets/tiles`
+- [ ] e) prova finale unica: avvio vero nei tre livelli, velocità sul web a macchina libera; poi il commit a GM (t6)
 
-**Prossimo passo:** il primo punto senza spunta.
+**Prossimo passo:** punto e.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
-
-**T2, preparato senza cambiare il gioco:** `BattleLayout.FIELD_CELL` (pixel di una casella nei disegni, oggi 24) e `FIELD_SCALE` (quanto si rimpicciolisce il campo, oggi 1); `for_field()` dà le misure alle viste del campo; `world` nei dati del livello è la cartella dei terreni (oggi `tiles`). Provato in una copia con 32 px: caselle, tocchi, mano, riva ed Edda sono al posto giusto. Quando T1 è pubblicata: portare `FIELD_CELL` a 32 insieme ai terreni di ART, riscrivere `TerrainView` con le sue regole (`docs/progress/art.md`, "Per DEV, da T2"). Vita, danno, rune delle élite e frecce sono già alla scala dell'interfaccia, sopra il campo (`SignsView`, deciso con ART). Da fare allora: portare lì anche le rune ai piedi delle torri (`ActorsView._draw_runes`), che oggi passano dietro a chi sta davanti; `effects/zone_*` e `horn_wave` arrivano da ART a 32 px insieme ai terreni, con gli stessi nomi (rivedere `EffectQueue.WAVE_START` e `WAVE_GROWTH`).
 
 **Da sapere:**
 - Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
@@ -25,13 +23,14 @@
 - Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.
 - Se `godot` con finestra resta fermo prima del primo fotogramma, è il servizio audio del Mac bloccato: aggiungere `--audio-driver Dummy`.
 - Una ondata alla volta: `SimWaves.can_start` accetta solo `ready` e `intermission`. Il pulsante aspetta anche l'ultimo nemico ancora visibile a riva (`Battle.can_call_wave`).
-- Vista del campo: `ActorsView` (ordine di disegno, torri, zone), `EnemyPainter`, `ShotPainter`, `SignsView`, `Motion` (posizioni tra due passi, volanti alzati dall'ombra).
+- Vista del campo: `ActorsView` (ordine di disegno, torri, zone), `EnemyPainter`, `ShotPainter`, `SignsView`, `AirView` (petali, neve, scintille, fumo), `Motion` (posizioni tra due passi, volanti alzati dall'ombra).
 - `Motion.raised` passa per ogni evento: non deve scorrere tutti i nemici (triplicava il tempo di disegno). Dopo una modifica alle viste confrontare `bench.gd` con la versione precedente.
 - Mano delle zattere: almeno una non supera `raft_small_cells` quadretti (`rules.json`); l'ultima pescata è piccola se le altre non lo sono.
 - Un dito manda due pressioni (mouse simulato e tocco vero): ciò che si chiude con un tocco va chiuso al rilascio, altrimenti la seconda arriva a quello che c'è sotto (era successo con la storia).
 - `tests/qa/real_launch.gd` va adeguato da QA a schede dei livelli e storia; provato con una copia adattata fuori dal repository.
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
-- Montagne: sporgono di 14 px sulla casella dietro, quindi prati e zattere si disegnano dopo (`TerrainView._draw_land`): una casella libera non è mai coperta.
+- Campo a 3/4: `BattleLayout.for_field()` dà le misure alle viste del campo, disegnate a 32 px per casella e rimpicciolite da `PixelLayer`. Due strati: terra e ghiaccio, ridisegnato solo quando qualcosa lì cambia (il mare 3 volte al secondo), e attori, trasparente, con la riva in mezzo alla scala dell'interfaccia. Lo shader tiene uguali tutti i pixel quando il rapporto con lo schermo non è intero; a 720 e 1080 px di larghezza non cambia nulla. Edda e pezzo in mano non passano da lì.
+- Terreni: `TerrainView`, `Mountains`, `CellNoise` seguono `art/pix/world.py`; blocchi, tipi di sponda e detriti confrontati uno a uno nei tre livelli. `world` e `bank_phase` stanno nei dati del livello. Un blocco è `tall` solo con scogliera sopra, quindi non copre mai una casella edificabile: per questo resta nello strato della terra.
 - Livelli: `LevelsScreen` (frecce, scorrimento, puntini) e `LevelPage` (illustrazione da `assets/views`, tenute fuori dall'atlante). Un livello di `voyage.json` senza dati mostra "In arrivo".
 - Pannello: `BattleLayout` (misure di ART a 480 e 585, in mezzo si interpola), `Hud` prima riga, `HomePanel` le altre due, `PausePanel` in pausa. Un tocco su chi arriva spiega l'ondata; lì sta anche il cambio di runa di Ripensamento. "Ricomincia" chiede conferma al primo tocco.
 - Spiegazione al tocco: `Battle.explained` e `src/ui/info_panel.gd`; numeri delle rune in `rune.<id>.numbers`, riempiti dai dati per una e due copie. Il gioco non si ferma.

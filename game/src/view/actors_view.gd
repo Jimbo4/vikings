@@ -13,9 +13,6 @@ const DROWNED := Color(0.6, 0.7, 0.9)
 const DEEP_BLUE := Color(0.122, 0.337, 0.561, 0.55)
 ## Towers stand a little below the centre of their cell, so they fill it.
 const TOWER_DROP := Vector2(0.0, 5.0)
-## Top of the stone with the runes from the centre of the cell, and room of each rune.
-const RUNES_Y := 4.0
-const RUNE_STEP := 10.0
 ## A tower goes under with its slab of ice, or comes back.
 const SINK_SECONDS := 0.5
 const SINK_DEPTH := 10.0
@@ -174,7 +171,6 @@ func _draw_tower(tower: Tower) -> void:
 			Color(_tint(tower), above))
 	if tower.sunk:
 		return
-	_draw_runes(tower)
 	if tower.disabled_ticks > 0 and tower.held_by == 0:
 		var smoke: SpriteSheet = SpriteSheet.find("effects/zone_steam")
 		if smoke != null:
@@ -185,17 +181,6 @@ static func _tint(tower: Tower) -> Color:
 	if tower.held_by > 0:
 		return WRAPPED
 	return DISABLED if tower.disabled_ticks > 0 else Color.WHITE
-
-
-## The letters of its runes, on a dark stone at the foot of the tower.
-func _draw_runes(tower: Tower) -> void:
-	if tower.runes.is_empty():
-		return
-	var width: float = tower.runes.size() * RUNE_STEP + 1.0
-	var corner: Vector2 = (layout.to_canvas(tower.pos) + Vector2(-width / 2.0, RUNES_Y)).round()
-	draw_rect(Rect2(corner, Vector2(width, RUNE_STEP + 1.0)), Palette.INK)
-	for i: int in tower.runes.size():
-		SpriteSheet.find("runes_small/" + tower.runes[i]).draw(self, 0, corner + Vector2(5.0 + i * RUNE_STEP, 5.0))
 
 
 ## Shared with the placement preview.

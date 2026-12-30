@@ -93,14 +93,12 @@ func _draw() -> void:
 	if not piece.is_raft():
 		ActorsView.draw_tower(self, piece.tower_type, 1, point.round(), _now)
 		return
-	var world: String = piece.simulation.state.level["world"]
-	var sheet: SpriteSheet = SpriteSheet.find(world + "/raft")
+	var level: Dictionary = piece.simulation.state.level
+	var is_slab: bool = level["raft_waves"] > 0
+	var sheet: SpriteSheet = SpriteSheet.find("%s/%s" % [level["world"], "slab" if is_slab else "raft"])
 	draw_set_transform((point - layout.to_canvas(piece.middle())).round())
 	for cell: Vector2i in piece.shape:
-		if piece.simulation.state.level["raft_waves"] > 0:
-			IceView.draw_cell(self, layout, world, cell)
-			continue
-		TerrainView.draw_raft_cell(self, layout, sheet, cell, func(other: Vector2i) -> bool: return piece.shape.has(other))
+		TerrainView.draw_piece_cell(self, layout, sheet, "whole" if is_slab else "mask", cell, piece.shape.has)
 	draw_set_transform(Vector2.ZERO)
 	if not _is_flying:
 		_light_cells()

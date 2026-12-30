@@ -57,7 +57,7 @@ func test_guardians_carry_the_tower_of_the_hand() -> void:
 ## There are no stand-ins any more: whatever is in the data must have its own drawing.
 func test_everything_in_the_data_is_drawn() -> void:
 	var content: Content = Content.load_default()
-	var wanted: Array[String] = ["effects/sunk", "effects/rune_drop", "effects/rune_trail", "tiles/meadow", "tiles/deep", "effects/rope"]
+	var wanted: Array[String] = ["effects/sunk", "effects/rune_drop", "effects/rune_trail", "effects/rope"]
 	for id: String in content.towers:
 		wanted.append("towers/" + id)
 	for id: String in ShotPainter.SHOT_BODIES.values():
@@ -91,7 +91,7 @@ func test_hits_are_seen_on_the_body_of_who_flies() -> void:
 	motion.show_match(simulation)
 	var raven: Enemy = Laboratory.add_enemy(simulation, "hel_raven", Vector2(3.5, 4.5))
 	var skiff: Enemy = Laboratory.add_enemy(simulation, "skiff", Vector2(5.5, 4.5))
-	var lift := Vector2(0.0, Motion.FLYER_LIFT / BattleLayout.CELL)
+	var lift := Vector2(0.0, Motion.FLYER_LIFT / BattleLayout.FIELD_CELL)
 	var event: Dictionary = {"type": "lightning", "from": skiff.pos, "to": raven.pos}
 	var seen: Dictionary = motion.raised(event)
 	equal([seen["from"], seen["to"]], [skiff.pos, raven.pos - lift], "only the raven is in the air")
@@ -154,10 +154,22 @@ func test_field_keeps_its_places_at_any_scale() -> void:
 			check((field.to_canvas(cell) * BattleLayout.FIELD_SCALE).distance_to(layout.to_canvas(cell)) < 0.01, "%s at %s" % [cell, size])
 
 
+## The same numbers as `_hash` in art/pix/gen/terrain.py: the scenes of ART show the
+## same places as the game.
+func test_chance_of_a_cell_is_that_of_the_scenes() -> void:
+	var expected: Dictionary = {Vector3i(0, 0, 21): 0.1602804227732122, Vector3i(5, 7, 21): 0.39048904343508184, Vector3i(-1, 3, 31): 0.19739648303948343, Vector3i(10, 16, 31): 0.8948665633797646}
+	for at: Vector3i in expected:
+		check(is_equal_approx(CellNoise.at(Vector2i(at.x, at.y), at.z), expected[at]), "%s" % at)
+
+
 func test_every_world_has_its_drawings() -> void:
 	var content: Content = Content.load_default()
 	for level: String in content.levels:
-		var needed: Array[String] = ["water", "deep", "coast", "scree", "shore", "skerry", "meadow", "cliff"]
-		needed.append("floe" if content.levels[level]["raft_waves"] > 0 else "raft")
+		var needed: Array[String] = ["sea", "deep", "coast", "cliff", "boulder", "drift", "shore"]
+		needed.append("slab" if content.levels[level]["raft_waves"] > 0 else "raft")
+		for bank: int in TerrainView.BANKS:
+			needed.append("bank_%d" % (bank + 1))
+		for block: Vector2i in Mountains.BLOCKS:
+			needed.append("block_%dx%d" % [block.x, block.y])
 		for sprite: String in needed:
 			check(SpriteSheet.find("%s/%s" % [content.levels[level]["world"], sprite]) != null, "%s: %s" % [level, sprite])

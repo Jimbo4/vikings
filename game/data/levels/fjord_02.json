@@ -3,6 +3,7 @@
   "narrator": "viking_07",
   "gold": 8,
   "towers": ["spearman"],
+  "world": "winter",
   "map": [
     "XXXX.E.XXXX",
     "XXX.....XXX",
