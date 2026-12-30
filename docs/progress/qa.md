@@ -38,11 +38,13 @@
 
 - Proposta del gruppo U approvata (D-057). Bot pronto al gruppo V: `boss_walk.gd` prevede dove Castoro e Tricheco si fermano (provato contro le regole vere, `test_boss_walk.gd`), così il bot compra zattere come esca o ostacolo; conta il tempo che il lupo ruba alle torri e dà più valore a Isa. Prepara la contraerea per la fenice solo dall'ondata che la annuncia (`_visitor()` in `tower_value.gd`).
 
+- Giro del gruppo V: `qa/reports/m2-group-v.md`, proposta unica per Castoro, Tricheco, lupo e difficile del livello 2. `rune_measure.gd` conosce le torri che caricano (Ragnarok).
+
 ## In corso
-Niente. Il giro del gruppo V parte quando DEV avvisa, dopo il passo 4.
+Niente. Aspetto la decisione di GM sulla proposta del gruppo V.
 
 ## Prossimo passo
-- [ ] Gruppo V, un giro solo (`docs/m2.md`): boss finali a ogni difficoltà, `mixed` contro `no_rafts` a difficile nei livelli 1 e 2 (G-29, D-056), lupo e balena, fenice (`visitor_wave` e `vikings_back` nel risultato di `play.gd`), durata del livello 3.
+- [ ] Gruppo W: insegnare al bot Ragnarok (`nova`, `tower.charge`) e il piccolo kraken (`in_water`) prima del giro; oggi li ignora perché non sono sbloccati.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
