@@ -17,9 +17,6 @@ var _rafts: Array[Button] = []
 var _undo: Button
 var _wave: Button
 var _wave_icon: Icon
-var _bonus: Control
-var _bonus_text: Label
-var _bonus_coin: Icon
 var _towers: Array[TowerColumn] = []
 var _prices: Array[Control] = []
 ## Towers being unlocked -> real time of the start.
@@ -63,12 +60,7 @@ func setup(battle: Battle) -> void:
 	Icon.create(_undo, Vector2(15, 16), "undo")
 	_wave = UiKit.button(_shop, WAVE, battle.call_wave, "GoldButton")
 	UiKit.lower_top(_wave, 2.0, 3.0)
-	_wave_icon = Icon.create(_wave, Vector2(13, 16), "play")
-	_bonus = Control.new()
-	_bonus.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_wave.add_child(_bonus)
-	_bonus_text = UiKit.title(_bonus, Vector2(23, 13))
-	_bonus_coin = UiKit.coin_on_gold(_bonus, Vector2(45, 17))
+	_wave_icon = Icon.create(_wave, Vector2(floorf(WAVE.size.x / 2.0), 16), "play")
 
 
 func arrange(layout: BattleLayout) -> void:
@@ -150,10 +142,6 @@ func _is_locked(index: int) -> bool:
 
 
 func _refresh_wave() -> void:
-	_wave.disabled = _battle.simulation.check({"type": "start_wave"}) != ""
-	var bonus: int = _battle.simulation.early_bonus()
-	_bonus.visible = bonus > 0
-	_bonus_text.text = "+%d" % bonus
-	_wave_icon.position.x = 13.0 if _bonus.visible else floorf(WAVE.size.x / 2.0)
+	_wave.disabled = not _battle.can_call_wave()
 	UiKit.dim(_wave_icon, _wave.disabled)
-	UiKit.on_gold([_wave_icon, _bonus_text, _bonus_coin], not _wave.disabled)
+	UiKit.on_gold([_wave_icon], not _wave.disabled)

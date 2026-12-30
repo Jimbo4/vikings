@@ -89,6 +89,17 @@ func test_hits_are_seen_on_the_body_of_who_flies() -> void:
 	var seen: Dictionary = view._raised(event)
 	equal([seen["from"], seen["to"]], [skiff.pos, raven.pos - lift], "only the raven is in the air")
 	equal(event["to"], raven.pos, "the event stays as it was")
+	# In a real step the shots land exactly where the raven is.
+	Laboratory.add_tower(simulation, "archer", Vector2i(3, 2))
+	var raised: int = 0
+	for i: int in 100:
+		view.remember_positions()
+		simulation.step()
+		for hit: Dictionary in simulation.take_events():
+			if hit["type"] == "impact" and hit["hits"] > 0:
+				raised += 1
+				check(view._raised(hit)["pos"].y < hit["pos"].y, "impact at %s" % hit["pos"])
+	check(raised > 0, "the archer strikes")
 	view.free()
 
 

@@ -133,12 +133,6 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.runes.append(offer[command["choice"]])
 			s.emit("rune_chosen", {"rune": offer[command["choice"]]})
 		"start_wave":
-			var bonus: int = SimWaves.early_bonus(s)
-			if bonus > 0:
-				s.gold += bonus
-				s.stats.gold_earned += bonus
-				s.stats.early_calls += 1
-				s.emit("early_call", {"gold": bonus})
 			SimWaves.start_next(s)
 		"undo":
 			_undo(s)

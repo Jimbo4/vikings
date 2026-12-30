@@ -191,11 +191,6 @@ func sell_value(tower: Tower) -> int:
 	return SimCommands.sell_value(state, tower)
 
 
-## Gold offered for calling the next wave now.
-func early_bonus() -> int:
-	return SimWaves.early_bonus(state)
-
-
 ## Groups of the next wave, empty after the last one. A guardian is the last group
 ## and has "unlocks".
 func next_wave() -> Array:

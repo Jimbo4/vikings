@@ -20,6 +20,8 @@ const FAN_START := 34.0
 const EAGLE_HEIGHT := 30.0
 ## Who flies is drawn this far above its shadow, which is where the simulation has it.
 const FLYER_LIFT := 36.0
+## Fields of an event that are places of the field.
+const PLACES: Array[String] = ["pos", "from", "to"]
 const BAR_WIDTH := 18.0
 const GUARDIAN_BAR_WIDTH := 40.0
 ## Colour multiplier of an enemy that has just been hit.
@@ -56,6 +58,9 @@ var _blend: float = 1.0
 var _previous: Dictionary[int, Vector2] = {}
 ## Enemies before the last step: the simulation forgets at once who arrives.
 var _seen: Array[Enemy] = []
+## Places of who flies, gathered once for each tick: there are many events.
+var _air: Dictionary[Vector2, bool] = {}
+var _air_tick: int = -1
 var _attack_times: Dictionary[int, float] = {}
 var _facing_left: Dictionary[int, bool] = {}
 
@@ -66,6 +71,7 @@ func show_match(new_simulation: Simulation) -> void:
 	numbers.clear()
 	_previous.clear()
 	_seen.clear()
+	_air_tick = -1
 	_attack_times.clear()
 	_facing_left.clear()
 
@@ -111,16 +117,30 @@ func show_event(event: Dictionary) -> void:
 		numbers.add(seen, clock)
 
 
+## A guided shot lands a little before its target.
+func _is_near_flyer(pos: Vector2) -> bool:
+	for place: Vector2 in _air:
+		if place.distance_squared_to(pos) <= SimCombat.HIT_DISTANCE * SimCombat.HIT_DISTANCE:
+			return true
+	return false
+
+
 ## The same event with its places on the body of who flies, not on its shadow.
 func _raised(event: Dictionary) -> Dictionary:
-	var result: Dictionary = event.duplicate()
-	for key: String in ["pos", "from", "to"]:
-		if not event.get(key) is Vector2:
-			continue
+	if _air_tick != simulation.state.tick:
+		_air_tick = simulation.state.tick
+		_air.clear()
 		for enemy: Enemy in _seen + simulation.state.enemies:
-			if enemy.layer == Enemy.LAYER_FLYING and enemy.pos.is_equal_approx(event[key]):
-				result[key] = event[key] - Vector2(0.0, FLYER_LIFT / BattleLayout.CELL)
-				break
+			if enemy.layer == Enemy.LAYER_FLYING:
+				_air[enemy.pos] = true
+	if _air.is_empty():
+		return event
+	var result: Dictionary = event
+	for key: String in PLACES:
+		if event.get(key) is Vector2 and (_air.has(event[key]) or event["type"] == "impact" and _is_near_flyer(event[key])):
+			if is_same(result, event):
+				result = event.duplicate()
+			result[key] = event[key] - Vector2(0.0, FLYER_LIFT / BattleLayout.CELL)
 	return result
 
 

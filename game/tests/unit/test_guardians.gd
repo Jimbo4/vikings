@@ -65,13 +65,24 @@ func test_guardian_on_the_shore_costs_two_vikings_and_unlocks() -> void:
 	equal(simulation.apply(BUILD), "", "build")
 
 
-## Calling the next wave early must not lose the guardian.
-func test_early_call_keeps_the_guardian() -> void:
+## D-045: one wave at a time. Every tick until the last enemy, guardian included, is gone.
+func test_the_next_wave_waits_for_the_last_enemy() -> void:
 	var simulation: Simulation = _simulation()
+	var s: SimState = simulation.state
 	simulation.apply({"type": "start_wave"})
-	_step_until(simulation, func() -> bool: return simulation.apply({"type": "start_wave"}) == "")
-	_step_until(simulation, simulation.is_over)
-	check(simulation.is_won() and simulation.state.unlocked.has("catapult"), "won with the tower")
+	var guardian_seen := false
+	for i: int in 8000:
+		if s.phase == SimState.PHASE_INTERMISSION:
+			break
+		guardian_seen = guardian_seen or s.enemies.any(func(enemy: Enemy) -> bool: return enemy.type == "smuggler")
+		if simulation.apply({"type": "start_wave"}) != "wave_not_ready":
+			check(false, "accepted at tick %d" % s.tick)
+			return
+		simulation.step()
+	check(guardian_seen and not s.has_enemies(), "the guardian came and went")
+	var gold: int = s.gold
+	equal(simulation.apply({"type": "start_wave"}), "", "now it can")
+	equal([s.waves_started, s.gold], [2, gold], "no prize")
 
 
 ## G-28: the first tower answers the fliers, the second who dives, and nothing is

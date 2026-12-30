@@ -1,19 +1,16 @@
 # Avanzamento: DEV
 
-**Fatto:** M1 e M2 gruppi A, B, R e S, online.
+**Fatto:** M1 e M2 gruppi A, B, R e S, online. Gruppo G (grafica a tre quarti, D-043) e D-045 (una ondata alla volta) su main, provati: serie completa, avvio vero a tre misure, browser a 60 fps.
 
-**In corso:** M2, gruppo G (`docs/m2.md`, D-043, grafica in 9e69ade), un commit con push per passo; la simulazione non cambia:
-- [x] 1) via `stand_ins.gd`, segni delle élite, runa che cade, lancia, strati di Raidho e Uruz, sagoma immersa
-- [x] 2) terreno, montagne, torri a bordo, barre della vita, ordine di disegno
-- [x] 3) numero di versione leggibile sul menù
-- [x] 4) tutte le schermate a 270x480 e 270x585, pannello ed Edda compresi
-- [ ] 5) serie completa, avvio vero, browser, 60 fps; poi avvisare GM (t6) e QA (t7)
+**In corso:** niente.
 
-**Prossimo passo:** prova finale unica (serie completa, avvio vero, browser), poi avvisare GM e QA.
+**Prossimo passo:** aspettare GM. Al refactoring di fine milestone dividere `src/view/actors_view.gd` (oltre 400 righe).
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
+- Una ondata alla volta: `SimWaves.can_start` accetta solo `ready` e `intermission`. Il pulsante aspetta anche l'ultimo nemico ancora visibile a riva (`Battle.can_call_wave`).
+- `ActorsView._raised` passa per ogni evento: non deve scorrere tutti i nemici (triplicava il tempo di disegno). Dopo una modifica alle viste confrontare `bench.gd` con la versione precedente.
 - Mano delle zattere: almeno una non supera `raft_small_cells` quadretti (`rules.json`); l'ultima pescata è piccola se le altre non lo sono.
 - Un dito manda due pressioni (mouse simulato e tocco vero): ciò che si chiude con un tocco va chiuso al rilascio, altrimenti la seconda arriva a quello che c'è sotto (era successo con la storia).
 - `tests/qa/real_launch.gd` va adeguato da QA a schede dei livelli e storia; provato con una copia adattata fuori dal repository.

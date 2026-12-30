@@ -17,14 +17,9 @@ static func threat_from(level: Dictionary, layer: String) -> int:
 	return 0
 
 
+## One wave at a time: the next one waits until nobody is left, guardian included (D-045).
 static func can_start(s: SimState) -> bool:
-	return s.phase in [SimState.PHASE_READY, SimState.PHASE_CLEARING, SimState.PHASE_INTERMISSION] \
-			and s.waves_started < s.level["waves"].size() and _active_waves(s) < s.content.rules["max_active_waves"]
-
-
-## Gold for calling the next wave while there are still enemies on the field.
-static func early_bonus(s: SimState) -> int:
-	return s.content.rules["early_call_gold"] if can_start(s) and s.has_enemies() else 0
+	return s.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] and s.waves_started < s.level["waves"].size()
 
 
 static func start_next(s: SimState) -> void:
@@ -148,10 +143,6 @@ static func check_progress(s: SimState) -> void:
 	else:
 		s.phase = SimState.PHASE_INTERMISSION
 		SimIce.turn(s)
-
-
-static func _active_waves(s: SimState) -> int:
-	return s.wave_enemies.filter(func(left: int) -> bool: return left > 0).size()
 
 
 static func _finish(s: SimState, phase: String) -> void:

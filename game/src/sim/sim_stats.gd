@@ -4,7 +4,6 @@ extends RefCounted
 
 var gold_earned: int
 var gold_spent: int
-var early_calls: int
 var towers_built: Dictionary = {}
 var damage_by_tower: Dictionary = {}
 var damage_by_source: Dictionary = {}
@@ -36,7 +35,6 @@ func to_dictionary() -> Dictionary:
 	return {
 		"gold_earned": gold_earned,
 		"gold_spent": gold_spent,
-		"early_calls": early_calls,
 		"towers_built": towers_built.duplicate(),
 		"damage_by_tower": damage_by_tower.duplicate(),
 		"damage_by_source": damage_by_source.duplicate(),

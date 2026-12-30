@@ -95,25 +95,6 @@ func test_the_rune_of_a_wave_goes_in_the_bag() -> void:
 	check(simulation.next_rune() != rune, "another one for the next wave")
 
 
-func test_early_call_pays_and_two_waves_at_most() -> void:
-	var simulation: Simulation = _simulation()
-	equal(simulation.early_bonus(), 0, "first wave")
-	simulation.apply({"type": "start_wave"})
-	equal(simulation.apply({"type": "start_wave"}), "wave_not_ready", "while spawning")
-	while simulation.state.phase == SimState.PHASE_SPAWNING:
-		simulation.step()
-	var bonus: int = simulation.early_bonus()
-	equal(bonus, simulation.state.content.rules["early_call_gold"], "bonus")
-	var gold: int = simulation.state.gold
-	equal(simulation.apply({"type": "start_wave"}), "", "second wave")
-	equal(simulation.state.gold, gold + bonus, "gold")
-	while simulation.state.phase == SimState.PHASE_SPAWNING:
-		simulation.step()
-		if simulation.state.wave_enemies[0] == 0:
-			return
-	equal(simulation.apply({"type": "start_wave"}), "wave_not_ready", "third wave with two in play")
-
-
 ## G-09: waves start only when the player wants, and waiting changes nothing.
 func test_nothing_happens_until_the_next_wave_is_called() -> void:
 	var one_by_one: Simulation = _simulation()
@@ -130,7 +111,7 @@ func test_nothing_happens_until_the_next_wave_is_called() -> void:
 		one_by_one.step()
 	at_once.step(5000)
 	equal(at_once.state_hash(), one_by_one.state_hash(), "a long wait in one step")
-	equal([at_once.state.phase, at_once.state.waves_started, at_once.early_bonus()], [SimState.PHASE_INTERMISSION, 1, 0], "still waiting, and no prize")
+	equal([at_once.state.phase, at_once.state.waves_started], [SimState.PHASE_INTERMISSION, 1], "still waiting")
 
 
 ## G-10: every leak takes vikings; with nobody left the match is lost once.

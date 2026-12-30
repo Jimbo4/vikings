@@ -78,7 +78,7 @@ var simulation := Simulation.new(content, "fjord_01", seed, {"difficulty": "hard
 | `routes()` | Percorso attuale, un elenco di caselle per ogni ingresso. Serve ai bot: al giocatore non si mostra (G-22) |
 | `preview_raft(zattera, casella, rotazione)` | `error`, `cells`, `blocked` (caselle che impediscono la posa) e nuovo percorso `routes` |
 | `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
-| `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `early_bonus()`, `next_wave()`, `guardian_of(tipo)` | Informazioni per decidere |
+| `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `next_wave()`, `guardian_of(tipo)` | Informazioni per decidere |
 | `tower_count(tipo)` | Torri possedute di quel tipo |
 | `is_over()`, `is_won()`, `summary()` | Esito e statistiche |
 | `state_hash()` | Impronta dello stato, per confrontare due esecuzioni |
@@ -96,7 +96,7 @@ Le caselle sono `Vector2i` oppure `[x, y]`, con `[0, 0]` in alto a sinistra.
 | `{"type": "choose_rune"}` | `choice` (0 o 1, dalla prima offerta in attesa): solo con il nodo Occhio di Odino |
 | `{"type": "reroll"}` | nessuno. Cambia la runa della prossima ondata, con il nodo Ripensamento |
 | `{"type": "inscribe"}` | `rune` e `cell` della torre: un incavo per grado. `slot` è facoltativo e sostituisce la runa già presente, che va persa |
-| `{"type": "start_wave"}` | nessuno |
+| `{"type": "start_wave"}` | nessuno. Solo quando non resta nessun nemico, Guardiano compreso (D-045) |
 | `{"type": "undo"}` | nessuno. Annulla l'ultima posa di torre o zattera, a costo zero. Non più possibile quando parte un'ondata, quando la torre ha già sparato o dopo un'altra posa |
 
 I codici di errore sono in `SimCommands.ERRORS`, con il testo per il giocatore in `error.<codice>`.
@@ -113,7 +113,7 @@ Ogni evento ha `type` e `tick`.
 
 | Evento | Campi |
 |---|---|
-| `wave_started`, `wave_cleared`, `early_call` | `wave`, `gold` |
+| `wave_started`, `wave_cleared` | `wave`, `gold` |
 | `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; l'arrivo aggiunge `elite` (la runa che porta, o vuoto); la morte aggiunge `part`, `gold`, `source`, `tower_type` |
 | `enemy_leaked` | `enemy`, `enemy_type`, `pos`, `vikings` (id partiti), `left` |
 | `shot_fired` | `tower`, `projectiles` (più di uno con Berkano), `target` |

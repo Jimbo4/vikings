@@ -4,7 +4,7 @@ extends Bot
 ## upgrades with the spare gold.
 ##
 ## Arguments: "towers" (build order, repeated), "main" (type that gets the
-## runes), "rafts" (bool), "early" (bool: calls waves with enemies still around).
+## runes), "rafts" (bool).
 
 const RAFTS_AFTER := 2
 ## Cells of a new route that the towers must gain to make a raft worth its price.
@@ -15,7 +15,6 @@ const RAFT_GAIN := 1.0
 var _order: Array = ["spearman", "archer", "eagle_peak", "spearman", "archer", "eagle_peak", "stone_idol", "catapult", "storm_totem", "brazier"]
 var _main: String = "spearman"
 var _use_rafts := true
-var _call_early := false
 var _built: int = 0
 ## Waves already started at the last purchase of a raft: one for each pause.
 var _raft_wave: int = -1
@@ -25,7 +24,6 @@ func start(simulation: Simulation) -> void:
 	_order = arguments.get("towers", _order)
 	_main = arguments.get("main", _main)
 	_use_rafts = arguments.get("rafts", _use_rafts)
-	_call_early = arguments.get("early", _call_early)
 
 
 func act(simulation: Simulation) -> void:
@@ -37,7 +35,7 @@ func act(simulation: Simulation) -> void:
 		_buy_raft(simulation)
 	while _build_next(simulation) or _upgrade_one(simulation):
 		pass
-	if not simulation.state.has_enemies() or _call_early:
+	if not simulation.state.has_enemies():
 		simulation.apply({"type": "start_wave"})
 
 

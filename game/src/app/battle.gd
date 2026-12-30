@@ -331,8 +331,14 @@ func _apply_settings() -> void:
 	_field.actors.feel.enabled = save.settings.is_on("shake")
 
 
+## Not even with the last enemy still in sight on the shore: the simulation has already removed it.
+func can_call_wave() -> bool:
+	return simulation.check({"type": "start_wave"}) == "" and not _field.actors.arrivals.is_before_impact()
+
+
 func call_wave() -> void:
-	play({"type": "start_wave"})
+	if can_call_wave():
+		play({"type": "start_wave"})
 
 
 ## A card of the panel has been pressed.

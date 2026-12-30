@@ -604,3 +604,28 @@ func test_wave_button_is_gold_when_it_can_be_pressed() -> void:
 	var style: StyleBox = ScreenPlayer._find_button(_battle, "play").get_theme_stylebox("normal")
 	check(style is StyleBoxTexture and style.modulate_color == Palette.GOLD, "the wave button is not gold")
 	_close()
+
+
+## D-045: off until nobody is left, also who is still in sight on the shore.
+func test_wave_button_waits_for_the_last_enemy_in_sight() -> void:
+	_open()
+	var button: Button = ScreenPlayer._find_button(_battle, "play")
+	_tap_button("play")
+	var s: SimState = _battle.simulation.state
+	var only_in_sight: int = 0
+	for i: int in 4000:
+		_battle.advance(0.05)
+		var in_sight: bool = _battle._field.actors.arrivals.is_before_impact()
+		if s.phase == SimState.PHASE_INTERMISSION and not in_sight:
+			break
+		only_in_sight += int(in_sight and not s.has_enemies())
+		check(button.disabled, "pressed with an enemy at tick %d" % s.tick)
+		_battle.call_wave()
+		equal(s.waves_started, 1, "waves")
+		if not failures.is_empty():
+			break
+	check(only_in_sight > 0, "the last one was seen on the shore")
+	check(not button.disabled, "gold again")
+	_tap_button("play")
+	equal(s.waves_started, 2, "the next wave")
+	_close()

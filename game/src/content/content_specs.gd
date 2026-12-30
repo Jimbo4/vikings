@@ -58,13 +58,11 @@ static func _rules() -> Dictionary:
 		# Seconds of a match in a real second at normal speed. Every other value is in
 		# seconds of the match.
 		"pace": S.num(0.1, 2.0),
-		"early_call_gold": S.integer(),
 		# When an elite comes: "longest_gap" waves without one are followed by a sure one.
 		"elites": S.object({"first_wave": S.integer(1, 100), "chance": S.num(0.0, 1.0), "longest_gap": S.integer(0, 100)}),
 		# Coins of an elite, beyond those of its type, for who sinks it.
 		"elite_gold": S.integer(),
 		"rubies": S.object(rubies),
-		"max_active_waves": S.integer(1, 20),
 		"min_damage": S.num(0.0, 100.0),
 		# Tiles of a push shrink each time on the same enemy, after "rest" seconds.
 		"push": S.object({"rest": _seconds(), "repeat_factor": S.num(0.0, 1.0), "min_factor": S.num(0.0, 1.0)}),

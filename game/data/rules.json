@@ -7,7 +7,6 @@
   "raft_cell_cost": 1,
   "raft_reach": 0.25,
   "pace": 0.75,
-  "early_call_gold": 1,
   "elites": { "first_wave": 2, "chance": 0.35, "longest_gap": 2 },
   "elite_gold": 2,
   "rubies": {
@@ -17,7 +16,6 @@
     "defeat": 1,
     "defeat_after_wave": 10
   },
-  "max_active_waves": 2,
   "min_damage": 1.0,
   "push": { "rest": 1.0, "repeat_factor": 0.75, "min_factor": 0.2 },
   "max_projectiles": 300,
