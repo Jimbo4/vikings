@@ -18,7 +18,11 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			var kin: String = simulation.state.content.enemies[event["enemy_type"]]["kin"]
 			return "kill_" + (kin if kin != "" else event["enemy_type"]) + ("_part" if is_piece else "")
 		"guardian_coming":
-			return "wave_started" if event["tower_type"] != "" else event["enemy_type"]
+			# Only a boss of its own kind has its own voice.
+			var is_known: bool = event["tower_type"] != "" or simulation.state.content.enemies[event["enemy_type"]]["kin"] != ""
+			return "wave_started" if is_known else event["enemy_type"]
+		"notch_broken":
+			return "notch_break"
 		"tower_wrapped":
 			return "tentacle"
 		"status_applied":

@@ -100,11 +100,17 @@ func _refresh_wave() -> void:
 		return
 	UiKit.title(_page, Vector2(12, 8), tr("ui.wave").format({"wave": simulation.state.waves_started + 1}))
 	var types: Array[Dictionary] = Hud.coming(simulation)
+	# A line for the boss leaves less room to the others.
+	var has_boss: bool = types.any(func(item: Dictionary) -> bool: return item["boss"])
+	var first: float = 38.0 if has_boss else 32.0
+	var step: float = 18.0 if has_boss else 21.0
+	if has_boss:
+		UiKit.line(_page, Vector2(12, 20), tr("ui.notches"))
 	# One or two have room for their names.
 	var columns: int = 1 if types.size() <= 2 else 4
 	for i: int in types.size():
 		@warning_ignore("integer_division")
-		var middle := Vector2(24 + i % columns * 62, 32 + i / columns * 21)
+		var middle := Vector2(24.0 + i % columns * 62.0, first + i / columns * step)
 		if columns == 1:
 			UiKit.line(_page, middle + Vector2(48, -4), tr("enemy.%s.name" % types[i]["enemy"]))
 		Hud.add_portrait(_page, middle, types[i])
@@ -114,7 +120,7 @@ func _refresh_wave() -> void:
 	if rune == "":
 		return
 	var text: String = "%s: %s" % [tr("elite.%s.name" % rune), tr("elite.%s.desc" % rune)]
-	var top: float = 48.0 if types.size() <= columns else 66.0
+	var top: float = first + (16.0 if types.size() <= columns else 13.0 + step)
 	UiKit.paragraph(_page, Rect2(12, top, 246, UiKit.line_count(text, 246.0) * LINE), text)
 	if can_change:
 		var change: Button = UiKit.button(_page, Rect2(BattleLayout.WIDTH - 2.0 * UiKit.TOUCH, 0, UiKit.TOUCH, UiKit.TOUCH), _battle.reroll)

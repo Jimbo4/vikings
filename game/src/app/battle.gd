@@ -212,6 +212,7 @@ func advance(delta: float) -> void:
 	_field.planning.raft_cells = simulation.state.grid.raft_cells(simulation.state.grid.raft_at(selected_raft)) if selected_raft != SimGrid.NO_CELL else ([] as Array[Vector2i])
 	_field.advance(_clock, real_clock, _pending)
 	_panels.shouts.advance(real_clock)
+	_field.shore.cheering = voices.cheering
 	_field.shore.talking = _panels.shouts.talking if _panels.story.narrator == "" else _panels.story.narrator
 	if real_clock - _ended_at >= END_DELAY:
 		_ended_at = INF
@@ -221,6 +222,11 @@ func advance(delta: float) -> void:
 	if _cover != null:
 		_cover.advance(real_clock)
 	_panels.refresh(real_clock)
+
+
+## Time of the battle: it stops with the game and runs with its speed.
+func clock() -> float:
+	return _clock
 
 
 func is_stopped() -> bool:
@@ -272,7 +278,7 @@ func _show_event(event: Dictionary) -> void:
 			notify(tr("ui.ice_cracking"))
 		"guardian_coming":
 			var own: String = "enemy.%s.coming" % event["enemy_type"]
-			notify(tr(own) if tr(own) != own else tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
+			notify(tr(own) if event["tower_type"] == "" and tr(own) != own else tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
 		"tower_unlocked":
 			_panels.home.celebrate(event["tower_type"])
 			notify(tr("ui.tower_unlocked").format({"tower": tr("tower.%s.name" % event["tower_type"])}))
@@ -287,6 +293,8 @@ func _show_event(event: Dictionary) -> void:
 			_panels.discovery.announce(event["bindrune"])
 		"enemy_leaked":
 			voices.jump(event)
+		"notch_broken":
+			voices.cheer()
 		"match_ended":
 			_ended_at = real_clock
 			if event["won"]:

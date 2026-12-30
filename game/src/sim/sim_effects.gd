@@ -28,6 +28,11 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 			"enemy": enemy.id, "amount": dealt, "source": source, "tower_type": profile.tower,
 			"runes": profile.runes.keys(), "generation": generation, "pos": enemy.pos,
 		})
+	while enemy.notches > 0 and enemy.vikings > enemy.whole_notches():
+		enemy.vikings -= 1
+		if not s.stats.bosses.is_empty():
+			s.stats.bosses[-1]["broken"] += 1
+		s.emit("notch_broken", {"enemy": enemy.id, "enemy_type": enemy.type, "left": enemy.vikings, "pos": enemy.pos})
 	if enemy.hp > 0.0:
 		return
 	SimStats.add(s.stats.kills_by_tower, profile.tower, 1)

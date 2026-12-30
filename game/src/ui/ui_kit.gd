@@ -53,6 +53,18 @@ static func plane(tint: Color, bleed: float = 0.0) -> StyleBoxTexture:
 	return style
 
 
+## A picture of the "ui" folder that keeps its edges at any size, as its margins say.
+static func nine_patch(sprite: String) -> StyleBoxTexture:
+	var margins: Array = SpriteSheet.read("ui/" + sprite)["margins"]
+	var style := StyleBoxTexture.new()
+	style.texture = load(SpriteSheet.FOLDER.path_join("ui/%s.png" % sprite))
+	for side: int in margins.size():
+		style.set_texture_margin(side, margins[side])
+	style.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	style.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	return style
+
+
 static func _button(result: Theme, type: String, normal: StyleBox, pressed: StyleBox, disabled: StyleBox) -> void:
 	if type != "Button":
 		result.set_type_variation(type, "Button")

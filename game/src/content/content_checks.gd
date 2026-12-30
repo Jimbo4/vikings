@@ -181,6 +181,9 @@ static func _check_unlocks(content: Content, level: Dictionary, path: String, er
 			continue
 		_reference(content.enemies, guardian["enemy"], "%s.waves[%d].guardian" % [path, i], "enemy", errors)
 		if guardian["boss"]:
+			var data: Dictionary = content.enemies.get(guardian["enemy"], {})
+			if not data.is_empty() and (data["vikings"] == 0 or not data["segments"].is_empty()):
+				errors.append("%s.waves[%d].guardian: \"%s\" cannot have notches" % [path, i, guardian["enemy"]])
 			continue
 		asked.append(guardian["answers"])
 		# Whatever the guardians before have taken.

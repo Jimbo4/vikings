@@ -9,6 +9,7 @@ var home := HomePanel.new()
 var tower := TowerPanel.new()
 var raft := RaftPanel.new()
 var info := InfoPanel.new()
+var boss := BossBar.new()
 var notice := Notice.new()
 var flight := RuneFlight.new()
 var shouts := Shouts.new()
@@ -27,15 +28,16 @@ func _init(battle: Battle) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_back = UiKit.panel(self, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for part: Control in [home, hud, tower, raft, info, pause, flight, notice, shouts, runes, discovery, end, story]:
+	for part: Control in [boss, home, hud, tower, raft, info, pause, flight, notice, shouts, runes, discovery, end, story]:
 		add_child(part)
-	for part: Control in [home, hud, tower, raft, info, pause, runes, discovery, end, story]:
+	for part: Control in [boss, home, hud, tower, raft, info, pause, runes, discovery, end, story]:
 		part.call("setup", battle)
 
 
 func arrange(layout: BattleLayout) -> void:
 	hud.position = layout.panel.position + Vector2(0.0, roundf(layout.gap / 3.0))
 	home.arrange(layout)
+	boss.arrange(layout)
 	pause.arrange(layout)
 	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
 	for panel: Control in [tower, raft, info]:
@@ -57,6 +59,7 @@ func refresh(now: float) -> void:
 	for panel: Control in [home, hud, tower, raft, info, pause]:
 		if panel.visible:
 			panel.call("refresh")
+	boss.advance(now)
 	notice.advance(now)
 	flight.advance(home.bag_place(), now)
 	if end.visible:

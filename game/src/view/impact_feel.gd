@@ -57,6 +57,10 @@ func show_event(event: Dictionary, simulation: Simulation) -> void:
 			shake(SHAKE_MAX)
 		"frozen_burst":
 			shake(1.0)
+		"notch_broken":
+			flash()
+			shake(SHAKE_MAX)
+			hold(0.07)
 		"enemy_killed":
 			if event["part"] in ["", Serpent.HEAD] and content.enemies[event["enemy_type"]]["hp"] >= BIG_HP:
 				flash()

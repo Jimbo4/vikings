@@ -1,10 +1,14 @@
 # Avanzamento: DEV
 
-**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf). T2 online (82e9915).
+**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf). T2 online (2093efb).
 
-**In corso:** niente.
+**In corso:** gruppo U (`docs/m2.md`, D-054), un commit per passo.
+1. [x] Boss a tacche: `hp_factor` del guardiano, `Enemy.notches`, evento `notch_broken`, barra in alto (`src/ui/boss_bar.gd`, sotto `BattleLayout.safe_top`), reazione di un vichingo (`viking.all.cheer`), testi. `summary()` ha `left` e `bosses` per QA.
+2. [ ] Medio e difficile secondo `qa/reports/m2-medium-shape.md`: la forma comune in `data/shapes.json`, i duelli nel livello.
+3. [ ] Mappe 1 e 2 con stretti: misurare i passi con uno stretto chiuso (almeno +30%). Poi avvisare QA.
+4. [ ] Valori approvati e prova finale unica, dopo il giro di QA.
 
-**Prossimo passo:** aspettare i pareri dell'utente e i valori di QA, tramite GM. Su main, per la prossima versione: anteprima dell'ondata sempre dentro il bordo e puntini della portata visibili sulla neve.
+**Prossimo passo:** il primo non spuntato qui sopra. Gli eventuali pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

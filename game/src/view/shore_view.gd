@@ -35,6 +35,8 @@ var layout: BattleLayout:
 var simulation: Simulation
 ## Viking with a speech bubble.
 var talking: String = ""
+## The one with a bubble who is happy: he does not just talk.
+var cheering: String = ""
 ## The sand, or what a world has in its place: enemies stand in front of it.
 var beach := Node2D.new()
 ## Vikings that leave.
@@ -110,11 +112,17 @@ func _draw() -> void:
 		return
 	var waiting: Array[String] = simulation.state.vikings.duplicate()
 	waiting.sort_custom(func(a: String, b: String) -> bool: return place_of(a).y < place_of(b).y)
-	var cheering: bool = simulation.is_won() and not arrivals.is_before_impact()
+	var is_party: bool = simulation.is_won() and not arrivals.is_before_impact()
 	for viking: String in waiting:
-		_draw_viking(viking, "talk" if viking == talking else ("cheer" if cheering else CREW[viking][0]), place_of(viking))
+		_draw_viking(viking, _pose_of(viking, is_party), place_of(viking))
 	for item: Dictionary in arrivals.vikings(_clock):
 		_draw_leaving(item)
+
+
+func _pose_of(viking: String, is_party: bool) -> String:
+	if viking == talking:
+		return "cheer" if viking == cheering else "talk"
+	return "cheer" if is_party else CREW[viking][0]
 
 
 func _draw_leaving(item: Dictionary) -> void:

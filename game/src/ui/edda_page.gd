@@ -65,7 +65,7 @@ func build() -> void:
 		bottom = _write(top + 58.0, tr("encyclopedia.missing_" + kind), Palette.WOOD_DARK)
 		return
 	var sheet := Panel.new()
-	sheet.add_theme_stylebox_override("panel", EddaScreen.paper_style("page"))
+	sheet.add_theme_stylebox_override("panel", UiKit.nine_patch("page"))
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sheet)
 	UiKit.place(sheet, _paper)

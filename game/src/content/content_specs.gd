@@ -264,8 +264,13 @@ static func _level() -> Dictionary:
 		"delay": [S.num(0.0, 120.0), 0.0],
 	})
 	# Comes alone after the rest of its wave and brings a tower, any or one that answers
-	# an altitude: see Loadout.entrust. A boss brings nothing.
-	var guardian: Dictionary = S.object({"enemy": S.text()}, {"answers": [S.text(LAYERS), ""], "boss": [S.flag(), false]})
+	# an altitude: see Loadout.entrust. A boss brings nothing, and its health is divided
+	# into notches: see Enemy. "hp_factor" is multiplied by the one of the wave.
+	var guardian: Dictionary = S.object({"enemy": S.text()}, {
+		"answers": [S.text(LAYERS), ""],
+		"boss": [S.flag(), false],
+		"hp_factor": [S.num(0.1, 100.0), 1.0],
+	})
 	var wave: Dictionary = S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {
 		"hp_factor": [S.num(0.1, 100.0), 1.0],
 		"guardian": [guardian, {}],

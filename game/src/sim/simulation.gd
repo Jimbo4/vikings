@@ -202,7 +202,7 @@ func sell_value(tower: Tower) -> int:
 
 
 ## Groups of the next wave, empty after the last one. A guardian is the last group
-## and has "unlocks", empty for a boss.
+## and has "unlocks", empty for one with "boss".
 func next_wave() -> Array:
 	if state.waves_started >= state.level["waves"].size():
 		return []
@@ -244,6 +244,9 @@ func summary() -> Dictionary:
 		"seconds": float(state.tick) / SimState.TICK_RATE / state.content.rules["pace"],
 		"waves_started": state.waves_started,
 		"vikings_left": state.vikings.size(),
+		# At the start of each wave, and now.
+		"left": state.stats.vikings_by_wave + ([state.vikings.size()] as Array[int]),
+		"bosses": state.stats.bosses.duplicate(true),
 		"gold": state.gold,
 		"hand": state.hand.duplicate(),
 		"towers": state.towers.map(func(tower: Tower) -> Dictionary:

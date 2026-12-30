@@ -42,8 +42,11 @@ var layer: int
 var size: int
 var radius: float
 var gold: int
-## Vikings it takes along when it reaches the shore.
+## Vikings it takes along when it reaches the shore. For a boss they are the whole
+## notches of its health: each one that breaks saves a viking (D-054).
 var vikings: int
+## Notches of a boss when it was whole, 0 for the others.
+var notches: int
 var freeze_threshold: int
 ## Share of its speed that ice leaves, and whether pushes do nothing to it.
 var frozen_pace: float
@@ -106,6 +109,20 @@ func current_layer() -> int:
 func strengthen(factor: float) -> void:
 	max_hp *= factor
 	hp = max_hp
+
+
+func become_boss() -> void:
+	notches = vikings
+
+
+## Healing never mends a broken notch.
+func most_hp() -> float:
+	return max_hp * vikings / notches if notches > 0 else max_hp
+
+
+## How many notches its health is still worth.
+func whole_notches() -> int:
+	return clampi(ceili(hp / max_hp * notches), 0, notches)
 
 
 func is_raging() -> bool:

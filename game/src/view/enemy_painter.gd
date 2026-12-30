@@ -94,10 +94,17 @@ func draw_under_water(enemy: Enemy) -> void:
 	_draw_body(enemy, sprite, sheet.frame_at(sheet.pick([way]), motion.clock, enemy.id), _place_of(enemy))
 
 
+## The tower that it brings, or the banner of a boss.
+static func _cargo_of(enemy: Enemy) -> SpriteSheet:
+	if enemy.notches > 0:
+		return SpriteSheet.find("carried/war_banner")
+	return SpriteSheet.find("carried/" + enemy.unlocks) if enemy.unlocks != "" else null
+
+
 ## A guardian is drawn in two halves with the tower that it brings between them.
 func _draw_cargo(enemy: Enemy, back: SpriteSheet, frame: int, pos: Vector2, tint: Color) -> void:
 	var is_left: bool = enemy.heading.x < 0
-	var cargo: SpriteSheet = SpriteSheet.find("carried/" + enemy.unlocks) if enemy.unlocks != "" else null
+	var cargo: SpriteSheet = _cargo_of(enemy)
 	if cargo != null:
 		cargo.draw(canvas, cargo.frame_at("idle", motion.clock), pos.round() + mount_of(back, frame, is_left), is_left, 0.0, tint)
 	var front: SpriteSheet = SpriteSheet.find("enemies/%s_front" % enemy.type)
@@ -136,7 +143,7 @@ func head_of(enemy: Enemy) -> Vector2:
 		height = own.height(own.pick([_way(enemy)])) if own != null else 10.0
 	elif sheet != null:
 		height = sheet.height(sheet.pick([_way(enemy)]))
-		var cargo: SpriteSheet = SpriteSheet.find("carried/" + enemy.unlocks) if enemy.unlocks != "" else null
+		var cargo: SpriteSheet = _cargo_of(enemy)
 		if cargo != null and not sheet.mounts.is_empty():
 			var frame: int = sheet.frame_at(sheet.pick([_way(enemy)]), 0.0)
 			height = maxf(height, cargo.height("idle") - sheet.mounts[frame].y)

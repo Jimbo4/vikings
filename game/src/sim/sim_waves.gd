@@ -49,6 +49,7 @@ static func start_next(s: SimState) -> void:
 	# The guardian counts from the start: it is still to come when it is the only one left.
 	s.wave_enemies.append(total + int(not s.level["waves"][wave_index]["guardian"].is_empty()))
 	s.waves_started += 1
+	s.stats.vikings_by_wave.append(s.vikings.size())
 	s.phase = SimState.PHASE_SPAWNING
 	s.emit("wave_started", {"wave": s.waves_started})
 	if s.slabs.keys().any(func(raft: int) -> bool: return SimIce.is_cracking(s, raft)):
@@ -106,6 +107,7 @@ static func _call_guardian(s: SimState, wave: int, guardian: Dictionary) -> void
 	s.spawn_queue.append({
 		"tick": s.tick + SimState.ticks(GUARDIAN_DELAY), "enemy": guardian["enemy"], "wave": wave, "order": 0,
 		"unlocks": guardian["unlocks"], "luck": [luck.randf(), luck.randf()],
+		"boss": guardian["boss"], "hp_factor": guardian["hp_factor"],
 	})
 	_sort_queue(s)
 	s.emit("guardian_coming", {"enemy_type": guardian["enemy"], "tower_type": guardian["unlocks"]})
@@ -119,6 +121,8 @@ static func _unlock(s: SimState, guardian: Enemy) -> void:
 
 static func reach_shore(s: SimState, enemy: Enemy) -> void:
 	SimStats.add(s.stats.leaks_by_enemy, enemy.type, 1)
+	if enemy.notches > 0:
+		s.stats.bosses[-1]["ashore"] = true
 	var leaving: Array[String] = []
 	for i: int in mini(enemy.vikings if enemy.serpent == null else enemy.serpent.vikings_taken(), s.vikings.size()):
 		leaving.append(s.vikings.pop_at(s.rng.randi_range(0, s.vikings.size() - 1)))
@@ -165,7 +169,10 @@ static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	enter(s, enemy)
 	for piece: Enemy in pieces_of(enemy):
 		piece.wave = spawn["wave"]
-		piece.strengthen(s.level["waves"][piece.wave]["hp_factor"])
+		piece.strengthen(s.level["waves"][piece.wave]["hp_factor"] * spawn.get("hp_factor", 1.0))
+	if spawn.get("boss", false):
+		enemy.become_boss()
+		s.stats.bosses.append({"enemy": enemy.type, "wave": enemy.wave + 1, "notches": enemy.notches, "broken": 0, "ashore": false})
 	if spawn.get("elite", "") != "":
 		SimElites.crown(s, enemy, spawn["elite"])
 	s.wave_enemies[enemy.wave] += pieces_of(enemy).size() - 1

@@ -39,13 +39,15 @@ var gap: float
 var below: float
 ## First free line under the notch.
 var top: float
+## Height of the notch, also when the field goes under it.
+var safe_top: float
 ## Where the title band starts, on the screens that have one.
 var hud_top: float
 
 
-## `map` is the size of the grid in cells. `safe_top` and
+## `map` is the size of the grid in cells. `notch` and
 ## `safe_bottom` are the parts covered by notch and system bars.
-func _init(canvas: Vector2, map: Vector2i, safe_top: float = 0.0, safe_bottom: float = 0.0) -> void:
+func _init(canvas: Vector2, map: Vector2i, notch: float = 0.0, safe_bottom: float = 0.0) -> void:
 	size = canvas
 	field_size = Vector2(map) * CELL
 	left = floorf((canvas.x - WIDTH) / 2.0)
@@ -56,6 +58,7 @@ func _init(canvas: Vector2, map: Vector2i, safe_top: float = 0.0, safe_bottom: f
 	var shore_height: float = SHORE_MIN + minf(roundf(SHORE_GROWTH * growth), spare - 2.0 * gap - below)
 	var panel_height: float = PANEL_HEIGHT + 2.0 * gap + below
 	field = Vector2(left + floorf((WIDTH - field_size.x) / 2.0), floorf(canvas.y - panel_height - shore_height - field_size.y))
+	safe_top = notch
 	top = minf(safe_top, maxf(field.y, 0.0))
 	hud_top = maxf(top, minf(field.y, BAND_TOP))
 	shore = Rect2(left, field.y + field_size.y, WIDTH, shore_height)
@@ -67,6 +70,7 @@ func for_field() -> BattleLayout:
 	var copy := BattleLayout.new(size, Vector2i((field_size / CELL).round()))
 	copy.cell = FIELD_CELL
 	copy.size = size / FIELD_SCALE
+	copy.safe_top = safe_top / FIELD_SCALE
 	copy.left = left / FIELD_SCALE
 	copy.field = field / FIELD_SCALE
 	copy.field_size = field_size / FIELD_SCALE

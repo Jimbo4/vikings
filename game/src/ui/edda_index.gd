@@ -41,7 +41,7 @@ func _init(content: Content, seen: Seen, paper: Rect2) -> void:
 
 func build() -> void:
 	var sheet: Panel = Panel.new()
-	sheet.add_theme_stylebox_override("panel", EddaScreen.paper_style("page"))
+	sheet.add_theme_stylebox_override("panel", UiKit.nine_patch("page"))
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sheet)
 	UiKit.place(sheet, _paper)

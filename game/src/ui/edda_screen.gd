@@ -101,18 +101,6 @@ func advance(now: float) -> void:
 				shown.advance(now)
 
 
-## Nine pieces, with borders and centre repeated as they are drawn.
-static func paper_style(sprite: String) -> StyleBoxTexture:
-	var margins: Array = SpriteSheet.read("ui/" + sprite)["margins"]
-	var style := StyleBoxTexture.new()
-	style.texture = load(SpriteSheet.FOLDER.path_join("ui/%s.png" % sprite))
-	for side: int in margins.size():
-		style.set_texture_margin(side, margins[side])
-	style.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
-	style.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
-	return style
-
-
 func _input(event: InputEvent) -> void:
 	if _swipe.read(event) and _from < 0 and _swipe.direction() != 0:
 		_turn(_swipe.direction(), true)
@@ -197,7 +185,7 @@ func _show(side: Control, number: int) -> void:
 
 func _add_paper(sprite: String, rect: Rect2) -> Panel:
 	var sheet := Panel.new()
-	sheet.add_theme_stylebox_override("panel", paper_style(sprite))
+	sheet.add_theme_stylebox_override("panel", UiKit.nine_patch(sprite))
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_book.add_child(sheet)
 	UiKit.place(sheet, rect)

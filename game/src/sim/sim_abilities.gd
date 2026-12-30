@@ -47,9 +47,9 @@ static func _heal(s: SimState, healer: Enemy, data: Dictionary) -> bool:
 	var healed: Array[int] = []
 	var places: Array[Vector2] = []
 	for enemy: Enemy in s.enemies:
-		if enemy == healer or not enemy.alive or enemy.hp >= enemy.max_hp or enemy.pos.distance_to(healer.pos) > data["range"]:
+		if enemy == healer or not enemy.alive or enemy.hp >= enemy.most_hp() or enemy.pos.distance_to(healer.pos) > data["range"]:
 			continue
-		enemy.hp = minf(enemy.hp + enemy.max_hp * data["share"], enemy.max_hp)
+		enemy.hp = minf(enemy.hp + enemy.max_hp * data["share"], enemy.most_hp())
 		healed.append(enemy.id)
 		places.append(enemy.pos)
 	if healed.is_empty():

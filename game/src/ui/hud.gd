@@ -55,7 +55,7 @@ func refresh() -> void:
 		_show_forecast(coming(_battle.simulation))
 
 
-## Who comes with the next wave: {"enemy", "count", "guardian", "rune"}, one for each
+## Who comes with the next wave: {"enemy", "count", "guardian", "boss", "rune"}, one for each
 ## type, the guardian first and then the one that carries the rune.
 static func coming(simulation: Simulation) -> Array[Dictionary]:
 	var groups: Array = simulation.next_wave()
@@ -69,10 +69,11 @@ static func coming(simulation: Simulation) -> Array[Dictionary]:
 		var type: String = groups[i]["enemy"]
 		var same: Array = result.filter(func(item: Dictionary) -> bool: return item["enemy"] == type)
 		if same.is_empty():
-			same = [{"enemy": type, "count": 0, "guardian": false, "rune": ""}]
+			same = [{"enemy": type, "count": 0, "guardian": false, "boss": false, "rune": ""}]
 			result.append(same[0])
 		same[0]["count"] += groups[i]["count"]
 		same[0]["guardian"] = same[0]["guardian"] or groups[i].has("unlocks")
+		same[0]["boss"] = same[0]["boss"] or groups[i].get("boss", false)
 		if i == carrier:
 			same[0]["rune"] = rune
 	var first: Array[Dictionary] = []
@@ -127,6 +128,8 @@ static func add_portrait(parent: Control, middle: Vector2, item: Dictionary) -> 
 		UiKit.title(parent, Vector2(picture.position.x + picture.size.x - NUMBER_OVERLAP, middle.y - 1.0), str(item["count"]))
 	if item["rune"] != "":
 		Icon.create(parent, middle + Vector2(-9, 5), "runes_small/" + item["rune"])
+	if item["boss"]:
+		Icon.create(parent, middle + Vector2(-10, 0), "boss")
 
 
 ## "ui/enemy_<id>" when ART has drawn it, otherwise the sprite.

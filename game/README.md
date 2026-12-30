@@ -79,7 +79,7 @@ var simulation := Simulation.new(content, "fjord_01", seed, {"difficulty": "hard
 | `preview_raft(zattera, casella, rotazione)` | `error`, `cells`, `blocked` (caselle che impediscono la posa) e nuovo percorso `routes` |
 | `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
 | `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `next_wave()`, `guardian_of(tipo)` | Informazioni per decidere |
-| `is_over()`, `is_won()`, `summary()` | Esito e statistiche |
+| `is_over()`, `is_won()`, `summary()` | Esito e statistiche; `left` sono i vichinghi all'inizio di ogni ondata e alla fine, `bosses` i boss con `notches`, `broken` e `ashore` |
 | `state_hash()` | Impronta dello stato, per confrontare due esecuzioni |
 | `history`, `Simulation.replay(...)` | Mosse accettate e loro ripetizione |
 
@@ -138,6 +138,7 @@ Ogni evento ha `type` e `tick`.
 | `raft_removed` | `cells`, `gold` |
 | `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |
 | `guardian_coming` | `enemy_type`, `tower_type` (vuoto per un boss) |
+| `notch_broken` | `enemy`, `enemy_type`, `left` (tacche ancora intere), `pos` |
 | `tower_unlocked` | `tower_type`, `pos` |
 | `tower_wrapped`, `tower_freed` | `enemy`, `tower`, `pos`; la liberazione aggiunge `enemy_type` e `side` (da che lato usciva, zero sulla terra) |
 | `rune_offered`, `rune_chosen`, `rune_inscribed`, `bindrune_discovered` | dati della runa |
@@ -168,7 +169,7 @@ lab.step(200)
 - **Serpente:** con `segments` un nemico è fatto di pezzi, ognuno un `Enemy` in `state.enemies` con `part` (`head`, `body`, `tail`) e `serpent` in comune. I pezzi seguono la scia della testa; la velocità è la media di quella che gli stati lasciano a ciascuno, più `haste` per ogni pezzo perso. L'arrivo della testa conta per tutto il serpente.
 - **Guardiani:** il campo `guardian` di un'ondata. Arriva quando il resto dell'ondata è finito; la torre in `unlocks` si sblocca quando muore o tocca riva. `kin` è il nemico comune di cui riprende il suono.
 - **Capacità dei nemici** (`SimAbilities`): `heal` cura i vicini di una parte della loro vita massima, mai chi cura; `blast` scatta quando la nave affonda e ferma le torri nel raggio (`tower.disabled_ticks`), non quando tocca riva.
-- **Boss:** un `guardian` con `"boss": true` arriva come gli altri ma non porta torri e non entra nel sorteggio.
+- **Boss:** un `guardian` con `"boss": true` arriva come gli altri ma non porta torri e non entra nel sorteggio. La sua vita è divisa in tacche, una per ogni vichingo che porterebbe via (`Enemy.notches`, quelle intere in `vikings`): ogni tacca spezzata ne salva uno, e nessuna cura la ripara. `hp_factor` nel guardiano moltiplica la vita, oltre a quello dell'ondata. L'annuncio è `enemy.<id>.coming`.
 - **Tentacoli** (`SimTentacles`): un nemico con `grips` sta fermo accanto a una torre e la spegne (`tower.held_by`, `Tower.is_off()`) finché non è tagliato. Sceglie la più vicina, prima quelle su zattera, e solo se una torre libera può colpirlo: non si resta mai senza nulla da fare. Le torri mirano prima a lui. Se la torre è venduta se ne va. Può arrivare con un'ondata, come anteprima (se nessuna torre è adatta non arriva), o da un nemico con `limbs`: uno ogni `interval` secondi, al massimo `most` insieme, e ognuno che è tagliato gli costa `toll` della vita massima. Se chi li ha messi fuori muore o arriva a riva, spariscono.
 - **Nemici fuori dal comune:** `steady` ignora le spinte, `frozen_pace` è la quota di velocità che il gelo lascia, `wide` sceglie solo rotte che non passano mai tra due rive (o zattere) distanti una casella, finché ce n'è una.
 - **Mira:** le torri non mirano a chi è ancora fuori dallo schermo.

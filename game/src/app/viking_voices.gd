@@ -8,6 +8,8 @@ extends RefCounted
 const AFTER_IMPACT: Array[String] = ["tower_unlocked", "match_ended"]
 const AFTER_BEAM: Array[String] = ["rune_offered"]
 
+## Who is happy for a notch of a boss, until the next one speaks.
+var cheering: String = ""
 var arrivals := Arrivals.new()
 var lines := VikingLines.new()
 
@@ -75,9 +77,19 @@ func _blow_up(event: Dictionary, enemies: Array[Enemy], clock: float) -> void:
 func touch(pos: Vector2) -> bool:
 	var viking: String = _field.shore.viking_at(pos)
 	if viking != "" and _shouts.can_answer():
+		cheering = ""
 		_shouts.answer(viking, _battle.tr(lines.next(viking, VikingLines.TAP)), head_of(viking), bounds(), _battle.real_clock)
 		_battle.sounds.play("ui_tap")
 	return viking != ""
+
+
+## A notch of a boss is broken: somebody on the shore is safe, and says so.
+func cheer() -> void:
+	var waiting: Array[String] = _battle.simulation.state.vikings
+	if waiting.is_empty() or not _shouts.can_answer():
+		return
+	cheering = waiting.pick_random()
+	_shouts.answer(cheering, _battle.tr(lines.next("all", VikingLines.CHEER)), head_of(cheering), bounds(), _battle.real_clock)
 
 
 ## Where the bubble of who is on the shore points to.

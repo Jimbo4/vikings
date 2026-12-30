@@ -109,8 +109,10 @@ enemy.flagship.name,Shield Flagship,Ammiraglia scudata
 enemy.flagship.desc,More shields than crew.,Più scudi che equipaggio.
 enemy.raven_chief.name,Hel's Flock Leader,Capostormo di Hel
 enemy.raven_chief.desc,It carries its cargo on its back.,Porta il carico in groppa.
+enemy.raven_chief.coming,Hel's Flock Leader! Eyes and arrows to the sky.,Il Capostormo di Hel! Occhi e frecce al cielo.
 enemy.elder_drake.name,Elder Drake,Drago anziano
 enemy.elder_drake.desc,"Old, golden and in no hurry.","Vecchio, dorato e senza fretta."
+enemy.elder_drake.coming,The Elder Drake! It flies slowly: don't waste a second.,Il Drago anziano! Vola piano: non sprecate un secondo.
 enemy.sea_serpent.name,Fjord Serpent,Serpente del fiordo
 enemy.sea_serpent.desc,Its body shields the head. Without the head it dies.,Il corpo protegge la testa. Senza testa muore.
 enemy.kraken.name,Kraken,Kraken
@@ -165,6 +167,7 @@ error.raft_in_use,There is a tower on it. Sell it first.,Qui sopra c'è una torr
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
 ui.guardian_brings,"It comes from wave {wave}, on board of the guardian: {guardian}.","Arriva dall'ondata {wave}, a bordo del Guardiano: {guardian}."
+ui.notches,Every notch you break saves a viking.,Ogni tacca spezzata salva un vichingo.
 ui.wave,Wave {wave},Ondata {wave}
 ui.pause,Pause,Pausa
 ui.resume,Resume,Riprendi

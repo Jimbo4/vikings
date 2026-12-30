@@ -70,9 +70,11 @@ enemy.flagship.bad.01,Very slow,Molto lenta
 enemy.raven_chief.good.01,Flies over every defence on the water,Sorvola ogni difesa d'acqua
 enemy.raven_chief.good.02,Carries a tower for you,Ti porta una torre
 enemy.raven_chief.bad.01,Arrows are enough,Bastano le frecce
+enemy.raven_chief.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"
 enemy.elder_drake.good.01,The most life of all the Guardians,Il Guardiano con più vita
 enemy.elder_drake.good.02,Carries a tower for you,Ti porta una torre
 enemy.elder_drake.bad.01,So slow you can prepare,Così lento che puoi prepararti
+enemy.elder_drake.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"
 rune.kenaz.good.01,Keeps burning for a few seconds,Brucia ancora per qualche secondo
 rune.kenaz.bad.01,Fire elites don't feel it,L'élite del fuoco non lo sente
 rune.isa.short,The shot chills and slows down.,Il colpo raffredda e rallenta.
@@ -117,6 +119,7 @@ bindrune.long_wave.numbers,Sweeps whoever is within {radius} cells behind,Travol
 enemy.kraken.good.01,"A tentacle every {interval} seconds, {most} at most","Un tentacolo ogni {interval} secondi, al massimo {most}"
 enemy.kraken.good.02,"Pushes don't move it, ice only slows it down","Le spinte non lo muovono, il gelo lo rallenta soltanto"
 enemy.kraken.bad.01,Each tentacle you cut costs it {toll} of its life,Ogni tentacolo tagliato gli costa il {toll} della vita
+enemy.kraken.bad.02,Every notch you break saves a viking,Ogni tacca spezzata salva un vichingo
 enemy.tentacle.good.01,It likes the towers on the rafts best,Preferisce le torri sulle zattere
 enemy.tentacle.bad.01,The towers around strike it before anyone else,Le torri vicine colpiscono lui prima degli altri
 enemy.tentacle.bad.02,It never takes the last free tower,"Non prende mai l'ultima torre libera"

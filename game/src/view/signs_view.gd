@@ -38,7 +38,8 @@ func _draw() -> void:
 		if not tower.runes.is_empty() and not tower.sunk and tower.cell != _actors.falling_cell:
 			_draw_runes(tower)
 	for enemy: Enemy in motion.simulation.state.enemies:
-		if enemy.hp < enemy.max_hp or enemy.holds != null:
+		# The health of a boss is in BossBar.
+		if enemy.notches == 0 and enemy.hp < enemy.max_hp or enemy.holds != null:
 			_draw_health(enemy)
 		if enemy.elite != "":
 			SpriteSheet.find("runes/" + enemy.elite).draw(self, 0, _head_of(enemy) - Vector2(0.0, RUNE_GAP))
@@ -62,7 +63,7 @@ func _head_of(enemy: Enemy) -> Vector2:
 
 func _draw_health(enemy: Enemy) -> void:
 	var width: float = BAR_WIDTH
-	if enemy.unlocks != "" or not _actors.motion.simulation.state.content.enemies[enemy.type]["limbs"].is_empty():
+	if enemy.unlocks != "":
 		width = GUARDIAN_BAR_WIDTH
 	if enemy.part in [Serpent.BODY, Serpent.TAIL]:
 		width = BAR_WIDTH * 0.6
