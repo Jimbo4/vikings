@@ -24,9 +24,13 @@ extends Bot
 ##   random      true plays random accepted moves, never taking anything back
 
 const TowerValue := preload("res://tests/qa/tower_value.gd")
+## Towers that come before the first raft: one alone stops nobody.
+const RAFTS_AFTER := 2
 ## Worth of a bindrune, in runes, and of one that a free slot still allows.
 const FUSION := 1.0
 const HOPE := 0.15
+## Worth of the rune of ice on a slab, that does not melt under it.
+const KEEPS_SLAB := 0.5
 const DEFAULTS: Dictionary = {
 	"weights": {},
 	"main": "", "runes": [], "use_runes": true, "fusions": "seek", "cells": "best", "rafts": "best",
@@ -75,7 +79,7 @@ func _spend(simulation: Simulation) -> void:
 	while true:
 		var gold: int = simulation.state.gold
 		var wish: Dictionary = _value.best_purchase(int(gold * _style["save"]), _style["max_towers"], _style["upgrades"])
-		if _style["rafts"] in ["best", "detour"] and not simulation.state.has_enemies():
+		if _style["rafts"] in ["best", "detour"] and simulation.state.towers.size() >= RAFTS_AFTER and not simulation.state.has_enemies():
 			var can_build: bool = simulation.state.towers.size() < _style["max_towers"]
 			var raft: Dictionary = _value.best_raft(_affordable_rafts(simulation), can_build)
 			if raft.get("ratio", 0.0) > wish.get("ratio", 0.0) and _buy_raft(simulation, raft):
@@ -203,6 +207,8 @@ func _fitness(simulation: Simulation, tower: Tower, rune: String) -> float:
 	var fitness: float = 1.0 if reach == 1.0 else _value.worth_of_reach(tower, reach)
 	if _style["fusions"] == "seek":
 		fitness += FUSION * simulation.fusions(tower, rune).size() + HOPE * _hopes(simulation, tower, rune)
+	if rune == "isa" and simulation.raft_waves_left(tower.cell) > 0 and not simulation.is_melted(tower.cell) and not tower.runes.has(rune):
+		fitness += KEEPS_SLAB
 	if _style["runes"].has(rune) and tower.runes.any(func(other: String) -> bool: return other != rune and _style["runes"].has(other)):
 		fitness += 10.0
 	if simulation.state.content.runes[rune]["effect"] == "seek" and simulation.state.content.towers[tower.type]["attack"]["seeks"]:

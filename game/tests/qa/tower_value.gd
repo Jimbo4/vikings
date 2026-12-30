@@ -18,6 +18,8 @@ const JUMP_FINDS := 0.5
 const STARE_SHARE := 0.6
 ## Columns, from the side of the map, where the fliers of the estimate leave and land.
 const FLIGHTS: Array[Vector2i] = [Vector2i(2, 2), Vector2i(5, 5), Vector2i(8, 8), Vector2i(2, 8), Vector2i(8, 2)]
+## The threats of the estimate come from this many waves.
+const WAVES_AHEAD := 2
 ## Rafts are too many to try them all: a quick look keeps the most promising.
 const QUICK_REACH := 2.8
 const RAFTS_TRIED := 12
@@ -72,12 +74,29 @@ static func mean_length(ways: Array[Dictionary]) -> float:
 	return ways.reduce(func(sum: float, way: Dictionary) -> float: return sum + way["share"] * way["cells"].size(), 0.0)
 
 
-## Price of a raft until the last wave: slabs of ice melt, so keeping one means buying it
-## again and again. The gold of the tower on it comes back, and does not count.
+## Share of the waves that the estimate looks at in which a tower on this cell works: on
+## a slab of ice it goes under water from time to time (D-052).
+func _afloat(cell: Vector2i) -> float:
+	var left: int = _simulation.raft_waves_left(cell)
+	if left == 0:
+		return 1.0
+	var level: Dictionary = _simulation.state.level
+	var solid: bool = not _simulation.is_melted(cell)
+	var count: int = 0
+	for wave: int in WAVES_AHEAD:
+		count += int(solid)
+		left -= 1
+		if left == 0:
+			solid = not solid
+			left = level["raft_waves"] if solid else level["raft_melted_waves"]
+	return float(count) / WAVES_AHEAD
+
+
+## Price of a raft for all the time that it is there: a slab is melted now and then.
 func _rent(cost: int) -> float:
-	var life: int = _simulation.state.level.get("raft_waves", 0)
-	var waves: int = _simulation.state.level["waves"].size() - _simulation.state.waves_started
-	return maxf(cost, 1.0) * (maxf(1.0, float(waves) / life) if life > 0 else 1.0)
+	var level: Dictionary = _simulation.state.level
+	var melted: float = float(level["raft_melted_waves"]) / level["raft_waves"] if level["raft_waves"] > 0 else 0.0
+	return maxf(cost, 1.0) * (1.0 + melted)
 
 
 static func lanes(routes: Array[Array]) -> Array[Dictionary]:
@@ -254,18 +273,18 @@ func _free_cells() -> Array[Vector2i]:
 	for y: int in _simulation.state.grid.height:
 		for x: int in _simulation.state.grid.width:
 			var cell := Vector2i(x, y)
-			if _simulation.state.grid.is_buildable(cell) and not _simulation.state.tower_at.has(cell):
+			if _simulation.state.grid.is_buildable(cell) and not _simulation.is_melted(cell) and not _simulation.state.tower_at.has(cell):
 				result.append(cell)
 	return result
 
 
-## One entry per enemy type of the next two waves, or of the last one, and one for the
+## One entry per enemy type of the next waves, or of the last one, and one for the
 ## elite of the next wave, that the game announces.
 func _threats() -> Array[Dictionary]:
 	var waves: Array = _simulation.state.level["waves"]
 	var first: int = clampi(_simulation.state.waves_started, 0, waves.size() - 1)
 	var found: Dictionary = {}
-	for index: int in range(first, mini(first + 2, waves.size())):
+	for index: int in range(first, mini(first + WAVES_AHEAD, waves.size())):
 		var guardian: Dictionary = waves[index]["guardian"]
 		for group: Dictionary in waves[index]["groups"] + ([] if guardian.is_empty() else [guardian.merged({"count": 1})]):
 			var data: Dictionary = _content.enemies[group["enemy"]]
@@ -407,7 +426,7 @@ func _burn_limit(entry: Dictionary, threat: Dictionary) -> float:
 
 
 func _trust(entry: Dictionary) -> float:
-	return (1.0 + RUNE_BONUS * entry["runes"]) * _weight(entry["type"])
+	return (1.0 + RUNE_BONUS * entry["runes"]) * _weight(entry["type"]) * _afloat(entry["cell"])
 
 
 ## Steps of its way that an enemy makes within `reach` of a cell.
