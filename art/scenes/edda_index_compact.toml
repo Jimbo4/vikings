@@ -1,0 +1,333 @@
+# The Lost Edda: every chapter on one page. A hole is something never seen.
+size = [270, 480]
+origin = [0, 0]
+[[ui]]
+plane = "n"
+rect = [-6, -6, 282, 492]
+[[ui]]
+plane = "x"
+rect = [2, 2, 266, 476]
+[[ui]]
+panel = "page_under"
+rect = [14, 5, 250, 470]
+[[ui]]
+panel = "page_under"
+rect = [11, 6, 250, 468]
+[[ui]]
+panel = "page_under"
+rect = [8, 4, 250, 472]
+[[ui]]
+panel = "page"
+rect = [8, 4, 250, 472]
+[[ui]]
+sprite = "ui/close"
+at = [240, 22]
+tint = "n"
+[[ui]]
+text = "L'EDDA PERDUTA"
+at = [24, 18]
+colour = "x"
+outline = ""
+[[ui]]
+text = "18 pagine su 38"
+at = [24, 31]
+font = "skald"
+colour = "n"
+outline = ""
+[[ui]]
+text = "TORRI"
+at = [24, 50]
+colour = "n"
+outline = ""
+[[ui]]
+text = "4/9"
+at = [242, 50]
+colour = "n"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "lookout"
+at = [45, 108]
+animation = "idle_1"
+[[ui]]
+sprite = "eagle_peak"
+at = [89, 108]
+animation = "idle_1"
+[[ui]]
+sprite = "catapult"
+at = [133, 108]
+animation = "idle_1"
+[[ui]]
+plane = "p"
+rect = [164, 80, 26, 28]
+[[ui]]
+text = "?"
+at = [177, 91]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+sprite = "brazier"
+at = [221, 108]
+animation = "idle_1"
+[[ui]]
+plane = "p"
+rect = [32, 130, 26, 28]
+[[ui]]
+text = "?"
+at = [45, 141]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [76, 130, 26, 28]
+[[ui]]
+text = "?"
+at = [89, 141]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [120, 130, 26, 28]
+[[ui]]
+text = "?"
+at = [133, 141]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [164, 130, 26, 28]
+[[ui]]
+text = "?"
+at = [177, 141]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+text = "MOSTRI"
+at = [24, 167]
+colour = "n"
+outline = ""
+[[ui]]
+text = "6/12"
+at = [242, 167]
+colour = "n"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "enemy_skiff"
+at = [43, 191]
+[[ui]]
+plane = "p"
+rect = [67, 182, 24, 18]
+[[ui]]
+text = "?"
+at = [79, 188]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+sprite = "enemy_shield_ship"
+at = [115, 191]
+[[ui]]
+sprite = "enemy_sea_serpent"
+at = [151, 191]
+[[ui]]
+sprite = "enemy_hel_raven"
+at = [187, 191]
+[[ui]]
+sprite = "enemy_hel_drake"
+at = [223, 191]
+[[ui]]
+plane = "p"
+rect = [31, 218, 24, 18]
+[[ui]]
+text = "?"
+at = [43, 224]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [67, 218, 24, 18]
+[[ui]]
+text = "?"
+at = [79, 224]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+sprite = "enemy_smuggler"
+at = [115, 227]
+[[ui]]
+plane = "p"
+rect = [139, 218, 24, 18]
+[[ui]]
+text = "?"
+at = [151, 224]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [175, 218, 24, 18]
+[[ui]]
+text = "?"
+at = [187, 224]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [211, 218, 24, 18]
+[[ui]]
+text = "?"
+at = [223, 224]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+text = "RUNE"
+at = [24, 249]
+colour = "n"
+outline = ""
+[[ui]]
+text = "5/8"
+at = [242, 249]
+colour = "n"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "runes/kenaz"
+at = [34, 270]
+[[ui]]
+sprite = "runes/isa"
+at = [62, 270]
+[[ui]]
+sprite = "runes/thurisaz"
+at = [90, 270]
+[[ui]]
+sprite = "runes/hagalaz"
+at = [118, 270]
+[[ui]]
+sprite = "runes/berkano"
+at = [146, 270]
+[[ui]]
+plane = "p"
+rect = [167, 263, 15, 15]
+[[ui]]
+text = "?"
+at = [174, 267]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [195, 263, 15, 15]
+[[ui]]
+text = "?"
+at = [202, 267]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [223, 263, 15, 15]
+[[ui]]
+text = "?"
+at = [230, 267]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+text = "FUSIONI"
+at = [24, 291]
+colour = "n"
+outline = ""
+[[ui]]
+text = "3/9"
+at = [242, 291]
+colour = "n"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "bindrunes/muspell_fan"
+at = [33, 315]
+[[ui]]
+sprite = "bindrunes/surtr_rain"
+at = [58, 315]
+[[ui]]
+sprite = "bindrunes/loyly"
+at = [83, 315]
+[[ui]]
+plane = "p"
+rect = [98, 305, 21, 21]
+[[ui]]
+text = "?"
+at = [108, 312]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [123, 305, 21, 21]
+[[ui]]
+text = "?"
+at = [133, 312]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [148, 305, 21, 21]
+[[ui]]
+text = "?"
+at = [158, 312]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [173, 305, 21, 21]
+[[ui]]
+text = "?"
+at = [183, 312]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [198, 305, 21, 21]
+[[ui]]
+text = "?"
+at = [208, 312]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+plane = "p"
+rect = [223, 305, 21, 21]
+[[ui]]
+text = "?"
+at = [233, 312]
+colour = "n"
+outline = ""
+align = "centre"
+[[ui]]
+sprite = "ui/back"
+at = [26, 456]
+tint = "n"
+[[ui]]
+sprite = "ui/back"
+at = [240, 456]
+tint = "n"
+flip = true
+[[ui]]
+text = "1"
+at = [133, 453]
+colour = "n"
+outline = ""
+align = "centre"

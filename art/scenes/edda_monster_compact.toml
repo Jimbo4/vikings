@@ -1,0 +1,218 @@
+# A monster, with its true numbers.
+size = [270, 480]
+origin = [0, 0]
+[[ui]]
+plane = "n"
+rect = [-6, -6, 282, 492]
+[[ui]]
+plane = "x"
+rect = [2, 2, 266, 476]
+[[ui]]
+panel = "page_under"
+rect = [14, 5, 250, 470]
+[[ui]]
+panel = "page_under"
+rect = [11, 6, 250, 468]
+[[ui]]
+panel = "page_under"
+rect = [8, 4, 250, 472]
+[[ui]]
+panel = "page"
+rect = [8, 4, 250, 472]
+[[ui]]
+sprite = "ui/close"
+at = [240, 22]
+tint = "n"
+[[ui]]
+text = "SERPENTE DEL FIORDO"
+at = [24, 19]
+colour = "x"
+outline = ""
+[[ui]]
+plane = "n"
+rect = [20, 40, 226, 148]
+[[ui]]
+plane = "c"
+rect = [22, 42, 222, 144]
+[[ui]]
+line = [34, 58, 48, 58]
+colour = "d"
+[[ui]]
+line = [112, 70, 130, 70]
+colour = "d"
+[[ui]]
+line = [196, 168, 210, 168]
+colour = "d"
+[[ui]]
+line = [48, 174, 64, 174]
+colour = "d"
+[[ui]]
+line = [132, 154, 144, 154]
+colour = "d"
+[[ui]]
+sprite = "sea_serpent_tail"
+animation = "side"
+frame = 0
+at = [62, 114]
+[[ui]]
+sprite = "sea_serpent_body"
+animation = "side"
+frame = 1
+at = [80, 118]
+[[ui]]
+sprite = "sea_serpent_body"
+animation = "side"
+frame = 0
+at = [98, 124]
+[[ui]]
+sprite = "sea_serpent_body"
+animation = "side"
+frame = 1
+at = [117, 126]
+[[ui]]
+sprite = "sea_serpent_head"
+animation = "side"
+frame = 0
+at = [138, 128]
+[[ui]]
+sprite = "skiff"
+at = [206, 120]
+animation = "down"
+[[ui]]
+sprite = "layer_water_45"
+at = [29, 201]
+[[ui]]
+text = "Galleggiante"
+at = [39, 197]
+font = "skald"
+colour = "n"
+outline = ""
+[[ui]]
+sprite = "layer_deep_45"
+at = [109, 201]
+[[ui]]
+text = "A tratti sommerso"
+at = [119, 197]
+font = "skald"
+colour = "n"
+outline = ""
+[[ui]]
+text = "Il corpo protegge la testa. Senza testa muore."
+at = [24, 216]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+sprite = "ui/viking"
+at = [30, 239]
+[[ui]]
+text = "Vichinghi che porta via"
+at = [41, 236]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "2"
+at = [238, 236]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "coin"
+at = [30, 256]
+[[ui]]
+text = "Monete"
+at = [41, 253]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "4"
+at = [238, 253]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "Vita: testa, corpo, coda"
+at = [41, 270]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "120 / 75 / 60"
+at = [238, 270]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "Armatura"
+at = [41, 287]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "0"
+at = [238, 287]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "Caselle al secondo"
+at = [41, 304]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "1,1"
+at = [238, 304]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "+"
+at = [24, 326]
+colour = "B"
+outline = ""
+[[ui]]
+text = "A ogni pezzo perso accelera del 15%"
+at = [36, 326]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "+"
+at = [24, 342]
+colour = "B"
+outline = ""
+[[ui]]
+text = "Sotto per 2,5 secondi, sopra per 5"
+at = [36, 342]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "-"
+at = [24, 358]
+colour = "x"
+outline = ""
+[[ui]]
+text = "Soffre fulmini, schegge e aree"
+at = [36, 358]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+sprite = "ui/back"
+at = [26, 456]
+tint = "n"
+[[ui]]
+sprite = "ui/back"
+at = [240, 456]
+tint = "n"
+flip = true
+[[ui]]
+text = "14"
+at = [133, 453]
+colour = "n"
+outline = ""
+align = "centre"

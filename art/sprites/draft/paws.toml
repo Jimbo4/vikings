@@ -1,0 +1,15 @@
+# The paws of Ratatoskr on the edge of the panel: they go over it, the rest stays behind.
+size = [22, 7]
+pivot = [11, 3]
+[parts.paw]
+grid = """
+iiiiii
+iiiiii
+iiiiii
+.iiii.
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["paw", 1, 1], ["paw", 14, 1]],
+]

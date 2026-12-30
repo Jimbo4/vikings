@@ -1,0 +1,290 @@
+# A page being turned, frame 3 of 4: the fold runs to the left, the next page is already there.
+size = [270, 480]
+origin = [0, 0]
+[turn]
+to = "edda_monster_compact"
+at = 105
+fold = [72, 1, 66, 478]
+[[ui]]
+plane = "n"
+rect = [-6, -6, 282, 492]
+[[ui]]
+plane = "x"
+rect = [2, 2, 266, 476]
+[[ui]]
+panel = "page_under"
+rect = [14, 5, 250, 470]
+[[ui]]
+panel = "page_under"
+rect = [11, 6, 250, 468]
+[[ui]]
+panel = "page_under"
+rect = [8, 4, 250, 472]
+[[ui]]
+panel = "page"
+rect = [8, 4, 250, 472]
+[[ui]]
+sprite = "ui/close"
+at = [240, 22]
+tint = "n"
+[[ui]]
+text = "CATAPULTA"
+at = [24, 19]
+colour = "x"
+outline = ""
+[[ui]]
+plane = "n"
+rect = [20, 40, 226, 148]
+[[ui]]
+plane = "c"
+rect = [22, 42, 222, 144]
+[[ui]]
+line = [34, 58, 48, 58]
+colour = "d"
+[[ui]]
+line = [112, 70, 130, 70]
+colour = "d"
+[[ui]]
+line = [196, 168, 210, 168]
+colour = "d"
+[[ui]]
+line = [48, 174, 64, 174]
+colour = "d"
+[[ui]]
+line = [132, 154, 144, 154]
+colour = "d"
+[[ui]]
+sprite = "raft"
+animation = "mask"
+frame = 2
+at = [60, 136]
+[[ui]]
+sprite = "raft"
+animation = "mask"
+frame = 8
+at = [84, 136]
+[[ui]]
+sprite = "catapult"
+at = [60, 141]
+animation = "attack_1"
+frame = 1
+[[ui]]
+sprite = "skiff"
+at = [222, 104]
+animation = "down"
+[[ui]]
+sprite = "shield_ship"
+at = [180, 140]
+animation = "down"
+[[ui]]
+shot = "boulder"
+angle = -10
+at = [128, 90]
+[[ui]]
+sprite = "effects/splash"
+frame = 1
+at = [204, 144]
+[[ui]]
+sprite = "layer_water_45"
+at = [29, 201]
+[[ui]]
+text = "Galleggianti"
+at = [39, 197]
+font = "skald"
+colour = "n"
+outline = ""
+[[ui]]
+sprite = "layer_deep_45"
+at = [109, 201]
+[[ui]]
+text = "Sommersi"
+at = [119, 197]
+font = "skald"
+colour = "n"
+outline = ""
+[[ui]]
+text = "Lenta e pesante."
+at = [24, 216]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "Grado"
+at = [41, 236]
+font = "skald"
+colour = "n"
+outline = ""
+[[ui]]
+text = "I"
+at = [150, 236]
+colour = "x"
+outline = ""
+align = "right"
+[[ui]]
+text = "II"
+at = [194, 236]
+colour = "x"
+outline = ""
+align = "right"
+[[ui]]
+text = "III"
+at = [238, 236]
+colour = "x"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "coin"
+at = [30, 256]
+[[ui]]
+text = "Costo"
+at = [41, 253]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "8"
+at = [150, 253]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "9"
+at = [194, 253]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "15"
+at = [238, 253]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "damage"
+at = [30, 273]
+[[ui]]
+text = "Danno"
+at = [41, 270]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "26"
+at = [150, 270]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "46"
+at = [194, 270]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "78"
+at = [238, 270]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "cooldown"
+at = [30, 290]
+[[ui]]
+text = "Secondi tra i colpi"
+at = [41, 287]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "2,4"
+at = [150, 287]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "2,2"
+at = [194, 287]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "2,0"
+at = [238, 287]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+sprite = "range"
+at = [30, 307]
+[[ui]]
+text = "Portata in caselle"
+at = [41, 304]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "3,4"
+at = [150, 304]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "3,7"
+at = [194, 304]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "4,0"
+at = [238, 304]
+colour = "K"
+outline = ""
+align = "right"
+[[ui]]
+text = "+"
+at = [24, 326]
+colour = "B"
+outline = ""
+[[ui]]
+text = "Colpisce tutti entro 0,8 caselle"
+at = [36, 326]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "+"
+at = [24, 342]
+colour = "B"
+outline = ""
+[[ui]]
+text = "Manda in frantumi chi è congelato"
+at = [36, 342]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "-"
+at = [24, 358]
+colour = "x"
+outline = ""
+[[ui]]
+text = "Le barche veloci le sfuggono"
+at = [36, 358]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+sprite = "ui/back"
+at = [26, 456]
+tint = "n"
+[[ui]]
+sprite = "ui/back"
+at = [240, 456]
+tint = "n"
+flip = true
+[[ui]]
+text = "4"
+at = [133, 453]
+colour = "n"
+outline = ""
+align = "centre"

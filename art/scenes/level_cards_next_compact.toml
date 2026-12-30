@@ -1,0 +1,165 @@
+# The same screen after a swipe: a closed level stays in the shade.
+fjord = [
+  "XXXR.E.RXXX",
+  "XXXR.E.RXXX",
+  "XXXR.E.RXXX",
+  "XRRR...RRXX",
+  "RRR......RX",
+  "RR.......RR",
+  "R...RRR...R",
+  "R...RRR...R",
+  "RR..RRR...R",
+  "XR...RR..RR",
+  "RR.......RX",
+  "RRR......RR",
+  "RR..RRR...R",
+  "R...RRR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+]
+size = [270, 480]
+origin = [3, -18]
+joined = true
+[[object]]
+sprite = "shield_ship"
+cell = [5, 11.2]
+animation = "down"
+[[ground]]
+sprite = "floe"
+animation = "whole_1"
+cell = [1, 7]
+[[ground]]
+sprite = "floe"
+animation = "whole_2"
+cell = [2, 7]
+[[ground]]
+sprite = "floe"
+animation = "whole_3"
+cell = [3, 7]
+[[ground]]
+sprite = "floe"
+animation = "whole_1"
+cell = [7, 7]
+[[ground]]
+sprite = "floe"
+animation = "whole_2"
+cell = [8, 7]
+[[ground]]
+sprite = "floe"
+animation = "whole_3"
+cell = [9, 7]
+[[ground]]
+sprite = "floe"
+animation = "whole_1"
+cell = [1, 13]
+[[ground]]
+sprite = "floe"
+animation = "whole_2"
+cell = [2, 13]
+[[ground]]
+sprite = "floe"
+animation = "whole_3"
+cell = [3, 13]
+[[ground]]
+sprite = "floe"
+animation = "whole_1"
+cell = [7, 13]
+[[ground]]
+sprite = "floe"
+animation = "whole_2"
+cell = [8, 13]
+[[ground]]
+sprite = "floe"
+animation = "whole_3"
+cell = [9, 13]
+[[ui]]
+plane = "~"
+rect = [14, -6, 242, 492]
+[[ui]]
+plane = "C"
+rect = [-20, 16, 34, 464]
+[[ui]]
+plane = "~"
+rect = [256, -6, 60, 492]
+[[ui]]
+plane = "~"
+rect = [256, -6, 60, 492]
+[[ui]]
+plane = "K"
+rect = [12, -6, 8, 492]
+[[ui]]
+plane = "K"
+rect = [250, -6, 8, 492]
+[[ui]]
+plane = "K"
+rect = [-6, -6, 282, 28]
+[[ui]]
+plane = "K"
+rect = [-6, 474, 282, 40]
+[[ui]]
+line = [21, 23, 21, 23]
+colour = "K"
+[[ui]]
+line = [21, 473, 21, 473]
+colour = "K"
+[[ui]]
+line = [249, 23, 249, 23]
+colour = "K"
+[[ui]]
+line = [249, 473, 249, 473]
+colour = "K"
+[[ui]]
+line = [11, 23, 11, 23]
+colour = "K"
+[[ui]]
+line = [11, 473, 11, 473]
+colour = "K"
+[[ui]]
+line = [259, 23, 259, 23]
+colour = "K"
+[[ui]]
+line = [259, 473, 259, 473]
+colour = "K"
+[[ui]]
+sprite = "back"
+at = [14, 9]
+[[ui]]
+text = "24"
+at = [246, 6]
+align = "right"
+[[ui]]
+sprite = "ui/ruby"
+at = [255, 10]
+[[ui]]
+text = "LIVELLI"
+at = [135, 6]
+align = "centre"
+[[ui]]
+plane = "k"
+rect = [20, 402, 230, 80]
+[[ui]]
+sprite = "ui/lock"
+at = [135, 416]
+[[ui]]
+text = "MARE DI GHIACCIO"
+at = [135, 433]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "Prima vinci Fiordo di casa"
+at = [135, 450]
+font = "skald"
+align = "centre"
+colour = "3"
+[[ui]]
+plane = "K"
+rect = [18, 474, 234, 40]

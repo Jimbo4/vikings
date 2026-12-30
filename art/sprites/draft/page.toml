@@ -1,0 +1,6 @@
+# A page of the Edda: nine-patch with worn edges.
+generator = "paper.page"
+pivot = [24, 24]
+margins = [12, 12, 12, 12]
+[params]
+size = 48

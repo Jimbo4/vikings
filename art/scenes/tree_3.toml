@@ -1,0 +1,494 @@
+# Later on: roots below, branches at the sides, crown above. Full lines join what is bought.
+size = [270, 585]
+origin = [0, 0]
+[anchors]
+panel = [0, 469]
+[[ui]]
+plane = "K"
+rect = [-6, -6, 282, 597]
+[[ui]]
+line = [33, 69, 33, 69]
+colour = "2"
+[[ui]]
+line = [130, 130, 130, 130]
+colour = "1"
+[[ui]]
+line = [227, 191, 227, 191]
+colour = "1"
+[[ui]]
+line = [58, 252, 58, 252]
+colour = "1"
+[[ui]]
+line = [155, 313, 155, 313]
+colour = "2"
+[[ui]]
+line = [252, 374, 252, 374]
+colour = "1"
+[[ui]]
+line = [83, 435, 83, 435]
+colour = "1"
+[[ui]]
+line = [180, 81, 180, 81]
+colour = "1"
+[[ui]]
+line = [11, 142, 11, 142]
+colour = "2"
+[[ui]]
+line = [108, 203, 108, 203]
+colour = "1"
+[[ui]]
+line = [205, 264, 205, 264]
+colour = "1"
+[[ui]]
+line = [36, 325, 36, 325]
+colour = "1"
+[[ui]]
+line = [133, 386, 133, 386]
+colour = "2"
+[[ui]]
+line = [230, 447, 230, 447]
+colour = "1"
+[[ui]]
+line = [61, 93, 61, 93]
+colour = "1"
+[[ui]]
+line = [158, 154, 158, 154]
+colour = "1"
+[[ui]]
+line = [255, 215, 255, 215]
+colour = "2"
+[[ui]]
+line = [86, 276, 86, 276]
+colour = "1"
+[[ui]]
+line = [183, 337, 183, 337]
+colour = "1"
+[[ui]]
+line = [14, 398, 14, 398]
+colour = "1"
+[[ui]]
+line = [111, 459, 111, 459]
+colour = "2"
+[[ui]]
+line = [208, 105, 208, 105]
+colour = "1"
+[[ui]]
+line = [39, 166, 39, 166]
+colour = "1"
+[[ui]]
+line = [136, 227, 136, 227]
+colour = "1"
+[[ui]]
+line = [233, 288, 233, 288]
+colour = "2"
+[[ui]]
+line = [64, 349, 64, 349]
+colour = "1"
+[[ui]]
+line = [161, 410, 161, 410]
+colour = "1"
+[[ui]]
+line = [258, 56, 258, 56]
+colour = "1"
+[[ui]]
+line = [89, 117, 89, 117]
+colour = "2"
+[[ui]]
+line = [186, 178, 186, 178]
+colour = "1"
+[[ui]]
+line = [17, 239, 17, 239]
+colour = "1"
+[[ui]]
+line = [114, 300, 114, 300]
+colour = "1"
+[[ui]]
+line = [211, 361, 211, 361]
+colour = "2"
+[[ui]]
+line = [42, 422, 42, 422]
+colour = "1"
+[[ui]]
+line = [139, 68, 139, 68]
+colour = "1"
+[[ui]]
+line = [236, 129, 236, 129]
+colour = "1"
+[[ui]]
+line = [67, 190, 67, 190]
+colour = "2"
+[[ui]]
+line = [164, 251, 164, 251]
+colour = "1"
+[[ui]]
+line = [261, 312, 261, 312]
+colour = "1"
+[[ui]]
+line = [92, 373, 92, 373]
+colour = "1"
+[[ui]]
+line = [189, 434, 189, 434]
+colour = "2"
+[[ui]]
+line = [20, 80, 20, 80]
+colour = "1"
+[[ui]]
+line = [117, 141, 117, 141]
+colour = "1"
+[[ui]]
+line = [214, 202, 214, 202]
+colour = "1"
+[[ui]]
+line = [45, 263, 45, 263]
+colour = "2"
+[[ui]]
+line = [142, 324, 142, 324]
+colour = "1"
+[[ui]]
+line = [135, 261, 69, 184]
+colour = "f"
+step = 1
+[[ui]]
+line = [135, 261, 135, 171]
+colour = "f"
+step = 1
+[[ui]]
+line = [135, 261, 201, 184]
+colour = "M"
+step = 6
+[[ui]]
+line = [69, 184, 43, 116]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 171, 135, 98]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 261, 77, 244]
+colour = "f"
+step = 1
+[[ui]]
+line = [135, 261, 77, 304]
+colour = "f"
+step = 1
+[[ui]]
+line = [77, 244, 23, 206]
+colour = "M"
+step = 6
+[[ui]]
+line = [77, 244, 23, 276]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 261, 193, 244]
+colour = "f"
+step = 1
+[[ui]]
+line = [135, 261, 193, 304]
+colour = "M"
+step = 6
+[[ui]]
+line = [193, 244, 247, 206]
+colour = "M"
+step = 6
+[[ui]]
+line = [193, 244, 247, 276]
+colour = "M"
+step = 6
+[[ui]]
+line = [135, 261, 85, 368]
+colour = "f"
+step = 1
+[[ui]]
+line = [135, 261, 135, 348]
+colour = "f"
+step = 1
+[[ui]]
+line = [135, 261, 185, 368]
+colour = "M"
+step = 6
+[[ui]]
+line = [85, 368, 35, 406]
+colour = "M"
+step = 6
+[[ui]]
+sprite = "tree/node"
+at = [135, 261]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_nest_egg"
+at = [135, 261]
+[[ui]]
+plane = "y"
+rect = [128, 241, 6, 6]
+[[ui]]
+plane = "y"
+rect = [136, 241, 6, 6]
+[[ui]]
+sprite = "tree/node"
+at = [69, 184]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_laguz"
+at = [69, 184]
+[[ui]]
+sprite = "tree/node"
+at = [135, 171]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_second_thoughts"
+at = [135, 171]
+[[ui]]
+sprite = "tree/node"
+at = [201, 184]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_uruz"
+at = [201, 184]
+[[ui]]
+text = "3"
+at = [198, 200]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [206, 204]
+[[ui]]
+sprite = "tree/node"
+at = [43, 116]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_heritage"
+at = [43, 116]
+[[ui]]
+text = "4"
+at = [40, 132]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [48, 136]
+[[ui]]
+sprite = "tree/chosen"
+at = [135, 98]
+[[ui]]
+sprite = "tree/node"
+at = [135, 98]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_odins_eye"
+at = [135, 98]
+[[ui]]
+sprite = "tree/node"
+at = [77, 244]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_foundations"
+at = [77, 244]
+[[ui]]
+sprite = "tree/node"
+at = [77, 304]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_sacred_oak"
+at = [77, 304]
+[[ui]]
+sprite = "tree/node"
+at = [23, 206]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_master_axeman"
+at = [23, 206]
+[[ui]]
+text = "2"
+at = [20, 222]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [28, 226]
+[[ui]]
+sprite = "tree/node"
+at = [23, 276]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_big_clan"
+at = [23, 276]
+[[ui]]
+text = "4"
+at = [20, 292]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [28, 296]
+[[ui]]
+sprite = "tree/node"
+at = [193, 244]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_aim"
+at = [193, 244]
+[[ui]]
+text = "2"
+at = [190, 260]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [198, 264]
+[[ui]]
+plane = "y"
+rect = [186, 224, 6, 6]
+[[ui]]
+plane = "1"
+rect = [194, 224, 6, 6]
+[[ui]]
+sprite = "tree/node"
+at = [193, 304]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_war_horn"
+at = [193, 304]
+[[ui]]
+text = "4"
+at = [190, 320]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [198, 324]
+[[ui]]
+sprite = "tree/node"
+at = [247, 206]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_stone_idol"
+at = [247, 206]
+[[ui]]
+text = "3"
+at = [244, 222]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [252, 226]
+[[ui]]
+sprite = "tree/node"
+at = [247, 276]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_storm_totem"
+at = [247, 276]
+[[ui]]
+text = "3"
+at = [244, 292]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [252, 296]
+[[ui]]
+sprite = "tree/node"
+at = [85, 368]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_carpenters_eye"
+at = [85, 368]
+[[ui]]
+sprite = "tree/node"
+at = [135, 348]
+animation = "owned"
+[[ui]]
+sprite = "tree/node_last_farewell"
+at = [135, 348]
+[[ui]]
+sprite = "tree/node"
+at = [185, 368]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_restless_waters"
+at = [185, 368]
+[[ui]]
+text = "2"
+at = [182, 384]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [190, 388]
+[[ui]]
+sprite = "tree/node"
+at = [35, 406]
+animation = "idle"
+[[ui]]
+sprite = "tree/node_njords_beard"
+at = [35, 406]
+[[ui]]
+text = "2"
+at = [32, 422]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [40, 426]
+[[ui]]
+sprite = "back"
+at = [14, 39]
+[[ui]]
+text = "7"
+at = [246, 36]
+align = "right"
+[[ui]]
+sprite = "ui/ruby"
+at = [255, 40]
+[[ui]]
+text = "YGGDRASIL"
+at = [135, 36]
+align = "centre"
+[[ui]]
+anchor = "panel"
+sprite = "tree/ratatoskr"
+animation = "talk"
+at = [26, 13]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+sprite = "paws"
+at = [31, 2]
+[[ui]]
+anchor = "panel"
+text = "OCCHIO DI ODINO"
+at = [12, 11]
+[[ui]]
+anchor = "panel"
+text = "Quando cade una runa ne scegli una tra due."
+font = "skald"
+width = 246
+at = [12, 25]
+[[ui]]
+anchor = "panel"
+text = "Lui ci ha rimesso un occhio. A te bastano i rubini."
+font = "skald"
+colour = "q"
+width = 246
+at = [12, 37]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [4, 53, 262, 35]
+[[ui]]
+anchor = "panel"
+text = "4"
+at = [133, 68]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [143, 72]

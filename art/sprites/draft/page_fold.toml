@@ -1,0 +1,6 @@
+# The back of a page being turned, as tall as the book.
+generator = "paper.fold"
+pivot = [14, 24]
+margins = [10, 10, 14, 10]
+[params]
+width = 28

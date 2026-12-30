@@ -1,0 +1,221 @@
+# A tower of the panel was touched: its numbers take the place of the shop, the fjord stays free.
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX...XXXX",
+  "XXX.....XXX",
+  "XR.......RX",
+  "X...XXX...X",
+  "R..RXXXR..R",
+  "R...RRR...R",
+  "RR.......RR",
+  "RRRR....RRR",
+  "XRRRR....RR",
+  "RRR.......R",
+  "RR...RR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+size = [270, 480]
+origin = [3, -48]
+joined = true
+rafts = [[[5, 10], [6, 10]]]
+[anchors]
+panel = [0, 386]
+[[object]]
+sprite = "lookout"
+cell = [7, 7]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
+sprite = "catapult"
+cell = [5, 8]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "eagle_peak"
+cell = [3, 10]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "lookout"
+cell = [5, 14]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "lookout"
+cell = [5, 10]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "skiff"
+cell = [3, 5.4]
+animation = "down"
+[[object]]
+sprite = "skiff"
+cell = [8, 6.6]
+animation = "down"
+frame = 1
+[[object]]
+sprite = "shield_ship"
+cell = [4.6, 4.0]
+animation = "down"
+[[object]]
+sprite = "hel_raven"
+cell = [7.2, 11.6]
+animation = "down"
+z = 60
+[[object]]
+sprite = "crew_03"
+animation = "idle"
+frame = 0
+at = [20, 371]
+[[object]]
+sprite = "crew_05"
+animation = "sit"
+frame = 1
+at = [41, 381]
+[[object]]
+sprite = "crew_09"
+animation = "idle"
+frame = 2
+at = [60, 371]
+[[object]]
+sprite = "crew_04"
+animation = "sit_back"
+frame = 3
+at = [88, 383]
+[[object]]
+sprite = "crew_08"
+animation = "idle"
+frame = 0
+at = [116, 380]
+[[object]]
+sprite = "crew_01"
+animation = "idle"
+frame = 1
+at = [139, 372]
+[[object]]
+sprite = "crew_07"
+animation = "sit"
+frame = 2
+at = [163, 382]
+[[object]]
+sprite = "crew_02"
+animation = "back"
+frame = 3
+at = [187, 371]
+[[object]]
+sprite = "crew_06"
+animation = "idle"
+frame = 0
+at = [212, 381]
+[[object]]
+sprite = "crew_10"
+animation = "idle"
+frame = 1
+at = [242, 373]
+[[effect]]
+sprite = "runes_small/kenaz"
+cell = [7, 7]
+offset = [0, 9]
+[[effect]]
+sprite = "runes_small/isa"
+cell = [5, 8]
+offset = [0, 9]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 240]
+[[ui]]
+anchor = "panel"
+text = "CATAPULTA"
+at = [44, 8]
+[[ui]]
+anchor = "panel"
+text = "8"
+at = [212, 8]
+align = "right"
+[[ui]]
+anchor = "panel"
+sprite = "coin"
+at = [219, 12]
+[[ui]]
+anchor = "panel"
+sprite = "layer_water_45"
+at = [122, 12]
+[[ui]]
+anchor = "panel"
+sprite = "layer_deep_45"
+at = [134, 12]
+[[ui]]
+anchor = "panel"
+sprite = "close"
+at = [254, 12]
+[[ui]]
+anchor = "panel"
+sprite = "catapult"
+animation = "idle_1"
+at = [21, 48]
+[[ui]]
+anchor = "panel"
+text = "Lenta e pesante."
+font = "skald"
+width = 214
+at = [44, 23]
+[[ui]]
+anchor = "panel"
+sprite = "damage"
+at = [50, 43]
+[[ui]]
+anchor = "panel"
+text = "26"
+at = [60, 40]
+[[ui]]
+anchor = "panel"
+sprite = "cooldown"
+at = [112, 43]
+[[ui]]
+anchor = "panel"
+text = "2,4"
+at = [122, 40]
+[[ui]]
+anchor = "panel"
+sprite = "range"
+at = [182, 43]
+[[ui]]
+anchor = "panel"
+text = "3,4"
+at = [192, 40]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [44, 56]
+colour = "C"
+[[ui]]
+anchor = "panel"
+text = "Colpisce tutti in un'area"
+font = "skald"
+at = [56, 56]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [44, 68]
+colour = "C"
+[[ui]]
+anchor = "panel"
+text = "Manda in frantumi chi è congelato"
+font = "skald"
+at = [56, 68]
+[[ui]]
+anchor = "panel"
+text = "-"
+at = [44, 80]
+colour = "r"
+[[ui]]
+anchor = "panel"
+text = "Le barche veloci le sfuggono"
+font = "skald"
+at = [56, 80]

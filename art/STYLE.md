@@ -143,6 +143,20 @@ Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune
 - Aree da toccare di almeno 31x31 px (base 270 px) anche quando il simbolo è più piccolo.
 - I tre colpi di Berkano partono già aperti: 22 gradi e almeno 34 px dalla torre, così si contano.
 
+### Gruppo S (D-042, in attesa del via)
+
+Dove dice altro rispetto alle righe sopra, vale questo. Ogni scena ha la versione `_compact` a 480; le misure esatte sono nei file delle scene.
+
+- **Campo:** niente in alto. Le scogliere continuano sopra la mappa, sotto la tacca. A 480 la riva è alta 26 px e il pannello 94; a 585 sono 64 e 131, con 6 px in più tra le righe.
+- **Pannello** (`panel`), tre righe: vichinghi, oro, ondata, velocità, pausa e, sopra il pulsante d'oro, chi arriva (`enemy_*`, numero in basso a destra, runa dell'élite in basso a sinistra); zattere, sacca, prossima ondata; cinque torri larghe 54 px, prezzo e quote a destra dello sprite. Torre non estratta: piano `1` con "?" e l'ondata accanto. Zattere al 35% finché non c'è una torre.
+- **Spiegazione** (`panel_tower`): prende il posto del pannello, mai del fiordo. **Pausa** (`panel_pause`): sale di più, perché il gioco è fermo; ogni simbolo ha la sua parola e lo stato è scritto (Sì, No).
+- **Ciurma:** gruppi di 3, 1, 2, 1 e 3 su più file, mai alla stessa altezza. Pose `sit`, `back`, `sit_back` in `draft/crew_*`: di spalle si vede la nuca e l'arma passa a sinistra.
+- **Storia** (`intro`): fumetto con il nome in `saga` color `L`, `talk` per chi parla, freccia per andare avanti.
+- **Livelli** (`level_cards`, `level_cards_next`): schede larghe 230 px, distanti 8. La vicina spunta in ombra, un velo `~`; quella chiusa è in ombra tutta. Tre difficoltà, un solo numero di rubini ciascuna, oro sulla prossima da vincere.
+- **Yggdrasil** (`tree_1`, `tree_2`, `tree_3`): fondo `K` con qualche stella. Linea piena `f` tra nodi comprati, punti `M` ogni 6 px verso quelli da comprare; gli altri non si vedono. Il nodo scelto non ripete il prezzo, che è sul pulsante. Ratatoskr sta dietro il bordo, `paws` davanti.
+- **Edda** (`edda_index`, `edda_tower`, `edda_monster`, `edda_torn`): `page` a nove parti sopra due `page_under`, copertina `x`. Testo `K`, secondario `n`, titoli `x`, senza contorno. Mai visto: buco `p` con "?" nell'indice, `page_torn` al posto della pagina.
+- **Pagina che gira** (`edda_turn_1`-`4`): `page_fold`, alta come il libro, corre da destra a sinistra larga 34, 58, 66, 40 px. A sinistra della sua metà resta la pagina vecchia, a destra c'è già la nuova.
+
 ## I dieci vichinghi
 
 | ID | Nome | Si riconosce da |

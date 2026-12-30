@@ -27,13 +27,13 @@
 
 **Fatto, in attesa della scelta dell'utente:** confronto tra tre quarti (A) e dall'alto (B): `uv run pix views` scrive `build/compare_views.png`. Le scene `view45` e `view_top` hanno in comune `scenes/_view.toml`: cambia solo il disegno. Bozze B in `sprites/draft/*_top.toml` e `crest_*`, in `hold`. Scelta la prospettiva, le bozze dell'altra si cancellano.
 
-**In corso, gruppo S (D-042), punto 2:** schermate finte 270x585 e 270x480 con gli sprite attuali. Niente esportazioni prima del via di GM.
-1. [ ] `panel`: tutto in basso, pausa aperta, spiegazione di una torre.
-2. [ ] Ciurma sparsa: posizioni e pose, dieci posti anche a 480.
-3. [ ] `level_cards`.
-4. [ ] `tree` in tre momenti, con Ratatoskr appoggiato al pannello.
-5. [ ] `edda`: indice, torre, mostro, pagina strappata, pagina che si gira.
-6. [ ] `intro`: uno della ciurma parla, con il nome.
+**Fatto, in attesa del via di GM:** gruppo S (D-042), punti 2 e 3. Schermate finte 270x585 e 270x480 con gli sprite attuali, regole in `STYLE.md` ("Gruppo S"): `panel`, `panel_tower`, `panel_pause`, `intro`, `level_cards`, `level_cards_next`, `tree_1`-`3`, `edda_index`, `edda_tower`, `edda_monster`, `edda_torn`, `edda_turn_1`-`4`. Pezzi nuovi in `sprites/draft`, in `hold`: `crew_*`, `page*`, `paws`.
+
+**Dopo il via del gruppo S:**
+1. Portare le pose `sit`, `back`, `sit_back` in `sprites/vikings` ed esportarle; esportare `page*`, `paws` e `ui/layer_*`.
+2. Togliere le scene superate: `levels`, `yggdrasil*`, `hand`, `encyclopedia_*`, `entry_*` e le loro `_compact`.
+3. Se GM vuole: nel font `skald` il punto e i due punti stanno 1 px troppo in alto (difetto vecchio, trovato ora).
+4. Icone ancora provvisorie nell'albero: Preda ricca, Runa errante, Sguardo pesante, Scintilla in più.
 
 **Appunti di GM per gli asset:** prati un po' vuoti: pochi ciuffi e sassolini, senza trama.
 

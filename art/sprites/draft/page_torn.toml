@@ -1,0 +1,7 @@
+# What is left of a page nobody has written yet.
+generator = "paper.torn"
+pivot = [0, 0]
+[lint]
+detail = "a torn edge"
+[params]
+size = [250, 150]

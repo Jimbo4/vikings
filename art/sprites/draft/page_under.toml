@@ -1,0 +1,10 @@
+# The pages below, in the shade.
+generator = "paper.page"
+pivot = [24, 24]
+margins = [12, 12, 12, 12]
+[lint]
+tones = "paper in the shade, its edge and the outline"
+[params]
+size = 48
+light = "p"
+dark = "o"

@@ -1,0 +1,298 @@
+# The level opens: one of the crew says what is going on, with the name on top. A touch goes on.
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX...XXXX",
+  "XXX.....XXX",
+  "XR.......RX",
+  "X...XXX...X",
+  "R..RXXXR..R",
+  "R...RRR...R",
+  "RR.......RR",
+  "RRRR....RRR",
+  "XRRRR....RR",
+  "RRR.......R",
+  "RR...RR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+size = [270, 480]
+origin = [3, -48]
+joined = true
+rafts = []
+[anchors]
+panel = [0, 386]
+[[object]]
+sprite = "crew_03"
+animation = "idle"
+frame = 0
+at = [20, 371]
+[[object]]
+sprite = "crew_05"
+animation = "sit"
+frame = 1
+at = [41, 381]
+[[object]]
+sprite = "crew_09"
+animation = "talk"
+frame = 2
+at = [60, 371]
+[[object]]
+sprite = "crew_04"
+animation = "sit_back"
+frame = 3
+at = [88, 383]
+[[object]]
+sprite = "crew_08"
+animation = "idle"
+frame = 0
+at = [116, 380]
+[[object]]
+sprite = "crew_01"
+animation = "idle"
+frame = 1
+at = [139, 372]
+[[object]]
+sprite = "crew_07"
+animation = "sit"
+frame = 2
+at = [163, 382]
+[[object]]
+sprite = "crew_02"
+animation = "back"
+frame = 3
+at = [187, 371]
+[[object]]
+sprite = "crew_06"
+animation = "idle"
+frame = 0
+at = [212, 381]
+[[object]]
+sprite = "crew_10"
+animation = "idle"
+frame = 1
+at = [242, 373]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 240]
+[[ui]]
+anchor = "panel"
+sprite = "viking"
+at = [13, 10]
+[[ui]]
+anchor = "panel"
+text = "10"
+at = [23, 7]
+[[ui]]
+anchor = "panel"
+sprite = "coin"
+at = [48, 11]
+[[ui]]
+anchor = "panel"
+text = "5"
+at = [55, 7]
+[[ui]]
+anchor = "panel"
+sprite = "wave"
+at = [78, 10]
+[[ui]]
+anchor = "panel"
+text = "1/20"
+at = [88, 7]
+[[ui]]
+anchor = "panel"
+sprite = "speed"
+at = [137, 10]
+[[ui]]
+anchor = "panel"
+sprite = "pause"
+at = [168, 10]
+[[ui]]
+anchor = "panel"
+sprite = "enemy_skiff"
+at = [244, 10]
+[[ui]]
+anchor = "panel"
+text = "2"
+at = [263, 9]
+align = "right"
+[[ui]]
+anchor = "panel"
+sprite = "raft_bend"
+at = [14, 36]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "3"
+at = [27, 33]
+colour = "2"
+[[ui]]
+anchor = "panel"
+sprite = "raft_duo"
+at = [50, 36]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "2"
+at = [63, 33]
+colour = "2"
+[[ui]]
+anchor = "panel"
+sprite = "raft_square"
+at = [86, 36]
+dim = true
+[[ui]]
+anchor = "panel"
+text = "4"
+at = [99, 33]
+colour = "2"
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [110, 22, 99, 28]
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+dim = true
+at = [126, 36]
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+dim = true
+at = [159, 36]
+[[ui]]
+anchor = "panel"
+sprite = "slot"
+dim = true
+at = [192, 36]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [211, 22, 56, 28]
+[[ui]]
+anchor = "panel"
+sprite = "play"
+at = [239, 36]
+tint = "K"
+[[ui]]
+anchor = "panel"
+sprite = "lookout"
+animation = "idle_1"
+at = [17, 87]
+[[ui]]
+anchor = "panel"
+text = "5"
+at = [33, 62]
+[[ui]]
+anchor = "panel"
+sprite = "layer_water_45"
+at = [37, 79]
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [58, 57, 26, 31]
+[[ui]]
+anchor = "panel"
+text = "?"
+at = [71, 69]
+align = "centre"
+scale = 2
+colour = "3"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "wave"
+at = [94, 64]
+[[ui]]
+anchor = "panel"
+text = "4"
+at = [94, 76]
+align = "centre"
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [112, 57, 26, 31]
+[[ui]]
+anchor = "panel"
+text = "?"
+at = [125, 69]
+align = "centre"
+scale = 2
+colour = "3"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "wave"
+at = [148, 64]
+[[ui]]
+anchor = "panel"
+text = "8"
+at = [148, 76]
+align = "centre"
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [166, 57, 26, 31]
+[[ui]]
+anchor = "panel"
+text = "?"
+at = [179, 69]
+align = "centre"
+scale = 2
+colour = "3"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "wave"
+at = [202, 64]
+[[ui]]
+anchor = "panel"
+text = "12"
+at = [202, 76]
+align = "centre"
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [220, 57, 26, 31]
+[[ui]]
+anchor = "panel"
+text = "?"
+at = [233, 69]
+align = "centre"
+scale = 2
+colour = "3"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "wave"
+at = [256, 64]
+[[ui]]
+anchor = "panel"
+text = "16"
+at = [256, 76]
+align = "centre"
+[[ui]]
+plane = "6"
+rect = [20, 295, 222, 42]
+[[ui]]
+sprite = "tail"
+at = [60, 339]
+[[ui]]
+text = "KETIL IL VECCHIO"
+at = [28, 301]
+colour = "L"
+outline = ""
+[[ui]]
+text = "I mostri di Hel vogliono la nostra riva: fermali tutti, o ci tocca saltargli addosso."
+at = [28, 312]
+font = "skald"
+colour = "K"
+outline = ""
+width = 206
+[[ui]]
+sprite = "play"
+at = [233, 328]
+tint = "M"

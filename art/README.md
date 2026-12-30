@@ -55,7 +55,7 @@ decay = 0.09                          # anche attack, hold, at, volume, low, hig
 |---|---|
 | `palette.toml` | Tutti i colori, ognuno con una lettera |
 | `sprites/<categoria>/<id>.toml` | Un file per sprite; il nome è l'ID usato dal gioco |
-| `scenes/*.toml` | Schermate finte composte con gli sprite veri. `extends` unisce le parti condivise (`_*.toml`), `level` prende la mappa dal gioco |
+| `scenes/*.toml` | Schermate finte composte con gli sprite veri. `extends` unisce le parti condivise (`_*.toml`), `level` prende la mappa dal gioco. In `ui`, `line = [x0, y0, x1, y1]` è una linea di 2 px, a punti con `step`; la tabella `turn` mostra una pagina che gira verso un'altra scena |
 | `fonts/*.txt` | Caratteri disegnati a griglia: `saga` (titoli e numeri), `skald` (frasi). `~ à a grave` compone una lettera accentata |
 | `sizes.toml` | Classi di grandezza |
 | `export.toml` | `hold`: simboli da non esportare finché QA non li controlla |

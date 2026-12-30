@@ -1,0 +1,58 @@
+# Something never seen: the page is torn, the next ones show underneath.
+size = [270, 585]
+origin = [0, 0]
+[[ui]]
+plane = "n"
+rect = [-6, -6, 282, 597]
+[[ui]]
+plane = "x"
+rect = [2, 32, 266, 539]
+[[ui]]
+panel = "page_under"
+rect = [14, 35, 250, 533]
+[[ui]]
+panel = "page_under"
+rect = [11, 36, 250, 531]
+[[ui]]
+panel = "page_under"
+rect = [8, 34, 250, 535]
+[[ui]]
+sprite = "page_torn"
+at = [8, 34]
+[[ui]]
+sprite = "ui/close"
+at = [240, 52]
+tint = "n"
+[[ui]]
+text = "???"
+at = [24, 49]
+colour = "x"
+outline = ""
+[[ui]]
+text = "Questa pagina manca."
+at = [24, 78]
+font = "skald"
+colour = "K"
+outline = ""
+[[ui]]
+text = "Torna al suo posto quando incontri questo mostro."
+at = [24, 92]
+font = "skald"
+colour = "n"
+outline = ""
+width = 210
+[[ui]]
+sprite = "ui/back"
+at = [26, 549]
+tint = "n"
+[[ui]]
+sprite = "ui/back"
+at = [240, 549]
+tint = "n"
+flip = true
+[[ui]]
+text = "12"
+at = [133, 546]
+colour = "n"
+outline = ""
+align = "centre"

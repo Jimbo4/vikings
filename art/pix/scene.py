@@ -226,6 +226,15 @@ class Scene:
             dot.px = [["6", "6"], ["6", "6"]]
             self.draw(dot, round(x + math.cos(way) * spec["ring"] * CELL), round(y + math.sin(way) * spec["ring"] * CELL))
 
+    def line(self, spec: dict) -> None:
+        """A straight line 2 px wide between two points; `step` leaves only one dot every so many pixels."""
+        x0, y0, x1, y1 = spec["line"]
+        dot, step = Canvas(2, 2), spec.get("step", 1)
+        dot.px = [[spec["colour"]] * 2] * 2
+        count = max(1, round(math.hypot(x1 - x0, y1 - y0) / step))
+        for i in range(count + 1):
+            self.draw(dot, round(x0 + (x1 - x0) * i / count) - 1, round(y0 + (y1 - y0) * i / count) - 1)
+
     def interface(self) -> None:
         entries = [self.anchored(u) for u in self.spec.get("ui", [])]
         for u in entries:  # the range belongs to the field: under every panel
@@ -234,7 +243,9 @@ class Scene:
         for u in entries:
             if "ring" in u:
                 continue
-            if "touch" in u:
+            if "line" in u:
+                self.line(u)
+            elif "touch" in u:
                 self.touch(u)
             elif "plane" in u:
                 self.plane(u)
@@ -274,4 +285,7 @@ def render(path: Path, step: int = 0) -> Image.Image:
     for o in s.spec.get("effect", []):
         s.shot(o) if "shot" in o else s.put(o)
     s.interface()
+    if turn := s.spec.get("turn"):  # a page being turned: past x `at` there is already the next scene
+        s.img.paste(render(path.parent / f"{turn['to']}.toml", step).crop((turn["at"], 0, *s.img.size)), (turn["at"], 0))
+        s.panel({"panel": "page_fold", "rect": turn["fold"]})
     return s.img
