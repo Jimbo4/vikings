@@ -36,10 +36,13 @@
 
 - Gruppo U: `qa/reports/m2-group-u.md`, proposta unica per medio, difficile e Kraken con i tre cuori. Il bot ora stima giuste le Aquile (`SWOOP`); `tower_lab.gd` riparato.
 
+- Proposta del gruppo U approvata (D-057). Bot pronto al gruppo V: `boss_walk.gd` prevede dove Castoro e Tricheco si fermano (provato contro le regole vere, `test_boss_walk.gd`), così il bot compra zattere come esca o ostacolo; conta il tempo che il lupo ruba alle torri e dà più valore a Isa.
+
 ## In corso
-Niente. La proposta sul gruppo U aspetta GM.
+Niente. Il giro del gruppo V parte quando DEV avvisa, dopo il passo 4.
 
 ## Prossimo passo
+- [ ] Gruppo V, un giro solo (`docs/m2.md`): boss finali a ogni difficoltà, `mixed` contro `no_rafts` a difficile nei livelli 1 e 2 (G-29, D-056), lupo e balena, fenice (`visitor_wave` e `vikings_back` nel risultato di `play.gd`), durata del livello 3.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere

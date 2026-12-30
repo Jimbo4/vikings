@@ -3,6 +3,7 @@ extends RefCounted
 ## bot compares purchases with it. It reads the game data, so it follows every
 ## balance change without edits.
 
+const BossWalk := preload("res://tests/qa/boss_walk.gd")
 const BUILD := "build"
 const UPGRADE := "upgrade"
 ## Enemies hit on average by one square cell of blast, and accuracy of lobbed shots.
@@ -25,6 +26,8 @@ const FLIGHTS: Array[Vector2i] = [Vector2i(2, 2), Vector2i(5, 5), Vector2i(8, 8)
 const WAVES_AHEAD := 2
 ## A horn pushes everybody within its range, a harpoon drags one enemy of the group.
 const DRAGGED := 0.3
+## Number of the first way of a boss that stops, after those of everybody.
+const BOSS_LANE := 100
 ## Rafts are too many to try them all: a quick look keeps the most promising.
 const QUICK_REACH := 2.8
 const RAFTS_TRIED := 12
@@ -41,6 +44,11 @@ var _ways: Array[Dictionary] = []
 ## The same for who flies.
 var _flights: Array[Dictionary] = []
 var _exposure: Dictionary[Array, float] = {}
+## Ways of the bosses that stop, by their data, with the raft that is being judged: its
+## cells, and whether a tower stands on it.
+var _walks: Dictionary[Dictionary, Array] = {}
+var _planned: Array = []
+var _planned_tower: bool = false
 ## Tower of the start, trusted by every style until one of its own is unlocked.
 var _opening: String = ""
 
@@ -68,6 +76,28 @@ func refresh() -> void:
 			cells.append(Vector2i(roundi(lerpf(columns.x, columns.y, float(y) / (grid.height - 1))), y))
 		flights.append(cells)
 	_flights = lanes(flights)
+	_plan([])
+
+
+## From now on the bosses meet this raft too.
+func _plan(cells: Array, has_tower: bool = false) -> void:
+	_planned = cells
+	_planned_tower = has_tower
+	_walks.clear()
+	_exposure.clear()
+
+
+## As `_ways`, for a boss that stops on its way.
+func _ways_of_boss(data: Dictionary) -> Array[Dictionary]:
+	if not _walks.has(data):
+		var walks: Array[Dictionary] = []
+		# The beaver has only one way.
+		for way: Dictionary in _ways.slice(0, 1) if data["gnaws"] > 0.0 else _ways:
+			walks.append({"cells": BossWalk.new(_simulation, data, way["cells"], _planned, _planned_tower).cells, "share": way["share"]})
+		if data["gnaws"] > 0.0:
+			walks[0]["share"] = 1.0
+		_walks[data] = walks
+	return _walks[data]
 
 
 ## Steps of the average way.
@@ -120,11 +150,14 @@ func best_raft(rafts: Array[Dictionary], can_build: bool) -> Dictionary:
 	var best: Dictionary = {}
 	var present: Array[Dictionary] = _ways
 	var before: float = _score(towers, threats)
-	for raft: Dictionary in _most_promising(rafts):
+	var bosses: Array = threats.map(func(threat: Dictionary) -> Dictionary: return threat["data"]).filter(BossWalk.is_needed)
+	for raft: Dictionary in _most_promising(rafts, bosses):
 		_ways = raft["ways"]
-		_exposure.clear()
+		_plan(raft["cells"])
 		var rent: float = _rent(raft["cost"])
 		var ratio: float = (_score(towers, threats) - before) / rent
+		if not bosses.is_empty():
+			_plan(raft["cells"], true)
 		for type: String in _content.towers:
 			var price: int = _simulation.build_cost(type)
 			if not can_build or raft["cost"] + price > _simulation.state.gold or _weight(type) <= 0.0 or _is_locked(type):
@@ -136,14 +169,15 @@ func best_raft(rafts: Array[Dictionary], can_build: bool) -> Dictionary:
 		if ratio > best.get("ratio", 0.0):
 			best = raft.merged({"ratio": ratio})
 	_ways = present
-	_exposure.clear()
+	_plan([])
 	return best
 
 
 ## Rafts that let the towers in place, and one on the raft, see the most cells of
-## the average way for the price.
-func _most_promising(rafts: Array[Dictionary]) -> Array[Dictionary]:
+## the average way for the price, or keep a boss under the towers.
+func _most_promising(rafts: Array[Dictionary], bosses: Array) -> Array[Dictionary]:
 	var ranked: Array[Array] = []
+	var walks: Array = bosses.map(func(data: Dictionary) -> BossWalk: return BossWalk.new(_simulation, data, _ways[0]["cells"]))
 	for i: int in rafts.size():
 		var ways: Array[Dictionary] = rafts[i]["ways"]
 		var seen: float = 0.0
@@ -151,12 +185,21 @@ func _most_promising(rafts: Array[Dictionary]) -> Array[Dictionary]:
 			seen = maxf(seen, _cells_near(cell, ways))
 		for tower: Tower in _simulation.state.towers:
 			seen += _cells_near(tower.cell, ways) - _cells_near(tower.cell, _ways)
+		for boss: int in bosses.size():
+			if raft_meets(rafts[i], walks[boss]):
+				var held: BossWalk = BossWalk.new(_simulation, bosses[boss], ways[0]["cells"], rafts[i]["cells"])
+				for tower: Tower in _simulation.state.towers:
+					seen += _count_near(held.cells, SimGrid.center(tower.cell), QUICK_REACH) - _count_near(walks[boss].cells, SimGrid.center(tower.cell), QUICK_REACH)
 		ranked.append([rafts[i]["cost"] - seen, i])
 	ranked.sort()
 	var result: Array[Dictionary] = []
 	for entry: Array in ranked.slice(0, RAFTS_TRIED):
 		result.append(rafts[entry[1]])
 	return result
+
+
+static func raft_meets(raft: Dictionary, walk: BossWalk) -> bool:
+	return raft["cells"].any(func(cell: Vector2i) -> bool: return walk.crossed.has(cell))
 
 
 static func _cells_near(cell: Vector2i, ways: Array[Dictionary]) -> float:
@@ -346,11 +389,15 @@ func _on_lanes(threats: Array[Dictionary]) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for threat: Dictionary in threats:
 		var ways: Array[Dictionary] = _flights if threat["data"]["layer"] == "flying" else _ways
+		var first: int = 0
+		if BossWalk.is_needed(threat["data"]):
+			ways = _ways_of_boss(threat["data"])
+			first = BOSS_LANE
 		for i: int in ways.size():
 			var one: Dictionary = threat.duplicate()
 			one["weight"] *= ways[i]["share"]
 			one["cells"] = ways[i]["cells"]
-			one["lane"] = i
+			one["lane"] = first + i
 			result.append(one)
 	return result
 
@@ -416,9 +463,21 @@ func _damage(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -
 		hit *= 1.0 + CROWD * attack["area"] * _reach(entry) * LINE_SHARE
 	elif attack["delivery"] == "swoop":
 		hit *= SWOOP
+	if not enemy["flex"].is_empty():
+		hit *= 1.0 - _time_off(enemy["flex"]) * minf(1.0, _tiles_in_range(entry["cell"], enemy["flex"]["range"], threat) / tiles)
 	if not attack["seeks"]:
 		hit *= 1.0 - threat["dodge"]
 	return hit * seconds / grade["cooldown"] * _trust(entry)
+
+
+## Share of the time that a tower close to a werewolf is off.
+static func _time_off(flex: Dictionary) -> float:
+	return flex["duration"] / (flex["interval"] + flex["pose"])
+
+
+## True when somebody will strike a pose, that ice spoils.
+func expects_pose() -> bool:
+	return _threats().any(func(threat: Dictionary) -> bool: return not threat["data"]["flex"].is_empty())
 
 
 ## Same, for the flames that the tower leaves.
