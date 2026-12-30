@@ -9,6 +9,9 @@ const TOUGH: Dictionary = {"hp": 1000000.0}
 const TOLERANCE := 0.95
 ## Where enemies move, chance weighs more.
 const STREAM_TOLERANCE := 0.9
+## At a single speed the shots may fall in step with the enemies: their average tells
+## the runes from chance, and does not change with the data of the enemies.
+const STREAM_SPEEDS: Array[float] = [0.9, 1.0, 1.1, 1.2, 1.3]
 const DIFFERENCE := 0.1
 const MEASURES: Array[String] = ["damage", "struck", "control"]
 ## Event that proves each effect: [type, field, value].
@@ -127,13 +130,19 @@ func _work(index: int) -> void:
 	job["generation"] = 0
 	job["shots_left"] = 0
 	for scene: String in ["single", "group", "row", "armored", "stream", "serpent"]:
-		_measure(job, scene)
+		var speeds: Array[float] = STREAM_SPEEDS if scene == "stream" else ([0.0] as Array[float])
+		var sum: Dictionary = {}
+		for speed: float in speeds:
+			var measured: Dictionary = _measure(job, scene, speed)
+			for measure: String in MEASURES:
+				sum[measure] = sum.get(measure, 0.0) + float(measured[measure]) / speeds.size()
+		job["scenes"][scene] = sum
 
 
-func _measure(job: Dictionary, scene: String) -> void:
+func _measure(job: Dictionary, scene: String, speed: float) -> Dictionary:
 	var lab: Simulation = Laboratory.create(_content, 1)
 	Laboratory.add_tower(lab, job["tower"], TOWER_CELL, job["runes"])
-	_populate(lab, scene, _content.towers[job["tower"]]["attack"]["targets"].has("floating"))
+	_populate(lab, scene, _content.towers[job["tower"]]["attack"]["targets"].has("floating"), speed)
 	var control: float = 0.0
 	var volley: int = 0
 	var damage: float = 0.0
@@ -162,13 +171,13 @@ func _measure(job: Dictionary, scene: String) -> void:
 	for rune: String in effects:
 		if not job["effects"].has(rune):
 			job["effects"].append(rune)
-	job["scenes"][scene] = {"damage": damage, "struck": struck.size(), "control": control}
 	job["peak"] = maxi(job["peak"], lab.state.stats.peak_projectiles)
 	job["generation"] = maxi(job["generation"], lab.state.stats.highest_generation)
 	# G-08: once the tower stops, everything must fade out.
 	lab.state.towers.clear()
 	lab.step(10 * SimState.TICK_RATE)
 	job["shots_left"] = maxi(job["shots_left"], lab.state.projectiles.size())
+	return {"damage": damage, "struck": struck.size(), "control": control}
 
 
 ## Share of its way that an enemy lost in this tick, whatever the cause: more than 1
@@ -180,7 +189,7 @@ static func _slowdown(enemy: Enemy, remaining_before: float) -> float:
 
 
 ## Boats, or fliers for the towers that cannot hit boats.
-func _populate(lab: Simulation, scene: String, boats: bool) -> void:
+func _populate(lab: Simulation, scene: String, boats: bool, speed: float) -> void:
 	var still: Dictionary = TOUGH.merged({"speed": 0.0})
 	var small: String = "skiff" if boats else "hel_raven"
 	var large: String = "shield_ship" if boats else "raven_chief"
@@ -201,4 +210,4 @@ func _populate(lab: Simulation, scene: String, boats: bool) -> void:
 		"stream":
 			# Enemies that go past the tower: slowdowns and misses count here.
 			for i: int in 10:
-				Laboratory.add_enemy(lab, small, Vector2(3.5, 0.5 - 0.9 * i), TOUGH)
+				Laboratory.add_enemy(lab, small, Vector2(3.5, 0.5 - 0.9 * i), TOUGH.merged({"speed": speed}))
