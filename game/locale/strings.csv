@@ -85,11 +85,11 @@ enemy.shaman_boat.desc,"Its broth heals every enemy around, never itself. Sink i
 enemy.fire_ship.name,Fire Ship,Nave incendiaria
 enemy.fire_ship.desc,"It blows up when it sinks and silences the closest towers for a while. Better far away. Takes two vikings.","Quando affonda esplode e zittisce per un po' le torri vicine. Meglio lontano. Porta via due vichinghi."
 enemy.smuggler.name,Smuggler's Barge,Barcone del contrabbandiere
-enemy.smuggler.desc,Slow and stubborn. It carries a catapult that fell off someone else's ship. Takes two vikings.,Lento e testardo. Trasporta una catapulta caduta da una nave altrui. Porta via due vichinghi.
+enemy.smuggler.desc,Slow and stubborn. It carries a tower that fell off someone else's ship. Takes two vikings.,Lento e testardo. Trasporta una torre caduta da una nave altrui. Porta via due vichinghi.
 enemy.flagship.name,Shield Flagship,Ammiraglia scudata
 enemy.flagship.desc,"More shields than crew. Heavy hits, or many of them. Takes two vikings.","Più scudi che equipaggio. Servono colpi pesanti, o tanti. Porta via due vichinghi."
 enemy.raven_chief.name,Hel's Flock Leader,Capostormo di Hel
-enemy.raven_chief.desc,Flies above every raft with a whole peak under its claws. Takes two vikings.,Vola sopra ogni zattera con un picco intero tra gli artigli. Porta via due vichinghi.
+enemy.raven_chief.desc,Flies above every raft with a whole tower under its claws. Takes two vikings.,Vola sopra ogni zattera con una torre intera tra gli artigli. Porta via due vichinghi.
 enemy.elder_drake.name,Elder Drake,Drago anziano
 enemy.elder_drake.desc,"Old, golden and in no hurry. Takes two vikings.","Vecchio, dorato e senza fretta. Porta via due vichinghi."
 enemy.sea_serpent.name,Fjord Serpent,Serpente del fiordo

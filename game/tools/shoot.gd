@@ -117,6 +117,7 @@ func _do(action: String, value: String) -> void:
 			_battle.save.tree.loadout.nodes = Loadout.from_data({"nodes": JSON.parse_string(value)}).nodes
 		"unlock":
 			_battle.simulation.state.unlocked = _battle.simulation.state.hand.duplicate()
+			_battle.open_match(_battle.simulation)
 		"end":
 			var s: SimState = _battle.simulation.state
 			s.vikings.resize(int(numbers[0]))
