@@ -84,6 +84,8 @@ class Scene:
             self.put({**{k: v for k, v in spec.items() if k != "layers"}, "sprite": name})
         if "layers" in spec:
             return
+        if "cargo" in spec:
+            return self.laden(spec)
         s, c = self.frame(spec)
         x, y = self.centre(*spec["cell"]) if "cell" in spec else spec["at"]
         dx, dy = spec.get("offset", (0, 0))
@@ -109,6 +111,16 @@ class Scene:
         if spec.get("dim"):
             img.putalpha(img.getchannel("A").point(lambda a: int(a * DIM)))
         self.paste(img, x + dx - px, y + dy - s.pivot[1])
+
+    def laden(self, spec: dict) -> None:
+        """A Guardian with something else on board, put together like in the game: `cargo = "carried/war_banner"`."""
+        s, cargo = self.named(spec["sprite"]), self.named(spec["cargo"])
+        a = s.animations[spec["animation"]]
+        i = a["from"] + (spec.get("frame", 0) + self.step) % a["count"]
+        x, y = (n - p for n, p in zip(self.centre(*spec["cell"]), s.pivot))
+        for part, at in ((s.derived[0].frames[i], (0, 0)), (None, s.derived[0].mounts[i]), (s.derived[1].frames[i], (0, 0))):
+            left, top = (0, 0) if part else cargo.pivot
+            self.draw(part or cargo.frame("idle", self.step), x + at[0] - left, y + at[1] - top)
 
     def shot(self, spec: dict) -> None:
         """A shot from its body and runes: the reference for how the game must stack them."""

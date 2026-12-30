@@ -1,0 +1,37 @@
+# Who a notch keeps in danger: grey while it is whole, back in colour and jumping when it breaks.
+extends = "../_people"
+size = [16, 24]
+pivot = [8, 16]
+[parts.head_held]
+like = "head"
+swap = { T = "2", "3" = "2", "2" = "1", "6" = "3" }
+[parts.horns_held]
+like = "horns"
+swap = { T = "2", "3" = "2", "2" = "1", "6" = "3" }
+[parts.helmet_held]
+like = "helmet"
+swap = { T = "2", "3" = "2", "2" = "1", "6" = "3" }
+[animations.held]
+fps = 6
+frames = [
+  [["head_held", 4, 15], ["horns_held", 2, 9], ["helmet_held", 3, 11]],
+]
+[animations.saved]
+fps = 12
+loop = false
+frames = [
+  [["head", 4, 15], ["horns", 2, 9], ["helmet", 3, 11], ["mouth", 6, 20]],
+  [["head", 4, 10], ["horns", 2, 4], ["helmet", 3, 6], ["mouth", 6, 15]],
+  [["head", 4, 7], ["horns", 2, 1], ["helmet", 3, 3], ["mouth", 6, 12]],
+  [["head", 4, 8], ["horns", 2, 2], ["helmet", 3, 4], ["mouth", 6, 13]],
+  [["head", 4, 12], ["horns", 2, 6], ["helmet", 3, 8], ["mouth", 6, 17]],
+  [["head", 4, 15], ["horns", 2, 9], ["helmet", 3, 11], ["mouth", 6, 20]],
+  [["head", 4, 12], ["horns", 2, 6], ["helmet", 3, 8], ["mouth", 6, 17]],
+  [["head", 4, 11], ["horns", 2, 5], ["helmet", 3, 7], ["mouth", 6, 16]],
+  [["head", 4, 15], ["horns", 2, 9], ["helmet", 3, 11], ["mouth", 6, 20]],
+]
+[animations.free]
+fps = 6
+frames = [
+  [["head", 4, 15], ["horns", 2, 9], ["helmet", 3, 11]],
+]

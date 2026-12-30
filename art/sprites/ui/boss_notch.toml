@@ -1,0 +1,23 @@
+# One notch of the health of a boss, whole: nine-patch. `ui/boss_fill` goes inside, 3 px from every side.
+size = [20, 13]
+pivot = [10, 6]
+margins = [4, 4, 4, 4]
+[parts.p]
+grid = """
+.3333333333333333.
+333333333333333333
+33kkkkkkkkkkkkkk22
+33kkkkkkkkkkkkkk22
+33kkkkkkkkkkkkkk22
+33kkkkkkkkkkkkkk22
+33kkkkkkkkkkkkkk22
+33kkkkkkkkkkkkkk22
+33kkkkkkkkkkkkkk22
+222222222222222222
+.2222222222222222.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]

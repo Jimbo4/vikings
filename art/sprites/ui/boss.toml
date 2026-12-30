@@ -1,0 +1,33 @@
+# The sign of a boss: a horned skull, beside its name and in a corner of its icon.
+size = [21, 17]
+pivot = [10, 8]
+[lint]
+detail = "teeth and the point of the horns"
+[parts.skull]
+grid = """
+..66666666..
+.6666666666.
+666666666666
+6KKK6666KKK6
+6KFF6666FFK6
+6KFF6666FFK6
+666663366666
+.6666666666.
+..66K66K66..
+..66K66K66..
+"""
+[parts.horn]
+grid = """
+r....
+rr...
+rr...
+rrr..
+.rrrr
+.xxxx
+..xxx
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["horn", 1, 1], ["horn", 15, 1, "flip"], ["skull", 4, 5]],
+]

@@ -1,0 +1,61 @@
+# The Kraken, worth five: three notches whole, one half empty, one broken.
+extends = ["kraken_up"]
+size = [270, 454]
+origin = [3, -18]
+[[ui]]
+plane = "k"
+rect = [23, 3, 224, 35]
+[[ui]]
+text = "KRAKEN IN FERIE"
+at = [135, 8]
+align = "centre"
+[[ui]]
+panel = "boss_notch"
+rect = [29, 20, 28, 13]
+[[ui]]
+panel = "boss_fill"
+rect = [32, 23, 22, 7]
+[[ui]]
+sprite = "ui/boss_viking"
+animation = "held"
+at = [62, 26]
+[[ui]]
+panel = "boss_notch"
+rect = [72, 20, 28, 13]
+[[ui]]
+panel = "boss_fill"
+rect = [75, 23, 22, 7]
+[[ui]]
+sprite = "ui/boss_viking"
+animation = "held"
+at = [105, 26]
+[[ui]]
+panel = "boss_notch"
+rect = [115, 20, 28, 13]
+[[ui]]
+panel = "boss_fill"
+rect = [118, 23, 22, 7]
+[[ui]]
+sprite = "ui/boss_viking"
+animation = "held"
+at = [148, 26]
+[[ui]]
+panel = "boss_notch"
+rect = [158, 20, 28, 13]
+[[ui]]
+panel = "boss_fill"
+rect = [161, 23, 10, 7]
+[[ui]]
+sprite = "ui/boss_viking"
+animation = "held"
+at = [191, 26]
+[[ui]]
+panel = "boss_notch_broken"
+rect = [201, 20, 28, 13]
+[[ui]]
+sprite = "ui/boss_viking"
+animation = "free"
+at = [234, 26]
+[[ui]]
+sprite = "ui/boss"
+at = [21, 13]

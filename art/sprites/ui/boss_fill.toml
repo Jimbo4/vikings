@@ -1,0 +1,20 @@
+# What is left of the health inside a notch: nine-patch, 7 px tall.
+size = [8, 7]
+pivot = [4, 3]
+outline = ""
+margins = [2, 2, 2, 3]
+[parts.p]
+grid = """
+rrrrrrrr
+rrrrrrrr
+rrrrrrrr
+rrrrrrrr
+rrrrrrrr
+xxxxxxxx
+xxxxxxxx
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 0, 0]],
+]

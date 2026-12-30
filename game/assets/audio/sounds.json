@@ -154,6 +154,13 @@
     "gap": 0.08,
     "voices": 3
   },
+  "notch_break": {
+    "files": [
+      "notch_break.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
   "ui_tap": {
     "files": [
       "ui_tap_1.wav",

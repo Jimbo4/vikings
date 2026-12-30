@@ -1,0 +1,30 @@
+{
+  "frame": [
+    16,
+    24
+  ],
+  "pivot": [
+    8,
+    16
+  ],
+  "animations": {
+    "held": {
+      "from": 0,
+      "count": 1,
+      "fps": 6,
+      "loop": true
+    },
+    "saved": {
+      "from": 1,
+      "count": 9,
+      "fps": 12,
+      "loop": false
+    },
+    "free": {
+      "from": 10,
+      "count": 1,
+      "fps": 6,
+      "loop": true
+    }
+  }
+}
