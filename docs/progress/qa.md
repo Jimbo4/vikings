@@ -28,8 +28,8 @@
 Niente.
 
 ## Prossimo passo
-- [ ] Aspettare GM sulla proposta del gruppo S (valori in cima al rapporto). Se approvata la applica DEV.
-- [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali, e Yggdrasil con le regole nuove.
+- [ ] Proposta del gruppo S accettata per intero (D-044), la applica DEV. Aspettare GM per il prossimo giro unico, con la grafica nuova: Yggdrasil con Quercia sacra e Corno di guerra nel sorteggio.
+- [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
