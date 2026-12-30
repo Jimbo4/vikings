@@ -27,6 +27,12 @@ static func is_cracking(s: SimState, raft: int) -> bool:
 	return s.slabs.get(raft, 0) == 1 and not s.grid.melted.has(raft) and not is_held(s, raft)
 
 
+## Something big has hit it: it will not outlive this wave, unless it is held.
+static func crack(s: SimState, raft: int) -> void:
+	if s.slabs.has(raft) and not s.grid.melted.has(raft) and not is_held(s, raft):
+		s.slabs[raft] = 1
+
+
 ## Water becomes ice, or the other way round. Whoever stands there goes under, off, and
 ## comes back as it was.
 static func _turn(s: SimState, raft: int) -> void:

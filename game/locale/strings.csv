@@ -126,6 +126,9 @@ enemy.sea_serpent.desc,Its body shields the head. Without the head it dies.,Il c
 enemy.king_beaver.name,King Beaver,Re Castoro
 enemy.king_beaver.desc,"A crown of flowers, a napkin and a huge appetite.","Corona di fiori, tovagliolo e una gran fame."
 enemy.king_beaver.coming,King Beaver! He stops to eat empty rafts.,Re Castoro! Si ferma a mangiare le zattere vuote.
+enemy.great_walrus.name,Great Walrus,Gran Tricheco
+enemy.great_walrus.desc,"Goggles, a scarf and a sledge far too small.","Occhialoni, sciarpa e uno slittino troppo piccolo."
+enemy.great_walrus.coming,The Great Walrus! Bends and slabs stop his slides.,Il Gran Tricheco! Curve e lastre fermano le sue scivolate.
 enemy.kraken.name,Kraken,Kraken
 enemy.kraken.desc,It was on holiday. Somebody woke it up.,Era in ferie. Qualcuno l'ha svegliato.
 enemy.kraken.coming,The Kraken! Cut its tentacles to free the towers.,Il Kraken! Taglia i tentacoli per liberare le torri.

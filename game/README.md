@@ -128,6 +128,12 @@ Ogni evento ha `type` e `tick`.
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
 | `heal` | `enemy` (chi cura), `healed`, `places` |
 | `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
+| `spout` | `enemy`, `pos`: sta per riemergere |
+| `posed`, `pose_broken` | `enemy`, `pos`; se la posa riesce, `flex` con gli stessi campi di `blast` |
+| `gnawing`, `raft_eaten` | `enemy`, `pos`, `cells` della zattera |
+| `aiming`, `sliding`, `crashed` | `enemy`, `pos`; l'urto aggiunge `slab` (vero contro una lastra) |
+| `visitor_left` | `enemy`, `enemy_type`, `pos`: è passato e se n'è andato |
+| `viking_back`, `gift_gold` | `pos` e `viking`, `left` oppure `gold`: il dono della fenice |
 | `dived`, `surfaced` | `enemy` (la testa, per un serpente), `pos` |
 | `dodged`, `crust_hit` | `enemy`, `pos`; la crosta aggiunge `left` |
 | `tower_struck`, `carried` | `from`, `to`, `enemy`: fulmine del Tonante contro una torre, danno in eccesso di Caccia selvaggia |
@@ -171,6 +177,12 @@ lab.step(200)
 - **Capacità dei nemici** (`SimAbilities`): `heal` cura i vicini di una parte della loro vita massima, mai chi cura; `blast` scatta quando la nave affonda e ferma le torri nel raggio (`tower.disabled_ticks`), non quando tocca riva.
 - **Boss:** un `guardian` con `"boss": true` arriva come gli altri ma non porta torri e non entra nel sorteggio. La sua vita è divisa in tacche, una per ogni vichingo che porterebbe via (`Enemy.notches`, quelle intere in `vikings`): ogni tacca spezzata ne salva uno, e nessuna cura la ripara. `hp_factor` nel guardiano moltiplica la vita, oltre a quello dell'ondata. L'annuncio è `enemy.<id>.coming`.
 - **Tentacoli** (`SimTentacles`): un nemico con `grips` sta fermo accanto a una torre e la spegne (`tower.held_by`, `Tower.is_off()`) finché non è tagliato. Sceglie la più vicina, prima quelle su zattera, e solo se una torre libera può colpirlo: non si resta mai senza nulla da fare. Le torri mirano prima a lui. Se la torre è venduta se ne va. Può arrivare con un'ondata, come anteprima (se nessuna torre è adatta non arriva), o da un nemico con `limbs`: uno ogni `interval` secondi, al massimo `most` insieme, e ognuno che è tagliato gli costa `toll` della vita massima. Se chi li ha messi fuori muore o arriva a riva, spariscono.
+- **Gesti dei nemici** (`SimActs`): uno alla volta, in `Enemy.act`; il disegno usa l'animazione con lo stesso nome (`pose`, `gnaw`, `aim`, `slide`, `stun`), se c'è con la direzione (`gnaw_down`).
+  - `flex`: dopo `interval` secondi, quando una torre è entro `range`, si mette in posa e alla fine spegne quelle vicine per `duration`. Gelo e spinte annullano la posa.
+  - `gnaws`: fa la strada più breve come se le zattere senza torri fossero acqua; davanti a una si ferma quei secondi e la mangia. Se nel frattempo ci si costruisce una torre, cerca un'altra strada.
+  - `charge`: prende la mira e scivola dritto fino alla prima sponda o lastra, poi resta stordito. Parte solo se la corsa è di almeno due caselle e lo porta più vicino alla riva, quindi non va mai avanti e indietro per sempre. La lastra colpita si scioglie alla fine dell'ondata, se una runa di gelo non la tiene.
+- **Visitatore** (`SimVisitor`): `visitor` nel livello dice chi, con che probabilità e tra quali ondate; l'ondata dipende solo dal seme (`state.visitor_wave`). Chi ha `crosses` vola da un lato all'altro e se ne va. `gift` è ciò che lascia se abbattuto: un vichingo caduto torna, o `gold` monete se la ciurma è completa.
+- **Chi non è in nessuna ondata** di nessun livello resta fuori dall'Edda (`Content.enemies_in_play`).
 - **Nemici fuori dal comune:** `steady` ignora le spinte, `frozen_pace` è la quota di velocità che il gelo lascia, `wide` sceglie solo rotte che non passano mai tra due rive (o zattere) distanti una casella, finché ce n'è una.
 - **Mira:** le torri non mirano a chi è ancora fuori dallo schermo.
 - **Reazioni:** sono in `data/reactions.json`. Quelle con `consume` sostituiscono l'effetto normale dell'elemento, le altre si aggiungono.

@@ -51,6 +51,8 @@ static func _check_enemies(content: Content, errors: PackedStringArray) -> void:
 			errors.append("enemies.%s.flex: the pose is longer than what comes before" % id)
 		if not enemy["dive"].is_empty() and enemy["dive"]["spout"] >= enemy["dive"]["down"]:
 			errors.append("enemies.%s.dive: it would come up before its spout" % id)
+		if enemy["layer"] == "flying" and (enemy["gnaws"] > 0.0 or not enemy["charge"].is_empty()):
+			errors.append("enemies.%s: only boats gnaw and charge" % id)
 		if enemy["crosses"] and (enemy["layer"] != "flying" or enemy["vikings"] > 0):
 			errors.append("enemies.%s.crosses: only for who flies and takes nobody away" % id)
 		if enemy["kin"] != "":

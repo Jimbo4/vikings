@@ -20,7 +20,7 @@ static func step(s: SimState) -> void:
 			continue
 		if SimActs.holds(enemy):
 			continue
-		var distance: float = enemy.speed * _freedom(s, enemy)
+		var distance: float = SimActs.speed_of(s, enemy) * _freedom(s, enemy)
 		if enemy.serpent != null:
 			_slither(s, enemy.serpent)
 		elif enemy.layer == Enemy.LAYER_FLYING:
@@ -127,13 +127,17 @@ static func _sail(s: SimState, enemy: Enemy, distance: float) -> void:
 		distance -= gap
 		enemy.pos = goal
 		enemy.cell = enemy.next
+		if enemy.act == SimActs.SLIDE and enemy.way[SimGrid.index(enemy.cell)] > 0:
+			if SimActs.slide_on(s, enemy):
+				continue
+			break
 		var next: Vector2i = SimGrid.next_cell(enemy.way, enemy.cell, enemy.heading)
 		if next == SimGrid.NO_CELL:
 			SimWaves.reach_shore(s, enemy)
 			return
 		enemy.heading = next - enemy.cell
 		enemy.next = next
-		if SimActs.meets_raft(s, enemy):
+		if SimActs.stops_at_cell(s, enemy):
 			break
 	update_remaining(enemy)
 

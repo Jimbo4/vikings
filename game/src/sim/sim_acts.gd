@@ -4,10 +4,16 @@ extends RefCounted
 ## one, for the rules and for the drawings. The werewolf strikes a pose, and at its end
 ## the towers around go out ("flex"); ice or a push during the pose spoil it. The beaver
 ## goes the shortest way as if empty rafts were water, and eats those that it meets
-## ("gnaws"): a raft is a bait. It never touches one with a tower.
+## ("gnaws"): a raft is a bait. It never touches one with a tower. The walrus takes aim,
+## then slides straight on until a bank or a slab stops it, stunned ("charge").
 
 const POSE := "pose"
 const GNAW := "gnaw"
+const AIM := "aim"
+const SLIDE := "slide"
+const STUN := "stun"
+## A shorter run is not worth it, in cells.
+const SHORTEST_RUN := 2
 
 
 static func step(s: SimState) -> void:
@@ -19,11 +25,32 @@ static func step(s: SimState) -> void:
 			_flex(s, enemy, data["flex"])
 		if data["gnaws"] > 0.0:
 			_gnaw(s, enemy, data["gnaws"])
+		if not data["charge"].is_empty():
+			_prepare(s, enemy, data["charge"])
 
 
 ## True for who stays where it is until it has finished.
 static func holds(enemy: Enemy) -> bool:
-	return enemy.act != ""
+	return enemy.act != "" and enemy.act != SLIDE
+
+
+## Tiles per tick, before slowdowns.
+static func speed_of(s: SimState, enemy: Enemy) -> float:
+	return s.content.enemies[enemy.type]["charge"]["speed"] / SimState.TICK_RATE if enemy.act == SLIDE else enemy.speed
+
+
+## Called in the middle of each cell, when the enemy knows where it goes next. True for
+## who stays there, to do something.
+static func stops_at_cell(s: SimState, enemy: Enemy) -> bool:
+	if meets_raft(s, enemy):
+		return true
+	var charge: Dictionary = s.content.enemies[enemy.type]["charge"]
+	if charge.is_empty() or enemy.act_wait < SimState.ticks(charge["interval"]) or enemy.frozen_ticks > 0 or not _is_good_run(s, enemy):
+		return false
+	enemy.way = shortest_way(s, enemy)
+	_begin(s, enemy, AIM, charge["aim"])
+	s.emit("aiming", {"enemy": enemy.id, "pos": enemy.pos})
+	return true
 
 
 ## Steps to the shore for an enemy that chooses no route.
@@ -76,6 +103,53 @@ static func gnawed(s: SimState) -> Dictionary[int, float]:
 		if enemy.act == GNAW:
 			result[s.grid.raft_at(enemy.next)] = 1.0 - float(enemy.act_ticks) / SimState.ticks(s.content.enemies[enemy.type]["gnaws"])
 	return result
+
+
+## A run must leave it closer to the shore: it can never go back and forth for ever.
+static func _is_good_run(s: SimState, enemy: Enemy) -> bool:
+	var steps: PackedInt32Array = shortest_way(s, enemy)
+	var end: Vector2i = enemy.cell
+	var length: int = 0
+	while steps[SimGrid.index(end)] > 0 and _is_open(s, end + enemy.heading):
+		end += enemy.heading
+		length += 1
+	return length >= SHORTEST_RUN and steps[SimGrid.index(end)] < steps[SimGrid.index(enemy.cell)]
+
+
+static func _is_open(s: SimState, cell: Vector2i) -> bool:
+	return s.grid.inside(cell) and s.grid.is_open_water(SimGrid.index(cell))
+
+
+## Next cell of who slides: straight on. When there is none it crashes, and stays there.
+static func slide_on(s: SimState, enemy: Enemy) -> bool:
+	var ahead: Vector2i = enemy.cell + enemy.heading
+	if _is_open(s, ahead):
+		enemy.next = ahead
+		return true
+	var slab: int = s.grid.raft_at(ahead)
+	if slab >= 0:
+		SimIce.crack(s, slab)
+	_begin(s, enemy, STUN, s.content.enemies[enemy.type]["charge"]["stun"])
+	enemy.next = SimGrid.next_cell(enemy.way, enemy.cell, enemy.heading)
+	s.emit("crashed", {"enemy": enemy.id, "pos": enemy.pos + Vector2(enemy.heading) * 0.5, "slab": slab >= 0})
+	return false
+
+
+static func _prepare(s: SimState, enemy: Enemy, data: Dictionary) -> void:
+	match enemy.act:
+		"":
+			enemy.act_wait = mini(enemy.act_wait + 1, SimState.ticks(data["interval"]))
+		AIM when enemy.frozen_ticks == 0:
+			enemy.act_ticks -= 1
+			if enemy.act_ticks == 0:
+				enemy.act = SLIDE
+				enemy.act_since = s.tick
+				s.emit("sliding", {"enemy": enemy.id, "pos": enemy.pos})
+		STUN:
+			enemy.act_ticks -= 1
+			if enemy.act_ticks == 0:
+				enemy.act = ""
+				enemy.heading = enemy.next - enemy.cell
 
 
 static func _begin(s: SimState, enemy: Enemy, act: String, seconds: float) -> void:

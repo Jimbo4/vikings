@@ -137,6 +137,9 @@ static func _enemy() -> Dictionary:
 		"flex": [S.object({"interval": _seconds(), "pose": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
 		# Seconds to eat an empty raft on its way, 0 for who goes around.
 		"gnaws": [S.num(0.0, 60.0), 0.0],
+		# "interval" is the least time between the end of a run and the next one, "speed" is
+		# in tiles per second.
+		"charge": [S.object({"interval": _seconds(), "aim": _seconds(), "speed": S.num(0.1, 19.0), "stun": _seconds()}), {}],
 		# See SimVisitor. "gold" is for who has nobody to bring back.
 		"crosses": [S.flag(), false],
 		"gift": [S.object({"gold": S.integer()}), {}],
