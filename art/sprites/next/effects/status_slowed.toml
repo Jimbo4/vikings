@@ -1,0 +1,19 @@
+# Over a slowed enemy: two weights that go down. Chevrons, wide and short.
+size = [38, 26]
+pivot = [19, 20]
+[parts.v]
+grid = """
+yyy...yyy
+yyyy.yyyy
+.yyyyyyy.
+..yyyyy..
+...yyy...
+"""
+[animations.loop]
+fps = 6
+frames = [
+  [["v", 1, 1], ["v", 28, 9, "flip"]],
+  [["v", 1, 5], ["v", 28, 13, "flip"]],
+  [["v", 1, 9], ["v", 28, 1, "flip"]],
+  [["v", 1, 13], ["v", 28, 5, "flip"]],
+]

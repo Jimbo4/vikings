@@ -58,23 +58,23 @@ cell = [7.4, 10]
 animation = "side"
 frame = 1
 [[object]]
-sprite = "sea_serpent_head"
-cell = [4.6, 12.6]
+sprite = "sea_serpent_tail"
+cell = [4.6, 10]
 animation = "down"
 frame = 0
 [[object]]
 sprite = "sea_serpent_body"
-cell = [4.6, 11.7]
+cell = [4.6, 11]
 animation = "down"
 frame = 0
 [[object]]
-sprite = "sea_serpent_tail"
-cell = [4.6, 10.8]
+sprite = "sea_serpent_head"
+cell = [4.6, 12.2]
 animation = "down"
 frame = 0
 [[object]]
 sprite = "shield_ship"
-cell = [5, 14]
+cell = [7, 14.2]
 animation = "side"
 frame = 0
 [[object]]

@@ -1,0 +1,25 @@
+# Drawn in front of the body: the horns of an aurochs around the tip, wide and heavy.
+size = [32, 17]
+pivot = [22, 8]
+[parts.horn]
+grid = """
+..nqqqqq..
+.nnqqqqqq.
+nnnqq.qqqq
+nnnn....qq
+nnn.......
+"""
+[parts.horn_down]
+grid = """
+nnn.......
+nnnn....qq
+nnnqq.qqqq
+.nnqqqqqq.
+..nqqqqq..
+"""
+[animations.idle]
+fps = 8
+frames = [
+  [["horn", 18, 1], ["horn_down", 18, 11]],
+  [["horn", 20, 1], ["horn_down", 20, 11]],
+]

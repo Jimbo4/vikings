@@ -1,0 +1,29 @@
+# Points right: the spear of the spearman. Same frame and pivot as every shot layer.
+size = [32, 17]
+pivot = [22, 8]
+[parts.shaft]
+grid = """
+oooooooooooooooooo
+oooooooooooooooooo
+"""
+[parts.tip]
+grid = """
+33....
+33333.
+333333
+333333
+33333.
+33....
+"""
+[parts.tail]
+grid = """
+MM
+MM
+MM
+MM
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["shaft", 3, 7], ["tail", 5, 6], ["tip", 20, 5]],
+]

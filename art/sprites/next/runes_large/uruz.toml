@@ -1,0 +1,8 @@
+# Uruz for the rune choice.
+generator = "icons.rune_large"
+pivot = [14, 14]
+[params]
+colour = "n"
+ink = "j"
+
+strokes = [[[9, 24], [9, 5], [19, 11], [19, 24]]]

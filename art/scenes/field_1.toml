@@ -63,7 +63,7 @@ animation = "idle_1"
 offset = [0, 5]
 [[object]]
 sprite = "skiff"
-cell = [4.6, 2.2]
+cell = [4.6, 1.4]
 animation = "down"
 frame = 0
 [[object]]

@@ -1,0 +1,19 @@
+# Raidho + Uruz: the horned leader of the hunt in front of a pale moon.
+extends = "_base"
+[parts.art]
+outline = ""
+grid = """
+...qqqqqqq...
+..qqqqqqqqq..
+.qqqqqqqqqqq.
+66qqqqqqqqq66
+66qqqqqqqqq66
+666qnnnnnq666
+.66nnnnnnn66.
+..nnnnnnnnn..
+..yynnnnnyy..
+..yynnnnnyy..
+...nnnnnnn...
+...ooooooo...
+....ooooo....
+"""

@@ -1,0 +1,18 @@
+generator = "icons.rune"
+pivot = [6, 6]
+[params]
+colour = "n"
+ink = "j"
+glyph = """
+##....
+####..
+##.###
+##..##
+##..##
+##..##
+##..##
+##..##
+##..##
+"""
+[lint]
+detail = "the sign is fixed by D-006"

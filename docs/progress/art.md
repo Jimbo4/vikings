@@ -31,10 +31,10 @@
 1. [x] Terreno: `skerry`, `scree`, `raft`, `shore`, `meadow` (nuovo), `cliff` e `mountain_*`. `water`, `coast` e `floe` vanno gia' bene.
 2. [x] Nove torri nei 3 gradi. GM ha approvato lo stile (tavola `sheet_g_1`) e chiesto l'Arciere di legno al grado 1 e la bandierina sulla Catapulta: fatti.
 3. [x] Nemici in ogni direzione: barche, Draugr, serpente in pezzi, corvo, drago, sagoma immersa (`effects/sunk`) e i quattro Guardiani. I volanti portano la torre **in groppa**, le navi sul ponte (`carries`).
-4. [ ] Segni delle otto elite, runa che cade, stato `slowed`, lancia, colpi ed effetti che stonano; icone `ui/enemy_*`; Raidho e Uruz.
-5. [ ] Scene `field_1` e `field_2` con tutto, da approvare; poi spostamento dei file ed esportazione unica.
+4. [x] `effects/elite_<runa>` (animazioni `small` e `large`), `rune_drop`, `rune_trail`, `status_slowed`, `sink`; `projectiles/spear`, `eagle`, `layer_raidho` (sotto), `layer_uruz` (sopra); Raidho e Uruz in tre misure; bindrune `wild_hunt`, `flock`, `long_wave`; `ui/enemy_draugr`. Le altre icone `ui/enemy_*` combaciano già. **Simboli nuovi da far vedere a QA (D-006).**
+5. [ ] Tavole pronte (`field_1`, `field_2`, `field_3` con élite e colpi), **in attesa del via di GM**; poi spostamento dei file ed esportazione unica.
 
-**Per DEV, all'esportazione:** `scree` e `skerry` senza `coast` in mezzo (tra roccia ed erba niente acqua); `tiles/meadow` sulle caselle `R` con `n = (37c + 71r + 13cr) % 19 < 4`; le navi si allungano di lato, quindi i riquadri cambiano.
+**Per DEV, all'esportazione:** `scree` e `skerry` senza `coast` in mezzo (tra roccia ed erba niente acqua); `tiles/meadow` sulle caselle `R` con `n = (37c + 71r + 13cr) % 19 < 4`; le navi si allungano di lato, quindi i riquadri cambiano. `spearman` lancia `spear`; `elite_*` si disegna sopra il nemico, `large` da `shield_ship` in su; `rune_drop` una volta sotto la runa che cade; i Guardiani volanti portano la torre in groppa; `horn_wave` resta tonda perché mostra il raggio vero.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (270x585), `battle_compact` (270x480), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.

@@ -1,0 +1,28 @@
+# Sparks left behind by a rune that flies to the bag.
+size = [16, 16]
+pivot = [8, 8]
+[lint]
+outline = "light has no ink"
+[parts.star]
+outline = ""
+grid = """
+.yy.
+yyyy
+yyyy
+.yy.
+"""
+[parts.dot]
+outline = ""
+grid = """
+jj
+jj
+"""
+[animations.once]
+fps = 12
+loop = false
+frames = [
+  [["star", 3, 4], ["dot", 11, 10]],
+  [["star", 7, 8], ["dot", 3, 3]],
+  [["dot", 4, 9], ["dot", 10, 4]],
+  [["dot", 8, 12]],
+]

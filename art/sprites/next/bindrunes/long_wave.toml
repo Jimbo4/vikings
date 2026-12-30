@@ -1,0 +1,19 @@
+# Laguz + Uruz: a long wave, three crests that run one after the other.
+extends = "_base"
+[parts.art]
+outline = ""
+grid = """
+.........fff.
+........fffff
+.......ffMMff
+.......ffM.ff
+....ffffMM...
+...fffffMMM..
+..ffMMffMMMM.
+ffffMMMMMMMMM
+ffMMMMMMMMMMM
+MMMMMMMMMMMMM
+MMMMMMMMMMMMM
+jjjjjjjjjjjjj
+jjjjjjjjjjjjj
+"""

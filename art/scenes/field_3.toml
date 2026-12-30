@@ -1,0 +1,231 @@
+# Level 3 with the new series of assets (D-043).
+next = true
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX...XXXX",
+  "XXX.....XXX",
+  "XR.......RX",
+  "X...XXX...X",
+  "R..RXXXR..R",
+  "R...RRR...R",
+  "RR.......RR",
+  "RRRR....RRR",
+  "XRRRR....RR",
+  "RRR.......R",
+  "RR...RR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+size = [270, 454]
+origin = [3, -18]
+joined = true
+rafts = [[[5, 10], [6, 10]], [[4, 4]]]
+ui = []
+[anchors]
+panel = [0, 454]
+[[object]]
+sprite = "spearman"
+cell = [2, 11]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
+sprite = "archer"
+cell = [7, 7]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "catapult"
+cell = [5, 14]
+animation = "idle_3"
+offset = [0, 5]
+[[object]]
+sprite = "eagle_peak"
+cell = [9, 11]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
+sprite = "skiff"
+cell = [4.9, 2.5]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "shield_ship"
+cell = [7.2, 4.9]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "draugr"
+cell = [2.6, 5.6]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "shaman_boat"
+cell = [2.9, 8.2]
+animation = "side"
+frame = 1
+[[object]]
+sprite = "fire_ship"
+cell = [8.2, 8.9]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "hel_raven"
+cell = [7.6, 15.1]
+animation = "side"
+frame = 1
+[[object]]
+sprite = "shield_ship"
+cell = [6.4, 11.8]
+animation = "side"
+frame = 0
+[[object]]
+sprite = "skiff"
+cell = [2.6, 14]
+animation = "side"
+frame = 1
+[[object]]
+sprite = "viking_03"
+animation = "idle"
+frame = 0
+at = [22, 414]
+[[object]]
+sprite = "viking_05"
+animation = "sit"
+frame = 1
+at = [45, 427]
+[[object]]
+sprite = "viking_09"
+animation = "idle"
+frame = 2
+at = [64, 410]
+[[object]]
+sprite = "viking_07"
+animation = "sit_back"
+frame = 3
+at = [97, 438]
+[[object]]
+sprite = "viking_08"
+animation = "idle"
+frame = 0
+at = [124, 420]
+[[object]]
+sprite = "viking_01"
+animation = "idle"
+frame = 1
+at = [147, 413]
+[[object]]
+sprite = "viking_04"
+animation = "sit"
+frame = 2
+at = [168, 444]
+[[object]]
+sprite = "viking_02"
+animation = "back"
+frame = 3
+at = [196, 411]
+[[object]]
+sprite = "viking_06"
+animation = "idle"
+frame = 0
+at = [221, 426]
+[[object]]
+sprite = "viking_10"
+animation = "idle"
+frame = 1
+at = [247, 415]
+[[effect]]
+sprite = "elite_kenaz"
+cell = [4.9, 2.5]
+animation = "small"
+frame = 0
+[[effect]]
+sprite = "runes/kenaz"
+cell = [4.9, 0.7916666666666667]
+[[effect]]
+sprite = "elite_thurisaz"
+cell = [7.2, 4.9]
+animation = "large"
+frame = 0
+[[effect]]
+sprite = "runes/thurisaz"
+cell = [7.2, 2.65]
+[[effect]]
+sprite = "elite_isa"
+cell = [2.6, 5.6]
+animation = "small"
+frame = 0
+[[effect]]
+sprite = "runes/isa"
+cell = [2.6, 4.391666666666667]
+[[effect]]
+sprite = "elite_berkano"
+cell = [2.9, 8.2]
+animation = "small"
+frame = 1
+[[effect]]
+sprite = "runes/berkano"
+cell = [2.9, 6.2]
+[[effect]]
+sprite = "elite_hagalaz"
+cell = [8.2, 8.9]
+animation = "small"
+frame = 0
+[[effect]]
+sprite = "runes/hagalaz"
+cell = [8.2, 6.858333333333334]
+[[effect]]
+sprite = "elite_raidho"
+cell = [7.6, 15.1]
+animation = "small"
+frame = 1
+[[effect]]
+sprite = "runes/raidho"
+cell = [7.6, 12.391666666666666]
+[[effect]]
+sprite = "elite_uruz"
+cell = [6.4, 11.8]
+animation = "large"
+frame = 0
+[[effect]]
+sprite = "runes/uruz"
+cell = [6.4, 9.55]
+[[effect]]
+sprite = "elite_laguz"
+cell = [2.6, 14]
+animation = "small"
+frame = 1
+[[effect]]
+sprite = "runes/laguz"
+cell = [2.6, 12.291666666666666]
+[[effect]]
+sprite = "rune_drop"
+cell = [5, 9.8]
+frame = 1
+[[effect]]
+sprite = "runes/uruz"
+cell = [5, 8.7]
+[[effect]]
+sprite = "spear"
+cell = [3.6, 11.2]
+[[effect]]
+sprite = "layer_raidho"
+cell = [3.6, 6.9]
+[[effect]]
+sprite = "arrow"
+cell = [3.6, 6.9]
+[[effect]]
+sprite = "eagle"
+cell = [9.4, 8.2]
+frame = 1
+[[effect]]
+sprite = "status_slowed"
+cell = [8.2, 8.7]
+[[effect]]
+sprite = "boulder"
+cell = [6.7, 13.9]
+[[effect]]
+sprite = "layer_uruz"
+cell = [6.7, 13.9]

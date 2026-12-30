@@ -1,0 +1,35 @@
+# Drawn behind the body: two short wings, because the shot seeks its target by itself.
+size = [32, 17]
+pivot = [22, 8]
+[parts.up]
+grid = """
+qqqqq.....
+.qqqqqqq..
+..qqqqqqqq
+....qqqqqq
+"""
+[parts.down]
+grid = """
+....qqqqqq
+..qqqqqqqq
+.qqqqqqq..
+qqqqq.....
+"""
+[parts.up_2]
+grid = """
+..qqqqqqqq
+qqqqqqqqqq
+qqqqqqqq..
+"""
+[parts.down_2]
+grid = """
+qqqqqqqq..
+qqqqqqqqqq
+..qqqqqqqq
+"""
+[animations.idle]
+fps = 8
+frames = [
+  [["up", 10, 1], ["down", 10, 12]],
+  [["up_2", 10, 3], ["down_2", 10, 11]],
+]

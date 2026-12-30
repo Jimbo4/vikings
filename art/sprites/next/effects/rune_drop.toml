@@ -1,0 +1,134 @@
+# Where an elite dies: a column of light, then the rune rises from it. Once, below the rune.
+size = [40, 44]
+pivot = [20, 36]
+[lint]
+outline = "light has no ink"
+tones = "light"
+[parts.ray_1]
+outline = ""
+grid = """
+...jyyj...
+...jyyj...
+...jyyj...
+..jjyyjj..
+..jjyyjj..
+..jyyyyj..
+..jyyyyj..
+..jyyyyj..
+..jyyyyj..
+..jyyyyj..
+.jjyyyyjj.
+.jjyyyyjj.
+.jjyyyyjj.
+.jyyyyyyj.
+"""
+[parts.ray_2]
+outline = ""
+grid = """
+....jjyyjj....
+....jjyyjj....
+....jjyyjj....
+....jjyyjj....
+...jjjyyjjj...
+...jjyyyyjj...
+...jjyyyyjj...
+...jjyyyyjj...
+...jjyyyyjj...
+...jjyyyyjj...
+...jjyyyyjj...
+..jjjyyyyjjj..
+..jjjyyyyjjj..
+..jjyyyyyyjj..
+..jjyyyyyyjj..
+..jjyyyyyyjj..
+..jjyyyyyyjj..
+..jjyyyyyyjj..
+.jjjyyyyyyjjj.
+.jjjyyyyyyjjj.
+.jjjyyyyyyjjj.
+.jjyyyyyyyyjj.
+.jjyyyyyyyyjj.
+.jjyyyyyyyyjj.
+.jjyyyyyyyyjj.
+jjjyyyyyyyyjjj
+jjjyyyyyyyyjjj
+jjjyyyyyyyyjjj
+"""
+[parts.ray_3]
+outline = ""
+grid = """
+...jyyj...
+...jyyj...
+...jyyj...
+..jjyyjj..
+..jjyyjj..
+..jyyyyj..
+..jyyyyj..
+..jyyyyj..
+..jyyyyj..
+..jyyyyj..
+.jjyyyyjj.
+.jjyyyyjj.
+.jjyyyyjj.
+.jyyyyyyj.
+.jyyyyyyj.
+.jyyyyyyj.
+.jyyyyyyj.
+jjyyyyyyjj
+jjyyyyyyjj
+jjyyyyyyjj
+jjyyyyyyjj
+jyyyyyyyyj
+jyyyyyyyyj
+jyyyyyyyyj
+"""
+[parts.pool]
+outline = ""
+grid = """
+.........jjjjjjjjjjjj.........
+.....jjjjjjjjjjjjjjjjjjjj.....
+...jjjjjjjjjjjjjjjjjjjjjjjj...
+.jjjjjjjjjjjjjjjjjjjjjjjjjjjj.
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+.jjjjjjjjjjjjjjjjjjjjjjjjjjjj.
+...jjjjjjjjjjjjjjjjjjjjjjjj...
+.....jjjjjjjjjjjjjjjjjjjj.....
+.........jjjjjjjjjjjj.........
+"""
+[parts.pool_in]
+outline = ""
+grid = """
+....yyyyyyyyyy....
+.yyyyyyyyyyyyyyyy.
+yyyyyyyyyyyyyyyyyy
+yyyyyyyyyyyyyyyyyy
+.yyyyyyyyyyyyyyyy.
+....yyyyyyyyyy....
+"""
+[parts.star]
+outline = ""
+grid = """
+.yy.
+yyyy
+yyyy
+.yy.
+"""
+[parts.dot]
+outline = ""
+grid = """
+jj
+jj
+"""
+[animations.once]
+fps = 12
+loop = false
+frames = [
+  [["pool_in", 11, 33], ["ray_1", 15, 22]],
+  [["pool", 5, 30], ["pool_in", 11, 33], ["ray_2", 13, 8], ["star", 4, 20], ["star", 32, 18]],
+  [["pool", 5, 30], ["ray_2", 13, 8], ["star", 2, 14], ["star", 34, 11], ["dot", 10, 6]],
+  [["pool_in", 11, 33], ["ray_3", 15, 10], ["dot", 4, 8], ["dot", 34, 5], ["dot", 28, 18]],
+  [["dot", 12, 30], ["dot", 26, 26], ["dot", 20, 14]],
+]

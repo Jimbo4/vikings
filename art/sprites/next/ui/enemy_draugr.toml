@@ -1,0 +1,43 @@
+# In the strip of the next wave, at field size. Soaked hair and one arm out of the water.
+size = [22, 17]
+pivot = [11, 8]
+[parts.face]
+grid = """
+GGGGGGGG
+GGGGGGGG
+GFFGGFFG
+GFFGGFFG
+GGGGGGGG
+GGGGGGGG
+"""
+[parts.hair]
+grid = """
+.BBBBBBBB.
+BBBBBBBBBB
+BBBBBBBBBB
+BBBBBBBBBB
+BB......BB
+BB......BB
+BB......BB
+BB......BB
+"""
+[parts.arm]
+grid = """
+..GGG
+.GGGG
+GGGG.
+GGG..
+GGG..
+"""
+[parts.water]
+grid = """
+.ffffffffffffffffff.
+.ffffffffffffffffff.
+MMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMMMM
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["arm", 15, 6], ["face", 5, 6], ["hair", 4, 2], ["water", 1, 12]],
+]
