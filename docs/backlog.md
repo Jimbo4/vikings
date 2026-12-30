@@ -43,6 +43,8 @@ Piano in fondo a `m2.md`.
 | V4 | "aggiungere nemico raro che è una fenice con drop coda di fenice, che fa risorgere una vita" | Volante, rara, passa e se ne va: premio se la abbatti, nessun danno se scappa. La coda riporta sulla spiaggia un vichingo caduto; con la ciurma completa dà oro | in corso |
 
 ### Gruppo W: Yggdrasil e torri nuove
+Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati, codice da fare dopo il gruppo V.
+
 **W1. L'albero.** "la forma dei talenti di yggdrasil deve essere più come un albero: il primo talento è al centro, e tutti gli altri sono oscurati. Poi quando compro il primo una linea lunga va verso l'alto e una linea lunga va verso il basso (metaforicamente tronco dell'albero astratto) e entrambe si diramano in tre. Sotto i tre rami avranno come potenziamenti nuove torri da sbloccare, all'inizio ce ne sono 3 fra cui scegliere che poi si diramano sotto. Sopra la chioma è divisa in 3 sezioni di cui all'inizio si può scegliere una ciascuna: in alto a sinistra potenziamenti legati ai soldi, in alto al centro sblocca rune e potenziamenti relativi alle rune, in alto a destra potenziamenti generici delle torri (più range, più danno) e varie ed eventuali"
 - Radici: torri. Chioma: soldi, rune, torri in generale. I 20 nodi di oggi si ridistribuiscono; manca un nodo per il danno. I rubini già spesi non si perdono. Stato: da fare.
 

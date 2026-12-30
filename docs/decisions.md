@@ -402,3 +402,12 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Lastre nel livello 2:** oggi non fanno vincere di più. Si riguardano con il Gran Tricheco, che dà loro uno scopo; se non basta si rivede la mappa.
 - **"Senza fusioni" a difficile** al 14-17% nei livelli 2 e 3: accettato fino alle 400 partite finali, dove il traguardo resta 10%.
 - **Livello 3 a 15 minuti:** accettato. La Balena sostituirà uno dei due duelli con la Nave scudata.
+
+## D-058: Yggdrasil a forma d'albero, Ragnarok e il piccolo kraken
+**Data:** 30/12/2026. Richieste dell'utente W1-W3, tavola di ART `sheet_w` (b16a6f0) approvata da GM con correzioni.
+- **Albero:** Tesoretto al centro, tronco in su e in giù, tre rami e tre radici. La distribuzione dei 23 nodi proposta da ART va bene. L'utente dice che gli altri nodi sono "oscurati": quindi **si intravedono**, dischi scurissimi senza icona né prezzo, e l'albero si riconosce fin dall'inizio.
+- **Nomi delle parti:** Monete, Rune, **Potenza** (non "Torri", che si confonde con "Torri nuove", in basso).
+- **Rubini:** l'albero passa da 60 a 76. Prime vittorie 4 / 8 / 14 (erano 4 / 7 / 11), in tutto 78: si completa ancora senza ripetere livelli. Chi ha già vinto riceve la differenza.
+- **Ragnarok** è il nome della torre nera. **Il bianco è pieno**, come chiede l'utente, in una sola dissolvenza lenta; la versione attenuata sta nelle opzioni. Mai due bianchi a meno di 10 secondi: se più torri scaricano insieme, dopo la prima si vede solo l'anello (U-06).
+- **Piccolo kraken:** si posa sull'acqua come una zattera da una casella, con le stesse regole sul passaggio, solo tra un'ondata e l'altra. I tentacoli del Kraken non lo afferrano: è suo cugino.
+- **D-006:** rami e radici a tre punte possono ricordare la runa Algiz, usata dai nazisti dritta e rovesciata. Si esporta solo dopo il controllo di QA.
