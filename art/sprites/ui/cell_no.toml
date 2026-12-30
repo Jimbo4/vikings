@@ -1,46 +1,55 @@
 # The dragged piece cannot land here: red frame and cross, so colour is not the only sign.
-size = [24, 24]
-pivot = [12, 12]
+size = [32, 32]
+pivot = [16, 16]
 [parts.p]
 grid = """
-.rrrrrrrrrrrrrrrrrrrr.
-rrrrrrrrrrrrrrrrrrrrrr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rr..................rr
-rrrrrrrrrrrrrrrrrrrrrr
-.rrrrrrrrrrrrrrrrrrrr.
+.rrrrrrrrrrrrrrrrrrrrrrrrrrrr.
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrr........................rrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+.rrrrrrrrrrrrrrrrrrrrrrrrrrrr.
 """
 [parts.cross]
 grid = """
-rrr....rrr
-rrrr..rrrr
-.rrrrrrrr.
-..rrrrrr..
-...rrrr...
-...rrrr...
-..rrrrrr..
-.rrrrrrrr.
-rrrr..rrrr
-rrr....rrr
+rrr........rrr
+rrrr......rrrr
+rrrrr....rrrrr
+.rrrrr..rrrrr.
+..rrrrrrrrrr..
+...rrrrrrrr...
+....rrrrrr....
+....rrrrrr....
+...rrrrrrrr...
+..rrrrrrrrrr..
+.rrrrr..rrrrr.
+rrrrr....rrrrr
+rrrr......rrrr
+rrr........rrr
 """
 [animations.idle]
-fps = 6
-frames = [
-  [["p", 1, 1], ["cross", 7, 7]],
-]
+frames = [[["p", 1, 1], ["cross", 9, 9]]]

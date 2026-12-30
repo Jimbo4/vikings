@@ -1,33 +1,38 @@
-# The dragged piece can land here: a full gold frame.
-size = [24, 24]
-pivot = [12, 12]
+# The dragged piece can land here: a full gold frame around a cell of the field.
+size = [32, 32]
+pivot = [16, 16]
 [parts.p]
 grid = """
-.jjjjjjjjjjjjjjjjjjjj.
-jjjjjjjjjjjjjjjjjjjjjj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jj..................jj
-jjjjjjjjjjjjjjjjjjjjjj
-.jjjjjjjjjjjjjjjjjjjj.
+.jjjjjjjjjjjjjjjjjjjjjjjjjjjj.
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjj........................jjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+.jjjjjjjjjjjjjjjjjjjjjjjjjjjj.
 """
 [animations.idle]
-fps = 6
-frames = [
-  [["p", 1, 1]],
-]
+frames = [[["p", 1, 1]]]
