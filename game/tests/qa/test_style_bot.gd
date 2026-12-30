@@ -49,7 +49,7 @@ func test_matches_end_and_can_be_repeated() -> void:
 		equal(again.state_hash(), played.state_hash(), "replay with %s" % [style])
 
 
-## Moving ice, wider offers, a rune at the start and the towers of the tree.
+## Another map, wider offers, a rune at the start and the towers of the tree.
 func test_the_second_level_with_the_whole_tree() -> void:
 	var content: Content = content_with()
 	var loadout := Loadout.new()

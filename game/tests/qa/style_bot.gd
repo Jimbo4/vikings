@@ -37,7 +37,7 @@ var _style: Dictionary
 var _value: TowerValue
 var _gold_seen: int = -1
 ## Possible rafts for `_rafts_key`: finding them is slow, and they change only
-## with the grid and its ice. Each one is {"command", "cost", "ways", "cells"}.
+## with the grid. Each one is {"command", "cost", "ways", "cells"}.
 var _rafts: Array[Dictionary] = []
 var _rafts_key: Array = []
 var _raft_wave: int = -1
@@ -121,7 +121,7 @@ func _buy_raft(simulation: Simulation, raft: Dictionary) -> bool:
 
 func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
 	var state: SimState = simulation.state
-	var key: Array = [state.waves_started, state.rafts_bought, state.towers.is_empty(), state.grid.ice]
+	var key: Array = [state.waves_started, state.rafts_bought, state.towers.is_empty(), state.grid.raft]
 	if key != _rafts_key:
 		_rafts_key = key
 		_rafts.clear()

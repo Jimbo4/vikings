@@ -28,10 +28,8 @@ var _content: Content
 ## stands for the types not named. Empty allows all.
 var _weights: Dictionary
 var _use_runes: bool
-## The ways that a boat can draw now, then those that the purchases are judged on, where
-## ice that comes and goes counts in every state. Each one is {"cells", "share"}: the
-## places that it crosses and how likely it is.
-var _present: Array[Dictionary] = []
+## The ways that a boat can draw, each one {"cells", "share"}: the places that it crosses
+## and how likely it is.
 var _ways: Array[Dictionary] = []
 ## The same for who flies.
 var _flights: Array[Dictionary] = []
@@ -54,8 +52,7 @@ func refresh() -> void:
 		return not _content.towers[type]["attack"].is_empty() and _base_weight(type) > 0.0 and not _is_locked(type))
 	_opening = "" if has_choice else _simulation.state.unlocked[0]
 	_exposure.clear()
-	_present = lanes(_simulation.routes())
-	_ways = _ways_with([])
+	_ways = lanes(_simulation.routes())
 	var grid: SimGrid = _simulation.state.grid
 	var flights: Array[Array] = []
 	for columns: Vector2i in FLIGHTS:
@@ -68,38 +65,25 @@ func refresh() -> void:
 
 ## Steps of the average way.
 func route_length() -> float:
-	return mean_length(_present)
+	return mean_length(_ways)
 
 
 static func mean_length(ways: Array[Dictionary]) -> float:
 	return ways.reduce(func(sum: float, way: Dictionary) -> float: return sum + way["share"] * way["cells"].size(), 0.0)
 
 
-## The ways after placing a raft on `cells`, or a tower that melts the ice within
-## `reach` of `warmth`.
-func _ways_with(cells: Array[Vector2i], warmth := Vector2.ZERO, reach: float = 0.0) -> Array[Dictionary]:
-	var grid: SimGrid = _simulation.state.grid
-	var rafts: PackedInt32Array = grid.with_raft(cells)
-	var result: Array[Dictionary] = []
-	var groups: Array = SimGrid.FLOES.values() if grid.has_floes() else [0]
-	for group: int in groups:
-		var ice: PackedByteArray = grid.whole_ice(group)
-		for cell: Vector2i in grid.floes:
-			if SimGrid.center(cell).distance_to(warmth) <= reach or _is_warm(cell):
-				ice[SimGrid.index(cell)] = 0
-		result.append_array(lanes(grid.compute_routes(1, rafts, ice), 1.0 / groups.size()))
-	return result
+## Price of a raft until the last wave: slabs of ice melt, so keeping one means buying it
+## again and again. The gold of the tower on it comes back, and does not count.
+func _rent(cost: int) -> float:
+	var life: int = _simulation.state.level.get("raft_waves", 0)
+	var waves: int = _simulation.state.level["waves"].size() - _simulation.state.waves_started
+	return maxf(cost, 1.0) * (maxf(1.0, float(waves) / life) if life > 0 else 1.0)
 
 
-func _is_warm(cell: Vector2i) -> bool:
-	return _simulation.state.towers.any(func(tower: Tower) -> bool:
-		return _content.towers[tower.type]["melts_ice"] and tower.pos.distance_to(SimGrid.center(cell)) <= tower.profile.attack_range)
-
-
-static func lanes(routes: Array[Array], share: float = 1.0) -> Array[Dictionary]:
+static func lanes(routes: Array[Array]) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for route: Array in routes:
-		result.append({"cells": PackedVector2Array(route.map(func(cell: Vector2i) -> Vector2: return SimGrid.center(cell))), "share": share / routes.size()})
+		result.append({"cells": PackedVector2Array(route.map(func(cell: Vector2i) -> Vector2: return SimGrid.center(cell))), "share": 1.0 / routes.size()})
 	return result
 
 
@@ -113,17 +97,18 @@ func best_raft(rafts: Array[Dictionary], can_build: bool) -> Dictionary:
 	var present: Array[Dictionary] = _ways
 	var before: float = _score(towers, threats)
 	for raft: Dictionary in _most_promising(rafts):
-		_ways = _ways_with(raft["cells"])
+		_ways = raft["ways"]
 		_exposure.clear()
-		var ratio: float = (_score(towers, threats) - before) / maxi(raft["cost"], 1)
+		var rent: float = _rent(raft["cost"])
+		var ratio: float = (_score(towers, threats) - before) / rent
 		for type: String in _content.towers:
-			var cost: int = raft["cost"] + _simulation.build_cost(type)
-			if not can_build or cost > _simulation.state.gold or _weight(type) <= 0.0 or _is_locked(type):
+			var price: int = _simulation.build_cost(type)
+			if not can_build or raft["cost"] + price > _simulation.state.gold or _weight(type) <= 0.0 or _is_locked(type):
 				continue
 			for cell: Vector2i in raft["cells"]:
 				var more: Array[Dictionary] = towers.duplicate()
 				more.append(_new_tower(type, cell))
-				ratio = maxf(ratio, (_score(more, threats) - before) / cost)
+				ratio = maxf(ratio, (_score(more, threats) - before) / (rent + price))
 		if ratio > best.get("ratio", 0.0):
 			best = raft.merged({"ratio": ratio})
 	_ways = present
@@ -141,7 +126,7 @@ func _most_promising(rafts: Array[Dictionary]) -> Array[Dictionary]:
 		for cell: Vector2i in rafts[i]["cells"]:
 			seen = maxf(seen, _cells_near(cell, ways))
 		for tower: Tower in _simulation.state.towers:
-			seen += _cells_near(tower.cell, ways) - _cells_near(tower.cell, _present)
+			seen += _cells_near(tower.cell, ways) - _cells_near(tower.cell, _ways)
 		ranked.append([rafts[i]["cost"] - seen, i])
 	ranked.sort()
 	var result: Array[Dictionary] = []
@@ -180,7 +165,6 @@ func best_purchase(budget: int, max_towers: int, upgrades: bool = true) -> Dicti
 	var threats: Array[Dictionary] = _threats()
 	var before: float = _score(towers, threats)
 	var best: Dictionary = {}
-	var present: Array[Dictionary] = _ways
 	for i: int in towers.size() if upgrades else 0:
 		var tower: Tower = towers[i]["tower"]
 		var cost: int = _simulation.upgrade_cost(tower)
@@ -198,19 +182,12 @@ func best_purchase(budget: int, max_towers: int, upgrades: bool = true) -> Dicti
 		var cost: int = _simulation.build_cost(type)
 		if cost > budget or _weight(type) <= 0.0 or _is_locked(type):
 			continue
-		var melts: bool = _simulation.state.grid.has_floes() and _content.towers[type]["melts_ice"]
 		var helps: bool = _helps_others(type)
 		for cell: Vector2i in _free_cells():
 			var tower: Dictionary = _new_tower(type, cell)
 			var gain: float
-			if melts or helps:
-				if melts:
-					_ways = _ways_with([], SimGrid.center(cell), _reach(tower))
-					_exposure.clear()
+			if helps:
 				gain = _score(towers + ([tower] as Array[Dictionary]), threats) - before
-				if melts:
-					_ways = present
-					_exposure.clear()
 			else:
 				gain = _total(_sums([tower], on_lanes, towers, sums), on_lanes) - before
 			best = _better(best, {"type": BUILD, "tower": type, "cell": cell}, cost, gain)
