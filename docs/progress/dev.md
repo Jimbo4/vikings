@@ -10,7 +10,7 @@
 - [x] 8) mappa del livello 3: rotta media 24,3 passi, 51 caselle di terra, 8 affacciate sul bacino
 - [x] 11) lastre di ghiaccio del giocatore nel livello 2 (D-051, passo 10 di `m2.md`); poi avvisare QA (t7)
 - [ ] 9, dopo 7) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
-- [ ] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
+- [x] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
 - [ ] 6) scelta del livello
 - [ ] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
 - [ ] 10) valori approvati e prova finale unica: avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa
@@ -20,6 +20,8 @@
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
+- Lastre (D-051): sono zattere con un conto di ondate (`SimState.slabs`, `SimIce`); durata in `raft_waves` del livello. Il conto è fermo se la torre sopra ha una runa di gelo (`profile.chill`). Le icone nel pannello sono quelle delle zattere ricolorate (`HomePanel.SLAB`).
+- Fulmine: `SimLightning`, un salto ogni 2 passi, quindi il danno arriva quando si vede il lampo.
 - Tentacoli: `SimTentacles`, campi `limbs` (chi li mette fuori) e `grips` (chi avvolge), `Tower.held_by`. Il Kraken è un Guardiano con `"boss": true`. `wide` nei dati = solo rotte senza strozzature di una casella (`SimGrid.wide_ways`): nella mappa 3 nessuna rotta ammette un corpo 2x2, agli angoli si stringono.
 - Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.
 - Se `godot` con finestra resta fermo prima del primo fotogramma, è il servizio audio del Mac bloccato: aggiungere `--audio-driver Dummy`.
@@ -45,7 +47,7 @@
 - `TREE_SEASON` in `src/app/save_game.gd`: alzarlo restituisce una volta tutti i rubini spesi.
 - Difficoltà e durata: misure in `qa/reports/m2-group-r.md`, valori decisi in D-040.
 - Torri di un livello: `towers` (da subito); quelle dei Guardiani le estrae `Loadout.entrust` dal seme, tra tutte le possedute. `guardian.answers` nel livello e `answers` nella torre dicono a quale quota rispondono; `ContentChecks` rifiuta volanti e immersioni prima della risposta (`SimWaves.threat_from`).
-- Rotte: `src/sim/sim_routes.gd` trova i modi diversi di passare intorno a ogni isola (zattere e ghiaccio compresi, al massimo 6 isole), `SimGrid.ways` li tiene pronti, `SimWaves._choose_way` li sorteggia. Un nemico tiene la sua rotta (`enemy.way`) fino in fondo. `Simulation.routes()` le dà tutte, la più breve per prima.
+- Rotte: `src/sim/sim_routes.gd` trova i modi diversi di passare intorno a ogni isola (zattere e lastre comprese, al massimo 6 isole), `SimGrid.ways` li tiene pronti, `SimWaves._choose_way` li sorteggia. Un nemico tiene la sua rotta (`enemy.way`) fino in fondo. `Simulation.routes()` le dà tutte, la più breve per prima.
 - Volanti: linea retta tra due colonne a caso, escluse le due per lato (`FLIGHT_MARGIN`).
 - Ritmo: `pace` in `rules.json` (secondi di partita per secondo vero). `summary()["seconds"]` è già tempo vero a velocità normale. Nei dati durate, cadenze e velocità restano in secondi di partita; ogni numero mostrato passa da `RealTime.of` (`src/ui/real_time.gd`), che lo converte a tempo vero.
 - Tra due ondate il tempo della partita scorre, ma quando non succede più nulla `Simulation.step(n)` salta in un colpo: riprendere una partita lasciata ferma non costa nulla.
@@ -63,7 +65,7 @@
 - Dopo un clone, o dopo aver aggiunto uno script con `class_name`, serve `godot --headless --path game --import`. Al primo import Godot segnala che mancano le traduzioni: è normale, le sta creando.
 - Tutti i nemici di M1 occupano una casella; percorsi e zattere funzionano già anche con nemici 2x2.
 - Stato `chilled`: esiste sui nemici, non sulle caselle, perché nessuna reazione lo usa a terra.
-- Scelte di DEV non scritte in `vision.md`: i tre colpi di Berkano si dividono l'armatura, altrimenti contro la Nave scudata varrebbero meno di uno; il ghiaccio appena formato non si frantuma nello stesso istante; con la runa sulla singola torre, vendere la torre restituisce le rune; `hp_factor` nelle ondate aumenta la vita dei nemici.
+- Scelte di DEV non scritte in `vision.md`: il ghiaccio appena formato non si frantuma nello stesso istante; con la runa sulla singola torre, vendere la torre restituisce le rune; `hp_factor` nelle ondate aumenta la vita dei nemici.
 - La striscia sotto la barra mostra la prossima ondata con gli sprite ritagliati; se esiste `ui/enemy_<id>` (al massimo 26x17 px) usa quello.
 - `game/build/web` è la versione condivisa: per le prove usare `game/tools/web.sh build CARTELLA` e `serve CARTELLA`.
 - `shoot.gd --title=1` parte dalla schermata iniziale. Il nome in `project.godot` ora è Next Stop Valhalla: `user://` ha cambiato cartella.

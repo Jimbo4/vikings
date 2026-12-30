@@ -1,70 +1,44 @@
 class_name TowerPanel
 extends Control
-## Bottom panel for a tower already built: values with the next grade, sale and
-## upgrade, or the choice of the rune to replace. Touching the field elsewhere closes it.
+## Bottom panel for a tower already built: what it does now and after the upgrade, a line
+## for each rune, sale and upgrade, or the choice of the rune to replace. Touching the
+## field elsewhere closes it.
 
-const VALUES: Dictionary = {"damage": 60.0, "range": 128.0, "cooldown": 204.0}
+const VALUES: Dictionary = {"damage": 59.0, "cooldown": 122.0, "range": 196.0}
+const TEXT_LEFT := 54.0
+const LINE := 12.0
+## Between two slots on the lowest screens, and where the buttons on the right start.
+const SLOT_STEP := 14.0
+const SLOTS := 3
+const BUTTONS := 206.0
 
 var _battle: Battle
 var _figure: Icon
 var _grades: Array[Panel] = []
-var _name: Label
-## The first row of the shop is hidden: the coins are needed here too.
-var _gold: Label
-var _runes: Array[Icon] = []
-## Value name -> [icon, value now, value of the next grade].
-var _values: Dictionary[String, Array] = {}
-var _layers: LayerMarks
-## Behind the runes, when one of them can go back into the bag.
-var _take: Button
-var _price: Label
-var _upgrade: Button
-var _cost: Label
-var _arrow: Icon
-var _coin: Icon
 ## What is seen while choosing the rune to replace, and what is seen otherwise.
 var _exchange := Control.new()
 var _details := Control.new()
 ## Tower, rune and runes of the exchange on screen.
 var _exchange_shown: Array = []
+## What the details were written for, to write them again only when it changes.
+var _shown: Array = []
 
 
 func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_figure = Icon.create(self, Vector2(25, 54), "")
-	for i: int in 4:
-		_grades.append(UiKit.panel(self, Rect2(10 + i * 8, 63, 6, 6), Color.WHITE))
-	Icon.create(self, Vector2(16, 82), "coin")
-	_gold = UiKit.title(self, Vector2(23, 78))
 	for part: Control in [_exchange, _details]:
 		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(part)
-	_name = UiKit.title(_details, Vector2(54, 8))
-	_take = UiKit.button(_details, Rect2(222, 0, 46, UiKit.TOUCH), func() -> void: battle.taking = true, "SoftButton")
-	UiKit.lower_top(_take, 1.0)
-	for i: int in 3:
-		_runes.append(Icon.create(_details, Vector2(231 + i * 13, 11), "slot"))
-	for value: String in VALUES:
-		var now: Label = UiKit.line(_details, Vector2(VALUES[value] + 9.0, 28))
-		now.modulate = Palette.STONE_LIGHT
-		_values[value] = [Icon.create(_details, Vector2(VALUES[value], 31), value), now, UiKit.line(_details, Vector2(0, 28))]
-	_layers = LayerMarks.create(_details, Vector2(200, 11), [])
-	var sell: Button = UiKit.button(_details, Rect2(54, 48, 88, UiKit.TOUCH), battle.sell_selected, "SoftButton")
-	UiKit.line(sell, Vector2(8, 12), tr("ui.sell"))
-	_price = UiKit.title(sell, Vector2(60, 12), "", UiKit.RIGHT)
-	Icon.create(sell, Vector2(68, 16), "coin")
-	_upgrade = UiKit.button(_details, Rect2(146, 48, 120, UiKit.TOUCH), battle.upgrade_selected, "GoldButton")
-	_arrow = Icon.create(_upgrade, Vector2(40, 15), "up")
-	_cost = UiKit.title(_upgrade, Vector2(53, 12))
-	_coin = UiKit.coin_on_gold(_upgrade, Vector2(78, 16))
+	_figure = Icon.create(self, Vector2(25, 39), "")
+	for i: int in 4:
+		_grades.append(UiKit.panel(self, Rect2(10 + i * 8, 43, 6, 6), Color.WHITE))
 
 
 func refresh() -> void:
 	var tower: Tower = _battle.selected
 	if tower == null:
 		return
-	var simulation: Simulation = _battle.simulation
 	_figure.symbol = "towers/" + tower.type
 	var look: String = SpriteSheet.find(_figure.symbol).of_grade("idle", tower.grade)
 	if _figure.animation != look:
@@ -72,26 +46,105 @@ func refresh() -> void:
 		_figure.queue_redraw()
 	for i: int in _grades.size():
 		_grades[i].self_modulate = Palette.SNOW if i < tower.grade else Palette.STONE_DARK
-	_gold.text = str(simulation.state.gold)
 	_exchange.visible = _battle.replacing != "" or _battle.taking
 	_details.visible = not _exchange.visible
 	if _exchange.visible:
 		_show_exchange(tower)
+	else:
+		_show_details(tower)
+
+
+func _show_details(tower: Tower) -> void:
+	var simulation: Simulation = _battle.simulation
+	var s: SimState = simulation.state
+	var can_take: bool = simulation.check({"type": "take_rune", "cell": tower.cell, "slot": 0}) == ""
+	var waves: int = simulation.raft_waves_left(tower.cell)
+	var shown: Array = [tower.id, tower.grade, tower.runes.duplicate(), s.gold, can_take, waves, simulation.sell_value(tower), s.known_bindrunes.size(), _battle.layout.size]
+	if shown == _shown:
 		return
-	_layers.layers = simulation.state.content.towers[tower.type]["attack"]["targets"]
-	_take.visible = simulation.check({"type": "take_rune", "cell": tower.cell, "slot": 0}) == ""
-	_name.text = tr("tower.%s.name" % tower.type)
-	for i: int in _runes.size():
-		_runes[i].symbol = "runes/" + tower.runes[i] if i < tower.runes.size() else "slot"
-	_show_values(tower)
-	_price.text = "+%d" % simulation.sell_value(tower)
+	_shown = shown
+	UiKit.clear(_details)
+	var loose: float = floorf(_battle.layout.gap / 2.0)
+	# News that take a line only when there are any: on low screens they go over the beach.
+	var news: Array[Array] = []
+	var fusions: Array = ShotProfile.bindrunes_of(s.content, tower.runes).map(func(id: String) -> String: return tr("bindrune.%s.name" % id))
+	if not fusions.is_empty():
+		news.append([", ".join(fusions), Palette.GOLD])
+	if waves > 0:
+		news.append([tr("ui.slab_held" if SimIce.is_held(s, s.grid.raft_at(tower.cell)) else "ui.waves_left").format({"waves": waves}), Palette.ICE])
+	var y: float = minf(6.0 + loose, _battle.layout.gap * 2.0 + _battle.layout.below - news.size() * LINE + 4.0)
+	if y < 0.0:
+		UiKit.panel(_details, Rect2(0.0, y - 6.0, BattleLayout.WIDTH, 12.0 - y), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
+	var title: String = tr("tower.%s.name" % tower.type)
+	UiKit.title(_details, Vector2(TEXT_LEFT, y), title)
+	var layers: Array = s.content.towers[tower.type]["attack"]["targets"]
+	LayerMarks.create(_details, Vector2(TEXT_LEFT + UiKit.text_width(title.to_upper(), UiKit.SAGA) + 10.0 + (layers.size() - 1) * LayerMarks.STEP / 2.0, y + 4.0), layers)
+	# The first row of the shop is hidden: the coins are needed here too.
+	UiKit.title(_details, Vector2(258, y), str(s.gold), UiKit.RIGHT)
+	Icon.create(_details, Vector2(265, y + 4.0), "coin")
+	y += LINE
+	UiKit.line(_details, Vector2(TEXT_LEFT, y), tr("tower.%s.desc" % tower.type)).modulate = Palette.STONE_LIGHT
+	for line: Array in news:
+		y += LINE
+		UiKit.line(_details, Vector2(TEXT_LEFT, y), line[0]).modulate = line[1]
+	y += LINE + 2.0 + loose
+	_add_values(tower, y)
+	var top: float = y + LINE + 1.0 + loose
+	_add_slots(tower, top, SLOT_STEP + loose, can_take)
+	_add_buttons(tower, top - 1.0, top + SLOTS * (SLOT_STEP + loose))
+
+
+func _add_values(tower: Tower, y: float) -> void:
+	var s: SimState = _battle.simulation.state
+	var next_grade: int = mini(tower.grade + 1, s.content.towers[tower.type]["grades"].size())
+	var now: Dictionary = _values_of(tower.profile, s.content)
+	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons), s.content)
+	for value: String in VALUES:
+		Icon.create(_details, Vector2(VALUES[value], y + 4.0), value)
+		var text: String = UiKit.number(now[value])
+		UiKit.line(_details, Vector2(VALUES[value] + 8.0, y), text)
+		if next[value] != now[value]:
+			UiKit.line(_details, Vector2(VALUES[value] + 9.0 + UiKit.text_width(text), y), "→" + UiKit.number(next[value])).modulate = Palette.GREEN_LIGHT
+
+
+## What the tower really does, runes included.
+static func _values_of(profile: ShotProfile, content: Content) -> Dictionary:
+	return {"damage": roundf(profile.damage), "range": snappedf(profile.attack_range, 0.1), "cooldown": RealTime.of(content, "cooldown", profile.cooldown_ticks / SimState.TICK_RATE)}
+
+
+## One line for each slot. They are a button when a rune can go back into the bag.
+func _add_slots(tower: Tower, top: float, step: float, can_take: bool) -> void:
+	if can_take:
+		UiKit.button(_details, Rect2(TEXT_LEFT - 3.0, top - 1.0, BUTTONS - TEXT_LEFT, SLOTS * step), func() -> void: _battle.taking = true, "SoftButton").name = "take"
+	for i: int in SLOTS:
+		var middle: float = top + i * step + 6.0
+		var is_full: bool = i < tower.runes.size()
+		Icon.create(_details, Vector2(TEXT_LEFT + 6.0, middle), "runes_small/" + tower.runes[i] if is_full else "slot_empty")
+		if is_full:
+			UiKit.line(_details, Vector2(TEXT_LEFT + 16.0, middle - 4.0), tr("rune.%s.desc" % tower.runes[i]))
+
+
+func _add_buttons(tower: Tower, top: float, bottom: float) -> void:
+	var simulation: Simulation = _battle.simulation
+	var sell: Button = UiKit.button(_details, Rect2(3, bottom - UiKit.TOUCH, 45, UiKit.TOUCH), _battle.sell_selected, "SoftButton")
+	sell.name = "sell"
+	UiKit.line(sell, Vector2(22, 5), tr("ui.sell"), UiKit.CENTER)
+	UiKit.title(sell, Vector2(26, 18), "+%d" % simulation.sell_value(tower), UiKit.RIGHT)
+	Icon.create(sell, Vector2(33, 22), "coin")
 	var cost: int = simulation.upgrade_cost(tower)
-	_upgrade.visible = cost >= 0
-	_upgrade.disabled = simulation.check({"type": "upgrade", "cell": tower.cell}) != ""
-	_cost.text = str(cost)
-	UiKit.on_gold([_arrow, _cost, _coin], not _upgrade.disabled)
-	for part: Control in [_arrow, _cost, _coin]:
-		UiKit.dim(part, _upgrade.disabled)
+	if cost < 0:
+		return
+	var upgrade: Button = UiKit.button(_details, Rect2(BUTTONS, top, 61, bottom - top), _battle.upgrade_selected, "GoldButton")
+	upgrade.disabled = simulation.check({"type": "upgrade", "cell": tower.cell}) != ""
+	var middle: float = floorf((bottom - top) / 2.0)
+	var price: Label = UiKit.title(upgrade, Vector2(33, middle + 9.0), str(cost), UiKit.RIGHT)
+	var parts: Array[Control] = [
+		Icon.create(upgrade, Vector2(30, middle - 14.0), "up"), UiKit.title(upgrade, Vector2(30, middle - 5.0), tr("ui.upgrade"), UiKit.CENTER),
+		price, UiKit.coin_on_gold(upgrade, Vector2(41, middle + 13.0)),
+	]
+	UiKit.on_gold(parts, not upgrade.disabled)
+	for part: Control in parts:
+		UiKit.dim(part, upgrade.disabled)
 
 
 ## One button for each rune of the tower: the one touched is lost, or goes back into
@@ -117,25 +170,3 @@ func _show_exchange(tower: Tower) -> void:
 		var command: Dictionary = {"type": "inscribe", "rune": _battle.replacing, "cell": tower.cell, "slot": i}
 		button.disabled = tower.runes[i] == _battle.replacing or _battle.simulation.check(command) != ""
 		UiKit.dim(button, button.disabled)
-
-
-func _show_values(tower: Tower) -> void:
-	var s: SimState = _battle.simulation.state
-	var grades: Array = s.content.towers[tower.type]["grades"]
-	var next_grade: int = mini(tower.grade + 1, grades.size())
-	var now: Dictionary = _values_of(tower.profile, grades[tower.grade - 1], s.content)
-	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons), grades[next_grade - 1], s.content)
-	for value: String in _values:
-		var parts: Array = _values[value]
-		parts[1].text = UiKit.number(now[value])
-		parts[2].text = _next(now, next, value)
-		parts[2].position.x = parts[1].position.x + UiKit.text_width(parts[1].text) + 1.0
-
-
-## What the tower really does, runes included.
-static func _values_of(profile: ShotProfile, grade: Dictionary, content: Content) -> Dictionary:
-	return {"damage": roundf(profile.damage), "range": snappedf(profile.attack_range, 0.1), "cooldown": RealTime.of(content, "cooldown", profile.cooldown_ticks / SimState.TICK_RATE)}
-
-
-static func _next(now: Dictionary, next: Dictionary, value: String) -> String:
-	return "" if now[value] == next[value] else "→" + UiKit.number(next[value])

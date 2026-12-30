@@ -188,9 +188,11 @@ ui.raft,Raft,Zattera
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
 ui.slab,Ice slab,Lastra
 ui.slab_hint,Holds towers and blocks boats. Melts after {waves} waves.,Regge le torri e blocca le barche. Si scioglie dopo {waves} ondate.
+ui.slab_held,Isa keeps this slab frozen,Isa tiene ghiacciata la lastra
 ui.waves_left,Waves left: {waves},Ondate rimaste: {waves}
 ui.remove,Remove,Togli
 ui.sell,Sell,Vendi
+ui.upgrade,Upgrade,Potenzia
 ui.choose_rune,Choose a rune,Scegli una runa
 ui.new_bindrune,New bindrune!,Nuova bindrune!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."

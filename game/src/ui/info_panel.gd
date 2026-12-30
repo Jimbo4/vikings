@@ -58,22 +58,12 @@ func _explain_tower(type: String, cost: int) -> void:
 	var layers: Array = data["attack"]["targets"]
 	var marks: float = LEFT + UiKit.text_width(title.to_upper(), UiKit.SAGA) + 10.0
 	LayerMarks.create(_page, Vector2(marks + (layers.size() - 1) * LayerMarks.STEP / 2.0, 12), layers)
-	var y: float = _write(23.0, tr("tower.%s.short" % type))
+	var y: float = _write(24.0, tr("tower.%s.desc" % type)) + 6.0
 	var profile: ShotProfile = ShotProfile.build(s.content, type, 1, [] as Array[String], s.boons)
 	var values: Dictionary = {"damage": roundf(profile.damage), "cooldown": RealTime.of(s.content, "cooldown", data["grades"][0]["cooldown"]), "range": snappedf(profile.attack_range, 0.1)}
-	# After two lines of text the rest stands closer.
-	var gap: float = 5.0 if y <= 23.0 + LINE else 1.0
 	for value: String in NUMBERS:
-		Icon.create(_page, Vector2(NUMBERS[value], y + gap + 3.0), value)
-		UiKit.title(_page, Vector2(NUMBERS[value] + 10.0, y + gap), UiKit.number(values[value]))
-	y += LINE + gap + (2.0 if gap > 1.0 else 1.0)
-	for tone: String in ["good", "bad"]:
-		for i: int in range(1, 4):
-			var key: String = "tower.%s.%s.%02d" % [type, tone, i]
-			if tr(key) != key:
-				UiKit.title(_page, Vector2(LEFT, y), "+" if tone == "good" else "-").modulate = Palette.GREEN if tone == "good" else Palette.RED_LIGHT
-				UiKit.line(_page, Vector2(LEFT + 12.0, y), RealTime.fill(tr(key), data["attack"], s.content))
-				y += LINE
+		Icon.create(_page, Vector2(NUMBERS[value], y + 3.0), value)
+		UiKit.title(_page, Vector2(NUMBERS[value] + 10.0, y), UiKit.number(values[value]))
 
 
 ## With one copy on a tower, then with two.

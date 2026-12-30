@@ -45,5 +45,6 @@ func advance(clock: float, real_clock: float, blend: float) -> void:
 	terrain.advance(real_clock)
 	ice.advance(clock)
 	planning.advance(real_clock)
+	actors.real_clock = real_clock
 	actors.advance(clock, blend)
 	shore.advance(clock)

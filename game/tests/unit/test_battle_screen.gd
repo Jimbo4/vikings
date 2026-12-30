@@ -138,7 +138,7 @@ func test_touch_explains_and_drag_buys() -> void:
 	s.gold = 100
 	_battle.advance(0.0)
 	var before: int = _battle.simulation.state_hash()
-	for card: Array in [["towers/spearman", tr("tower.spearman.short")], ["runes/isa", tr("rune.isa.desc")], ["?", tr("ui.tower_to_come")]]:
+	for card: Array in [["towers/spearman", tr("tower.spearman.desc")], ["runes/isa", tr("rune.isa.desc")], ["?", tr("ui.tower_to_come")]]:
 		_tap_button(card[0])
 		check(_battle._panels.info.visible and not _battle._panels.home.visible, card[0] + ": the explanation takes the place of the shop")
 		check(_player.has_text(card[1]), card[0])
@@ -627,4 +627,68 @@ func test_wave_button_waits_for_the_last_enemy_in_sight() -> void:
 	check(not button.disabled, "gold again")
 	_tap_button("play")
 	equal(s.waves_started, 2, "the next wave")
+	_close()
+
+
+## D-048: numbers with those of the next grade, a line for each rune, the fusion, and
+## nothing out of the screen on the lowest one.
+func test_tower_panel_tells_everything() -> void:
+	for language: String in ["it", "en"]:
+		TranslationServer.set_locale(language)
+		_open(Vector2i(270, 480))
+		var s: SimState = _battle.simulation.state
+		for type: String in s.content.towers:
+			s.gold = 1000
+			s.hand.assign([type])
+			s.unlocked.assign([type])
+			_battle.play({"type": "build", "tower": type, "cell": ROCK})
+			for runes: Array in [[], ["raidho", "berkano", "kenaz"], ["isa", "hagalaz", "laguz"], ["thurisaz", "ansuz", "uruz"]]:
+				s.tower_at[ROCK].runes.assign(runes)
+				SimCommands.refresh_profiles(s)
+				_battle.simulation.take_events()
+				_battle.selected = s.tower_at[ROCK]
+				_battle.advance(0.0)
+				check(_player.has_text(tr("tower.%s.desc" % type)) and _player.has_text(tr("ui.upgrade")), "%s: line and button" % type)
+				for rune: String in runes:
+					check(_player.has_text(tr("rune.%s.desc" % rune)), "%s: %s" % [type, rune])
+				if runes.has("berkano"):
+					check(_player.has_text("%s, %s" % [tr("bindrune.muspell_fan.name"), tr("bindrune.flock.name")]), "both fusions")
+				_check_labels(language + " " + type)
+			_battle.selected = null
+			_battle.play({"type": "sell", "cell": ROCK})
+		_close()
+	TranslationServer.set_locale("it")
+
+
+## No text of the open tower panel leaves the screen or runs over another one.
+func _check_labels(where: String) -> void:
+	var places: Array[Rect2] = []
+	for label: Label in _battle._panels.tower.find_children("*", "Label", true, false):
+		if not label.is_visible_in_tree() or label.text == "":
+			continue
+		var font: Font = label.get_theme_font("font")
+		var text: String = label.text.to_upper() if label.uppercase else label.text
+		var place := Rect2(label.global_position, Vector2(UiKit.text_width(text, font), 8.0))
+		if label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT:
+			place.position.x += label.size.x - place.size.x
+		elif label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER:
+			place.position.x += (label.size.x - place.size.x) / 2.0
+		check(place.position.x >= 0.0 and place.end.x <= 270.0 and place.end.y <= 480.0, "%s, out of the screen: %s" % [where, text])
+		for other: Rect2 in places:
+			check(not other.grow(-1.0).intersects(place), "%s, over another: %s" % [where, text])
+		places.append(place)
+
+
+## The arrow is only for who has time to look at it.
+func test_upgrade_arrows_only_between_waves_and_in_pause() -> void:
+	_open()
+	_battle.play({"type": "build", "tower": "spearman", "cell": ROCK})
+	_battle.advance(0.0)
+	check(_battle._field.actors.shows_upgrades, "before the first wave")
+	_battle.call_wave()
+	_play(0.5)
+	check(not _battle._field.actors.shows_upgrades, "not during the wave")
+	_battle.toggle_pause()
+	_battle.advance(0.0)
+	check(_battle._field.actors.shows_upgrades, "in pause")
 	_close()

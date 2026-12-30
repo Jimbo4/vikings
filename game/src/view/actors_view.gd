@@ -16,6 +16,10 @@ const RUNE_STEP := 10.0
 
 ## The tower of this cell is still in the air: see DraggedPiece.
 var falling_cell := SimGrid.NO_CELL
+## An arrow over the towers that the gold in hand can upgrade: the player has time to look
+## at it. It moves also while the game is paused.
+var shows_upgrades := false
+var real_clock: float = 0.0
 ## Enemies on the shore, waiting for the vikings to land on them.
 var arrivals := Arrivals.new()
 var motion := Motion.new()
@@ -122,7 +126,18 @@ func _draw() -> void:
 			_enemies.draw_health(enemy)
 		if enemy.elite != "":
 			_enemies.draw_elite_rune(enemy)
+	if shows_upgrades:
+		_draw_upgrades()
 	numbers.draw(self, layout, motion.clock)
+
+
+func _draw_upgrades() -> void:
+	var arrow: SpriteSheet = SpriteSheet.find("ui/upgrade")
+	for tower: Tower in motion.simulation.state.towers:
+		if tower.cell != falling_cell and motion.simulation.check({"type": "upgrade", "cell": tower.cell}) == "":
+			var sheet: SpriteSheet = SpriteSheet.find("towers/" + tower.type)
+			var head: float = sheet.height(sheet.of_grade("idle", tower.grade))
+			arrow.draw(self, arrow.frame_at("idle", real_clock), layout.to_canvas(tower.pos) + TOWER_DROP - Vector2(0.0, head + 1.0))
 
 
 func _draw_zone(zone: Zone) -> void:
