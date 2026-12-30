@@ -1,0 +1,8 @@
+# Zone boiling_steam (loyly): warm steam.
+generator = "effects.cloud"
+pivot = [19, 19]
+[params]
+ramp = "6i"
+puffs = [[9, 19, 5.5], [17, 11, 7], [28, 15, 6.5], [18, 23, 6.5], [30, 24, 4.5]]
+size = 38
+fps = 8

@@ -1,0 +1,39 @@
+# Zone wet: broad ripples, one group per cell.
+size = [32, 32]
+pivot = [16, 16]
+outline = ""
+[parts.big]
+grid = """
+.....eeeeeeee.....
+...eeeeeeeeeeee...
+.eeeee......eeeee.
+eee............eee
+ee..............ee
+ee..............ee
+eee............eee
+.eeeee......eeeee.
+...eeeeeeeeeeee...
+.....eeeeeeee.....
+"""
+[parts.mid]
+grid = """
+...eeeeee...
+.eeeeeeeeee.
+eeee....eeee
+ee........ee
+ee........ee
+eeee....eeee
+.eeeeeeeeee.
+...eeeeee...
+"""
+[parts.dot]
+grid = """
+ff
+ff
+"""
+[animations.loop]
+fps = 3
+frames = [
+  [["mid", 3, 3], ["mid", 18, 9], ["mid", 6, 21], ["dot", 25, 3], ["dot", 24, 24]],
+  [["big", 0, 1], ["big", 13, 19], ["dot", 25, 7], ["dot", 5, 21]],
+]

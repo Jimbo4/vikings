@@ -20,6 +20,7 @@
    - [x] Sprite entro A-08: torri 28x32, nemici comuni 28, grandi 36 (stesso riquadro e stesso perno di prima). Più stacco dall'acqua: schiuma più larga per ammiraglia, contrabbandiere e brulotto, bordo chiaro per brulotto e drago.
    - [x] Tavola finale per GM: `art/build/sheet_t_3.png`, tre schermate nelle proporzioni vere.
    - [x] Quattro correzioni di GM alla tavola (docs/m2.md): torre vera sott'acqua, niente sopra le caselle edificabili, cenere chiara nel vulcano, pulsante dell'ondata senza "+1".
+   - [x] Effetti a misura di casella: `zone_*` e `horn_wave` a 32 px in `sprites/next/effects`, stessi nomi.
    - [ ] Esportazione quando DEV ha le caselle da 32 px: spostare `sprites/next` al suo posto, cancellare `sprites/tiles`, stringere le classi in `sizes.toml` ai valori di A-08, aggiornare STYLE e le scene `field_*`.
 
 **Per DEV, da T2** (riferimento nel codice: `pix/world.py`):
@@ -27,6 +28,8 @@
 - Griglia doppia come oggi, con 32 maschere: 16 + 16 per la seconda variante, alternata con `(c * 3 + r) % 2`. Tutta la terra si disegna **6 px più in basso** delle caselle; `deep` no.
 - Tipo di sponda: `World.kind`; massi dove il tipo cambia: `World.seams`; blocchi `block_LxA`, perno al centro delle caselle coperte.
 - Blocchi delle scogliere: animazione `tall` solo se tutte le caselle subito sopra il blocco sono `X` o fuori mappa, altrimenti `low`, che resta dentro le sue caselle. Il fumo esce solo dai `tall` che hanno libere anche le caselle della seconda riga sopra (`World.mountains`). L'acqua conta come edificabile: può arrivarci una zattera.
+- Scala dell'interfaccia, sopra tutto il campo, come oggi: numeri del danno, rune ai piedi delle torri, runa delle élite, freccia del potenziamento, barre della vita. Tutto il resto sta nel campo, a 3/4.
+- `horn_wave`: 11 fotogrammi invece di 7, primo raggio e crescita uguali (16 e 9 px), quindi `WAVE_START` e `WAVE_GROWTH` non cambiano. Ora copre anche la portata del quarto grado (3,2 caselle), che oggi supera l'ultimo fotogramma.
 - `shore` (360x72, 4 fotogrammi) è alla scala dell'interfaccia, centrata: sostituisce la sabbia.
 - Aria: `spring/petal`, `winter/flake`, `volcano/spark` cadono o salgono a caso, pochi; `volcano/smoke` esce dai crateri, posizioni in `CRATERS` (`pix/gen/heights.py`).
 - Niente `raft` in inverno: c'è `winter/slab`. Una lastra in stato `trace` non ha `coast` intorno; sopra la traccia `effects/tower_under`.

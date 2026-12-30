@@ -1,0 +1,55 @@
+# Zone frozen: a sheet of ice broken in three uneven floes, one per cell.
+size = [34, 34]
+pivot = [17, 17]
+outline = "c"
+[parts.ice]
+grid = """
+......ffffffffffffff............
+......ffffffffffffff............
+...fffffffffffffffff......ffff..
+..ffffffffffffffffff....fffffff.
+..fffffffffffffffff....ffffffff.
+..fffffffffffffffff....ffffffff.
+fffffffffffffffffff....fffffffff
+ffffffffffffffffff....ffffffffff
+ffffffffffffffffff....ffffffffff
+ffffffffffffffffff....ffffffffff
+ffffffffffffffff....ffffffffffff
+fffffffffffffff.....ffffffffffff
+fffffffffffffff.....ffffffffffff
+fffffffffffffff.....ffffffffffff
+ffffffffffffff.....eeeeeffffffff
+ffffffffffffff.....eeeeeeeeeeeff
+fffffffffffffff.........eeeeeeee
+fffffffffffffff.........eeeeeeee
+fffffffffffffff...............ee
+ffffffffffffff....ff............
+ffffffffffffff....ffffffff......
+ffffffffffffff....ffffffff......
+ffffffffffff....fffffffffffffff.
+ffffffffffff....ffffffffffffffff
+fffffffffff....fffffffffffffffff
+fffffffffff....fffffffffffffffff
+ffffffffff.....fffffffffffffffff
+..ffffffff....fffffffffffffffff.
+...eeeff......fffffffffffffeee..
+...eeeff......fffffffffffffeee..
+...eeeff....eeeeeeeeeeeeeeeeee..
+............eeeeeeeeeeeeeee.....
+"""
+[parts.glint]
+outline = ""
+grid = """
+66..
+6666
+6666
+..66
+"""
+[animations.loop]
+fps = 4
+frames = [
+  [["ice", 1, 1]],
+  [["ice", 1, 1], ["glint", 6, 7]],
+  [["ice", 1, 1]],
+  [["ice", 1, 1], ["glint", 22, 23]],
+]
