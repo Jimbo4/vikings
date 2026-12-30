@@ -279,6 +279,10 @@ Dopo il titolo, tre scelte: **Livelli**, **Yggdrasil**, **Edda perduta**.
 - **Livelli:** titolo "Scegli il livello", il nome del livello e le **tre difficoltà sempre visibili**, ognuna con i rubini che si guadagnano. Due frecce, a sinistra e a destra, dicono che ce ne sono altri; si può anche scorrere (D-048). Lo sfondo è un'illustrazione semplice che racconta il luogo, non la mappa vera.
 - **Edda perduta** (`The Lost Edda`): il vecchio libro delle saghe, con pagine di pergamena consumate che si **sfogliano**. Raccoglie torri, mostri, rune e fusioni; ciò che non si è ancora visto è una pagina strappata. Ogni pagina mostra il disegno animato e i **numeri veri**, letti dai dati del gioco: danno, cadenza, portata, quote ed effetti per ogni grado; vita, velocità e vichinghi persi per i nemici; valori delle rune ai due livelli. Niente battute: qui si viene a capire.
 
+## Boss
+
+Un boss arriva da solo a fine ondata, annunciato per nome, con una **barra della vita in alto divisa in tacche: una per ogni vichingo che porterebbe via** (2, il Kraken 5). Ogni tacca spezzata salva un vichingo, anche se il boss arriva a riva (D-054). A medio ce ne sono tre, alle ondate 16, 18 e 20.
+
 ## Un mondo per livello
 
 Ogni livello si riconosce a colpo d'occhio, anche in miniatura (D-048). Cambiano rocce, terra, acqua, sponde, riva e piccoli dettagli animati; non cambiano torri, nemici e ciurma, che devono staccarsi bene da ogni sfondo.

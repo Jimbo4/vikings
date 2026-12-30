@@ -369,3 +369,13 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Vichinghi a medio:** il traguardo di 2-4 **resta**, lo ha chiesto l'utente. Con questi valori sono circa 7: T1 esce così, dichiarandolo, e QA cerca la soluzione nella forma della partita, non nella vita dei nemici: prime ondate più facili, ultime più dure, con perdite distribuite invece che fatali. Il Kraken, che non passa mai, deve diventare una vera minaccia.
 - **Inesperto a difficile nel livello 2** (4 su 30): si ricontrolla nelle partite di fine milestone.
 - **Lastre e zattere** rendono poco (45% contro 39%, G-29 chiede 20 punti): aperto, si riguarda nello stesso giro.
+
+## D-054: boss con la vita a tacche
+**Data:** 30/12/2026. Risposta a `qa/reports/m2-medium-shape.md` (ce86eca). L'utente vuole che medio si vinca quasi sempre ma con poche vite.
+- **Approvata la forma di QA:** a medio ondate centrali più dolci e tre duelli alle ondate 16, 18 e 20. Nuovo dato `hp_factor` del guardiano.
+- **Regola nuova, di GM:** i boss hanno la vita divisa in **tacche, una per ogni vichingo che porterebbero via** (2, il Kraken 5). Ogni tacca spezzata salva un vichingo, anche se il boss arriva a riva. Senza questa regola un principiante perderebbe quasi sempre 2 vichinghi qualunque cosa faccia: sarebbe un'altra invulnerabilità, come quella tolta con D-049. Così ogni colpo serve e si vede.
+- Il massimo di 2 vichinghi per i nemici grandi, chiesto dall'utente, resta.
+- **Il Kraken deve essere un vero finale a ogni difficoltà:** a facile si batte quasi sempre ma la lotta si vede, a difficile può passare.
+- **Aquile:** non si toccano. La soglia "una torre sola" (30%) passa da medio a difficile e diventa "mai meglio dell'esperto con tutte le torri".
+- **Zattere e lastre:** nei livelli 1 e 2 non fanno vincere di più perché le mappe non hanno stretti da chiudere (ipotesi di QA, che questo gruppo verifica). Si rivedono le due mappe; G-29 resta valido per tutti i livelli.
+- **Difficile:** 2,5 / 2,4 / 2,5 e ondata 11 più dolce, come proposto; si ricontrolla nello stesso giro.
