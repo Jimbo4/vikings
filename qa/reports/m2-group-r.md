@@ -68,6 +68,27 @@ Le ultime due righe sono misurate con la proposta e `hp_factor` 2,6. Nei 1.413 i
 | Media | Raidho dà solo +15% di portata alle torri che inseguono già (Idolo, Totem, Picco, Quercia) | Più portata per grado, da misurare |
 | Bassa | Isa con Laguz sulla stessa torre, insieme a una terza runa: il gelo immediato fa scattare prima l'immunità e il controllo cala fino al 31% | Da rivedere con il nodo di Laguz |
 
+## Misura breve sui valori di D-040
+
+Commit 7520e82 (valori di 1e0039f), livello 1, 40 partite per caso. Il bot conta la portata in più delle torri su zattera.
+
+| Caso | Esito |
+|---|---|
+| Medio, `example` | 40%, 6:02: nel traguardo |
+| Difficile, `mixed` / `no_rafts` | 55% / 48% |
+| Difficile, solo Raidho | 0%, si ferma in media all'ondata 5,2: nessun miglioramento misurabile |
+| Difficile, solo Uruz | 38% (era 70%); solo Isa 60%, le altre al massimo 2% |
+| `test_rune_sum.gd` | Verde. La scena in movimento ora è la media di cinque velocità fisse |
+
+**`raft_reach` 0,25 non basta.** Con 40 partite una differenza di 7 punti si confonde con il caso, quindi ho giocato 160 partite per valore (errore sulla differenza ±11 punti). Senza zattere: 54%.
+
+| `raft_reach` | 0,25 | 0,5 | 0,6 | 0,75 | **0,85** | 1,0 |
+|---|---|---|---|---|---|---|
+| Vittorie di `mixed` a difficile | 45% | 58% | 61% | 64% | **77%** | 82% |
+| Differenza con `no_rafts` | -9 | +4 | +7 | +10 | **+23** | +28 |
+
+**Proposta: `raft_reach` 0,85**, il più basso tra quelli provati che supera i 15 punti. Conseguenza: `mixed` a difficile sale al 77%, sopra il traguardo di 40-60%.
+
 ## Come ripetere
 
 `qa/balance.py --difficulty hard example mixed no_rafts random_cells`, con `--set` per i valori; `game/tests/qa/rune_worth.gd` per rune ed élite; `game/tests/qa/rune_lab.gd` per gli insiemi.

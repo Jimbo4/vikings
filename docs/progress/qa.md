@@ -21,12 +21,13 @@
 - M2 gruppo B, punto 1: il bot gioca il livello 2 (valuta la rotta con entrambi i gruppi di lastre, sa che il Braciere scioglie), usa nodi, offerte di 1-3 rune e cambio d'offerta. `rune_measure.gd` prova Laguz, spinte e torri che colpiscono solo i volanti.
 - M2 gruppo R, punto 1: il tocco su Medio perso dopo la vittoria è un difetto della prova, non del gioco. Se il mouse vero si muove sulla finestra tra pressione e rilascio, Godot annulla il tocco (riprodotto sempre, anche in e65d6c1). `real_launch.gd` ora ignora il puntatore vero.
 - M2 gruppo R, punto 2: `qa/reports/m2-group-r.md`, su 6b5c9ce. Bot adeguato (rune sulla singola torre, élite, immersione, Idolo e Totem), stili `random_cells` e `detour`, nuovo `rune_worth.gd`. Proposta accettata (D-040). `real_launch.gd` adeguato a menù, sacca e sostituzione delle rune.
+- Misura breve sui valori di D-040 fatta: stesso rapporto, ultima sezione.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Quando DEV avvisa che i valori di D-040 sono su `main`: solo livello 1, 40 partite per caso: difficile `mixed` e `no_rafts`, medio `example`, difficile con solo Raidho e solo Uruz (`rune_worth.gd --only=runes`). Prima il bot deve contare la portata in più delle torri su zattera (`raft_reach`) in `tower_value.gd`. Se le zattere danno meno di 15 punti, proporre solo il valore giusto di `raft_reach`. Se `test_rune_sum.gd` fallisce ancora, dirlo a DEV.
+- [ ] Aspettare GM su `raft_reach` 0,85 (in fondo a `qa/reports/m2-group-r.md`): porta `mixed` a difficile al 77%, quindi forse va ritoccato anche `hp_factor`.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere
@@ -35,4 +36,4 @@ Niente.
 - Il bot può crollare per un cambio di apertura: un salto grande va controllato con le mosse (`--history`) prima di crederci.
 - Da rivedere in Q3: ombra del masso e barra della vita; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.
 - Dove `mixed` vince il 100% i confronti tra stili non dicono nulla: si alza `hp_factor` finché vince circa metà.
-- `test_rune_sum.gd` fallisce per un difetto vero, segnalato: Thurisaz sul Totem.
+- Una differenza di 15 punti tra due stili non si vede con 40 partite: ne servono almeno 160 per stile, su due gruppi di semi (con 80 un +14 è sparito sui semi nuovi).
