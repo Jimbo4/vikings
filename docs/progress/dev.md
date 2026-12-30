@@ -7,7 +7,7 @@
 - [x] 1) acque profonde, livello 3 con le tre difficoltà, sblocco
 - [x] 2) Arpione e il suo nodo
 - [x] 3) Kraken, tentacoli, anteprime, Edda; avvisare GM e QA
-- [ ] 4) grafica e suoni sono già collegati; restano i valori dopo il giro di QA e la prova finale unica (avvio vero, browser, 60 fps con il Kraken)
+- [ ] 4) grafica e suoni sono già collegati; Kraken, Edda e scheda del livello guardati a 270x480 e 270x585 (12ef908); restano i valori approvati da GM dopo il giro di QA e la prova finale unica (avvio vero, browser, 60 fps con il Kraken)
 
 **Prossimo passo:** il primo senza spunta.
 
