@@ -13,7 +13,7 @@
 **In corso, gruppo V** (`docs/m2.md`, D-056). Finché U non è online niente di V nelle ondate; l'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
 2. [x] Re Castoro: campo `gnaws`, `SimActs.shortest_way` (zattere vuote come acqua, sempre la strada più breve: così si sa dove passa), `TerrainView.show_gnawed`. Guardato nel livello 1.
-3. [x] Gran Tricheco: campo `charge` (`aim`, `slide`, `stun` in `SimActs`), `SimIce.strike` (il primo urto incrina la lastra, il secondo la rompe). Guardato nel livello 2; stelle `effects/stars_big` quando è stordito.
+3. [x] Gran Tricheco: campo `charge` (`aim`, `slide`, `stun` in `SimActs`), `SimIce.strike` (l'urto rompe subito la lastra, salvo runa di gelo). Guardato nel livello 2; stelle `effects/stars_big` quando è stordito.
 4. [ ] Dopo l'uscita di U: ondate, `visitor` nei tre livelli, pagine dell'Edda (frasi `good`/`bad`, `pose` e simili in `RealTime.SECONDS`), annunci, `effects/stars` sopra le torri spente al posto del fumo. Poi avvisare QA.
 5. [ ] Valori e prova finale unica.
 

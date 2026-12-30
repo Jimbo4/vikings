@@ -28,13 +28,9 @@ static func is_cracking(s: SimState, raft: int) -> bool:
 	return s.slabs.get(raft, 0) == 1 and not s.grid.melted.has(raft) and not is_held(s, raft)
 
 
-## Something big has hit it: a whole slab cracks, a cracked one breaks at once. The cold of
-## a rune saves it.
+## Something big has hit it: it breaks at once, unless the cold of a rune saves it.
 static func strike(s: SimState, raft: int) -> void:
 	if not s.slabs.has(raft) or s.grid.melted.has(raft) or is_held(s, raft):
-		return
-	if not is_cracking(s, raft):
-		s.slabs[raft] = 1
 		return
 	_turn(s, raft)
 	# The wave that is going on does not count.

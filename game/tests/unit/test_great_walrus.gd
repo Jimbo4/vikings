@@ -47,7 +47,7 @@ func test_it_aims_slides_and_stays_stunned() -> void:
 	check(since[SimActs.STUN] - since[SimActs.SLIDE] < 30, "fast")
 
 
-func test_a_slab_stops_it_and_cracks() -> void:
+func test_a_slab_stops_it_and_breaks() -> void:
 	var slab: Array = [Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5)]
 	var scene: Array = _lab(POOL, [slab])
 	var lab: Simulation = scene[0]
@@ -55,7 +55,7 @@ func test_a_slab_stops_it_and_cracks() -> void:
 	walrus.act_wait = 1000
 	while walrus.act != SimActs.STUN:
 		lab.step()
-	equal([walrus.cell, lab.state.slabs[0]], [Vector2i(4, 4), 1], "stopped before it, and it cracks")
+	equal([walrus.cell, lab.is_melted(slab[0])], [Vector2i(4, 4), true], "stopped before it, and it breaks")
 	equal(count_events(lab.take_events(), "crashed", {"slab": true}), 1, "with a bang")
 	lab.step(60)
 	check(walrus.alive and walrus.act == "", "and it goes on")
@@ -83,11 +83,9 @@ func _struck(times: int, runes: Array) -> Simulation:
 	return lab
 
 
-func test_the_second_blow_breaks_the_slab_and_sinks_its_tower() -> void:
+func test_a_blow_breaks_the_slab_and_sinks_its_tower() -> void:
 	var lab: Simulation = _struck(1, [])
-	check(not lab.state.towers[0].sunk and SimIce.is_cracking(lab.state, 0), "the first only cracks it")
-	lab = _struck(2, [])
-	check(lab.state.towers[0].sunk and lab.is_melted(WIDE[0]), "the second sends it under, tower and all")
+	check(lab.state.towers[0].sunk and lab.is_melted(WIDE[0]), "under water, tower and all")
 	equal(count_events(lab.take_events(), "ice_melted"), 1, "seen and heard")
 	var walrus: Enemy = lab.state.enemies[-1]
 	check(SimGrid.route(walrus.way, walrus.cell).has(Vector2i(4, 5)) or SimGrid.route(walrus.way, walrus.cell).has(Vector2i(5, 5)), "and he goes that way")
