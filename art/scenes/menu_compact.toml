@@ -1,4 +1,5 @@
 # The menu when a match is waiting, on a 16:9 phone: Continue takes the gold.
+world = "spring"
 fjord = [
   "XXXR.E.RXXX",
   "XXXR.E.RXXX",

@@ -1,6 +1,6 @@
 """The worlds of the levels (D-048): banks, sea and cliffs on cells of 32 px.
 
-Land uses the dual grid of `terrain`: a tile lies between four cells and its index says which ones are land
+Land uses a dual grid: a tile lies between four cells and its index says which ones are land
 (1 = top left, 2 = top right, 4 = bottom left, 8 = bottom right). Every world has three kinds of bank with the same
 coastline, so any of them can stand next to any other; a boulder hides the seam. The inside of the land stays
 empty: towers go there.
@@ -9,7 +9,7 @@ import math
 
 from ..canvas import NEIGHBOURS, Canvas
 from ..palette import CLEAR, INK
-from .terrain import _corner, _hash
+from .shapes import _corner, _hash
 
 TILE = 32
 HALF = TILE / 2

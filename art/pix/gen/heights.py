@@ -7,7 +7,7 @@ import math
 
 from ..canvas import Canvas
 from ..palette import CLEAR
-from .terrain import _hash, _holds
+from .shapes import _hash, _holds
 
 TILE = 32
 RISE = 26  # how far a drawing may rise above its cells

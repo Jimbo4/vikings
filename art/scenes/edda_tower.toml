@@ -50,18 +50,18 @@ colour = "d"
 line = [132, 242, 144, 242]
 colour = "d"
 [[ui]]
-sprite = "tiles/raft"
+sprite = "spring/raft"
 animation = "mask"
 frame = 2
-at = [60, 195]
+at = [56, 195]
 [[ui]]
-sprite = "tiles/raft"
+sprite = "spring/raft"
 animation = "mask"
 frame = 8
-at = [84, 195]
+at = [88, 195]
 [[ui]]
 sprite = "catapult"
-at = [60, 200]
+at = [56, 200]
 animation = "attack_1"
 frame = 1
 [[ui]]

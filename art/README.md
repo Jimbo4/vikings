@@ -6,10 +6,10 @@
 cd art
 uv run pix check                      # controlla tutti gli sprite
 uv run pix preview spearman skiff     # fotogrammi ingranditi
-uv run pix scene field_1              # schermata finta, 5x
-uv run pix scene field_1 --scale 8 --crop 0 285 216 455
-uv run pix scene shots                # come si sommano i colpi; `field_2` Guardiani, `field_3` élite, `title` logo
-uv run pix compare field_1            # la scena com'era (--rev) accanto a com'è
+uv run pix scene world_spring         # schermata finta, 5x
+uv run pix scene world_spring --scale 8 --crop 0 285 216 455
+uv run pix scene shots                # come si sommano i colpi; `battle` élite, `title` logo
+uv run pix compare world_spring --rev dbcd13c  # la scena com'era accanto a com'è
 uv run pix symbols                    # simboli dritti, specchiati e ruotati (D-006)
 uv run pix build                      # controlla ed esporta in game/assets, font compresi
 uv run pix build ui fonts             # solo alcune categorie
@@ -88,9 +88,9 @@ frames = [[["body_blue", 4, 4]], [["body_blue", 4, 5]]]
 - `extends = "_base"` parte da un altro file, con percorso relativo. `sprites/_people.toml` contiene l'unica figura umana. I file che iniziano con `_` non sono sprite. I dieci vichinghi usano così lo stesso scheletro.
 - Una parte con `sprite = "towers/catapult"` (e `animation`, `frame`) riusa un fotogramma di un altro sprite, senza ombra: così i Guardiani portano la torre vera.
 - `sprites/next/<categoria>/<id>.toml` tiene la versione nuova di uno sprite finché non è approvata: non si esporta (`hold`). `next = true` in una scena, o il nome `next/<id>`, la mostra al posto di quella del gioco. All'approvazione i file si spostano in `sprites/<categoria>`.
-- `joined = true` in una scena toglie l'acqua tra roccia ed erba.
+- `world = "spring"` in una scena disegna il campo di un mondo come nel gioco: 32 px ridotti a 3/4, poi riva, equipaggio e interfaccia a grandezza piena. Con `unit = 32` si vede solo il campo, senza riduzione. Ciò che ha `cell` sta nel campo, ciò che ha `at` nell'interfaccia.
 - `carries = ["cargo"]` in un Guardiano indica le parti che sono la torre a bordo. Nel gioco arrivano solo `<id>_back` e `<id>_front`, cioè ciò che sta dietro e davanti alla torre, con lo stesso riquadro, perno e animazioni; il Guardiano intero resta per le scene. Nel JSON, `mounts` ha un punto `[x, y]` per ogni fotogramma della striscia, in pixel dall'angolo in alto a sinistra: lì va il perno della torre. Nei `block_*` del vulcano indica il cratere da cui esce il fumo, `null` dove non c'è.
 - Ogni torre esporta anche `carried/<id>` (`idle`): primo grado, senza ombra a terra, da mettere tra `_back` e `_front`.
 - `squares = [1024, 192]` esporta icone quadrate e opache (`icon/app_1024.png`) al posto della striscia con il JSON.
-- `generator = "terrain.land"` con `[params]` usa una funzione di `pix/gen/` al posto delle griglie.
+- `generator = "worlds.bank"` con `[params]` usa una funzione di `pix/gen/` al posto delle griglie.
 - `[lint] outline = "motivo"` disattiva un controllo e spiega perché.

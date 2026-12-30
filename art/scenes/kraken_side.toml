@@ -1,4 +1,6 @@
 # Level 3: the Kraken turns, an arm comes up, one is cut, a harpoon flies with its rope (group C).
+world = "volcano"
+phase = 1
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",

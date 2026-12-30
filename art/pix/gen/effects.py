@@ -6,7 +6,7 @@ import math
 
 from ..canvas import Canvas
 from ..palette import CLEAR
-from .terrain import _hash
+from .shapes import _hash
 
 
 def _strip(frames: list[Canvas], fps: int, loop: bool = False):

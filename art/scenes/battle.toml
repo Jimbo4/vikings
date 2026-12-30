@@ -1,4 +1,5 @@
-# Level 1 with the new series of assets (D-043).
+# Level 3 with the new series of assets (D-043).
+world = "spring"
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",
@@ -26,7 +27,7 @@ ui = []
 panel = [0, 454]
 [[object]]
 sprite = "spearman"
-cell = [3, 10]
+cell = [2, 11]
 animation = "idle_2"
 offset = [0, 5]
 [[object]]
@@ -40,92 +41,50 @@ cell = [5, 14]
 animation = "idle_4"
 offset = [0, 5]
 [[object]]
-sprite = "storm_totem"
-cell = [5, 10]
+sprite = "eagle_peak"
+cell = [9, 11]
 animation = "idle_2"
-offset = [0, 5]
-[[object]]
-sprite = "stone_idol"
-cell = [9, 10]
-animation = "idle_1"
-offset = [0, 5]
-[[object]]
-sprite = "brazier"
-cell = [2, 11]
-animation = "idle_2"
-offset = [0, 5]
-[[object]]
-sprite = "sacred_oak"
-cell = [6, 14]
-animation = "idle_1"
 offset = [0, 5]
 [[object]]
 sprite = "skiff"
-cell = [4.6, 1.4]
+cell = [4.9, 2.5]
 animation = "down"
 frame = 0
 [[object]]
 sprite = "shield_ship"
-cell = [5.3, 4.2]
+cell = [7.2, 4.9]
 animation = "down"
 frame = 0
 [[object]]
 sprite = "draugr"
-cell = [3.2, 6.2]
+cell = [2.6, 5.6]
 animation = "down"
-frame = 0
-[[object]]
-sprite = "fire_ship"
-cell = [7.7, 8.8]
-animation = "up"
 frame = 0
 [[object]]
 sprite = "shaman_boat"
-cell = [3.4, 8.4]
+cell = [2.9, 8.2]
 animation = "side"
 frame = 1
 [[object]]
-sprite = "sea_serpent_tail"
-cell = [4.3, 11.7]
-animation = "side"
-frame = 0
-[[object]]
-sprite = "sea_serpent_body"
-cell = [5.2, 11.7]
-animation = "side"
-frame = 1
-[[object]]
-sprite = "sea_serpent_head"
-cell = [6.3, 11.7]
-animation = "side"
-frame = 0
-[[object]]
-sprite = "draugr"
-cell = [8.2, 12.4]
-animation = "side"
-frame = 1
-[[object]]
-sprite = "hel_raven"
-cell = [1.8, 4.6]
+sprite = "fire_ship"
+cell = [8.2, 8.9]
 animation = "down"
 frame = 0
 [[object]]
 sprite = "hel_raven"
-cell = [8.6, 6.2]
+cell = [7.6, 15.1]
 animation = "side"
 frame = 1
-flip = true
 [[object]]
-sprite = "hel_drake"
-cell = [2.7, 14.3]
-animation = "side"
-frame = 3
-[[object]]
-sprite = "smuggler"
-cell = [8, 4.2]
+sprite = "shield_ship"
+cell = [6.4, 11.8]
 animation = "side"
 frame = 0
-flip = true
+[[object]]
+sprite = "skiff"
+cell = [2.6, 14]
+animation = "side"
+frame = 1
 [[object]]
 sprite = "viking_03"
 animation = "idle"
@@ -177,5 +136,55 @@ animation = "idle"
 frame = 1
 at = [247, 415]
 [[effect]]
-sprite = "sunk"
-cell = [8.4, 7.4]
+sprite = "runes/kenaz"
+cell = [4.9, 0.7916666666666667]
+[[effect]]
+sprite = "runes/thurisaz"
+cell = [7.2, 2.65]
+[[effect]]
+sprite = "runes/isa"
+cell = [2.6, 4.391666666666667]
+[[effect]]
+sprite = "runes/berkano"
+cell = [2.9, 6.2]
+[[effect]]
+sprite = "runes/hagalaz"
+cell = [8.2, 6.858333333333334]
+[[effect]]
+sprite = "runes/raidho"
+cell = [7.6, 12.391666666666666]
+[[effect]]
+sprite = "runes/uruz"
+cell = [6.4, 9.55]
+[[effect]]
+sprite = "runes/laguz"
+cell = [2.6, 12.291666666666666]
+[[effect]]
+sprite = "rune_drop"
+cell = [5, 9.8]
+frame = 1
+[[effect]]
+sprite = "runes/uruz"
+cell = [5, 8.7]
+[[effect]]
+sprite = "spear"
+cell = [3.6, 11.2]
+[[effect]]
+sprite = "layer_raidho"
+cell = [3.6, 6.9]
+[[effect]]
+sprite = "arrow"
+cell = [3.6, 6.9]
+[[effect]]
+sprite = "eagle"
+cell = [9.4, 8.2]
+frame = 1
+[[effect]]
+sprite = "status_slowed"
+cell = [8.2, 8.7]
+[[effect]]
+sprite = "projectiles/boulder"
+cell = [6.7, 13.9]
+[[effect]]
+sprite = "layer_uruz"
+cell = [6.7, 13.9]

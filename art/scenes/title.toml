@@ -1,4 +1,5 @@
 # The logo over the fjord and beside sprites, to judge it at real size.
+world = "spring"
 level = "fjord_01"
 size = [216, 200]
 origin = [0, 0]

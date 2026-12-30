@@ -1,5 +1,7 @@
 # How shots add up, for reviews. Left block: every rune and every pair on arrow, boulder and ember.
 # Bottom: vertical fan, then two neighbouring towers firing the same way (D-006).
+world = "spring"
+unit = 32
 size = [432, 476]
 origin = [0, 0]
 map = "........."

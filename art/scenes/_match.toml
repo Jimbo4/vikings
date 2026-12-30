@@ -1,4 +1,5 @@
 # The fjord shown by every screen: map and towers. No enemies, no interface.
+world = "spring"
 fjord = [
   "XXXX.E.XXXX",
   "XX.......XX",

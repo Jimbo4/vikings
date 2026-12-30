@@ -7,7 +7,7 @@ import math
 
 from ..canvas import Canvas
 from .heights import _stamp, cherry, columns, fir, peak, rock, volcano
-from .terrain import _hash
+from .shapes import _hash
 
 W, H = 360, 640
 HORIZON = 348

@@ -9,7 +9,7 @@ from PIL import Image
 
 from pix import ART, SCENES, export, font, lint, palette, scene, sprite
 from pix.canvas import Canvas
-from pix.gen import heights, slabs, terrain
+from pix.gen import heights, slabs
 from pix.world import World
 
 
@@ -139,28 +139,17 @@ class LintTest(unittest.TestCase):
         self.assertIn("size class", problems()[0])
 
 
-class TerrainTest(unittest.TestCase):
+class BankTest(unittest.TestCase):
     def test_neighbouring_tiles_meet(self):
-        """Where two tiles share the same two cells, land must start on the same row."""
-        frames, _ = terrain.land("C", "2")
-        coast = lambda col, x: [frames[col].solid(x, y) for y in range(24)]
+        """Where two tiles share the same two cells, land must start on the same row, whatever the kind of bank."""
+        kinds = [sprite.load(sprite.find(f"spring/bank_{n}")).frames[:16] for n in (1, 2, 3)]
+        coast = lambda frames, mask, x: sum(frames[mask].solid(x, y) for y in range(32))
         for right in range(16):
             for left in range(16):
                 shared = (left >> 1 & 1, left >> 3 & 1) == (right & 1, right >> 2 & 1)
                 if shared:
-                    a, b = sum(coast(left, 23)), sum(coast(right, 0))
-                    self.assertLessEqual(abs(a - b), 2, (left, right))
-
-
-class FloeTest(unittest.TestCase):
-    def test_every_shape_goes_through_every_state(self):
-        frames, animations = terrain.floe()
-        for n in (1, 2, 3):
-            whole, trace = (frames[animations[f"{state}_{n}"]["from"]] for state in ("whole", "trace"))
-            form = animations[f"form_{n}"]
-            self.assertEqual(frames[form["from"] + form["count"] - 1].px, whole.px)
-            self.assertFalse(any("K" in row for row in trace.px), "what is under water is not solid")
-        self.assertEqual({(c.w, c.h) for c in frames}, {(24, 24)})
+                    ends = [coast(k, left, 31) for k in kinds] + [coast(k, right, 0) for k in kinds]
+                    self.assertLessEqual(max(ends) - min(ends), 3, (left, right, ends))
 
 
 class HeightsTest(unittest.TestCase):

@@ -1,4 +1,5 @@
 # Everything below the fjord: crew, coins, wave and who comes next, rafts, bag, five towers (two still to be drawn by lot).
+world = "spring"
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",

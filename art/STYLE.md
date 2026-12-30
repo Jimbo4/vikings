@@ -1,23 +1,23 @@
 # Stile grafico
 
-Schermate di riferimento: `uv run pix scene field_1`, `field_2` (i due livelli) e `field_3` (élite, runa che cade, colpi). Sono composte solo con gli sprite veri, disegnati come deve fare il gioco.
+Schermate di riferimento: `uv run pix scene world_spring`, `world_winter`, `world_volcano` (i tre livelli) e `battle` (élite, runa che cade, colpi). Sono composte solo con gli sprite veri, disegnati come deve fare il gioco.
 
 **In una frase:** forme grandi e piatte, pochi colori, contorno netto, umorismo nelle facce.
 
 ## Prospettiva (D-043)
 
-**Una sola camera: alta, frontale, a 45 gradi.** Esempi: `uv run pix scene field_1` e `field_2`.
+**Una sola camera: alta, frontale, a 45 gradi.** Esempi: `uv run pix scene world_spring` e `world_winter`.
 
 - **Ogni cosa è un solido con due facce.** Prima si disegna la faccia superiore vista dall'alto, poi la stessa sagoma scesa di N px: la parte che spunta sotto è il davanti. Mai un profilo, mai una punta: anche la roccia più alta ha una cima piana.
 - **Chiaro sopra, scuro davanti.** Sopra il tono chiaro del materiale, davanti quello scuro. Le sfaccettature rivolte a destra sono ancora più scure.
-- Il terreno non si accorcia: una casella resta 24x24. Gli oggetti sì: un cerchio diventa un'ellisse alta circa 0,6 volte la larghezza.
+- Il terreno non si accorcia: una casella resta quadrata, 32x32. Gli oggetti sì: un cerchio diventa un'ellisse alta circa 0,6 volte la larghezza.
 - **Ombra** piatta sotto l'oggetto, centrata, 2-3 px più larga e più bassa della base. Chi vola l'ha staccata. In acqua, al suo posto, un'ellisse di schiuma.
 
 | Famiglia | Faccia superiore | Davanti |
 |---|---|---|
-| Ghiaccio | tutta la casella | 4 px |
+| Lastra di ghiaccio | tutta la casella | 6 px |
 | Zattera | tutta la casella | 6 px |
-| Terra | tutta la casella; su un quinto delle caselle un ciuffo o due sassi (`meadow`) | 9 px |
+| Terra | tutta la casella, a tinta piatta | 12-14 px |
 | Riva | sabbia, con 4 px bagnati verso il mare | nessuno: scende in acqua, senza contorno |
 | Massiccio | cima piana, almeno metà dell'altezza | 12-20 px |
 | Torre | piano largo 20-24 e profondo 12-14; chi combatte ci sta **sopra**, piedi compresi | 9-16 px, qui si vedono le rune incise |
@@ -39,23 +39,26 @@ Le regole segnate con ✓ sono controllate da `pix check`.
 
 ## Dimensioni
 
-**Una sola densità di pixel:** un pixel di sprite è un pixel dello schermo base, sempre. Mai ingrandire o ridurre uno sprite, nemmeno nelle carte o nelle icone: se serve più piccolo si ridisegna. L'unica trasformazione ammessa è ruotare i colpi sulla griglia a bassa risoluzione.
+**Una sola densità di pixel:** un pixel di sprite è un pixel dello schermo base, sempre; nel campo un pixel vale 3/4 di quelli dell'interfaccia, per tutto allo stesso modo. Mai ingrandire o ridurre uno sprite, nemmeno nelle carte o nelle icone: se serve più piccolo si ridisegna. L'unica trasformazione ammessa è ruotare i colpi sulla griglia a bassa risoluzione.
 
 Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, scia e oggetti sottili.
 
 | Classe | Largo x alto (px) | Chi |
 |---|---|---|
 | `person` | 10-14 x 16 | Vichinghi, vedetta, rematore |
-| `small` | 20-28 x 24-36 | Torri, barchino |
-| `flyer` | 24-32 x 12-24 | Corvo |
-| `large` | 32-40 x 32-40 | Nave scudata |
-| `large_flyer` | 42-58 x 20-40 | Drago di Hel |
-| `segment` | 18-30 x 15-26 | Un pezzo del serpente, circa una casella |
-| `boss` | 56-96 x 56-96 | Boss |
+| `small` | 20-28 x 24-32 | Torri |
+| `boat` | 20-28 x 24-32 | Barchino |
+| `swimmer` | 16-28 x 13-22 | Draugr |
+| `flyer` | 18-28 x 12-28 | Corvo |
+| `ship` | 26-36 x 28-48 | Nave scudata, barca dello sciamano, brulotto |
+| `large_flyer` | 26-36 x 16-44 | Drago di Hel |
+| `segment` | 16-32 x 13-34 | Un pezzo del serpente, circa una casella |
+| `guardian` | 44-94 x 34-84 | Guardiani |
+| `boss` | 60-100 x 50-90 | Kraken |
 
 - ✓ Torri, nemici e vichinghi dichiarano `size_class` e devono starci dentro.
 - ✓ **Una persona è alta uguale ovunque**, riva, torre o barca: testa 8x7, corpo 8x5, gambe 6x2, prese da `sprites/_people.toml`. Cappelli e armi si aggiungono sopra e non contano.
-- Casella 24x24. Runa 13x13. Una torre ha la base dentro la casella e la parte alta copre quella dietro.
+- Casella 32x32 (A-08). Runa 13x13. Una torre ha la base dentro la casella e la parte alta copre quella dietro.
 
 ## Tavolozza
 
@@ -87,13 +90,19 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 - Lo sfondo non compete: poche onde larghe, terreni a tinta piatta.
 - Nessun testo nelle immagini degli sprite.
 
-## Terreno
+## Terreno e mondi (D-048)
 
-- `skerry`, `shore`, `scree` e `coast` usano una **griglia doppia**: caselle sfalsate di 12 px in entrambe le direzioni, scelte guardando le quattro celle intorno. Indice: 1 alto a sinistra, 2 alto a destra, 4 basso a sinistra, 8 basso a destra.
-- `raft` sta sulla griglia normale. Indice: 1 su, 2 destra, 4 giù, 8 sinistra, se il pezzo continua da quella parte.
-- **Montagne:** poche e grandi, ognuna con una sola macchia di neve. `mountain_3x2`, `mountain_2x2` e `mountain_2x1` coprono un blocco di celle, `cliff` una sola; il pivot è il centro del blocco. `Scene.mountains` in `pix/scene.py` è il riferimento per scegliere i blocchi. Si disegnano dall'alto in basso sopra `scree`.
-- **Lastre di ghiaccio** (`tiles/floe`, scena `field_1`): una per casella sulla griglia normale, contorno `ink` perché sono solide; il ghiaccio passeggero (`zone_frozen`) non ce l'ha. Tre forme, `<stato>_1..3`, scelte da riga e colonna e poi sempre la stessa: `whole`, `crack` (due avvisi), `melt`, `trace` (sott'acqua: tornerà), `form`. Niente `coast` intorno.
-- Ordine: `water`, `coast` intorno a tutto ciò che non è acqua, terreni, zattere, segni a terra, oggetti ordinati per y, effetti, interfaccia.
+Un mondo per livello: `spring`, `winter`, `volcano`, con gli stessi nomi di file. Scene: `world_spring`, `world_winter`, `world_volcano` (solo campo, a grandezza piena). Codice: `pix/world.py`, `pix/gen/{worlds,heights,slabs,shores}.py`.
+
+- Caselle da 32 px, mostrate a 3/4 della scala dell'interfaccia: sullo schermo occupano quanto prima. La terra si disegna 6 px più in basso delle sue caselle (`DROP`): il davanti sporge sull'acqua e la casella resta libera.
+- `coast`, `cliff`, `bank_1..3` e `deep` usano una **griglia doppia**: caselle sfalsate di mezza casella in entrambe le direzioni, scelte guardando le quattro celle intorno. Indice: 1 alto a sinistra, 2 alto a destra, 4 basso a sinistra, 8 basso a destra; altri 16 per la seconda variante.
+- `raft` e `slab` stanno sulla griglia normale. Indice: 1 su, 2 destra, 4 giù, 8 sinistra, se il pezzo continua da quella parte.
+- **Sponde:** tre per mondo, con la stessa linea di costa: stanno tutte accanto a tutte e un masso copre il cambio. I dettagli vivono su sponde, scogliere e acqua vicina alla terra, mai dentro una casella dove si costruisce.
+- **Scogliere:** `block_LxA`, perno al centro del blocco. Niente sale sopra una casella dove si può costruire, acqua compresa: lì il blocco è `low` e non fuma; altrove è `tall`. `World.covered` sceglie i blocchi.
+- **Lastre** (`winter/slab`, D-051): un pezzo solo in ogni forma, turchese e trasparente, con il contorno perché è solido; il ghiaccio passeggero (`zone_frozen`) non ce l'ha. Stati: `whole`, `crack`, `melt_0..3`, `trace`; senza `coast` intorno quando è `trace`.
+- Dove si costruisce il colore non è mai quello delle scogliere: prato, neve, cenere chiara e calda. Le rocce del vulcano restano nere.
+- Le torri devono staccare anche in grigio: il terreno dista almeno 20 punti (su 255) dal loro valore medio.
+- Ordine: `sea`, `deep`, `coast`, `cliff`, sponde, massi, detriti, zattere o lastre, segni a terra, oggetti ordinati per y, effetti, riva, interfaccia.
 
 ## Colpi a strati
 
@@ -173,13 +182,3 @@ Dove dice altro rispetto alle righe sopra, vale questo. Ogni scena ha la version
 Animazioni comuni: `idle` (batte il piede), `talk` (dice una battuta: in ciclo finché c'è il fumetto), `cheer` (esulta), `charge` (corre), `leap` (salta sul nemico; senza ombra, la traiettoria la dà il gioco). Mentre urlano gli occhi restano staccati dalla bocca.
 
 Il verde della faccia di Helga (`sick`) è spento e serve solo a lei; quello acceso (`hel`) è solo dei nemici.
-
-## Worlds (D-048)
-
-Trial in `sprites/next/{spring,winter,volcano,views}` and in the scenes `world_*`, `view_*`; code in `pix/world.py`, `pix/gen/{worlds,heights,views}.py`.
-
-- Cells of 32 px, shown at 3/4 of the scale of the interface. The land is drawn 6 px lower than its cells (`DROP`): the front hangs over the water and the cell stays free.
-- Every world has three kinds of bank with one coastline: any can stand next to any other, a boulder hides the seam. Detail lives on banks, cliffs and water next to the land, never inside a cell where one builds.
-- Nothing rises over a cell where one can build, water included: there a block of cliff is `low` and has no smoke. Everywhere else it is `tall`.
-- Where one builds has a colour that cliffs never use: meadow, snow, pale warm ash. The rocks of the volcano stay black.
-- Towers must stand out in grey too: the ground is at least 20 points (of 255) away from their mean value.

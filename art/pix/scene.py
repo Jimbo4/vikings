@@ -19,9 +19,6 @@ LISTS = {"object", "ground", "effect", "ui", "rafts"}
 SHOT_ORDER = ["ansuz", "laguz", "raidho", "kenaz", "isa", "thurisaz", "body", "hagalaz", "uruz"]
 FAN = 22  # degrees
 DIM = .35  # opacity of a tower that costs too much
-# Sizes in cells of the mountains, largest first.
-BLOCKS = [(3, 2), (2, 2), (2, 1), (1, 2), (1, 1)]
-LAND = {"C": "scree", "R": "skerry", "V": "shore"}
 
 
 @cache
@@ -125,84 +122,23 @@ class Scene:
             self.put({"layers": layers, "angle": angle + turn, "frame": seed + (turn != 0),
                       "at": [round(x + reach * math.cos(way)), round(y + reach * math.sin(way))]})
 
+    def play(self) -> None:
+        """Everything but the interface."""
+        self.terrain()
+        for o in self.spec.get("ground", []):
+            self.put(o)
+        self.objects()
+        for o in self.spec.get("effect", []):
+            self.shot(o) if "shot" in o else self.put(o)
+
     def terrain(self) -> None:
-        water = self.named("tiles/water").frame("idle", self.step)
-        for y in range(self.oy % water.h - water.h, self.img.height, water.h):
-            for x in range(0, self.img.width, water.w):
-                self.draw(water, x, y)
-        rows = range(self.first - 1, self.first + len(self.rows) + 1)
-        solid = lambda c, r: self.cell(c, r) not in ".ABP" or (c, r) in self.rafts
-        if any("P" in row for row in self.rows):
-            self.dual("deep", "mask", rows, lambda c, r: self.cell(c, r) == "P")
-        self.dual("coast", f"step_{self.step % 4}", rows, solid)
-        for key, name in LAND.items():
-            keys = "CR" if key == "C" else key  # no water between rock and grass
-            self.dual(name, "mask", rows, lambda c, r: self.cell(c, r) in keys)
-        for (c, r), piece in self.rafts.items():
-            around = ((c, r - 1), (c + 1, r), (c, r + 1), (c - 1, r))
-            mask = sum(1 << i for i, n in enumerate(around) if self.rafts.get(n) == piece)
-            self.draw(self.named("tiles/raft").frames[mask], self.ox + c * self.unit, self.oy + r * self.unit)
-
-        self.on_cells()
-
-    def on_cells(self) -> None:
-        """Slabs of ice, and what grows on a few cells of grass. Shapes depend on the cell only."""
-        for i, row in enumerate(self.rows):
-            for c, key in enumerate(row):
-                r = i + self.first
-                if key == "A":
-                    self.put({"sprite": "floe", "animation": f"whole_{1 + (c + 2 * r) % 3}", "cell": [c, r]})
-                elif key == "R" and (n := (37 * c + 71 * r + 13 * c * r) % 19) < 4:
-                    self.put({"sprite": "meadow", "frame": n - self.step, "cell": [c, r]})
-
-    def dual(self, name: str, animation: str, rows: range, belongs) -> None:
-        for r in rows:
-            for c in range(-1, self.img.width // self.unit + 1):
-                mask = sum(1 << i for i, (dc, dr) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1)))
-                           if belongs(c + dc, r + dr))
-                if mask:
-                    x, y = self.centre(c, r)
-                    self.draw(self.named(f"tiles/{name}").frame(animation, mask), x, y)
-
-    def blocks(self, c: int, r: int) -> list:
-        """Sizes of mountains to try from this cell, in order."""
-        return BLOCKS
-
-    def block(self, w: int, h: int) -> str:
-        return "tiles/cliff" if (w, h) == (1, 1) else f"tiles/mountain_{w}x{h}"
+        """Only the worlds have one."""
 
     def mountains(self) -> list[dict]:
-        """Few large mountains instead of one per cell.
-
-        From the bottom row up and from the middle columns outwards, each free cliff cell takes the largest
-        block that fits, growing upwards and away from the middle. A block may leave the map by one column
-        only, so that its peak stays on the screen. The shape depends on the row and column where the block starts. The result does not depend on the screen size.
-        """
-        bottom, middle = self.first + len(self.rows) - 1, (len(self.rows[0]) - 1) / 2
-        side, taken, out = 3, set(), []  # cells drawn beyond each side of the map
-        columns = sorted(range(-side, len(self.rows[0]) + side), key=lambda c: (abs(c - middle), c))
-        for r in range(bottom, self.first - 3, -1):
-            for c in columns:
-                for w, h in self.blocks(c, r):
-                    away = -1 if c < middle else 1
-                    fits = None
-                    for step in (away, -away):
-                        cells = {(c + step * i, r - k) for i in range(w) for k in range(h)}
-                        inside = sum(0 <= cell[0] < len(self.rows[0]) for cell in cells) // h
-                        if inside in (0, w, w - 1) and not cells & taken and all(self.cell(*cell) == "C" for cell in cells):
-                            fits = cells
-                            break
-                    if fits:
-                        taken |= fits
-                        x = sum(cell[0] for cell in fits) / len(fits)
-                        out.append({"sprite": self.block(w, h), "cell": [x, r - (h - 1) / 2], "z": (h - 1) * self.unit // 2,
-                                    "frame": (x > middle) + 2 * ((r + 3 * c + 2 * (x > middle)) % 60) - self.step})
-                        break
-        return out
+        return []
 
     def objects(self) -> None:
-        items = list(self.spec.get("object", []))
-        items += self.mountains()
+        items = [*self.spec.get("object", []), *self.mountains()]
         depth = lambda o: (self.centre(*o["cell"])[1] if "cell" in o else o["at"][1]) + o.get("z", 0)
         for o in sorted(items, key=depth):
             self.put(o)
@@ -304,15 +240,10 @@ class Scene:
 
 
 def render(path: Path, step: int = 0) -> Image.Image:
-    from .world import World
+    from .world import Framed, World
     spec = read(path)
-    s = (World if "world" in spec else Scene)(spec, step)
-    s.terrain()
-    for o in s.spec.get("ground", []):
-        s.put(o)
-    s.objects()
-    for o in s.spec.get("effect", []):
-        s.shot(o) if "shot" in o else s.put(o)
+    s = (World if "unit" in spec else Framed if "world" in spec else Scene)(spec, step)
+    s.play()
     s.interface()
     if turn := s.spec.get("turn"):  # a page being turned: past x `at` there is already the next scene
         s.img.paste(render(path.parent / f"{turn['to']}.toml", step).crop((turn["at"], 0, *s.img.size)), (turn["at"], 0))

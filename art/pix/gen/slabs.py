@@ -7,7 +7,7 @@ import math
 
 from ..canvas import Canvas
 from ..palette import CLEAR, INK
-from .terrain import _hash
+from .shapes import _hash
 
 TILE = 32
 FRONT = 6

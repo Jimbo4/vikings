@@ -1,4 +1,5 @@
 # A tower of the panel was touched: its numbers take the place of the shop, the fjord stays free.
+world = "spring"
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",

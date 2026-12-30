@@ -1,8 +1,13 @@
-"""A scene set in one of the worlds of the levels: `world = "spring"` and `unit = 32` in the scene file."""
-from .gen.terrain import _hash
-from .scene import BLOCKS, Scene
+"""Scenes set in one of the worlds of the levels: `world = "spring"` in the scene file, and `unit = 32` for the field alone."""
+from PIL import Image
 
+from .gen.shapes import _hash
+from .scene import CELL, Scene
+
+# Sizes in cells of what stands on the cliffs, largest first.
+BLOCKS = [(3, 2), (2, 2), (2, 1), (1, 2), (1, 1)]
 KINDS = 3  # kinds of bank in each world
+TILE = 32
 DROP = 6  # the land is drawn lower than its cells: the front hangs over the water and the cell stays free
 
 
@@ -23,12 +28,41 @@ class World(Scene):
 
     def mountains(self) -> list[dict]:
         """Nothing rises over a cell where one can build: there the block is a low one, without smoke."""
-        out = super().mountains()
+        out = self.covered()
         for block in out:
             w, h = (int(n) for n in block["sprite"].rsplit("_", 1)[1].split("x"))
             left, top = (round(at - (n - 1) / 2) for at, n in zip(block["cell"], (w, h)))
             free = [all(self.wild(c, top - k) for c in range(left, left + w)) for k in (1, 2)]
             block |= {"size": (w, h), "animation": "tall" if free[0] else "low", "smokes": all(free)}
+        return out
+
+    def covered(self) -> list[dict]:
+        """Few large mountains instead of one per cell.
+
+        From the bottom row up and from the middle columns outwards, each free cliff cell takes the largest
+        block that fits, growing upwards and away from the middle. A block may leave the map by one column
+        only, so that its peak stays on the screen. The shape depends on the row and column where the block starts. The result does not depend on the screen size.
+        """
+        bottom, middle = self.first + len(self.rows) - 1, (len(self.rows[0]) - 1) / 2
+        side, taken, out = 3, set(), []  # cells drawn beyond each side of the map
+        columns = sorted(range(-side, len(self.rows[0]) + side), key=lambda c: (abs(c - middle), c))
+        for r in range(bottom, self.first - 3, -1):
+            for c in columns:
+                for w, h in self.blocks(c, r):
+                    away = -1 if c < middle else 1
+                    fits = None
+                    for step in (away, -away):
+                        cells = {(c + step * i, r - k) for i in range(w) for k in range(h)}
+                        inside = sum(0 <= cell[0] < len(self.rows[0]) for cell in cells) // h
+                        if inside in (0, w, w - 1) and not cells & taken and all(self.cell(*cell) == "C" for cell in cells):
+                            fits = cells
+                            break
+                    if fits:
+                        taken |= fits
+                        x = sum(cell[0] for cell in fits) / len(fits)
+                        out.append({"sprite": self.block(w, h), "cell": [x, r - (h - 1) / 2], "z": (h - 1) * self.unit // 2,
+                                    "frame": (x > middle) + 2 * ((r + 3 * c + 2 * (x > middle)) % 60) - self.step})
+                        break
         return out
 
     def smoke(self) -> None:
@@ -112,3 +146,26 @@ class World(Scene):
             if near and not solid(c, r) and _hash(c, r, 21) < .4:
                 x, y = self.centre(c, r)
                 self.draw(s.frame(f"idle_{1 + (c + r) % 4}", self.step), x - s.pivot[0], y - s.pivot[1])
+
+
+class Framed(Scene):
+    """A screen of the game: the field of a world at 3/4, then the shore, the crew and the interface at their own size.
+
+    The game draws the field at whole pixels of the phone; here it is made smaller, so it looks softer than it is.
+    What has a `cell` belongs to the field, but for the runes of a tower; what has an `at` belongs to the interface.
+    """
+    def terrain(self) -> None:
+        w, h = self.img.size
+        far, near = {}, {}
+        for key in ("ground", "object", "effect"):
+            for o in self.spec.get(key, []):
+                inside = "cell" in o and not o.get("sprite", "").startswith("runes_small/")
+                (far if inside else near).setdefault(key, []).append(o)
+        rows = [row for row in self.rows if set(row) != {"V"}]
+        spec = {key: value for key, value in self.spec.items() if key not in ("ground", "object", "effect")}
+        field = World({**spec, **far, "map": " ".join(rows), "unit": TILE, "size": [w * TILE // CELL, h * TILE // CELL],
+                       "origin": [self.ox * TILE // CELL, self.oy * TILE // CELL]}, self.step)
+        field.play()
+        self.img.paste(field.img.resize((w, h), Image.BOX))
+        self.spec = {**spec, **near}
+        self.put({"sprite": f"{spec['world']}/shore", "at": [w // 2, self.oy + len(rows) * CELL]})

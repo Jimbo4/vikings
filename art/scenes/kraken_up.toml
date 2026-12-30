@@ -1,4 +1,6 @@
 # Level 3, wave 20: the Kraken on the surface, a tower on land and one on a raft in its arms (group C).
+world = "volcano"
+phase = 1
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",

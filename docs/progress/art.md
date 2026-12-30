@@ -13,15 +13,16 @@
    - Il Kraken è lo sprite animato `enemies/kraken` (`down`), 34 px sopra i pannelli e 7 a sinistra del centro.
    - `ui/level_arrow` 35x45: `idle` e `off` (oltre non c'è nulla), specchiata per la destra. `ui/level_dot`: `idle` e `current`.
    - Oro solo sulla difficoltà consigliata, con le fiamme `on_gold`. Livello chiuso: illustrazione moltiplicata per (0.42, 0.40, 0.55), `ui/lock` e cosa vincere.
-5. [ ] **T2.** Tutto in `sprites/next`: si esporta quando DEV ha le caselle da 32 px. Si vede con `uv run pix scene world_spring` (`world_winter`, `world_volcano`).
+5. [x] **T2, esportato.** Si vede con `uv run pix scene world_spring` (`world_winter`, `world_volcano`).
    - [x] Scogliere della primavera senza verde: roccia nuda e petali. Tre sponde per mondo, dettagli animati (`drift`, `petal`, `flake`, `spark`, `smoke`), rive (`shore`, 360x72, alla scala dell'interfaccia).
    - [x] Lastre del giocatore (`winter/slab`, D-051 e D-052): un pezzo solo in ogni forma, un fotogramma per maschera dei vicini come le zattere. `whole`, `crack`, `melt_0..3`, `trace`; quando si riforma, `melt` al contrario.
    - [x] Torre sott'acqua: la disegna il gioco, sprite vero tinto di blu; da qui viene solo l'increspatura `effects/tower_under`, stesso riquadro e perno delle torri. **Già esportata**: serve in T1.
    - [x] Sprite entro A-08: torri 28x32, nemici comuni 28, grandi 36 (stesso riquadro e stesso perno di prima). Più stacco dall'acqua: schiuma più larga per ammiraglia, contrabbandiere e brulotto, bordo chiaro per brulotto e drago.
    - [x] Tavola finale per GM: `art/build/sheet_t_3.png`, tre schermate nelle proporzioni vere.
    - [x] Quattro correzioni di GM alla tavola (docs/m2.md): torre vera sott'acqua, niente sopra le caselle edificabili, cenere chiara nel vulcano, pulsante dell'ondata senza "+1".
-   - [x] Effetti a misura di casella: `zone_*` e `horn_wave` a 32 px in `sprites/next/effects`, stessi nomi.
-   - [ ] Esportazione quando DEV ha le caselle da 32 px: spostare `sprites/next` al suo posto, cancellare `sprites/tiles`, stringere le classi in `sizes.toml` ai valori di A-08, aggiornare STYLE e le scene `field_*`.
+   - [x] Effetti a misura di casella: `zone_*` e `horn_wave` a 32 px, stessi nomi.
+   - [x] Esportazione: sorgenti al loro posto, classi di `sizes.toml` ai valori di A-08, STYLE aggiornato. Tolti `tiles`, `pix/gen/terrain.py`, le scene `field_1` e `field_2`; `field_3` ora è `battle`. Tutte le scene con il fiordo usano i mondi nuovi.
+   - [x] `ui/cell_mark`, `cell_ok`, `cell_no` a 32 px, perché stanno nel campo.
 
 **Per DEV, da T2** (riferimento nel codice: `pix/world.py`):
 - Ogni mondo è una cartella: `spring`, `winter`, `volcano`, con gli stessi nomi. Ordine: `sea` (96x96, si ripete), `deep`, `coast` (`step_0..3`), `cliff` sotto le caselle `X` e `R`, `bank_1..3` sotto le `R`, `boulder`, `drift`, zattere o lastre, poi oggetti per riga con i blocchi delle scogliere.
@@ -40,7 +41,7 @@
 **Simboli approvati da QA** (`qa/reports/m2-group-c.md`) ed esportati: `node_harpoon`, `node_master_axeman`, `node_carpenters_eye`. La corda dell'Arpione non deve mai incrociare l'asta.
 
 **Per DEV, dal gruppo C:**
-- `tiles/deep`: griglia doppia sotto `coast`, sulle caselle `P`.
+- `<mondo>/deep`: griglia doppia sotto `coast`, sulle caselle `P`.
 - `enemies/kraken`: `down`, `side` (verso destra), `up`. Sott'acqua si usa `enemies/kraken_under`, stesse animazioni, **senza** la tinta dei sommersi: il cappello resta a galla.
 - `effects/kraken_sunk`, stesso perno del Kraken: `sink` una volta (8 fotogrammi, circa 1,1 s), poi `hat` in ciclo finché serve.
 - `enemies/tentacle`, **sopra tutte le torri** e non in ordine di riga (come `effects/tentacle_cut`), altrimenti la torre nella casella sotto lo copre; sullo stesso perno della torre avvolta (5 px più in basso, come le torri): `water_rise` o `land_rise` una volta, poi `water` o `land` in ciclo. Specchiato se esce a destra. Quando è tagliato: `effects/tentacle_cut`, `water` o `land` una volta. La torre avvolta si scurisce con 0,68 0,64 0,74.
@@ -52,7 +53,7 @@
 **Fatto:** suoni propri di Lanciere, Arciere, Idolo e Totem (`fire_<id>`, `hit_<id>`) e del Draugr (`kill_draugr`). I colpi stanno in `sounds/shots.toml`. Da ascoltare, in quest'ordine con mezzo secondo di pausa: `uv run snd preview --first --pause .5 --to sounds_new fire_spearman hit_spearman fire_archer hit_archer fire_stone_idol hit_stone_idol fire_storm_totem hit_storm_totem kill_draugr`.
 
 **Da sapere:**
-- Schermate: da `art/`, `uv run pix scene field_1`, `field_2`, `field_3`; interfaccia `panel*`, `menu*`, `edda_*`, `tree_*`, `level_choice_*`, `end_*`. `_match.toml` è la parte condivisa di `end_*`.
+- Schermate: da `art/`, `uv run pix scene world_*`, `battle`, `kraken_*`; interfaccia `panel*`, `menu*`, `edda_*`, `tree_*`, `level_choice_*`, `end_*`. `_match.toml` è la parte condivisa di `end_*`.
 - Un ridisegno futuro passa da `sprites/next` (README, "next"): non si esporta finché non è approvato.
 - Font: `saga` per titoli e numeri, `skald` (tratto di 1 px, minuscole e accenti) per le frasi.
 - L'aquila guarda a destra e non ha ombra: DEV la specchia e disegna l'ombra.
@@ -62,4 +63,4 @@
 - Logo (QA): mai una V bianca senza ali, mai strisce arancioni e nere, niente al centro delle ali. La somiglianza con marchi registrati non è verificata.
 - Icona adattiva di Android: non ancora fatta. La maschera rotonda taglierebbe le punte delle ali se usasse `app_1024` come primo piano: serve una V più piccola su fondo trasparente (`logo.mark`).
 - Guardiani: la torre a bordo è lo sprite vero, preso con `sprite = "towers/<id>"` in una parte. Se la torre cambia, il Guardiano si aggiorna da solo.
-- Montagne: la forma dipende da riga e colonna del blocco; la formula in `Scene.mountains` deve restare uguale a quella di `game/src/view/mountains.gd`.
+- Montagne: la forma dipende da riga e colonna del blocco; la formula in `World.covered` (`pix/world.py`) deve restare uguale a quella di `game/src/view/mountains.gd`.

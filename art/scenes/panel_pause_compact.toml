@@ -1,4 +1,5 @@
 # Pause: every symbol has its word beside it.
+world = "spring"
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",

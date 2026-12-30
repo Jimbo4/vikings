@@ -5,7 +5,7 @@ The middle of the strip is calm: ten vikings stand there. Details stay along the
 import math
 
 from ..canvas import Canvas
-from .terrain import _hash
+from .shapes import _hash
 
 W, H, STEPS = 360, 72, 4
 GROUND = {"spring": ("q", "p", "f", "d"), "winter": ("7", "5", "6", "h"), "volcano": ("v", "u", "z", "t")}  # ground, wet, foam, sea

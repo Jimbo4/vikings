@@ -1,4 +1,5 @@
 # The level opens: one of the crew says what is going on, with the name on top. A touch goes on.
+world = "spring"
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",

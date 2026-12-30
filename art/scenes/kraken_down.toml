@@ -1,4 +1,6 @@
 # Level 3: the Kraken below, in deep water. Only the hat stays afloat (group C).
+world = "volcano"
+phase = 1
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",
