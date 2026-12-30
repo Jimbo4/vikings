@@ -20,6 +20,8 @@ const STARE_SHARE := 0.6
 const FLIGHTS: Array[Vector2i] = [Vector2i(2, 2), Vector2i(5, 5), Vector2i(8, 8), Vector2i(2, 8), Vector2i(8, 2)]
 ## The threats of the estimate come from this many waves.
 const WAVES_AHEAD := 2
+## A horn pushes everybody within its range, a harpoon drags one enemy of the group.
+const DRAGGED := 0.3
 ## Rafts are too many to try them all: a quick look keeps the most promising.
 const QUICK_REACH := 2.8
 const RAFTS_TRIED := 12
@@ -457,7 +459,7 @@ func _tiles_again(entry: Dictionary, towers: Array[Dictionary], threat: Dictiona
 	var reach: float = _reach(entry)
 	for other: Dictionary in towers:
 		var grade: Dictionary = _content.towers[other["type"]]["grades"][other["grade"] - 1]
-		var push: float = grade["push"] + grade["drag"]
+		var push: float = grade["push"] + grade["drag"] * DRAGGED
 		if push <= 0.0 and grade["slow"] <= 0.0:
 			continue
 		var in_sight: float = _in_sight(_content.towers[other["type"]]["attack"], enemy)
