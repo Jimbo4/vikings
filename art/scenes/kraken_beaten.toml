@@ -33,7 +33,7 @@ frame = 0
 [[object]]
 sprite = "towers/harpoon"
 cell = [9, 8]
-animation = "idle_3"
+animation = "idle_4"
 offset = [0, 5]
 [[object]]
 sprite = "storm_totem"
@@ -43,7 +43,7 @@ offset = [0, 5]
 [[object]]
 sprite = "catapult"
 cell = [5, 13]
-animation = "idle_3"
+animation = "idle_4"
 offset = [0, 5]
 [[object]]
 sprite = "archer"

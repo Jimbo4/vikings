@@ -2,7 +2,7 @@
 size = [34, 46]
 pivot = [17, 39]
 size_class = "small"
-body = ["bowl_front", "bowl_top", "bowl_2_front", "bowl_2_top", "bowl_3_front", "bowl_3_top", "stand_front", "flame_1", "flame_2", "flame_3"]
+body = ["bowl_front", "bowl_top", "bowl_2_front", "bowl_2_top", "bowl_3_front", "bowl_4_front", "bowl_3_top", "bowl_4_top", "stand_front", "flame_1", "flame_2", "flame_4"]
 [lint]
 outline = "flames are light, they use a red edge instead of ink"
 [parts.shadow]
@@ -132,20 +132,20 @@ grid = """
 """
 [parts.bowl_2_top]
 grid = """
-........jjjjjjjjjj........
-.....jjjjjjjjjjjjjjjj.....
-...jjjjjjjxxxxxxjjjjjjj...
-..jjjjjxxxxxxxxxxxxjjjjj..
-.jjjjxxxxxxxxxxxxxxxxjjjj.
-jjjjxxxxxxxxxxxxxxxxxxjjjj
-jjjxxxxxxxxxxxxxxxxxxxxjjj
-jjjxxxxxxxxxxxxxxxxxxxxjjj
-jjjjxxxxxxxxxxxxxxxxxxjjjj
-.jjjjxxxxxxxxxxxxxxxxjjjj.
-..jjjjjxxxxxxxxxxxxjjjjj..
-...jjjjjjjxxxxxxjjjjjjj...
-.....jjjjjjjjjjjjjjjj.....
-........jjjjjjjjjj........
+........MMMMMMMMMM........
+.....MMMMMMMMMMMMMMMM.....
+...MMMMMMMxxxxxxMMMMMMM...
+..MMMMMxxxxxxxxxxxxMMMMM..
+.MMMMxxxxxxxxxxxxxxxxMMMM.
+MMMMxxxxxxxxxxxxxxxxxxMMMM
+MMMxxxxxxxxxxxxxxxxxxxxMMM
+MMMxxxxxxxxxxxxxxxxxxxxMMM
+MMMMxxxxxxxxxxxxxxxxxxMMMM
+.MMMMxxxxxxxxxxxxxxxxMMMM.
+..MMMMMxxxxxxxxxxxxMMMMM..
+...MMMMMMMxxxxxxMMMMMMM...
+.....MMMMMMMMMMMMMMMM.....
+........MMMMMMMMMM........
 ..........................
 ..........................
 ..........................
@@ -154,7 +154,7 @@ jjjjxxxxxxxxxxxxxxxxxxjjjj
 ..........................
 ..........................
 """
-[parts.bowl_3_front]
+[parts.bowl_4_front]
 grid = """
 ........iiiiiiiiii........
 .....iiiiiiiiiiiiiiii.....
@@ -178,7 +178,7 @@ iiiiiiiiiiiiiiiiiiiiiiiiii
 .....iiiiiiiiiiiiiiii.....
 ........iiiiiiiiii........
 """
-[parts.bowl_3_top]
+[parts.bowl_4_top]
 grid = """
 ........jjjjjjjjjj........
 .....jjjjjjjjjjjjjjjj.....
@@ -286,7 +286,7 @@ iiiiyyyyyyiiii
 iiiiyyyyyyiiii
 .iiiyyyyyyiii.
 """
-[parts.flame_3]
+[parts.flame_4]
 outline = "r"
 grid = """
 ................
@@ -308,7 +308,7 @@ iiiiyyyyyyyyiiii
 iiiiyyyyyyyyiiii
 .iiiiyyyyyyiiii.
 """
-[parts.flare_3]
+[parts.flare_4]
 outline = "r"
 grid = """
 ......ii........
@@ -330,6 +330,12 @@ iiiiyyyyyyyyiiii
 iiiiyyyyyyyyiiii
 .iiiiyyyyyyiiii.
 """
+[parts.bowl_3_front]
+like = "bowl_4_front"
+swap = { j = "V", i = "U" }
+[parts.bowl_3_top]
+like = "bowl_4_top"
+swap = { j = "V", i = "U" }
 [animations.idle_1]
 fps = 6
 base = [["shadow", 3, 35], ["stand_front", 9, 23], ["stand_top", 9, 23], ["bowl_front", 4, 14], ["bowl_top", 4, 14], ["coal", 9, 18]]
@@ -363,24 +369,42 @@ loop = false
 base = [["shadow", 3, 35], ["stand_front", 9, 23], ["stand_top", 9, 23], ["bowl_2_front", 4, 14], ["bowl_2_top", 4, 14], ["coal", 9, 18]]
 frames = [
   [["flare_2", 10, 11]],
-  [["flame_3", 9, 6]],
-  [["flare_3", 9, 6]],
+  [["flame_4", 9, 6]],
+  [["flare_4", 9, 6]],
 ]
 [animations.idle_3]
 fps = 6
 base = [["shadow", 3, 35], ["stand_front", 9, 23], ["stand_top", 9, 23], ["bowl_3_front", 4, 14], ["bowl_3_top", 4, 14], ["coal", 9, 18]]
 frames = [
-  [["flame_3", 9, 6]],
-  [["flare_3", 9, 6]],
-  [["flame_3", 9, 6, "flip"]],
-  [["flare_3", 9, 6, "flip"]],
+  [["flame_4", 9, 6]],
+  [["flare_4", 9, 6]],
+  [["flame_4", 9, 6, "flip"]],
+  [["flare_4", 9, 6, "flip"]],
 ]
 [animations.attack_3]
 fps = 12
 loop = false
 base = [["shadow", 3, 35], ["stand_front", 9, 23], ["stand_top", 9, 23], ["bowl_3_front", 4, 14], ["bowl_3_top", 4, 14], ["coal", 9, 18]]
 frames = [
-  [["flare_3", 9, 9]],
-  [["flame_3", 9, 6]],
-  [["flare_3", 9, 6]],
+  [["flare_4", 9, 9]],
+  [["flame_4", 9, 6]],
+  [["flare_4", 9, 6]],
+]
+[animations.idle_4]
+fps = 6
+base = [["shadow", 3, 35], ["stand_front", 9, 23], ["stand_top", 9, 23], ["bowl_4_front", 4, 14], ["bowl_4_top", 4, 14], ["coal", 9, 18]]
+frames = [
+  [["flame_4", 9, 6]],
+  [["flare_4", 9, 6]],
+  [["flame_4", 9, 6, "flip"]],
+  [["flare_4", 9, 6, "flip"]],
+]
+[animations.attack_4]
+fps = 12
+loop = false
+base = [["shadow", 3, 35], ["stand_front", 9, 23], ["stand_top", 9, 23], ["bowl_4_front", 4, 14], ["bowl_4_top", 4, 14], ["coal", 9, 18]]
+frames = [
+  [["flare_4", 9, 9]],
+  [["flame_4", 9, 6]],
+  [["flare_4", 9, 6]],
 ]

@@ -2,7 +2,7 @@
 size = [34, 46]
 pivot = [17, 39]
 size_class = "small"
-body = ["rock", "nest_front", "nest_top", "nest_3_front", "nest_3_top"]
+body = ["rock", "nest_front", "nest_top", "nest_3_front", "nest_4_front", "nest_3_top", "nest_4_top"]
 [parts.shadow]
 outline = ""
 grid = """
@@ -88,7 +88,7 @@ oooooonnnnnnnnnnnnoooooo
 ........................
 ........................
 """
-[parts.nest_3_front]
+[parts.nest_4_front]
 grid = """
 .......iiiiiiiiii.......
 ....iiiiiiiiiiiiiiii....
@@ -109,7 +109,7 @@ iiiiiiiiiiiiiiiiiiiiiiii
 ....iiiiiiiiiiiiiiii....
 .......iiiiiiiiii.......
 """
-[parts.nest_3_top]
+[parts.nest_4_top]
 grid = """
 .......jjjjjjjjjj.......
 ....jjjjjjjjjjjjjjjj....
@@ -154,7 +154,7 @@ oo....
 oo....
 oo....
 """
-[parts.flag_3]
+[parts.flag_4]
 like = "flag"
 swap = { M = "j" }
 [parts.twig]
@@ -171,6 +171,29 @@ grid = """
 6666666
 .66666.
 ..66...
+"""
+[parts.nest_3_front]
+like = "nest_4_front"
+swap = { j = "V", i = "U" }
+[parts.nest_3_top]
+like = "nest_4_top"
+swap = { j = "V", i = "U" }
+[parts.flag_3]
+grid = """
+ooVV..
+ooVVV.
+ooVVVV
+ooVVV.
+ooVV..
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
 """
 [animations.idle_1]
 fps = 0
@@ -213,4 +236,18 @@ base = [["shadow", 3, 35], ["rock", 4, 13]]
 frames = [
   [["flag_3", 25, 1], ["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_3_front", 5, 8], ["nest_3_top", 5, 8], ["egg", 14, 10], ["egg", 11, 12], ["egg", 17, 13]],
   [["flag_3", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_3_front", 5, 7], ["nest_3_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+]
+[animations.idle_4]
+fps = 0
+base = [["shadow", 3, 35], ["rock", 4, 13]]
+frames = [
+  [["flag_4", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_4_front", 5, 7], ["nest_4_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+]
+[animations.attack_4]
+fps = 8
+loop = false
+base = [["shadow", 3, 35], ["rock", 4, 13]]
+frames = [
+  [["flag_4", 25, 1], ["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_4_front", 5, 8], ["nest_4_top", 5, 8], ["egg", 14, 10], ["egg", 11, 12], ["egg", 17, 13]],
+  [["flag_4", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_4_front", 5, 7], ["nest_4_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
 ]

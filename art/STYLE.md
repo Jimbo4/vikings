@@ -21,7 +21,7 @@ Schermate di riferimento: `uv run pix scene field_1`, `field_2` (i due livelli) 
 | Riva | sabbia, con 4 px bagnati verso il mare | nessuno: scende in acqua, senza contorno |
 | Massiccio | cima piana, almeno metà dell'altezza | 12-20 px |
 | Torre | piano largo 20-24 e profondo 12-14; chi combatte ci sta **sopra**, piedi compresi | 9-16 px, qui si vedono le rune incise |
-| Gradi delle torri | 1 materiale semplice, 2 pietra e bandiera blu, 3 bordo d'oro | come sopra |
+| Gradi delle torri | 1 materiale semplice, 2 pietra e bandiera blu, 3 bordo viola e bandiera a punta, 4 bordo d'oro | come sopra |
 | Barca | bordo, parete interna, ponte con l'equipaggio; la vela sta dietro e non copre il ponte | scafo di 6-8 px |
 | Chi nuota | dorso o testa dall'alto | circa un terzo, poi schiuma |
 | Chi vola | schiena e ali aperte; la testa si china verso chi guarda | solo muso e becco |
@@ -99,7 +99,7 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 
 `uv run pix scene shots` mostra le combinazioni. Tutti gli sprite in `projectiles` hanno stesso formato e stesso pivot, puntano a destra e si ruotano sulla griglia a bassa risoluzione.
 
-Ordine dal fondo: `layer_laguz` (l'onda spinta davanti al colpo), `layer_raidho` (due ali corte), `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`spear` del Lanciere, `arrow`, `boulder`, `ember`), `layer_hagalaz`, `layer_uruz` (corna attorno alla punta). Berkano non è uno strato: sono tre colpi completi, aperti di 22 gradi. Kenaz + Berkano mostra quindi tre colpi infuocati senza disegni nuovi. La funzione `Scene.shot` in `pix/scene.py` è il riferimento.
+Ordine dal fondo: `layer_ansuz` (due scie bianche lunghe), `layer_laguz` (l'onda spinta davanti al colpo), `layer_raidho` (due ali corte), `layer_kenaz`, `layer_isa`, `layer_thurisaz`, **corpo** (`spear` del Lanciere, `arrow`, `boulder`, `ember`), `layer_hagalaz`, `layer_uruz` (corna attorno alla punta). Berkano non è uno strato: sono tre colpi completi, aperti di 22 gradi. Kenaz + Berkano mostra quindi tre colpi infuocati senza disegni nuovi. La funzione `Scene.shot` in `pix/scene.py` è il riferimento.
 
 **Fotogramma iniziale:** ogni colpo parte da un fotogramma scelto dal proprio identificativo, non dal tempo. Così due colpi vicini non mostrano mai scariche parallele uguali (D-006).
 

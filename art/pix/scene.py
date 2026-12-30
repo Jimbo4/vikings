@@ -16,7 +16,7 @@ from .canvas import Canvas
 CELL = 24
 LISTS = {"object", "ground", "effect", "ui", "rafts"}
 # Shot layers from back to front; Berkano fans out three complete shots instead of adding a layer.
-SHOT_ORDER = ["laguz", "raidho", "kenaz", "isa", "thurisaz", "body", "hagalaz", "uruz"]
+SHOT_ORDER = ["ansuz", "laguz", "raidho", "kenaz", "isa", "thurisaz", "body", "hagalaz", "uruz"]
 FAN = 22  # degrees
 DIM = .35  # opacity of a tower that costs too much
 # Sizes in cells of the mountains, largest first.

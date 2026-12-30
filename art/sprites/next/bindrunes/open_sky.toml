@@ -1,0 +1,19 @@
+# Ansuz + Thurisaz: the clouds open and one bolt comes from far away. Never two bolts (D-006).
+extends = "_base"
+[parts.art]
+outline = ""
+grid = """
+.............
+6666...yyy666
+66666.yyy6666
+66666yyy66666
+6666yyyyyy666
+fff...yyy.fff
+ff...yyy...ff
+....yyy......
+....yy.......
+...yy........
+MMMMMMMMMMMMM
+MMMMMMMMMMMMM
+MMMMMMMMMMMMM
+"""

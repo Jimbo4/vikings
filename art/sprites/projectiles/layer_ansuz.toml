@@ -1,0 +1,19 @@
+# Drawn behind the body: two long white trails, because the shot comes from twice as far.
+size = [32, 17]
+pivot = [22, 8]
+[parts.trail]
+grid = """
+..66666666666666
+6666666666666666
+"""
+[parts.trail_2]
+grid = """
+....666666666666
+..66666666666666
+"""
+[animations.idle]
+fps = 8
+frames = [
+  [["trail", 2, 2], ["trail_2", 2, 13]],
+  [["trail_2", 2, 2], ["trail", 2, 13]],
+]

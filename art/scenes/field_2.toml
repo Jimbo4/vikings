@@ -38,7 +38,7 @@ offset = [0, 5]
 [[object]]
 sprite = "archer"
 cell = [8, 12]
-animation = "idle_3"
+animation = "idle_4"
 offset = [0, 5]
 [[object]]
 sprite = "flagship"

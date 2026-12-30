@@ -2,6 +2,12 @@
 
 **Fatto:** M1, M2 (gruppi A, B, S) e **gruppo G**, il ridisegno a tre quarti (D-043), approvato da GM ed esportato in una volta: terreno, 9 torri nei 3 gradi, tutti i nemici e i Guardiani, segni delle élite, runa che cade, Raidho e Uruz, colpi. `hold` vuoto di fatto: in `sprites/next` non c'è nulla. Tolto ciò che non serve più, d'accordo con DEV: `towers/lookout`, `towers/menhir`, `tiles/pine`, `effects/link`, `ui/rotate` e le scene con il vecchio schermo.
 
+**In corso, gruppo T (D-048, `docs/m2.md`):**
+1. [x] Quattro gradini per le dieci torri: semplice, blu, viola con bandiera a punta, oro (`idle_1..4`, `attack_1..4`). `ui/upgrade` (freccia sopra la torre, perno alla base), `ui/slot_empty`, `projectiles/layer_ansuz`. Esportati.
+2. [ ] Simboli in `sprites/next`, in attesa di QA (D-006): runa Ansuz nelle tre misure, `effects/elite_ansuz`, `bindrunes/odin_spear`, `bindrunes/open_sky`, `tree/node_big_clan`. Poi spostarli ed esportare.
+3. [ ] Tavola di prova dei tre mondi a caselle da 32 px e tre illustrazioni. Poi fermarsi per il via di GM.
+4. [ ] Dopo il via: tutti i terreni, lastre, zattere, rive, dettagli animati.
+
 **Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`, `level_card_kraken`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.
 
 **Simboli approvati da QA** (`qa/reports/m2-group-c.md`) ed esportati: `node_harpoon`, `node_master_axeman`, `node_carpenters_eye`. La corda dell'Arpione non deve mai incrociare l'asta.

@@ -3,7 +3,7 @@ extends = "../_people"
 size = [34, 46]
 pivot = [17, 39]
 size_class = "small"
-body = ["base_front", "base_top", "base_2_front", "base_2_top", "base_3_front", "base_3_top", "body", "head", "helmet", "helmet_3"]
+body = ["base_front", "base_top", "base_2_front", "base_2_top", "base_3_front", "base_4_front", "base_3_top", "base_4_top", "body", "head", "helmet", "helmet_4"]
 [parts.shadow]
 outline = ""
 grid = """
@@ -117,7 +117,7 @@ pppppppppppppppppppppppp
 ........................
 ........................
 """
-[parts.base_3_front]
+[parts.base_4_front]
 grid = """
 ..22222222222222222222..
 .2222222222222222222222.
@@ -142,7 +142,7 @@ grid = """
 .2222222222222222222222.
 ..22222222222222222222..
 """
-[parts.base_3_top]
+[parts.base_4_top]
 grid = """
 ..jjjjjjjjjjjjjjjjjjjj..
 .jjjjjjjjjjjjjjjjjjjjjj.
@@ -184,10 +184,10 @@ oo....
 oo....
 oo....
 """
-[parts.flag_3]
+[parts.flag_4]
 like = "flag"
 swap = { M = "j" }
-[parts.helmet_3]
+[parts.helmet_4]
 like = "helmet"
 swap = { 3 = "j", 2 = "i" }
 [parts.pole]
@@ -227,9 +227,32 @@ grid = """
 333333
 ..33..
 """
-[parts.tip_3]
+[parts.tip_4]
 like = "tip"
 swap = { 3 = "j" }
+[parts.base_3_front]
+like = "base_4_front"
+swap = { j = "V", i = "U" }
+[parts.base_3_top]
+like = "base_4_top"
+swap = { j = "V", i = "U" }
+[parts.flag_3]
+grid = """
+ooVV..
+ooVVV.
+ooVVVV
+ooVVV.
+ooVV..
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+"""
 [animations.idle_1]
 fps = 2
 base = [["shadow", 3, 35], ["base_front", 5, 18], ["base_top", 5, 18]]
@@ -266,15 +289,31 @@ frames = [
 fps = 2
 base = [["shadow", 3, 35], ["base_3_front", 5, 18], ["base_3_top", 5, 18], ["flag_3", 7, 7]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_3", 12, 9], ["pole", 24, 8], ["tip_3", 22, 3]],
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_3", 12, 10], ["pole", 24, 9], ["tip_3", 22, 4]],
+  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 8], ["tip", 22, 3]],
+  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
 ]
 [animations.attack_3]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["base_3_front", 5, 18], ["base_3_top", 5, 18], ["flag_3", 7, 7]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_3", 12, 10]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_3", 12, 9], ["pole", 24, 17], ["tip_3", 22, 12]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_3", 12, 9], ["pole", 24, 6], ["tip_3", 22, 1]],
+  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10]],
+  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 17], ["tip", 22, 12]],
+  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 6], ["tip", 22, 1]],
+]
+[animations.idle_4]
+fps = 2
+base = [["shadow", 3, 35], ["base_4_front", 5, 18], ["base_4_top", 5, 18], ["flag_4", 7, 7]]
+frames = [
+  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_4", 12, 9], ["pole", 24, 8], ["tip_4", 22, 3]],
+  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10], ["pole", 24, 9], ["tip_4", 22, 4]],
+]
+[animations.attack_4]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["base_4_front", 5, 18], ["base_4_top", 5, 18], ["flag_4", 7, 7]]
+frames = [
+  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10]],
+  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_4", 12, 9], ["pole", 24, 17], ["tip_4", 22, 12]],
+  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_4", 12, 9], ["pole", 24, 6], ["tip_4", 22, 1]],
 ]

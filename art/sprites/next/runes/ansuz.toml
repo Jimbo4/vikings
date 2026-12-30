@@ -1,0 +1,19 @@
+# Ansuz, the rune of Odin: from his throne he sees every world. The two arms always slant down.
+generator = "icons.rune"
+pivot = [6, 6]
+[params]
+colour = "6"
+ink = "L"
+glyph = """
+###...
+##.##.
+##..##
+###...
+##.##.
+##..##
+##....
+##....
+##....
+"""
+[lint]
+detail = "the sign is fixed by D-006"

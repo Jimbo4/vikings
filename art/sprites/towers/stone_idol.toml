@@ -2,7 +2,7 @@
 size = [34, 46]
 pivot = [17, 39]
 size_class = "small"
-body = ["foot_front", "foot_top", "foot_2_front", "foot_2_top", "foot_3_front", "foot_3_top", "head_front", "head_top"]
+body = ["foot_front", "foot_top", "foot_2_front", "foot_2_top", "foot_3_front", "foot_4_front", "foot_3_top", "foot_4_top", "head_front", "head_top"]
 [parts.shadow]
 outline = ""
 grid = """
@@ -96,7 +96,7 @@ grid = """
 ........................
 ........................
 """
-[parts.foot_3_front]
+[parts.foot_4_front]
 grid = """
 ..22222222222222222222..
 .2222222222222222222222.
@@ -116,7 +116,7 @@ grid = """
 .2222222222222222222222.
 ..22222222222222222222..
 """
-[parts.foot_3_top]
+[parts.foot_4_top]
 grid = """
 ..jjjjjjjjjjjjjjjjjjjj..
 .jjjjjjjjjjjjjjjjjjjjjj.
@@ -209,7 +209,7 @@ MMMMMMMMMMMMMMMMMM
 LLLLLLLLLLLLLLLLLL
 LLLLLLLLLLLLLLLLLL
 """
-[parts.band_3]
+[parts.band_4]
 like = "band"
 swap = { M = "j", L = "i" }
 [parts.nose]
@@ -256,6 +256,15 @@ grid = """
 22
 22
 """
+[parts.foot_3_front]
+like = "foot_4_front"
+swap = { j = "V", i = "U" }
+[parts.foot_3_top]
+like = "foot_4_top"
+swap = { j = "V", i = "U" }
+[parts.band_3]
+like = "band"
+swap = { M = "V", L = "U" }
 [animations.idle_1]
 fps = 2
 base = [["shadow", 3, 35], ["foot_front", 5, 22], ["foot_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5]]
@@ -310,6 +319,26 @@ frames = [
 fps = 8
 loop = false
 base = [["shadow", 3, 35], ["foot_3_front", 5, 22], ["foot_3_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_3", 8, 8]]
+over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+frames = [
+  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+]
+[animations.idle_4]
+fps = 2
+base = [["shadow", 3, 35], ["foot_4_front", 5, 22], ["foot_4_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_4", 8, 8]]
+over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+frames = [
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16]],
+]
+[animations.attack_4]
+fps = 8
+loop = false
+base = [["shadow", 3, 35], ["foot_4_front", 5, 22], ["foot_4_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_4", 8, 8]]
 over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
 frames = [
   [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],

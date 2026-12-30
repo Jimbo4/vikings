@@ -43,6 +43,18 @@
       "count": 3,
       "fps": 8,
       "loop": false
+    },
+    "idle_4": {
+      "from": 21,
+      "count": 4,
+      "fps": 2,
+      "loop": true
+    },
+    "attack_4": {
+      "from": 25,
+      "count": 3,
+      "fps": 8,
+      "loop": false
     }
   }
 }

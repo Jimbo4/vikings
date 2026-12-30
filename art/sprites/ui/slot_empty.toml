@@ -1,0 +1,27 @@
+# Empty rune slot of a tower: dashed, same size as a rune. A filled one shows the rune instead.
+size = [13, 13]
+pivot = [6, 6]
+outline = ""
+[parts.p]
+grid = """
+.22KK222KK22.
+222KK222KK222
+22KKKKKKKKK22
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+22KKKKKKKKK22
+22KKKKKKKKK22
+22KKKKKKKKK22
+KKKKKKKKKKKKK
+KKKKKKKKKKKKK
+22KKKKKKKKK22
+222KK222KK222
+.22KK222KK22.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 0, 0]],
+]
+[lint]
+outline = "dashed on purpose"

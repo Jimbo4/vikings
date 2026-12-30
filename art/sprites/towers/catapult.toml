@@ -2,7 +2,7 @@
 size = [34, 46]
 pivot = [17, 39]
 size_class = "small"
-body = ["base_front", "base_top", "base_3_front", "base_3_top", "wheel", "wheel_2", "arm", "spoon"]
+body = ["base_front", "base_top", "base_3_front", "base_4_front", "base_3_top", "base_4_top", "wheel", "wheel_2", "arm", "spoon"]
 [parts.shadow]
 outline = ""
 grid = """
@@ -33,7 +33,7 @@ oo....
 oo....
 oo....
 """
-[parts.flag_3]
+[parts.flag_4]
 like = "flag"
 swap = { M = "j" }
 [parts.base_front]
@@ -82,7 +82,7 @@ pppppppppppppppppppp
 ....................
 ....................
 """
-[parts.base_3_front]
+[parts.base_4_front]
 grid = """
 .iiiiiiiiiiiiiiiiii.
 iiiiiiiiiiiiiiiiiiii
@@ -105,7 +105,7 @@ iiiiiiiiiiiiiiiiiiii
 iiiiiiiiiiiiiiiiiiii
 .iiiiiiiiiiiiiiiiii.
 """
-[parts.base_3_top]
+[parts.base_4_top]
 grid = """
 .jjjjjjjjjjjjjjjjjj.
 jjjjjjjjjjjjjjjjjjjj
@@ -205,6 +205,29 @@ grid = """
 .322222.
 ..2222..
 """
+[parts.flag_3]
+grid = """
+ooVV..
+ooVVV.
+ooVVVV
+ooVVV.
+ooVV..
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+"""
+[parts.base_3_front]
+like = "base_4_front"
+swap = { j = "V", i = "U" }
+[parts.base_3_top]
+like = "base_4_top"
+swap = { j = "V", i = "U" }
 [animations.idle_1]
 fps = 2
 base = [["shadow", 3, 35], ["wheel", 4, 20], ["wheel", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel", 4, 31], ["wheel", 26, 31]]
@@ -245,6 +268,21 @@ frames = [
 fps = 12
 loop = false
 base = [["shadow", 3, 35], ["flag_3", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_3_front", 7, 20], ["base_3_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
+frames = [
+  [["arm_up", 15, 27], ["axle_2", 11, 27], ["spoon", 12, 35]],
+  [["arm_up", 15, 20], ["axle_2", 11, 28], ["spoon", 12, 17]],
+  [["arm", 15, 13], ["axle_2", 11, 28], ["spoon", 12, 9]],
+]
+[animations.idle_4]
+fps = 2
+base = [["shadow", 3, 35], ["flag_4", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_4_front", 7, 20], ["base_4_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
+frames = [
+  [["arm", 15, 13], ["axle_2", 11, 28], ["spoon", 12, 9], ["stone", 13, 4]],
+]
+[animations.attack_4]
+fps = 12
+loop = false
+base = [["shadow", 3, 35], ["flag_4", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_4_front", 7, 20], ["base_4_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
   [["arm_up", 15, 27], ["axle_2", 11, 27], ["spoon", 12, 35]],
   [["arm_up", 15, 20], ["axle_2", 11, 28], ["spoon", 12, 17]],

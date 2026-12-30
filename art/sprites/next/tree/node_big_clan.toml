@@ -1,0 +1,50 @@
+# Node: large clan. Upgrades cost less.
+size = [21, 21]
+pivot = [10, 10]
+[parts.head]
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.horns]
+grid = """
+66........66
+66........66
+666......666
+.66......66.
+"""
+[parts.helmet]
+grid = """
+..333333..
+.33333322.
+3333333322
+3333333322
+3333333322
+"""
+[parts.arrow]
+grid = """
+..jj..
+.jjjj.
+jjjjjj
+jjjjjj
+..jj..
+..jj..
+..jj..
+"""
+[parts.coin]
+grid = """
+.yyyy.
+yyyyyy
+jjjjjj
+.jjjj.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["head", 2, 11], ["horns", 1, 4], ["helmet", 1, 7], ["arrow", 14, 2], ["coin", 14, 13]],
+]

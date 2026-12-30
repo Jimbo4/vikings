@@ -55,7 +55,7 @@ offset = [0, 5]
 [[object]]
 sprite = "towers/harpoon"
 cell = [0, 10]
-animation = "attack_3"
+animation = "attack_4"
 offset = [0, 5]
 [[object]]
 sprite = "shield_ship"

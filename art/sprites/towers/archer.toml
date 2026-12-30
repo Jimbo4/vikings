@@ -3,7 +3,9 @@ extends = "../_people"
 size = [34, 46]
 pivot = [17, 39]
 size_class = "small"
-body = ["base_front", "base_top", "base_2_front", "base_2_top", "base_3_front", "base_3_top", "body", "head", "hood"]
+body = ["base_front", "base_top", "base_2_front", "base_2_top", "base_3_front", "base_4_front", "base_3_top", "base_4_top", "body", "head", "hood"]
+[lint]
+colours = "one archer and four grades"
 [parts.shadow]
 outline = ""
 grid = """
@@ -133,7 +135,7 @@ grid = """
 ......................
 ......................
 """
-[parts.base_3_front]
+[parts.base_4_front]
 grid = """
 .......22222222.......
 ....22222222222222....
@@ -162,7 +164,7 @@ grid = """
 ....22222222222222....
 .......22222222.......
 """
-[parts.base_3_top]
+[parts.base_4_top]
 grid = """
 .......jjjjjjjj.......
 ....jjjjjjjjjjjjjj....
@@ -198,7 +200,7 @@ grid = """
 2222
 2222
 """
-[parts.merlon_3]
+[parts.merlon_4]
 like = "merlon"
 swap = { 3 = "j", 2 = "i" }
 [parts.flag]
@@ -218,7 +220,7 @@ oo....
 oo....
 oo....
 """
-[parts.flag_3]
+[parts.flag_4]
 like = "flag"
 swap = { M = "j" }
 [parts.hood]
@@ -256,6 +258,32 @@ oo....
 grid = """
 66oooooo33
 66oooooo33
+"""
+[parts.base_3_front]
+like = "base_4_front"
+swap = { j = "V", i = "U" }
+[parts.base_3_top]
+like = "base_4_top"
+swap = { j = "V", i = "U" }
+[parts.merlon_3]
+like = "merlon"
+swap = { 3 = "V", 2 = "U" }
+[parts.flag_3]
+grid = """
+ooVV..
+ooVVV.
+ooVVVV
+ooVVV.
+ooVV..
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
 """
 [animations.idle_1]
 fps = 2
@@ -306,6 +334,24 @@ fps = 10
 loop = false
 base = [["shadow", 3, 35], ["base_3_front", 6, 13], ["base_3_top", 6, 13], ["flag_3", 7, 1]]
 over = [["merlon_3", 7, 20], ["merlon_3", 15, 23], ["merlon_3", 23, 20]]
+frames = [
+  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 24, 11]],
+  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 21, 11], ["arrow", 20, 15]],
+  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11], ["arrow", 21, 15]],
+]
+[animations.idle_4]
+fps = 2
+base = [["shadow", 3, 35], ["base_4_front", 6, 13], ["base_4_top", 6, 13], ["flag_4", 7, 1]]
+over = [["merlon_4", 7, 20], ["merlon_4", 15, 23], ["merlon_4", 23, 20]]
+frames = [
+  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11]],
+  [["legs", 14, 20], ["body", 13, 16], ["head", 13, 9], ["hood", 11, 6], ["bow", 22, 12]],
+]
+[animations.attack_4]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["base_4_front", 6, 13], ["base_4_top", 6, 13], ["flag_4", 7, 1]]
+over = [["merlon_4", 7, 20], ["merlon_4", 15, 23], ["merlon_4", 23, 20]]
 frames = [
   [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 24, 11]],
   [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 21, 11], ["arrow", 20, 15]],

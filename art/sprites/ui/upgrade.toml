@@ -1,0 +1,23 @@
+# Over a tower that can be upgraded with the gold at hand. It bobs.
+size = [15, 15]
+pivot = [7, 13]
+[parts.arrow]
+grid = """
+.....yy.....
+....yyyy....
+...yyjjyy...
+..yyjjjjyy..
+.yyjjjjjjyy.
+yyjjjjjjjjyy
+...jjjjjj...
+...jjjjjj...
+...jjjjjj...
+"""
+[animations.idle]
+fps = 5
+frames = [
+  [["arrow", 1, 3]],
+  [["arrow", 1, 2]],
+  [["arrow", 1, 2]],
+  [["arrow", 1, 3]],
+]

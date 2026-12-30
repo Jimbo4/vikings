@@ -2,7 +2,7 @@
 size = [34, 46]
 pivot = [17, 39]
 size_class = "small"
-body = ["foot_front", "foot_top", "foot_2_front", "foot_2_top", "foot_3_front", "foot_3_top", "horn", "horn_3", "bell", "bell_3"]
+body = ["foot_front", "foot_top", "foot_2_front", "foot_2_top", "foot_3_front", "foot_4_front", "foot_3_top", "foot_4_top", "horn", "horn_4", "bell", "bell_3", "bell_4"]
 [parts.shadow]
 outline = ""
 grid = """
@@ -96,7 +96,7 @@ grid = """
 ..........................
 ..........................
 """
-[parts.foot_3_front]
+[parts.foot_4_front]
 grid = """
 ..2222222222222222222222..
 .222222222222222222222222.
@@ -116,7 +116,7 @@ grid = """
 .222222222222222222222222.
 ..2222222222222222222222..
 """
-[parts.foot_3_top]
+[parts.foot_4_top]
 grid = """
 ..jjjjjjjjjjjjjjjjjjjjjj..
 .jjjjjjjjjjjjjjjjjjjjjjjj.
@@ -166,58 +166,58 @@ ppqqqqqqqqqqqqqqqqqqppp.
 ........................
 ........................
 """
-[parts.horn_3]
+[parts.horn_4]
 like = "horn"
 swap = { q = "j", p = "i" }
 [parts.bell]
 grid = """
-.....jjjjjj.....
-...jjjjjjjjjj...
-..jjjjjnnjjjjj..
-.jjjjnnnnnnjjjj.
-.jjjnnnnnnnnjjj.
-jjjnnnnnnnnnnjjj
-jjjnnnnnnnnnnjjj
-jjjnnnnnnnnnnjjj
-jjjnnnnnnnnnnjjj
-.jjjnnnnnnnnjjj.
-.jjjjnnnnnnjjjj.
-..jjjjjnnjjjjj..
-...jjjjjjjjjj...
-.....jjjjjj.....
+.....333333.....
+...3333333333...
+..33333nn33333..
+.3333nnnnnn3333.
+.333nnnnnnnn333.
+333nnnnnnnnnn333
+333nnnnnnnnnn333
+333nnnnnnnnnn333
+333nnnnnnnnnn333
+.333nnnnnnnn333.
+.3333nnnnnn3333.
+..33333nn33333..
+...3333333333...
+.....333333.....
 """
-[parts.bell_3]
+[parts.bell_4]
 like = "bell"
-swap = { j = "6" }
+swap = { 3 = "6" }
 [parts.bell_big]
 grid = """
-......jjjjjj......
-....jjjjjjjjjj....
-..jjjjjjnnjjjjjj..
-..jjjjnnnnnnjjjj..
-.jjjnnnnnnnnnnjjj.
-jjjjnnnnnnnnnnjjjj
-jjjnnnnnnnnnnnnjjj
-jjnnnnnnnnnnnnnnjj
-jjnnnnnnnnnnnnnnjj
-jjjnnnnnnnnnnnnjjj
-jjjjnnnnnnnnnnjjjj
-.jjjnnnnnnnnnnjjj.
-..jjjjnnnnnnjjjj..
-..jjjjjjnnjjjjjj..
-....jjjjjjjjjj....
-......jjjjjj......
+......333333......
+....3333333333....
+..333333nn333333..
+..3333nnnnnn3333..
+.333nnnnnnnnnn333.
+3333nnnnnnnnnn3333
+333nnnnnnnnnnnn333
+33nnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnn33
+333nnnnnnnnnnnn333
+3333nnnnnnnnnn3333
+.333nnnnnnnnnn333.
+..3333nnnnnn3333..
+..333333nn333333..
+....3333333333....
+......333333......
 """
-[parts.bell_big_3]
+[parts.bell_big_4]
 like = "bell_big"
-swap = { j = "6" }
+swap = { 3 = "6" }
 [parts.band]
 grid = """
 MMMM
 MMMM
 MMMM
 """
-[parts.band_3]
+[parts.band_4]
 like = "band"
 swap = { M = "r" }
 [parts.post]
@@ -229,6 +229,27 @@ oooooo
 oooooo
 oooooo
 """
+[parts.bell_2]
+like = "bell"
+swap = { 3 = "M" }
+[parts.bell_big_2]
+like = "bell_big"
+swap = { 3 = "M" }
+[parts.foot_3_front]
+like = "foot_4_front"
+swap = { j = "V", i = "U" }
+[parts.foot_3_top]
+like = "foot_4_top"
+swap = { j = "V", i = "U" }
+[parts.bell_3]
+like = "bell"
+swap = { 3 = "V" }
+[parts.bell_big_3]
+like = "bell_big"
+swap = { 3 = "V" }
+[parts.band_3]
+like = "band"
+swap = { M = "V" }
 [animations.idle_1]
 fps = 2
 base = [["shadow", 3, 35], ["foot_front", 4, 22], ["foot_top", 4, 22], ["post", 14, 24]]
@@ -250,33 +271,50 @@ frames = [
 fps = 2
 base = [["shadow", 3, 35], ["foot_2_front", 4, 22], ["foot_2_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn", 4, 6], ["band", 7, 12], ["bell", 13, 15]],
-  [["horn", 4, 7], ["band", 7, 13], ["bell", 13, 16]],
+  [["horn", 4, 6], ["band", 7, 12], ["bell_2", 13, 15]],
+  [["horn", 4, 7], ["band", 7, 13], ["bell_2", 13, 16]],
 ]
 [animations.attack_2]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["foot_2_front", 4, 22], ["foot_2_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn", 4, 6], ["band", 7, 12], ["bell_big", 12, 14]],
-  [["horn", 4, 5], ["band", 7, 11], ["bell_big", 12, 13]],
-  [["horn", 4, 6], ["band", 7, 12], ["bell_big", 12, 14]],
-  [["horn", 4, 6], ["band", 7, 12], ["bell", 13, 15]],
+  [["horn", 4, 6], ["band", 7, 12], ["bell_big_2", 12, 14]],
+  [["horn", 4, 5], ["band", 7, 11], ["bell_big_2", 12, 13]],
+  [["horn", 4, 6], ["band", 7, 12], ["bell_big_2", 12, 14]],
+  [["horn", 4, 6], ["band", 7, 12], ["bell_2", 13, 15]],
 ]
 [animations.idle_3]
 fps = 2
 base = [["shadow", 3, 35], ["foot_3_front", 4, 22], ["foot_3_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn_3", 4, 6], ["band_3", 7, 12], ["bell_3", 13, 15]],
-  [["horn_3", 4, 7], ["band_3", 7, 13], ["bell_3", 13, 16]],
+  [["horn", 4, 6], ["band_3", 7, 12], ["bell_3", 13, 15]],
+  [["horn", 4, 7], ["band_3", 7, 13], ["bell_3", 13, 16]],
 ]
 [animations.attack_3]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["foot_3_front", 4, 22], ["foot_3_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn_3", 4, 6], ["band_3", 7, 12], ["bell_big_3", 12, 14]],
-  [["horn_3", 4, 5], ["band_3", 7, 11], ["bell_big_3", 12, 13]],
-  [["horn_3", 4, 6], ["band_3", 7, 12], ["bell_big_3", 12, 14]],
-  [["horn_3", 4, 6], ["band_3", 7, 12], ["bell_3", 13, 15]],
+  [["horn", 4, 6], ["band_3", 7, 12], ["bell_big_3", 12, 14]],
+  [["horn", 4, 5], ["band_3", 7, 11], ["bell_big_3", 12, 13]],
+  [["horn", 4, 6], ["band_3", 7, 12], ["bell_big_3", 12, 14]],
+  [["horn", 4, 6], ["band_3", 7, 12], ["bell_3", 13, 15]],
+]
+[animations.idle_4]
+fps = 2
+base = [["shadow", 3, 35], ["foot_4_front", 4, 22], ["foot_4_top", 4, 22], ["post", 14, 24]]
+frames = [
+  [["horn_4", 4, 6], ["band_4", 7, 12], ["bell_4", 13, 15]],
+  [["horn_4", 4, 7], ["band_4", 7, 13], ["bell_4", 13, 16]],
+]
+[animations.attack_4]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["foot_4_front", 4, 22], ["foot_4_top", 4, 22], ["post", 14, 24]]
+frames = [
+  [["horn_4", 4, 6], ["band_4", 7, 12], ["bell_big_4", 12, 14]],
+  [["horn_4", 4, 5], ["band_4", 7, 11], ["bell_big_4", 12, 13]],
+  [["horn_4", 4, 6], ["band_4", 7, 12], ["bell_big_4", 12, 14]],
+  [["horn_4", 4, 6], ["band_4", 7, 12], ["bell_4", 13, 15]],
 ]
