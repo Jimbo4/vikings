@@ -1,0 +1,8 @@
+# Mountain on 2x2 cells from above: crest and snow in the middle.
+generator = "terrain.crest"
+pivot = [25, 25]
+[lint]
+tones = "lit slope, dark slope and the shaded snow are three planes"
+[params]
+size = [50, 50]
+variants = [[[[[14, 1], [38, 1], [49, 8], [49, 37], [31, 49], [11, 49], [1, 43], [1, 9]], [[14, 14], [24, 26], [36, 30]]]], [[[[12, 1], [34, 1], [49, 11], [49, 41], [37, 49], [18, 49], [1, 38], [1, 8]], [[15, 34], [25, 22], [36, 17]]]]]

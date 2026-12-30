@@ -25,9 +25,19 @@
 1. [x] Consegnati, in attesa del via: regola in `STYLE.md` e schermata finta `view45` con le bozze di `art/sprites/draft` (in `hold`). GM ha approvato; non rifare gli asset prima del parere dell'utente.
 2. [x] Schermate finte di menù ed Enciclopedia (`menu`, `encyclopedia_*`, `entry_*`, con le `_compact`) e pannello con la sacca a 480 (`view45_compact`), mandate a GM e DEV.
 
+**Fatto, in attesa della scelta dell'utente:** confronto tra tre quarti (A) e dall'alto (B): `uv run pix views` scrive `build/compare_views.png`. Le scene `view45` e `view_top` hanno in comune `scenes/_view.toml`: cambia solo il disegno. Bozze B in `sprites/draft/*_top.toml` e `crest_*`, in `hold`. Scelta la prospettiva, le bozze dell'altra si cancellano.
+
+**In corso, gruppo S (D-042), punto 2:** schermate finte 270x585 e 270x480 con gli sprite attuali. Niente esportazioni prima del via di GM.
+1. [ ] `panel`: tutto in basso, pausa aperta, spiegazione di una torre.
+2. [ ] Ciurma sparsa: posizioni e pose, dieci posti anche a 480.
+3. [ ] `level_cards`.
+4. [ ] `tree` in tre momenti, con Ratatoskr appoggiato al pannello.
+5. [ ] `edda`: indice, torre, mostro, pagina strappata, pagina che si gira.
+6. [ ] `intro`: uno della ciurma parla, con il nome.
+
 **Appunti di GM per gli asset:** prati un po' vuoti: pochi ciuffi e sassolini, senza trama.
 
-**Prossimo passo dopo il via:** punti 2 e 3 di `docs/m2.md`, gruppo R. Prima era: aspettare il prossimo compito da GM. Per il gruppo C mancano le rune Raidho e Uruz: i loro nodi mostrano una pietra vuota.
+**Prossimo passo dopo la scelta della prospettiva:** punti 2 e 3 di `docs/m2.md`, gruppo R. Prima era: aspettare il prossimo compito da GM. Per il gruppo C mancano le rune Raidho e Uruz: i loro nodi mostrano una pietra vuota.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (270x585), `battle_compact` (270x480), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.

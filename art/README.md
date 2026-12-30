@@ -9,6 +9,7 @@ uv run pix preview lookout skiff      # fotogrammi ingranditi
 uv run pix scene battle               # schermata finta, 5x
 uv run pix scene battle --scale 8 --crop 0 285 216 455
 uv run pix scene shots                # come si sommano i colpi; `beasts` drago e serpente, `title` logo, `guardians` Guardiani
+uv run pix views                      # la stessa battaglia a tre quarti e dall'alto, in build/compare_views.png
 uv run pix compare battle             # la scena com'era (--rev) accanto a com'è
 uv run pix symbols                    # simboli dritti, specchiati e ruotati (D-006)
 uv run pix build                      # controlla ed esporta in game/assets, font compresi

@@ -1,0 +1,83 @@
+# Viking 9 from above: hat, shoulders and weapon.
+size = [32, 30]
+pivot = [15, 22]
+[parts.shadow]
+outline = ""
+grid = """
+....~~~~~~~~~~~~....
+..~~~~~~~~~~~~~~~~..
+.~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~.
+..~~~~~~~~~~~~~~~~..
+....~~~~~~~~~~~~....
+"""
+[parts.shoulders]
+grid = """
+....rrrrrrrrrrrr....
+..rrrrrrrrrrrrrrxx..
+rrrrrrrrrrrrrrrrxxxx
+rrrrrrrrrrrrrrrrxxxx
+rrrrrrrrrrrrrrrrxxxx
+rrrrrrrrrrrrrrrrxxxx
+rrrrrrrrrrrrrrrrxxxx
+..rrrrrrrrrrrrrrxx..
+....rrrrrrrrrrrr....
+"""
+[parts.nose]
+grid = """
+SSSS
+SSSS
+"""
+[parts.weapon]
+grid = """
+3333oo
+3333oo
+3333oo
+3333oo
+....oo
+....oo
+....oo
+TTTToo
+TTTToo
+....oo
+....oo
+....oo
+....oo
+"""
+[parts.hat]
+grid = """
+...3333...
+.33333322.
+.33333322.
+3333333222
+3333333222
+3333333222
+3333333222
+.33333322.
+.33333322.
+...3333...
+"""
+[parts.horn]
+grid = """
+66..
+66..
+6666
+.666
+"""
+[parts.beard]
+grid = """
+66666666
+66666666
+66666666
+.666666.
+..6666..
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["shadow", 7, 14], ["shoulders", 5, 11], ["weapon", 23, 7], ["beard", 11, 18], ["horn", 6, 10], ["horn", 20, 10, "flip"], ["hat", 10, 10]],
+]

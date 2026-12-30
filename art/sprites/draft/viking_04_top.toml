@@ -1,0 +1,75 @@
+# Viking 4 from above: hat, shoulders and weapon.
+size = [32, 30]
+pivot = [15, 22]
+[parts.shadow]
+outline = ""
+grid = """
+....~~~~~~~~~~~~....
+..~~~~~~~~~~~~~~~~..
+.~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~.
+..~~~~~~~~~~~~~~~~..
+....~~~~~~~~~~~~....
+"""
+[parts.shoulders]
+grid = """
+....oooooooooooo....
+..oooooooooooooonn..
+oooooooooooooooonnnn
+oooooooooooooooonnnn
+oooooooooooooooonnnn
+oooooooooooooooonnnn
+oooooooooooooooonnnn
+..oooooooooooooonn..
+....oooooooooooo....
+"""
+[parts.nose]
+grid = """
+SSSS
+SSSS
+"""
+[parts.weapon]
+grid = """
+333322
+333322
+333322
+333322
+..oo..
+..oo..
+..oo..
+TTTT..
+TTTT..
+..oo..
+..oo..
+..oo..
+"""
+[parts.hat]
+grid = """
+...TTTT...
+.TTTTTTTT.
+.TTTTTTTT.
+TTTTTTTTTT
+TTTTTTTTTT
+TTTTTTTTTT
+TTTTTTTTTT
+.TTTTTTTT.
+.TTTTTTTT.
+...TTTT...
+"""
+[parts.beard]
+grid = """
+rrrrrrrr
+rrrrrrrr
+rrrrrrrr
+.rrrrrr.
+..rrrr..
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["shadow", 7, 14], ["shoulders", 5, 11], ["weapon", 23, 7], ["beard", 11, 17], ["hat", 10, 10]],
+]

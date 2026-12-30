@@ -1,0 +1,70 @@
+# The battle of `view45` seen straight from above, only to compare the two views.
+extends = ["_view"]
+[instead]
+skerry = "land_top"
+scree = "scree_top"
+raft = "raft_top"
+cliff = "crest_1x1"
+mountain_2x1 = "crest_2x1"
+mountain_1x2 = "crest_1x2"
+mountain_2x2 = "crest_2x2"
+mountain_3x2 = "crest_3x2"
+spearman_45 = "spearman_top"
+archer_45 = "archer_top"
+catapult_45 = "catapult_top"
+shield_ship_45 = "shield_ship_top"
+serpent_head_45 = "serpent_head_top"
+serpent_body_45 = "serpent_body_top"
+serpent_tail_45 = "serpent_tail_top"
+draugr_45 = "draugr_top"
+raven_45 = "raven_top"
+locked_idol_45 = "locked_idol_top"
+locked_totem_45 = "locked_totem_top"
+locked_eagle_peak = "locked_eagle_top"
+skiff_side = "skiff_side_top"
+skiff_down = "skiff_down_top"
+viking_01 = "viking_01_top"
+viking_02 = "viking_02_top"
+viking_03 = "viking_03_top"
+viking_04 = "viking_04_top"
+viking_05 = "viking_05_top"
+viking_06 = "viking_06_top"
+viking_07 = "viking_07_top"
+viking_08 = "viking_08_top"
+viking_09 = "viking_09_top"
+viking_10 = "viking_10_top"
+
+[[effect]]
+sprite = "runes_small/kenaz"
+cell = [3, 5]
+offset = [0, 9]
+
+[[effect]]
+sprite = "runes_small/hagalaz"
+cell = [5, 4]
+offset = [0, 9]
+
+[[effect]]
+sprite = "runes_small/berkano"
+cell = [7, 5]
+offset = [-5, 9]
+
+[[effect]]
+sprite = "runes_small/isa"
+cell = [7, 5]
+offset = [5, 9]
+
+[[effect]]
+sprite = "runes_small/isa"
+cell = [9, 7]
+offset = [0, 9]
+
+[[effect]]
+sprite = "runes_small/thurisaz"
+cell = [5, 12]
+offset = [-5, 9]
+
+[[effect]]
+sprite = "runes_small/kenaz"
+cell = [5, 12]
+offset = [5, 9]

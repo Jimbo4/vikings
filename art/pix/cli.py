@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import ART, ASSETS, BUILD, SCENES, export, lint, preview, scene, sprite
+from . import ART, ASSETS, BUILD, SCENES, export, lint, preview, scene, sprite, views
 
 
 def _load(ids: list[str]) -> list[sprite.Sprite]:
@@ -98,6 +98,11 @@ def cmd_compare(a) -> int:
     return 0
 
 
+def cmd_views(a) -> int:
+    _save(views.compare(a.scale), BUILD / "compare_views.png")
+    return 0
+
+
 def cmd_symbols(a) -> int:
     found = [sprite.load(p) for p in sprite.all_paths() if p.parent.name.startswith("runes") or p.parent.name == "bindrunes"]
     _save(preview.symbols(found), BUILD / "symbols.png")
@@ -138,6 +143,8 @@ def main() -> None:
     q = add("compare", cmd_compare, "a scene as it was at a git revision, next to how it is now", ids=False)
     q.add_argument("name")
     q.add_argument("--rev", default="4259184", help="revision of the old version (default: first approved style)")
+    q.add_argument("--scale", type=int, default=3)
+    q = add("views", cmd_views, "the same battle in three quarters and from above, with six subjects enlarged", ids=False)
     q.add_argument("--scale", type=int, default=3)
     add("symbols", cmd_symbols, "runes and bindrunes upright, mirrored and rotated", ids=False)
     add("palette", cmd_palette, "palette swatches", ids=False)

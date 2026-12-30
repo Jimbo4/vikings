@@ -1,0 +1,394 @@
+# One battle, drawn by `view45` and `view_top` with different sprites: only the look may differ.
+extends = ["_hud"]
+size = [270, 585]
+origin = [3, 42]
+joined = true
+rafts = [[[6, 3], [6, 2]]]
+fjord = [
+  "XXXR.E.RXXX",
+  "XRRR...RRRX",
+  "RRR.....RRX",
+  "RR.......RR",
+  "R...RRR...R",
+  "R..RRRRR..R",
+  "R...RR....R",
+  "RR.......RR",
+  "RRRR....RRX",
+  "XRRRR....RR",
+  "RRR.......R",
+  "RR...RR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+[anchors]
+hud = [0, 30]
+panel = [0, 456]
+shore = [0, 402]
+[[object]]
+sprite = "spearman_45"
+cell = [3, 5]
+offset = [0, 6]
+
+[[object]]
+sprite = "catapult_45"
+cell = [5, 4]
+offset = [0, 6]
+
+[[object]]
+sprite = "archer_45"
+cell = [7, 5]
+offset = [0, 6]
+
+[[object]]
+sprite = "spearman_45"
+cell = [6, 3]
+offset = [0, 6]
+
+[[object]]
+sprite = "spearman_45"
+cell = [9, 7]
+offset = [0, 6]
+
+[[object]]
+sprite = "archer_45"
+cell = [3, 8]
+offset = [0, 6]
+
+[[object]]
+sprite = "catapult_45"
+cell = [5, 12]
+offset = [0, 6]
+
+[[object]]
+sprite = "archer_45"
+cell = [1, 2]
+offset = [0, 6]
+
+[[object]]
+sprite = "spearman_45"
+cell = [1, 11]
+offset = [0, 6]
+
+[[object]]
+sprite = "skiff_side"
+cell = [3.3, 2.5]
+offset = [0, 0]
+
+[[object]]
+sprite = "skiff_down"
+cell = [8.5, 4.6]
+offset = [0, 0]
+frame = 0
+
+[[object]]
+sprite = "shield_ship_45"
+cell = [1.6, 5.6]
+offset = [0, 0]
+
+[[object]]
+sprite = "serpent_tail_45"
+cell = [5.1, 7.5]
+offset = [0, 0]
+
+[[object]]
+sprite = "serpent_body_45"
+cell = [5.8, 8.0]
+offset = [0, 0]
+
+[[object]]
+sprite = "serpent_body_45"
+cell = [6.5, 8.6]
+offset = [0, 0]
+
+[[object]]
+sprite = "serpent_body_45"
+cell = [7.2, 9.3]
+offset = [0, 0]
+
+[[object]]
+sprite = "serpent_head_45"
+cell = [7.9, 10.3]
+offset = [0, 0]
+
+[[object]]
+sprite = "draugr_45"
+cell = [3.2, 10.9]
+offset = [0, 0]
+
+[[object]]
+sprite = "sunk_45"
+cell = [4.7, 10.2]
+offset = [0, 0]
+
+[[object]]
+sprite = "raven_45"
+cell = [7.6, 7.4]
+offset = [0, 14]
+z = 80
+
+[[ui]]
+plane = "k"
+rect = [0, 0, 270, 140]
+anchor = "panel"
+
+[[ui]]
+sprite = "raft_bend"
+at = [14, 16]
+anchor = "panel"
+
+[[ui]]
+text = "3"
+at = [27, 13]
+anchor = "panel"
+
+[[ui]]
+sprite = "raft_duo"
+at = [50, 16]
+anchor = "panel"
+
+[[ui]]
+text = "2"
+at = [63, 13]
+anchor = "panel"
+
+[[ui]]
+sprite = "raft_square"
+at = [86, 16]
+anchor = "panel"
+
+[[ui]]
+text = "4"
+at = [99, 13]
+anchor = "panel"
+
+[[ui]]
+plane = "1"
+rect = [110, 2, 99, 27]
+anchor = "panel"
+
+[[ui]]
+sprite = "runes/laguz"
+at = [126, 15]
+anchor = "panel"
+
+[[ui]]
+sprite = "runes/isa"
+at = [159, 15]
+anchor = "panel"
+
+[[ui]]
+sprite = "slot"
+dim = true
+at = [192, 15]
+anchor = "panel"
+
+[[ui]]
+text = "2"
+at = [141, 20]
+align = "right"
+anchor = "panel"
+
+[[ui]]
+plane = "j"
+rect = [211, 2, 56, 29]
+anchor = "panel"
+
+[[ui]]
+sprite = "play"
+at = [224, 16]
+tint = "K"
+anchor = "panel"
+
+[[ui]]
+text = "+1"
+at = [234, 13]
+colour = "K"
+outline = ""
+anchor = "panel"
+
+[[ui]]
+sprite = "coin"
+at = [257, 17]
+tint = "K"
+anchor = "panel"
+
+[[ui]]
+sprite = "spearman_45"
+at = [22, 69]
+anchor = "panel"
+
+[[ui]]
+text = "5"
+at = [12, 75]
+anchor = "panel"
+
+[[ui]]
+sprite = "layer_water_45"
+at = [26, 79]
+anchor = "panel"
+
+[[ui]]
+sprite = "archer_45"
+at = [67, 69]
+anchor = "panel"
+
+[[ui]]
+text = "5"
+at = [57, 75]
+anchor = "panel"
+
+[[ui]]
+sprite = "layer_air_45"
+at = [71, 79]
+anchor = "panel"
+
+[[ui]]
+sprite = "catapult_45"
+at = [112, 69]
+anchor = "panel"
+
+[[ui]]
+text = "8"
+at = [96, 75]
+anchor = "panel"
+
+[[ui]]
+sprite = "layer_water_45"
+at = [110, 79]
+anchor = "panel"
+
+[[ui]]
+sprite = "layer_deep_45"
+at = [121, 79]
+anchor = "panel"
+
+[[ui]]
+sprite = "locked_idol_45"
+at = [157, 69]
+anchor = "panel"
+
+[[ui]]
+sprite = "lock"
+at = [170, 64]
+anchor = "panel"
+
+[[ui]]
+sprite = "wave"
+at = [151, 81]
+anchor = "panel"
+
+[[ui]]
+text = "4"
+at = [161, 78]
+anchor = "panel"
+
+[[ui]]
+sprite = "locked_totem_45"
+at = [202, 69]
+anchor = "panel"
+
+[[ui]]
+sprite = "lock"
+at = [215, 64]
+anchor = "panel"
+
+[[ui]]
+sprite = "wave"
+at = [196, 81]
+anchor = "panel"
+
+[[ui]]
+text = "6"
+at = [206, 78]
+anchor = "panel"
+
+[[ui]]
+sprite = "locked_eagle_peak"
+at = [247, 69]
+anchor = "panel"
+
+[[ui]]
+sprite = "lock"
+at = [260, 64]
+anchor = "panel"
+
+[[ui]]
+sprite = "wave"
+at = [241, 81]
+anchor = "panel"
+
+[[ui]]
+text = "8"
+at = [251, 78]
+anchor = "panel"
+
+[[ui]]
+anchor = "shore"
+plane = "k"
+rect = [2, -32, 31, 31]
+
+[[ui]]
+anchor = "shore"
+sprite = "undo"
+at = [17, -16]
+
+[[object]]
+sprite = "viking_02"
+animation = "idle"
+frame = 0
+at = [42, 423]
+
+[[object]]
+sprite = "viking_08"
+animation = "idle"
+frame = 1
+at = [91, 423]
+
+[[object]]
+sprite = "viking_01"
+animation = "idle"
+frame = 2
+at = [140, 423]
+
+[[object]]
+sprite = "viking_10"
+animation = "idle"
+frame = 3
+at = [189, 423]
+
+[[object]]
+sprite = "viking_04"
+animation = "idle"
+frame = 0
+at = [238, 423]
+
+[[object]]
+sprite = "viking_07"
+animation = "idle"
+frame = 1
+at = [18, 443]
+
+[[object]]
+sprite = "viking_03"
+animation = "idle"
+frame = 2
+at = [67, 443]
+
+[[object]]
+sprite = "viking_05"
+animation = "idle"
+frame = 3
+at = [116, 443]
+
+[[object]]
+sprite = "viking_09"
+animation = "idle"
+frame = 0
+at = [165, 443]
+
+[[object]]
+sprite = "viking_06"
+animation = "idle"
+frame = 1
+at = [214, 443]

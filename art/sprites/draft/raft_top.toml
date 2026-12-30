@@ -1,0 +1,5 @@
+# Raft from above: planks and ropes, no front.
+generator = "terrain.raft"
+pivot = [12, 12]
+[params]
+front = -1

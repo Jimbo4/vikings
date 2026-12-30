@@ -1,0 +1,157 @@
+# Skiff from above, sailing right: deck, hooded oarsman, the sail edge-on.
+size = [46, 34]
+pivot = [23, 17]
+[parts.foam]
+outline = ""
+grid = """
+..............ffffffffffffff..............
+..........ffffffffffffffffffffff..........
+.......ffffffffffffffffffffffffffff.......
+.....ffffffffffffffffffffffffffffffff.....
+....ffffffffffffffffffffffffffffffffff....
+...ffffffffffffffffffffffffffffffffffff...
+..ffffffffffffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffffffffffffff.
+.ffffffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffffffff.
+.ffffffffffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffffffffffff..
+...ffffffffffffffffffffffffffffffffffff...
+....ffffffffffffffffffffffffffffffffff....
+.....ffffffffffffffffffffffffffffffff.....
+.......ffffffffffffffffffffffffffff.......
+..........ffffffffffffffffffffff..........
+..............ffffffffffffff..............
+"""
+[parts.hull]
+grid = """
+........ooooooooooooooo...............
+......oooooooooooooooooooo............
+....ooooooooooooooooooooooooo.........
+...oooooooopppppppppoooooooooo........
+.ooooooooppppppppppppppooooooooo......
+ooooooopppppppppppppppppppoooooooo....
+oooooopppppppppppppppppppppoooooooo...
+oooopppppppppppppppppppppppppooooooo..
+oooppppppppppppppppppppppppppppooooooo
+oooppppppppppppppppppppppppppppooooooo
+oooopppppppppppppppppppppppppooooooo..
+oooooopppppppppppppppppppppoooooooo...
+ooooooopppppppppppppppppppoooooooo....
+.ooooooooppppppppppppppooooooooo......
+...oooooooopppppppppoooooooooo........
+....ooooooooooooooooooooooooo.........
+......oooooooooooooooooooo............
+........ooooooooooooooo...............
+"""
+[parts.sail]
+grid = """
+rrrr..
+rrrr..
+rrrr..
+rrrr..
+..rrrr
+..rrrr
+..rrrr
+..rrrr
+..rrrr
+..rrrr
+..6666
+..6666
+..6666
+..6666
+..6666
+..6666
+..6666
+..rrrr
+..rrrr
+..rrrr
+..rrrr
+..rrrr
+rrrr..
+rrrr..
+rrrr..
+rrrr..
+"""
+[parts.bench]
+grid = """
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+"""
+[parts.cloak]
+grid = """
+..111..
+.11111.
+1111111
+1111111
+1111111
+1111111
+1111111
+1111111
+1111111
+1111111
+1111111
+1111111
+.11111.
+..111..
+"""
+[parts.hood]
+grid = """
+...2222...
+.22222211.
+.22222211.
+2222222111
+2222222111
+2222222111
+2222222111
+.22222211.
+.22222211.
+...2222...
+"""
+[parts.oar_l]
+grid = """
+nn.
+nn.
+nn.
+.nn
+.nn
+.nn
+ooo
+ooo
+ooo
+ooo
+"""
+[parts.oar_r]
+grid = """
+ooo
+ooo
+ooo
+ooo
+.nn
+.nn
+.nn
+nn.
+nn.
+nn.
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["foam", 1, 5], ["oar_r", 25, 1], ["oar_l", 25, 23], ["hull", 3, 8], ["bench", 8, 11], ["sail", 13, 4], ["cloak", 24, 10], ["hood", 23, 12]],
+]

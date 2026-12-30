@@ -1,0 +1,67 @@
+# The tail of the serpent from above.
+size = [34, 34]
+pivot = [17, 17]
+[parts.foam]
+outline = ""
+grid = """
+........ffffff........
+......ffffffffff......
+....ffffffffffffff....
+...ffffffffffffffff...
+..ffffffffffffffffff..
+..ffffffffffffffffff..
+.ffffffffffffffffffff.
+.ffffffffffffffffffff.
+ffffffffffffffffffffff
+ffffffffffffffffffffff
+ffffffffffffffffffffff
+ffffffffffffffffffffff
+ffffffffffffffffffffff
+ffffffffffffffffffffff
+ffffffffffffffffffffff
+ffffffffffffffffffffff
+.ffffffffffffffffffff.
+.ffffffffffffffffffff.
+..ffffffffffffffffff..
+..ffffffffffffffffff..
+...ffffffffffffffff...
+....ffffffffffffff....
+......ffffffffff......
+........ffffff........
+"""
+[parts.hump]
+grid = """
+......CC......
+.....CCCC.....
+....CCCCCC....
+....CCCCCC....
+...CCCCCCCC...
+...CCCCCCCC...
+..CCCCCCCCCC..
+.CCCCCCCCCCCC.
+.CCCCCCCCCCCC.
+CCCCCCCCCCCCCC
+CCCCCCCCCCCCCC
+CCCCCCCCCCCCCC
+CCCCCCCCCCCCCC
+CCCCCCCCCCCCCC
+CCCCCCCCCCCCCC
+.CCCCCCCCCCCC.
+.CCCCCCCCCCCC.
+..CCCCCCCCCC..
+..CCCCCCCCCC..
+...CCCCCCCC...
+"""
+[parts.fin]
+grid = """
+.jj.
+jjjj
+jjjj
+jjjj
+.jj.
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["foam", 6, 5], ["hump", 10, 5], ["fin", 15, 15]],
+]
