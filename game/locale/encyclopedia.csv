@@ -108,6 +108,12 @@ bindrune.thor_tide.numbers,On the water it reaches {radius_factor} times as far,
 bindrune.wild_hunt.numbers,Looks for the next one within {range} cells,Cerca il successivo entro {range} caselle
 bindrune.flock.numbers,Each shot: {damage_factor} of the damage of Berkano,Ogni colpo: {damage_factor} del danno di Berkano
 bindrune.long_wave.numbers,Sweeps whoever is within {radius} cells behind,Travolge chi è dietro entro {radius} caselle
+enemy.kraken.good.01,"A tentacle every {interval} seconds, {most} at most","Un tentacolo ogni {interval} secondi, al massimo {most}"
+enemy.kraken.good.02,"Pushes don't move it, ice only slows it down","Le spinte non lo muovono, il gelo lo rallenta soltanto"
+enemy.kraken.bad.01,Each tentacle you cut costs it {toll} of its life,Ogni tentacolo tagliato gli costa il {toll} della vita
+enemy.tentacle.good.01,It likes the towers on the rafts best,Preferisce le torri sulle zattere
+enemy.tentacle.bad.01,The towers around strike it before anyone else,Le torri vicine colpiscono lui prima degli altri
+enemy.tentacle.bad.02,It never takes the last free tower,"Non prende mai l'ultima torre libera"
 encyclopedia.title,Lost Edda,Edda perduta
 encyclopedia.heading,The Lost Edda,L'Edda perduta
 encyclopedia.count,{known} pages of {all},{known} pagine su {all}

@@ -18,6 +18,8 @@ const STATUS_RISE := 9.0
 ## Enemies drawn at least this wide wear the large sign of an elite.
 const LARGE_FROM := 60.0
 
+## Tentacle -> when it came out.
+var risen: Dictionary[int, float] = {}
 var canvas: CanvasItem
 var motion: Motion
 var feel: ImpactFeel
@@ -46,8 +48,30 @@ func draw(enemy: Enemy) -> void:
 	_draw_statuses(enemy, pos)
 
 
-## Only a dark shape, below everything that floats.
+## Around the tower that it holds, on the same foot.
+func draw_tentacle(enemy: Enemy) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("enemies/" + enemy.type)
+	if sheet == null:
+		return
+	var pos: Vector2 = motion.layout.to_canvas(enemy.holds.pos) + ActorsView.TOWER_DROP
+	var ground: String = ground_of(enemy)
+	var age: float = motion.clock - risen.get(enemy.id, -INF)
+	var frame: int = sheet.frame_at(ground + "_rise", age) if age < sheet.duration(ground + "_rise") else sheet.frame_at(ground, motion.clock, enemy.id)
+	sheet.draw(canvas, frame, pos, enemy.heading.x > 0, 0.0, LIT if feel.is_lit(enemy.id) else Color.WHITE)
+	_draw_statuses(enemy, pos)
+
+
+## Where a tentacle comes out, as its animations are called.
+static func ground_of(enemy: Enemy) -> String:
+	return "land" if enemy.heading == Vector2i.ZERO else "water"
+
+
+## Only a dark shape, below everything that floats. Some have their own.
 func draw_under_water(enemy: Enemy) -> void:
+	var own: SpriteSheet = SpriteSheet.find("enemies/%s_under" % enemy.type)
+	if own != null:
+		own.draw(canvas, own.frame_at(own.pick([_way(enemy)]), motion.clock, enemy.id), _place_of(enemy), enemy.heading.x < 0)
+		return
 	var sheet: SpriteSheet = SpriteSheet.find("effects/sunk")
 	if sheet != null:
 		sheet.draw(canvas, sheet.frame_at(sheet.pick(LOOP), motion.clock, enemy.id), _place_of(enemy), enemy.heading.x < 0)
@@ -55,7 +79,7 @@ func draw_under_water(enemy: Enemy) -> void:
 
 func draw_health(enemy: Enemy) -> void:
 	var width: float = BAR_WIDTH + (6.0 if enemy.armor > 0.0 else 0.0)
-	if enemy.unlocks != "":
+	if enemy.unlocks != "" or not motion.simulation.state.content.enemies[enemy.type]["limbs"].is_empty():
 		width = GUARDIAN_BAR_WIDTH
 	if enemy.part in [Serpent.BODY, Serpent.TAIL]:
 		width = BAR_WIDTH * 0.6
@@ -113,8 +137,11 @@ func _place_of(enemy: Enemy) -> Vector2:
 func _head_of(enemy: Enemy) -> Vector2:
 	var sheet: SpriteSheet = SpriteSheet.find(sprite_of(enemy))
 	var height: float = 12.0
+	if enemy.holds != null:
+		return motion.layout.to_canvas(enemy.holds.pos) + ActorsView.TOWER_DROP - Vector2(0.0, sheet.height("water") if sheet != null else height)
 	if enemy.under:
-		height = 10.0
+		var own: SpriteSheet = SpriteSheet.find("enemies/%s_under" % enemy.type)
+		height = own.height(own.pick([_way(enemy)])) if own != null else 10.0
 	elif sheet != null:
 		height = sheet.height(sheet.pick([_way(enemy)]))
 		var cargo: SpriteSheet = SpriteSheet.find("carried/" + enemy.unlocks) if enemy.unlocks != "" else null

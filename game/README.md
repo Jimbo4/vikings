@@ -138,12 +138,13 @@ Ogni evento ha `type` e `tick`.
 | `pushed` | `enemy`, `pos`, `way` (verso), `by_water` (true con Laguz) |
 | `raft_removed` | `cells`, `gold` |
 | `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |
-| `guardian_coming` | `enemy_type`, `tower_type` |
+| `guardian_coming` | `enemy_type`, `tower_type` (vuoto per un boss) |
 | `tower_unlocked` | `tower_type`, `pos` |
+| `tower_wrapped`, `tower_freed` | `enemy`, `tower`, `pos`; la liberazione aggiunge `enemy_type` e `side` (da che lato usciva, zero sulla terra) |
 | `rune_offered`, `rune_chosen`, `rune_inscribed`, `bindrune_discovered` | dati della runa |
 | `match_ended` | `won`, `vikings` |
 
-`source` vale `shot`, `shard`, `lightning`, `burning`, `bleeding`, `boiling_steam` oppure l'id della reazione (`conduct`, `shatter`). La generazione è 1 per il colpo, 2 e 3 per ciò che ne deriva, 0 per il danno nel tempo. In `stats`, `damage_by_rune` somma il danno di tutto ciò che portava quella runa: un colpo con due rune conta per entrambe.
+`source` vale `shot`, `shard`, `lightning`, `burning`, `bleeding`, `boiling_steam`, `cut` (un tentacolo tagliato, pagato da chi lo ha messo fuori) oppure l'id della reazione (`conduct`, `shatter`). La generazione è 1 per il colpo, 2 e 3 per ciò che ne deriva, 0 per il danno nel tempo. In `stats`, `damage_by_rune` somma il danno di tutto ciò che portava quella runa: un colpo con due rune conta per entrambe.
 
 ### Laboratorio
 
@@ -168,6 +169,9 @@ lab.step(200)
 - **Serpente:** con `segments` un nemico è fatto di pezzi, ognuno un `Enemy` in `state.enemies` con `part` (`head`, `body`, `tail`) e `serpent` in comune. I pezzi seguono la scia della testa; la velocità è la media di quella che gli stati lasciano a ciascuno, più `haste` per ogni pezzo perso. L'arrivo della testa conta per tutto il serpente.
 - **Guardiani:** il campo `guardian` di un'ondata. Arriva quando il resto dell'ondata è finito; la torre in `unlocks` si sblocca quando muore o tocca riva. `kin` è il nemico comune di cui riprende il suono.
 - **Capacità dei nemici** (`SimAbilities`): `heal` cura i vicini di una parte della loro vita massima, mai chi cura; `blast` scatta quando la nave affonda e ferma le torri nel raggio (`tower.disabled_ticks`), non quando tocca riva.
+- **Boss:** un `guardian` con `"boss": true` arriva come gli altri ma non porta torri e non entra nel sorteggio.
+- **Tentacoli** (`SimTentacles`): un nemico con `grips` sta fermo accanto a una torre e la spegne (`tower.held_by`, `Tower.is_off()`) finché non è tagliato. Sceglie la più vicina, prima quelle su zattera, e solo se una torre libera può colpirlo: non si resta mai senza nulla da fare. Le torri mirano prima a lui. Se la torre è venduta se ne va. Può arrivare con un'ondata, come anteprima (se nessuna torre è adatta non arriva), o da un nemico con `limbs`: uno ogni `interval` secondi, al massimo `most` insieme, e ognuno che è tagliato gli costa `toll` della vita massima. Se chi li ha messi fuori muore o arriva a riva, spariscono.
+- **Nemici fuori dal comune:** `steady` ignora le spinte, `frozen_pace` è la quota di velocità che il gelo lascia, `wide` sceglie solo rotte che non passano mai tra due rive (o zattere) distanti una casella, finché ce n'è una.
 - **Mira:** le torri non mirano a chi è ancora fuori dallo schermo.
 - **Reazioni:** sono in `data/reactions.json`. Quelle con `consume` sostituiscono l'effetto normale dell'elemento, le altre si aggiungono.
 - **Terza copia di una runa:** incisa a mano è rifiutata (`rune_at_max`). Se arriva da un Menhir non ha effetto e compare in `tower.ignored_runes`.

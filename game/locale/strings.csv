@@ -104,6 +104,11 @@ enemy.elder_drake.name,Elder Drake,Drago anziano
 enemy.elder_drake.desc,"Old, golden and in no hurry.","Vecchio, dorato e senza fretta."
 enemy.sea_serpent.name,Fjord Serpent,Serpente del fiordo
 enemy.sea_serpent.desc,Its body shields the head. Without the head it dies.,Il corpo protegge la testa. Senza testa muore.
+enemy.kraken.name,Kraken,Kraken
+enemy.kraken.desc,It was on holiday. Somebody woke it up.,Era in ferie. Qualcuno l'ha svegliato.
+enemy.kraken.coming,The Kraken! Cut its tentacles to free the towers.,Il Kraken! Taglia i tentacoli per liberare le torri.
+enemy.tentacle.name,Tentacle,Tentacolo
+enemy.tentacle.desc,It wraps a tower and turns it off until you cut it.,Avvolge una torre e la spegne finché non lo tagli.
 status.burning.name,Burning,In fiamme
 status.chilled.name,Chilled,Raffreddato
 status.frozen.name,Frozen,Congelato

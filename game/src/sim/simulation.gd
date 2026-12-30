@@ -35,7 +35,7 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	s.known_bindrunes.assign(options.get("known_bindrunes", []))
 	s.hand.assign(level["towers"])
 	for wave: Dictionary in level["waves"]:
-		if not wave["guardian"].is_empty():
+		if wave["guardian"].get("unlocks", "") != "":
 			s.hand.append(wave["guardian"]["unlocks"])
 	s.rune_pool = s.loadout.owned(content, "rune")
 	s.rerolls = s.boons.rerolls
@@ -77,6 +77,7 @@ func step(count: int = 1) -> void:
 		SimZones.step(state)
 		SimEffects.step(state)
 		SimAbilities.step(state)
+		SimTentacles.step(state)
 		SimElites.step(state)
 		SimDiving.step(state)
 		SimMovement.step(state)
@@ -192,7 +193,7 @@ func sell_value(tower: Tower) -> int:
 
 
 ## Groups of the next wave, empty after the last one. A guardian is the last group
-## and has "unlocks".
+## and has "unlocks", empty for a boss.
 func next_wave() -> Array:
 	if state.waves_started >= state.level["waves"].size():
 		return []
@@ -271,6 +272,9 @@ func state_hash() -> int:
 	for tower: Tower in s.towers:
 		if tower.disabled_ticks > 0:
 			parts.append([tower.id, tower.disabled_ticks])
+	for enemy: Enemy in s.enemies:
+		if enemy.holds != null or enemy.limb_ticks > 0:
+			parts.append([enemy.id, enemy.holds.id if enemy.holds != null else 0, enemy.limb_ticks])
 	if s.rune_taken_at >= 0:
 		parts.append(s.rune_taken_at)
 	if not s.farewells.is_empty() or s.rerolls > 0:

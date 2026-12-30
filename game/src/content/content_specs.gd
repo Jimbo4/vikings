@@ -118,9 +118,10 @@ static func _enemy() -> Dictionary:
 		"size": S.integer(1, 2),
 		"hp": S.num(1.0),
 		"armor": S.num(),
-		"speed": S.num(0.05, 5.0),
+		# None only for who "grips".
+		"speed": S.num(0.0, 5.0),
 		"gold": S.integer(),
-		"vikings": S.integer(1, 10),
+		"vikings": S.integer(0, 10),
 		"freeze_threshold": S.integer(1, 100),
 	}, {
 		"radius": [S.num(0.1, 3.0), 0.0],
@@ -130,6 +131,17 @@ static func _enemy() -> Dictionary:
 		"heal": [S.object({"share": S.num(0.0, 1.0), "range": S.num(0.1, 12.0), "interval": _seconds()}), {}],
 		"dive": [_dive(), {}],
 		"blast": [S.object({"range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
+		# See SimTentacles. "most" at the same time, "toll" is the share of health that each
+		# one costs when it is cut.
+		"grips": [S.flag(), false],
+		"limbs": [S.object({
+			"enemy": S.text(), "interval": _seconds(), "range": S.num(0.1, 12.0), "most": S.integer(1, 10), "toll": S.num(0.0, 1.0),
+		}), {}],
+		# Pushes do not move it, and ice only slows it down to a share of its speed.
+		"steady": [S.flag(), false],
+		"frozen_pace": [S.num(0.0, 1.0), 0.0],
+		# Chooses among the passages of two cells or more, unless they are all closed.
+		"wide": [S.flag(), false],
 		"segments": [S.object({
 			"body_count": S.integer(1, 20),
 			"body_hp": S.num(1.0),
@@ -247,8 +259,8 @@ static func _level() -> Dictionary:
 		"delay": [S.num(0.0, 120.0), 0.0],
 	})
 	# Comes alone after the rest of its wave and brings a tower, any or one that answers
-	# an altitude: see Loadout.entrust.
-	var guardian: Dictionary = S.object({"enemy": S.text()}, {"answers": [S.text(LAYERS), ""]})
+	# an altitude: see Loadout.entrust. A boss brings nothing.
+	var guardian: Dictionary = S.object({"enemy": S.text()}, {"answers": [S.text(LAYERS), ""], "boss": [S.flag(), false]})
 	var wave: Dictionary = S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {
 		"hp_factor": [S.num(0.1, 100.0), 1.0],
 		"guardian": [guardian, {}],

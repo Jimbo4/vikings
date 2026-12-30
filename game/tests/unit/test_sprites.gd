@@ -34,7 +34,7 @@ func test_guardians_carry_the_tower_of_the_hand() -> void:
 		check(SpriteSheet.find("carried/" + type) != null, "carried/" + type)
 	for level: String in content.levels:
 		for wave: Dictionary in content.levels[level]["waves"]:
-			if wave["guardian"].is_empty():
+			if wave["guardian"].is_empty() or wave["guardian"]["boss"]:
 				continue
 			var id: String = wave["guardian"]["enemy"]
 			var enemy := Enemy.new()
@@ -55,7 +55,7 @@ func test_guardians_carry_the_tower_of_the_hand() -> void:
 ## There are no stand-ins any more: whatever is in the data must have its own drawing.
 func test_everything_in_the_data_is_drawn() -> void:
 	var content: Content = Content.load_default()
-	var wanted: Array[String] = ["effects/sunk", "effects/rune_drop", "effects/rune_trail", "tiles/meadow"]
+	var wanted: Array[String] = ["effects/sunk", "effects/rune_drop", "effects/rune_trail", "tiles/meadow", "tiles/deep", "effects/rope"]
 	for id: String in content.towers:
 		wanted.append("towers/" + id)
 	for id: String in ShotPainter.SHOT_BODIES.values():
@@ -73,7 +73,12 @@ func test_everything_in_the_data_is_drawn() -> void:
 		for part: String in parts:
 			wanted.append("enemies/" + id + part)
 			var sheet: SpriteSheet = SpriteSheet.find("enemies/" + id + part)
-			check(sheet == null or sheet.animations.has_all(["side", "down", "up"]), id + ": every direction")
+			var needed: Array = ["water", "land", "water_rise", "land_rise"] if content.enemies[id]["grips"] else ["side", "down", "up"]
+			check(sheet == null or sheet.animations.has_all(needed), id + ": every direction")
+		if content.enemies[id]["grips"]:
+			wanted.append("effects/%s_cut" % id)
+		if not content.enemies[id]["limbs"].is_empty():
+			wanted.append_array(["enemies/%s_under" % id, "effects/%s_sunk" % id, "ui/enemy_" + id])
 	for path: String in wanted:
 		check(SpriteSheet.find(path) != null, path)
 

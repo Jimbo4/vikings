@@ -39,6 +39,8 @@ var waves_started: int = 0
 var spawn_queue: Array[Dictionary] = []
 ## Enemies still to spawn or alive, for each started wave.
 var wave_enemies: Array[int] = []
+## Last wave whose guardian has been called.
+var guardian_wave: int = -1
 
 var enemies: Array[Enemy] = []
 ## Born from others during this step: see SimElites.hatch.

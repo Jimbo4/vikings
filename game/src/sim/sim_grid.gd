@@ -223,6 +223,21 @@ func ways(size: int) -> Array:
 	return _ways[size]
 
 
+## The ways that never pass between two sides of land, rafts or ice only one cell apart.
+func wide_ways(size: int) -> Array:
+	return ways(size).filter(func(way: PackedInt32Array) -> bool:
+		return range(CELLS).all(func(i: int) -> bool: return way[i] < 0 or not _is_narrow(cell_of(i))))
+
+
+func _is_narrow(cell: Vector2i) -> bool:
+	return [Vector2i.RIGHT, Vector2i.DOWN].any(func(side: Vector2i) -> bool: return _is_shut(cell + side) and _is_shut(cell - side))
+
+
+## The sea goes on beyond the first and the last row.
+func _is_shut(cell: Vector2i) -> bool:
+	return cell.y >= 0 and cell.y < height and not (inside(cell) and is_open_water(index(cell)))
+
+
 ## The same ways as lists of cells, with other rafts and ice.
 func compute_routes(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByteArray) -> Array[Array]:
 	var open: PackedByteArray = _open_cells(size, raft_layer, ice_layer)

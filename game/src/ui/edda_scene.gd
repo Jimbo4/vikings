@@ -10,6 +10,8 @@ const PAIR: Array[Vector2i] = [Vector2i(4, 7), Vector2i(6, 7)]
 ## Seconds between two guests, and those already gone when the entry opens.
 const EVERY := 2.4
 const HEAD_START := 9.0
+## A slow monster needs longer to reach the middle.
+const LONGEST_START := 60.0
 const RINGS := 60
 const ISLAND: Dictionary = {6: "....RRR....", 7: "....RRR....", 8: ".....RR...."}
 ## A monster swims around two tongues of land.
@@ -41,7 +43,8 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 	_layout = BattleLayout.new(area, Vector2i(COLUMNS, 15))
 	_layout.field = Vector2(floorf((area.x - COLUMNS * BattleLayout.CELL) / 2.0), floorf(area.y / 2.0) - MIDDLE.y * BattleLayout.CELL)
 	_end = (area.y - _layout.field.y) / BattleLayout.CELL + 1.5
-	var pieces: Dictionary = BENDS if kind == "enemy" else ISLAND
+	var grips: bool = kind == "enemy" and content.enemies[id]["grips"]
+	var pieces: Dictionary = BENDS if kind == "enemy" and not grips else ISLAND
 	var map: Array[String] = []
 	for y: int in SimGrid.MAX_HEIGHT:
 		var last: bool = y == SimGrid.MAX_HEIGHT - 1
@@ -56,6 +59,12 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 	add_child(_ring)
 	_ring.draw.connect(_draw_ring)
 	match kind:
+		"enemy" when grips:
+			# One tower is wrapped, the other one cuts it free.
+			for cell: Vector2i in [PAIR[0], MIDDLE]:
+				Laboratory.add_tower(_simulation, "spearman", cell)
+			_cast = [id]
+			_entries = [PAIR[0]]
 		"enemy":
 			_cast = [id]
 			# Just above the window, so that it is not empty for long.
@@ -72,7 +81,7 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 			Laboratory.add_tower(_simulation, "archer", PAIR[1], runes)
 			_cast = ["skiff", "hel_raven"]
 			_entries = [Vector2i(3, 0), Vector2i(7, 0)]
-	for i: int in int(HEAD_START * SimState.TICK_RATE):
+	for i: int in int((LONGEST_START if kind == "enemy" else HEAD_START) * SimState.TICK_RATE):
 		_step()
 		# The page of a monster opens with the monster in the middle.
 		if kind == "enemy" and _simulation.state.enemies.any(func(enemy: Enemy) -> bool: return enemy.pos.y >= MIDDLE.y):
@@ -113,6 +122,9 @@ func _send(s: SimState) -> void:
 	var type: String = _cast[_sent % _cast.size()]
 	var entry: Vector2i = _entries[_sent % _entries.size()]
 	_sent += 1
+	if s.content.enemies[type]["grips"]:
+		SimTentacles.rise(s, SimWaves.create_enemy(s, type), SimGrid.center(entry) + Vector2.LEFT, INF)
+		return
 	var hp: float = s.content.enemies[type]["hp"] * GUEST_HP
 	var enemy: Enemy = Laboratory.add_enemy(_simulation, type, SimGrid.center(entry), {"hp": hp} if _entries.size() > 1 else {})
 	enemy.unlocks = Figure.tower_of(type, s.content)

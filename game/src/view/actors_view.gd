@@ -6,6 +6,8 @@ extends Node2D
 
 ## A tower that a fire ship has put out of action.
 const DISABLED := Color(0.45, 0.42, 0.5)
+## A tower in the grip of a tentacle: lighter, or it could not be told under it.
+const WRAPPED := Color(0.68, 0.64, 0.74)
 ## Towers stand a little below the centre of their cell, so they fill it.
 const TOWER_DROP := Vector2(0.0, 5.0)
 ## Top of the stone with the runes from the centre of the cell, and room of each rune.
@@ -39,6 +41,7 @@ func show_match(new_simulation: Simulation) -> void:
 	numbers.clear()
 	_attack_times.clear()
 	_facing_left.clear()
+	_enemies.risen.clear()
 
 
 func advance(seconds: float, blend: float) -> void:
@@ -57,6 +60,8 @@ func show_event(event: Dictionary) -> void:
 	var seen: Dictionary = motion.raised(event)
 	effects.add_for_event(seen, motion.clock, motion.simulation)
 	feel.show_event(event, motion.simulation)
+	if event["type"] == "tower_wrapped":
+		_enemies.risen[event["enemy"]] = motion.clock
 	if event["type"] == "damage":
 		numbers.add(seen, motion.clock)
 
@@ -81,13 +86,17 @@ func _draw() -> void:
 			_enemies.draw_under_water(enemy)
 	var standing: Array = []
 	standing.append_array(s.towers)
-	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING and not enemy.under))
+	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING and not enemy.under and enemy.holds == null))
 	standing.sort_custom(func(a: RefCounted, b: RefCounted) -> bool: return a.pos.y < b.pos.y if a.pos.y != b.pos.y else a.id < b.id)
 	for actor: RefCounted in standing:
 		if actor is Tower:
 			_draw_tower(actor)
 		else:
 			_enemies.draw(actor)
+	# Above every tower: the one in front would hide which one is wrapped.
+	for enemy: Enemy in s.enemies:
+		if enemy.holds != null:
+			_enemies.draw_tentacle(enemy)
 	for zone: Zone in s.zones:
 		if zone.kind.ends_with("steam"):
 			_draw_zone(zone)
@@ -104,7 +113,7 @@ func _draw() -> void:
 			_shots.draw(shot)
 	effects.draw(self, layout, motion.clock)
 	for enemy: Enemy in s.enemies:
-		if enemy.hp < enemy.max_hp:
+		if enemy.hp < enemy.max_hp or enemy.holds != null:
 			_enemies.draw_health(enemy)
 		if enemy.elite != "":
 			_enemies.draw_elite_rune(enemy)
@@ -125,12 +134,18 @@ func _draw_tower(tower: Tower) -> void:
 		return
 	draw_tower(self, tower.type, tower.grade, layout.to_canvas(tower.pos), motion.clock,
 			motion.clock - _attack_times.get(tower.id, -INF), _facing_left.get(tower.id, false), tower.id,
-			DISABLED if tower.disabled_ticks > 0 else Color.WHITE)
+			_tint(tower))
 	_draw_runes(tower)
-	if tower.disabled_ticks > 0:
+	if tower.disabled_ticks > 0 and tower.held_by == 0:
 		var smoke: SpriteSheet = SpriteSheet.find("effects/zone_steam")
 		if smoke != null:
 			smoke.draw(self, smoke.frame_at(smoke.pick(["loop"]), motion.clock, tower.id), layout.to_canvas(tower.pos) - Vector2(0.0, 8.0))
+
+
+static func _tint(tower: Tower) -> Color:
+	if tower.held_by > 0:
+		return WRAPPED
+	return DISABLED if tower.disabled_ticks > 0 else Color.WHITE
 
 
 ## The letters of its runes, on a dark stone at the foot of the tower.

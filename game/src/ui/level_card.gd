@@ -20,6 +20,8 @@ const RISE_SECONDS := 0.15
 ## Who is in the picture: share of the route, from the entry to the shore.
 const BOATS: Array[float] = [0.12, 0.45, 0.8]
 const TOWERS: Array[float] = [0.3, 0.62]
+## Cells around a boss without guests.
+const BOSS_ROOM := 2.5
 const UNKNOWN_MAP: Array[String] = ["XXXX.E.XXXX", "XXX.....XXX", "XX.......XX", "X.........X", "X.........X", "XX.......XX", "XXXX.S.XXXX"]
 
 var level: String
@@ -125,6 +127,7 @@ func _add_guests(simulation: Simulation) -> void:
 	var types: Array[String] = ["skiff", "shield_ship", "skiff"]
 	for i: int in BOATS.size():
 		Laboratory.add_enemy(simulation, types[i], SimGrid.center(way[int(way.size() * BOATS[i])]))
+	_add_boss(simulation)
 	if not is_open:
 		return
 	for i: int in TOWERS.size():
@@ -136,6 +139,18 @@ func _add_guests(simulation: Simulation) -> void:
 			if s.grid.terrain[SimGrid.index(cell)] == SimGrid.Terrain.ROCK and not s.tower_at.has(cell) and (best == SimGrid.NO_CELL or cell.distance_squared_to(target) < best.distance_squared_to(target)):
 				best = cell
 		Laboratory.add_tower(simulation, ["spearman", "catapult"][i], best)
+
+
+## The boss of the last wave sleeps in the middle of the deep water.
+func _add_boss(simulation: Simulation) -> void:
+	var s: SimState = simulation.state
+	var guardian: Dictionary = s.level["waves"][-1]["guardian"]
+	var deep: Array = range(SimGrid.CELLS).filter(s.grid.is_deep)
+	if guardian.is_empty() or not guardian["boss"] or deep.is_empty():
+		return
+	var middle: Vector2 = deep.reduce(func(sum: Vector2, cell: int) -> Vector2: return sum + SimGrid.center(SimGrid.cell_of(cell)), Vector2.ZERO) / deep.size()
+	s.enemies = s.enemies.filter(func(guest: Enemy) -> bool: return guest.pos.distance_to(middle) > BOSS_ROOM)
+	Laboratory.add_enemy(simulation, guardian["enemy"], middle).under = true
 
 
 func _fill_plate() -> void:

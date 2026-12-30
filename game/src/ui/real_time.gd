@@ -7,7 +7,7 @@ extends RefCounted
 const SECONDS: Array[String] = ["cooldown", "duration", "burn_duration", "bleed_duration", "slow_duration", "interval", "up", "down"]
 const EACH_SECOND: Array[String] = ["speed", "dps", "burn_dps", "damage_ratio", "bleed_ratio"]
 ## Shares of the damage of a hit, or of another value.
-const SHARES: Array[String] = ["damage_ratio", "bleed_ratio", "damage_factor", "armor_factor", "slow", "reach", "haste", "share"]
+const SHARES: Array[String] = ["damage_ratio", "bleed_ratio", "damage_factor", "armor_factor", "slow", "reach", "haste", "share", "toll"]
 
 
 ## `field` is the name of the value in the data: those that are not times stay the same.

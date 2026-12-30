@@ -50,6 +50,7 @@ static func _kill(s: SimState, enemy: Enemy, source: String, profile: ShotProfil
 	})
 	SimAbilities.sunk(s, enemy)
 	SimWaves.enemy_gone(s, enemy)
+	SimTentacles.cut(s, enemy, profile)
 
 
 ## Without its head the whole serpent dies.

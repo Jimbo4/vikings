@@ -77,6 +77,9 @@ func entrust(content: Content, level: Dictionary, match_seed: int) -> Dictionary
 		var guardian: Dictionary = wave["guardian"]
 		if guardian.is_empty():
 			continue
+		if guardian["boss"]:
+			guardian["unlocks"] = ""
+			continue
 		var suited: Array[String] = left.filter(func(type: String) -> bool:
 			return guardian["answers"] == "" or content.towers[type]["answers"].has(guardian["answers"]))
 		guardian["unlocks"] = suited[rng.randi_range(0, suited.size() - 1)]

@@ -9,7 +9,7 @@ const RISE := 14.0
 const MERGE_SECONDS := 0.12
 const LEAST := 12.0
 const LIMIT := 10
-const STRONG := ["shatter", "conduct"]
+const STRONG := ["shatter", "conduct", "cut"]
 
 ## {pos, amount, start, strong}, oldest first.
 var _items: Array[Dictionary] = []

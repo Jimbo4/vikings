@@ -89,7 +89,7 @@ func test_the_next_wave_waits_for_the_last_enemy() -> void:
 ## drawn twice. Every tower has its chance.
 func test_towers_are_drawn_from_the_seed() -> void:
 	var content: Content = Content.load_default()
-	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1}})
+	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1, "harpoon": 1}})
 	for level_id: String in content.levels:
 		for loadout: Loadout in [Loadout.new(), grown]:
 			var level: Dictionary = content.level(level_id, Difficulty.HARD)
@@ -101,11 +101,11 @@ func test_towers_are_drawn_from_the_seed() -> void:
 				for type: String in drawn:
 					check(drawn.count(type) == 1 and type != "spearman", "seed %d: %s" % [match_seed, drawn])
 					counts[type] = counts.get(type, 0) + 1
-			equal(counts.size(), 6 if loadout != grown else 8, "all of them, sooner or later")
-			check(counts.values().min() > 300, "a fair draw: %s" % [counts])
+			equal(counts.size(), 6 if loadout != grown else 9, "all of them, sooner or later")
+			check(counts.values().min() > 250, "a fair draw: %s" % [counts])
 			equal(_drawn(loadout.entrust(content, level, 7)), _drawn(loadout.entrust(content, level, 7)), "same seed, same towers")
 
 
 static func _drawn(level: Dictionary) -> Array:
-	return level["waves"].filter(func(wave: Dictionary) -> bool: return not wave["guardian"].is_empty()) \
+	return level["waves"].filter(func(wave: Dictionary) -> bool: return wave["guardian"].get("unlocks", "") != "") \
 			.map(func(wave: Dictionary) -> String: return wave["guardian"]["unlocks"])

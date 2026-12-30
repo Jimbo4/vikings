@@ -19,6 +19,11 @@ var wave: int = -1
 var alive := true
 ## Tower type that a guardian brings, empty for the others.
 var unlocks: String = ""
+## The tower that a tentacle wraps, and the id of who put it out: see SimTentacles.
+var holds: Tower
+var parent: int = -1
+## Since the last limb that it put out.
+var limb_ticks: int
 ## Rune that it carries, empty for the others. See SimElites.
 var elite: String = ""
 ## Hits that its ice still absorbs.
@@ -39,6 +44,9 @@ var gold: int
 ## Vikings it takes along when it reaches the shore.
 var vikings: int
 var freeze_threshold: int
+## Share of its speed that ice leaves, and whether pushes do nothing to it.
+var frozen_pace: float
+var steady: bool
 
 var pos: Vector2
 var cell: Vector2i
@@ -91,6 +99,12 @@ func current_layer() -> int:
 	if under:
 		return LAYER_SUBMERGED
 	return LAYER_FLOATING if surfaced_ticks > 0 and layer == LAYER_SUBMERGED else layer
+
+
+## More health, as the waves and the difficulty ask.
+func strengthen(factor: float) -> void:
+	max_hp *= factor
+	hp = max_hp
 
 
 func is_raging() -> bool:

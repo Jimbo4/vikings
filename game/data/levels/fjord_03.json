@@ -98,7 +98,8 @@
       "hp_factor": 1.1,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 2 },
-        { "enemy": "draugr", "count": 2, "interval": 2.5, "delay": 3 }
+        { "enemy": "draugr", "count": 2, "interval": 2.5, "delay": 3 },
+        { "enemy": "tentacle", "count": 1, "interval": 1, "delay": 6 }
       ]
     },
     {
@@ -145,7 +146,8 @@
       "groups": [
         { "enemy": "draugr", "count": 3, "interval": 2 },
         { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 4 },
-        { "enemy": "hel_raven", "count": 3, "interval": 1.2, "delay": 10 }
+        { "enemy": "hel_raven", "count": 3, "interval": 1.2, "delay": 10 },
+        { "enemy": "tentacle", "count": 1, "interval": 1, "delay": 8 }
       ],
       "guardian": { "enemy": "elder_drake" }
     },
@@ -198,7 +200,8 @@
         { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 3 },
         { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 8 },
         { "enemy": "hel_raven", "count": 4, "interval": 1, "delay": 12 }
-      ]
+      ],
+      "guardian": { "enemy": "kraken", "boss": true }
     }
   ],
   "difficulties": {
@@ -243,7 +246,8 @@
           "groups": [
             { "enemy": "draugr", "count": 3, "interval": 1.8 },
             { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 3 },
-            { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 12 }
+            { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 12 },
+            { "enemy": "tentacle", "count": 1, "interval": 1, "delay": 8 }
           ],
           "guardian": { "enemy": "elder_drake" }
         },
@@ -296,7 +300,8 @@
             { "enemy": "shield_ship", "count": 3, "interval": 2.6, "delay": 3 },
             { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 9 },
             { "enemy": "hel_raven", "count": 5, "interval": 0.8, "delay": 13 }
-          ]
+          ],
+          "guardian": { "enemy": "kraken", "boss": true }
         }
       ]
     }

@@ -105,7 +105,7 @@ static func _pick_targets(s: SimState, tower: Tower) -> Array[Enemy]:
 
 
 static func _step_tower(s: SimState, tower: Tower) -> void:
-	if tower.disabled_ticks > 0:
+	if tower.is_off():
 		return
 	if tower.cooldown > 0:
 		tower.cooldown -= 1

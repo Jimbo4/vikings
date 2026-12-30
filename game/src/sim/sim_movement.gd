@@ -11,7 +11,7 @@ static func step(s: SimState) -> void:
 	if s.zones_changed:
 		_refresh_slow(s)
 	for enemy: Enemy in s.enemies:
-		if not enemy.alive or (enemy.serpent != null and enemy.part != Serpent.HEAD):
+		if not enemy.alive or enemy.holds != null or (enemy.serpent != null and enemy.part != Serpent.HEAD):
 			continue
 		enemy.push_rest = maxi(enemy.push_rest - 1, 0)
 		if enemy.push_left > 0.0:
@@ -30,9 +30,10 @@ static func step(s: SimState) -> void:
 
 
 ## Like the ice, every push on the same enemy is shorter, so nobody is held back for
-## ever. Large boats move less; serpents and who does not move stay where they are.
+## ever. Large boats move less; serpents, who is steady and who does not move stay where
+## they are.
 static func push(s: SimState, enemy: Enemy, tiles: float, by_water: bool) -> void:
-	if tiles <= 0.0 or not enemy.alive or enemy.push_rest > 0 or enemy.serpent != null or enemy.speed <= 0.0:
+	if tiles <= 0.0 or not enemy.alive or enemy.push_rest > 0 or enemy.serpent != null or enemy.steady or enemy.speed <= 0.0:
 		return
 	var rule: Dictionary = s.content.rules["push"]
 	enemy.push_left = tiles / enemy.size * maxf(pow(rule["repeat_factor"], enemy.push_count), rule["min_factor"])
@@ -79,7 +80,7 @@ static func _step_back(enemy: Enemy) -> bool:
 ## Share of its speed that an enemy keeps with its statuses and those of the sea.
 static func _freedom(s: SimState, enemy: Enemy) -> float:
 	if enemy.frozen_ticks > 0:
-		return 0.0
+		return enemy.frozen_pace
 	var share: float = 1.0 - enemy.chill_slow if enemy.chill_ticks > 0 else 1.0
 	if enemy.elite != "":
 		share *= SimElites.pace(s, enemy)

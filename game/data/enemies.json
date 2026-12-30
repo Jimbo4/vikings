@@ -55,5 +55,13 @@
   "elder_drake": {
     "layer": "flying", "size": 1, "radius": 0.8, "hp": 340, "armor": 2, "speed": 0.85,
     "gold": 5, "vikings": 2, "freeze_threshold": 8, "kin": "hel_drake"
-  }
+  },
+  "kraken": {
+    "layer": "floating", "size": 1, "radius": 0.9, "hp": 1100, "armor": 0, "speed": 0.35,
+    "gold": 10, "vikings": 5, "freeze_threshold": 10,
+    "dive": { "up": 6.0, "down": 3.0 },
+    "limbs": { "enemy": "tentacle", "interval": 8.0, "range": 4.0, "most": 3, "toll": 0.08 },
+    "steady": true, "frozen_pace": 0.5, "wide": true
+  },
+  "tentacle": { "layer": "floating", "size": 1, "radius": 0.4, "hp": 60, "armor": 0, "speed": 0, "gold": 1, "vikings": 0, "freeze_threshold": 6, "grips": true }
 }

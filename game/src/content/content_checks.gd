@@ -37,6 +37,13 @@ static func _check_enemies(content: Content, errors: PackedStringArray) -> void:
 		var enemy: Dictionary = content.enemies[id]
 		if not enemy["segments"].is_empty() and (enemy["layer"] == "flying" or enemy["size"] > 1):
 			errors.append("enemies.%s.segments: only for boats of size 1" % id)
+		if enemy["speed"] <= 0.0 and not enemy["grips"]:
+			errors.append("enemies.%s.speed: only who grips stays still" % id)
+		if not enemy["limbs"].is_empty():
+			var limb: String = enemy["limbs"]["enemy"]
+			_reference(content.enemies, limb, "enemies.%s.limbs" % id, "enemy", errors)
+			if content.enemies.has(limb) and not content.enemies[limb]["grips"]:
+				errors.append("enemies.%s.limbs: \"%s\" does not grip" % [id, limb])
 		if enemy["kin"] != "":
 			_reference(content.enemies, enemy["kin"], "enemies.%s.kin" % id, "enemy", errors)
 
@@ -178,6 +185,8 @@ static func _check_unlocks(content: Content, level: Dictionary, path: String, er
 		if guardian.is_empty():
 			continue
 		_reference(content.enemies, guardian["enemy"], "%s.waves[%d].guardian" % [path, i], "enemy", errors)
+		if guardian["boss"]:
+			continue
 		asked.append(guardian["answers"])
 		# Whatever the guardians before have taken.
 		var suited: Array[String] = arsenal.filter(func(type: String) -> bool:

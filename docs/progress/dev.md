@@ -6,14 +6,15 @@
 - [x] 0) valori di D-047; avvisare GM (t6) e QA (t7)
 - [x] 1) acque profonde, livello 3 con le tre difficoltà, sblocco
 - [x] 2) Arpione e il suo nodo
-- [ ] 3) Kraken, tentacoli, anteprime, Edda; avvisare GM e QA
-- [ ] 4) rifiniture (tentacolo e la sua barra sopra tutte le torri, `qa/reports/m2-group-c.md`; Kraken sott'acqua nella scheda del livello), prova finale unica
+- [x] 3) Kraken, tentacoli, anteprime, Edda; avvisare GM e QA
+- [ ] 4) grafica e suoni sono già collegati; restano i valori dopo il giro di QA e la prova finale unica (avvio vero, browser, 60 fps con il Kraken)
 
 **Prossimo passo:** il primo senza spunta.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
+- Tentacoli: `SimTentacles`, campi `limbs` (chi li mette fuori) e `grips` (chi avvolge), `Tower.held_by`. Il Kraken è un Guardiano con `"boss": true`. `wide` nei dati = solo rotte senza strozzature di una casella (`SimGrid.wide_ways`): nella mappa 3 nessuna rotta ammette un corpo 2x2, agli angoli si stringono.
 - Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.
 - Se `godot` con finestra resta fermo prima del primo fotogramma, è il servizio audio del Mac bloccato: aggiungere `--audio-driver Dummy`.
 - Una ondata alla volta: `SimWaves.can_start` accetta solo `ready` e `intermission`. Il pulsante aspetta anche l'ultimo nemico ancora visibile a riva (`Battle.can_call_wave`).

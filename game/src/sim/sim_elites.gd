@@ -10,13 +10,13 @@ const SPLIT_GAP := 0.5
 
 
 ## Index of the group whose last enemy is the elite; -1 when nobody suits. Serpents
-## never carry a rune.
+## and tentacles never carry a rune.
 static func group_of(content: Content, wave: Dictionary, rune: String) -> int:
 	var found: int = -1
 	for i: int in wave["groups"].size():
 		var type: String = wave["groups"][i]["enemy"]
 		var data: Dictionary = content.enemies[type]
-		if not data["segments"].is_empty():
+		if not data["segments"].is_empty() or data["grips"]:
 			continue
 		if not content.elites[rune]["floats"] or data["layer"] == "floating":
 			return i

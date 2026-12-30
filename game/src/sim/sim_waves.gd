@@ -65,6 +65,7 @@ static func step(s: SimState) -> void:
 ## Called when an enemy dies or reaches the shore.
 static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	enemy.alive = false
+	SimTentacles.gone(s, enemy)
 	if enemy.wave < 0:
 		return
 	s.wave_enemies[enemy.wave] -= 1
@@ -73,7 +74,7 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 	var guardian: Dictionary = s.level["waves"][enemy.wave]["guardian"]
 	if enemy.unlocks != "" and not s.is_over():
 		_unlock(s, enemy)
-	elif s.wave_enemies[enemy.wave] == 1 and not guardian.is_empty() and not s.is_over():
+	elif s.wave_enemies[enemy.wave] == 1 and s.guardian_wave != enemy.wave and not guardian.is_empty() and not s.is_over():
 		_call_guardian(s, enemy.wave, guardian)
 	if s.wave_enemies[enemy.wave] > 0 or s.is_over():
 		return
@@ -100,6 +101,7 @@ static func _sort_queue(s: SimState) -> void:
 
 
 static func _call_guardian(s: SimState, wave: int, guardian: Dictionary) -> void:
+	s.guardian_wave = wave
 	var luck: RandomNumberGenerator = _luck(s, wave, "guardian")
 	s.spawn_queue.append({
 		"tick": s.tick + SimState.ticks(GUARDIAN_DELAY), "enemy": guardian["enemy"], "wave": wave, "order": 0,
@@ -152,6 +154,9 @@ static func _finish(s: SimState, phase: String) -> void:
 
 static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	var enemy: Enemy = create_enemy(s, spawn["enemy"])
+	if s.content.enemies[enemy.type]["grips"]:
+		SimTentacles.come(s, enemy, spawn["wave"])
+		return
 	enemy.unlocks = spawn.get("unlocks", "")
 	_choose_way(s, enemy, spawn["luck"])
 	enemy.next = enemy.cell
@@ -160,8 +165,7 @@ static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	enter(s, enemy)
 	for piece: Enemy in pieces_of(enemy):
 		piece.wave = spawn["wave"]
-		piece.max_hp *= s.level["waves"][piece.wave]["hp_factor"]
-		piece.hp = piece.max_hp
+		piece.strengthen(s.level["waves"][piece.wave]["hp_factor"])
 	if spawn.get("elite", "") != "":
 		SimElites.crown(s, enemy, spawn["elite"])
 	s.wave_enemies[enemy.wave] += pieces_of(enemy).size() - 1
@@ -176,7 +180,9 @@ static func _choose_way(s: SimState, enemy: Enemy, luck: Array) -> void:
 		enemy.cell = Vector2i(FLIGHT_MARGIN + int(luck[0] * columns), 0)
 		enemy.landing = SimGrid.center(Vector2i(FLIGHT_MARGIN + int(luck[1] * columns), s.grid.height - 1))
 		return
-	var ways: Array = s.grid.ways(enemy.size)
+	var ways: Array = s.grid.wide_ways(enemy.size) if s.content.enemies[enemy.type]["wide"] else []
+	if ways.is_empty():
+		ways = s.grid.ways(enemy.size)
 	enemy.way = ways[mini(int(luck[0] * ways.size()), ways.size() - 1)]
 	for entry: Vector2i in s.grid.entries:
 		if enemy.way[SimGrid.index(entry)] >= 0:
@@ -248,5 +254,7 @@ static func _create_piece(s: SimState, type: String, data: Dictionary) -> Enemy:
 	enemy.gold = data["gold"]
 	enemy.vikings = data["vikings"]
 	enemy.freeze_threshold = data["freeze_threshold"]
+	enemy.frozen_pace = data["frozen_pace"]
+	enemy.steady = data["steady"]
 	SimDiving.teach(enemy, data["dive"])
 	return enemy

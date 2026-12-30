@@ -270,7 +270,8 @@ func _show_event(event: Dictionary) -> void:
 		"ice_cracking":
 			notify(tr("ui.ice_cracking"))
 		"guardian_coming":
-			notify(tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
+			var own: String = "enemy.%s.coming" % event["enemy_type"]
+			notify(tr(own) if tr(own) != own else tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))
 		"tower_unlocked":
 			_panels.home.celebrate(event["tower_type"])
 			notify(tr("ui.tower_unlocked").format({"tower": tr("tower.%s.name" % event["tower_type"])}))

@@ -107,7 +107,16 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 				_items.append({"bolt": true, "from": event["from"], "to": event["to"], "start": clock, "id": event["enemy"]})
 		"crust_hit":
 			add("frost_burst" if event["left"] == 0 else "hit", event["pos"], clock, event["left"] > 0)
-		"enemy_killed":
+		"enemy_killed" when SpriteSheet.find("effects/%s_sunk" % event["enemy_type"]) != null:
+			# What is left of a boss floats there until the end.
+			var remains: SpriteSheet = SpriteSheet.find("effects/%s_sunk" % event["enemy_type"])
+			_items.append({"sheet": remains, "pos": event["pos"], "start": clock, "tint": Color.WHITE, "seconds": INF, "play": "sink", "then": "hat"})
+		"tower_freed":
+			var stump: SpriteSheet = SpriteSheet.find("effects/%s_cut" % event["enemy_type"])
+			if stump != null:
+				_items.append({"sheet": stump, "pos": event["pos"] + ActorsView.TOWER_DROP / BattleLayout.CELL, "start": clock, "tint": Color.WHITE,
+						"play": "land" if event["side"] == Vector2i.ZERO else "water", "flip": event["side"].x > 0})
+		"enemy_killed" when not simulation.state.content.enemies[event["enemy_type"]]["grips"]:
 			var data: Dictionary = simulation.state.content.enemies[event["enemy_type"]]
 			# Only boats sink: who swims leaves a splash.
 			var swims: bool = not data["dive"].is_empty() or not data["segments"].is_empty()
@@ -133,7 +142,10 @@ func draw(canvas: CanvasItem, layout: BattleLayout, clock: float) -> void:
 		if clock < item["start"]:
 			continue
 		var sheet: SpriteSheet = item["sheet"]
-		sheet.draw(canvas, sheet.frame_at(sheet.pick(["play", "loop"]), clock - item["start"]), layout.to_canvas(item["pos"]), false, item.get("angle", 0.0), item["tint"])
+		var animation: String = item.get("play", sheet.pick(["play", "loop"]))
+		if item.has("then") and clock - item["start"] >= sheet.duration(animation):
+			animation = item["then"]
+		sheet.draw(canvas, sheet.frame_at(animation, clock - item["start"]), layout.to_canvas(item["pos"]), item.get("flip", false), item.get("angle", 0.0), item["tint"])
 
 
 static func _seconds(item: Dictionary) -> float:
@@ -142,7 +154,7 @@ static func _seconds(item: Dictionary) -> float:
 	if item.has("seconds"):
 		return item["seconds"]
 	var sheet: SpriteSheet = item["sheet"]
-	return maxf(sheet.duration(sheet.pick(["play", "loop"])), 0.1)
+	return maxf(sheet.duration(item.get("play", sheet.pick(["play", "loop"]))), 0.1)
 
 
 static func _draw_bolt(canvas: CanvasItem, layout: BattleLayout, item: Dictionary, clock: float) -> void:

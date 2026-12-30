@@ -12,8 +12,8 @@ const RIGHT := 242.0
 const ROWS: Dictionary[String, Array] = {
 	"tower": [Vector2(46, 54), Vector2(90, 108), Vector2(50, 60)],
 	"enemy": [Vector2(163, 198), Vector2(187, 228), Vector2(36, 46)],
-	"rune": [Vector2(245, 308), Vector2(266, 332), Vector2(28, 34)],
-	"bindrune": [Vector2(287, 364), Vector2(311, 392), Vector2(28, 34)],
+	"rune": [Vector2(281, 350), Vector2(302, 374), Vector2(28, 34)],
+	"bindrune": [Vector2(323, 404), Vector2(347, 432), Vector2(28, 34)],
 }
 ## Middle of the first column, step to the next one and how many they are.
 const COLUMNS: Dictionary[String, Vector3] = {"tower": Vector3(45, 44, 5), "enemy": Vector3(43, 36, 6), "rune": Vector3(34, 28, 8), "bindrune": Vector3(33, 25, 9)}
