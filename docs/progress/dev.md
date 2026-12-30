@@ -2,7 +2,7 @@
 
 **Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online.
 
-**In corso:** M2, gruppo T, uscita T1 (`docs/m2.md`, D-048), un commit con push per passo. Il gruppo C (Kraken) è finito tranne i valori: esce insieme.
+**In corso:** M2, gruppo T, uscita T1 (`docs/m2.md`, D-048), un commit con push per passo. Il gruppo C (Kraken) esce insieme. Tutto fatto, da pubblicare.
 - [x] 1) prezzo fisso, tre potenziamenti, via `raft_reach`, Clan numeroso, portata +10% da 7 monete; già qui tre incavi (`rune_slots`) e cadenza di Raidho
 - [x] 2) Ansuz con élite (`veil`) e fusioni (`odin_spear`, `open_sky`: id concordati con ART)
 - [x] 3) fulmine a catena, via `conduct`
@@ -13,9 +13,11 @@
 - [x] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
 - [x] 6) scelta del livello
 - [x] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
-- [ ] 10) valori approvati e prova finale unica: avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa
+- [x] 10) valori di D-053 e prova finale unica: serie 30 su 30, livelli 1, 2 e 3 vinti a facile dall'avvio vero, torre che affonda e riemerge con le rune, annuncio del Kraken intero a 270x480, browser a 60-61 fps con il Kraken
 
-**Prossimo passo:** aspettare da GM (t6) i valori approvati dopo il rapporto di QA, applicarli, poi la prova finale. Guardare anche: storia nuova del livello 2, una torre che affonda e riemerge con le rune.
+**Prossimo passo:** la pubblicazione di T1 la lancia GM. Dopo, con il suo via: T2 (sotto).
+
+**Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
