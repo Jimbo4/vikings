@@ -46,7 +46,7 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 
 - Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Terra soprattutto a metà e in basso (D-042):** circa 50 caselle edificabili nel livello 1, coste irregolari. Nelle prime cinque righe, dove arrivano i nemici e la posizione è più forte, al massimo due o tre: chi vuole difendere lì compra le zattere.
 - I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. **Ogni nemico sceglie a caso una rotta tra quelle aperte** (D-042): i passaggi intorno alle isole si usano tutti. Anche i volanti scelgono a caso da dove entrare e dove puntare. Chiudere un passaggio con una zattera toglie quella rotta a tutti.
-- **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri, a cui danno **+25% di portata** (D-040), e deviano le barche. Si comprano dopo aver posato la prima torre, per non restare senza difesa. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
+- **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri, senza altri vantaggi (D-048), e deviano le barche: servono per la posizione e per scegliere i passaggi. Si comprano dopo aver posato la prima torre, per non restare senza difesa. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
 - **Si compra trascinando:** torri e zattere si trascinano dal pannello al fiordo; rilasciando su una casella valida si paga e si posa, altrimenti l'oggetto torna al suo posto. Un tocco sulla zattera la ruota. **Un tocco su una torre del pannello, su una runa o su un posto bloccato apre la spiegazione**, con i numeri. L'ultima posa si può annullare finché non se ne fa un'altra o parte l'ondata.
 - **Oro in numeri piccoli:** solo interi, da 1 a poche decine. Una torre costa meno di 10, un nemico comune vale 1.
 - **Ritmo tranquillo:** la velocità base è il 75% di quella di prima (D-042). Il pulsante veloce la raddoppia.
@@ -78,7 +78,7 @@ I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla 
 
 ## Torri
 
-**Si comincia con una torre sola, il Lanciere (D-042).** Le altre quattro si sbloccano battendo i Guardiani e sono estratte a caso, una volta per partita, tra tutte quelle disponibili: la seconda sa sempre colpire i volanti, la terza i sommersi. Le torri si costruiscono con l'oro del livello e hanno 3 gradi. Ogni copia dello stesso tipo costa un po' di più; non c'è un numero massimo.
+**Si comincia con una torre sola, il Lanciere (D-042).** Le altre quattro si sbloccano battendo i Guardiani e sono estratte a caso, una volta per partita, tra tutte quelle disponibili: la seconda sa sempre colpire i volanti, la terza i sommersi. Le torri si costruiscono con l'oro del livello e **si potenziano fino a tre volte** toccandole: ogni potenziamento cambia aspetto e numeri. Chi costa di più arriva un po' più lontano. **Il prezzo di una torre non cambia mai** e non c'è un numero massimo (D-048): l'oro in più si spende per potenziare.
 
 Il punto di partenza sono le torri di Viking Defense, reinterpretate con nomi, aspetto e regole nostri. Ognuna ha una **forma d'attacco diversa**, riconoscibile guardando solo il movimento, e simboli chiari per le quote che colpisce.
 
@@ -88,7 +88,7 @@ Il punto di partenza sono le torri di Viking Defense, reinterpretate con nomi, a
 | **Arciere** | `archer` | volanti | Frecce rapide verso l'alto | Sacred Oak | estratta, risponde ai **volanti** |
 | **Catapulta** | `catapult` | galleggianti, sommersi | Masso ad arco, colpisce un'area, manca i veloci | Catapult | estratta, risponde ai **sommersi** |
 | **Idolo di pietra** | `stone_idol` | galleggianti, volanti | Sguardo che insegue e **rallenta**; poco danno | Stone Head | estratta |
-| **Totem della tempesta** | `storm_totem` | galleggianti, sommersi | Il fulmine corre nell'acqua; la **scossa si concatena** ai nemici vicini, volanti compresi | Sparkling Pillar | estratta, risponde ai **sommersi** |
+| **Totem della tempesta** | `storm_totem` | galleggianti, sommersi, volanti | **Fulmine a catena:** colpisce il primo, da lì salta a un vicino della stessa quota, e così via, sempre più debole | Sparkling Pillar | estratta, risponde ai **sommersi** |
 | **Picco dell'aquila** | `eagle_peak` | volanti, galleggianti | Montagna con un'aquila che piomba, artiglia (**sanguinamento**) e torna a girare | Falcon Cliff | estratta, risponde ai **volanti** |
 | **Braciere** | `brazier` | galleggianti | Portata corta, lascia acqua in fiamme, scioglie il ghiaccio | Greek Fire | estratta |
 | **Quercia sacra** | `sacred_oak` | volanti | Tante foglie leggere che inseguono bersagli diversi | Sacred Oak | Yggdrasil, poi estratta; risponde ai **volanti** |
@@ -101,7 +101,7 @@ Il Menhir è eliminato: una torre che non attacca non piace. Le torri comprate i
 
 ## Rune
 
-**Le rune si incidono sulla singola torre:** due Lancieri possono avere rune diverse. Ogni torre ha un incavo per grado, quindi da 1 a 3. Una runa modifica una fase del colpo (lancio, volo, impatto, uccisione), quindi le rune si combinano da sole.
+**Le rune si incidono sulla singola torre:** due Lancieri possono avere rune diverse. **Ogni torre ha tre incavi fin dall'inizio** (D-048), quelli vuoti si vedono. Una runa modifica una fase del colpo (lancio, volo, impatto, uccisione), quindi le rune si combinano da sole.
 
 ### Come si ottengono: i nemici d'élite
 
@@ -118,6 +118,7 @@ In alcune ondate **un nemico è d'élite**: più grosso, con la runa che brilla 
 | Berkano | **Trigemino:** arriva in tre copie più deboli; la runa cade dall'ultima |
 | Laguz | **Sommerso:** si immerge e riemerge di continuo |
 | Raidho | **Sfuggente:** scarta di lato, e i colpi che non inseguono spesso lo mancano |
+| Ansuz | **Velato:** le torri lo vedono solo a metà della loro portata |
 | Uruz | **Possente:** molta più vita e armatura, ma lento |
 
 - La runa cade dove muore l'élite e vola da sola nella **sacca**, nel pannello. Da lì si trascina su una torre, in qualsiasi momento, anche durante l'ondata o in pausa.
@@ -137,19 +138,20 @@ In alcune ondate **un nemico è d'élite**: più grosso, con la runa che brilla 
 |---|---|---|
 | Kenaz (fuoco) | Il colpo incendia | M1 |
 | Isa (ghiaccio) | Il colpo raffredda, poi congela | M1 |
-| Thurisaz (tuono) | Il colpo salta a un nemico vicino | M1 |
+| Thurisaz (tuono) | Il colpo salta a un nemico vicino della stessa quota, poi da quello a un altro | M1 |
 | Hagalaz (grandine) | All'impatto si divide in schegge | M1 |
 | Berkano (betulla) | Tre colpi a ventaglio, ciascuno più debole | M1 |
 | Laguz (acqua) | Il colpo bagna e spinge | M2 |
-| Raidho (viaggio) | Il colpo insegue il bersaglio e, se muore, ne cerca un altro | subito |
+| Raidho (viaggio) | Il colpo insegue il bersaglio, e la torre tira più in fretta | subito |
+| Ansuz (Odino) | **Raddoppia la portata** della torre; una seconda copia la porta a due volte e mezzo | gruppo T |
 | Uruz (forza) | Il colpo fa molto più danno e sente meno le armature | subito |
-| Fehu, Jera, Ansuz, Gebo, Perthro, Nauthiz | Oro, crescita, eco, scambio, caso, disperazione | dopo |
+| Fehu, Jera, Gebo, Perthro, Nauthiz | Oro, crescita, scambio, caso, disperazione | dopo |
 
 ### Reazioni
 
 Regole generali, valide per qualunque fonte. Gli stati appartengono anche alle **caselle d'acqua**, non solo ai nemici.
 
-- **Fulmine sull'acqua:** se colpisce un nemico in mare, la scarica si propaga sulle caselle d'acqua vicine.
+- **Fulmine e acqua:** contro un nemico bagnato la catena fa un salto in più. Il fulmine non colpisce mai un'area (D-048): va sempre da un nemico al successivo.
 - **Bagnato + gelo:** congelamento immediato; l'acqua ghiaccia per poco e rallenta chi segue. Quando si scioglie, lascia bagnato chi ci passa.
 - **Congelato + colpo pesante:** il nemico va in frantumi e ferisce i vicini.
 - **Fuoco + gelo:** vapore che rallenta e, da M2, fa emergere i sommersi. Si aggiunge ai due stati, non li cancella.
@@ -166,10 +168,12 @@ Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui s
 | Isa + Hagalaz | Grandine di Skadi | Schegge gelate | Chi muore congelato esplode in altre schegge |
 | Kenaz + Isa | Löyly | Colpo che brucia e raffredda | Dove il ghiaccio incontra il fuoco nasce vapore bollente |
 | Thurisaz + Isa | Aurora | Fulmine che salta e raffredda | Tra nemici congelati salta più lontano |
-| Thurisaz + Laguz | Marea di Thor | Fulmine che bagna e spinge | La scarica corre più a lungo sull'acqua |
+| Thurisaz + Laguz | Marea di Thor | Fulmine che bagna e spinge | Ogni salto bagna, quindi la catena fa due salti in più |
 | Raidho + Uruz | Caccia selvaggia | Colpo potente che insegue | Se uccide, il danno in eccesso passa al bersaglio successivo |
 | Raidho + Berkano | Stormo | Tre colpi che inseguono | Ognuno sceglie un bersaglio diverso |
 | Laguz + Uruz | Onda lunga | Colpo potente che bagna e spinge | La spinta travolge anche chi sta subito dietro |
+| Ansuz + Uruz | Lancia di Odino | Colpo potente da lontanissimo | Più il bersaglio è lontano, più il colpo fa male |
+| Ansuz + Thurisaz | Cielo aperto | Fulmine da lontano che salta | Anche i salti arrivano al doppio della distanza |
 
 ### Regole di calcolo
 
@@ -203,13 +207,13 @@ Tre tipi di nodo: **torri** nuove, **talenti** che cambiano il modo di giocare, 
 
 | Ramo | Nodi |
 |---|---|
-| **Midgard** (torri) | Quercia sacra, Corno di guerra, Arpione; Fondamenta: la prima torre costa 2 monete in meno; Mastro d'ascia: vendere tra le ondate rimborsa tutto; Mira: +5% di portata, 2 gradi; Clan numeroso: la seconda copia di ogni torre costa quanto la prima; Sguardo pesante: l'Idolo rallenta di più; Scintilla in più: la scossa del Totem raggiunge un nemico in più |
+| **Midgard** (torri) | Quercia sacra, Corno di guerra, Arpione; Fondamenta: la prima torre costa 2 monete in meno; Mastro d'ascia: vendere tra le ondate rimborsa tutto; Mira: +5% di portata, 2 gradi; Clan numeroso: ogni potenziamento costa 1 moneta in meno; Sguardo pesante: l'Idolo rallenta di più; Scintilla in più: la scossa del Totem raggiunge un nemico in più |
 | **Asgard** (rune) | Laguz; Occhio di Odino: quando cade una runa ne scegli una tra due; Ripensamento: una volta per livello cambi la runa dell'élite in arrivo; Eredità: inizi con una runa a scelta; Runa errante: tra le ondate sposti una runa da una torre a un'altra; Preda ricca: ogni élite dà 2 monete in più |
 | **Niflheim** (mare e vichinghi) | Occhio del falegname, Barba di Njörðr, Ultimo saluto, Acque inquiete, Tesoretto |
 
 ### Equilibrio
 
-- Facile si vince in tutti i livelli **senza alcun nodo**. Medio è alla portata con pochi nodi, difficile con circa metà albero e una buona build.
+- **Facile** si vince quasi sempre, senza nodi e con molti vichinghi salvi. **Medio** si vince quasi sempre, ma con pochi vichinghi rimasti. **Difficile** non perdona errori: servono buone posizioni e fusioni sfruttate bene (D-048).
 - L'albero intero non deve rendere banale il difficile: aggiunge possibilità, non forza bruta.
 
 ## Nemici
@@ -271,8 +275,22 @@ Idee conservate, da riprendere solo se la 1.0 piace. Non si progettano ora:
 
 Dopo il titolo, tre scelte: **Livelli**, **Yggdrasil**, **Edda perduta**.
 
-- **Livelli:** ogni livello è un rettangolo a tutto schermo con il suo mare; si scorre verso destra. Toccandolo compaiono le tre difficoltà, ognuna con il numero di rubini che si guadagna vincendo. Quelli chiusi si vedono in ombra. Sostituisce la carta nautica.
+- **Livelli:** titolo "Scegli il livello", il nome del livello e le **tre difficoltà sempre visibili**, ognuna con i rubini che si guadagnano. Due frecce, a sinistra e a destra, dicono che ce ne sono altri; si può anche scorrere (D-048). Lo sfondo è un'illustrazione semplice che racconta il luogo, non la mappa vera.
 - **Edda perduta** (`The Lost Edda`): il vecchio libro delle saghe, con pagine di pergamena consumate che si **sfogliano**. Raccoglie torri, mostri, rune e fusioni; ciò che non si è ancora visto è una pagina strappata. Ogni pagina mostra il disegno animato e i **numeri veri**, letti dai dati del gioco: danno, cadenza, portata, quote ed effetti per ogni grado; vita, armatura, velocità e vichinghi persi per i nemici; valori delle rune ai due livelli. Niente battute: qui si viene a capire.
+
+## Un mondo per livello
+
+Ogni livello si riconosce a colpo d'occhio, anche in miniatura (D-048). Cambiano rocce, terra, acqua, sponde, riva e piccoli dettagli animati; non cambiano torri, nemici e ciurma, che devono staccarsi bene da ogni sfondo.
+
+| Livello | Mondo | Terra e rocce | Acqua e sponde | Dettagli |
+|---|---|---|---|---|
+| **1. Fiordo di casa** | Primavera | Prati, rocce grigie, **ciliegi in fiore** | Blu; sponde di roccia, sabbia, canne, un pontile | Petali che cadono e galleggiano |
+| **2. Mare di ghiaccio** | Inverno | Tutto innevato, **montagne di ghiaccio**, abeti bianchi | Azzurro freddo; sponde di neve, ghiaccio, lastre rotte | Fiocchi di neve, aurora sulla riva |
+| **3. Bocca del Kraken** | Vulcano | Roccia nera, **vulcani e colate di lava** | Verde petrolio, scura al centro; sponde di basalto, sabbia nera, lava che fuma | Scintille, bolle calde: il Kraken era lì per le terme |
+
+La lava è solo una decorazione delle sponde: non è una casella con regole.
+
+**Respiro:** torri e nemici comuni stanno dentro la propria casella, con spazio vuoto intorno; solo i Guardiani e i boss la superano.
 
 ## Interfaccia
 

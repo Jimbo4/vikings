@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** gruppo C, livello 3 con il Kraken e l'Arpione (`docs/m2.md`), assegnato a DEV e ART; QA parte al passo 3 di DEV. L'utente è via e prova dal telefono: i suoi pareri hanno la precedenza.
+**In corso:** gruppo T (D-048, terzo giro di pareri dell'utente), piano in `docs/m2.md`. DEV su T1, ART sui simboli per T1 e poi sulla tavola dei tre mondi; QA parte al passo 3 di DEV. Il livello 3 è programmato e ha la grafica, ma esce con T1.
 
-**Prossimo passo:** approvare la tavola di prova di ART; a lavoro finito decidere sui valori di QA, provare dall'avvio vero, pubblicare e avvisare l'utente con il numero di versione. Poi il gruppo D.
+**Prossimo passo:** approvare la tavola dei tre mondi; decidere sui valori di QA; provare T1 dall'avvio vero, pubblicare e avvisare l'utente con il numero di versione. Poi T2.
 
 **Da sapere:**
 - **L'utente è lontano dal computer per qualche giorno dal 30/12/2026:** niente file locali; tutto ciò che deve vedere o sentire va dentro il gioco online, senza pagine a parte (D-046).

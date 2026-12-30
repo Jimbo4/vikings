@@ -318,3 +318,19 @@ Rapporto di QA in `qa/reports/m2-group-s.md` (416da8f). **Proposta accettata per
 Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:** Quercia sacra 6/11/18 con portata 3,4/3,8/4,2; `hp_factor` di medio nel livello 2 a 0,82. La soglia "senza rune sotto il 50%" si misura a difficile.
 - **Accettato:** con l'albero completo l'esperto vince sempre a difficile. L'albero intero costa quasi tutti i rubini del gioco: a quel punto è un premio. Una persona vince meno del bot.
 - Si prosegue con il gruppo C mentre l'utente è via; i suoi pareri hanno comunque la precedenza.
+
+## D-048: respiro, potenziamenti, un mondo per livello
+**Data:** 30/12/2026. Pareri dell'utente dopo aver provato e926c66. Regole in `vision.md`, piano in `docs/m2.md`, gruppo T.
+
+**Chiesto dall'utente:** selezione del livello chiara, con titolo, difficoltà visibili e frecce; livelli veri più dettagliati della loro illustrazione; tre incavi per torre con i vuoti visibili; torri e nemici più piccoli nelle caselle; facile più facile, medio quasi sempre vinto ma per poco, difficile senza errori; via il premio di portata delle zattere; portata un po' più ampia per le torri costose; runa che raddoppia la portata; descrizioni più semplici in battaglia; un'identità grafica per livello; cosa fanno le rune sulla torre toccata; fulmine a catena vero; prezzi fissi e oro da spendere nei potenziamenti; in Yggdrasil prima si guarda, poi si compra.
+
+**Scelte di GM:**
+- **Più piccoli senza ridisegnarli:** le caselle passano da 24 a 32 px e il campo si mostra a 3/4 di scala. Gli stessi disegni occupano un quarto in meno, il terreno ha quasi il doppio dei pixel per i dettagli. Ciurma e interfaccia restano grandi come ora, perché facce e testi si devono leggere.
+- **Potenziamenti:** esistevano, ma nessuno li trovava. Diventano tre oltre alla base ("salire di tre livelli"), con un pulsante d'oro nella scheda della torre e una freccia sulle torri che ti puoi permettere di potenziare.
+- **Il fulmine ad area** veniva dalla reazione "fulmine sull'acqua", che si elimina per ogni fonte.
+- **Ansuz** è la runa di Odino, che dal suo trono vede tutti i mondi. Raidho perde la portata, per non somigliarle, e guadagna cadenza.
+- **Totem:** ora colpisce anche i volanti, perché l'utente parla di catene "acqua, mare, cielo"; nel sorteggio resta tra le risposte ai sommersi.
+- **Clan numeroso** non aveva più senso con i prezzi fissi: ora sconta i potenziamenti.
+- **Il vulcano** va al terzo livello, i ciliegi al primo.
+- Decadono la mappa vera come sfondo della scelta e il tocco per far apparire le difficoltà (D-042), `raft_reach` (D-040), l'aumento dei prezzi.
+- Il livello 3 non è uscito da solo: i suoi valori dipendono da questi cambi.
