@@ -10,6 +10,8 @@ const LIT := Color(2.2, 2.2, 2.2)
 const ELUSIVE_SWAY := 6.0
 ## Middle of the drawing of a status, above its foot.
 const STATUS_RISE := 9.0
+## The stars of who is stunned, above its foot.
+const STARS_RISE := 66.0
 ## An elite takes the colour of its rune: share of it over the sprite but not over its
 ## ink, then a line around the shape, and a glow that breathes slowly further out.
 const ELITE_TINT := 0.4
@@ -49,6 +51,9 @@ func draw(enemy: Enemy) -> void:
 	if not sheet.mounts.is_empty():
 		_draw_cargo(enemy, sheet, frame, pos, tint)
 	_draw_statuses(enemy, pos)
+	var stars: SpriteSheet = SpriteSheet.find("effects/stars_big") if enemy.act == SimActs.STUN else null
+	if stars != null:
+		stars.draw(canvas, stars.frame_at("loop", motion.clock), pos - Vector2(0.0, STARS_RISE))
 
 
 ## Its own drawing for what it is doing, if there is one, from the first frame.

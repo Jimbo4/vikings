@@ -12,12 +12,12 @@
 
 **In corso, gruppo V** (`docs/m2.md`, D-056). Finché U non è online niente di V nelle ondate; l'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
-2. [x] Re Castoro: campo `gnaws`, `SimActs.shortest_way` (zattere vuote come acqua, sempre la strada più breve: così si sa dove passa), `TerrainView.show_gnawed`. Da guardare con i disegni di ART (`spring/raft_gnawed`, `gnaw`).
-3. [x] Gran Tricheco: campo `charge` (`aim`, `slide`, `stun` in `SimActs`), `SimIce.crack`. Da guardare con i disegni di ART.
+2. [x] Re Castoro: campo `gnaws`, `SimActs.shortest_way` (zattere vuote come acqua, sempre la strada più breve: così si sa dove passa), `TerrainView.show_gnawed`. Guardato nel livello 1.
+3. [x] Gran Tricheco: campo `charge` (`aim`, `slide`, `stun` in `SimActs`), `SimIce.crack`. Guardato nel livello 2; stelle `effects/stars_big` quando è stordito.
 4. [ ] Dopo l'uscita di U: ondate, `visitor` nei tre livelli, pagine dell'Edda (frasi `good`/`bad`, `pose` e simili in `RealTime.SECONDS`), annunci, `effects/stars` sopra le torri spente al posto del fumo. Poi avvisare QA.
 5. [ ] Valori e prova finale unica.
 
-**Prossimo passo:** guardare Castoro e Tricheco nel gioco appena ART li esporta; i valori di QA per U passano avanti appena arrivano (passo 4 di U, che aspetta il giro di QA e i valori di GM). Gli eventuali pareri dell'utente passano avanti.
+**Prossimo passo:** aspettare GM; i valori di QA per U passano avanti appena arrivano (passo 4 di U, che aspetta il giro di QA e i valori di GM). Gli eventuali pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
