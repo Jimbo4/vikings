@@ -1,21 +1,15 @@
 # Avanzamento: DEV
 
-**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online.
+**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf).
 
-**In corso:** M2, gruppo T, uscita T1 (`docs/m2.md`, D-048), un commit con push per passo. Il gruppo C (Kraken) esce insieme. Tutto fatto, da pubblicare.
-- [x] 1) prezzo fisso, tre potenziamenti, via `raft_reach`, Clan numeroso, portata +10% da 7 monete; già qui tre incavi (`rune_slots`) e cadenza di Raidho
-- [x] 2) Ansuz con élite (`veil`) e fusioni (`odin_spear`, `open_sky`: id concordati con ART)
-- [x] 3) fulmine a catena, via `conduct`
-- [x] 5) via l'armatura (D-049), testi pronti in `docs/m2.md`
-- [x] 8) mappa del livello 3: rotta media 24,3 passi, 51 caselle di terra, 8 affacciate sul bacino
-- [x] 11) lastre di ghiaccio del giocatore nel livello 2 (D-051 e D-052, passo 10 di `m2.md`)
-- [x] 9) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
-- [x] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
-- [x] 6) scelta del livello
-- [x] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
-- [x] 10) valori di D-053 e prova finale unica: serie 30 su 30, livelli 1, 2 e 3 vinti a facile dall'avvio vero, torre che affonda e riemerge con le rune, annuncio del Kraken intero a 270x480, browser a 60-61 fps con il Kraken
+**In corso:** M2, T2 (`docs/m2.md`, "T2: DEV"; regole di disegno in `docs/progress/art.md`, "Per DEV, da T2"). Si lavora in una copia con i disegni esportati per prova; su main arriva tutto insieme ai disegni di ART.
+- [ ] a) `TerrainView` con le regole dei mondi, blocchi delle scogliere ordinati per riga con torri e nemici, lastre nuove
+- [ ] b) `FIELD_CELL` 32, nitidezza a 3/4 su larghezze di telefono diverse, rune ai piedi delle torri in `SignsView`
+- [ ] c) riva, aria (petali, neve, scintille, fumo), Edda e menu in primavera
+- [ ] d) ART esporta; via `tiles` e il codice che lo usava
+- [ ] e) prova finale unica: tocco e trascinamento, nitidezza, velocità sul web, serie completa; poi il commit a GM (t6)
 
-**Prossimo passo:** la pubblicazione di T1 la lancia GM. Dopo, con il suo via: T2 (sotto).
+**Prossimo passo:** il primo punto senza spunta.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
