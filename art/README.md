@@ -25,7 +25,7 @@ Le anteprime finiscono in `art/build/`, fuori da git. `--grey` mostra la scala d
 
 ```sh
 uv run snd check                      # durata, volume, scatti, asprezza, resa sul telefono
-uv run snd preview towers             # onde e spettri in build/sounds.png, ascolto in build/sounds.wav
+uv run snd preview towers             # onde e spettri in build/sounds.png, ascolto in build/sounds.wav (--first, --pause, --to)
 uv run snd battle                     # dieci torri insieme, in build/battle.wav
 uv run snd build                      # esporta i WAV e sounds.json in game/assets/audio
 uv run snd build --verify

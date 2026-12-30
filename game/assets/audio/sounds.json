@@ -7,6 +7,14 @@
     "gap": 0.08,
     "voices": 3
   },
+  "kill_draugr": {
+    "files": [
+      "kill_draugr_1.wav",
+      "kill_draugr_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
   "kill_shield_ship": {
     "files": [
       "kill_shield_ship.wav"
@@ -239,6 +247,75 @@
     "gap": 0.03,
     "voices": 2
   },
+  "fire_spearman": {
+    "files": [
+      "fire_spearman_1.wav",
+      "fire_spearman_2.wav",
+      "fire_spearman_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_spearman": {
+    "files": [
+      "hit_spearman_1.wav",
+      "hit_spearman_2.wav",
+      "hit_spearman_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "fire_archer": {
+    "files": [
+      "fire_archer_1.wav",
+      "fire_archer_2.wav",
+      "fire_archer_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_archer": {
+    "files": [
+      "hit_archer_1.wav",
+      "hit_archer_2.wav",
+      "hit_archer_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "fire_stone_idol": {
+    "files": [
+      "fire_stone_idol_1.wav",
+      "fire_stone_idol_2.wav"
+    ],
+    "gap": 0.12,
+    "voices": 2
+  },
+  "hit_stone_idol": {
+    "files": [
+      "hit_stone_idol_1.wav",
+      "hit_stone_idol_2.wav",
+      "hit_stone_idol_3.wav"
+    ],
+    "gap": 0.12,
+    "voices": 2
+  },
+  "fire_storm_totem": {
+    "files": [
+      "fire_storm_totem_1.wav",
+      "fire_storm_totem_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_storm_totem": {
+    "files": [
+      "hit_storm_totem_1.wav",
+      "hit_storm_totem_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
   "fire_lookout": {
     "files": [
       "fire_lookout_1.wav",
@@ -314,6 +391,32 @@
     "gap": 0.06,
     "voices": 3
   },
+  "fire_sacred_oak": {
+    "files": [
+      "fire_sacred_oak_1.wav",
+      "fire_sacred_oak_2.wav",
+      "fire_sacred_oak_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_sacred_oak": {
+    "files": [
+      "hit_sacred_oak_1.wav",
+      "hit_sacred_oak_2.wav",
+      "hit_sacred_oak_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "fire_war_horn": {
+    "files": [
+      "fire_war_horn_1.wav",
+      "fire_war_horn_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
   "lightning": {
     "files": [
       "lightning_1.wav",
@@ -386,32 +489,6 @@
     ],
     "gap": 0.4,
     "voices": 1
-  },
-  "fire_sacred_oak": {
-    "files": [
-      "fire_sacred_oak_1.wav",
-      "fire_sacred_oak_2.wav",
-      "fire_sacred_oak_3.wav"
-    ],
-    "gap": 0.06,
-    "voices": 3
-  },
-  "hit_sacred_oak": {
-    "files": [
-      "hit_sacred_oak_1.wav",
-      "hit_sacred_oak_2.wav",
-      "hit_sacred_oak_3.wav"
-    ],
-    "gap": 0.06,
-    "voices": 3
-  },
-  "fire_war_horn": {
-    "files": [
-      "fire_war_horn_1.wav",
-      "fire_war_horn_2.wav"
-    ],
-    "gap": 0.08,
-    "voices": 3
   },
   "push": {
     "files": [

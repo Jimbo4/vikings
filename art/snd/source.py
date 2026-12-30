@@ -8,7 +8,7 @@ FIELDS = {"about", "kind", "layer", "variants", "jitter", "level", "echo", "like
 
 
 def load(names: list[str] = ()) -> list[dict]:
-    """Sounds by id or by group (file name). No names means everything."""
+    """Sounds by id or by group (file name). In the order of the names; no names means everything."""
     kinds = tomllib.loads((SOURCES / "_kinds.toml").read_text())
     out = []
     for path in sorted(SOURCES.glob("[!_]*.toml")):
@@ -22,7 +22,8 @@ def load(names: list[str] = ()) -> list[dict]:
     known = {s["id"] for s in out} | {s["group"] for s in out}
     if missing := set(names) - known:
         raise ValueError(f"unknown sounds: {', '.join(sorted(missing))}")
-    return out
+    order = {name: i for i, name in enumerate(names)}
+    return sorted(out, key=lambda s: order.get(s["id"], order.get(s["group"], 0)))
 
 
 def _validate(spec: dict, own: dict) -> None:

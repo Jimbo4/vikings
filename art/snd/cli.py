@@ -69,14 +69,16 @@ def cmd_build(a) -> int:
 
 def cmd_preview(a) -> int:
     made, _ = _render(a.ids)
+    if a.first:
+        made = [m for m in made if m[1] == source.files(m[0])[0]]
     BUILD.mkdir(exist_ok=True)
-    preview.sheet([(name, samples) for _, name, samples in made]).save(BUILD / "sounds.png")
-    print(BUILD / "sounds.png")
+    preview.sheet([(name, samples) for _, name, samples in made]).save(BUILD / f"{a.to}.png")
+    print(BUILD / f"{a.to}.png")
     line = []  # one after the other, to listen to all of them at once
     for _, _, samples in made:
-        line += samples + [0.0] * (RATE // 4)
-    _write(BUILD / "sounds.wav", line)
-    print(BUILD / "sounds.wav")
+        line += samples + [0.0] * round(RATE * a.pause)
+    _write(BUILD / f"{a.to}.wav", line)
+    print(BUILD / f"{a.to}.wav")
     return 0
 
 
@@ -112,6 +114,10 @@ def main() -> None:
         q = sub.add_parser(name, help=text, description=text)
         q.set_defaults(func=func)
         q.add_argument("ids", nargs="*", help="sound ids or groups (default: all)")
+        if name == "preview":
+            q.add_argument("--first", action="store_true", help="only the first variant of each sound")
+            q.add_argument("--pause", type=float, default=.25, help="seconds between two sounds")
+            q.add_argument("--to", default="sounds", metavar="NAME", help="name of the two files in build/")
         if name == "build":
             q.add_argument("--verify", action="store_true", help="write nothing; fail if exported files are out of date")
     q = sub.add_parser("battle", help="mix of a crowded battle in build/battle.wav", description=cmd_battle.__doc__)

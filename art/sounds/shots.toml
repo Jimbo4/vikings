@@ -1,0 +1,382 @@
+# Shots. Names: fire_<tower>, hit_<kind of the impact>.
+
+[fire_spearman]
+about = "A spear is hurled: a grunt of air, then a shaft that quivers"
+kind = "often"
+variants = 3
+jitter = 1.5
+[[fire_spearman.layer]]
+wave = "noise"
+low = [700, 1900]
+high = 280
+attack = 0.03
+decay = 0.12
+[[fire_spearman.layer]]
+wave = "triangle"
+freq = [250, 390]
+vibrato = [32, 0.08]
+at = 0.02
+volume = 0.35
+attack = 0.01
+decay = 0.13
+
+[hit_spearman]
+about = "The point goes into a plank: a deep, solid tock"
+kind = "often"
+variants = 3
+jitter = 2
+[[hit_spearman.layer]]
+wave = "sine"
+freq = [430, 210]
+fm = [1.5, 1.6]
+decay = 0.13
+[[hit_spearman.layer]]
+wave = "noise"
+low = 1400
+volume = 0.5
+decay = 0.03
+
+[fire_archer]
+about = "A bow: a dry pluck of the string and a thin hiss"
+kind = "often"
+level = -26
+variants = 3
+jitter = 1.5
+[[fire_archer.layer]]
+wave = "triangle"
+freq = [620, 470]
+fm = [1.0, 0.5]
+vibrato = [40, 0.03]
+decay = 0.1
+[[fire_archer.layer]]
+wave = "noise"
+low = [2800, 1500]
+high = 700
+at = 0.015
+volume = 0.5
+attack = 0.01
+decay = 0.08
+
+[hit_archer]
+about = "An arrow lands: a light, high tick, two taps close together"
+kind = "often"
+level = -26
+variants = 3
+jitter = 2.5
+[[hit_archer.layer]]
+wave = "sine"
+notes = [[980, 700], [760, 620]]
+step = 0.03
+fm = [1.4, 0.7]
+decay = 0.045
+[[hit_archer.layer]]
+wave = "noise"
+low = 2400
+volume = 0.3
+decay = 0.02
+
+[fire_stone_idol]
+about = "The stone looks at you: a low hum that slides down, heavy and slow"
+kind = "often"
+level = -27
+gap = 0.12
+voices = 2
+variants = 2
+jitter = 1
+[[fire_stone_idol.layer]]
+wave = "triangle"
+freq = [370, 262]
+fm = [0.5, 0.8]
+vibrato = [9, 0.02]
+low = 1500
+attack = 0.05
+hold = 0.04
+decay = 0.22
+
+[hit_stone_idol]
+about = "The weight lands: a pebble on a slab, short and dull"
+kind = "often"
+level = -27
+gap = 0.12
+voices = 2
+variants = 3
+jitter = 2
+[[hit_stone_idol.layer]]
+wave = "sine"
+freq = [350, 290]
+fm = [2.3, 1.1]
+decay = 0.07
+[[hit_stone_idol.layer]]
+wave = "noise"
+low = [1200, 600]
+high = 300
+volume = 0.6
+decay = 0.05
+
+[fire_storm_totem]
+about = "The storm wakes up: a crackle that climbs, then lets go"
+kind = "often"
+level = -24
+variants = 2
+jitter = 1.5
+[[fire_storm_totem.layer]]
+wave = "square"
+freq = [240, 720]
+low = [900, 2600]
+vibrato = [46, 0.2]
+attack = 0.07
+decay = 0.12
+[[fire_storm_totem.layer]]
+wave = "noise"
+low = [1200, 3000]
+high = 500
+volume = 0.6
+attack = 0.08
+decay = 0.08
+
+[hit_storm_totem]
+about = "Small thunder: a crack, then a short roll that goes away"
+kind = "often"
+level = -23
+variants = 2
+jitter = 1.5
+[[hit_storm_totem.layer]]
+wave = "noise"
+low = [3000, 700]
+high = 300
+decay = 0.12
+[[hit_storm_totem.layer]]
+wave = "noise"
+low = [900, 420]
+high = 200
+at = 0.07
+volume = 0.9
+attack = 0.03
+decay = 0.24
+[[hit_storm_totem.layer]]
+wave = "triangle"
+freq = [330, 150]
+volume = 0.4
+decay = 0.2
+
+[fire_lookout]
+about = "An axe leaves the hand: a short, airy whoosh"
+kind = "often"
+variants = 3
+jitter = 1.5
+[[fire_lookout.layer]]
+wave = "noise"
+low = [900, 2200]
+high = 300
+attack = 0.02
+decay = 0.09
+[[fire_lookout.layer]]
+wave = "triangle"
+freq = [330, 520]
+volume = 0.18
+decay = 0.07
+
+[hit_lookout]
+about = "Blade into wood: a dry little tock"
+kind = "often"
+variants = 3
+jitter = 2
+[[hit_lookout.layer]]
+wave = "sine"
+freq = [620, 300]
+fm = [1.4, 1.2]
+decay = 0.09
+[[hit_lookout.layer]]
+wave = "noise"
+low = 1800
+volume = 0.35
+decay = 0.025
+
+[fire_catapult]
+about = "Rope and arm: a creak, then a rubbery twang"
+kind = "often"
+level = -23
+variants = 2
+jitter = 1
+[[fire_catapult.layer]]
+wave = "triangle"
+freq = [440, 290]
+vibrato = [26, 0.12]
+decay = 0.3
+[[fire_catapult.layer]]
+wave = "noise"
+low = [900, 2000]
+high = 300
+volume = 1.0
+attack = 0.03
+decay = 0.14
+
+[hit_catapult]
+about = "A rock in the fjord: thud, then a bubble"
+kind = "act"
+level = -21
+longest = 0.6
+variants = 2
+jitter = 1.5
+[[hit_catapult.layer]]
+wave = "sine"
+freq = [280, 110]
+volume = 0.7
+decay = 0.2
+[[hit_catapult.layer]]
+wave = "noise"
+low = [3000, 900]
+high = 300
+volume = 1.8
+attack = 0.006
+decay = 0.3
+[[hit_catapult.layer]]
+wave = "sine"
+freq = [260, 620]
+at = 0.17
+volume = 0.35
+decay = 0.09
+
+[fire_brazier]
+about = "An ember is spat out: a soft puff"
+kind = "often"
+variants = 2
+jitter = 2
+[[fire_brazier.layer]]
+wave = "noise"
+low = [800, 2000]
+high = 350
+attack = 0.025
+decay = 0.13
+[[fire_brazier.layer]]
+wave = "sine"
+freq = [340, 500]
+volume = 0.15
+decay = 0.1
+
+[hit_brazier]
+about = "Fire on the water: whoomp and a short crackle"
+kind = "often"
+variants = 2
+jitter = 1.5
+[[hit_brazier.layer]]
+wave = "noise"
+low = [2200, 700]
+high = 350
+attack = 0.01
+decay = 0.28
+[[hit_brazier.layer]]
+wave = "sine"
+freq = [300, 150]
+volume = 0.2
+decay = 0.16
+
+[fire_eagle_peak]
+about = "The eagle dives: a tiny falling whistle, not a scream"
+kind = "often"
+variants = 2
+jitter = 1.5
+[[fire_eagle_peak.layer]]
+wave = "triangle"
+freq = [1350, 820]
+low = 2600
+vibrato = [22, 0.025]
+attack = 0.02
+decay = 0.22
+[[fire_eagle_peak.layer]]
+wave = "noise"
+low = [700, 1500]
+high = 300
+volume = 0.5
+attack = 0.05
+decay = 0.16
+
+[hit_eagle_peak]
+about = "Claws: two quick scratches"
+kind = "often"
+variants = 2
+jitter = 1.5
+[[hit_eagle_peak.layer]]
+wave = "noise"
+low = [2600, 1100]
+high = 500
+decay = 0.05
+[[hit_eagle_peak.layer]]
+wave = "noise"
+low = [2300, 900]
+high = 450
+at = 0.055
+volume = 0.8
+decay = 0.07
+
+[hit_shard]
+about = "Hail: a glassy tick"
+kind = "often"
+level = -28
+variants = 3
+jitter = 3
+[[hit_shard.layer]]
+wave = "sine"
+freq = [1500, 1320]
+fm = [2.7, 0.6]
+decay = 0.07
+
+[fire_sacred_oak]
+about = "The crown shakes: a short rustle"
+kind = "often"
+variants = 3
+jitter = 2
+[[fire_sacred_oak.layer]]
+wave = "noise"
+low = [1600, 3200]
+high = 700
+attack = 0.03
+decay = 0.1
+[[fire_sacred_oak.layer]]
+wave = "noise"
+low = [2800, 1500]
+high = 700
+at = 0.07
+attack = 0.02
+decay = 0.08
+volume = 0.6
+
+[hit_sacred_oak]
+about = "A leaf slaps: small and dry"
+kind = "often"
+variants = 3
+jitter = 3
+[[hit_sacred_oak.layer]]
+wave = "noise"
+low = [2600, 1200]
+high = 500
+decay = 0.04
+[[hit_sacred_oak.layer]]
+wave = "sine"
+freq = [760, 520]
+decay = 0.05
+volume = 0.6
+
+[fire_war_horn]
+about = "The great horn: one long, proud note that starts a little flat"
+kind = "act"
+level = -21
+variants = 2
+jitter = 1
+[[fire_war_horn.layer]]
+wave = "triangle"
+freq = [349, 392]
+fm = [1.0, 1.4]
+vibrato = [6, 0.02]
+low = 2400
+attack = 0.05
+hold = 0.2
+decay = 0.25
+[[fire_war_horn.layer]]
+wave = "square"
+freq = [349, 392]
+low = 1800
+attack = 0.07
+hold = 0.18
+decay = 0.2
+volume = 0.35
