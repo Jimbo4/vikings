@@ -270,3 +270,6 @@ Rapporto di QA in `qa/reports/m2-group-r.md` (b249186). **Proposta accettata per
 - **Thurisaz sul Totem** aumenta anche la forza dei salti (`jump_factor`): la somma si deve notare a ogni grado (G-05).
 - Livello 2 a difficile: stesso `hp_factor` 2,5 del livello 1, **non misurato**.
 - **Accettato per ora:** Lanciere più Idolo vince sempre a medio con il bot esperto, come le difese miste; Isa con Laguz e una terza runa perde un po' di controllo. Si riguardano con i pareri di chi gioca.
+
+## D-041: zattere, si aspetta il parere di chi gioca
+QA (b9dec70) ha misurato che +25% di portata non basta al bot per vincere di più, e che servirebbe +85%. Non lo applichiamo: quasi il doppio della portata renderebbe la zattera obbligatoria e porterebbe il difficile al 77% per l'esperto. Resta +25% nella versione online (bf7aeb3), **G-29 resta aperto**, e si decide dopo che l'utente ha provato la mappa nuova. Raidho da sola non fa vincere: accettato, serve a combinarsi con le altre rune.

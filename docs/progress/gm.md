@@ -8,7 +8,7 @@
 
 **Fatto:** gruppi B e R online con la grafica provvisoria (26.12.30-bf7aeb3), controllati da GM dall'avvio vero e sul sito. GM ha corretto il pulsante dell'ondata, che era quasi invisibile (`UiKit.lower_top` leggeva il tema di Godot).
 
-**In corso:** misura breve di QA sui valori di D-040 (zattere, Raidho, Uruz).
+**In corso:** nulla. DEV, ART e QA sono fermi. Zattere ancora poco utili: vedi D-041.
 
 **Prossimo passo:** parere dell'utente sulla prospettiva (`uv run pix scene view45`), poi ART punto 3 del gruppo R: tutti gli asset. Raccogliere i pareri sul gioco nuovo. Da sistemare: numero di versione poco leggibile sul menù.
 
