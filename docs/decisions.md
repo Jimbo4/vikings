@@ -307,3 +307,9 @@ Rapporto di QA in `qa/reports/m2-group-s.md` (416da8f). **Proposta accettata per
 - **Niente ondate anticipate:** il pulsante d'oro torna disponibile solo quando l'ultimo nemico, Guardiano compreso, è fuori gioco. Sparisce la moneta di premio, e con lei la regola delle due ondate insieme.
 - **Storia del livello 1:** terza frase sulle zattere, che reggono le torri e bloccano i passaggi, tranne l'ultimo. La regola dell'ultimo passaggio esisteva già (G-03), ma nessuno la diceva.
 - Esce insieme al gruppo G.
+
+## D-046: ciò che aspetta un parere va nel gioco online
+**Data:** 30/12/2026. L'utente è lontano dal computer per qualche giorno e non può aprire file locali. Prova tutto dalla GitHub Page e poi dà il parere.
+- **Direttamente nel gioco, senza pagine speciali:** grafica, suoni e regole nuove si pubblicano dentro il gioco quando GM li ha provati. Niente tavole o file da aprire.
+- Dove ci sono alternative sceglie GM, si pubblica la scelta e si corregge con il parere.
+- Pubblica solo GM (D-028).

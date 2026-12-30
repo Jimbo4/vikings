@@ -12,11 +12,12 @@
 
 **Fatto:** gruppo G (grafica a tre quarti, D-043) e ondate una alla volta (D-045) online (26.12.30-5d1e8be), controllati da GM dall'avvio vero e sul sito.
 
-**In corso:** QA misura Yggdrasil con le regole nuove (`qa/reports/m2-group-g.md`). DEV divide `actors_view.gd`. ART è fermo; i 9 suoni nuovi (a0f3722) sono su main ma non ancora online e aspettano l'ascolto dell'utente (`art/build/sounds_new.wav`).
+**In corso:** QA misura Yggdrasil con le regole nuove (`qa/reports/m2-group-g.md`). DEV divide `actors_view.gd`. ART è fermo; i 9 suoni nuovi (a0f3722) escono con la pubblicazione seguente e l'utente li ascolta giocando.
 
 **Prossimo passo:** raccogliere i pareri dell'utente su gioco, grafica e suoni; decidere sul rapporto di QA; poi scrivere il gruppo C (livello 3, Kraken, Arpione) in `docs/m2.md`. Per ART, facoltativi: Mastro d'ascia con una lama sola, Occhio del falegname meno simile a una croce. Vincolo di QA: il simbolo Stormo non si fa mai girare.
 
 **Da sapere:**
+- **L'utente è lontano dal computer per qualche giorno dal 30/12/2026:** niente file locali; tutto ciò che deve vedere o sentire va dentro il gioco online, senza pagine a parte (D-046).
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
 - Prima di M3: ricerca nei registri dei marchi per "Next Stop Valhalla".
 - Token dell'utente limitati: prove raggruppate (D-027), messaggi brevi.
