@@ -1,0 +1,169 @@
+# The menu after the title: one gold choice, two quiet ones with what waits there.
+fjord = [
+  "XXXR.E.RXXX",
+  "XXXR.E.RXXX",
+  "XXXR.E.RXXX",
+  "XRRR...RRRX",
+  "RRR.....RRX",
+  "RR.......RR",
+  "R...RRR...R",
+  "R..RRRRR..R",
+  "R...RR....R",
+  "RR.......RR",
+  "RRRR....RRX",
+  "XRRRR....RR",
+  "RRR.......R",
+  "RR...RR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+size = [270, 585]
+origin = [3, -6]
+joined = true
+[instead]
+skerry = "land_45"
+scree = "scree_45"
+raft = "raft_45"
+cliff = "massif_1x1"
+mountain_2x1 = "massif_2x1"
+mountain_1x2 = "massif_1x2"
+mountain_2x2 = "massif_2x2"
+mountain_3x2 = "massif_3x2"
+[anchors]
+hud = [0, 30]
+panel = [0, 456]
+[[object]]
+sprite = "spearman_45"
+cell = [3, 7]
+offset = [0, 6]
+[[object]]
+sprite = "catapult_45"
+cell = [5, 14]
+offset = [0, 6]
+[[object]]
+sprite = "archer_45"
+cell = [7, 7]
+offset = [0, 6]
+[[object]]
+sprite = "spearman_45"
+cell = [9, 9]
+offset = [0, 6]
+[[object]]
+sprite = "skiff_down"
+cell = [2, 12.4]
+[[object]]
+sprite = "shield_ship_45"
+cell = [8.2, 12]
+[[object]]
+sprite = "viking_02"
+animation = "cheer"
+frame = 0
+at = [42, 423]
+[[object]]
+sprite = "viking_08"
+animation = "cheer"
+frame = 1
+at = [91, 423]
+[[object]]
+sprite = "viking_01"
+animation = "cheer"
+frame = 2
+at = [140, 423]
+[[object]]
+sprite = "viking_10"
+animation = "cheer"
+frame = 3
+at = [189, 423]
+[[object]]
+sprite = "viking_04"
+animation = "cheer"
+frame = 0
+at = [238, 423]
+[[object]]
+sprite = "viking_07"
+animation = "cheer"
+frame = 1
+at = [18, 443]
+[[object]]
+sprite = "viking_03"
+animation = "cheer"
+frame = 2
+at = [67, 443]
+[[object]]
+sprite = "viking_05"
+animation = "cheer"
+frame = 3
+at = [116, 443]
+[[object]]
+sprite = "viking_09"
+animation = "cheer"
+frame = 0
+at = [165, 443]
+[[object]]
+sprite = "viking_06"
+animation = "cheer"
+frame = 1
+at = [214, 443]
+[[ui]]
+anchor = "hud"
+sprite = "sound_on"
+at = [253, 14]
+[[ui]]
+sprite = "logo"
+at = [135, 134]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [4, 5, 262, 42]
+[[ui]]
+anchor = "panel"
+sprite = "ui/won"
+at = [76, 26]
+tint = "K"
+[[ui]]
+anchor = "panel"
+text = "LIVELLI"
+at = [146, 19]
+align = "centre"
+scale = 2
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [4, 51, 129, 42]
+[[ui]]
+anchor = "panel"
+sprite = "tree/node_sacred_oak"
+at = [24, 72]
+[[ui]]
+anchor = "panel"
+text = "Yggdrasil"
+font = "skald"
+at = [42, 62]
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [137, 51, 129, 42]
+[[ui]]
+anchor = "panel"
+sprite = "book_45"
+at = [157, 72]
+[[ui]]
+anchor = "panel"
+text = "Enciclopedia"
+font = "skald"
+at = [175, 69]
+[[ui]]
+anchor = "panel"
+text = "7"
+at = [42, 74]
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby"
+at = [56, 78]

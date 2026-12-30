@@ -22,7 +22,10 @@
 7. [x] Guardiani senza torre: `enemies/<id>_back` e `_front` con `mounts`, torri a bordo in `carried/`. Formato in `art/README.md`.
 
 **In corso, gruppo R (D-038):** punto 1, camera unica a 45 gradi.
-1. [x] Consegnati, in attesa del via: regola in `STYLE.md` e schermata finta `view45` con le bozze di `art/sprites/draft` (in `hold`). Non rifare gli asset prima del via di GM e dell'utente.
+1. [x] Consegnati, in attesa del via: regola in `STYLE.md` e schermata finta `view45` con le bozze di `art/sprites/draft` (in `hold`). GM ha approvato; non rifare gli asset prima del parere dell'utente.
+2. [x] Schermate finte di menù ed Enciclopedia (`menu`, `encyclopedia_*`, `entry_*`, con le `_compact`) e pannello con la sacca a 480 (`view45_compact`), mandate a GM e DEV.
+
+**Appunti di GM per gli asset:** prati un po' vuoti: pochi ciuffi e sassolini, senza trama.
 
 **Prossimo passo dopo il via:** punti 2 e 3 di `docs/m2.md`, gruppo R. Prima era: aspettare il prossimo compito da GM. Per il gruppo C mancano le rune Raidho e Uruz: i loro nodi mostrano una pietra vuota.
 

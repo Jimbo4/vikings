@@ -1,22 +1,22 @@
 # Hits what floats: a hull on a wave.
-size = [13, 11]
-pivot = [6, 5]
+size = [11, 11]
+pivot = [5, 5]
 [parts.hull]
 grid = """
-...666..
-...6666.
-...666..
-66666666
-.666666.
+...66....
+...666...
+...66....
+666666666
+.6666666.
 """
 [parts.wave]
 outline = ""
 grid = """
-dd..dddd..
-dddddd..dd
+dd..ddd..
+ddddd..dd
 """
 [animations.idle]
 fps = 0
 frames = [
-  [["hull", 2, 1], ["wave", 1, 8]],
+  [["hull", 1, 1], ["wave", 1, 8]],
 ]

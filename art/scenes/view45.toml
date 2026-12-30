@@ -1,5 +1,5 @@
 # The battle seen by one camera at 45 degrees (D-038): one example for each family, with the new map.
-extends = ["_hud", "_home"]
+extends = ["_hud"]
 size = [270, 585]
 origin = [3, 42]
 joined = true
@@ -33,6 +33,7 @@ mountain_3x2 = "massif_3x2"
 [anchors]
 hud = [0, 30]
 panel = [0, 456]
+shore = [0, 402]
 [[object]]
 sprite = "spearman_45"
 cell = [3, 5]
@@ -170,6 +171,212 @@ cell = [7.6, 7.4]
 offset = [0, 14]
 z = 80
 
+[[ui]]
+plane = "k"
+rect = [0, 0, 270, 140]
+anchor = "panel"
+
+[[ui]]
+sprite = "raft_bend"
+at = [14, 16]
+anchor = "panel"
+
+[[ui]]
+text = "3"
+at = [27, 13]
+anchor = "panel"
+
+[[ui]]
+sprite = "raft_duo"
+at = [50, 16]
+anchor = "panel"
+
+[[ui]]
+text = "2"
+at = [63, 13]
+anchor = "panel"
+
+[[ui]]
+sprite = "raft_square"
+at = [86, 16]
+anchor = "panel"
+
+[[ui]]
+text = "4"
+at = [99, 13]
+anchor = "panel"
+
+[[ui]]
+plane = "1"
+rect = [110, 2, 99, 27]
+anchor = "panel"
+
+[[ui]]
+sprite = "runes/laguz"
+at = [126, 15]
+anchor = "panel"
+
+[[ui]]
+sprite = "runes/isa"
+at = [159, 15]
+anchor = "panel"
+
+[[ui]]
+sprite = "slot"
+dim = true
+at = [192, 15]
+anchor = "panel"
+
+[[ui]]
+text = "2"
+at = [141, 20]
+align = "right"
+anchor = "panel"
+
+[[ui]]
+plane = "j"
+rect = [211, 2, 56, 29]
+anchor = "panel"
+
+[[ui]]
+sprite = "play"
+at = [224, 16]
+tint = "K"
+anchor = "panel"
+
+[[ui]]
+text = "+1"
+at = [234, 13]
+colour = "K"
+outline = ""
+anchor = "panel"
+
+[[ui]]
+sprite = "coin"
+at = [257, 17]
+tint = "K"
+anchor = "panel"
+
+[[ui]]
+sprite = "spearman_45"
+at = [22, 69]
+anchor = "panel"
+
+[[ui]]
+text = "5"
+at = [12, 75]
+anchor = "panel"
+
+[[ui]]
+sprite = "layer_water_45"
+at = [26, 79]
+anchor = "panel"
+
+[[ui]]
+sprite = "archer_45"
+at = [67, 69]
+anchor = "panel"
+
+[[ui]]
+text = "5"
+at = [57, 75]
+anchor = "panel"
+
+[[ui]]
+sprite = "layer_air_45"
+at = [71, 79]
+anchor = "panel"
+
+[[ui]]
+sprite = "catapult_45"
+at = [112, 69]
+anchor = "panel"
+
+[[ui]]
+text = "8"
+at = [96, 75]
+anchor = "panel"
+
+[[ui]]
+sprite = "layer_water_45"
+at = [110, 79]
+anchor = "panel"
+
+[[ui]]
+sprite = "layer_deep_45"
+at = [121, 79]
+anchor = "panel"
+
+[[ui]]
+sprite = "locked_idol_45"
+at = [157, 69]
+anchor = "panel"
+
+[[ui]]
+sprite = "lock"
+at = [170, 64]
+anchor = "panel"
+
+[[ui]]
+sprite = "wave"
+at = [151, 81]
+anchor = "panel"
+
+[[ui]]
+text = "4"
+at = [161, 78]
+anchor = "panel"
+
+[[ui]]
+sprite = "locked_totem_45"
+at = [202, 69]
+anchor = "panel"
+
+[[ui]]
+sprite = "lock"
+at = [215, 64]
+anchor = "panel"
+
+[[ui]]
+sprite = "wave"
+at = [196, 81]
+anchor = "panel"
+
+[[ui]]
+text = "6"
+at = [206, 78]
+anchor = "panel"
+
+[[ui]]
+sprite = "locked_eagle_peak"
+at = [247, 69]
+anchor = "panel"
+
+[[ui]]
+sprite = "lock"
+at = [260, 64]
+anchor = "panel"
+
+[[ui]]
+sprite = "wave"
+at = [241, 81]
+anchor = "panel"
+
+[[ui]]
+text = "8"
+at = [251, 78]
+anchor = "panel"
+
+[[ui]]
+anchor = "shore"
+plane = "k"
+rect = [2, -32, 31, 31]
+
+[[ui]]
+anchor = "shore"
+sprite = "undo"
+at = [17, -16]
+
 [[object]]
 sprite = "viking_02"
 animation = "idle"
@@ -229,128 +436,3 @@ sprite = "viking_06"
 animation = "idle"
 frame = 1
 at = [214, 443]
-
-[[ui]]
-sprite = "spearman_45"
-at = [23, 66]
-anchor = "panel"
-
-[[ui]]
-text = "5"
-at = [13, 71]
-anchor = "panel"
-
-[[ui]]
-sprite = "layer_water_45"
-at = [28, 74]
-anchor = "panel"
-
-[[ui]]
-sprite = "archer_45"
-at = [68, 66]
-anchor = "panel"
-
-[[ui]]
-text = "5"
-at = [58, 71]
-anchor = "panel"
-
-[[ui]]
-sprite = "layer_air_45"
-at = [73, 74]
-anchor = "panel"
-
-[[ui]]
-sprite = "catapult_45"
-at = [113, 66]
-anchor = "panel"
-
-[[ui]]
-text = "8"
-at = [96, 71]
-anchor = "panel"
-
-[[ui]]
-sprite = "layer_water_45"
-at = [111, 74]
-anchor = "panel"
-
-[[ui]]
-sprite = "layer_deep_45"
-at = [124, 74]
-anchor = "panel"
-
-[[ui]]
-sprite = "locked_idol_45"
-at = [158, 66]
-anchor = "panel"
-
-[[ui]]
-sprite = "lock"
-at = [171, 61]
-anchor = "panel"
-
-[[ui]]
-sprite = "wave"
-at = [152, 76]
-anchor = "panel"
-
-[[ui]]
-text = "4"
-at = [162, 72]
-anchor = "panel"
-
-[[ui]]
-sprite = "locked_totem_45"
-at = [203, 66]
-anchor = "panel"
-
-[[ui]]
-sprite = "lock"
-at = [216, 61]
-anchor = "panel"
-
-[[ui]]
-sprite = "wave"
-at = [197, 76]
-anchor = "panel"
-
-[[ui]]
-text = "6"
-at = [207, 72]
-anchor = "panel"
-
-[[ui]]
-sprite = "locked_eagle_peak"
-at = [248, 66]
-anchor = "panel"
-
-[[ui]]
-sprite = "lock"
-at = [261, 61]
-anchor = "panel"
-
-[[ui]]
-sprite = "wave"
-at = [242, 76]
-anchor = "panel"
-
-[[ui]]
-text = "8"
-at = [252, 72]
-anchor = "panel"
-
-[[ui]]
-sprite = "bag_45"
-at = [17, 96]
-anchor = "panel"
-
-[[ui]]
-sprite = "runes_large/laguz"
-at = [50, 97]
-anchor = "panel"
-
-[[ui]]
-sprite = "runes_large/isa"
-at = [83, 97]
-anchor = "panel"

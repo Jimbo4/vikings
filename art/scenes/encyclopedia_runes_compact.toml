@@ -1,0 +1,300 @@
+# Encyclopedia, runes, on a 16:9 phone.
+fjord = [
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+]
+size = [270, 480]
+origin = [3, -4]
+joined = true
+object = []
+[instead]
+skerry = "land_45"
+scree = "scree_45"
+raft = "raft_45"
+cliff = "massif_1x1"
+mountain_2x1 = "massif_2x1"
+mountain_1x2 = "massif_1x2"
+mountain_2x2 = "massif_2x2"
+mountain_3x2 = "massif_3x2"
+[anchors]
+hud = [0, 0]
+[[ui]]
+plane = "1"
+rect = [-4, 16, 278, 422]
+[[ui]]
+sprite = "runes_large/kenaz"
+at = [34, 53]
+[[ui]]
+text = "Kenaz"
+font = "skald"
+width = 86
+at = [34, 73]
+align = "centre"
+[[ui]]
+sprite = "runes_large/isa"
+at = [101, 53]
+[[ui]]
+text = "Isa"
+font = "skald"
+width = 86
+at = [101, 73]
+align = "centre"
+[[ui]]
+sprite = "runes_large/thurisaz"
+at = [168, 53]
+[[ui]]
+text = "Thurisaz"
+font = "skald"
+width = 86
+at = [168, 73]
+align = "centre"
+[[ui]]
+sprite = "runes_large/hagalaz"
+at = [235, 53]
+[[ui]]
+text = "Hagalaz"
+font = "skald"
+width = 86
+at = [235, 73]
+align = "centre"
+[[ui]]
+sprite = "runes_large/berkano"
+at = [34, 135]
+[[ui]]
+text = "Berkano"
+font = "skald"
+width = 86
+at = [34, 155]
+align = "centre"
+[[ui]]
+sprite = "runes_large/laguz"
+at = [101, 135]
+[[ui]]
+text = "Laguz"
+font = "skald"
+width = 86
+at = [101, 155]
+align = "centre"
+[[ui]]
+sprite = "runes_large/isa"
+at = [168, 135]
+tint = "k"
+[[ui]]
+text = "?"
+at = [168, 132]
+align = "centre"
+colour = "3"
+outline = ""
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [168, 155]
+align = "centre"
+colour = "3"
+[[ui]]
+sprite = "runes_large/isa"
+at = [235, 135]
+tint = "k"
+[[ui]]
+text = "?"
+at = [235, 132]
+align = "centre"
+colour = "3"
+outline = ""
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [235, 155]
+align = "centre"
+colour = "3"
+[[ui]]
+sprite = "bindrunes/muspell_fan"
+at = [45, 217]
+[[ui]]
+text = "Ventaglio di Muspell"
+font = "skald"
+width = 86
+at = [45, 232]
+align = "centre"
+[[ui]]
+sprite = "bindrunes/surtr_rain"
+at = [135, 217]
+[[ui]]
+text = "Pioggia di Surtr"
+font = "skald"
+width = 86
+at = [135, 232]
+align = "centre"
+[[ui]]
+sprite = "bindrunes/aurora"
+at = [225, 217]
+tint = "k"
+[[ui]]
+text = "?"
+at = [225, 214]
+align = "centre"
+colour = "3"
+outline = ""
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [225, 232]
+align = "centre"
+colour = "3"
+[[ui]]
+sprite = "bindrunes/loyly"
+at = [45, 299]
+[[ui]]
+text = "Löyly"
+font = "skald"
+width = 86
+at = [45, 314]
+align = "centre"
+[[ui]]
+sprite = "bindrunes/aurora"
+at = [135, 299]
+tint = "k"
+[[ui]]
+text = "?"
+at = [135, 296]
+align = "centre"
+colour = "3"
+outline = ""
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [135, 314]
+align = "centre"
+colour = "3"
+[[ui]]
+sprite = "bindrunes/aurora"
+at = [225, 299]
+tint = "k"
+[[ui]]
+text = "?"
+at = [225, 296]
+align = "centre"
+colour = "3"
+outline = ""
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [225, 314]
+align = "centre"
+colour = "3"
+[[ui]]
+sprite = "bindrunes/aurora"
+at = [45, 381]
+tint = "k"
+[[ui]]
+text = "?"
+at = [45, 378]
+align = "centre"
+colour = "3"
+outline = ""
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [45, 396]
+align = "centre"
+colour = "3"
+[[ui]]
+sprite = "bindrunes/aurora"
+at = [135, 381]
+tint = "k"
+[[ui]]
+text = "?"
+at = [135, 378]
+align = "centre"
+colour = "3"
+outline = ""
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [135, 396]
+align = "centre"
+colour = "3"
+[[ui]]
+sprite = "bindrunes/aurora"
+at = [225, 381]
+tint = "k"
+[[ui]]
+text = "?"
+at = [225, 378]
+align = "centre"
+colour = "3"
+outline = ""
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [225, 396]
+align = "centre"
+colour = "3"
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [0, -60, 270, 80]
+[[ui]]
+anchor = "hud"
+sprite = "back"
+at = [14, 9]
+[[ui]]
+anchor = "hud"
+text = "ENCICLOPEDIA"
+at = [135, 6]
+align = "centre"
+[[ui]]
+anchor = "hud"
+text = "9/17"
+at = [262, 6]
+align = "right"
+[[ui]]
+plane = "k"
+rect = [0, 434, 270, 80]
+[[ui]]
+text = "Torri"
+font = "skald"
+at = [47, 453]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "Mostri"
+font = "skald"
+at = [135, 453]
+align = "centre"
+colour = "3"
+[[ui]]
+plane = "1"
+rect = [180, 439, 86, 35]
+[[ui]]
+text = "Rune"
+font = "skald"
+at = [223, 453]
+align = "centre"
+colour = "6"

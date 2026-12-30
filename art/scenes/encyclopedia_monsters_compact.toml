@@ -1,0 +1,216 @@
+# Encyclopedia, monsters, on a 16:9 phone: the tightest of the three.
+fjord = [
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+  ".",
+]
+size = [270, 480]
+origin = [3, -4]
+joined = true
+[instead]
+skerry = "land_45"
+scree = "scree_45"
+raft = "raft_45"
+cliff = "massif_1x1"
+mountain_2x1 = "massif_2x1"
+mountain_1x2 = "massif_1x2"
+mountain_2x2 = "massif_2x2"
+mountain_3x2 = "massif_3x2"
+[anchors]
+hud = [0, 0]
+[[object]]
+sprite = "skiff_down"
+animation = "idle"
+at = [45, 79]
+[[object]]
+sprite = "draugr_45"
+animation = "idle"
+at = [135, 89]
+[[object]]
+sprite = "shield_ship_45"
+animation = "idle"
+at = [225, 77]
+[[object]]
+sprite = "serpent_tail_45"
+at = [72, 162]
+[[object]]
+sprite = "serpent_body_45"
+at = [62, 173]
+[[object]]
+sprite = "serpent_head_45"
+at = [42, 192]
+[[object]]
+sprite = "raven_45"
+animation = "idle"
+at = [135, 194]
+[[object]]
+sprite = "enemies/hel_drake"
+animation = "down"
+at = [225, 192]
+tint = "L"
+[[object]]
+sprite = "enemies/shaman_boat"
+animation = "down"
+at = [45, 295]
+tint = "L"
+[[object]]
+sprite = "enemies/fire_ship"
+animation = "down"
+at = [135, 295]
+tint = "L"
+[[object]]
+sprite = "enemies/smuggler"
+animation = "down"
+at = [225, 295]
+[[object]]
+sprite = "enemies/flagship"
+animation = "down"
+at = [45, 398]
+tint = "L"
+[[object]]
+sprite = "enemies/raven_chief"
+animation = "down"
+at = [135, 398]
+tint = "L"
+[[object]]
+sprite = "enemies/elder_drake"
+animation = "down"
+at = [225, 398]
+tint = "L"
+[[ui]]
+text = "Barchino"
+font = "skald"
+width = 86
+at = [45, 97]
+align = "centre"
+[[ui]]
+text = "Draugr nuotatore"
+font = "skald"
+width = 86
+at = [135, 97]
+align = "centre"
+[[ui]]
+text = "Nave scudata"
+font = "skald"
+width = 86
+at = [225, 97]
+align = "centre"
+[[ui]]
+text = "Serpente del fiordo"
+font = "skald"
+width = 86
+at = [45, 200]
+align = "centre"
+[[ui]]
+text = "Corvo di Hel"
+font = "skald"
+width = 86
+at = [135, 200]
+align = "centre"
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [225, 200]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [45, 303]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [135, 303]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "Barcone del contrabbandiere"
+font = "skald"
+width = 86
+at = [225, 303]
+align = "centre"
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [45, 406]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [135, 406]
+align = "centre"
+colour = "3"
+[[ui]]
+text = "???"
+font = "skald"
+width = 86
+at = [225, 406]
+align = "centre"
+colour = "3"
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [0, -60, 270, 80]
+[[ui]]
+anchor = "hud"
+sprite = "back"
+at = [14, 9]
+[[ui]]
+anchor = "hud"
+text = "ENCICLOPEDIA"
+at = [135, 6]
+align = "centre"
+[[ui]]
+anchor = "hud"
+text = "6/12"
+at = [262, 6]
+align = "right"
+[[ui]]
+plane = "k"
+rect = [0, 434, 270, 80]
+[[ui]]
+text = "Torri"
+font = "skald"
+at = [47, 453]
+align = "centre"
+colour = "3"
+[[ui]]
+plane = "1"
+rect = [92, 439, 86, 35]
+[[ui]]
+text = "Mostri"
+font = "skald"
+at = [135, 453]
+align = "centre"
+colour = "6"
+[[ui]]
+text = "Rune"
+font = "skald"
+at = [223, 453]
+align = "centre"
+colour = "3"

@@ -1,0 +1,54 @@
+# The Encyclopedia: a closed book with a gold clasp.
+size = [23, 21]
+pivot = [11, 10]
+[parts.cover]
+grid = """
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrr
+"""
+[parts.spine]
+grid = """
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+xxxx
+"""
+[parts.pages]
+grid = """
+666666666666666666
+666666666666666666
+666666666666666666
+"""
+[parts.clasp]
+grid = """
+jjjj
+jjjj
+jjjj
+jjjj
+"""
+[animations.idle]
+fps = 0
+frames = [
+  [["pages", 3, 15], ["cover", 3, 3], ["spine", 2, 3], ["clasp", 12, 7]],
+]

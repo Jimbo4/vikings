@@ -1,0 +1,168 @@
+# One rune: two towers that carry it, and below what it becomes with others.
+fjord = [
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "....RRR....",
+  "...RRRRR...",
+  "....RRRR...",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+]
+size = [270, 480]
+origin = [3, 8]
+joined = true
+[instead]
+skerry = "land_45"
+scree = "scree_45"
+raft = "raft_45"
+cliff = "massif_1x1"
+mountain_2x1 = "massif_2x1"
+mountain_1x2 = "massif_1x2"
+mountain_2x2 = "massif_2x2"
+mountain_3x2 = "massif_3x2"
+[anchors]
+hud = [0, 0]
+panel = [0, 336]
+[[object]]
+sprite = "spearman_45"
+cell = [4, 6]
+offset = [0, 6]
+[[object]]
+sprite = "archer_45"
+cell = [6, 6]
+offset = [0, 6]
+[[object]]
+sprite = "skiff_side"
+cell = [2, 3.3]
+[[object]]
+sprite = "raven_45"
+cell = [8, 3.8]
+z = 60
+[[effect]]
+shot = "arrow"
+runes = ["kenaz"]
+angle = -125
+at = [88, 120]
+[[effect]]
+shot = "arrow"
+runes = ["kenaz"]
+angle = -50
+at = [182, 114]
+[[effect]]
+sprite = "runes_small/kenaz"
+cell = [4, 6]
+offset = [0, 2]
+[[effect]]
+sprite = "runes_small/kenaz"
+cell = [6, 6]
+offset = [0, 2]
+[[effect]]
+sprite = "effects/status_burning"
+cell = [2, 3.1]
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [0, -60, 270, 80]
+[[ui]]
+anchor = "hud"
+sprite = "back"
+at = [14, 9]
+[[ui]]
+anchor = "hud"
+text = "ENCICLOPEDIA"
+at = [135, 6]
+align = "centre"
+[[ui]]
+sprite = "ui/back"
+at = [14, 178]
+[[ui]]
+sprite = "ui/back"
+at = [256, 178]
+flip = true
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 240]
+[[ui]]
+anchor = "panel"
+text = "KENAZ"
+at = [12, 9]
+[[ui]]
+anchor = "panel"
+text = "Il colpo incendia. Brucia anche sull'acqua."
+font = "skald"
+width = 246
+at = [12, 24]
+[[ui]]
+anchor = "panel"
+text = "+"
+at = [12, 39]
+colour = "C"
+[[ui]]
+anchor = "panel"
+text = "Ferisce ancora per qualche secondo"
+font = "skald"
+at = [24, 39]
+[[ui]]
+anchor = "panel"
+text = "-"
+at = [12, 51]
+colour = "r"
+[[ui]]
+anchor = "panel"
+text = "Chi porta la runa del fuoco non lo sente"
+font = "skald"
+at = [24, 51]
+[[ui]]
+anchor = "panel"
+sprite = "runes/berkano"
+at = [19, 75]
+[[ui]]
+anchor = "panel"
+sprite = "bindrunes/muspell_fan"
+at = [39, 75]
+[[ui]]
+anchor = "panel"
+text = "Ventaglio"
+font = "skald"
+at = [52, 72]
+[[ui]]
+anchor = "panel"
+sprite = "runes/hagalaz"
+at = [105, 75]
+[[ui]]
+anchor = "panel"
+sprite = "bindrunes/surtr_rain"
+at = [125, 75]
+[[ui]]
+anchor = "panel"
+text = "Pioggia"
+font = "skald"
+at = [138, 72]
+[[ui]]
+anchor = "panel"
+sprite = "runes/isa"
+at = [191, 75]
+[[ui]]
+anchor = "panel"
+sprite = "bindrunes/loyly"
+at = [211, 75]
+[[ui]]
+anchor = "panel"
+text = "Löyly"
+font = "skald"
+at = [224, 72]
+[[ui]]
+anchor = "panel"
+text = "Scalda l'ambiente, e chi c'è dentro."
+font = "skald"
+colour = "q"
+width = 246
+at = [12, 95]

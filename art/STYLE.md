@@ -127,8 +127,13 @@ Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune
 - **Difficoltà:** `ui/level_easy|medium|hard`, una, due, tre fiammelle: si contano. Sul pulsante d'oro l'animazione `on_gold`, senza tinta. Oro solo sulla prossima da vincere.
 - **Premi:** `ui/won` vittoria e `ui/feat` impresa, una riga ciascuno; se mancano sono al 35% con i rubini accanto, se ottenuti a colori e senza numero.
 - **Fine livello** (`end_win`, `end_loss`): fascia con titolo `saga` a scala 2, la riva resta visibile con i vichinghi salvi in `cheer`. I `ui/ruby_large` arrivano uno alla volta (`shine`) accanto al loro motivo.
-- **Annulla:** `ui/undo` tra zattere e pulsante d'oro, visibile solo quando c'è qualcosa da annullare.
+- **Annulla:** `ui/undo`, visibile solo quando c'è qualcosa da annullare.
 - **Scelta della runa:** `runes_large` e, sotto le torri, `runes` con `ui/slot`. Il nome di una fusione compare solo se già scoperta, altrimenti "???".
+- **Menù** (`menu`, `menu_compact`): logo sul fiordo, vichinghi a riva. Oro a tutta larghezza per `Livelli`, oppure `Continua` se c'è una partita sospesa; le altre scelte sono piani `1`. Accanto a Yggdrasil i rubini da spendere.
+- **Enciclopedia** (`encyclopedia_towers`, `_monsters`, `_runes` e `_compact`): ogni famiglia nel suo ambiente, torri sulla terra, mostri in mare, rune sulla pietra. Una pagina per scheda, senza scorrere. Mai visto: sprite in tinta piatta (`1` sulla terra, `L` in mare) e "???" in `3`; per rune e bindrune una sagoma vuota `k` con "?", mai il segno. Schede in basso, vicino al pollice; in alto a destra i visti sul totale.
+- **Voce** (`entry_tower`, `entry_monster`, `entry_rune` e `_compact`): sopra la cosa vera in azione, a grandezza naturale; frecce ai lati per la voce vicina già vista. Sotto: nome, numeri a destra, quote con simbolo e parola, descrizione, fino a tre righe `+` e `-`, riga ironica in `q`. Per una runa, le sue fusioni scoperte.
+- **Quote:** `layer_water`, `layer_air`, `layer_deep`, larghe 9 px, una ogni 11.
+- **Sacca** (`view45`, `view45_compact`): tra zattere e pulsante d'oro, tre pile da toccare; Annulla sta nell'angolo della scogliera.
 - **Yggdrasil** (`yggdrasil`, `yggdrasil_compact`): `tree/yggdrasil` è un quadro fisso 270x352, i centri dei nodi sono in `sprites/tree/yggdrasil.toml` (`params.nodes`). Sopra si continua con `U`, sotto con `L`. Un nodo, dal fondo: `leaves_<regno>` se comprato (`grow` all'acquisto), `chosen` se scelto, `node` (`idle`, `owned`, `closed`), `node_<id>`, `ui/lock` in basso a destra (+10, +8) se chiuso. Prezzo 18 px sotto il centro, 24 se ci sono le foglie; spento se mancano rubini. Due puntini in alto per i nodi a 2 gradi.
 - **Ratatoskr:** `tree/ratatoskr`, `talk` mentre appare il testo. Effetto in `6`, battuta in `q`.
 - **Abitanti** (`yggdrasil_full`), quando tutti i nodi di un regno sono comprati: `tree/guest_eagle` in (240, 77), `guest_deer` in (15, 248), `guest_dragon` in (135, 352), coordinate del quadro.
