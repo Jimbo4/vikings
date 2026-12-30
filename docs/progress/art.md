@@ -109,3 +109,5 @@
    - [x] Quattro brani: `menu`, `preparation`, `battle`, `boss`; stesso tempo, tonalità, accordi e durata.
    - [x] Misure: effetti in media 5 dB sopra il momento più forte del brano, tema almeno 5 dB sopra l'accompagnamento, 1,22 MB compressi da Godot, ciclo continuo dentro Godot. Esportati.
    - [ ] **Prossimo passo:** correzioni dopo l'ascolto dell'utente. Mai ascoltata da nessuno del team. Volume di ogni brano: `level` in `art/music/<brano>.toml`.
+10. [x] **Balena boss (D-057).** `whale_back` e `whale_front` con appoggio per lo stendardo; `carried/war_banner` ha `afloat`, la punta che resta fuori dall'acqua, da disegnare sul perno di chi è immerso. Icone `ui/music_on` e `music_off`; scene `panel_pause*` con Musica, Effetti e Scosse.
+    - [ ] **Prossimo passo:** quando GM chiama, un giro solo nel gioco: nuovi nemici (V passo 4), Balena boss, pausa, musica.

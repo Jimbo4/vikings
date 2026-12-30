@@ -78,9 +78,9 @@ class SourceTest(unittest.TestCase):
                 ys = [y for _, y in back.mounts[a["from"]:a["from"] + a["count"]]]
                 self.assertLessEqual(max(abs(p - q) for p, q in zip(ys, ys[1:])), 1, s.id)
 
-    def test_ships_with_a_place_for_the_banner_look_the_same_without_it(self):
-        ships = [s for s in self.sprites if s.id in ("fire_ship", "shield_ship")]
-        self.assertEqual(len(ships), 2)
+    def test_bosses_with_a_place_for_the_banner_look_the_same_without_it(self):
+        ships = [s for s in self.sprites if s.id in ("fire_ship", "shield_ship", "whale")]
+        self.assertEqual(len(ships), 3)
         for s in ships:
             whole, back, front = s.exports
             self.assertIs(whole, s)

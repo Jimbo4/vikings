@@ -1,0 +1,30 @@
+# No music: a note with a cross.
+size = [15, 12]
+pivot = [7, 6]
+[parts.note]
+grid = """
+...666
+...666
+...66.
+...66.
+...66.
+...66.
+.6666.
+66666.
+66666.
+.666..
+"""
+[parts.cross]
+grid = """
+66..66
+.6666.
+..66..
+..66..
+.6666.
+66..66
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["note", 1, 1], ["cross", 8, 3]],
+]

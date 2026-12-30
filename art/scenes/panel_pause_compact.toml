@@ -23,7 +23,7 @@ size = [270, 480]
 origin = [3, -48]
 rafts = [[[5, 10], [6, 10]]]
 [anchors]
-panel = [0, 306]
+panel = [0, 273]
 [[object]]
 sprite = "spearman"
 cell = [7, 7]
@@ -152,59 +152,85 @@ colour = "K"
 outline = ""
 [[ui]]
 anchor = "panel"
-sprite = "sound_on"
+sprite = "music_on"
 at = [20, 83]
 [[ui]]
 anchor = "panel"
-text = "Suono"
+text = "Musica"
 font = "skald"
 at = [36, 80]
 [[ui]]
+line = [231, 359, 234, 359]
+thick = 4
+colour = "y"
+[[ui]]
+line = [242, 357, 242, 357]
+thick = 7
+colour = "y"
+[[ui]]
+line = [252, 354, 252, 357]
+thick = 7
+colour = "1"
+[[ui]]
 anchor = "panel"
-text = "Sì"
+sprite = "sound_on"
+at = [20, 116]
+[[ui]]
+anchor = "panel"
+text = "Effetti"
 font = "skald"
-at = [256, 80]
-align = "right"
-colour = "6"
+at = [36, 113]
+[[ui]]
+line = [231, 392, 234, 392]
+thick = 4
+colour = "y"
+[[ui]]
+line = [242, 390, 242, 390]
+thick = 7
+colour = "y"
+[[ui]]
+line = [252, 387, 252, 390]
+thick = 7
+colour = "y"
 [[ui]]
 anchor = "panel"
 sprite = "shake_off"
-at = [20, 115]
+at = [20, 149]
 [[ui]]
 anchor = "panel"
 text = "Scosse dello schermo"
 font = "skald"
-at = [36, 112]
+at = [36, 146]
 [[ui]]
 anchor = "panel"
 text = "No"
 font = "skald"
-at = [256, 112]
+at = [256, 146]
 align = "right"
 colour = "3"
 [[ui]]
 anchor = "panel"
 plane = "1"
-rect = [4, 134, 129, 34]
+rect = [4, 167, 129, 34]
 [[ui]]
 anchor = "panel"
 sprite = "retry"
-at = [24, 151]
+at = [24, 184]
 [[ui]]
 anchor = "panel"
 text = "Ricomincia"
 font = "skald"
-at = [40, 148]
+at = [40, 181]
 [[ui]]
 anchor = "panel"
 plane = "1"
-rect = [137, 134, 129, 34]
+rect = [137, 167, 129, 34]
 [[ui]]
 anchor = "panel"
 sprite = "back"
-at = [157, 151]
+at = [157, 184]
 [[ui]]
 anchor = "panel"
 text = "Menù"
 font = "skald"
-at = [173, 148]
+at = [173, 181]

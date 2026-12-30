@@ -13,6 +13,12 @@
       "count": 4,
       "fps": 6,
       "loop": true
+    },
+    "afloat": {
+      "from": 4,
+      "count": 4,
+      "fps": 4,
+      "loop": true
     }
   }
 }

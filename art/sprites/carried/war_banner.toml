@@ -1,6 +1,8 @@
 # What a boss brings in place of a tower: the war banner of Hel. Same place as the towers of `carried`.
+# `afloat`: what stays out of the water when who carries it dives; drawn on the pivot of the diver.
 size = [44, 72]
 pivot = [22, 65]
+waterline = 49
 [lint]
 detail = "teeth of the skull and the hem"
 [parts.base]
@@ -235,6 +237,15 @@ rr.......rrrrrrrr.......xx
 r.........rrrrrr.........x
 ...........rrrr...........
 """
+[parts.foam]
+outline = ""
+shapes = [["oval", "f", 22, 49, 17, 4]]
+[parts.foam_wide]
+outline = ""
+shapes = [["oval", "f", 22, 49, 19, 4.5]]
+[parts.lip]
+outline = ""
+shapes = [["box", "f", 8, 48, 28, 2]]
 [animations.idle]
 fps = 6
 frames = [
@@ -242,4 +253,12 @@ frames = [
   [["base", 10, 56], ["pole", 20, 9], ["horn", 15, 3], ["horn", 24, 3, "flip"], ["flag_1", 9, 15], ["bar", 6, 12], ["skull", 15, 21]],
   [["base", 10, 56], ["pole", 20, 9], ["horn", 15, 3], ["horn", 24, 3, "flip"], ["flag_2", 9, 15], ["bar", 6, 12], ["skull", 15, 21]],
   [["base", 10, 56], ["pole", 20, 9], ["horn", 15, 3], ["horn", 24, 3, "flip"], ["flag_3", 9, 15], ["bar", 6, 12], ["skull", 15, 21]],
+]
+[animations.afloat]
+fps = 4
+frames = [
+  [["foam", 0, 0], ["pole", 20, 29, "wet"], ["horn", 15, 23, "wet"], ["horn", 24, 23, "flip", "wet"], ["flag_0", 9, 35, "wet"], ["bar", 6, 32, "wet"], ["skull", 15, 41, "wet"], ["lip", 0, 0]],
+  [["foam_wide", 0, 0], ["pole", 20, 30, "wet"], ["horn", 15, 24, "wet"], ["horn", 24, 24, "flip", "wet"], ["flag_1", 9, 36, "wet"], ["bar", 6, 33, "wet"], ["skull", 15, 42, "wet"], ["lip", 0, 0]],
+  [["foam_wide", 0, 0], ["pole", 20, 30, "wet"], ["horn", 15, 24, "wet"], ["horn", 24, 24, "flip", "wet"], ["flag_2", 9, 36, "wet"], ["bar", 6, 33, "wet"], ["skull", 15, 42, "wet"], ["lip", 0, 0]],
+  [["foam", 0, 0], ["pole", 20, 29, "wet"], ["horn", 15, 23, "wet"], ["horn", 24, 23, "flip", "wet"], ["flag_3", 9, 35, "wet"], ["bar", 6, 32, "wet"], ["skull", 15, 41, "wet"], ["lip", 0, 0]],
 ]

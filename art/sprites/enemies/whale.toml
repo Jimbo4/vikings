@@ -1,4 +1,5 @@
 # Whale (D-056): large, slow, dives. Broad head, striped belly, the fluke out of the water.
+# As a boss the banner of Hel stands on her back, like a harpoon that somebody forgot (D-057).
 size = [64, 72]
 pivot = [32, 60]
 size_class = "brute"
@@ -56,26 +57,26 @@ shapes = [["poly", "2", 26,50, 33,51, 30,60, 23,60], ["on_box", "1", 22,56,12,5]
 fps = 4
 base = [["foam_side", 0, 0]]
 frames = [
-  [["fluke_side", 0, 0], ["long", 0, 0], ["belly_side", 0, 0], ["mouth_side", 0, 0], ["eye_side", 0, 0], ["spots_side", 0, 0], ["fin_side", 0, 0]],
-  [["fluke_side", 0, 1], ["long", 0, 1], ["belly_side", 0, 1], ["mouth_side", 0, 1], ["eye_side", 0, 1], ["spots_side", 0, 1], ["fin_side", 0, 0]],
-  [["fluke_side", 0, 2], ["long", 0, 2], ["belly_side", 0, 2], ["mouth_side", 0, 2], ["eye_side", 0, 2], ["spots_side", 0, 2], ["fin_side", 0, 1]],
-  [["fluke_side", 0, 1], ["long", 0, 1], ["belly_side", 0, 1], ["mouth_side", 0, 1], ["eye_side", 0, 1], ["spots_side", 0, 1], ["fin_side", 0, 0]],
+  [["fluke_side", 0, 0], ["mount", 33, 48], ["long", 0, 0], ["belly_side", 0, 0], ["mouth_side", 0, 0], ["eye_side", 0, 0], ["spots_side", 0, 0], ["fin_side", 0, 0]],
+  [["fluke_side", 0, 1], ["mount", 33, 49], ["long", 0, 1], ["belly_side", 0, 1], ["mouth_side", 0, 1], ["eye_side", 0, 1], ["spots_side", 0, 1], ["fin_side", 0, 0]],
+  [["fluke_side", 0, 2], ["mount", 33, 50], ["long", 0, 2], ["belly_side", 0, 2], ["mouth_side", 0, 2], ["eye_side", 0, 2], ["spots_side", 0, 2], ["fin_side", 0, 1]],
+  [["fluke_side", 0, 1], ["mount", 33, 49], ["long", 0, 1], ["belly_side", 0, 1], ["mouth_side", 0, 1], ["eye_side", 0, 1], ["spots_side", 0, 1], ["fin_side", 0, 0]],
 ]
 [animations.down]
 fps = 4
 base = [["foam", 0, 0]]
 frames = [
-  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 1], ["trunk", 0, 0], ["belly", 0, 0], ["mouth", 0, 0], ["eye", 0, 0], ["eye", 0, 0, "flip"], ["spots", 0, 0], ["hole", 0, 0]],
-  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 0], ["trunk", 0, 1], ["belly", 0, 1], ["mouth", 0, 1], ["eye", 0, 1], ["eye", 0, 1, "flip"], ["spots", 0, 1], ["hole", 0, 1]],
-  [["fin_up", 0, 0], ["fin_up", 0, 0, "flip"], ["fluke", 0, -1], ["trunk", 0, 2], ["belly", 0, 2], ["mouth", 0, 2], ["eye", 0, 2], ["eye", 0, 2, "flip"], ["spots", 0, 2], ["hole", 0, 2]],
-  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 0], ["trunk", 0, 1], ["belly", 0, 1], ["mouth", 0, 1], ["eye", 0, 1], ["eye", 0, 1, "flip"], ["spots", 0, 1], ["hole", 0, 1]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 1], ["mount", 32, 45], ["trunk", 0, 0], ["belly", 0, 0], ["mouth", 0, 0], ["eye", 0, 0], ["eye", 0, 0, "flip"], ["spots", 0, 0], ["hole", 0, 0]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 0], ["mount", 32, 46], ["trunk", 0, 1], ["belly", 0, 1], ["mouth", 0, 1], ["eye", 0, 1], ["eye", 0, 1, "flip"], ["spots", 0, 1], ["hole", 0, 1]],
+  [["fin_up", 0, 0], ["fin_up", 0, 0, "flip"], ["fluke", 0, -1], ["mount", 32, 47], ["trunk", 0, 2], ["belly", 0, 2], ["mouth", 0, 2], ["eye", 0, 2], ["eye", 0, 2, "flip"], ["spots", 0, 2], ["hole", 0, 2]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 0], ["mount", 32, 46], ["trunk", 0, 1], ["belly", 0, 1], ["mouth", 0, 1], ["eye", 0, 1], ["eye", 0, 1, "flip"], ["spots", 0, 1], ["hole", 0, 1]],
 ]
 [animations.up]
 fps = 4
 base = [["foam", 0, 0]]
 frames = [
-  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["rump", 0, 0], ["spots", 0, 0], ["hole", 0, -2], ["fluke_low", 0, 0]],
-  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["rump", 0, 1], ["spots", 0, 1], ["hole", 0, -1], ["fluke_low", 0, -1]],
-  [["fin_up", 0, 0], ["fin_up", 0, 0, "flip"], ["rump", 0, 2], ["spots", 0, 2], ["hole", 0, 0], ["fluke_low", 0, -2]],
-  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["rump", 0, 1], ["spots", 0, 1], ["hole", 0, -1], ["fluke_low", 0, -1]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["mount", 32, 43], ["rump", 0, 0], ["spots", 0, 0], ["hole", 0, -2], ["fluke_low", 0, 0]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["mount", 32, 44], ["rump", 0, 1], ["spots", 0, 1], ["hole", 0, -1], ["fluke_low", 0, -1]],
+  [["fin_up", 0, 0], ["fin_up", 0, 0, "flip"], ["mount", 32, 45], ["rump", 0, 2], ["spots", 0, 2], ["hole", 0, 0], ["fluke_low", 0, -2]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["mount", 32, 44], ["rump", 0, 1], ["spots", 0, 1], ["hole", 0, -1], ["fluke_low", 0, -1]],
 ]
