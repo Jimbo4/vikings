@@ -13,12 +13,15 @@
    - Il Kraken è lo sprite animato `enemies/kraken` (`down`), 34 px sopra i pannelli e 7 a sinistra del centro.
    - `ui/level_arrow` 35x45: `idle` e `off` (oltre non c'è nulla), specchiata per la destra. `ui/level_dot`: `idle` e `current`.
    - Oro solo sulla difficoltà consigliata, con le fiamme `on_gold`. Livello chiuso: illustrazione moltiplicata per (0.42, 0.40, 0.55), `ui/lock` e cosa vincere.
-   - [ ] Quando DEV ha cambiato schermata: cancellare le scene `level_card*`.
-5. [ ] T2, in quest'ordine: scogliere della primavera senza verde; lastre come zattere (D-051); spiagge; dettagli animati; sprite entro A-08 e più stacco dall'acqua; tavola finale. Tutto in `sprites/next`: si esporta quando DEV ha le caselle da 32 px.
-   - Si vede con `uv run pix scene world_spring` (`world_winter`, `world_volcano`), da `art/`.
-4. [ ] Dopo il via: tutti i terreni, lastre, zattere, rive, dettagli animati.
+5. [ ] **T2.** Tutto in `sprites/next`: si esporta quando DEV ha le caselle da 32 px. Si vede con `uv run pix scene world_spring` (`world_winter`, `world_volcano`).
+   - [x] Scogliere della primavera senza verde: roccia nuda e petali. Tre sponde per mondo, dettagli animati (`drift`, `petal`, `flake`, `spark`, `smoke`), rive (`shore`, 360x72, alla scala dell'interfaccia).
+   - [x] Lastre del giocatore (`winter/slab`, D-051 e D-052): un pezzo solo in ogni forma, un fotogramma per maschera dei vicini come le zattere. `whole`, `crack`, `melt_0..3`, `trace`; quando si riforma, `melt` al contrario.
+   - [x] Torre sott'acqua: `effects/tower_under`, stesso riquadro e perno delle torri, uguale per tutte. **Già esportata**: serve in T1.
+   - [ ] Tavola delle rive con la ciurma, nelle proporzioni vere.
+   - [ ] Sprite entro A-08: torri 28x32, nemici comuni 28, grandi 36. Più stacco dall'acqua per ammiraglia, contrabbandiere, brulotto e drago.
+   - [ ] Tavola finale per GM, poi esportazione d'accordo con DEV.
 
-**Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`, `level_card_kraken`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.
+**Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.
 
 **Simboli approvati da QA** (`qa/reports/m2-group-c.md`) ed esportati: `node_harpoon`, `node_master_axeman`, `node_carpenters_eye`. La corda dell'Arpione non deve mai incrociare l'asta.
 
@@ -35,7 +38,7 @@
 **Fatto:** suoni propri di Lanciere, Arciere, Idolo e Totem (`fire_<id>`, `hit_<id>`) e del Draugr (`kill_draugr`). I colpi stanno in `sounds/shots.toml`. Da ascoltare, in quest'ordine con mezzo secondo di pausa: `uv run snd preview --first --pause .5 --to sounds_new fire_spearman hit_spearman fire_archer hit_archer fire_stone_idol hit_stone_idol fire_storm_totem hit_storm_totem kill_draugr`.
 
 **Da sapere:**
-- Schermate: da `art/`, `uv run pix scene field_1`, `field_2`, `field_3`; interfaccia `panel*`, `menu*`, `edda_*`, `tree_*`, `level_cards*`, `end_*`. `_match.toml` è la parte condivisa di `end_*`.
+- Schermate: da `art/`, `uv run pix scene field_1`, `field_2`, `field_3`; interfaccia `panel*`, `menu*`, `edda_*`, `tree_*`, `level_choice_*`, `end_*`. `_match.toml` è la parte condivisa di `end_*`.
 - Un ridisegno futuro passa da `sprites/next` (README, "next"): non si esporta finché non è approvato.
 - Font: `saga` per titoli e numeri, `skald` (tratto di 1 px, minuscole e accenti) per le frasi.
 - L'aquila guarda a destra e non ha ombra: DEV la specchia e disegna l'ombra.

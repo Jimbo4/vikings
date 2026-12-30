@@ -259,14 +259,20 @@ def _slab(cuts, seeds, gap: float = 0, part: bool = False) -> Canvas:
 def floe():
     """A slab of ice, one per cell, in three shapes. The ink outline says it is solid, unlike a frozen zone.
 
-    For each shape: `whole`, `crack` (one frame per warning), `melt`, `form` when it is laid.
+    For each shape: `whole`, `crack` (one frame per warning), `melt`, `trace` under water (it will be back), `form`.
     """
+    def under(c: Canvas) -> Canvas:
+        out = Canvas(TILE, TILE)
+        out.blit(c.swapped({"f": "d", "e": "d"}), 1, 1)
+        return out
+
     frames, animations = [], {}
     for n, shape in enumerate(FLOES, 1):
         whole, first, cracked, *apart = (_slab(*shape, *how).cleaned().outlined() for how in
                                          ((), (1, True), (1,), (2,), (3,), (4,)))
-        for name, group, fps in (("whole", [whole], 0), ("crack", [first, cracked], 0), ("melt", apart, 8),
-                                 ("form", [*apart[::-1], cracked, whole], 8)):
-            animations[f"{name}_{n}"] = {"from": len(frames), "count": len(group), "fps": fps, "loop": False}
+        trace = [under(_slab(*shape, gap).cleaned()) for gap in (2, 3)]
+        for name, group, fps in (("whole", [whole], 0), ("crack", [first, cracked], 0), ("melt", [*apart, trace[0]], 8),
+                                 ("trace", trace, 2), ("form", [*apart[::-1], cracked, whole], 8)):
+            animations[f"{name}_{n}"] = {"from": len(frames), "count": len(group), "fps": fps, "loop": name == "trace"}
             frames += group
     return frames, animations

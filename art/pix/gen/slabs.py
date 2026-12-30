@@ -6,7 +6,7 @@ along the banks. Bits of a mask say where the piece goes on: 1 = up, 2 = right, 
 import math
 
 from ..canvas import Canvas
-from ..palette import INK
+from ..palette import CLEAR, INK
 from .terrain import _hash
 
 TILE = 32
@@ -69,12 +69,16 @@ def _slab(mask: int, gap: float = 0, eaten: float = 0) -> Canvas:
 
 
 def slab():
-    """`whole` and `crack` have one frame per mask, `melt_0..3` too: the game goes through them once."""
+    """One frame per mask in every state. `melt_0..3` one after the other, backwards when it forms again; `trace` in between."""
     frames, animations = [], {}
     states = {"whole": (0, 0), "crack": (1.1, 0), "melt_0": (1.8, 1), "melt_1": (2.6, 3), "melt_2": (3.6, 5), "melt_3": (4.6, 7)}
     for name, how in states.items():
         animations[name] = {"from": len(frames), "count": 16, "fps": 0, "loop": False}
         frames += [_slab(mask, *how) for mask in range(16)]
+    animations["trace"] = {"from": len(frames), "count": 16, "fps": 0, "loop": False}
+    for mask in range(16):  # under water, where it will be back: no ink, no front
+        below = _slab(mask, 1.8, 1)
+        frames.append(below.swapped({INK: CLEAR, "d": CLEAR, "6": "h", "f": "h", "e": "h"}).cleaned())
     return frames, animations
 
 
