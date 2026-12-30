@@ -83,7 +83,7 @@ frames = [[["body_blue", 4, 4]], [["body_blue", 4, 5]]]
 ```
 
 - Le coordinate indicano il disegno **senza** contorno: il contorno si aggiunge fuori, da solo. `outline = ""` lo toglie, `outline = "r"` lo cambia colore.
-- `over` elenca le parti davanti a tutte. `["parte", x, y, "flip"]` la specchia.
+- `over` elenca le parti davanti a tutte. `["parte", x, y, "flip"]` la specchia, `"upend"` la capovolge (anche insieme).
 - `size_class` è la classe di `sizes.toml`; `body` elenca le parti da misurare.
 - `extends = "_base"` parte da un altro file, con percorso relativo. `sprites/_people.toml` contiene l'unica figura umana. I file che iniziano con `_` non sono sprite. I dieci vichinghi usano così lo stesso scheletro.
 - Una parte con `sprite = "towers/catapult"` (e `animation`, `frame`) riusa un fotogramma di un altro sprite, senza ombra: così i Guardiani portano la torre vera.

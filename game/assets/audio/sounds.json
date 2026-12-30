@@ -15,6 +15,14 @@
     "gap": 0.08,
     "voices": 3
   },
+  "kill_eel": {
+    "files": [
+      "kill_eel_1.wav",
+      "kill_eel_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
   "kill_shield_ship": {
     "files": [
       "kill_shield_ship.wav"

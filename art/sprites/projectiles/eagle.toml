@@ -91,71 +91,71 @@ nnnnn..
 """
 [parts.far]
 grid = """
-nnooo.....
-.nnoo.....
-.nnoooo...
-..nnoooo..
-..nnoooo..
-...nnooo..
-...nnoooo.
-...nnoooo.
-....nnoooo
-....nnoooo
+...nnnnooo.....
+...nnnnnoo.....
+......nnoooo...
+.......nnoooo..
+.....nnnnoooo..
+.....nnnnnooo..
+........nnoooo.
+........nnoooo.
+......nnnnnoooo
+......nnnnnoooo
 """
 [parts.far_up]
 grid = """
-nnooo.....
-.nnoo.....
-..nnooo...
-..nnoooo..
-...nnoooo.
-...nnoooo.
-....nnoooo
+.....nnooo.....
+....nnnnoo.....
+....nnnnnooo...
+.......nnoooo..
+........nnoooo.
+......nnnnoooo.
+......nnnnnoooo
 """
 [parts.far_low]
 grid = """
-nnooo.....
-.nnoo.....
-..nnooo...
-..nnoooo..
-...nnooo..
-...nnoooo.
-....nnooo.
-....nnoooo
+.....nnooo.....
+......nnoo.....
+....nnnnnooo...
+....nnnnnoooo..
+........nnooo..
+........nnoooo.
+......nnnnnooo.
+......nnnnnoooo
 """
 [parts.near]
 grid = """
-....nnoooo
-....nnoooo
-...nnoooo.
-...nnoooo.
-...nnooo..
-..nnoooo..
-..nnoooo..
-.nnoooo...
-.nnoo.....
-nnooo.....
+......nnnnnoooo
+......nnnnnoooo
+........nnoooo.
+........nnoooo.
+.....nnnnnooo..
+.....nnnnoooo..
+.......nnoooo..
+......nnoooo...
+...nnnnnoo.....
+...nnnnooo.....
 """
 [parts.near_up]
 grid = """
-....nnoooo
-...nnoooo.
-...nnoooo.
-..nnoooo..
-..nnooo...
-.nnoo.....
-nnooo.....
+......nnnnnoooo
+......nnnnoooo.
+........nnoooo.
+.......nnoooo..
+....nnnnnooo...
+....nnnnoo.....
+.....nnooo.....
 """
 [parts.near_low]
 grid = """
-....nnoooo
-....nnooo.
-...nnoooo.
-...nnooo..
-..nnoooo..
-..nnooo...
-.nnoo.....
-nnooo.....
+......nnnnnoooo
+......nnnnnooo.
+........nnoooo.
+........nnooo..
+....nnnnnoooo..
+....nnnnnooo...
+......nnoo.....
+.....nnooo.....
 """
 [parts.face]
 grid = """
@@ -180,14 +180,14 @@ jj..jj
 [animations.circle]
 fps = 8
 frames = [
-  [["far_up", 9, 8], ["tail_side", 2, 14], ["back_side", 7, 12], ["face", 19, 11], ["beak", 25, 13], ["near_up", 9, 17]],
-  [["far", 9, 4], ["tail_side", 2, 13], ["back_side", 7, 11], ["face", 19, 10], ["beak", 25, 12], ["near", 9, 16]],
-  [["far_low", 9, 5], ["tail_side", 2, 12], ["back_side", 7, 10], ["face", 19, 9], ["beak", 25, 11], ["near_low", 9, 16]],
-  [["far", 9, 4], ["tail_side", 2, 13], ["back_side", 7, 11], ["face", 19, 10], ["beak", 25, 12], ["near", 9, 16]],
+  [["far_up", 4, 8], ["tail_side", 2, 14], ["back_side", 7, 12], ["face", 19, 11], ["beak", 25, 13], ["near_up", 4, 17]],
+  [["far", 4, 4], ["tail_side", 2, 13], ["back_side", 7, 11], ["face", 19, 10], ["beak", 25, 12], ["near", 4, 16]],
+  [["far_low", 4, 5], ["tail_side", 2, 12], ["back_side", 7, 10], ["face", 19, 9], ["beak", 25, 11], ["near_low", 4, 16]],
+  [["far", 4, 4], ["tail_side", 2, 13], ["back_side", 7, 11], ["face", 19, 10], ["beak", 25, 12], ["near", 4, 16]],
 ]
 [animations.dive]
 fps = 10
 frames = [
-  [["talons", 18, 20], ["far_up", 9, 8], ["tail_side", 2, 14], ["back_side", 7, 12], ["face", 19, 11], ["beak", 25, 13], ["near_up", 9, 17]],
-  [["talons", 18, 21], ["far_up", 9, 9], ["tail_side", 2, 15], ["back_side", 7, 13], ["face", 19, 12], ["beak", 25, 14], ["near_up", 9, 18]],
+  [["talons", 18, 20], ["far_up", 4, 8], ["tail_side", 2, 14], ["back_side", 7, 12], ["face", 19, 11], ["beak", 25, 13], ["near_up", 4, 17]],
+  [["talons", 18, 21], ["far_up", 4, 9], ["tail_side", 2, 15], ["back_side", 7, 13], ["face", 19, 12], ["beak", 25, 14], ["near_up", 4, 18]],
 ]

@@ -1,0 +1,30 @@
+{
+  "frame": [
+    36,
+    34
+  ],
+  "pivot": [
+    17,
+    24
+  ],
+  "animations": {
+    "side": {
+      "from": 0,
+      "count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "down": {
+      "from": 4,
+      "count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "up": {
+      "from": 8,
+      "count": 4,
+      "fps": 5,
+      "loop": true
+    }
+  }
+}

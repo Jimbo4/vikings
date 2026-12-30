@@ -43,5 +43,5 @@ xx..xxxx
 [animations.idle]
 fps = 6
 frames = [
-  [["wing", 1, 6], ["wing", 17, 6, "flip"], ["face", 5, 5], ["horns", 5, 1], ["eyes", 8, 9]],
+  [["wing", 1, 6, "upend"], ["wing", 17, 6, "flip", "upend"], ["face", 5, 5], ["horns", 5, 1], ["eyes", 8, 9]],
 ]

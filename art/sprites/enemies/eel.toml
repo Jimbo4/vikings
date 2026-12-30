@@ -1,0 +1,169 @@
+# Eel (D-055): a long flat snout with an underbite, a yellow fin and a hump out of the foam. Small swimmer, one heart.
+size = [36, 34]
+pivot = [17, 24]
+size_class = "swimmer"
+body = ["head_side", "neck", "neck_wide", "neck_back", "face", "back", "hump", "tail", "tail_up", "fin", "side_fin", "crest"]
+[parts.foam]
+outline = ""
+grid = """
+........ffffffffffff........
+....ffffffffffffffffffff....
+..ffffffffffffffffffffffff..
+.ffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffff.
+..ffffffffffffffffffffffff..
+....ffffffffffffffffffff....
+........ffffffffffff........
+"""
+[parts.front]
+outline = ""
+grid = """
+ffffffffffffff
+ffffffffffffff
+..ffffffffff..
+"""
+[parts.head_side]
+grid = """
+..aaaaaaa....
+.aaaaaaaaaa..
+aaaaaFFKaaaa.
+aaaaaFFKaaaaa
+aaaaaaaaaaaaa
+aaaaaaaaaaaaa
+aaaaKKKKKKKKK
+aaabbbbbbbbbb
+.aabbbbbbbbb.
+"""
+[parts.neck]
+grid = """
+aaaaabb
+aaaaabb
+aaaaabb
+aaaaabb
+aaaaabb
+aaaaabb
+aaaaabb
+aaaaabb
+"""
+[parts.neck_wide]
+grid = """
+aabbbbbbaa
+aabbbbbbaa
+aabbbbbbaa
+aabbbbbbaa
+aabbbbbbaa
+aabbbbbbaa
+aabbbbbbaa
+aabbbbbbaa
+"""
+[parts.neck_back]
+grid = """
+aaaayyaaaa
+aaaayyaaaa
+aaaayyaaaa
+aaaayyaaaa
+aaaayyaaaa
+aaaayyaaaa
+aaaayyaaaa
+aaaayyaaaa
+"""
+[parts.fin]
+grid = """
+....yy
+..yyyy
+.yyyyy
+yyyyyy
+yyyyyy
+.yyyyy
+..yyyy
+"""
+[parts.hump]
+grid = """
+..aaaaa..
+.aaaaaaa.
+aaaaaaaaa
+aaaa.aaaa
+aaa...aaa
+aaa...aaa
+"""
+[parts.tail]
+grid = """
+yyy.
+yyaa
+yyaa
+.aaa
+.aaa
+"""
+[parts.side_fin]
+grid = """
+..y
+.yy
+yyy
+yyy
+"""
+[parts.tail_up]
+grid = """
+aaaa
+aaaa
+.yy.
+.yy.
+"""
+[parts.face]
+grid = """
+..aaaaaaaa..
+.aaaaaaaaaa.
+aaaaaaaaaaaa
+aFFKaaaaKFFa
+aFFKaaaaKFFa
+aaaaaaaaaaaa
+aKKKKKKKKKKa
+abbbbbbbbbba
+.bbbbbbbbbb.
+..bbbbbbbb..
+"""
+[parts.back]
+grid = """
+..aaaaaaaa..
+.aaaayyaaaa.
+aaaaayyaaaaa
+aaaaayyaaaaa
+aaaaayyaaaaa
+aaaaayyaaaaa
+aaaaayyaaaaa
+.aaaayyaaaa.
+..aaayyaaa..
+"""
+[parts.crest]
+grid = """
+..yy..
+.yyyy.
+yyyyyy
+yyyyyy
+"""
+[animations.side]
+fps = 5
+frames = [
+  [["foam", 3, 18], ["tail", 5, 17], ["hump", 8, 16], ["fin", 14, 9], ["neck", 18, 14], ["head_side", 18, 8], ["front", 17, 24]],
+  [["foam", 3, 18], ["tail", 5, 17], ["hump", 8, 16], ["fin", 14, 10], ["neck", 18, 15], ["head_side", 18, 9], ["front", 17, 24]],
+  [["foam", 3, 18], ["tail", 5, 18], ["hump", 8, 17], ["fin", 14, 11], ["neck", 18, 16], ["head_side", 18, 10], ["front", 17, 24]],
+  [["foam", 3, 18], ["tail", 5, 17], ["hump", 8, 16], ["fin", 14, 10], ["neck", 18, 15], ["head_side", 18, 9], ["front", 17, 24]],
+]
+[animations.down]
+fps = 5
+frames = [
+  [["foam", 3, 18], ["side_fin", 10, 16], ["side_fin", 23, 16, "flip"], ["neck_wide", 13, 14], ["crest", 14, 4], ["face", 11, 7], ["front", 10, 24]],
+  [["foam", 3, 18], ["side_fin", 10, 17], ["side_fin", 23, 17, "flip"], ["neck_wide", 13, 15], ["crest", 14, 5], ["face", 11, 8], ["front", 10, 24]],
+  [["foam", 3, 18], ["side_fin", 10, 18], ["side_fin", 23, 18, "flip"], ["neck_wide", 13, 16], ["crest", 14, 6], ["face", 11, 9], ["front", 10, 24]],
+  [["foam", 3, 18], ["side_fin", 10, 17], ["side_fin", 23, 17, "flip"], ["neck_wide", 13, 15], ["crest", 14, 5], ["face", 11, 8], ["front", 10, 24]],
+]
+[animations.up]
+fps = 5
+frames = [
+  [["foam", 3, 18], ["side_fin", 10, 17], ["side_fin", 23, 17, "flip"], ["neck_back", 13, 15], ["back", 11, 8], ["crest", 14, 5], ["front", 10, 24], ["tail_up", 15, 22]],
+  [["foam", 3, 18], ["side_fin", 10, 18], ["side_fin", 23, 18, "flip"], ["neck_back", 13, 16], ["back", 11, 9], ["crest", 14, 6], ["front", 10, 24], ["tail_up", 15, 22]],
+  [["foam", 3, 18], ["side_fin", 10, 19], ["side_fin", 23, 19, "flip"], ["neck_back", 13, 17], ["back", 11, 10], ["crest", 14, 7], ["front", 10, 24], ["tail_up", 15, 21]],
+  [["foam", 3, 18], ["side_fin", 10, 18], ["side_fin", 23, 18, "flip"], ["neck_back", 13, 16], ["back", 11, 9], ["crest", 14, 6], ["front", 10, 24], ["tail_up", 15, 22]],
+]

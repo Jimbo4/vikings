@@ -1,0 +1,17 @@
+# A heart that an enemy takes away: one to five in a row, a step of 6 px. No outline: it reads on panels and on paper.
+size = [5, 5]
+pivot = [2, 2]
+outline = ""
+[parts.p]
+grid = """
+rr.rr
+rrrrr
+rrrrr
+.rrr.
+..r..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 0, 0]],
+]

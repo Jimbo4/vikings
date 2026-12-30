@@ -81,6 +81,7 @@ Le classi sono in `sizes.toml`. Le misure comprendono il contorno ma non ombra, 
 - ✓ Contorno `ink` di 1 px, continuo intorno a ogni soggetto e tra le parti che si sovrappongono.
 - Fuoco: bordo `red_2`, non `ink`. Schiuma, ghiaccio e scintille: nessun contorno scuro.
 - Ombra piatta `shadow` sotto i piedi. Volanti e massi in volo hanno l'ombra staccata: è così che si riconosce la quota.
+- **Ali:** bordo liscio e chiaro davanti, nel verso del volo; piume o membrana frastagliate dietro, dalla parte della coda, in ogni direzione. Verso chi guarda si riusa l'ala di `up` con `"upend"`.
 - Niente sfumature, antialiasing o sfocature. L'unica trasparenza è l'ombra.
 
 ## Leggibilità

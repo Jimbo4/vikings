@@ -71,7 +71,7 @@ cell = [5, 3.5]
 animation = "down"
 frame = 0
 [[object]]
-sprite = "draugr"
+sprite = "eel"
 cell = [8, 5]
 animation = "down"
 frame = 0

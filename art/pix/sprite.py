@@ -80,6 +80,8 @@ def _compose(size, layers, built) -> Canvas:
         part, grown = built[name]
         if "flip" in flags:
             part = part.flipped()
+        if "upend" in flags:
+            part = part.upended()
         c.blit(part, x - grown, y - grown)
     return c
 

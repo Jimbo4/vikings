@@ -1,0 +1,38 @@
+# In the strip of the next wave, at field size. The snout and the crest out of the water.
+size = [22, 17]
+pivot = [11, 8]
+[parts.snout]
+grid = """
+..aaaaaaa.....
+.aaaaaaaaaaa..
+aaaaaFFKaaaaa.
+aaaaaFFKaaaaaa
+aaaaaaaaaaaaaa
+aaaaKKKKKKKKKK
+aaaabbbbbbbbbb
+aaaabbbbbbbbb.
+aaaabb........
+aaaabb........
+"""
+[parts.fin]
+grid = """
+....yy
+..yyyy
+.yyyyy
+yyyyyy
+yyyyyy
+.yyyyy
+..yyyy
+"""
+[parts.water]
+grid = """
+.ffffffffffffffffff.
+.ffffffffffffffffff.
+MMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMMMM
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["fin", 1, 3], ["snout", 5, 1], ["water", 1, 12]],
+]
