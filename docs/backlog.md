@@ -13,7 +13,8 @@ Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, a
 | Attività | Chi | Stato |
 |---|---|---|
 | Passo 4: ondate, Edda, annunci, piuma della fenice; musica collegata | DEV | pronta |
-| Giro a schermo sui nemici nuovi | ART | in corso |
+| Giro a schermo sui nemici nuovi | ART | fatto, nessuna correzione ai disegni |
+| Ritocchi che non bloccano: freccia sopra le stelle, spruzzo sopra la punta dello stendardo, monete a tre cifre contro la bandierina | DEV | da fare |
 | Giro unico sui valori | QA | in corso |
 | Schermata di Yggdrasil di oggi: usa già i nodi nuovi da 33 px nella disposizione vecchia, controllare che nulla si tocchi | ART | fatto, si legge bene |
 | Prova e pubblicazione | GM | da fare |
