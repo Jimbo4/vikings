@@ -355,3 +355,8 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Scelte di GM:** la torre sopra non si perde mai, si riprendono oro e rune per intero: perdere un investimento per il tempo che passa sarebbe frustrante. Le lastre non si riformano da sole: rimetterle, altrove o nello stesso posto, è la decisione del livello. Isa tiene il ghiaccio, perché è la runa del ghiaccio.
 - **Il Braciere non scioglie più il ghiaccio:** ora punirebbe chi lo usa. Se QA lo trova senza un ruolo, si corregge nei valori.
 - Sostituisce D-033 e la parte di D-036 sul Braciere e le lastre.
+
+## D-052: la torre sulla lastra sciolta va sott'acqua e poi torna
+**Data:** 30/12/2026. L'utente semplifica D-051: quando la lastra si scioglie la torre resta sott'acqua, spenta, e torna com'era quando la lastra si riforma.
+- Decadono il rimborso e il dover riposare le lastre. Le lastre si riformano da sole nello stesso posto.
+- **Scelte di GM:** 4 ondate intera, 1 sciolta, valori che QA misura. Ogni lastra ha il suo conto: posarle in momenti diversi evita che le torri si spengano tutte insieme, ed è la decisione del livello. Restano la regola di Isa e il Braciere che non scioglie.

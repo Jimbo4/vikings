@@ -27,7 +27,7 @@ La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e diffici
 | Livello | Idea | Domanda | Finale |
 |---|---|---|---|
 | **1. Fiordo di casa** | Acque calme, due passaggi | Sai scegliere dove costruire? | Ondata mista |
-| **2. Mare di ghiaccio** | Al posto delle zattere si posano lastre di ghiaccio, che dopo qualche ondata si sciolgono | Sai adattarti? | Flotta di Navi scudate |
+| **2. Mare di ghiaccio** | Al posto delle zattere si posano lastre di ghiaccio, che si sciolgono e si riformano | Sai adattarti? | Flotta di Navi scudate |
 | **3. Bocca del Kraken** | Acque profonde, nemici sommersi | Sai difendere tutte le quote? | Boss: il Kraken in ferie |
 
 ### Le tre difficoltà
@@ -47,7 +47,7 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 - Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Terra soprattutto a metà e in basso (D-042):** circa 50 caselle edificabili nel livello 1, coste irregolari. Nelle prime cinque righe, dove arrivano i nemici e la posizione è più forte, al massimo due o tre: chi vuole difendere lì compra le zattere.
 - I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. **Ogni nemico sceglie a caso una rotta tra quelle aperte** (D-042): i passaggi intorno alle isole si usano tutti. Anche i volanti scelgono a caso da dove entrare e dove puntare. Chiudere un passaggio con una zattera toglie quella rotta a tutti.
 - **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri, senza altri vantaggi (D-048), e deviano le barche: servono per la posizione e per scegliere i passaggi. Si comprano dopo aver posato la prima torre, per non restare senza difesa. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
-- **Lastre di ghiaccio (livello 2, D-051):** prendono il posto delle zattere, con le stesse forme e le stesse regole, ma durano **4 ondate**. Nell'ultima si incrinano, poi si sciolgono a fine ondata, senza nemici in campo. Se sopra c'è una torre, tornano tutto l'oro speso, potenziamenti compresi, e le rune. Una torre con Isa tiene ghiacciata la lastra su cui sta.
+- **Lastre di ghiaccio (livello 2, D-051):** prendono il posto delle zattere, con le stesse forme e le stesse regole, ma restano intere **4 ondate**, l'ultima da incrinate, poi si sciolgono per **1 ondata** e si riformano da sole nello stesso posto, e così via. Il cambio avviene solo tra un'ondata e l'altra. Mentre la lastra è sciolta il passaggio è aperto e la torre che stava sopra è **sott'acqua, spenta**; quando la lastra si riforma torna com'era, con gradi e rune. Una torre con Isa tiene ghiacciata la lastra su cui sta.
 - **Si compra trascinando:** torri e zattere si trascinano dal pannello al fiordo; rilasciando su una casella valida si paga e si posa, altrimenti l'oggetto torna al suo posto. Un tocco sulla zattera la ruota. **Un tocco su una torre del pannello, su una runa o su un posto bloccato apre la spiegazione**, con i numeri. L'ultima posa si può annullare finché non se ne fa un'altra o parte l'ondata.
 - **Oro in numeri piccoli:** solo interi, da 1 a poche decine. Una torre costa meno di 10, un nemico comune vale 1.
 - **Ritmo tranquillo:** la velocità base è il 75% di quella di prima (D-042). Il pulsante veloce la raddoppia.
