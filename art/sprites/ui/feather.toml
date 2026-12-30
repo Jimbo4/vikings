@@ -1,0 +1,44 @@
+# In the strip of the next wave: a phoenix may come. Its burning tail feather, quill down, as big as the enemies there.
+size = [20, 17]
+pivot = [10, 8]
+[parts.vane]
+grid = """
+...........ii...
+..........iii...
+.....ii..iiii.ii
+....iii.iiiiiiii
+....iiiiiiiiiii.
+...iiiiiiiiiirr.
+..iiiiiiiiiirr..
+..iiiiiiiiiirrrr
+..iiiiiiiiirrrr.
+..iiiiiiiirr....
+..iiiiiiirrrr...
+...iiiiirrrr....
+"""
+[parts.shaft]
+outline = ""
+grid = """
+.........yy
+........yyy
+.......yyy.
+......yyy..
+.....yyy...
+....yyy....
+...yyy.....
+..yyy......
+.yyy.......
+yyy........
+yy.........
+"""
+[parts.quill]
+grid = """
+.yyy
+yyy.
+yy..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["quill", 1, 13], ["vane", 2, 1], ["shaft", 2, 4]],
+]

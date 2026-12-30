@@ -35,6 +35,7 @@
 7. [x] **Gruppo V (D-056, `docs/m2.md`):** si vedono con `uv run pix scene beasts_spring` (`beasts_winter`, `beasts_volcano`). Larghezza di lupo e balena al massimo 44 px (classe `brute`). Parti grandi scritte con `shapes` (`pix/shapes.py`). A ogni voce: sprite, ritratto `ui/enemy_*`, suoni, esportazione, avviso a DEV.
    - [x] Lupo mannaro: tre direzioni, `pose` (una volta, 1,5 s, unica per ogni verso), `effects/flex_wave` (`play`, ultimo fotogramma 64 px), `effects/stars` (`loop`) in cima alle torri spente, che si scuriscono come quelle avvolte dal Kraken.
    - [x] Balena: tre direzioni, `whale_under`, `effects/spout` (`play`, 1 s, stesso punto della balena).
+   - [x] `ui/feather`: piuma infuocata per l'anteprima dell'ondata, annuncia la fenice.
    - [x] Fenice: tre direzioni, `effects/phoenix_tail` (`loop`, perno al centro della piuma), `effects/phoenix_rise` (`play`, perno ai piedi: il vichingo compare al terzo fotogramma).
    - [x] Re Castoro: tre direzioni, `gnaw` (in ciclo, uguale per ogni verso), `effects/king_beaver_sunk` (`sink`, poi `hat`: resta a galla la corona). `spring/raft_gnawed`: `bite_0`, `bite_1`, `bite_2`, un fotogramma per ognuna delle 16 maschere di `raft`; tre tappe nei 4 secondi, poi la zattera sparisce.
    - [x] Gran Tricheco: tre direzioni, `aim_*` e `slide_*` in tre direzioni (dicono dove andrà), `stun` unico con sopra `effects/stars_big` (perno al centro, circa 66 px sopra il perno del Tricheco), `effects/great_walrus_sunk` (resta a galla il berretto).
