@@ -7,6 +7,7 @@ from pathlib import Path
 from . import SPRITES
 from .canvas import Canvas
 from .palette import CLEAR, SHADOW
+from .shapes import draw
 
 NEXT = "next"
 KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint",
@@ -49,12 +50,14 @@ def _borrowed(spec: dict) -> tuple["Sprite", Canvas]:
     return source, source.frame(spec.get("animation"), spec.get("frame", 0)).swapped({SHADOW: CLEAR})
 
 
-def _part(spec: dict, parts: dict) -> Canvas:
+def _part(spec: dict, parts: dict, size: tuple[int, int]) -> Canvas:
     """Build a part without outline. `like` derives it from another part, e.g. with other colours."""
     if "like" in spec:
-        return _part({**parts[spec["like"]], **{k: v for k, v in spec.items() if k != "like"}}, parts)
+        return _part({**parts[spec["like"]], **{k: v for k, v in spec.items() if k != "like"}}, parts, size)
     if "sprite" in spec:  # a frame of another sprite, for what an enemy carries; its shadow stays behind
         c = _borrowed(spec)[1].trimmed()
+    elif "shapes" in spec:
+        c = draw(size, spec["shapes"])
     else:
         c = Canvas.from_text(spec["grid"], spec.get("mirror", ""))
     if spec.get("flip"):
@@ -64,10 +67,15 @@ def _part(spec: dict, parts: dict) -> Canvas:
     return c
 
 
+def _turned(part: Canvas, flags: list[str]) -> Canvas:
+    part = part.flipped() if "flip" in flags else part
+    return part.upended() if "upend" in flags else part
+
+
 def _extent(layers, built, body) -> tuple[int, int]:
     """Size covered by the parts listed in `body`, shadows excluded."""
-    points = [(x - built[n][1] + i, y - built[n][1] + j) for n, x, y, *_ in layers if not body or n in body
-              for j, row in enumerate(built[n][0].px) for i, key in enumerate(row) if key not in ".~"]
+    points = [(x - built[n][1] + i, y - built[n][1] + j) for n, x, y, *flags in layers if not body or n in body
+              for j, row in enumerate(_turned(built[n][0], flags).px) for i, key in enumerate(row) if key not in ".~"]
     xs, ys = [p[0] for p in points], [p[1] for p in points]
     return (max(xs) - min(xs) + 1, max(ys) - min(ys) + 1) if points else (0, 0)
 
@@ -78,11 +86,7 @@ def _compose(size, layers, built) -> Canvas:
         if name not in built:
             raise ValueError(f"unknown part {name!r}")
         part, grown = built[name]
-        if "flip" in flags:
-            part = part.flipped()
-        if "upend" in flags:
-            part = part.upended()
-        c.blit(part, x - grown, y - grown)
+        c.blit(_turned(part, flags), x - grown, y - grown)
     return c
 
 
@@ -151,7 +155,7 @@ def _load(path: Path) -> Sprite:
     built, drawn = {}, {}
     for name, spec in parts.items():
         try:
-            c = _part(spec, parts)
+            c = _part(spec, parts, size)
         except ValueError as e:
             raise ValueError(f"part {name!r}: {e}") from e
         drawn[name] = c

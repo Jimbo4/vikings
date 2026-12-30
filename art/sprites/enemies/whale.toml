@@ -1,0 +1,81 @@
+# Whale (D-056): large, slow, dives. Broad head, striped belly, the fluke out of the water.
+size = [64, 72]
+pivot = [32, 60]
+size_class = "brute"
+body = ["trunk", "rump", "long", "fluke", "fluke_low", "fluke_side", "fin", "fin_up", "fin_side"]
+[parts.foam]
+outline = ""
+shapes = [["oval", "f", 32, 53, 26, 11]]
+[parts.foam_side]
+outline = ""
+shapes = [["oval", "f", 32, 55, 28, 9]]
+[parts.fluke]
+shapes = [["poly", "2", 32,24, 21,15, 14,17, 19,24, 27,31, 37,31, 45,24, 50,17, 43,15], ["on_box", "1", 14,25,36,8]]
+[parts.trunk]
+shapes = [["oval", "2", 32, 42, 15.5, 17, 2.6], ["on_outside", "1", 32, 37, 16.5, 17]]
+[parts.rump]
+shapes = [["oval", "2", 32, 40, 15.5, 17, 2.6], ["on_outside", "1", 32, 36, 16.5, 18]]
+[parts.fluke_low]
+shapes = [["poly", "2", 32,54, 22,64, 15,62, 20,55, 27,47, 37,47, 44,55, 49,62, 42,64], ["on_box", "1", 14,59,36,8]]
+[parts.fin]
+shapes = [["poly", "2", 18,45, 11,50, 12,56, 20,53], ["on_box", "1", 10,52,12,6]]
+[parts.fin_up]
+shapes = [["poly", "2", 18,43, 11,42, 11,48, 20,51], ["on_box", "1", 10,46,12,6]]
+[parts.belly]
+shapes = [["oval", "f", 32, 53, 12.5, 7], ["on_box", "5", 24,49,2,12], ["on_box", "5", 28,49,2,12], ["on_box", "5", 32,49,2,12], ["on_box", "5", 36,49,2,12], ["on_box", "5", 40,49,2,12]]
+[parts.mouth]
+outline = ""
+shapes = [["box", "K", 19,46,26,2]]
+[parts.eye]
+outline = ""
+shapes = [["box", "K", 20,40,5,5], ["box", "F", 20,41,3,3]]
+[parts.spots]
+outline = ""
+shapes = [["box", "3", 26,29,4,4], ["box", "3", 36,33,3,3], ["box", "3", 29,37,2,2]]
+[parts.hole]
+outline = ""
+shapes = [["box", "K", 30,28,4,2]]
+[parts.long]
+shapes = [["oval", "2", 35, 45, 18, 12, 2.7], ["poly", "2", 24,38, 16,34, 13,38, 16,50, 26,54], ["on_outside", "1", 37, 41, 19, 11, 2.7]]
+[parts.belly_side]
+shapes = [["poly", "f", 34,52, 53,50, 50,56, 44,59, 33,58], ["on_box", "5", 37,52,2,8], ["on_box", "5", 41,52,2,8], ["on_box", "5", 45,52,2,8]]
+[parts.mouth_side]
+outline = ""
+shapes = [["box", "K", 38,49,15,2]]
+[parts.eye_side]
+outline = ""
+shapes = [["box", "K", 39,43,5,5], ["box", "F", 40,44,3,3]]
+[parts.spots_side]
+outline = ""
+shapes = [["box", "3", 27,37,4,3], ["box", "3", 34,41,3,2], ["box", "3", 22,41,2,2]]
+[parts.fluke_side]
+shapes = [["poly", "2", 17,42, 11,33, 11,25, 17,28, 19,33, 23,27, 28,26, 26,34, 21,42], ["on_box", "1", 10,34,18,9]]
+[parts.fin_side]
+shapes = [["poly", "2", 26,50, 33,51, 30,60, 23,60], ["on_box", "1", 22,56,12,5]]
+[animations.side]
+fps = 4
+base = [["foam_side", 0, 0]]
+frames = [
+  [["fluke_side", 0, 0], ["long", 0, 0], ["belly_side", 0, 0], ["mouth_side", 0, 0], ["eye_side", 0, 0], ["spots_side", 0, 0], ["fin_side", 0, 0]],
+  [["fluke_side", 0, 1], ["long", 0, 1], ["belly_side", 0, 1], ["mouth_side", 0, 1], ["eye_side", 0, 1], ["spots_side", 0, 1], ["fin_side", 0, 0]],
+  [["fluke_side", 0, 2], ["long", 0, 2], ["belly_side", 0, 2], ["mouth_side", 0, 2], ["eye_side", 0, 2], ["spots_side", 0, 2], ["fin_side", 0, 1]],
+  [["fluke_side", 0, 1], ["long", 0, 1], ["belly_side", 0, 1], ["mouth_side", 0, 1], ["eye_side", 0, 1], ["spots_side", 0, 1], ["fin_side", 0, 0]],
+]
+[animations.down]
+fps = 4
+base = [["foam", 0, 0]]
+frames = [
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 1], ["trunk", 0, 0], ["belly", 0, 0], ["mouth", 0, 0], ["eye", 0, 0], ["eye", 0, 0, "flip"], ["spots", 0, 0], ["hole", 0, 0]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 0], ["trunk", 0, 1], ["belly", 0, 1], ["mouth", 0, 1], ["eye", 0, 1], ["eye", 0, 1, "flip"], ["spots", 0, 1], ["hole", 0, 1]],
+  [["fin_up", 0, 0], ["fin_up", 0, 0, "flip"], ["fluke", 0, -1], ["trunk", 0, 2], ["belly", 0, 2], ["mouth", 0, 2], ["eye", 0, 2], ["eye", 0, 2, "flip"], ["spots", 0, 2], ["hole", 0, 2]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["fluke", 0, 0], ["trunk", 0, 1], ["belly", 0, 1], ["mouth", 0, 1], ["eye", 0, 1], ["eye", 0, 1, "flip"], ["spots", 0, 1], ["hole", 0, 1]],
+]
+[animations.up]
+fps = 4
+base = [["foam", 0, 0]]
+frames = [
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["rump", 0, 0], ["spots", 0, 0], ["hole", 0, -2], ["fluke_low", 0, 0]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["rump", 0, 1], ["spots", 0, 1], ["hole", 0, -1], ["fluke_low", 0, -1]],
+  [["fin_up", 0, 0], ["fin_up", 0, 0, "flip"], ["rump", 0, 2], ["spots", 0, 2], ["hole", 0, 0], ["fluke_low", 0, -2]],
+  [["fin", 0, 0], ["fin", 0, 0, "flip"], ["rump", 0, 1], ["spots", 0, 1], ["hole", 0, -1], ["fluke_low", 0, -1]],
+]

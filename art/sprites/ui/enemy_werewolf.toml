@@ -1,0 +1,45 @@
+# In the strip of the next wave, at field size. Ears, glasses and teeth.
+size = [24, 17]
+pivot = [12, 8]
+[lint]
+detail = "teeth"
+[parts.ear]
+grid = """
+2...
+22..
+222.
+2222
+"""
+[parts.fur]
+grid = """
+..22222222222222..
+..22222222222222..
+..22222222222222..
+..22222222222222..
+..22222222222222..
+.2222222222222222.
+.2222222222222222.
+222222222222222222
+222222222222222222
+222222222222222222
+"""
+[parts.muzzle]
+grid = """
+.33333333.
+3333333333
+6K66K66K66
+6K66K66K66
+"""
+[parts.shades]
+outline = ""
+grid = """
+KKKKKKKKKKKKKKKK
+KKiiKKKKKKiiKKKK
+KKiixxKKKKiixxKK
+.KKKxxK..KKKxxK.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["ear", 5, 1], ["ear", 15, 1, "flip"], ["fur", 3, 5], ["muzzle", 7, 11], ["shades", 4, 6]],
+]

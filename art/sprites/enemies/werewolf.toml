@@ -1,0 +1,104 @@
+# Werewolf body builder (D-056): swims with his sunglasses on. `pose` is the pose that announces the shock wave.
+size = [64, 60]
+pivot = [32, 50]
+size_class = "brute"
+body = ["chest", "back", "trunk", "arm_low", "arm_reach", "arm_flex", "arm_big", "skull", "nape", "profile", "ear", "tail"]
+[lint]
+detail = "teeth, muscles and reflections on the glasses"
+[parts.foam]
+outline = ""
+shapes = [["oval", "f", 32, 46, 24, 8]]
+[parts.front]
+outline = ""
+shapes = [["oval", "f", 32, 47, 13, 4]]
+[parts.chest]
+shapes = [["poly", "2", 20,27, 44,27, 48,32, 40,47, 24,47, 16,32], ["on_box", "1", 31,31,2,14], ["on_box", "1", 22,35,20,2], ["on_box", "1", 26,40,12,2]]
+[parts.back]
+shapes = [["poly", "2", 20,27, 44,27, 48,32, 40,47, 24,47, 16,32], ["on_box", "1", 31,30,2,16], ["on_poly", "1", 22,32, 29,36, 29,39, 22,36], ["on_poly", "1", 42,32, 35,36, 35,39, 42,36]]
+[parts.trunk]
+shapes = [["oval", "2", 29, 37, 12, 11], ["on_outside", "1", 31, 33, 13, 12], ["on_box", "1", 34,38,8,2]]
+[parts.arm_low]
+shapes = [["oval", "2", 16.5, 33, 5, 5], ["poly", "2", 12,34, 19,36, 17,45, 11,44], ["on_box", "1", 10,42,9,4]]
+[parts.arm_reach]
+shapes = [["oval", "2", 16.5, 31, 5, 5], ["poly", "2", 12,31, 12,22, 18,20, 19,29], ["on_box", "3", 11,20,9,4]]
+[parts.arm_flex]
+shapes = [["poly", "2", 11,29, 11,18, 17,18, 17,29], ["oval", "2", 16, 31, 5.5, 4.5], ["oval", "3", 14, 16, 3.6, 3.4]]
+[parts.arm_big]
+shapes = [["poly", "2", 11,29, 11,18, 17,18, 17,29], ["oval", "2", 16, 30, 5.5, 6], ["on_box", "3", 14,26,4,2], ["oval", "3", 14, 16, 3.6, 3.4]]
+[parts.arm_side]
+shapes = [["oval", "2", 30, 35, 6, 6], ["poly", "2", 33,34, 42,38, 41,44, 32,41], ["on_box", "3", 38,34,5,11]]
+[parts.arm_side_up]
+shapes = [["oval", "2", 30, 34, 6, 6], ["poly", "2", 32,35, 40,26, 46,29, 36,40], ["on_box", "3", 41,24,6,7]]
+[parts.ear]
+shapes = [["poly", "2", 22,17, 22,8, 30,14], ["on_poly", "a", 24,15, 24,11, 28,14]]
+[parts.skull]
+shapes = [["oval", "2", 32, 19, 10, 8.5], ["poly", "2", 22,19, 19,27, 27,27], ["poly", "2", 42,19, 45,27, 37,27], ["on_box", "1", 18,24,28,4]]
+[parts.nape]
+shapes = [["oval", "2", 32, 19, 10, 8.5], ["poly", "2", 22,19, 19,27, 27,27], ["poly", "2", 42,19, 45,27, 37,27], ["on_box", "1", 18,25,28,3], ["on_box", "K", 20,17,24,2]]
+[parts.snout]
+shapes = [["oval", "3", 32, 24.5, 6.5, 4.5], ["on_box", "6", 27,25,10,3], ["on_box", "K", 29,25,1,3], ["on_box", "K", 32,25,1,3], ["on_box", "K", 35,25,1,3]]
+[parts.nose]
+outline = ""
+shapes = [["box", "K", 30,20,4,2]]
+[parts.shades]
+outline = ""
+shapes = [["box", "K", 22,14,20,2], ["box", "K", 23,14,8,6], ["box", "K", 33,14,8,6], ["box", "i", 24,15,4,2], ["box", "i", 34,15,4,2], ["box", "x", 26,17,4,2], ["box", "x", 36,17,4,2]]
+[parts.chain]
+outline = ""
+shapes = [["box", "j", 25,29,2,2], ["box", "j", 27,31,2,2], ["box", "j", 29,32,6,2], ["box", "j", 35,31,2,2], ["box", "j", 37,29,2,2]]
+[parts.ear_side]
+shapes = [["poly", "2", 30,16, 29,7, 37,13]]
+[parts.profile]
+shapes = [["oval", "2", 37, 20, 8.5, 8], ["poly", "2", 30,20, 25,28, 36,29], ["on_box", "1", 24,25,14,4]]
+[parts.snout_side]
+shapes = [["poly", "3", 42,19, 50,20, 51,25, 42,28], ["on_box", "6", 42,24,9,2], ["on_box", "K", 44,24,1,2], ["on_box", "K", 47,24,1,2]]
+[parts.nose_side]
+outline = ""
+shapes = [["box", "K", 49,18,3,3]]
+[parts.shades_side]
+outline = ""
+shapes = [["box", "K", 29,15,17,2], ["box", "K", 37,15,8,6], ["box", "i", 38,16,4,2], ["box", "x", 40,18,4,2]]
+[parts.tail]
+shapes = [["poly", "2", 20,40, 13,32, 13,25, 18,28, 25,36], ["on_box", "3", 12,24,5,5]]
+[parts.tail_up]
+shapes = [["poly", "2", 29,40, 28,48, 32,53, 36,48, 35,40], ["on_box", "3", 27,48,10,6]]
+[animations.side]
+fps = 6
+base = [["foam", 0, 0]]
+frames = [
+  [["tail", 0, 0], ["trunk", 0, 0], ["ear_side", 0, 0], ["profile", 0, 0], ["snout_side", 0, 0], ["nose_side", 0, 0], ["shades_side", 0, 0], ["arm_side", 0, 0], ["front", -3, 0]],
+  [["tail", 0, 1], ["trunk", 0, 1], ["ear_side", 0, 1], ["profile", 0, 1], ["snout_side", 0, 1], ["nose_side", 0, 1], ["shades_side", 0, 1], ["arm_side", 0, 2], ["front", -3, 0]],
+  [["tail", 0, 1], ["trunk", 0, 2], ["ear_side", 0, 2], ["profile", 0, 2], ["snout_side", 0, 2], ["nose_side", 0, 2], ["shades_side", 0, 2], ["arm_side_up", 0, 2], ["front", -3, 0]],
+  [["tail", 0, 0], ["trunk", 0, 1], ["ear_side", 0, 1], ["profile", 0, 1], ["snout_side", 0, 1], ["nose_side", 0, 1], ["shades_side", 0, 1], ["arm_side_up", 0, 0], ["front", -3, 0]],
+]
+[animations.down]
+fps = 6
+base = [["foam", 0, 0]]
+frames = [
+  [["arm_low", 0, 0], ["arm_reach", 0, 0, "flip"], ["chest", 0, 0], ["chain", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["snout", 0, 0], ["nose", 0, 0], ["shades", 0, 0], ["front", 0, 0]],
+  [["arm_low", 0, 1], ["arm_low", 0, 1, "flip"], ["chest", 0, 1], ["chain", 0, 1], ["ear", 0, 1], ["ear", 0, 1, "flip"], ["skull", 0, 1], ["snout", 0, 1], ["nose", 0, 1], ["shades", 0, 1], ["front", 0, 0]],
+  [["arm_reach", 0, 0], ["arm_low", 0, 0, "flip"], ["chest", 0, 0], ["chain", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["snout", 0, 0], ["nose", 0, 0], ["shades", 0, 0], ["front", 0, 0]],
+  [["arm_low", 0, 1], ["arm_low", 0, 1, "flip"], ["chest", 0, 1], ["chain", 0, 1], ["ear", 0, 1], ["ear", 0, 1, "flip"], ["skull", 0, 1], ["snout", 0, 1], ["nose", 0, 1], ["shades", 0, 1], ["front", 0, 0]],
+]
+[animations.up]
+fps = 6
+base = [["foam", 0, 0]]
+frames = [
+  [["arm_low", 0, 0], ["arm_reach", 0, 0, "flip"], ["back", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["nape", 0, 0], ["front", 0, 0], ["tail_up", 0, 0]],
+  [["arm_low", 0, 1], ["arm_low", 0, 1, "flip"], ["back", 0, 1], ["ear", 0, 1], ["ear", 0, 1, "flip"], ["nape", 0, 1], ["front", 0, 0], ["tail_up", 1, 0]],
+  [["arm_reach", 0, 0], ["arm_low", 0, 0, "flip"], ["back", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["nape", 0, 0], ["front", 0, 0], ["tail_up", 0, 0]],
+  [["arm_low", 0, 1], ["arm_low", 0, 1, "flip"], ["back", 0, 1], ["ear", 0, 1], ["ear", 0, 1, "flip"], ["nape", 0, 1], ["front", 0, 0], ["tail_up", -1, 0]],
+]
+# One and a half seconds, once: he gathers, up go the arms, and the muscles swell twice.
+[animations.pose]
+fps = 4
+loop = false
+base = [["foam", 0, 0]]
+frames = [
+  [["arm_low", 0, 3], ["arm_low", 0, 3, "flip"], ["chest", 0, 2], ["chain", 0, 2], ["ear", 0, 3], ["ear", 0, 3, "flip"], ["skull", 0, 3], ["snout", 0, 3], ["nose", 0, 3], ["shades", 0, 3], ["front", 0, 0]],
+  [["arm_flex", 1, 0], ["arm_flex", -1, 0, "flip"], ["chest", 0, 0], ["chain", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["snout", 0, 0], ["nose", 0, 0], ["shades", 0, 0], ["front", 0, 0]],
+  [["arm_big", 1, -1], ["arm_big", -1, -1, "flip"], ["chest", 0, -1], ["chain", 0, -1], ["ear", 0, -1], ["ear", 0, -1, "flip"], ["skull", 0, -1], ["snout", 0, -1], ["nose", 0, -1], ["shades", 0, -1], ["front", 0, 0]],
+  [["arm_flex", 1, 0], ["arm_flex", -1, 0, "flip"], ["chest", 0, 0], ["chain", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["snout", 0, 0], ["nose", 0, 0], ["shades", 0, 0], ["front", 0, 0]],
+  [["arm_big", 1, -1], ["arm_big", -1, -1, "flip"], ["chest", 0, -1], ["chain", 0, -1], ["ear", 0, -1], ["ear", 0, -1, "flip"], ["skull", 0, -1], ["snout", 0, -1], ["nose", 0, -1], ["shades", 0, -1], ["front", 0, 0]],
+  [["arm_big", 1, -2], ["arm_big", -1, -2, "flip"], ["chest", 0, -1], ["chain", 0, -1], ["ear", 0, -2], ["ear", 0, -2, "flip"], ["skull", 0, -2], ["snout", 0, -2], ["nose", 0, -2], ["shades", 0, -2], ["front", 0, 0]],
+]

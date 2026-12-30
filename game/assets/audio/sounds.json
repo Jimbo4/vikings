@@ -161,6 +161,48 @@
     "gap": 0.3,
     "voices": 1
   },
+  "flex": {
+    "files": [
+      "flex.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_werewolf": {
+    "files": [
+      "kill_werewolf.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "spout": {
+    "files": [
+      "spout.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_whale": {
+    "files": [
+      "kill_whale.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_phoenix": {
+    "files": [
+      "kill_phoenix.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "phoenix_tail": {
+    "files": [
+      "phoenix_tail.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
   "ui_tap": {
     "files": [
       "ui_tap_1.wav",

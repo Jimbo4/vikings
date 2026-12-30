@@ -1,0 +1,44 @@
+# In the strip of the next wave, at field size. Crest, beak and one wing of fire.
+size = [26, 17]
+pivot = [13, 8]
+[parts.torso]
+grid = """
+............iiiiii..
+...........iiiiiiii.
+...........iiiKKiii.
+...........iiiKKiii.
+.yy.......iiiiiiiii.
+yyyy...iiiiiiiiiii..
+.yyyiiiiiiiiiiiii...
+yyyiiiiiiiiiiiiii...
+.yy.iiiiiiiiiiii....
+......iiiiiiii......
+"""
+[parts.beak]
+grid = """
+yy..
+yyyy
+yyy.
+"""
+[parts.crest]
+grid = """
+yy..yy
+.yyyyy
+yyyyyy
+..yyyy
+"""
+[parts.wing]
+grid = """
+.iiiiiii
+.iiiiiii
+.iiiiii.
+rriiiii.
+rrrriii.
+.rrrrr..
+.rr.rr..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["beak", 21, 5], ["crest", 9, 1], ["torso", 1, 2], ["wing", 6, 8]],
+]

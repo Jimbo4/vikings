@@ -83,6 +83,7 @@ frames = [[["body_blue", 4, 4]], [["body_blue", 4, 5]]]
 ```
 
 - Le coordinate indicano il disegno **senza** contorno: il contorno si aggiunge fuori, da solo. `outline = ""` lo toglie, `outline = "r"` lo cambia colore.
+- Una parte grande si può scrivere con `shapes` al posto di `grid`: forme una sull'altra, in coordinate del fotogramma intero (`pix/shapes.py`). Nei fotogrammi si mette a `0, 0`, e `"flip"` la specchia attorno al centro. Esempio: `sprites/enemies/werewolf.toml`.
 - `over` elenca le parti davanti a tutte. `["parte", x, y, "flip"]` la specchia, `"upend"` la capovolge (anche insieme).
 - `size_class` è la classe di `sizes.toml`; `body` elenca le parti da misurare.
 - `extends = "_base"` parte da un altro file, con percorso relativo. `sprites/_people.toml` contiene l'unica figura umana. I file che iniziano con `_` non sono sprite. I dieci vichinghi usano così lo stesso scheletro.

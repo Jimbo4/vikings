@@ -1,0 +1,31 @@
+# One second before the whale comes up: the water boils, then the spray. Pivot as the whale's, on the surface.
+size = [48, 60]
+pivot = [24, 48]
+outline = ""
+[lint]
+detail = "drops"
+[parts.ring]
+shapes = [["oval", "f", 24, 48, 13, 6], ["on_oval", "d", 24, 48, 9, 3.5]]
+[parts.ring_big]
+shapes = [["oval", "f", 24, 48, 19, 9], ["on_oval", "d", 24, 48, 15, 6.5]]
+[parts.jet_low]
+shapes = [["box", "d", 21,34,6,15], ["box", "f", 22,33,4,16]]
+[parts.jet]
+shapes = [["box", "d", 21,16,6,33], ["box", "f", 22,15,4,34], ["oval", "f", 17, 17, 6, 4], ["oval", "f", 31, 17, 6, 4], ["oval", "f", 24, 13, 7, 4], ["box", "f", 11,18,3,7], ["box", "f", 34,18,3,7]]
+[parts.jet_open]
+shapes = [["box", "d", 21,14,6,35], ["box", "f", 22,13,4,36], ["oval", "f", 15, 15, 7, 4], ["oval", "f", 33, 15, 7, 4], ["oval", "f", 24, 11, 8, 4], ["box", "f", 8,17,3,11], ["box", "f", 37,17,3,11]]
+[parts.drop]
+shapes = [["box", "f", 0,0,2,3]]
+[animations.play]
+fps = 8
+loop = false
+frames = [
+  [["ring", 0, 0]],
+  [["ring_big", 0, 0], ["jet_low", 0, 0]],
+  [["ring_big", 0, 0], ["jet", 0, 0]],
+  [["ring_big", 0, 0], ["jet_open", 0, 0], ["drop", 7, 32], ["drop", 39, 30]],
+  [["ring_big", 0, 0], ["jet", 0, 1], ["drop", 6, 38], ["drop", 40, 36]],
+  [["ring_big", 0, 0], ["jet_open", 0, 1], ["drop", 9, 34], ["drop", 37, 33]],
+  [["ring_big", 0, 0], ["jet", 0, 2], ["drop", 8, 40], ["drop", 38, 39]],
+  [["ring_big", 0, 0], ["jet_low", 0, 0], ["drop", 12, 36], ["drop", 35, 35]],
+]

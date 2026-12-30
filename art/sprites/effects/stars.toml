@@ -1,0 +1,8 @@
+# Dizzy: a tower switched off by the werewolf. Pivot: centre, to put on top of the tower.
+generator = "effects.stars"
+pivot = [18, 9]
+[lint]
+detail = "points of the stars"
+[params]
+width = 28
+height = 10

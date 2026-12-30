@@ -230,7 +230,8 @@ def confetti(size: list[int], colours: str, pieces: int = 22, steps: int = 11, f
     return _strip(frames, fps)
 
 
-def sound_wave(size: int = 160, first: int = 16, growth: int = 9, steps: int = 7, arcs: int = 5, fps: int = 14):
+def sound_wave(size: int = 160, first: int = 16, growth: int = 9, steps: int = 7, arcs: int = 5, fps: int = 14,
+               key: str = "6", echo: str = "6", thick: int = 4):
     """A ring of sound opening from the middle: broad arcs with gaps, and a thinner echo inside."""
     frames, middle = [], size / 2
     for step in range(steps):
@@ -240,7 +241,26 @@ def sound_wave(size: int = 160, first: int = 16, growth: int = 9, steps: int = 7
             for x in range(size):
                 dx, dy = x + .5 - middle, y + .5 - middle
                 d, part = math.hypot(dx, dy), (math.atan2(dy, dx) / math.tau * arcs + .15) % 1
-                if r - 4 < d <= r and part < .8 or step > 1 and r - 12 < d <= r - 9 and .2 < part < .6:
-                    c.set(x, y, "6")
+                if r - thick < d <= r and part < .8:
+                    c.set(x, y, key)
+                elif step > 1 and r - thick - 8 < d <= r - thick - 5 and .2 < part < .6:
+                    c.set(x, y, echo)
         frames.append(c.cleaned())
     return _strip(frames, fps, loop=False)
+
+
+def stars(width: int = 28, height: int = 10, count: int = 3, steps: int = 8, big: bool = False, fps: int = 10):
+    """Stars going round above a head, or above a tower that is switched off. The far ones are smaller and darker."""
+    near = ["..y..", "yyyyy", ".yyy.", "yy.yy"] if not big else ["...yy...", "...yy...", "yyyyyyyy", ".yyyyyy.", "..yyyy..", ".yyyyyy.", ".yy..yy."]
+    far = ["jj", "jj"] if not big else [".jj.", "jjjj", "jjjj", ".jj."]
+    pictures = {True: Canvas.from_text("\n".join(near)).outlined(), False: Canvas.from_text("\n".join(far)).outlined()}
+    margin = 6 if big else 4
+    frames = []
+    for step in range(steps):
+        c = Canvas(width + 2 * margin, height + 2 * margin)
+        turns = [math.tau * (k / count + step / steps / count) for k in range(count)]
+        for turn in sorted(turns, key=math.sin):
+            star = pictures[math.sin(turn) > -.2]
+            c.blit(star, round(c.w / 2 + math.cos(turn) * width / 2 - star.w / 2), round(c.h / 2 + math.sin(turn) * height / 2 - star.h / 2))
+        frames.append(c)
+    return frames, {"loop": {"from": 0, "count": steps, "fps": fps, "loop": True}}

@@ -1,0 +1,48 @@
+# The whale below the surface: nobody else has this shadow. No ink under water.
+size = [64, 72]
+pivot = [32, 60]
+size_class = "submerged"
+outline = ""
+body = ["trunk", "long", "fluke", "fluke_side", "fin"]
+[lint]
+outline = "under water there is no ink"
+[parts.trunk]
+shapes = [["oval", "L", 32, 42, 14, 17, 2.5]]
+[parts.fluke]
+shapes = [["poly", "L", 32,24, 21,15, 14,17, 19,24, 27,31, 37,31, 45,24, 50,17, 43,15]]
+[parts.fin]
+shapes = [["poly", "L", 20,40, 12,49, 13,54, 22,51]]
+[parts.long]
+shapes = [["oval", "L", 36, 46, 17, 10, 2.5], ["poly", "L", 28,37, 15,43, 15,49, 28,55]]
+[parts.fluke_side]
+shapes = [["poly", "L", 18,46, 11,37, 11,34, 17,36, 22,44, 22,48, 17,56, 11,58, 11,55]]
+[parts.fin_side]
+shapes = [["poly", "L", 36,53, 42,53, 36,61, 31,61]]
+[parts.bubble]
+shapes = [["box", "f", 0,0,3,3]]
+[parts.bubble_small]
+shapes = [["box", "f", 0,0,2,2]]
+[animations.side]
+fps = 4
+frames = [
+  [["fluke_side", 0, 0], ["long", 0, 0], ["fin_side", 0, 0], ["bubble", 48, 32], ["bubble_small", 38, 26]],
+  [["fluke_side", 1, 0], ["long", 0, 0], ["fin_side", 0, -1], ["bubble", 48, 29], ["bubble_small", 38, 23]],
+  [["fluke_side", 2, 0], ["long", 0, 0], ["fin_side", 0, 0], ["bubble", 48, 26], ["bubble_small", 38, 32]],
+  [["fluke_side", 1, 0], ["long", 0, 0], ["fin_side", 0, -1], ["bubble", 48, 23], ["bubble_small", 38, 29]],
+]
+[animations.down]
+fps = 4
+frames = [
+  [["fluke", 0, 0], ["fin", 0, 0], ["fin", 0, 0, "flip"], ["trunk", 0, 0], ["bubble", 50, 30], ["bubble_small", 12, 18]],
+  [["fluke", 0, 1], ["fin", 0, -1], ["fin", 0, -1, "flip"], ["trunk", 0, 0], ["bubble", 50, 27], ["bubble_small", 12, 15]],
+  [["fluke", 0, 2], ["fin", 0, 0], ["fin", 0, 0, "flip"], ["trunk", 0, 0], ["bubble", 50, 24], ["bubble_small", 12, 24]],
+  [["fluke", 0, 1], ["fin", 0, -1], ["fin", 0, -1, "flip"], ["trunk", 0, 0], ["bubble", 50, 21], ["bubble_small", 12, 21]],
+]
+[animations.up]
+fps = 4
+frames = [
+  [["fluke", 0, 8, "upend"], ["fin", 0, 0], ["fin", 0, 0, "flip"], ["trunk", 0, -4], ["bubble", 50, 30], ["bubble_small", 12, 18]],
+  [["fluke", 0, 7, "upend"], ["fin", 0, -1], ["fin", 0, -1, "flip"], ["trunk", 0, -4], ["bubble", 50, 27], ["bubble_small", 12, 15]],
+  [["fluke", 0, 6, "upend"], ["fin", 0, 0], ["fin", 0, 0, "flip"], ["trunk", 0, -4], ["bubble", 50, 24], ["bubble_small", 12, 24]],
+  [["fluke", 0, 7, "upend"], ["fin", 0, -1], ["fin", 0, -1, "flip"], ["trunk", 0, -4], ["bubble", 50, 21], ["bubble_small", 12, 21]],
+]

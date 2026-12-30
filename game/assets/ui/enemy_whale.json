@@ -1,0 +1,18 @@
+{
+  "frame": [
+    28,
+    17
+  ],
+  "pivot": [
+    14,
+    8
+  ],
+  "animations": {
+    "idle": {
+      "from": 0,
+      "count": 1,
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

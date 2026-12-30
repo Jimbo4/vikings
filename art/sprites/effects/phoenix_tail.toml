@@ -1,0 +1,26 @@
+# The tail feather of the phoenix on its way to the shore. Pivot: centre of the feather.
+size = [40, 48]
+pivot = [20, 36]
+outline = ""
+[lint]
+detail = "sparks"
+[parts.vane]
+outline = "K"
+shapes = [["poly", "i", 20,24, 25,29, 27,36, 23,43, 17,43, 14,36, 15,30], ["on_poly", "y", 20,28, 23,32, 24,37, 21,41, 18,40, 17,34]]
+[parts.vane_thin]
+outline = "K"
+shapes = [["poly", "i", 20,24, 23,29, 24,36, 22,43, 18,43, 16,36, 17,30], ["on_poly", "y", 20,28, 22,32, 22,37, 20,41, 18,34]]
+[parts.quill]
+shapes = [["box", "x", 19,33,2,13]]
+[parts.spark]
+shapes = [["box", "y", 0,0,2,2]]
+[parts.ember]
+shapes = [["box", "i", 0,0,2,2]]
+[animations.loop]
+fps = 8
+frames = [
+  [["vane", 0, 0], ["quill", 0, 0], ["spark", 9, 40], ["ember", 30, 44]],
+  [["vane_thin", 0, -1], ["quill", 0, -1], ["ember", 11, 44], ["spark", 28, 41]],
+  [["vane", 0, 0], ["quill", 0, 0], ["spark", 12, 46], ["ember", 31, 38]],
+  [["vane_thin", 0, 1], ["quill", 0, 1], ["ember", 8, 42], ["spark", 29, 45]],
+]

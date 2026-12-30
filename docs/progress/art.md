@@ -31,9 +31,13 @@
    - [x] U2: ali di tutti i volanti e dell'aquila nel verso del volo, piume o membrana frastagliate dietro. Stessi nomi, fotogrammi e perni. Tavola: `art/build/sheet_flyers.png`.
    - [x] U3: `enemies/eel`, `enemies/eel_under`, `ui/enemy_eel`, suono `kill_eel`; `ui/heart` per i cuori.
    - [x] Tolti i file del Draugr dopo la rinomina di DEV (8f184fd).
-7. [x] **Tavola di idee per il gruppo V**, in attesa di GM: `uv run pix scene ideas_v`. Bozze in `sprites/next/ideas`, una posa sola, non esportate.
-   - Livello 1, **Re Castoro**: mangia le zattere sulla sua strada, e mentre mangia sta fermo. Livello 2, **Gran Tricheco**: scivola dritto e resta stordito contro la prima sponda o lastra.
-   - Dopo il via libera: tre direzioni e animazioni, misure entro A-08 (lupo e balena oggi larghi 50-54 px invece di 36), coda del castoro da staccare dalla corona, icone e suoni.
+7. [ ] **Gruppo V (D-056, `docs/m2.md`):** idee approvate da GM (`uv run pix scene ideas_v`, bozze in `sprites/next/ideas`). Larghezza di lupo e balena al massimo 44 px (classe `brute`). Parti grandi scritte con `shapes` (`pix/shapes.py`). A ogni voce: sprite, ritratto `ui/enemy_*`, suoni, esportazione, avviso a DEV.
+   - [x] Lupo mannaro: tre direzioni, `pose` (una volta, 1,5 s, unica per ogni verso), `effects/flex_wave` (`play`, ultimo fotogramma 64 px), `effects/stars` (`loop`) in cima alle torri spente, che si scuriscono come quelle avvolte dal Kraken.
+   - [x] Balena: tre direzioni, `whale_under`, `effects/spout` (`play`, 1 s, stesso punto della balena).
+   - [x] Fenice: tre direzioni, `effects/phoenix_tail` (`loop`, perno al centro della piuma), `effects/phoenix_rise` (`play`, perno ai piedi: il vichingo compare al terzo fotogramma).
+   - [ ] Re Castoro: tre direzioni, `gnaw` in tre direzioni, zattera rosicchiata.
+   - [ ] Gran Tricheco: tre direzioni, mira, scivolata, stordimento.
+   - [ ] Alla fine: togliere `sprites/next/ideas` e la scena `ideas_v`; guardare tutto nel gioco.
 
 **Per DEV, dal gruppo U** (tutto alla scala dell'interfaccia, tranne lo stendardo):
 - **Targa:** `ui/plane` tinta `ink_soft`, alta 35, 3 px sotto il margine sicuro, centrata, 6 px più larga del contenuto per lato. Nome in `saga` 5 px sotto il suo bordo. `ui/boss` a cavallo del bordo sinistro, perno 2 px fuori e 10 px sotto il bordo alto.

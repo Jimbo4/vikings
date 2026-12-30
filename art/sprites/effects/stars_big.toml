@@ -1,0 +1,9 @@
+# Dizzy, for a boss: the walrus against a bank.
+generator = "effects.stars"
+pivot = [35, 15]
+[lint]
+detail = "points of the stars"
+[params]
+width = 58
+height = 18
+big = true
