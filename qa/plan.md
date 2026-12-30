@@ -93,8 +93,8 @@ Bot sulle 9 combinazioni di livello e difficoltà, con albero vuoto, a metà e c
 | Difficoltà | Vuoto, `example` | Vuoto, `mixed` | A metà | Completo |
 |---|---|---|---|---|
 | Facile | almeno 80% | almeno 95% | non misurata | `random` sotto il 50% |
-| Medio | 25-50% | almeno 80% | almeno 90% | `random` e `no_runes` sotto il 50% |
-| Difficile | al massimo 5% | 40-60% | 60-90% | 80-95% |
+| Medio | 25-50% | almeno 80% | almeno 90% | `random` sotto il 50% |
+| Difficile | al massimo 5% | 40-60% | 60-90% | almeno 80% (D-047), `no_runes` sotto il 50% |
 
 Il bot costruisce senza esitare e vince più di una persona: le percentuali vanno lette così.
 

@@ -50,8 +50,8 @@ TARGETS = {"easy": {"example": (0.8, 1.0), "mixed": (0.95, 1.0)},
            "medium": {"example": (0.25, 0.5), "mixed": (0.8, 1.0)},
            "hard": {"example": (0.0, 0.05), "mixed": (0.4, 0.6)}}
 # The same with the whole tree (G-20, qa/plan.md).
-TREE_TARGETS = {"easy": {"random": (0.0, 0.5)}, "medium": {"random": (0.0, 0.5), "no_runes": (0.0, 0.5)},
-                "hard": {"mixed": (0.8, 0.95)}}
+TREE_TARGETS = {"easy": {"random": (0.0, 0.5)}, "medium": {"random": (0.0, 0.5)},
+                "hard": {"mixed": (0.8, 1.0), "no_runes": (0.0, 0.5)}}
 # Matches of one process do not fill all the cores: a few processes together do.
 PROCESSES = 4
 

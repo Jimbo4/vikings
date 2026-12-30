@@ -29,7 +29,7 @@
 Niente.
 
 ## Prossimo passo
-- [ ] Aspettare GM sulla proposta del gruppo G: Quercia sacra, medio del livello 2, soglia `no_runes` da medio a difficile. Se approva la soglia: `TREE_TARGETS` in `qa/balance.py` e tabella di G-20 in `qa/plan.md`.
+- [ ] Proposta del gruppo G accettata (D-047), soglia `no_runes` già spostata a difficile. Aspettare l'avviso di DEV a fine passo 3 del gruppo C (`docs/m2.md`: livello 3, Kraken, Arpione), poi giro unico.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere
