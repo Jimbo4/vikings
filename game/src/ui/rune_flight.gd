@@ -12,6 +12,8 @@ const RISE := 34.0
 const ARC := 30.0
 ## Seconds between two sparks of the trail.
 const TRAIL_GAP := 0.06
+## Light is brighter than the colour of its rune.
+const LIGHTER := 0.35
 
 ## {rune, from, start}, on the canvas and in real time.
 var _items: Array[Dictionary] = []
@@ -39,13 +41,14 @@ func advance(to: Vector2, now: float) -> void:
 func _draw() -> void:
 	for item: Dictionary in _items:
 		var seconds: float = _now - item["start"]
-		_draw_once("effects/rune_drop", item["from"], seconds)
+		var colour: Color = RuneColours.of(item["rune"]).lightened(LIGHTER)
+		_draw_once("effects/rune_drop", item["from"], seconds, colour)
 		var trail: SpriteSheet = SpriteSheet.find("effects/rune_trail")
 		var last: int = floori((seconds - RISE_SECONDS) / TRAIL_GAP)
 		var sparks: int = ceili(trail.duration("once") / TRAIL_GAP) if trail != null else 0
 		for i: int in range(maxi(last - sparks, 0), last + 1):
 			var born: float = RISE_SECONDS + i * TRAIL_GAP
-			_draw_once("effects/rune_trail", _place(item["from"], born), seconds - born)
+			_draw_once("effects/rune_trail", _place(item["from"], born), seconds - born, colour)
 		if seconds >= LIGHT_SECONDS:
 			SpriteSheet.find("runes_large/" + item["rune"]).draw(self, 0, _place(item["from"], seconds))
 
@@ -59,7 +62,8 @@ func _place(from: Vector2, seconds: float) -> Vector2:
 	return out.lerp(_to, progress) - Vector2(0.0, sin(progress * PI) * ARC)
 
 
-func _draw_once(sprite: String, at: Vector2, seconds: float) -> void:
-	var sheet: SpriteSheet = SpriteSheet.find(sprite)
+## In the colour of the rune.
+func _draw_once(sprite: String, at: Vector2, seconds: float, colour: Color) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find_grey(sprite)
 	if sheet != null and seconds < sheet.duration("once"):
-		sheet.draw(self, sheet.frame_at("once", seconds), at)
+		sheet.draw(self, sheet.frame_at("once", seconds), at, false, 0.0, colour)

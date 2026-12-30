@@ -116,3 +116,21 @@ func test_only_boats_sink() -> void:
 		var effects := EffectQueue.new()
 		effects.add_for_event({"type": "enemy_killed", "enemy_type": type, "pos": Vector2.ONE}, 0.0, simulation)
 		check(effects._items[0]["sheet"] == SpriteSheet.find("effects/" + cases[type]), type)
+
+
+## D-050: an elite takes the colour of its rune, from the only list of them.
+func test_every_rune_has_its_colour_and_every_enemy_a_shape() -> void:
+	var content: Content = Content.load_default()
+	var seen: Array[Color] = []
+	for rune: String in content.runes:
+		var colour: Color = RuneColours.of(rune)
+		check(RuneColours._colours.has(rune) and not seen.has(colour), rune + ": a colour of its own")
+		seen.append(colour)
+	for enemy: String in content.enemies:
+		for path: String in ["enemies/" + enemy, "enemies/%s_under" % enemy]:
+			var sheet: SpriteSheet = SpriteSheet.find(path)
+			if sheet == null:
+				continue
+			var shape: SpriteSheet = SpriteSheet.find_shape(path)
+			equal([shape.frame_size, shape.pivot], [sheet.frame_size, sheet.pivot], path + ": same place")
+			check(shape._image.get_used_rect().has_area(), path + ": something to colour")

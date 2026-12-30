@@ -7,6 +7,7 @@ const FOLDER := "res://assets"
 
 static var _cache: Dictionary[String, SpriteSheet] = {}
 static var _grey_cache: Dictionary[String, SpriteSheet] = {}
+static var _shape_cache: Dictionary[String, SpriteSheet] = {}
 static var _atlas: SpriteAtlas
 
 var texture: Texture2D
@@ -37,6 +38,14 @@ static func find_grey(path: String) -> SpriteSheet:
 		var sheet: SpriteSheet = find(path)
 		_grey_cache[path] = sheet._to_grey() if sheet != null else null
 	return _grey_cache[path]
+
+
+## Only its shape, all white: drawn over a sprite it colours it, whatever its own colours.
+static func find_shape(path: String) -> SpriteSheet:
+	if not _shape_cache.has(path):
+		var sheet: SpriteSheet = find(path)
+		_shape_cache[path] = sheet._to_shape() if sheet != null else null
+	return _shape_cache[path]
 
 
 ## The description of a sheet, empty when it is missing or wrong.
@@ -74,6 +83,14 @@ static func _load(path: String) -> SpriteSheet:
 
 func _to_grey() -> SpriteSheet:
 	return _repainted(func(image: Image) -> void: image.adjust_bcs(1.0, 1.0, 0.0))
+
+
+## Shadows, which are half transparent, are not part of the shape.
+func _to_shape() -> SpriteSheet:
+	return _repainted(func(image: Image) -> void:
+		for y: int in image.get_height():
+			for x: int in image.get_width():
+				image.set_pixel(x, y, Color(1.0, 1.0, 1.0, float(image.get_pixel(x, y).a > 0.9))))
 
 
 ## A copy in a strip of its own, changed by `paint`.

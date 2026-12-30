@@ -9,18 +9,19 @@
 - [x] 5) via l'armatura (D-049), testi pronti in `docs/m2.md`
 - [x] 8) mappa del livello 3: rotta media 24,3 passi, 51 caselle di terra, 8 affacciate sul bacino
 - [x] 11) lastre di ghiaccio del giocatore nel livello 2 (D-051 e D-052, passo 10 di `m2.md`)
-- [ ] 9, dopo 7) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
+- [x] 9) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
 - [x] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
 - [x] 6) scelta del livello
 - [x] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
 - [ ] 10) valori approvati e prova finale unica: avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa
 
-**Prossimo passo:** il primo senza spunta.
+**Prossimo passo:** aspettare da GM (t6) i valori approvati dopo il rapporto di QA, applicarli, poi la prova finale. Guardare anche: storia nuova del livello 2, una torre che affonda e riemerge con le rune.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
 - Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
+- Colore delle rune: `RuneColours` legge `assets/runes.json` (tinta e aura delle élite, luce della runa che cade). Niente shader: `SpriteSheet.find_shape` dà la sagoma bianca, disegnata 14 volte solo per le élite (`EnemyPainter._draw_body`). Costo con 80 nemici da misurare nella prova finale.
 - Fulmine: `SimLightning`, un salto ogni 2 passi, quindi il danno arriva quando si vede il lampo.
 - Tentacoli: `SimTentacles`, campi `limbs` (chi li mette fuori) e `grips` (chi avvolge), `Tower.held_by`. Il Kraken è un Guardiano con `"boss": true`. `wide` nei dati = solo rotte senza strozzature di una casella (`SimGrid.wide_ways`): nella mappa 3 nessuna rotta ammette un corpo 2x2, agli angoli si stringono.
 - Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.

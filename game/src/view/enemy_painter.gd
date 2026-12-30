@@ -1,6 +1,6 @@
 class_name EnemyPainter
 extends RefCounted
-## Draws an enemy with all that it wears: tower on board, sign and rune of an elite,
+## Draws an enemy with all that it wears: tower on board, colour and rune of an elite,
 ## statuses and health.
 
 const LOOP: Array[String] = ["loop"]
@@ -15,8 +15,14 @@ const BAR_GAP := 6.0
 const RUNE_GAP := 14.0
 ## Middle of the drawing of a status, above its foot.
 const STATUS_RISE := 9.0
-## Enemies drawn at least this wide wear the large sign of an elite.
-const LARGE_FROM := 60.0
+## An elite takes the colour of its rune: share of it over the sprite, then a line around
+## the shape, and a glow that breathes slowly further out.
+const ELITE_TINT := 0.4
+const ELITE_LINE := 0.9
+const ELITE_GLOW := Vector2(0.12, 0.34)
+const BREATH_SECONDS := 2.4
+const LINE_SIDES: Array[Vector2] = [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]
+const GLOW_SIDES: Array[Vector2] = [Vector2(3, 0), Vector2(-3, 0), Vector2(0, 3), Vector2(0, -3), Vector2(2, 2), Vector2(-2, 2), Vector2(2, -2), Vector2(-2, -2)]
 
 ## Tentacle -> when it came out.
 var risen: Dictionary[int, float] = {}
@@ -40,12 +46,28 @@ func draw(enemy: Enemy) -> void:
 	var seconds: float = 0.0 if enemy.frozen_ticks > 0 else motion.clock
 	var frame: int = sheet.frame_at(sheet.pick([_way(enemy)]), seconds, enemy.id)
 	var tint: Color = LIT if feel.is_lit(enemy.id) else Color.WHITE
-	sheet.draw(canvas, frame, pos, enemy.heading.x < 0, 0.0, tint)
+	_draw_body(enemy, sprite_of(enemy), frame, pos, tint)
 	if not sheet.mounts.is_empty():
 		_draw_cargo(enemy, sheet, frame, pos, tint)
-	if enemy.elite != "":
-		_draw_elite_sign(enemy, sheet, seconds, pos)
 	_draw_statuses(enemy, pos)
+
+
+## The sprite, and around it the aura of an elite.
+func _draw_body(enemy: Enemy, sprite: String, frame: int, pos: Vector2, tint: Color = Color.WHITE) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find(sprite)
+	var is_left: bool = enemy.heading.x < 0
+	if enemy.elite == "":
+		sheet.draw(canvas, frame, pos, is_left, 0.0, tint)
+		return
+	var shape: SpriteSheet = SpriteSheet.find_shape(sprite)
+	var colour: Color = RuneColours.of(enemy.elite)
+	var breath: float = 0.5 - 0.5 * cos(motion.clock * TAU / BREATH_SECONDS)
+	for side: Vector2 in GLOW_SIDES:
+		shape.draw(canvas, frame, pos + side, is_left, 0.0, Color(colour, lerpf(ELITE_GLOW.x, ELITE_GLOW.y, breath)))
+	for side: Vector2 in LINE_SIDES:
+		shape.draw(canvas, frame, pos + side, is_left, 0.0, Color(colour, ELITE_LINE))
+	sheet.draw(canvas, frame, pos, is_left, 0.0, tint)
+	shape.draw(canvas, frame, pos, is_left, 0.0, Color(colour, ELITE_TINT))
 
 
 ## Around the tower that it holds, on the same foot.
@@ -68,13 +90,13 @@ static func ground_of(enemy: Enemy) -> String:
 
 ## Only a dark shape, below everything that floats. Some have their own.
 func draw_under_water(enemy: Enemy) -> void:
-	var own: SpriteSheet = SpriteSheet.find("enemies/%s_under" % enemy.type)
-	if own != null:
-		own.draw(canvas, own.frame_at(own.pick([_way(enemy)]), motion.clock, enemy.id), _place_of(enemy), enemy.heading.x < 0)
-		return
-	var sheet: SpriteSheet = SpriteSheet.find("effects/sunk")
-	if sheet != null:
-		sheet.draw(canvas, sheet.frame_at(sheet.pick(LOOP), motion.clock, enemy.id), _place_of(enemy), enemy.heading.x < 0)
+	var sprite: String = "enemies/%s_under" % enemy.type
+	var way: String = _way(enemy)
+	if SpriteSheet.find(sprite) == null:
+		sprite = "effects/sunk"
+		way = "loop"
+	var sheet: SpriteSheet = SpriteSheet.find(sprite)
+	_draw_body(enemy, sprite, sheet.frame_at(sheet.pick([way]), motion.clock, enemy.id), _place_of(enemy))
 
 
 func draw_health(enemy: Enemy) -> void:
@@ -92,14 +114,6 @@ func draw_health(enemy: Enemy) -> void:
 ## The rune that it carries, over its head.
 func draw_elite_rune(enemy: Enemy) -> void:
 	SpriteSheet.find("runes/" + enemy.elite).draw(canvas, 0, head_of(enemy) - Vector2(0.0, RUNE_GAP))
-
-
-## What an elite does is seen around it.
-func _draw_elite_sign(enemy: Enemy, body: SpriteSheet, seconds: float, pos: Vector2) -> void:
-	var sheet: SpriteSheet = SpriteSheet.find("effects/elite_" + enemy.elite)
-	if sheet != null:
-		var size: String = "large" if body.frame_size.x >= LARGE_FROM else "small"
-		sheet.draw(canvas, sheet.frame_at(sheet.pick([size]), seconds, enemy.id), pos)
 
 
 ## A guardian is drawn in two halves with the tower that it brings between them.
