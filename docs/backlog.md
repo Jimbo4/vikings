@@ -14,7 +14,7 @@ Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, a
 |---|---|---|
 | Passo 4: ondate, Edda, annunci, piuma della fenice | DEV | in corso |
 | Giro unico sui valori | QA | da fare |
-| Schermata di Yggdrasil di oggi: usa già i nodi nuovi da 33 px nella disposizione vecchia, controllare che nulla si tocchi | DEV, GM | da fare |
+| Schermata di Yggdrasil di oggi: usa già i nodi nuovi da 33 px nella disposizione vecchia, controllare che nulla si tocchi | ART | fatto, si legge bene |
 | Prova e pubblicazione | GM | da fare |
 
 ## 2. Richieste dell'utente del 30/12/2026
@@ -46,7 +46,7 @@ Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati, codice da fare dop
 |---|---|---|
 | D1 | Tutorial giocato (G-14) | da fare |
 | D2 | Accessibilità: posa con due tocchi, testo regolabile, volumi separati, daltonismo (U-04, 05, 10, 12) | da fare |
-| D3 | Musica per menu, preparazione, battaglia e boss (A-05); nessuno del team può ascoltarla, la giudica l'utente nel gioco | in corso (ART) |
+| D3 | Musica per menu, preparazione, battaglia e boss (A-05); nessuno del team può ascoltarla, la giudica l'utente nel gioco | brani pronti (af5a139), DEV li collega con il gruppo V |
 | D4 | Codice delle scoperte dell'Edda da scambiare con gli amici | da fare |
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
