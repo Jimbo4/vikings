@@ -32,7 +32,7 @@ Corvi di Hel: al massimo 1 nelle ondate 4, 6 e 9, al massimo 2 nella 11. Gli alt
 | 18 | Drago anziano (`elder_drake`) | 4.0 | 3.9 | 3.4 |
 | 20 | Drago anziano; nel livello 3 il Kraken | 4.7 | 4.7 | 24.2 |
 
-**4. Difficile:** `hp_factor` 2.5 / 2.4 / 2.5 (oggi 2.6 / 2.5 / 2.6), e ondata 11 di base a 1.0 invece di 1.2 nei tre livelli. Con le Aquile al danno di D-053 l'esperto era sceso sotto il 40%: 31% nel livello 1 (88 partite), 36% nel livello 3 (58).
+**4. Difficile:** `hp_factor` 2.5 / 2.4 / 2.5 (oggi 2.6 / 2.5 / 2.6), e ondata 11 di base a 1.0 invece di 1.2 nei tre livelli. Con le Aquile al danno di D-053 l'esperto era sceso sotto il 40%: 32% nel livello 1 (60 partite), 36% nel livello 3 (58).
 
 **5. Aquile, zattere e lastre:** nessun cambio, vedi sotto.
 
@@ -51,6 +51,8 @@ Corvi di Hel: al massimo 1 nelle ondate 4, 6 e 9, al massimo 2 nella 11. Gli alt
 
 Fuori di poco: vichinghi nel livello 2, senza fusioni nel 3, durata nel 3 (il traguardo è 14).
 
+"Senza fusioni" è il risultato meno sicuro: su un altro gruppo di semi, con nemici del 6-8% più deboli e Aquile più care, vinceva il 22-25%. Non conviene scendere sotto questi `hp_factor`, e va ricontrollato con 400 partite.
+
 ## Aquile da sole
 
 A medio, livello 1, chi le ha nella prima mano e costruisce solo quelle vince il 71%. Prezzo +60% o cadenza più lenta del 60%: ancora 71%. Il numero misura il giocatore, non la torre: a medio il bot esperto vince quasi sempre con qualunque torre che copra aria e acqua. A difficile da sole vincono il 35%, l'esperto con tutte le torri il 31% (26 partite): valgono quanto le altre insieme, non di più.
@@ -68,7 +70,7 @@ Alzare il prezzo (10 monete, potenziamenti +20%) le porta al 19% a difficile, ma
 - Nel livello 3 rendono 19 punti, quasi i 20 di G-29. Negli altri due no.
 - Il prezzo non c'entra: togliendo la moneta extra di difficile se ne comprano di più (da 3,2 a 4,8 e da 6,6 a 8,7) e le vittorie non cambiano.
 - Nemmeno volanti più deboli e barche più robuste le fanno rendere.
-- Allungano poco la rotta: +8% nel livello 1, +18% nel 2; chi fa solo quello arriva al 25-30%. Non ho trovato un numero che le salvi. È più probabile che servano mappe con stretti da chiudere, ma è un'ipotesi, non una misura.
+- Allungano poco la rotta: +8% nel livello 1, +18% nel 2; chi fa solo quello arriva al 21-32%. Non ho trovato un numero che le salvi. È più probabile che servano mappe con stretti da chiudere, ma è un'ipotesi, non una misura.
 
 ## Da decidere (GM)
 
