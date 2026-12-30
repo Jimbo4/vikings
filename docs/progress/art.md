@@ -22,7 +22,8 @@
    - [x] Quattro correzioni di GM alla tavola (docs/m2.md): torre vera sott'acqua, niente sopra le caselle edificabili, cenere chiara nel vulcano, pulsante dell'ondata senza "+1".
    - [x] Effetti a misura di casella: `zone_*` e `horn_wave` a 32 px, stessi nomi.
    - [x] Esportazione: sorgenti al loro posto, classi di `sizes.toml` ai valori di A-08, STYLE aggiornato. Tolti `tiles` (anche da `game/assets`), `pix/gen/terrain.py`, le scene `field_1` e `field_2`; `field_3` ora è `battle`. Tutte le scene con il fiordo usano i mondi nuovi.
-   - [x] `ui/cell_mark`, `cell_ok`, `cell_no` a 32 px, perché stanno nel campo.
+   - [x] `ui/cell_mark`, `cell_ok`, `cell_no` a 32 px, perché stanno nel campo. `cell_mark` ha il contorno: sulla neve il solo bianco spariva.
+   - [x] Guardato nel gioco vero, tre mondi e menu. Per rifarlo: `godot --audio-driver Dummy --path game --script res://tools/shoot.gd -- --help` (senza `--audio-driver Dummy` può restare fermo; dopo un `pix build` serve `--import`).
 
 **Per DEV, da T2** (riferimento nel codice: `pix/world.py`):
 - Ogni mondo è una cartella: `spring`, `winter`, `volcano`, con gli stessi nomi. Ordine: `sea` (96x96, si ripete), `deep`, `coast` (`step_0..3`), `cliff` sotto le caselle `X` e `R`, `bank_1..3` sotto le `R`, `boulder`, `drift`, zattere o lastre, poi oggetti per riga con i blocchi delle scogliere.
