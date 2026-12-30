@@ -1,0 +1,24 @@
+{
+  "frame": [
+    100,
+    92
+  ],
+  "pivot": [
+    50,
+    72
+  ],
+  "animations": {
+    "sink": {
+      "from": 0,
+      "count": 8,
+      "fps": 7,
+      "loop": false
+    },
+    "hat": {
+      "from": 8,
+      "count": 4,
+      "fps": 3,
+      "loop": true
+    }
+  }
+}

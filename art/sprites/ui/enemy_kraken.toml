@@ -1,0 +1,46 @@
+# In the strip of the next wave: the Kraken, hat and sunglasses.
+size = [26, 17]
+pivot = [13, 8]
+[parts.face]
+grid = """
+rrrrrrrrrrrrrr
+rrrrrrrrrrrrrr
+rrrrrrrrrrrrrr
+rrrrrrrrrrrrrr
+rrrrrrrrrrrrrr
+xxxxxxxxxxxxxx
+xxxxxxxxxxxxxx
+"""
+[parts.crown]
+grid = """
+.qqqqqqqq.
+qqqqqqqqqq
+MMMMMMMMMM
+MMMMMMMMMM
+"""
+[parts.brim]
+grid = """
+.qqqqqqqqqqqqqqqqqqqq.
+qqqqqqqqqqqqqqqqqqqqqq
+pppppppppppppppppppppp
+.pppppppppppppppppppp.
+"""
+[parts.lens]
+outline = ""
+grid = """
+KKKKKKKKKKKK
+KKKKKKKKKKKK
+KKKKK..KKKKK
+KKKKK..KKKKK
+"""
+[parts.glint]
+outline = ""
+grid = """
+ee
+ee
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["face", 6, 8], ["lens", 7, 9], ["glint", 7, 9], ["glint", 14, 9], ["brim", 2, 4], ["crown", 8, 1]],
+]

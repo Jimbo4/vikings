@@ -1,4 +1,4 @@
-# The Kraken on holiday: straw hat, sunglasses, sun cream on the nose, a drink in one arm and no patience left.
+# The Kraken on holiday: straw hat, sunglasses, sun cream on the nose, a coconut with a paper umbrella in one arm and no patience left.
 size = [100, 92]
 pivot = [50, 72]
 size_class = "boss"
@@ -7,7 +7,7 @@ body = ["mantle", "brim", "crown", "arm_up", "arm_up_2", "arm_cup", "arm_low", "
 detail = "thin shadow of the curled tips"
 outline = "foam and light have no ink"
 tones = "lit, shaded and suckers"
-colours = "the boss, with hat, glasses and drink"
+colours = "the boss, with hat, glasses and coconut"
 [parts.foam]
 outline = ""
 grid = """
@@ -513,6 +513,34 @@ MM..
 ..MM
 ..MM
 """
+[parts.lens_e]
+grid = """
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKKK
+KKKKKKKKK.
+KKKKKKKK..
+.KKKKKK...
+..KKKK....
+"""
+[parts.temple]
+outline = ""
+grid = """
+KKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKK
+"""
+[parts.ribbon]
+grid = """
+MMMMM
+MMMMM
+MMMMM
+LLLLL
+LLLLL
+.LLL.
+"""
 [animations.down]
 fps = 4
 frames = [
@@ -520,4 +548,20 @@ frames = [
   [["foam_2", 8, 63], ["arm_up", 2, 17], ["arm_cup", 63, 25, "flip"], ["stick", 85, 21], ["pipe", 91, 21], ["shade", 80, 18], ["nut", 80, 27], ["mantle", 25, 25], ["spot", 30, 45], ["spot", 68, 41], ["spot", 66, 57], ["mouth", 40, 61], ["fang", 44, 64], ["fang", 52, 64], ["bridge", 47, 45], ["lens", 33, 43], ["lens_r", 53, 43], ["glint", 36, 46], ["glint", 57, 46], ["cream", 46, 53], ["brim", 22, 21], ["fray", 19, 30], ["crown", 35, 7], ["band", 35, 21], ["straw", 28, 28], ["straw", 62, 30], ["straw", 42, 13], ["front", 22, 70], ["arm_low", 2, 68], ["arm_low", 64, 68, "flip"]],
   [["foam_2", 8, 63], ["arm_up_2", 2, 17], ["arm_cup", 63, 25, "flip"], ["stick", 85, 21], ["pipe", 91, 21], ["shade", 80, 18], ["nut", 80, 27], ["mantle", 25, 25], ["spot", 30, 45], ["spot", 68, 41], ["spot", 66, 57], ["mouth", 40, 61], ["fang", 44, 64], ["fang", 52, 64], ["bridge", 47, 45], ["lens", 33, 43], ["lens_r", 53, 43], ["glint", 36, 46], ["glint", 57, 46], ["cream", 46, 53], ["brim", 22, 21], ["fray", 19, 30], ["crown", 35, 7], ["band", 35, 21], ["straw", 28, 28], ["straw", 62, 30], ["straw", 42, 13], ["front", 22, 70], ["arm_low_2", 2, 68], ["arm_low_2", 64, 68, "flip"]],
   [["foam", 6, 62], ["arm_up_2", 2, 16], ["arm_cup", 63, 24, "flip"], ["stick", 85, 20], ["pipe", 91, 20], ["shade", 80, 17], ["nut", 80, 26], ["mantle", 25, 24], ["spot", 30, 44], ["spot", 68, 40], ["spot", 66, 56], ["mouth", 40, 60], ["fang", 44, 63], ["fang", 52, 63], ["bridge", 47, 44], ["lens", 33, 42], ["lens_r", 53, 42], ["glint", 36, 45], ["glint", 57, 45], ["cream", 46, 52], ["brim", 22, 20], ["fray", 19, 29], ["crown", 35, 6], ["band", 35, 20], ["straw", 28, 27], ["straw", 62, 29], ["straw", 42, 12], ["front", 22, 70], ["arm_low_2", 2, 68], ["arm_low_2", 64, 68, "flip"]],
+]
+[animations.side]
+fps = 4
+frames = [
+  [["foam", 6, 62], ["arm_up", 1, 16], ["arm_cup", 63, 24, "flip"], ["stick", 85, 20], ["pipe", 91, 20], ["shade", 80, 17], ["nut", 80, 26], ["mantle", 25, 24], ["spot", 32, 54], ["spot", 40, 40], ["spot", 28, 62], ["mouth", 51, 60], ["fang", 55, 63], ["fang", 63, 63], ["temple", 27, 44], ["bridge", 58, 44], ["lens", 45, 42], ["lens_e", 64, 42], ["glint", 48, 45], ["glint", 66, 45], ["cream", 60, 52], ["brim", 24, 20], ["fray", 21, 29], ["crown", 37, 6], ["band", 37, 20], ["straw", 30, 27], ["straw", 64, 29], ["straw", 44, 12], ["front", 22, 70], ["arm_low", 1, 68], ["arm_low", 63, 68, "flip"]],
+  [["foam_2", 8, 63], ["arm_up", 1, 17], ["arm_cup", 63, 25, "flip"], ["stick", 85, 21], ["pipe", 91, 21], ["shade", 80, 18], ["nut", 80, 27], ["mantle", 25, 25], ["spot", 32, 55], ["spot", 40, 41], ["spot", 28, 63], ["mouth", 51, 61], ["fang", 55, 64], ["fang", 63, 64], ["temple", 27, 45], ["bridge", 58, 45], ["lens", 45, 43], ["lens_e", 64, 43], ["glint", 48, 46], ["glint", 66, 46], ["cream", 60, 53], ["brim", 24, 21], ["fray", 21, 30], ["crown", 37, 7], ["band", 37, 21], ["straw", 30, 28], ["straw", 64, 30], ["straw", 44, 13], ["front", 22, 70], ["arm_low", 1, 68], ["arm_low", 63, 68, "flip"]],
+  [["foam_2", 8, 63], ["arm_up_2", 1, 17], ["arm_cup", 63, 25, "flip"], ["stick", 85, 21], ["pipe", 91, 21], ["shade", 80, 18], ["nut", 80, 27], ["mantle", 25, 25], ["spot", 32, 55], ["spot", 40, 41], ["spot", 28, 63], ["mouth", 51, 61], ["fang", 55, 64], ["fang", 63, 64], ["temple", 27, 45], ["bridge", 58, 45], ["lens", 45, 43], ["lens_e", 64, 43], ["glint", 48, 46], ["glint", 66, 46], ["cream", 60, 53], ["brim", 24, 21], ["fray", 21, 30], ["crown", 37, 7], ["band", 37, 21], ["straw", 30, 28], ["straw", 64, 30], ["straw", 44, 13], ["front", 22, 70], ["arm_low_2", 1, 68], ["arm_low_2", 63, 68, "flip"]],
+  [["foam", 6, 62], ["arm_up_2", 1, 16], ["arm_cup", 63, 24, "flip"], ["stick", 85, 20], ["pipe", 91, 20], ["shade", 80, 17], ["nut", 80, 26], ["mantle", 25, 24], ["spot", 32, 54], ["spot", 40, 40], ["spot", 28, 62], ["mouth", 51, 60], ["fang", 55, 63], ["fang", 63, 63], ["temple", 27, 44], ["bridge", 58, 44], ["lens", 45, 42], ["lens_e", 64, 42], ["glint", 48, 45], ["glint", 66, 45], ["cream", 60, 52], ["brim", 24, 20], ["fray", 21, 29], ["crown", 37, 6], ["band", 37, 20], ["straw", 30, 27], ["straw", 64, 29], ["straw", 44, 12], ["front", 22, 70], ["arm_low_2", 1, 68], ["arm_low_2", 63, 68, "flip"]],
+]
+[animations.up]
+fps = 4
+frames = [
+  [["foam", 6, 62], ["arm_up", 64, 16, "flip"], ["arm_cup", 3, 24], ["stick", 13, 20], ["pipe", 5, 20, "flip"], ["shade", 8, 17], ["nut", 8, 26], ["mantle", 25, 24], ["spot", 32, 46], ["spot", 60, 50], ["spot", 48, 58], ["spot", 38, 62], ["brim", 22, 20], ["fray", 19, 29], ["crown", 35, 6], ["band", 35, 20], ["straw", 28, 27], ["straw", 62, 29], ["straw", 42, 12], ["ribbon", 44, 24], ["ribbon", 51, 26], ["front", 22, 70], ["arm_low", 2, 68], ["arm_low", 64, 68, "flip"]],
+  [["foam_2", 8, 63], ["arm_up", 64, 17, "flip"], ["arm_cup", 3, 25], ["stick", 13, 21], ["pipe", 5, 21, "flip"], ["shade", 8, 18], ["nut", 8, 27], ["mantle", 25, 25], ["spot", 32, 47], ["spot", 60, 51], ["spot", 48, 59], ["spot", 38, 63], ["brim", 22, 21], ["fray", 19, 30], ["crown", 35, 7], ["band", 35, 21], ["straw", 28, 28], ["straw", 62, 30], ["straw", 42, 13], ["ribbon", 44, 25], ["ribbon", 51, 27], ["front", 22, 70], ["arm_low", 2, 68], ["arm_low", 64, 68, "flip"]],
+  [["foam_2", 8, 63], ["arm_up_2", 64, 17, "flip"], ["arm_cup", 3, 25], ["stick", 13, 21], ["pipe", 5, 21, "flip"], ["shade", 8, 18], ["nut", 8, 27], ["mantle", 25, 25], ["spot", 32, 47], ["spot", 60, 51], ["spot", 48, 59], ["spot", 38, 63], ["brim", 22, 21], ["fray", 19, 30], ["crown", 35, 7], ["band", 35, 21], ["straw", 28, 28], ["straw", 62, 30], ["straw", 42, 13], ["ribbon", 44, 25], ["ribbon", 51, 27], ["front", 22, 70], ["arm_low_2", 2, 68], ["arm_low_2", 64, 68, "flip"]],
+  [["foam", 6, 62], ["arm_up_2", 64, 16, "flip"], ["arm_cup", 3, 24], ["stick", 13, 20], ["pipe", 5, 20, "flip"], ["shade", 8, 17], ["nut", 8, 26], ["mantle", 25, 24], ["spot", 32, 46], ["spot", 60, 50], ["spot", 48, 58], ["spot", 38, 62], ["brim", 22, 20], ["fray", 19, 29], ["crown", 35, 6], ["band", 35, 20], ["straw", 28, 27], ["straw", 62, 29], ["straw", 42, 12], ["ribbon", 44, 24], ["ribbon", 51, 26], ["front", 22, 70], ["arm_low_2", 2, 68], ["arm_low_2", 64, 68, "flip"]],
 ]

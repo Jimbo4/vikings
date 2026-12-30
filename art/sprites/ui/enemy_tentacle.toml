@@ -1,0 +1,34 @@
+# In the strip of the next wave: one arm of the Kraken.
+size = [22, 17]
+pivot = [11, 8]
+[lint]
+detail = "shading of the curled tip"
+tones = "lit, shaded and suckers"
+[parts.arm]
+grid = """
+........r.......
+.....rrrrrrr....
+....rrrrrrrrrr..
+...rrrrrrTTrrrr.
+...rrrrTTTTrrrr.
+..rrrrxTT.xTTrx.
+..rrrTTx...TTrx.
+.rrrrTT....rrxx.
+.rrrrxx...rrrx..
+.rrrrrx...rrxx..
+.rrrTTr....xx...
+.rrrTTr.........
+.rrrrrrr........
+.rrrrrrr........
+..rrrrrr........
+"""
+[parts.foam]
+grid = """
+ffffffffffffffffff
+ffffffffffffffffff
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["arm", 4, 1], ["foam", 2, 14]],
+]

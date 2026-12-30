@@ -1,0 +1,35 @@
+# Points right. Same frame and pivot as every shot; the rope (effects/rope) starts from its tail.
+size = [32, 17]
+pivot = [22, 8]
+[parts.shaft]
+grid = """
+pppppppppppppppppp
+pppppppppppppppppp
+oooooooooooooooooo
+oooooooooooooooooo
+"""
+[parts.barb]
+grid = """
+3333......
+.3333.....
+..33333...
+..3333333.
+3333333333
+3333333333
+..3333333.
+..33333...
+.3333.....
+3333......
+"""
+[parts.knot]
+grid = """
+qqq
+qqq
+qqq
+qqq
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["shaft", 4, 6], ["barb", 20, 3], ["knot", 1, 6]],
+]

@@ -347,3 +347,57 @@ attack = 0.07
 hold = 0.18
 decay = 0.2
 volume = 0.35
+
+[fire_harpoon]
+about = "Crossbow for whales: a heavy clack, then the rope runs out"
+kind = "often"
+level = -22
+longest = 0.5
+variants = 2
+jitter = 1
+[[fire_harpoon.layer]]
+wave = "triangle"
+freq = [330, 150]
+vibrato = [32, 0.1]
+decay = 0.16
+[[fire_harpoon.layer]]
+wave = "noise"
+low = [3200, 1200]
+high = 400
+volume = 1.0
+decay = 0.05
+[[fire_harpoon.layer]]
+wave = "noise"
+low = [1500, 3400]
+high = 900
+at = 0.07
+volume = 0.6
+attack = 0.08
+decay = 0.24
+
+[hit_harpoon]
+about = "It bites the wood, and the rope pulls tight"
+kind = "often"
+level = -23
+longest = 0.45
+variants = 2
+jitter = 1.5
+[[hit_harpoon.layer]]
+wave = "sine"
+freq = [300, 140]
+fm = [2.2, 2.0]
+decay = 0.1
+[[hit_harpoon.layer]]
+wave = "noise"
+low = [2600, 900]
+high = 300
+volume = 1.0
+decay = 0.07
+[[hit_harpoon.layer]]
+wave = "triangle"
+freq = [240, 470]
+vibrato = [36, 0.06]
+at = 0.1
+volume = 0.6
+attack = 0.04
+decay = 0.18

@@ -247,6 +247,36 @@
     "gap": 0.03,
     "voices": 2
   },
+  "kraken": {
+    "files": [
+      "kraken.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "tentacle": {
+    "files": [
+      "tentacle_1.wav",
+      "tentacle_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_tentacle": {
+    "files": [
+      "kill_tentacle_1.wav",
+      "kill_tentacle_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_kraken": {
+    "files": [
+      "kill_kraken.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
   "fire_spearman": {
     "files": [
       "fire_spearman_1.wav",
@@ -397,6 +427,22 @@
       "fire_war_horn_2.wav"
     ],
     "gap": 0.08,
+    "voices": 3
+  },
+  "fire_harpoon": {
+    "files": [
+      "fire_harpoon_1.wav",
+      "fire_harpoon_2.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_harpoon": {
+    "files": [
+      "hit_harpoon_1.wav",
+      "hit_harpoon_2.wav"
+    ],
+    "gap": 0.06,
     "voices": 3
   },
   "lightning": {

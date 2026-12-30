@@ -2,12 +2,19 @@
 
 **Fatto:** M1, M2 (gruppi A, B, S) e **gruppo G**, il ridisegno a tre quarti (D-043), approvato da GM ed esportato in una volta: terreno, 9 torri nei 3 gradi, tutti i nemici e i Guardiani, segni delle élite, runa che cade, Raidho e Uruz, colpi. `hold` vuoto di fatto: in `sprites/next` non c'è nulla. Tolto ciò che non serve più, d'accordo con DEV: `towers/lookout`, `towers/menhir`, `tiles/pine`, `effects/link`, `ui/rotate` e le scene con il vecchio schermo.
 
-**In corso, gruppo C (`docs/m2.md`):** sorgenti in `sprites/next`, non esportati.
-1. [x] Tavola di prova: `uv run pix scene kraken_up` e `kraken_down`; `tiles/deep`, `enemies/kraken` (solo `down`), `kraken_under`, `tentacle` (`water`, `land`), `towers/harpoon` nei 3 gradi. **In attesa del via di GM: non proseguire prima.**
-2. [ ] Dopo il via: Kraken `side` e `up`, tentacolo che spunta e tagliato, arpione che vola con la corda, icona del nodo, ritratti `ui/enemy_*`, scheda del livello, suoni (arrivo, tentacolo, taglio, sconfitta, lancio e colpo dell'Arpione).
-3. [ ] Facoltativi di QA: Mastro d'ascia con una lama sola, Occhio del falegname meno simile a una croce.
+**Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`, `level_card_kraken`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.
 
-**Per DEV, dal gruppo C:** `tiles/deep` è una griglia doppia sotto `coast`, sulle caselle `P` (`Scene.terrain`). `kraken_under` si disegna com'è, senza la tinta dei sommersi: il cappello resta a galla. `tentacle` si disegna sopra la torre sullo stesso pivot, specchiato se l'acqua è a destra; la torre avvolta va scurita meno di `DISABLED` (nella scena 0,68 0,64 0,74), altrimenti non si riconosce.
+**In attesa di QA:** `sprites/next/tree`, tre icone ridisegnate e non esportate (D-006): `node_harpoon` con la corda, `node_master_axeman` con una lama sola, `node_carpenters_eye` con la zattera a L. Nel gioco restano le precedenti. Dopo il via: spostarle in `sprites/tree` ed esportare.
+
+**Per DEV, dal gruppo C:**
+- `tiles/deep`: griglia doppia sotto `coast`, sulle caselle `P`.
+- `enemies/kraken`: `down`, `side` (verso destra), `up`. Sott'acqua si usa `enemies/kraken_under`, stesse animazioni, **senza** la tinta dei sommersi: il cappello resta a galla.
+- `effects/kraken_sunk`, stesso perno del Kraken: `sink` una volta (8 fotogrammi, circa 1,1 s), poi `hat` in ciclo finché serve.
+- `enemies/tentacle`, sopra la torre e sullo stesso perno (5 px più in basso, come le torri): `water_rise` o `land_rise` una volta, poi `water` o `land` in ciclo. Specchiato se esce a destra. Quando è tagliato: `effects/tentacle_cut`, `water` o `land` una volta. La torre avvolta si scurisce con 0,68 0,64 0,74.
+- `towers/harpoon`; `projectiles/harpoon` verso destra, stesso riquadro degli altri colpi; `effects/rope` si ripete ogni 24 px e si gira come `effects/arc`, dalla balestra alla coda dell'arpione (21 px dietro il perno).
+- `ui/enemy_kraken`, `ui/enemy_tentacle`. Scheda del livello 3: il Kraken sott'acqua sta fermo al centro del bacino.
+- Suoni: `kraken` (arrivo), `tentacle` (spunta), `kill_tentacle` (taglio), `kill_kraken` (sconfitta), `fire_harpoon`, `hit_harpoon`.
+- La bevanda è una **noce di cocco con l'ombrellino**: nei testi si chiama così.
 
 **Fatto:** suoni propri di Lanciere, Arciere, Idolo e Totem (`fire_<id>`, `hit_<id>`) e del Draugr (`kill_draugr`). I colpi stanno in `sounds/shots.toml`. Da ascoltare, in quest'ordine con mezzo secondo di pausa: `uv run snd preview --first --pause .5 --to sounds_new fire_spearman hit_spearman fire_archer hit_archer fire_stone_idol hit_stone_idol fire_storm_totem hit_storm_totem kill_draugr`.
 

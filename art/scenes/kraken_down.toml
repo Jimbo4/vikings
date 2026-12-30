@@ -1,5 +1,4 @@
 # Level 3: the Kraken below, in deep water. Only the hat stays afloat (group C).
-next = true
 fjord = [
   "XXXX.E.XXXX",
   "XXXX.E.XXXX",
@@ -29,7 +28,7 @@ panel = [0, 454]
 [[object]]
 sprite = "kraken_under"
 cell = [5, 9.8]
-animation = "loop"
+animation = "down"
 frame = 1
 [[object]]
 sprite = "storm_totem"
@@ -45,17 +44,17 @@ frame = 1
 offset = [0, 5]
 flip = true
 [[object]]
-sprite = "harpoon"
+sprite = "towers/harpoon"
 cell = [5, 12]
 animation = "idle_1"
 offset = [0, 5]
 [[object]]
-sprite = "harpoon"
+sprite = "towers/harpoon"
 cell = [9, 8]
 animation = "idle_2"
 offset = [0, 5]
 [[object]]
-sprite = "harpoon"
+sprite = "towers/harpoon"
 cell = [4, 14]
 animation = "idle_3"
 offset = [0, 5]

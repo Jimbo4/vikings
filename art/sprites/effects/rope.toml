@@ -1,0 +1,18 @@
+# Rope of the harpoon, from the tower to the harpoon. Repeat along the line and turn it, as effects/arc.
+size = [24, 4]
+pivot = [0, 2]
+[lint]
+edge = "K"
+[parts.rope]
+outline = ""
+grid = """
+KKKKKKKKKKKKKKKKKKKKKKKK
+qqqqppqqqqppqqqqppqqqqpp
+qqqqppqqqqppqqqqppqqqqpp
+KKKKKKKKKKKKKKKKKKKKKKKK
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["rope", 0, 0]],
+]

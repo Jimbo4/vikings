@@ -1,0 +1,36 @@
+{
+  "frame": [
+    62,
+    66
+  ],
+  "pivot": [
+    31,
+    53
+  ],
+  "animations": {
+    "water": {
+      "from": 0,
+      "count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "land": {
+      "from": 4,
+      "count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "water_rise": {
+      "from": 8,
+      "count": 6,
+      "fps": 9,
+      "loop": false
+    },
+    "land_rise": {
+      "from": 14,
+      "count": 6,
+      "fps": 9,
+      "loop": false
+    }
+  }
+}

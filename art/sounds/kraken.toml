@@ -1,0 +1,125 @@
+# The Kraken of level 3 and its arms: it arrives, an arm wraps a tower, an arm is cut, the defeat.
+
+[kraken]
+about = "Somebody woke it up: a deep yawning groan, then a lot of water"
+kind = "event"
+longest = 1.6
+[[kraken.layer]]
+wave = "triangle"
+freq = [150, 330]
+fm = [0.5, 1.6]
+vibrato = [7, 0.05]
+low = 1500
+attack = 0.12
+hold = 0.2
+decay = 0.25
+[[kraken.layer]]
+wave = "triangle"
+freq = [330, 120]
+fm = [0.5, 2.2]
+vibrato = [11, 0.07]
+low = 1500
+at = 0.5
+attack = 0.03
+hold = 0.15
+decay = 0.6
+[[kraken.layer]]
+wave = "noise"
+low = [700, 2200]
+high = 250
+at = 0.35
+volume = 1.1
+attack = 0.25
+decay = 0.8
+
+[tentacle]
+about = "An arm comes up: a wet slurp, then the squeeze"
+kind = "act"
+variants = 2
+jitter = 1.5
+[[tentacle.layer]]
+wave = "sine"
+freq = [180, 640]
+fm = [1.5, 1.4]
+vibrato = [22, 0.06]
+attack = 0.02
+hold = 0.05
+decay = 0.2
+[[tentacle.layer]]
+wave = "noise"
+low = [800, 2600]
+high = 300
+volume = 1.1
+attack = 0.05
+decay = 0.22
+[[tentacle.layer]]
+wave = "triangle"
+freq = [360, 210]
+vibrato = [30, 0.1]
+low = 1800
+at = 0.3
+volume = 0.8
+attack = 0.02
+decay = 0.26
+
+[kill_tentacle]
+about = "Cut: a swish, a rubbery snap, plop"
+kind = "act"
+variants = 2
+jitter = 1.5
+[[kill_tentacle.layer]]
+wave = "noise"
+low = [2600, 5200]
+high = 900
+volume = 0.9
+attack = 0.03
+decay = 0.07
+[[kill_tentacle.layer]]
+wave = "triangle"
+freq = [720, 260]
+vibrato = [28, 0.14]
+at = 0.08
+decay = 0.22
+[[kill_tentacle.layer]]
+wave = "sine"
+notes = [[260, 700], [340, 820]]
+at = 0.3
+step = 0.11
+volume = 0.7
+decay = 0.08
+
+[kill_kraken]
+about = "The holiday is over: a long sulky slide down, five bubbles, and the hat pops up"
+kind = "event"
+level = -16
+longest = 2.4
+[[kill_kraken.layer]]
+wave = "triangle"
+freq = [520, 110]
+fm = [0.5, 2.0]
+vibrato = [8, 0.08]
+low = 1800
+attack = 0.05
+hold = 0.3
+decay = 0.7
+[[kill_kraken.layer]]
+wave = "noise"
+low = [2400, 500]
+high = 250
+at = 0.25
+volume = 0.9
+attack = 0.15
+decay = 0.8
+[[kill_kraken.layer]]
+wave = "sine"
+notes = [[380, 760], [330, 680], [290, 620], [250, 560], [220, 500]]
+at = 0.95
+step = 0.15
+volume = 0.6
+decay = 0.09
+[[kill_kraken.layer]]
+wave = "sine"
+freq = [420, 1150]
+at = 1.95
+volume = 0.8
+decay = 0.12

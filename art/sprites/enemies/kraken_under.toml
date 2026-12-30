@@ -187,11 +187,27 @@ grid = """
 .eeee..
 eeee...
 """
-[animations.loop]
+[animations.down]
 fps = 4
 frames = [
   [["shape", 6, 24], ["glow", 34, 49], ["glow", 51, 49], ["ring", 15, 30], ["brim", 18, 22], ["fray", 15, 31], ["crown", 31, 8], ["band", 31, 22], ["straw", 24, 29], ["straw", 58, 31], ["straw", 38, 14], ["bubble", 20, 58], ["small", 70, 40]],
   [["shape", 6, 24], ["glow", 34, 49], ["glow", 51, 49], ["ring_2", 17, 31], ["brim", 18, 23], ["fray", 15, 32], ["crown", 31, 9], ["band", 31, 23], ["straw", 24, 30], ["straw", 58, 32], ["straw", 38, 15], ["bubble", 20, 53], ["small", 70, 36], ["small", 60, 62]],
   [["shape", 6, 24], ["glow", 34, 49], ["glow", 51, 49], ["ring_2", 17, 31], ["brim", 18, 23], ["fray", 15, 32], ["crown", 31, 9], ["band", 31, 23], ["straw", 24, 30], ["straw", 58, 32], ["straw", 38, 15], ["bubble", 66, 54], ["small", 20, 48], ["small", 60, 57]],
   [["shape", 6, 24], ["glow", 34, 49], ["glow", 51, 49], ["ring", 15, 30], ["brim", 18, 22], ["fray", 15, 31], ["crown", 31, 8], ["band", 31, 22], ["straw", 24, 29], ["straw", 58, 31], ["straw", 38, 14], ["bubble", 66, 49], ["small", 28, 64]],
+]
+[animations.side]
+fps = 4
+frames = [
+  [["shape", 6, 24], ["glow", 43, 49], ["glow", 60, 49], ["ring", 15, 30], ["brim", 18, 22], ["fray", 15, 31], ["crown", 31, 8], ["band", 31, 22], ["straw", 24, 29], ["straw", 58, 31], ["straw", 38, 14], ["bubble", 20, 58], ["small", 70, 40]],
+  [["shape", 6, 24], ["glow", 43, 49], ["glow", 60, 49], ["ring_2", 17, 31], ["brim", 18, 23], ["fray", 15, 32], ["crown", 31, 9], ["band", 31, 23], ["straw", 24, 30], ["straw", 58, 32], ["straw", 38, 15], ["bubble", 20, 53], ["small", 70, 36], ["small", 60, 62]],
+  [["shape", 6, 24], ["glow", 43, 49], ["glow", 60, 49], ["ring_2", 17, 31], ["brim", 18, 23], ["fray", 15, 32], ["crown", 31, 9], ["band", 31, 23], ["straw", 24, 30], ["straw", 58, 32], ["straw", 38, 15], ["bubble", 66, 54], ["small", 20, 48], ["small", 60, 57]],
+  [["shape", 6, 24], ["glow", 43, 49], ["glow", 60, 49], ["ring", 15, 30], ["brim", 18, 22], ["fray", 15, 31], ["crown", 31, 8], ["band", 31, 22], ["straw", 24, 29], ["straw", 58, 31], ["straw", 38, 14], ["bubble", 66, 49], ["small", 28, 64]],
+]
+[animations.up]
+fps = 4
+frames = [
+  [["shape", 6, 24], ["ring", 15, 30], ["brim", 18, 22], ["fray", 15, 31], ["crown", 31, 8], ["band", 31, 22], ["straw", 24, 29], ["straw", 58, 31], ["straw", 38, 14], ["bubble", 20, 58], ["small", 70, 40]],
+  [["shape", 6, 24], ["ring_2", 17, 31], ["brim", 18, 23], ["fray", 15, 32], ["crown", 31, 9], ["band", 31, 23], ["straw", 24, 30], ["straw", 58, 32], ["straw", 38, 15], ["bubble", 20, 53], ["small", 70, 36], ["small", 60, 62]],
+  [["shape", 6, 24], ["ring_2", 17, 31], ["brim", 18, 23], ["fray", 15, 32], ["crown", 31, 9], ["band", 31, 23], ["straw", 24, 30], ["straw", 58, 32], ["straw", 38, 15], ["bubble", 66, 54], ["small", 20, 48], ["small", 60, 57]],
+  [["shape", 6, 24], ["ring", 15, 30], ["brim", 18, 22], ["fray", 15, 31], ["crown", 31, 8], ["band", 31, 22], ["straw", 24, 29], ["straw", 58, 31], ["straw", 38, 14], ["bubble", 66, 49], ["small", 28, 64]],
 ]

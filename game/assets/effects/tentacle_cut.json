@@ -1,0 +1,24 @@
+{
+  "frame": [
+    62,
+    66
+  ],
+  "pivot": [
+    31,
+    53
+  ],
+  "animations": {
+    "water": {
+      "from": 0,
+      "count": 6,
+      "fps": 9,
+      "loop": false
+    },
+    "land": {
+      "from": 6,
+      "count": 6,
+      "fps": 9,
+      "loop": false
+    }
+  }
+}
