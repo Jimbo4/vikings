@@ -5,8 +5,8 @@ pivot = [16, 16]
 tones = "ground, front and what grows or flows on it"
 detail = "ragged edges, only on the banks"
 [params]
-top = "v"
-rim = "w"
+top = "W"
+rim = "E"
 front = "rock"
 tones = "vu"
 height = 12

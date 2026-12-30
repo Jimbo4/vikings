@@ -9,7 +9,8 @@ from PIL import Image
 
 from pix import ART, SCENES, export, font, lint, palette, scene, sprite
 from pix.canvas import Canvas
-from pix.gen import slabs, terrain
+from pix.gen import heights, slabs, terrain
+from pix.world import World
 
 
 class CanvasTest(unittest.TestCase):
@@ -160,6 +161,24 @@ class FloeTest(unittest.TestCase):
             self.assertEqual(frames[form["from"] + form["count"] - 1].px, whole.px)
             self.assertFalse(any("K" in row for row in trace.px), "what is under water is not solid")
         self.assertEqual({(c.w, c.h) for c in frames}, {(24, 24)})
+
+
+class HeightsTest(unittest.TestCase):
+    def test_low_blocks_stay_inside_their_cells(self):
+        for world in heights.WORLDS:
+            for w, h in ((3, 2), (2, 2), (2, 1), (1, 2), (1, 1)):
+                frames, animations = heights.block(world, w, h)
+                for c in frames[animations["low"]["from"]:]:
+                    self.assertEqual({key for row in c.px[:heights.RISE] for key in row}, {"."}, (world, w, h))
+
+    def test_nothing_rises_over_a_cell_where_one_can_build(self):
+        spec = {"world": "volcano", "unit": 32, "size": [160, 160], "origin": [0, 0],
+                "map": "CCCCC CCCCC CCRCC CCCCC CCCCC"}
+        for block in World(spec, 0).mountains():
+            (w, h), (x, y) = block["size"], block["cell"]
+            above = {(round(x - (w - 1) / 2) + i, round(y - (h - 1) / 2) - 1) for i in range(w)}
+            self.assertEqual(block["animation"], "low" if (2, 2) in above else "tall", block)
+            self.assertFalse(block["smokes"] and (2, 2) in above)
 
 
 class SlabTest(unittest.TestCase):

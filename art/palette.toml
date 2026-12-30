@@ -92,5 +92,9 @@ u = ["basalt_1", "#2d2536"]
 v = ["basalt_2", "#4b4053"]
 w = ["basalt_3", "#6e6072"]
 
+[ash]
+E = ["ash_1", "#8f7f7a"]
+W = ["ash_2", "#b8a89c"]
+
 [translucent]
 "~" = ["shadow", "#1a143866"]

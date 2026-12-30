@@ -235,18 +235,7 @@ rect = [211, 28, 56, 28]
 [[ui]]
 anchor = "panel"
 sprite = "play"
-at = [224, 42]
-tint = "K"
-[[ui]]
-anchor = "panel"
-text = "+1"
-at = [234, 39]
-colour = "K"
-outline = ""
-[[ui]]
-anchor = "panel"
-sprite = "coin"
-at = [257, 43]
+at = [239, 42]
 tint = "K"
 [[ui]]
 anchor = "panel"

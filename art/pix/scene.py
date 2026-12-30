@@ -105,6 +105,10 @@ class Scene:
             img = flat
         if tint := spec.get("multiply"):  # a tower that is switched off, as the game draws it
             img = Image.merge("RGBA", [b.point(lambda v, k=k: round(v * k)) for b, k in zip(img.split(), (*tint, 1))])
+        if veil := spec.get("veil"):  # a flat colour over the shape, as on elites and on towers under water
+            flat = Image.new("RGBA", img.size, tuple(veil[:3]))
+            flat.putalpha(img.getchannel("A").point(lambda a: veil[3] if a > 229 else 0))
+            img = Image.alpha_composite(img, flat)
         if spec.get("dim"):
             img.putalpha(img.getchannel("A").point(lambda a: int(a * DIM)))
         self.paste(img, x + dx - px, y + dy - s.pivot[1])

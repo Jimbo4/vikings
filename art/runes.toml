@@ -1,12 +1,14 @@
 # The colour of each rune, once for everything: its stone, the tint and the aura of an elite, the light of a
 # fallen rune, the Lost Edda. Keys of palette.toml. The game reads game/assets/runes.json, made by `pix build`.
 # Chosen to be far from each other and from the sea, also for who does not tell red from green (D-050).
-# `sign` is the colour of the sign on the stone.
+# `sign` is the colour of the sign on the stone. `aura`, only where the sea would swallow the colour, is a lighter
+# one for the line and the glow around an elite: in runes.json it is `<rune>_aura`.
 [kenaz]
 colour = "r"
 sign = "6"
 [isa]
 colour = "d"
+aura = "f"
 sign = "6"
 [thurisaz]
 colour = "V"
@@ -19,6 +21,7 @@ colour = "C"
 sign = "K"
 [laguz]
 colour = "L"
+aura = "M"
 sign = "6"
 [raidho]
 colour = "q"

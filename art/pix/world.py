@@ -18,11 +18,25 @@ class World(Scene):
         """Of a slab: `states = { 1 = "crack" }`, by place in the list of rafts."""
         return self.spec.get("states", {}).get(str(piece), "")
 
+    def wild(self, c: int, r: int) -> bool:
+        """Nobody can ever build here: a cliff, or outside the map. On water a raft may come."""
+        return self.cell(c, r) == "C"
+
+    def mountains(self) -> list[dict]:
+        """Nothing rises over a cell where one can build: there the block is a low one, without smoke."""
+        out = super().mountains()
+        for block in out:
+            w, h = (int(n) for n in block["sprite"].rsplit("_", 1)[1].split("x"))
+            left, top = (round(at - (n - 1) / 2) for at, n in zip(block["cell"], (w, h)))
+            free = [all(self.wild(c, top - k) for c in range(left, left + w)) for k in (1, 2)]
+            block |= {"size": (w, h), "animation": "tall" if free[0] else "low", "smokes": all(free)}
+        return out
+
     def smoke(self) -> None:
         """A puff over every crater, each at its own moment."""
         for k, block in enumerate(self.mountains()):
-            w, h = (int(n) for n in block["sprite"].rsplit("_", 1)[1].split("x"))
-            if self.spec["world"] == "volcano" and (at := CRATERS.get((w, h, (block["frame"] + self.step) % 4))):
+            w, h = block["size"]
+            if self.spec["world"] == "volcano" and block["smokes"] and (at := CRATERS.get((w, h, (block["frame"] + self.step) % 4))):
                 x, y = self.centre(*block["cell"])
                 for age in (0, 2, 4):
                     self.put({"sprite": "volcano/smoke", "at": [x + at[0] + age, y + at[1] - 6 - 4 * age], "frame": (age + k) % 5 - self.step})

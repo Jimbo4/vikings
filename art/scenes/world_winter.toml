@@ -266,6 +266,13 @@ frame = 0
 1 = "crack"
 3 = "trace"
 [[ground]]
+sprite = "towers/catapult"
+animation = "idle_3"
+cell = [8, 7]
+offset = [0, 5]
+multiply = [0.6, 0.7, 0.9]
+veil = [31, 86, 143, 140]
+[[ground]]
 sprite = "effects/tower_under"
 cell = [8, 7]
 offset = [0, 5]

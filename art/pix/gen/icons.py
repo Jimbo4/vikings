@@ -10,7 +10,7 @@ def _single(c: Canvas):
 
 def rune(glyph: str, rune: str, size: int = 11, outline: bool = True):
     """Rune stone, 13x13 with the outline: one flat colour and the sign."""
-    colour, ink = palette.runes()[rune].values()
+    colour, ink = (palette.runes()[rune][key] for key in ("colour", "sign"))
     c, last = Canvas(size, size), size - 1
     for y in range(size):
         for x in range(size):
@@ -27,7 +27,7 @@ def rune(glyph: str, rune: str, size: int = 11, outline: bool = True):
 
 def rune_large(strokes: list[list[list[float]]], rune: str, size: int = 27, pen: int = 4):
     """The same signs drawn for a 29x29 stone: broad strokes, not an enlarged sprite."""
-    colour, ink = palette.runes()[rune].values()
+    colour, ink = (palette.runes()[rune][key] for key in ("colour", "sign"))
     c, last = Canvas(size, size), size - 1
     for y in range(size):
         for x in range(size):

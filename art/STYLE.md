@@ -107,7 +107,7 @@ Ordine dal fondo: `layer_ansuz` (due scie bianche lunghe), `layer_laguz` (l'onda
 
 ## Élite
 
-Il gioco le tinge con il colore della loro runa (`runes.json`, D-050): velo sullo sprite, contorno e alone che respira, tutti ricavati dalla sagoma. Non servono disegni dedicati: basta che lo sprite abbia un bordo pulito, perché il contorno lo segue. La runa resta sopra la testa. Alla morte `effects/rune_drop` una volta sotto la runa, poi `effects/rune_trail` lungo il volo verso la sacca.
+Il gioco le tinge con il colore della loro runa (`runes.json`, D-050; linea e alone di Isa e Laguz più chiari, `<runa>_aura`, perché il mare ha lo stesso colore): velo sullo sprite, contorno e alone che respira, tutti ricavati dalla sagoma. Non servono disegni dedicati: basta che lo sprite abbia un bordo pulito, perché il contorno lo segue. La runa resta sopra la testa. Alla morte `effects/rune_drop` una volta sotto la runa, poi `effects/rune_trail` lungo il volo verso la sacca.
 
 ## Rune e bindrune (D-006)
 
@@ -180,4 +180,6 @@ Trial in `sprites/next/{spring,winter,volcano,views}` and in the scenes `world_*
 
 - Cells of 32 px, shown at 3/4 of the scale of the interface. The land is drawn 6 px lower than its cells (`DROP`): the front hangs over the water and the cell stays free.
 - Every world has three kinds of bank with one coastline: any can stand next to any other, a boulder hides the seam. Detail lives on banks, cliffs and water next to the land, never inside a cell where one builds.
+- Nothing rises over a cell where one can build, water included: there a block of cliff is `low` and has no smoke. Everywhere else it is `tall`.
+- Where one builds has a colour that cliffs never use: meadow, snow, pale warm ash. The rocks of the volcano stay black.
 - Towers must stand out in grey too: the ground is at least 20 points (of 255) away from their mean value.

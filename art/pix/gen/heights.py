@@ -1,6 +1,7 @@
 """What stands on the cliffs of each world: rocks and cherry trees, peaks of ice and firs, volcanoes and columns.
 
-A block covers w x h cells of 32 px; its drawing rises above them. Light comes from the upper left.
+A block covers w x h cells of 32 px. Its `tall` drawings rise above them, only where nobody can build there;
+the `low` ones stay inside. Light comes from the upper left.
 """
 import math
 
@@ -238,20 +239,84 @@ def _volcano(c, w, h, n):
         volcano(c, 18, foot + 1, 15, 24, n)
 
 
-# Where smoke comes out: size of the block and variant -> offset from its pivot. Other blocks have no crater.
+def _spring_low(c, w, h, n):
+    foot = c.h - 3
+    if (w, h) == (3, 2):
+        rock(c, 4, 36, 50, 30, 16, "321", "b"), rock(c, 54, 32, 38, 32, 20, "321")
+        cherry(c, 72 - 40 * (n % 2), foot - 6, 21), rock(c, 40, 72, 22, 9, 6, "321")
+    elif (w, h) == (2, 2):
+        if n % 2:
+            rock(c, 6, 40, 52, 30, 14, "321", "b"), cherry(c, 33, foot - 5, 23)
+        else:
+            rock(c, 3, 32, 46, 28, 20, "321", "b"), rock(c, 36, 58, 26, 14, 10, "321"), cherry(c, 19, foot - 2, 14)
+    elif (w, h) == (2, 1):
+        rock(c, 4, 32, 34, 13, 8, "321"), (cherry(c, 48, foot, 11) if n % 2 else rock(c, 37, 36, 24, 10, 6, "321", "b"))
+    elif (w, h) == (1, 2):
+        _spring(c, w, h, n)
+    elif n % 3 == 0:
+        cherry(c, 18, foot, 11)
+    elif n % 3 == 1:
+        rock(c, 4, 31, 26, 13, 8, "321", "b")
+    else:
+        rock(c, 8, 34, 20, 10, 7, "321"), bush(c, 10, foot, 6, "b", "a", "6")
+
+
+def _winter_low(c, w, h, n):
+    foot = c.h - 4
+    if (w, h) == (3, 2):
+        peak(c, 34 + 28 * (n % 2), foot - 6, 30, 50), peak(c, 72 - 46 * (n % 2), foot, 22, 36), fir(c, 50, foot, 22)
+    elif (w, h) == (2, 2):
+        peak(c, 32, foot - 4, 28, 52), (fir(c, 53, foot, 24) if n % 2 else peak(c, 15, foot, 13, 28))
+    elif (w, h) == (2, 1):
+        (peak(c, 22, foot, 18, 24), fir(c, 50, foot, 22)) if n % 2 else (fir(c, 15, foot, 22), fir(c, 34, foot - 2, 18), fir(c, 52, foot, 22))
+    elif (w, h) == (1, 2):
+        peak(c, 18, foot - 8, 14, 46), fir(c, 25, foot, 20)
+    elif n % 3 == 0:
+        fir(c, 18, foot, 22)
+    elif n % 3 == 1:
+        peak(c, 18, foot, 14, 24)
+    else:
+        fir(c, 11, foot - 2, 18), fir(c, 24, foot, 20)
+
+
+def _volcano_low(c, w, h, n):
+    foot = c.h - 9
+    if (w, h) == (3, 2):
+        volcano(c, 52, foot - 6, 44, 38, n), columns(c, 4, foot + 5, [(0, 0, 12), (1, .4, 7)]), pool(c, 82, foot, 10, 5)
+    elif (w, h) == (2, 2):
+        volcano(c, 34, foot - 8, 30, 38, n)
+        columns(c, 5, foot + 5, [(0, 0, 9), (1, .4, 5)]) if n % 2 else pool(c, 44, foot + 1, 11, 5)
+    elif (w, h) == (2, 1):
+        if n % 2:
+            rock(c, 28, 32, 32, 13, 8, "wvu"), columns(c, 5, foot + 4, [(0, 0, 12), (1, .4, 8), (2, .2, 4)])
+        else:
+            rock(c, 4, 32, 30, 13, 8, "wvu"), pool(c, 48, foot - 2, 12, 6)
+    elif (w, h) == (1, 2):
+        rock(c, 4, 32, 27, 20, 22, "wvu"), columns(c, 6, foot + 5, [(0, 0, 14), (1, .4, 9), (2, .2, 5)])
+    elif n % 3 == 0:
+        columns(c, 5, foot + 4, [(0, -1, 9), (2, -1, 12), (1, 0, 6)])
+    elif n % 3 == 1:
+        rock(c, 5, 32, 25, 13, 8, "wvu")
+    else:
+        pool(c, 18, foot - 3, 12, 7)
+
+
+# Where smoke comes out of a tall block: size and variant -> offset from its pivot. Other blocks have no crater.
 CRATERS = {(w, h, n): at for (w, h), variants, at in (((3, 2), (0, 1, 2, 3), (2, -49)), ((2, 2), (0, 1, 2, 3), (0, -45)),
                                                      ((2, 1), (1, 3), (-10, -27)), ((1, 1), (2,), (0, -16))) for n in variants}
-WORLDS = {"spring": _spring, "winter": _winter, "volcano": _volcano}
+WORLDS = {"spring": (_spring, _spring_low), "winter": (_winter, _winter_low), "volcano": (_volcano, _volcano_low)}
 
 
 def block(world: str, w: int, h: int, variants: int = 4):
-    """What covers w x h cells of cliff, in some variants."""
+    """What covers w x h cells of cliff, in some variants, tall and low."""
     frames = []
-    for n in range(variants):
-        c = _block(w, h)
-        WORLDS[world](c, w, h, n)
-        frames.append(c)
-    return frames, {"variant": {"from": 0, "count": variants, "fps": 0, "loop": False}}
+    for draw in WORLDS[world]:
+        for n in range(variants):
+            c = _block(w, h)
+            draw(c, w, h, n)
+            frames.append(c)
+    still = {"count": variants, "fps": 0, "loop": False}
+    return frames, {"tall": {"from": 0, **still}, "low": {"from": variants, **still}}
 
 
 def boulder(tones: str, cap: str = ""):

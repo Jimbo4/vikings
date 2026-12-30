@@ -49,7 +49,10 @@ def squares(s: Sprite, root: Path) -> list[Path]:
 def runes(root: Path) -> list[Path]:
     """The colours of the runes, for tints and auras."""
     path = root / "runes.json"
-    path.write_text(json.dumps({rune: palette.code(spec["colour"]) for rune, spec in palette.runes().items()}, indent=2) + "\n")
+    runes = palette.runes()
+    colours = {rune: spec["colour"] for rune, spec in runes.items()}
+    colours |= {f"{rune}_aura": spec["aura"] for rune, spec in runes.items() if "aura" in spec}
+    path.write_text(json.dumps({name: palette.code(key) for name, key in colours.items()}, indent=2) + "\n")
     return [path]
 
 
