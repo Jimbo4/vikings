@@ -1,0 +1,10 @@
+{
+  "bar": 1.0666666666666667,
+  "bars": 32,
+  "tracks": {
+    "battle": "music/battle.wav",
+    "boss": "music/boss.wav",
+    "menu": "music/menu.wav",
+    "preparation": "music/preparation.wav"
+  }
+}

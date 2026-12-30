@@ -2,7 +2,7 @@
 import cmath
 import math
 
-from . import RATE
+from . import RATE, music
 from .synth import loudest
 
 PEAK = .9       # room left for the other sounds
@@ -55,5 +55,26 @@ def check(spec: dict, samples: list[float]) -> list[str]:
     if sharp > spec.get("sharpest", SHARP):
         out.append(f"{sharp:.0%} of the energy is above 4 kHz: tiring when repeated")
     if heard < PHONE:
+        out.append(f"only {heard:.0%} of the energy is above 300 Hz: lost on a phone speaker")
+    return out
+
+
+def check_music(spec: dict, samples: list[float]) -> list[str]:
+    """A loop: the seam, holes, loudness, balance, and the notes that grate."""
+    out = music.clashes(spec)
+    if (peak := max(map(abs, samples))) > PEAK:
+        out.append(f"peak {peak:.2f} over {PEAK}")
+    steps = [abs(b - a) for a, b in zip(samples, samples[1:])]
+    if (seam := abs(samples[0] - samples[-1])) > max(steps) / 2 or max(steps) > JUMP:
+        out.append(f"step of {max(seam, max(steps)):.2f}: it clicks")
+    seconds = [loudest(samples[i:i + RATE], 1) for i in range(0, len(samples) - RATE, RATE // 2)]
+    if (hole := decibel(max(seconds)) - decibel(min(seconds))) > music.HOLE:
+        out.append(f"one second is {hole:.0f} dB quieter than another: it seems to stop")
+    size = 2 ** 14
+    parts = [shares(samples[i:i + size], 300, 4000) for i in range(0, len(samples) - size, size * 4)]
+    heard, sharp = (sum(p[n] for p in parts) / len(parts) for n in (0, 1))
+    if sharp > SHARP / 2:
+        out.append(f"{sharp:.0%} of the energy is above 4 kHz: tiring in a loop")
+    if heard < PHONE * 2:
         out.append(f"only {heard:.0%} of the energy is above 300 Hz: lost on a phone speaker")
     return out

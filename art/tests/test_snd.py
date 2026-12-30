@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from snd import AUDIO, RATE, lint, source, synth
+from snd import AUDIO, RATE, lint, music, source, synth
 
 
 def sound(**layer) -> dict:
@@ -58,6 +58,34 @@ class SourceTest(unittest.TestCase):
         for spec in source.load():
             if spec["kind"] == "often":
                 self.assertGreaterEqual(spec.get("variants", 1), 2, spec["id"])
+
+
+class MusicTest(unittest.TestCase):
+    def test_a_score_becomes_notes(self):
+        shared = {"form": ["A"], "chords": {"A": " ".join(["Dm", "C"] * 4)}, "tunes": {"tune": "D4 . - x 13 8"}}
+        made = music.notes({"instrument": "lute", "play": ["tune"], "from": "A2", "up": 12}, shared)
+        self.assertEqual([(at, length, [music._name(p) for p in pitches]) for at, length, pitches, _ in made[:4]],
+                         [(0, 2, ["D5"]), (3, 1, []), (4, 1, ["D3", "F3"]), (5, 1, ["D4"])])
+        self.assertEqual([music._name(p) for p in made[6][2]], ["C3", "E3"])
+
+    def test_notes_that_grate_are_reported(self):
+        track = music.load(["music/menu"])[0]
+        self.assertEqual(music.clashes(track), [])
+        wrong = {**track, "part": track["part"] + [{"instrument": "horn", "play": "D#4 . . . . ."}]}
+        self.assertIn("D4 of lute against D#4 of horn", " ".join(music.clashes(wrong)))
+
+    def test_the_end_rings_over_the_beginning(self):
+        track = music.load(["music/menu"])[0]
+        last = ["- - - - - - | " * 7 + "- - - - - D5"] * 4
+        samples = music.render({**track, "part": [{"instrument": "lute", "play": last}]})
+        self.assertGreater(max(map(abs, samples[:RATE // 10])), .01)
+        self.assertLess(abs(samples[0] - samples[-1]), .1)
+
+    def test_tracks_can_be_swapped_on_any_bar(self):
+        table = json.loads((AUDIO / "music/music.json").read_text())
+        self.assertEqual(set(table["tracks"]), {"menu", "preparation", "battle", "boss"})
+        sizes = {(AUDIO / f).stat().st_size for f in table["tracks"].values()}
+        self.assertEqual(len(sizes), 1)
 
 
 if __name__ == "__main__":

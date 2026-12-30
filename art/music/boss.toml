@@ -1,0 +1,42 @@
+about = "Somebody big sits down at the table: the theme in the low brass, a running bass, stomping feet, the fiddle in a panic"
+level = -31
+[[part]]
+instrument = "tuba"
+play = ["theme", "theme_up", "bridge", "theme_up"]
+up = -12
+volume = 0.95
+[[part]]
+instrument = "fiddle"
+play = ["under", "theme_up", "bridge", "theme_up"]
+up = 12
+volume = 0.5
+[[part]]
+instrument = "horn"
+play = ["under", "under", "under_bridge", "under"]
+volume = 0.5
+[[part]]
+instrument = "lute"
+play = "1 1 5 1 1 8"
+from = "A2"
+volume = 0.7
+[[part]]
+instrument = "strum"
+play = ["- - 135 - - 135", "- - 135 - - 135", "- 135 135 - 135 135", "- 135 135 - 135 135"]
+from = "F3"
+volume = 0.22
+[[part]]
+instrument = "stomp"
+play = "x - o x - x"
+volume = 1.0
+[[part]]
+instrument = "clap"
+play = ["- - - x - -", "- - - x - -", "- - - x - x", "- o o x o x"]
+volume = 0.42
+[[part]]
+instrument = "spoons"
+play = "x x x x x x"
+volume = 0.2
+[[part]]
+instrument = "hey"
+play = "- - - - - - | - - - - - - | - - - - - - | - - - x - - | - - - - - - | - - - - - - | - - - - - - | x - - x - -"
+volume = 0.5

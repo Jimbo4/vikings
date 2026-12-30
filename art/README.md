@@ -27,6 +27,8 @@ Le anteprime finiscono in `art/build/`, fuori da git. `--grey` mostra la scala d
 uv run snd check                      # durata, volume, scatti, asprezza, resa sul telefono
 uv run snd preview towers             # onde e spettri in build/sounds.png, ascolto in build/sounds.wav (--first, --pause, --to)
 uv run snd battle                     # dieci torri insieme, in build/battle.wav
+uv run snd battle --music music/boss  # lo stesso con un brano sotto, e quanto gli effetti lo superano
+uv run snd preview music --to music   # i quattro brani: figura e ascolto
 uv run snd build                      # esporta i WAV e sounds.json in game/assets/audio
 uv run snd build --verify
 ```
@@ -47,6 +49,21 @@ decay = 0.09                          # anche attack, hold, at, volume, low, hig
 ```
 
 `notes` e `step` fanno una melodia, `echo = [secondi, quantità]` la coda, `like` copia un altro suono del gruppo. I nomi seguono gli eventi di `game/README.md`: `fire_<torre>`, `hit_<kind>`, `status_<stato>`, `zone_<kind>`, `kill_<nemico>` (`kill_sea_serpent_part` per corpo e coda), poi il nome dell'evento o della reazione. `game/assets/audio/sounds.json` dice al gioco quali file usare a caso, la pausa minima (`gap`) e quante voci insieme (`voices`).
+
+### Musica
+
+I brani sono partiture di testo in `music/`, esportate in `game/assets/audio/music/`. `_score.toml` contiene ciò che hanno in comune: tempo, accordi, melodie e strumenti (gli stessi strati dei suoni). Ogni brano è un elenco di parti:
+
+```toml
+[[part]]
+instrument = "tuba"
+play = ["theme", "", "bridge", "1 . - 5 . 5"]   # una voce per sezione di 8 battute: melodia, silenzio o motivo da ripetere
+from = "A2"                                    # nota più bassa per i gradi dell'accordo (1 3 5 8)
+up = -12                                       # semitoni, per le melodie
+bars = "odd"                                   # solo le battute dispari (o "even")
+```
+
+Un segno vale un ottavo, sei fanno una battuta: `D4` nota, `.` tieni, `-` pausa, `x` colpo, `o` colpo piano, `135` accordo intero. Tempo, accordi e durata sono uguali per tutti: il gioco può cambiare brano a ogni battuta (`music.json`: secondi per battuta, battute, file). La coda dell'ultima battuta suona sopra la prima e il WAV dichiara da sé il ciclo. `snd check music` segnala stacchi, buchi, note che stridono e note fuori accordo sui tempi forti.
 
 ## Struttura
 

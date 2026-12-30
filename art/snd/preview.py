@@ -41,13 +41,13 @@ def _spectrum(samples: list[float], width: int) -> list[list[float]]:
     return out
 
 
-def sheet(sounds: list[tuple[str, list[float]]], columns: int = 5) -> Image.Image:
-    cell_w, cell_h = 270, TOP * 2 + HIGH + 26
+def sheet(sounds: list[tuple[str, list[float]]], columns: int = 5, wide: int = 270, second: int = SECOND) -> Image.Image:
+    cell_w, cell_h = wide, TOP * 2 + HIGH + 26
     out = Image.new("RGB", (cell_w * columns, cell_h * math.ceil(len(sounds) / columns)), (26, 22, 54))
     draw = ImageDraw.Draw(out)
     for n, (name, samples) in enumerate(sounds):
         x0, y0 = n % columns * cell_w + 5, n // columns * cell_h
-        width = min(cell_w - 10, max(8, round(len(samples) / RATE * SECOND)))
+        width = min(cell_w - 10, max(8, round(len(samples) / RATE * second)))
         draw.text((x0, y0 + 3), f"{name}  {len(samples) / RATE:.2f} s", fill=(246, 249, 253))
         for col in range(width):
             part = samples[int(col * len(samples) / width):int((col + 1) * len(samples) / width) + 1]

@@ -1,0 +1,41 @@
+about = "The tavern is full: fiddle, tuba, spoons, and a crew that shouts hey"
+level = -32.5
+[[part]]
+instrument = "fiddle"
+play = ["theme", "theme_up", "bridge", "theme_up"]
+up = 12
+volume = 0.5
+[[part]]
+instrument = "lute"
+play = ["theme", "theme_up", "bridge", "theme_up"]
+volume = 0.5
+[[part]]
+instrument = "tuba"
+play = "1 . - 5 . 5"
+from = "A2"
+volume = 0.75
+[[part]]
+instrument = "strum"
+play = "- - 135 - - 135"
+from = "F3"
+volume = 0.22
+[[part]]
+instrument = "horn"
+play = ["", "under", "under_bridge", "under"]
+volume = 0.35
+[[part]]
+instrument = "stomp"
+play = "x - - x - -"
+volume = 0.9
+[[part]]
+instrument = "clap"
+play = "- - - x - -"
+volume = 0.4
+[[part]]
+instrument = "spoons"
+play = "x o x x o x"
+volume = 0.2
+[[part]]
+instrument = "hey"
+play = "- - - - - - | - - - - - - | - - - - - - | - - - - - - | - - - - - - | - - - - - - | - - - - - - | - - - x - -"
+volume = 0.5

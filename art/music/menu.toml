@@ -1,0 +1,24 @@
+about = "The tavern before it opens: a lute with the theme, then a whistle that joins in"
+level = -30
+[[part]]
+instrument = "lute"
+play = ["theme", "theme_up", "bridge", "theme"]
+[[part]]
+instrument = "whistle"
+play = ["", "", "under_bridge", "theme"]
+up = 12
+volume = 0.3
+[[part]]
+instrument = "lute"
+play = "1 . . 5 . ."
+from = "A2"
+volume = 0.55
+[[part]]
+instrument = "strum"
+play = ["", "- - 135 - - 135", "- - 135 - - 135", "- - 135 - - 135"]
+from = "F3"
+volume = 0.13
+[[part]]
+instrument = "shaker"
+play = ["", "x - o x - o", "x - o x - o", "x - o x - o"]
+volume = 0.25
