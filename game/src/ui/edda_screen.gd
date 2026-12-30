@@ -144,7 +144,7 @@ func _open(target: int) -> void:
 
 
 func _go_to(target: int) -> void:
-	_sounds.play("ui_tap")
+	_sounds.play("page_turn")
 	_from = page
 	page = target
 	_turned_at = _now
