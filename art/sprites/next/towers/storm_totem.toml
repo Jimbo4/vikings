@@ -1,0 +1,333 @@
+# A winged totem with a storm on its head. Grades: 1 wooden base, 2 stone base and blue wings, 3 gold.
+size = [34, 46]
+pivot = [17, 39]
+size_class = "small"
+body = ["foot_front", "foot_top", "foot_2_front", "foot_2_top", "foot_3_front", "foot_3_top", "pole_front", "pole_top"]
+[lint]
+outline = "sparks are light, they use an orange edge instead of ink"
+[parts.shadow]
+outline = ""
+grid = """
+........~~~~~~~~~~~~........
+....~~~~~~~~~~~~~~~~~~~~....
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+....~~~~~~~~~~~~~~~~~~~~....
+........~~~~~~~~~~~~........
+"""
+[parts.foot_front]
+grid = """
+.......oooooooooo.......
+....oooooooooooooooo....
+..oooooooooooooooooooo..
+.oooooooooooooooooooooo.
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+.oooooooooooooooooooooo.
+..oooooooooooooooooooo..
+....oooooooooooooooo....
+.......oooooooooo.......
+"""
+[parts.foot_top]
+grid = """
+.......pppppppppp.......
+....pppppppppppppppp....
+..pppppppppppppppppppp..
+.pppppppppppppppppppppp.
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+.pppppppppppppppppppppp.
+..pppppppppppppppppppp..
+....pppppppppppppppp....
+.......pppppppppp.......
+........................
+........................
+........................
+........................
+"""
+[parts.foot_2_front]
+grid = """
+.......2222222222.......
+....2222222222222222....
+..22222222222222222222..
+.2222222222222222222222.
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+.2222222222222222222222.
+..22222222222222222222..
+....2222222222222222....
+.......2222222222.......
+"""
+[parts.foot_2_top]
+grid = """
+.......3333333333.......
+....3333333333333333....
+..33333333333333333333..
+.3333333333333333333333.
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+.3333333333333333333333.
+..33333333333333333333..
+....3333333333333333....
+.......3333333333.......
+........................
+........................
+........................
+........................
+"""
+[parts.foot_3_front]
+grid = """
+.......2222222222.......
+....2222222222222222....
+..22222222222222222222..
+.2222222222222222222222.
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+.2222222222222222222222.
+..22222222222222222222..
+....2222222222222222....
+.......2222222222.......
+"""
+[parts.foot_3_top]
+grid = """
+.......jjjjjjjjjj.......
+....jjjjjjjjjjjjjjjj....
+..jjjjjjj333333jjjjjjj..
+.jjjjj333333333333jjjjj.
+jjjj3333333333333333jjjj
+jjj333333333333333333jjj
+jjj333333333333333333jjj
+jjjj3333333333333333jjjj
+.jjjjj333333333333jjjjj.
+..jjjjjjj333333jjjjjjj..
+....jjjjjjjjjjjjjjjj....
+.......jjjjjjjjjj.......
+........................
+........................
+........................
+........................
+"""
+[parts.pole_front]
+grid = """
+.oooooooooo.
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+.oooooooooo.
+"""
+[parts.pole_top]
+grid = """
+.pppppppppp.
+pppppppppppp
+pppppppppppp
+pppppppppppp
+pppppppppppp
+pppppppppppp
+.pppppppppp.
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+............
+"""
+[parts.wing]
+grid = """
+..........r
+......rrrrr
+..rrrrrrrrr
+rrrrrrrrrrr
+rrrrrrrrrrr
+..xxxxxxxxx
+....xxxxxxx
+......xxxxx
+........xxx
+..........x
+...........
+"""
+[parts.wing_2]
+like = "wing"
+swap = { r = "M", x = "L" }
+[parts.wing_3]
+like = "wing"
+swap = { r = "j", x = "i" }
+[parts.eye]
+outline = ""
+grid = """
+666
+66K
+66K
+"""
+[parts.beak]
+grid = """
+jjjj
+jjjj
+.jj.
+.jj.
+"""
+[parts.mouth]
+outline = ""
+grid = """
+KKKKKK
+KKKKKK
+"""
+[parts.crown]
+grid = """
+33
+33
+33
+33
+"""
+[parts.ball]
+outline = "i"
+grid = """
+.yy.
+yyyy
+yyyy
+.yy.
+"""
+[parts.ball_2]
+outline = "i"
+grid = """
+..yy..
+.yyyy.
+yyyyyy
+yyyyyy
+.yyyy.
+..yy..
+"""
+[parts.bolt]
+outline = "i"
+grid = """
+...yyy
+..yyy.
+.yyyyy
+yyyyy.
+..yyy.
+.yyy..
+.yy...
+.yy...
+"""
+[animations.idle_1]
+fps = 3
+base = [["shadow", 3, 35], ["foot_front", 5, 23], ["foot_top", 5, 23]]
+over = [["eye", 12, 18], ["eye", 19, 18, "flip"], ["beak", 15, 21], ["mouth", 14, 28], ["crown", 16, 10]]
+frames = [
+  [["wing", 1, 14], ["wing", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+  [["wing", 1, 14], ["wing", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+  [["wing", 1, 15], ["wing", 22, 15, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+  [["wing", 1, 15], ["wing", 22, 15, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+]
+[animations.attack_1]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["foot_front", 5, 23], ["foot_top", 5, 23]]
+over = [["eye", 12, 18], ["eye", 19, 18, "flip"], ["beak", 15, 21], ["mouth", 14, 28], ["crown", 16, 10]]
+frames = [
+  [["wing", 1, 13], ["wing", 22, 13, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["bolt", 14, 2]],
+  [["wing", 1, 13], ["wing", 22, 13, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+  [["wing", 1, 14], ["wing", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+]
+[animations.idle_2]
+fps = 3
+base = [["shadow", 3, 35], ["foot_2_front", 5, 23], ["foot_2_top", 5, 23]]
+over = [["eye", 12, 18], ["eye", 19, 18, "flip"], ["beak", 15, 21], ["mouth", 14, 28], ["crown", 16, 10]]
+frames = [
+  [["wing_2", 1, 14], ["wing_2", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+  [["wing_2", 1, 14], ["wing_2", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+  [["wing_2", 1, 15], ["wing_2", 22, 15, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+  [["wing_2", 1, 15], ["wing_2", 22, 15, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+]
+[animations.attack_2]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["foot_2_front", 5, 23], ["foot_2_top", 5, 23]]
+over = [["eye", 12, 18], ["eye", 19, 18, "flip"], ["beak", 15, 21], ["mouth", 14, 28], ["crown", 16, 10]]
+frames = [
+  [["wing_2", 1, 13], ["wing_2", 22, 13, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["bolt", 14, 2]],
+  [["wing_2", 1, 13], ["wing_2", 22, 13, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+  [["wing_2", 1, 14], ["wing_2", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+]
+[animations.idle_3]
+fps = 3
+base = [["shadow", 3, 35], ["foot_3_front", 5, 23], ["foot_3_top", 5, 23]]
+over = [["eye", 12, 18], ["eye", 19, 18, "flip"], ["beak", 15, 21], ["mouth", 14, 28], ["crown", 16, 10]]
+frames = [
+  [["wing_3", 1, 14], ["wing_3", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+  [["wing_3", 1, 14], ["wing_3", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+  [["wing_3", 1, 15], ["wing_3", 22, 15, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+  [["wing_3", 1, 15], ["wing_3", 22, 15, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+]
+[animations.attack_3]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["foot_3_front", 5, 23], ["foot_3_top", 5, 23]]
+over = [["eye", 12, 18], ["eye", 19, 18, "flip"], ["beak", 15, 21], ["mouth", 14, 28], ["crown", 16, 10]]
+frames = [
+  [["wing_3", 1, 13], ["wing_3", 22, 13, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["bolt", 14, 2]],
+  [["wing_3", 1, 13], ["wing_3", 22, 13, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball_2", 14, 4]],
+  [["wing_3", 1, 14], ["wing_3", 22, 14, "flip"], ["pole_front", 11, 9], ["pole_top", 11, 9], ["ball", 15, 5]],
+]

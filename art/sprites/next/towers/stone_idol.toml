@@ -1,0 +1,318 @@
+# A stone head whose gaze slows whoever it follows. Grades: 1 wooden base, 2 stone base and blue band, 3 gold.
+size = [34, 46]
+pivot = [17, 39]
+size_class = "small"
+body = ["foot_front", "foot_top", "foot_2_front", "foot_2_top", "foot_3_front", "foot_3_top", "head_front", "head_top"]
+[parts.shadow]
+outline = ""
+grid = """
+........~~~~~~~~~~~~........
+....~~~~~~~~~~~~~~~~~~~~....
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+....~~~~~~~~~~~~~~~~~~~~....
+........~~~~~~~~~~~~........
+"""
+[parts.foot_front]
+grid = """
+..oooooooooooooooooooo..
+.oooooooooooooooooooooo.
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+.oooooooooooooooooooooo.
+..oooooooooooooooooooo..
+"""
+[parts.foot_top]
+grid = """
+..pppppppppppppppppppp..
+.pppppppppppppppppppppp.
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+.pppppppppppppppppppppp.
+..pppppppppppppppppppp..
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.foot_2_front]
+grid = """
+..22222222222222222222..
+.2222222222222222222222.
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+.2222222222222222222222.
+..22222222222222222222..
+"""
+[parts.foot_2_top]
+grid = """
+..33333333333333333333..
+.3333333333333333333333.
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+.3333333333333333333333.
+..33333333333333333333..
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.foot_3_front]
+grid = """
+..22222222222222222222..
+.2222222222222222222222.
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+.2222222222222222222222.
+..22222222222222222222..
+"""
+[parts.foot_3_top]
+grid = """
+..jjjjjjjjjjjjjjjjjjjj..
+.jjjjjjjjjjjjjjjjjjjjjj.
+jjjj3333333333333333jjjj
+jjj333333333333333333jjj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jjj333333333333333333jjj
+jjjj3333333333333333jjjj
+.jjjjjjjjjjjjjjjjjjjjjj.
+..jjjjjjjjjjjjjjjjjjjj..
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.head_front]
+grid = """
+..22222222222222..
+.2222222222222222.
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+222222222222222222
+.2222222222222222.
+..22222222222222..
+"""
+[parts.head_top]
+grid = """
+..33333333333333..
+.3333333333333333.
+333333333333333333
+333333333333333333
+333333333333333333
+333333333333333333
+.3333333333333333.
+..33333333333333..
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+..................
+"""
+[parts.brow]
+grid = """
+1111111111111111
+1111111111111111
+.11111111111111.
+"""
+[parts.band]
+grid = """
+MMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMM
+LLLLLLLLLLLLLLLLLL
+LLLLLLLLLLLLLLLLLL
+"""
+[parts.band_3]
+like = "band"
+swap = { M = "j", L = "i" }
+[parts.nose]
+grid = """
+3333
+3333
+3333
+3333
+3333
+"""
+[parts.mouth]
+outline = ""
+grid = """
+KKKKKKKK
+KKKKKKKK
+"""
+[parts.eye]
+outline = ""
+grid = """
+yyyy
+yyyy
+"""
+[parts.eye_wide]
+outline = ""
+grid = """
+yyyy
+yyyy
+yyyy
+yyyy
+"""
+[parts.socket]
+outline = ""
+grid = """
+KKKKKK
+KKKKKK
+KKKKKK
+"""
+[parts.ear]
+grid = """
+22
+22
+22
+22
+22
+22
+"""
+[animations.idle_1]
+fps = 2
+base = [["shadow", 3, 35], ["foot_front", 5, 22], ["foot_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5]]
+over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+frames = [
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16]],
+]
+[animations.attack_1]
+fps = 8
+loop = false
+base = [["shadow", 3, 35], ["foot_front", 5, 22], ["foot_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5]]
+over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+frames = [
+  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+]
+[animations.idle_2]
+fps = 2
+base = [["shadow", 3, 35], ["foot_2_front", 5, 22], ["foot_2_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band", 8, 8]]
+over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+frames = [
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16]],
+]
+[animations.attack_2]
+fps = 8
+loop = false
+base = [["shadow", 3, 35], ["foot_2_front", 5, 22], ["foot_2_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band", 8, 8]]
+over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+frames = [
+  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+]
+[animations.idle_3]
+fps = 2
+base = [["shadow", 3, 35], ["foot_3_front", 5, 22], ["foot_3_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_3", 8, 8]]
+over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+frames = [
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 16], ["socket", 19, 16]],
+]
+[animations.attack_3]
+fps = 8
+loop = false
+base = [["shadow", 3, 35], ["foot_3_front", 5, 22], ["foot_3_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_3", 8, 8]]
+over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+frames = [
+  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
+  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+]

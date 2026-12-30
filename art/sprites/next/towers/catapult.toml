@@ -1,4 +1,4 @@
-# The catapult from above. Grades: 1 wood, 2 stone wheels and axle, 3 gold frame. The attack starts with the stone already gone.
+# The catapult from above. Grades: 1 wood, 2 stone wheels and a flag, 3 gold frame. The attack starts with the stone already gone.
 size = [34, 46]
 pivot = [17, 39]
 size_class = "small"
@@ -16,6 +16,26 @@ grid = """
 ....~~~~~~~~~~~~~~~~~~~~....
 ........~~~~~~~~~~~~........
 """
+[parts.flag]
+grid = """
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+"""
+[parts.flag_3]
+like = "flag"
+swap = { M = "j" }
 [parts.base_front]
 grid = """
 .oooooooooooooooooo.
@@ -202,14 +222,14 @@ frames = [
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 3, 35], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
+base = [["shadow", 3, 35], ["flag", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
   [["arm", 15, 13], ["axle_2", 11, 28], ["spoon", 12, 9], ["stone", 13, 4]],
 ]
 [animations.attack_2]
 fps = 12
 loop = false
-base = [["shadow", 3, 35], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
+base = [["shadow", 3, 35], ["flag", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_front", 7, 20], ["base_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
   [["arm_up", 15, 27], ["axle_2", 11, 27], ["spoon", 12, 35]],
   [["arm_up", 15, 20], ["axle_2", 11, 28], ["spoon", 12, 17]],
@@ -217,14 +237,14 @@ frames = [
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 3, 35], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_3_front", 7, 20], ["base_3_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
+base = [["shadow", 3, 35], ["flag_3", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_3_front", 7, 20], ["base_3_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
   [["arm", 15, 13], ["axle_2", 11, 28], ["spoon", 12, 9], ["stone", 13, 4]],
 ]
 [animations.attack_3]
 fps = 12
 loop = false
-base = [["shadow", 3, 35], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_3_front", 7, 20], ["base_3_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
+base = [["shadow", 3, 35], ["flag_3", 25, 8], ["wheel_2", 4, 20], ["wheel_2", 26, 20], ["base_3_front", 7, 20], ["base_3_top", 7, 20], ["wheel_2", 4, 31], ["wheel_2", 26, 31]]
 frames = [
   [["arm_up", 15, 27], ["axle_2", 11, 27], ["spoon", 12, 35]],
   [["arm_up", 15, 20], ["axle_2", 11, 28], ["spoon", 12, 17]],

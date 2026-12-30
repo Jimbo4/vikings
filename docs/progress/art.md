@@ -29,7 +29,7 @@
 
 **In corso, gruppo G (D-043):** ridisegno a tre quarti. Sorgenti in `sprites/next` con il nome definitivo, in `hold`: **nessuna esportazione prima del via di GM**. Un commit per famiglia.
 1. [x] Terreno: `skerry`, `scree`, `raft`, `shore`, `meadow` (nuovo), `cliff` e `mountain_*`. `water`, `coast` e `floe` vanno gia' bene.
-2. [ ] Torri nei 3 gradi: [x] `spearman`, `archer`, `catapult`; [ ] `stone_idol`, `storm_totem`, `brazier`, `eagle_peak`, `sacred_oak`, `war_horn`.
+2. [x] Nove torri nei 3 gradi. GM ha approvato lo stile (tavola `sheet_g_1`) e chiesto l'Arciere di legno al grado 1 e la bandierina sulla Catapulta: fatti.
 3. [ ] Nemici in `side`, `down`, `up`: [x] `skiff`; [ ] `draugr`, `shield_ship`, `hel_raven`, `hel_drake`, `sea_serpent_*`, `shaman_boat`, `fire_ship`; sagoma immersa; Guardiani `smuggler`, `flagship`, `raven_chief`, `elder_drake`.
 4. [ ] Segni delle otto elite, runa che cade, stato `slowed`, lancia, colpi ed effetti che stonano; icone `ui/enemy_*`; Raidho e Uruz.
 5. [ ] Scene `field_1` e `field_2` con tutto, da approvare; poi spostamento dei file ed esportazione unica.
