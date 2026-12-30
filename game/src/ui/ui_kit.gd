@@ -96,10 +96,13 @@ static func silhouette(icon: Icon, tint: Color) -> void:
 	icon.material = flat
 
 
-## Shows a button lower than the area that can be touched.
+## Shows a button lower than the area that can be touched. The styles come from our
+## theme: the button may not be in the scene yet, and would answer with Godot's.
 static func lower_top(target: Button, pixels: float) -> void:
+	var source: Theme = theme()
+	var type: StringName = target.theme_type_variation if target.theme_type_variation != &"" else &"Button"
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		var style: StyleBox = target.get_theme_stylebox(state).duplicate()
+		var style: StyleBox = source.get_stylebox(state, type).duplicate()
 		style.expand_margin_top = -pixels
 		target.add_theme_stylebox_override(state, style)
 

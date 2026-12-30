@@ -494,3 +494,10 @@ func test_first_notice_is_as_large_as_its_text() -> void:
 	_battle.advance(0.1)
 	check(_battle._panels.notice.size.y < 3.0 * UiKit.FONT_SIZE, "height %s" % _battle._panels.notice.size)
 	_close()
+
+
+func test_wave_button_is_gold_when_it_can_be_pressed() -> void:
+	_open()
+	var style: StyleBox = ScreenPlayer._find_button(_battle, "play").get_theme_stylebox("normal")
+	check(style is StyleBoxTexture and style.modulate_color == Palette.GOLD, "the wave button is not gold")
+	_close()
