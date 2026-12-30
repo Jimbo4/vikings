@@ -4,7 +4,8 @@
   "raft_hand": 3,
   "raft_same_max": 2,
   "raft_cell_cost": 1,
-  "intermission": 10.0,
+  "raft_reach": 0.25,
+  "intermission": 8.0,
   "early_call_gold": 1,
   "elite_gold": 2,
   "rubies": {

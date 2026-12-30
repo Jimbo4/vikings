@@ -69,3 +69,24 @@ func test_no_limit_of_copies() -> void:
 	for i: int in 6:
 		equal(simulation.apply({"type": "build", "tower": "spearman", "cell": cells[i]}), "", "copy %d" % (i + 1))
 	check(simulation.build_cost("spearman") > simulation.build_cost("archer") * 2, "the price")
+
+
+## D-040: water costs, but from there towers reach farther.
+func test_raft_gives_more_range() -> void:
+	var lab: Simulation = _lab()
+	var land: Tower = Laboratory.add_tower(lab, "spearman", CELL, ["raidho"])
+	lab.state.grid.place_raft(0, [CELL + Vector2i(1, 0)] as Array[Vector2i])
+	var raft: Tower = Laboratory.add_tower(lab, "spearman", CELL + Vector2i(1, 0), ["raidho"])
+	check(is_equal_approx(raft.profile.attack_range / land.profile.attack_range, 1.0 + lab.state.content.rules["raft_reach"]), "range, also with a rune")
+
+
+## The sum is seen at every grade, also where the bolt already jumps.
+func test_thurisaz_strengthens_the_bolt_of_the_totem() -> void:
+	for grade: int in [1, 2, 3]:
+		var factors: Array[float] = []
+		for copies: int in 3:
+			var runes: Array[String] = []
+			runes.resize(copies)
+			runes.fill("thurisaz")
+			factors.append(ShotProfile.build(content_with(), "storm_totem", grade, runes).chain_factor)
+		check(factors[0] < factors[1] and factors[1] < factors[2] and factors[2] < 1.0, "grade %d: %s" % [grade, factors])

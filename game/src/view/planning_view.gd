@@ -6,6 +6,8 @@ extends Node2D
 
 ## Distance between two dots of a range, in canvas units.
 const DOT_STEP := 8.0
+## Cells per second of a range that grows over a raft.
+const GROWTH := 5.0
 
 var layout: BattleLayout
 var simulation: Simulation
@@ -14,9 +16,15 @@ var selected: Tower
 ## Cells of the raft being looked at.
 var raft_cells: Array[Vector2i] = []
 
+## Range drawn for the tower in hand, 0 while there is none.
+var _reach: float = 0.0
+var _last: float = 0.0
+
 
 ## `seconds` is real time: the hints also move while the game is paused.
-func advance(_seconds: float) -> void:
+func advance(seconds: float) -> void:
+	_follow_reach(seconds - _last)
+	_last = seconds
 	queue_redraw()
 
 
@@ -24,7 +32,7 @@ func _draw() -> void:
 	if simulation == null:
 		return
 	if selected != null:
-		_draw_range(selected.pos, _reach(selected.type, selected.grade), Palette.SNOW)
+		_draw_range(selected.pos, selected.profile.attack_range, Palette.SNOW)
 		_draw_mark(selected.cell, "cell_mark", Palette.GOLD)
 	for cell: Vector2i in raft_cells:
 		_draw_mark(cell, "cell_mark", Palette.GOLD)
@@ -36,8 +44,14 @@ func _draw() -> void:
 		_draw_tower()
 
 
-func _reach(type: String, grade: int) -> float:
-	return simulation.state.content.towers[type]["grades"][grade - 1]["range"] * simulation.state.boons.reach
+## A raft gives more range: the ring is seen growing when the tower comes over it.
+func _follow_reach(delta: float) -> void:
+	if placement == null or placement.tower_type == "" or not placement.has_cell():
+		_reach = 0.0
+		return
+	var s: SimState = simulation.state
+	var wanted: float = ShotProfile.reach(s.content, placement.tower_type, 1, s.boons, s.grid.has_raft(placement.cell))
+	_reach = wanted if _reach == 0.0 else move_toward(_reach, wanted, delta * GROWTH)
 
 
 ## Dots around what the tower can reach.
@@ -74,5 +88,5 @@ func _draw_tower() -> void:
 			_draw_mark(cell, "cell_mark")
 	if not placement.has_cell():
 		return
-	_draw_range(SimGrid.center(placement.cell), _reach(placement.tower_type, 1), Palette.SNOW)
+	_draw_range(SimGrid.center(placement.cell), _reach, Palette.SNOW)
 	_draw_mark(placement.cell, "cell_ok" if placement.can_confirm() else "cell_no")

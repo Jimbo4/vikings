@@ -13,6 +13,8 @@ var _runes: Array[Icon] = []
 ## Value name -> [icon, value now, value of the next grade].
 var _values: Dictionary[String, Array] = {}
 var _layers: LayerMarks
+## Said only for a tower on a raft.
+var _raft_note: Label
 ## Behind the runes, when one of them can go back into the bag.
 var _take: Button
 var _price: Label
@@ -45,6 +47,8 @@ func setup(battle: Battle) -> void:
 		var now: Label = UiKit.line(_details, Vector2(VALUES[value] + 9.0, 28))
 		now.modulate = Palette.STONE_LIGHT
 		_values[value] = [Icon.create(_details, Vector2(VALUES[value], 31), value), now, UiKit.line(_details, Vector2(0, 28))]
+	_raft_note = UiKit.line(_details, Vector2(54, 38))
+	_raft_note.modulate = Palette.SAND
 	_layers = LayerMarks.create(_details, Vector2(200, 11), [])
 	var sell: Button = UiKit.button(_details, Rect2(54, 48, 88, UiKit.TOUCH), battle.sell_selected, "SoftButton")
 	UiKit.line(sell, Vector2(8, 12), tr("ui.sell"))
@@ -115,14 +119,23 @@ func _show_exchange(tower: Tower) -> void:
 
 
 func _show_values(tower: Tower) -> void:
-	var grades: Array = _battle.simulation.state.content.towers[tower.type]["grades"]
-	var now: Dictionary = grades[tower.grade - 1]
-	var next: Dictionary = grades[mini(tower.grade, grades.size() - 1)]
+	var s: SimState = _battle.simulation.state
+	var is_on_raft: bool = s.grid.has_raft(tower.cell)
+	_raft_note.text = tr("ui.raft_reach").format({"share": roundi(s.content.rules["raft_reach"] * 100.0)}) if is_on_raft else ""
+	var grades: Array = s.content.towers[tower.type]["grades"]
+	var next_grade: int = mini(tower.grade + 1, grades.size())
+	var now: Dictionary = _values_of(tower.profile, grades[tower.grade - 1])
+	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons, is_on_raft), grades[next_grade - 1])
 	for value: String in _values:
 		var parts: Array = _values[value]
 		parts[1].text = _short(now[value])
 		parts[2].text = _next(now, next, value)
 		parts[2].position.x = parts[1].position.x + UiKit.text_width(parts[1].text) + 1.0
+
+
+## What the tower really does, runes and raft included.
+static func _values_of(profile: ShotProfile, grade: Dictionary) -> Dictionary:
+	return {"damage": roundf(profile.damage), "range": snappedf(profile.attack_range, 0.1), "cooldown": grade["cooldown"]}
 
 
 static func _next(now: Dictionary, next: Dictionary, value: String) -> String:

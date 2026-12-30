@@ -142,7 +142,7 @@ ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guar
 ui.guardian_brings,"{tower}: {guardian} brings it, wave {wave}.","{tower}: la porta {guardian}, ondata {wave}."
 ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
 ui.ice_cracking,The ice is cracking. After this wave it changes.,Il ghiaccio scricchiola: dopo questa ondata cambia.
-ui.raft_hint,"Drag it onto the water, a touch turns it. It holds towers and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
+ui.raft_hint,"Drag it onto the water, a touch turns it. Towers reach farther from it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Da lì le torri arrivano più lontano e le barche devono girarle attorno."
 ui.yggdrasil,Yggdrasil,Yggdrasil
 ui.reassign,Reassign,Riassegna
 ui.guardians_bring,What do guardians bring?,Cosa portano i Guardiani?
@@ -150,6 +150,7 @@ ui.hand_hint,Drag it onto the raft you prefer.,Trascinala sulla zattera che pref
 ui.set_sail,Set sail,Si parte
 ui.at_once,At once,Subito
 ui.raft,Raft,Zattera
+ui.raft_reach,On a raft: +{share}% range,Su zattera: +{share}% di portata
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
 ui.remove,Remove,Togli
 ui.sell,Sell,Vendi

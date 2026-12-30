@@ -116,9 +116,9 @@
   ],
   "difficulties": {
     "easy": { "gold": 25, "hp_factor": 0.6, "thin_groups_from": 3 },
-    "medium": {},
+    "medium": { "hp_factor": 1.05 },
     "hard": {
-      "hp_factor": 1.2,
+      "hp_factor": 2.5,
       "raft_extra_cost": 1,
       "final_waves": [
         {

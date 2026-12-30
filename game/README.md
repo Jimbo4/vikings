@@ -92,7 +92,7 @@ Le caselle sono `Vector2i` oppure `[x, y]`, con `[0, 0]` in alto a sinistra.
 |---|---|
 | `{"type": "build"}` | `tower`, `cell` |
 | `{"type": "upgrade"}`, `{"type": "sell"}` | `cell` |
-| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro). Costa una moneta per quadretto (`raft_cell_cost`): la forma comprata lascia il posto a un'altra |
+| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro). Costa una moneta per quadretto (`raft_cell_cost`): la forma comprata lascia il posto a un'altra. Una torre sopra ha più portata (`raft_reach`) |
 | `{"type": "choose_rune"}` | `choice` (0 o 1, dalla prima offerta in attesa): solo con il nodo Occhio di Odino |
 | `{"type": "reroll"}` | nessuno. Cambia la runa della prossima ondata, con il nodo Ripensamento |
 | `{"type": "inscribe"}` | `rune` e `cell` della torre: un incavo per grado. `slot` è facoltativo e sostituisce la runa già presente, che va persa |

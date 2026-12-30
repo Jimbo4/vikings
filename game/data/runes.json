@@ -37,10 +37,10 @@
   },
   "raidho": {
     "effect": "seek",
-    "levels": [{ "range": 2.5, "reach": 0.15 }, { "range": 4.5, "reach": 0.3 }]
+    "levels": [{ "range": 2.5, "reach": 0.3 }, { "range": 4.5, "reach": 0.5 }]
   },
   "uruz": {
     "effect": "might",
-    "levels": [{ "damage_factor": 1.6, "armor_factor": 0.5 }, { "damage_factor": 2.2, "armor_factor": 0.25 }]
+    "levels": [{ "damage_factor": 1.45, "armor_factor": 0.5 }, { "damage_factor": 1.9, "armor_factor": 0.25 }]
   }
 }

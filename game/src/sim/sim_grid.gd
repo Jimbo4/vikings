@@ -142,6 +142,10 @@ func is_buildable(cell: Vector2i) -> bool:
 	return terrain[i] == Terrain.ROCK or raft[i] >= 0
 
 
+func has_raft(cell: Vector2i) -> bool:
+	return raft[index(cell)] >= 0
+
+
 func place_raft(raft_index: int, cells: Array[Vector2i]) -> void:
 	for cell: Vector2i in cells:
 		raft[index(cell)] = raft_index

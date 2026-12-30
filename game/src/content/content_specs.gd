@@ -52,6 +52,8 @@ static func _rules() -> Dictionary:
 		"raft_hand": S.integer(0, 5),
 		"raft_same_max": S.integer(1, 5),
 		"raft_cell_cost": S.integer(),
+		# Share of range that a tower gains on a raft.
+		"raft_reach": S.num(0.0, 2.0),
 		"intermission": S.num(1.0, 120.0),
 		"early_call_gold": S.integer(),
 		# Coins of an elite, beyond those of its type, for who sinks it.

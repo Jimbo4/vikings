@@ -243,7 +243,7 @@ static func raft_cells(s: SimState, raft: int, origin: Vector2i, rotation: int) 
 ## Recomputes what each tower shoots.
 static func refresh_profiles(s: SimState) -> void:
 	for tower: Tower in s.towers:
-		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons)
+		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons, s.grid.has_raft(tower.cell))
 		SimRunes.discover(s, tower.runes, tower.type)
 	SimIce.refresh(s)
 

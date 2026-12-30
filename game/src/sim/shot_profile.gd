@@ -66,7 +66,7 @@ var bindrunes: Array[String] = []
 var specials: Dictionary = {}
 
 
-static func build(content: Content, type: String, grade: int, rune_list: Array[String], boons: Boons = Boons.new()) -> ShotProfile:
+static func build(content: Content, type: String, grade: int, rune_list: Array[String], boons: Boons = Boons.new(), on_raft: bool = false) -> ShotProfile:
 	var tower_data: Dictionary = content.towers[type]
 	var attack: Dictionary = tower_data["attack"]
 	var stats: Dictionary = tower_data["grades"][grade - 1]
@@ -84,7 +84,7 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 		profile.speed = INSTANT
 	profile.flight_ticks = SimState.ticks(attack["flight_time"])
 	profile.damage = stats["damage"]
-	profile.attack_range = stats["range"] * boons.reach
+	profile.attack_range = reach(content, type, grade, boons, on_raft)
 	profile.cooldown_ticks = SimState.ticks(stats["cooldown"])
 	profile.area = attack["area"]
 	profile.wave = attack["delivery"] == "wave"
@@ -107,6 +107,12 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	profile.bleed_ticks = SimState.ticks(attack["bleed_duration"])
 	profile._add_runes(content, rune_list)
 	return profile
+
+
+## Range in cells before the runes.
+static func reach(content: Content, type: String, grade: int, boons: Boons, on_raft: bool) -> float:
+	var bonus: float = content.rules["raft_reach"] if on_raft else 0.0
+	return content.towers[type]["grades"][grade - 1]["range"] * boons.reach * (1.0 + bonus)
 
 
 static func layer_mask(layers: Array) -> int:
@@ -161,8 +167,9 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 				chill += level["stacks"]
 				chill_slow = level["slow"]
 			"chain":
+				# A bolt that already jumps also loses less strength at each jump.
+				chain_factor = 1.0 - (1.0 - chain_factor) * (1.0 - level["damage_factor"]) if chain_jumps > 0 else level["damage_factor"]
 				chain_jumps += level["jumps"]
-				chain_factor = maxf(chain_factor, level["damage_factor"])
 				chain_range = maxf(chain_range, level["range"])
 			"shards":
 				shard_count += level["count"]

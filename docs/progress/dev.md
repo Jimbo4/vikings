@@ -10,7 +10,7 @@
 - [x] 5) mappe e ondate dei due livelli, menù, Enciclopedia, nodi cambiati; QA (t7) avvisata
 - [ ] 6) grafica di ART, una sola prova finale: avvio vero e browser, con la lista qui sotto
 
-**Prossimo passo:** aspettare l'avviso di GM: valori proposti da QA, poi la prova finale (avvio vero e browser, lista qui sotto) con la grafica provvisoria (D-039). Gli asset di ART arrivano dopo: allora si svuota `src/view/stand_ins.gd`.
+**Prossimo passo:** valori e regole di D-040 fatti. Resta l'unica prova finale con la grafica provvisoria (D-039): serie completa verde con `tests/qa`, avvio vero, browser 390x844 con schermate, lista qui sotto; poi hash, esito e cartella a GM, che pubblica.
 
 **Da provare nel passo 6:**
 - Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`) con le regole nuove.
@@ -27,7 +27,7 @@
 - Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.
 - `TREE_SEASON` in `src/app/save_game.gd`: alzarlo restituisce una volta tutti i rubini spesi.
-- Ondate nuove, misura con il bot di esempio (16 partite, senza nodi): facile sempre vinto; medio 5/16 nel livello 1 e 12/16 nel 2; difficile mai, con l'albero intero 2-3/16. Le partite durano 6-8 minuti contro i 4-6 di G-27 (il bot non anticipa le ondate). Un élite affondato dà 2 monete (`elite_gold`), si parte con 20.
+- Difficoltà e durata: misure in `qa/reports/m2-group-r.md`, valori decisi in D-040. Portata sulle zattere: `raft_reach` in `data/rules.json` (quota in più, 0.25), `ShotProfile.reach`.
 - Torri di un livello: `towers` (da subito), Guardiani, `more_towers` (affidabili in più: l'Idolo nel livello 2, dove il Braciere viene dal Guardiano).
 - Le regole delle rune sono in `src/sim/sim_runes.gd`.
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.
