@@ -1,5 +1,6 @@
 """Run with: uv run python -m unittest discover tests"""
 import csv
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -96,7 +97,8 @@ class FontTest(unittest.TestCase):
     def test_fonts_cover_the_texts_of_the_game(self):
         tables = [path.read_text().splitlines() for path in sorted((ART.parent / "game/locale").glob("*.csv"))]
         cells = [cell.replace("\\n", "\n") for table in tables for row in csv.reader(table) for cell in row[1:]]  # as Godot reads them
-        used = {ch for cell in cells for ch in cell} - set("{}\n")
+        shown = [re.sub(r"\{\w+\}", "0", cell) for cell in cells]  # the game puts a number in place of {damage_factor}
+        used = {ch for cell in shown for ch in cell} - {"\n"}
         self.assertEqual(used - set(font.glyphs("skald")), set())
         self.assertEqual({ch.upper() for ch in used} - set(font.glyphs("saga")), set())
 

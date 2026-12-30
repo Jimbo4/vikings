@@ -1,8 +1,0 @@
-# The sea of ice, not reached yet: an ink sketch on the chart.
-generator = "icons.sketch"
-pivot = [54, 42]
-[params]
-source = "stops/fjord_02"
-[lint]
-outline = "drawn with the ink of the chart"
-detail = "a drawing on paper"

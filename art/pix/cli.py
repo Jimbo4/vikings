@@ -62,6 +62,9 @@ def cmd_build(a) -> int:
     with tempfile.TemporaryDirectory() as tmp:
         pairs = [(root / made.relative_to(tmp), made) for made in write(Path(tmp))]
         stale = [str(ref) for ref, made in pairs if not ref.exists() or ref.read_bytes() != made.read_bytes()]
+        if not a.ids:
+            known = {ref for ref, _ in pairs}
+            stale += [f"{f} has no source" for f in sorted(root.rglob("*.png")) if f not in known]
     print("\n".join(stale) or "exported files match the sources")
     return 1 if stale else 0
 

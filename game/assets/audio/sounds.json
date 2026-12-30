@@ -238,12 +238,13 @@
     "gap": 0.3,
     "voices": 1
   },
-  "tree_reset": {
+  "page_turn": {
     "files": [
-      "tree_reset.wav"
+      "page_turn_1.wav",
+      "page_turn_2.wav"
     ],
-    "gap": 0.3,
-    "voices": 1
+    "gap": 0.03,
+    "voices": 2
   },
   "fire_lookout": {
     "files": [

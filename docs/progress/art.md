@@ -29,11 +29,11 @@
 
 **Fatto:** gruppo S (D-042) esportato: pose `sit`, `back`, `sit_back` dei vichinghi, `ui/page*`, `ui/book`, `ui/layer_*`, `tree/paws`, icone `node_rich_prey`, `node_wandering_rune`, `node_heavy_gaze`, `node_extra_spark`, punteggiatura di `skald`. Regole in `STYLE.md`, "Gruppo S". Tolte le scene superate (carta dei livelli, vecchio albero, mano, Enciclopedia).
 
-**Quando DEV ha finito il passo 6 del gruppo S:** togliere gli asset che il gioco non usa piu' (`tree/yggdrasil`, `leaves_*`, `guest_*`, `stops/*`, `ui/locked_*`), dopo averlo chiesto a DEV.
+**Fatto:** tolto cio' che il gioco non usa piu' dopo il passo 6 di DEV: vecchio albero e abitanti, carta dei livelli, `ui/locked_*`, `ui/feat`, suono `tree_reset`. `ui/locked_eagle_peak` e' ora una bozza, serve solo al confronto delle prospettive. Nuovo suono `page_turn` per l'Edda. `pix build --verify` segnala anche i file esportati senza sorgente.
 
 **Appunti di GM per gli asset:** prati un po' vuoti: pochi ciuffi e sassolini, senza trama.
 
-**Prossimo passo dopo la scelta della prospettiva:** punti 2 e 3 di `docs/m2.md`, gruppo R. Prima era: aspettare il prossimo compito da GM. Per il gruppo C mancano le rune Raidho e Uruz: i loro nodi mostrano una pietra vuota.
+**Prossimo passo dopo la scelta della prospettiva:** punti 2 e 3 di `docs/m2.md`, gruppo R. Prima era: aspettare il prossimo compito da GM. Per il gruppo C mancano le rune Raidho e Uruz.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene battle` (270x585), `battle_compact` (270x480), `battle_rune`, `battle_rune_odin`, `battle_tower`; `beasts` per drago e serpente. I file `_*.toml` sono le parti condivise; la mappa 11x15 è scritta in `_match.toml`; quando DEV aggiorna il livello si può tornare a `level = "fjord_01"`.

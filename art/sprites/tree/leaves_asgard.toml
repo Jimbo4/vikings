@@ -1,8 +1,0 @@
-# Leaves of asgard: they grow behind a node when it is bought.
-generator = "tree.foliage"
-pivot = [26, 25]
-[params]
-size = [52, 48]
-light = "j"
-dark = "i"
-puffs = [[15, 15, 12], [32, 13, 10], [41, 25, 8], [11, 30, 8], [34, 35, 8.5], [20, 38, 6.5], [25, 24, 14]]

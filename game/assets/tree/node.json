@@ -19,12 +19,6 @@
       "count": 1,
       "fps": 6,
       "loop": true
-    },
-    "closed": {
-      "from": 2,
-      "count": 1,
-      "fps": 6,
-      "loop": true
     }
   }
 }

@@ -103,32 +103,28 @@ rect = [0, 0, 270, 160]
 [[ui]]
 anchor = "panel"
 sprite = "ui/won"
-at = [72, 22]
+at = [88, 22]
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby_large"
 animation = "idle"
-at = [92, 22]
+at = [108, 22]
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby_large"
 animation = "idle"
-at = [110, 22]
+at = [126, 22]
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby_large"
 animation = "idle"
-at = [128, 22]
-[[ui]]
-anchor = "panel"
-sprite = "ui/feat"
-at = [170, 21]
+at = [144, 22]
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby_large"
 animation = "shine"
 frame = 1
-at = [191, 22]
+at = [162, 22]
 [[ui]]
 anchor = "panel"
 plane = "1"

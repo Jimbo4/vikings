@@ -1,4 +1,4 @@
-# Behind the icon of a node: `idle` to be bought, `owned`, `closed` (it comes with a later version).
+# Behind the icon of a node: `idle` to be bought, `owned`.
 size = [31, 31]
 pivot = [15, 15]
 [parts.a]
@@ -65,38 +65,6 @@ grid = """
 ........6666666666666........
 ...........6666666...........
 """
-[parts.c]
-grid = """
-...........kkkkkkk...........
-........kkkkkkkkkkkkk........
-.......kkkkkkkkkkkkkkk.......
-.....kkkkkkkkkkkkkkkkkkk.....
-....kkkkkkkkkkkkkkkkkkkkk....
-...kkkkkkkkkkkkkkkkkkkkkkk...
-...kkkkkkkkkkkkkkkkkkkkkkk...
-..kkkkkkkkkkkkkkkkkkkkkkkkk..
-.kkkkkkkkkkkkkkkkkkkkkkkkkkk.
-.kkkkkkkkkkkkkkkkkkkkkkkkkkk.
-.kkkkkkkkkkkkkkkkkkkkkkkkkkk.
-kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-.kkkkkkkkkkkkkkkkkkkkkkkkkkk.
-.kkkkkkkkkkkkkkkkkkkkkkkkkkk.
-.kkkkkkkkkkkkkkkkkkkkkkkkkkk.
-..kkkkkkkkkkkkkkkkkkkkkkkkk..
-...kkkkkkkkkkkkkkkkkkkkkkk...
-...kkkkkkkkkkkkkkkkkkkkkkk...
-....kkkkkkkkkkkkkkkkkkkkk....
-.....kkkkkkkkkkkkkkkkkkk.....
-.......kkkkkkkkkkkkkkk.......
-........kkkkkkkkkkkkk........
-...........kkkkkkk...........
-"""
 [animations.idle]
 fps = 6
 frames = [
@@ -106,9 +74,4 @@ frames = [
 fps = 6
 frames = [
   [["b", 1, 1]],
-]
-[animations.closed]
-fps = 6
-frames = [
-  [["c", 1, 1]],
 ]
