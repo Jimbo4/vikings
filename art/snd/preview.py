@@ -8,7 +8,7 @@ from . import RATE
 
 # Seconds between two plays of each sound with about ten towers in the field.
 BATTLE = {"fire_spearman": .4, "hit_spearman": .4, "fire_archer": .5, "hit_archer": .5,
-          "fire_stone_idol": .5, "hit_stone_idol": .5, "fire_storm_totem": 1.5, "hit_storm_totem": 1.5, "kill_draugr": 2.5,
+          "fire_stone_idol": .5, "hit_stone_idol": .5, "fire_storm_totem": 1.5, "hit_storm_totem": 1.5, "kill_eel": 2.5,
           "fire_catapult": 1.1, "hit_catapult": 1.1, "fire_brazier": .6, "hit_brazier": .6,
           "fire_eagle_peak": .8, "hit_eagle_peak": .8, "lightning": .35, "hit_shard": .3, "status_frozen": 1.2, "shatter": 2.5,
           "kill_skiff": 1.0, "kill_shield_ship": 5, "kill_hel_raven": 1.5, "kill_sea_serpent_part": 3, "viking_leap": 6,

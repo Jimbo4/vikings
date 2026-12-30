@@ -7,14 +7,6 @@
     "gap": 0.08,
     "voices": 3
   },
-  "kill_draugr": {
-    "files": [
-      "kill_draugr_1.wav",
-      "kill_draugr_2.wav"
-    ],
-    "gap": 0.08,
-    "voices": 3
-  },
   "kill_eel": {
     "files": [
       "kill_eel_1.wav",

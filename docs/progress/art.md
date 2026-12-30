@@ -30,8 +30,10 @@
    - [x] Guardati nel gioco (c6748ae): mappe nuove 1 e 2, barra con 2 e 5 tacche, stendardo, anteprima e scheda dell'ondata. Nulla da correggere.
    - [x] U2: ali di tutti i volanti e dell'aquila nel verso del volo, piume o membrana frastagliate dietro. Stessi nomi, fotogrammi e perni. Tavola: `art/build/sheet_flyers.png`.
    - [x] U3: `enemies/eel`, `enemies/eel_under`, `ui/enemy_eel`, suono `kill_eel`; `ui/heart` per i cuori.
-   - [ ] Quando DEV ha rinominato l'id: togliere `enemies/draugr`, `ui/enemy_draugr`, `kill_draugr`.
-7. [ ] **Tavola di idee per il gruppo V** (solo bozze): boss finali dei livelli 1 e 2, lupo mannaro, balena, fenice.
+   - [x] Tolti i file del Draugr dopo la rinomina di DEV (8f184fd).
+7. [x] **Tavola di idee per il gruppo V**, in attesa di GM: `uv run pix scene ideas_v`. Bozze in `sprites/next/ideas`, una posa sola, non esportate.
+   - Livello 1, **Re Castoro**: mangia le zattere sulla sua strada, e mentre mangia sta fermo. Livello 2, **Gran Tricheco**: scivola dritto e resta stordito contro la prima sponda o lastra.
+   - Dopo il via libera: tre direzioni e animazioni, misure entro A-08 (lupo e balena oggi larghi 50-54 px invece di 36), coda del castoro da staccare dalla corona, icone e suoni.
 
 **Per DEV, dal gruppo U** (tutto alla scala dell'interfaccia, tranne lo stendardo):
 - **Targa:** `ui/plane` tinta `ink_soft`, alta 35, 3 px sotto il margine sicuro, centrata, 6 px più larga del contenuto per lato. Nome in `saga` 5 px sotto il suo bordo. `ui/boss` a cavallo del bordo sinistro, perno 2 px fuori e 10 px sotto il bordo alto.
@@ -39,7 +41,7 @@
 - **Vita:** `ui/boss_fill`, nove parti, alta 7, dentro la tacca a 3 px da ogni lato: si accorcia da destra, minimo 4 px finché la tacca è viva. Si svuota prima l'ultima tacca a destra.
 - **Tacca spezzata:** `ui/boss_notch_broken` al posto di quella intera (nove parti con il centro vuoto: restano i monconi), `effects/notch_break` una volta con il perno al centro della tacca, `ui/boss_viking` passa da `held` a `saved` (una volta) e poi a `free`. Suono `notch_break`.
 - **Stendardo:** `carried/war_banner` (`idle`) sta dove starebbe la torre: stesso punto `mounts`, tra `_back` e `_front`. Per ogni boss che ha `mounts`; il Kraken non ne ha bisogno. Non va specchiato oltre a ciò che già fa la torre.
-- **Anguilla:** `enemies/eel` con `side`, `down`, `up` (4 fotogrammi invece di 2, stesso perno del Draugr). Sott'acqua `enemies/eel_under`, stesse animazioni: si vede tutto il corpo; `draw_under_water` lo trova già da solo. Di `eel_under` esiste anche `up`, non va capovolto.
+- **Anguilla:** `enemies/eel` con `side`, `down`, `up` (4 fotogrammi invece di 2, stesso perno di prima). Sott'acqua `enemies/eel_under`, stesse animazioni: si vede tutto il corpo; `draw_under_water` lo trova già da solo. Di `eel_under` esiste anche `up`, non va capovolto.
 - **Cuori:** `ui/heart` 5x5, perno al centro, passo 6 px.
 - **Altrove:** `ui/boss` accanto al ritratto nella prossima ondata e nella scheda (nell'angolo copriva metà del Kraken). Con la barra in alto, sopra la testa del boss la barra piccola non serve.
 

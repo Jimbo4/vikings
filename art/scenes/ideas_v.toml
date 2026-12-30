@@ -1,0 +1,221 @@
+# Ideas for group V (docs/backlog.md): two final bosses, werewolf, whale, phoenix. Drafts, not to scale rules yet.
+size = [420, 720]
+origin = [0, 0]
+[[ui]]
+plane = "k"
+rect = [-6, -6, 432, 732]
+[[ui]]
+text = "GRUPPO V: IDEE"
+at = [12, 10]
+font = "saga"
+colour = "6"
+[[ui]]
+plane = "c"
+rect = [8, 30, 196, 152]
+[[ui]]
+text = "RE CASTORO"
+at = [214, 36]
+font = "saga"
+colour = "y"
+[[ui]]
+text = "Boss finale della primavera. Corona di fiori, tovagliolo, molta fame."
+at = [214, 52]
+font = "skald"
+colour = "6"
+width = 196
+[[ui]]
+text = "Trovata: mangia le zattere che chiudono la sua strada. Mentre rosicchia sta fermo 4 secondi, poi passa di lì. Una zattera è un'esca: decidi tu dove si ferma. Quelle con una torre sopra non le tocca."
+at = [214, 80]
+font = "skald"
+colour = "e"
+width = 196
+[[ui]]
+sprite = "spring/raft"
+at = [100, 160]
+animation = "mask"
+frame = 2
+[[ui]]
+sprite = "spring/raft"
+at = [132, 160]
+animation = "mask"
+frame = 10
+[[ui]]
+sprite = "spring/raft"
+at = [164, 160]
+animation = "mask"
+frame = 8
+[[ui]]
+sprite = "ideas/king_beaver"
+at = [68, 138]
+[[ui]]
+plane = "d"
+rect = [8, 188, 196, 152]
+[[ui]]
+text = "GRAN TRICHECO"
+at = [214, 194]
+font = "saga"
+colour = "y"
+[[ui]]
+text = "Boss finale dei ghiacci. Occhialoni, sciarpa e uno slittino troppo piccolo."
+at = [214, 210]
+font = "skald"
+colour = "6"
+width = 196
+[[ui]]
+text = "Trovata: prende la mira, poi scivola dritto a tutta velocità fino alla prima sponda o lastra. Lì sbatte e resta stordito 3 secondi. Le curve che crei con le lastre lo fermano, un canale dritto lo aiuta. La lastra colpita si crepa."
+at = [214, 238]
+font = "skald"
+colour = "e"
+width = 196
+[[ui]]
+line = [30, 194, 30, 226]
+colour = "f"
+step = 1
+[[ui]]
+line = [46, 194, 46, 212]
+colour = "f"
+step = 1
+[[ui]]
+line = [86, 194, 86, 212]
+colour = "f"
+step = 1
+[[ui]]
+line = [102, 194, 102, 226]
+colour = "f"
+step = 1
+[[ui]]
+sprite = "winter/slab"
+at = [146, 300]
+animation = "crack"
+frame = 2
+[[ui]]
+sprite = "winter/slab"
+at = [178, 300]
+animation = "crack"
+frame = 8
+[[ui]]
+sprite = "ideas/great_walrus"
+at = [72, 298]
+[[ui]]
+line = [33, 216, 39, 216]
+colour = "y"
+step = 1
+[[ui]]
+line = [36, 213, 36, 219]
+colour = "y"
+step = 1
+[[ui]]
+line = [69, 202, 75, 202]
+colour = "y"
+step = 1
+[[ui]]
+line = [72, 199, 72, 205]
+colour = "y"
+step = 1
+[[ui]]
+line = [105, 216, 111, 216]
+colour = "y"
+step = 1
+[[ui]]
+line = [108, 213, 108, 219]
+colour = "y"
+step = 1
+[[ui]]
+plane = "c"
+rect = [8, 346, 196, 116]
+[[ui]]
+text = "LUPO MANNARO"
+at = [214, 352]
+font = "saga"
+colour = "y"
+[[ui]]
+text = "Grande, 3 cuori. Nuota poco, si allena molto."
+at = [214, 368]
+font = "skald"
+colour = "6"
+width = 196
+[[ui]]
+text = "Ogni 8 secondi si mette in posa per 1 secondo e mezzo: poi l'onda spegne per 3 secondi le torri a 2 caselle. Gelo o stordimento durante la posa la annullano."
+at = [214, 396]
+font = "skald"
+colour = "e"
+width = 196
+[[ui]]
+sprite = "ideas/werewolf"
+at = [44, 424]
+animation = "down"
+[[ui]]
+sprite = "effects/horn_wave"
+at = [136, 418]
+animation = "play"
+frame = 3
+[[ui]]
+sprite = "ideas/werewolf"
+at = [136, 430]
+animation = "flex"
+[[ui]]
+sprite = "towers/archer"
+at = [184, 444]
+animation = "idle_2"
+multiply = [0.5, 0.48, 0.62]
+[[ui]]
+plane = "c"
+rect = [8, 468, 196, 116]
+[[ui]]
+text = "BALENA"
+at = [214, 474]
+font = "saga"
+colour = "y"
+[[ui]]
+text = "Grande, 3 cuori, molta vita. Sotto è un'ombra che si riconosce subito."
+at = [214, 490]
+font = "skald"
+colour = "6"
+width = 196
+[[ui]]
+text = "Resta sotto più a lungo dell'anguilla, poi deve sfiatare: lo spruzzo avvisa un secondo prima che torni su. Lenta: è il momento di colpirla."
+at = [214, 518]
+font = "skald"
+colour = "e"
+width = 196
+[[ui]]
+sprite = "ideas/whale"
+at = [56, 558]
+animation = "down"
+[[ui]]
+sprite = "ideas/whale"
+at = [146, 558]
+animation = "under"
+[[ui]]
+plane = "c"
+rect = [8, 590, 196, 116]
+[[ui]]
+text = "FENICE"
+at = [214, 596]
+font = "saga"
+colour = "y"
+[[ui]]
+text = "Rara, vola. Attraversa il fiordo e se ne va: non fa danni."
+at = [214, 612]
+font = "skald"
+colour = "6"
+width = 196
+[[ui]]
+text = "Se la abbatti lascia una coda di fenice: vola sulla spiaggia e un vichingo caduto si rialza. Con la ciurma al completo diventa oro."
+at = [214, 640]
+font = "skald"
+colour = "e"
+width = 196
+[[ui]]
+sprite = "ideas/phoenix"
+at = [50, 684]
+[[ui]]
+line = [92, 650, 128, 650]
+colour = "y"
+step = 5
+[[ui]]
+sprite = "ideas/phoenix_feather"
+at = [112, 648]
+[[ui]]
+sprite = "vikings/viking_03"
+at = [166, 664]
