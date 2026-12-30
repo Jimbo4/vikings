@@ -295,3 +295,9 @@ QA (b9dec70) ha misurato che +25% di portata non basta al bot per vincere di pi�
 **Data:** 30/12/2026. L'utente ha confrontato le due versioni (`compare_views`) e ha scelto **A, tre quarti**. Il riferimento è la metà A di quell'immagine, con la regola "Prospettiva" di `art/STYLE.md`. La vista dall'alto si abbandona e le sue bozze si tolgono.
 - Unica differenza dall'esempio: il cappuccio dell'Arciere cambia colore, perché il verde si perde sull'erba.
 - Il gruppo S esce prima, con la grafica attuale. Gli asset nuovi entrano nel gioco **tutti insieme**, per non mescolare due prospettive (A-09).
+
+## D-044: valori del gruppo S
+Rapporto di QA in `qa/reports/m2-group-s.md` (416da8f). **Proposta accettata per intero**, compresi Arciere più forte e Picco dell'aquila meno: con un sorteggio, nessuna torre deve decidere da sola la partita.
+- **G-29 è soddisfatto:** con le rotte casuali le zattere valgono 24 punti a difficile, senza toccare `raft_reach`.
+- Difficile al 62% resta così; se all'utente sembra facile si alza il solo `hp_factor` di difficile.
+- **Non misurati:** Yggdrasil con Quercia sacra e Corno di guerra nel sorteggio, un'élite o una runa da sola. Si provano nel prossimo giro unico, insieme al gruppo G.
