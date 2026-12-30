@@ -1,0 +1,96 @@
+# The tail of the serpent, with its fluke.
+size = [34, 30]
+pivot = [17, 17]
+size_class = "segment"
+body = ["hump", "fluke", "fluke_side"]
+[parts.foam]
+outline = ""
+grid = """
+.......ffffffffff.......
+....ffffffffffffffff....
+..ffffffffffffffffffff..
+.ffffffffffffffffffffff.
+ffffffffffffffffffffffff
+ffffffffffffffffffffffff
+ffffffffffffffffffffffff
+.ffffffffffffffffffffff.
+..ffffffffffffffffffff..
+....ffffffffffffffff....
+.......ffffffffff.......
+"""
+[parts.foam_2]
+outline = ""
+grid = """
+.....ffffffffff.....
+...ffffffffffffff...
+.ffffffffffffffffff.
+ffffffffffffffffffff
+ffffffffffffffffffff
+ffffffffffffffffffff
+.ffffffffffffffffff.
+...ffffffffffffff...
+.....ffffffffff.....
+"""
+[parts.hump]
+grid = """
+....CCCCCC....
+..CCCCCCCCCC..
+.CCCCCCCCCCCC.
+.CCCCCCCCCCCC.
+CCCCCCCCCCCCCC
+CCCCCCCCCCCCCC
+CCCCCCCCCCCCCC
+CCCCCCCCCCCCCC
+BCCCCCCCCCCCCB
+BBCCCCCCCCCCBB
+BBBBCCCCCCBBBB
+BBBBBBBBBBBBBB
+.BBBBBBBBBBBB.
+.BBBBBBBBBBBB.
+..BBBBBBBBBB..
+....BBBBBB....
+"""
+[parts.fin]
+grid = """
+.jj.
+jjjj
+jjjj
+jjjj
+.jj.
+"""
+[parts.fluke]
+grid = """
+jj....jj
+jjj..jjj
+jjjjjjjj
+.jjjjjj.
+..jjjj..
+"""
+[parts.fluke_side]
+grid = """
+jjj...
+jjjj..
+.jjjj.
+..jjjj
+.jjjj.
+jjjj..
+jjj...
+"""
+[animations.side]
+fps = 3
+frames = [
+  [["foam", 5, 13], ["fluke_side", 5, 6], ["hump", 10, 5], ["fin", 16, 7]],
+  [["foam_2", 7, 14], ["fluke_side", 5, 7], ["hump", 10, 6], ["fin", 16, 8]],
+]
+[animations.down]
+fps = 3
+frames = [
+  [["foam", 5, 14], ["fluke", 13, 2], ["hump", 10, 6], ["fin", 15, 10]],
+  [["foam_2", 7, 15], ["fluke", 13, 3], ["hump", 10, 7], ["fin", 15, 11]],
+]
+[animations.up]
+fps = 3
+frames = [
+  [["foam", 5, 13], ["hump", 10, 3], ["fin", 15, 5], ["fluke", 13, 15]],
+  [["foam_2", 7, 14], ["hump", 10, 4], ["fin", 15, 6], ["fluke", 13, 16]],
+]

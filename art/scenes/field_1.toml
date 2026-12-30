@@ -23,112 +23,110 @@ size = [270, 454]
 origin = [3, -18]
 joined = true
 rafts = [[[5, 10], [6, 10]], [[4, 4]]]
-effect = []
 ui = []
 [anchors]
 panel = [0, 454]
 [[object]]
 sprite = "spearman"
-cell = [1, 7]
-animation = "idle_1"
-offset = [0, 5]
-[[object]]
-sprite = "archer"
-cell = [0, 8]
+cell = [3, 10]
 animation = "idle_2"
 offset = [0, 5]
 [[object]]
-sprite = "catapult"
-cell = [1, 9]
-animation = "idle_3"
+sprite = "archer"
+cell = [7, 7]
+animation = "idle_1"
 offset = [0, 5]
 [[object]]
-sprite = "stone_idol"
-cell = [0, 10]
-animation = "idle_1"
+sprite = "catapult"
+cell = [5, 14]
+animation = "idle_3"
 offset = [0, 5]
 [[object]]
 sprite = "storm_totem"
-cell = [1, 11]
-animation = "idle_2"
-offset = [0, 5]
-[[object]]
-sprite = "brazier"
-cell = [2, 11]
-animation = "idle_3"
-offset = [0, 5]
-[[object]]
-sprite = "eagle_peak"
-cell = [3, 7]
-animation = "idle_1"
-offset = [0, 5]
-[[object]]
-sprite = "sacred_oak"
-cell = [5, 8]
-animation = "idle_2"
-offset = [0, 5]
-[[object]]
-sprite = "war_horn"
-cell = [6, 8]
-animation = "idle_3"
-offset = [0, 5]
-[[object]]
-sprite = "spearman"
-cell = [5, 14]
-animation = "idle_2"
-offset = [0, 5]
-[[object]]
-sprite = "archer"
-cell = [6, 13]
-animation = "idle_3"
-offset = [0, 5]
-[[object]]
-sprite = "catapult"
 cell = [5, 10]
-animation = "idle_1"
+animation = "idle_2"
 offset = [0, 5]
 [[object]]
 sprite = "stone_idol"
 cell = [9, 10]
-animation = "idle_2"
-offset = [0, 5]
-[[object]]
-sprite = "storm_totem"
-cell = [10, 11]
-animation = "idle_3"
-offset = [0, 5]
-[[object]]
-sprite = "brazier"
-cell = [9, 13]
 animation = "idle_1"
 offset = [0, 5]
 [[object]]
-sprite = "eagle_peak"
-cell = [10, 13]
+sprite = "brazier"
+cell = [2, 11]
 animation = "idle_2"
 offset = [0, 5]
 [[object]]
 sprite = "sacred_oak"
-cell = [3, 10]
-animation = "idle_3"
-offset = [0, 5]
-[[object]]
-sprite = "war_horn"
 cell = [6, 14]
 animation = "idle_1"
 offset = [0, 5]
 [[object]]
 sprite = "skiff"
-cell = [5, 3.2]
+cell = [4.6, 2.2]
 animation = "down"
+frame = 0
 [[object]]
-sprite = "skiff"
-cell = [7, 11.6]
-animation = "side"
+sprite = "shield_ship"
+cell = [5.3, 4.2]
+animation = "down"
+frame = 0
 [[object]]
-sprite = "skiff"
-cell = [3.4, 5.2]
+sprite = "draugr"
+cell = [3.2, 6.2]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "fire_ship"
+cell = [7.7, 8.8]
+animation = "up"
+frame = 0
+[[object]]
+sprite = "shaman_boat"
+cell = [3.4, 8.4]
 animation = "side"
+frame = 1
+[[object]]
+sprite = "sea_serpent_tail"
+cell = [4.3, 11.7]
+animation = "side"
+frame = 0
+[[object]]
+sprite = "sea_serpent_body"
+cell = [5.2, 11.7]
+animation = "side"
+frame = 1
+[[object]]
+sprite = "sea_serpent_head"
+cell = [6.3, 11.7]
+animation = "side"
+frame = 0
+[[object]]
+sprite = "draugr"
+cell = [8.2, 12.4]
+animation = "side"
+frame = 1
+[[object]]
+sprite = "hel_raven"
+cell = [1.8, 4.6]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "hel_raven"
+cell = [8.6, 6.2]
+animation = "side"
+frame = 1
+flip = true
+[[object]]
+sprite = "hel_drake"
+cell = [2.7, 14.3]
+animation = "side"
+frame = 3
+[[object]]
+sprite = "smuggler"
+cell = [8, 4.2]
+animation = "side"
+frame = 0
 flip = true
 [[object]]
 sprite = "viking_03"
@@ -180,3 +178,6 @@ sprite = "viking_10"
 animation = "idle"
 frame = 1
 at = [247, 415]
+[[effect]]
+sprite = "sunk"
+cell = [8.4, 7.4]

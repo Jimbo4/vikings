@@ -1,0 +1,88 @@
+# A coil of the serpent: back above, flank in front, foam where it enters the water.
+size = [34, 30]
+pivot = [17, 17]
+size_class = "segment"
+body = ["hump"]
+[parts.foam]
+outline = ""
+grid = """
+..........ffffffffffff..........
+......ffffffffffffffffffff......
+....ffffffffffffffffffffffff....
+..ffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffff..
+....ffffffffffffffffffffffff....
+......ffffffffffffffffffff......
+..........ffffffffffff..........
+"""
+[parts.foam_2]
+outline = ""
+grid = """
+........ffffffffffff........
+.....ffffffffffffffffff.....
+...ffffffffffffffffffffff...
+.ffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffff.
+...ffffffffffffffffffffff...
+.....ffffffffffffffffff.....
+........ffffffffffff........
+"""
+[parts.hump]
+grid = """
+.......CCCCCCCCCC.......
+.....CCCCCCCCCCCCCC.....
+...CCCCCCCCCCCCCCCCCC...
+..CCCCCCCCCCCCCCCCCCCC..
+.CCCCCCCCCCCCCCCCCCCCCC.
+.CCCCCCCCCCCCCCCCCCCCCC.
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+BBCCCCCCCCCCCCCCCCCCCCBB
+BBBCCCCCCCCCCCCCCCCCCBBB
+BBBBBCCCCCCCCCCCCCCBBBBB
+BBBBBBBCCCCCCCCCCBBBBBBB
+.BBBBBBBBBBBBBBBBBBBBBB.
+.BBBBBBBBBBBBBBBBBBBBBB.
+..BBBBBBBBBBBBBBBBBBBB..
+...BBBBBBBBBBBBBBBBBB...
+.....BBBBBBBBBBBBBB.....
+.......BBBBBBBBBB.......
+"""
+[parts.fin]
+grid = """
+.jj.
+jjjj
+jjjj
+jjjj
+.jj.
+"""
+[animations.side]
+fps = 3
+frames = [
+  [["foam", 1, 13], ["hump", 5, 3], ["fin", 10, 6], ["fin", 19, 6]],
+  [["foam_2", 3, 14], ["hump", 5, 4], ["fin", 10, 7], ["fin", 19, 7]],
+]
+[animations.down]
+fps = 3
+frames = [
+  [["foam", 1, 13], ["hump", 5, 3], ["fin", 15, 4], ["fin", 15, 10]],
+  [["foam_2", 3, 14], ["hump", 5, 4], ["fin", 15, 5], ["fin", 15, 11]],
+]
+[animations.up]
+fps = 3
+frames = [
+  [["foam", 1, 13], ["hump", 5, 3], ["fin", 15, 4], ["fin", 15, 10]],
+  [["foam_2", 3, 14], ["hump", 5, 4], ["fin", 15, 5], ["fin", 15, 11]],
+]

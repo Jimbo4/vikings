@@ -28,6 +28,61 @@ ui = []
 [anchors]
 panel = [0, 454]
 [[object]]
+sprite = "eagle_peak"
+cell = [1, 7]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "war_horn"
+cell = [2, 11]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
+sprite = "archer"
+cell = [8, 12]
+animation = "idle_3"
+offset = [0, 5]
+[[object]]
+sprite = "flagship"
+cell = [5, 4]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "raven_chief"
+cell = [3, 9]
+animation = "down"
+frame = 1
+[[object]]
+sprite = "elder_drake"
+cell = [7.4, 10]
+animation = "side"
+frame = 1
+[[object]]
+sprite = "sea_serpent_head"
+cell = [4.6, 12.6]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "sea_serpent_body"
+cell = [4.6, 11.7]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "sea_serpent_tail"
+cell = [4.6, 10.8]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "shield_ship"
+cell = [5, 14]
+animation = "side"
+frame = 0
+[[object]]
+sprite = "hel_drake"
+cell = [8, 6.4]
+animation = "down"
+frame = 0
+[[object]]
 sprite = "viking_03"
 animation = "idle"
 frame = 0

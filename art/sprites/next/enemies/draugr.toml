@@ -1,0 +1,101 @@
+# Drowned swimmer: soaked hair above, face in front, arms out of the foam.
+extends = "../_people"
+size = [34, 34]
+pivot = [17, 24]
+size_class = "swimmer"
+body = ["head", "hair", "hair_back", "chest", "arm", "arm_up"]
+[parts.head]
+swap = { T = "G", K = "F" }
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.hair]
+grid = """
+.BBBBBBBB.
+BBBBBBBBBB
+BBBBBBBBBB
+BBBBBBBBBB
+BB......BB
+BB......BB
+"""
+[parts.hair_back]
+grid = """
+.BBBBBBBB.
+BBBBBBBBBB
+BBBBBBBBBB
+BBBBBBBBBB
+BBBBBBBBBB
+BBBBBBBBBB
+BBBBBBBBBB
+BBBBBBBBBB
+.BB.BB.BB.
+"""
+[parts.chest]
+grid = """
+1111111111
+1111111111
+1111111111
+1111111111
+"""
+[parts.arm]
+grid = """
+..GGGG
+.GGGGG
+GGGG..
+GGG...
+GG....
+"""
+[parts.arm_up]
+grid = """
+GGG...
+GGGG..
+.GGGG.
+..GGGG
+...GGG
+"""
+[parts.foam]
+outline = ""
+grid = """
+........ffffffffffff........
+....ffffffffffffffffffff....
+..ffffffffffffffffffffffff..
+.ffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffff.
+..ffffffffffffffffffffffff..
+....ffffffffffffffffffff....
+........ffffffffffff........
+"""
+[parts.front]
+outline = ""
+grid = """
+ffffffffffffff
+ffffffffffffff
+..ffffffffff..
+"""
+[animations.side]
+fps = 3
+frames = [
+  [["foam", 3, 18], ["chest", 12, 19], ["head", 14, 12], ["hair", 12, 9], ["arm", 22, 17, "flip"], ["front", 10, 24]],
+  [["foam", 3, 18], ["chest", 12, 19], ["head", 14, 12], ["hair", 12, 9], ["arm_up", 22, 12, "flip"], ["front", 10, 24]],
+]
+[animations.down]
+fps = 3
+frames = [
+  [["foam", 3, 18], ["arm", 6, 17], ["arm_up", 22, 13, "flip"], ["chest", 12, 19], ["head", 13, 12], ["hair", 12, 9], ["front", 10, 24]],
+  [["foam", 3, 18], ["arm_up", 6, 13], ["arm", 22, 17, "flip"], ["chest", 12, 19], ["head", 13, 12], ["hair", 12, 9], ["front", 10, 24]],
+]
+[animations.up]
+fps = 3
+frames = [
+  [["foam", 3, 18], ["arm", 6, 17], ["arm_up", 22, 13, "flip"], ["chest", 12, 19], ["hair_back", 12, 9], ["front", 10, 24]],
+  [["foam", 3, 18], ["arm_up", 6, 13], ["arm", 22, 17, "flip"], ["chest", 12, 19], ["hair_back", 12, 9], ["front", 10, 24]],
+]

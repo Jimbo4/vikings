@@ -1,0 +1,205 @@
+# Head of the fjord serpent: skull and crest from above, eyes and jaw in front.
+size = [38, 46]
+pivot = [19, 36]
+size_class = "segment"
+body = ["skull", "skull_up", "skull_side", "jaw", "jaw_side"]
+[parts.foam]
+outline = ""
+grid = """
+...........ffffffffffff...........
+......ffffffffffffffffffffff......
+....ffffffffffffffffffffffffff....
+..ffffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffff..
+....ffffffffffffffffffffffffff....
+......ffffffffffffffffffffff......
+...........ffffffffffff...........
+"""
+[parts.foam_2]
+outline = ""
+grid = """
+.........ffffffffffff.........
+.....ffffffffffffffffffff.....
+...ffffffffffffffffffffffff...
+.ffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffff.
+...ffffffffffffffffffffffff...
+.....ffffffffffffffffffff.....
+.........ffffffffffff.........
+"""
+[parts.neck]
+grid = """
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBB
+...BBBBBBBBBBBB...
+"""
+[parts.jaw]
+grid = """
+BBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBB
+.BBBBBBBBBBBBBBBBBB.
+..BBBBBBBBBBBBBBBB..
+...BBBBBBBBBBBBBB...
+"""
+[parts.skull]
+grid = """
+.......CCCCCCCCCC.......
+....CCCCCCCCCCCCCCCC....
+...CCCCCCCCCCCCCCCCCC...
+..CCCCCCCCCCCCCCCCCCCC..
+.CCCCCCCCCCCCCCCCCCCCCC.
+.CCCCCCCCCCCCCCCCCCCCCC.
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+..CCCCCCCCCCCCCCCCCCCC..
+...CCCCCCCCCCCCCCCCCC...
+...CCCCCCCCCCCCCCCCCC...
+....CCCCCCCCCCCCCCCC....
+....CCCCCCCCCCCCCCCC....
+.....CCCCCCCCCCCCCC.....
+.....CCCCCCCCCCCCCC.....
+......CCCCCCCCCCCC......
+......CCCCCCCCCCCC......
+"""
+[parts.horn]
+grid = """
+jj....
+jjj...
+.jjjj.
+..jjjj
+...jjj
+"""
+[parts.fin]
+grid = """
+.jj.
+jjjj
+jjjj
+jjjj
+.jj.
+"""
+[parts.eye]
+grid = """
+FFFF
+FFKK
+FFKK
+"""
+[parts.nose]
+outline = ""
+grid = """
+BB..BB
+BB..BB
+"""
+[parts.teeth]
+outline = ""
+grid = """
+66...66
+66...66
+66...66
+"""
+[parts.skull_up]
+grid = """
+......CCCCCCCCCCCC......
+......CCCCCCCCCCCC......
+.....CCCCCCCCCCCCCC.....
+.....CCCCCCCCCCCCCC.....
+....CCCCCCCCCCCCCCCC....
+....CCCCCCCCCCCCCCCC....
+...CCCCCCCCCCCCCCCCCC...
+...CCCCCCCCCCCCCCCCCC...
+..CCCCCCCCCCCCCCCCCCCC..
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCC
+.CCCCCCCCCCCCCCCCCCCCCC.
+.CCCCCCCCCCCCCCCCCCCCCC.
+..CCCCCCCCCCCCCCCCCCCC..
+...CCCCCCCCCCCCCCCCCC...
+....CCCCCCCCCCCCCCCC....
+.......CCCCCCCCCC.......
+"""
+[parts.skull_side]
+grid = """
+.....CCCCCC.................
+...CCCCCCCC.................
+..CCCCCCCCCC................
+.CCCCCCCCCCCCCCCCCCC........
+.CCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCC
+.CCCCCCCCCCCCCCCCCCCCCCCCCCC
+.CCCCCCCCCCCCCCCCCCCCCCCCCCC
+..CCCCCCCCCCCCCCCCCCCCCCCCCC
+...CCCCCCCCCCCCCCCCC........
+.....CCCCCCC................
+............................
+"""
+[parts.jaw_side]
+grid = """
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+..BBBBBBBBBBBBBBBBBBBB..
+..BBBBBBBBBBBBBBBBBBBB..
+"""
+[parts.horn_side]
+grid = """
+jjj....
+jjjjj..
+..jjjjj
+....jjj
+"""
+[parts.nostril]
+outline = ""
+grid = """
+BB
+BB
+"""
+[animations.side]
+fps = 3
+frames = [
+  [["foam", 2, 31], ["neck", 7, 25], ["jaw_side", 11, 24], ["skull_side", 6, 11], ["horn_side", 3, 10], ["horn_side", 2, 17], ["fin", 11, 14], ["eye", 19, 17], ["nostril", 29, 16], ["teeth", 26, 26]],
+  [["foam_2", 4, 32], ["neck", 7, 26], ["jaw_side", 11, 25], ["skull_side", 6, 12], ["horn_side", 3, 11], ["horn_side", 2, 18], ["fin", 11, 15], ["eye", 19, 18], ["nostril", 29, 17], ["teeth", 26, 27]],
+]
+[animations.down]
+fps = 3
+frames = [
+  [["foam", 2, 31], ["neck", 10, 26], ["jaw", 9, 26], ["horn", 3, 8], ["horn", 29, 8, "flip"], ["skull", 7, 9], ["fin", 17, 6], ["fin", 17, 13], ["eye", 9, 19], ["eye", 25, 19, "flip"], ["nose", 16, 24], ["teeth", 15, 29]],
+  [["foam_2", 4, 32], ["neck", 10, 27], ["jaw", 9, 27], ["horn", 3, 9], ["horn", 29, 9, "flip"], ["skull", 7, 10], ["fin", 17, 7], ["fin", 17, 14], ["eye", 9, 20], ["eye", 25, 20, "flip"], ["nose", 16, 25], ["teeth", 15, 30]],
+]
+[animations.up]
+fps = 3
+frames = [
+  [["foam", 2, 29], ["neck", 10, 24], ["skull_up", 7, 8], ["horn", 3, 21], ["horn", 29, 21, "flip"], ["fin", 17, 15], ["fin", 17, 22]],
+  [["foam_2", 4, 30], ["neck", 10, 25], ["skull_up", 7, 9], ["horn", 3, 22], ["horn", 29, 22, "flip"], ["fin", 17, 16], ["fin", 17, 23]],
+]
