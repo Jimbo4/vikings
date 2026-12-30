@@ -2,7 +2,7 @@
 
 **Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf). T2 online (2093efb).
 
-**In corso:** gruppo U (`docs/m2.md`, D-054), un commit per passo.
+**Finito e provato, da pubblicare:** gruppo U (`docs/m2.md`, D-054, D-057), codice in 70b0752.
 1. [x] Boss a tacche: `hp_factor` del guardiano, `Enemy.notches`, evento `notch_broken`, barra in alto (`src/ui/boss_bar.gd`, sotto `BattleLayout.safe_top`), reazione di un vichingo (`viking.all.cheer`), testi. `summary()` ha `left` e `bosses` per QA.
 2. [x] Medio e difficile secondo `qa/reports/m2-medium-shape.md`: la forma comune in `data/shapes.json`, i duelli nel livello.
 3. [x] Mappe 1 e 2 con stretti (`tools/straits.gd`): tre barriere, ognuna con uno stretto da una casella vicino e un'apertura lontana. Da 22 passi in media a 30 con uno stretto chiuso, 33-35 con due.
@@ -17,11 +17,13 @@
 4. [ ] Dopo l'uscita di U: la fenice annunciata da una piuma infuocata nell'anteprima dell'ondata e presa di mira per prima da chi colpisce i volanti (richiesta di GM, dettagli in `docs/m2.md`); ondate, `visitor` nei tre livelli, pagine dell'Edda (frasi `good`/`bad`, `pose` e simili in `RealTime.SECONDS`), annunci, `effects/stars` sopra le torri spente al posto del fumo. Poi avvisare QA.
 5. [ ] Valori e prova finale unica.
 
-**Prossimo passo:** aspettare GM; i valori di QA per U passano avanti appena arrivano (passo 4 di U, che aspetta il giro di QA e i valori di GM). Gli eventuali pareri dell'utente passano avanti.
+**Prossimo passo:** la pubblicazione di U la lancia GM; poi il passo 4 di V. I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
 **Velocità di T2:** sul Mac 80 nemici 20,3 ms a fotogramma contro 23,1 della versione precedente, misurate una dopo l'altra con altri processi attivi. Nel browser, campo pieno con il Kraken e processore rallentato 4 volte: 60 fps; rallentato 10 volte: 37, come prima. Con la macchina carica i valori oscillano del doppio: confrontare sempre le due versioni alternate.
+
+**Velocità di U sul web:** campo pieno con Kraken e 45 nemici, uguale alla versione online (2093efb): 60 fps con processore rallentato 10 volte, 30 a 20 volte, 16 a 30. La scena di prova va messa in `PHASE_LAB` con nemici lenti, altrimenti la partita finisce e si misura uno schermo fermo.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
