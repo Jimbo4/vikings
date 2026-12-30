@@ -107,6 +107,7 @@ bindrune.long_wave.numbers,Sweeps whoever is within {radius} cells behind,Travol
 encyclopedia.title,Lost Edda,Edda perduta
 encyclopedia.heading,The Lost Edda,L'Edda perduta
 encyclopedia.count,{known} pages of {all},{known} pagine su {all}
+encyclopedia.count_one,1 page of {all},1 pagina su {all}
 encyclopedia.towers,Towers,Torri
 encyclopedia.enemies,Monsters,Mostri
 encyclopedia.runes,Runes,Rune

@@ -71,6 +71,17 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	_choose("level_easy")
 	check(_battle._cover == null, "the match starts")
 	check(_player.has_text(tr("viking.viking_09.name")) and _player.has_text(tr("story.fjord_01.1")), "somebody tells the story")
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = _battle.layout.panel.get_center()
+	_screen.push_input(press)
+	check(_player.has_text(tr("story.fjord_01.1")), "it goes on when the finger is lifted")
+	press = press.duplicate()
+	press.pressed = false
+	press.position = Vector2(-1, -1)
+	_screen.push_input(press)
+	_battle.tell_story()
 	equal(_player.hear_story(), ["viking_09", "viking_09"] as Array[String], "in two sentences")
 	check(_battle.explained == null and _battle.placement == null, "touches do nothing else")
 	equal(_battle.simulation.state.difficulty, Difficulty.EASY, "difficulty")

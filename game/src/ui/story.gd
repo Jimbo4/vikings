@@ -45,8 +45,10 @@ static func _key(level: String, index: int) -> String:
 	return "story.%s.%d" % [level, index]
 
 
+## At the release: a finger sends two presses, one of them as a mouse, and the second
+## would reach the card behind a story that has just ended.
 func _gui_input(event: InputEvent) -> void:
-	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed):
 		return
 	accept_event()
 	_battle.sounds.play("ui_tap")

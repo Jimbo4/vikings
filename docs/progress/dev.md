@@ -12,13 +12,15 @@
 - [x] 6b) livelli a rettangoli (`level_cards*`), via la carta nautica
 - [x] 6c) Yggdrasil che si scopre (`tree_1`-`3`), `TREE_SEASON` alzato, via la riassegnazione
 - [x] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
-- [ ] 7) prova finale unica: avvio vero e browser
+- [x] 7) prova finale unica: avvio vero e browser
 
-**Prossimo passo:** il primo passo senza segno qui sopra. I valori di oro e vita li corregge QA dopo il passo 4.
+**Prossimo passo:** aspettare GM: esito del gruppo S, valori di QA, prospettiva scelta dall'utente (poi svuotare `src/view/stand_ins.gd`).
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
+- Un dito manda due pressioni (mouse simulato e tocco vero): ciò che si chiude con un tocco va chiuso al rilascio, altrimenti la seconda arriva a quello che c'è sotto (era successo con la storia).
+- `tests/qa/real_launch.gd` va adeguato da QA a schede dei livelli e storia; provato con una copia adattata fuori dal repository.
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
 - Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna torri e nemici (prospettiva ancora da scegliere). Arciere e Totem cambiano un colore, per non sembrare Lanciere e Quercia.
 - Livelli: `LevelsScreen` (scorrimento) e `LevelCard` (una scheda, con le viste vere della partita ferme all'inizio). Un livello di `voyage.json` senza dati ha una mappa finta e "In arrivo".

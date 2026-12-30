@@ -48,7 +48,7 @@ func build() -> void:
 	var all: Array[Array] = EddaScreen.entries(_content)
 	var known: int = all.filter(func(entry: Array) -> bool: return _seen.has(entry[0], entry[1])).size()
 	EddaPage.ink(UiKit.title(self, Vector2(LEFT, _paper.position.y + 14.0), tr("encyclopedia.heading")), Palette.WINE)
-	EddaPage.ink(UiKit.line(self, Vector2(LEFT, _paper.position.y + 27.0), tr("encyclopedia.count").format({"known": known, "all": all.size()})), Palette.WOOD_DARK)
+	EddaPage.ink(UiKit.line(self, Vector2(LEFT, _paper.position.y + 27.0), tr("encyclopedia.count_one" if known == 1 else "encyclopedia.count").format({"known": known, "all": all.size()})), Palette.WOOD_DARK)
 	for kind: String in EddaScreen.CHAPTERS:
 		_add_chapter(kind, all)
 
