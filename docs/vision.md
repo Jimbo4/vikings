@@ -37,7 +37,7 @@ Cambiano le regole, non solo la vita dei nemici.
 | | Facile | Medio | Difficile |
 |---|---|---|---|
 | Per chi | Chi impara o vuole rilassarsi | L'esperienza di riferimento | Chi ha già una build in testa |
-| Nemici | Meno numerosi, meno resistenti | Tutti i tipi del livello | Ondate con combinazioni nuove e nemici corazzati |
+| Nemici | Meno numerosi, meno resistenti | Tutti i tipi del livello | Ondate con combinazioni nuove e nemici più resistenti |
 | Aiuti | Un po' d'oro in più | Nessuno | Zattere più care |
 
 Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio. Ogni livello si apre vincendo il precedente a qualsiasi difficoltà.
@@ -84,7 +84,7 @@ Il punto di partenza sono le torri di Viking Defense, reinterpretate con nomi, a
 
 | Torre | ID | Bersagli | Forma d'attacco | Ispirazione | Quando |
 |---|---|---|---|---|---|
-| **Lanciere** | `spearman` | galleggianti | Lancia rapida su un bersaglio, debole contro le armature | Watchtower | da subito, sempre |
+| **Lanciere** | `spearman` | galleggianti | Lancia rapida su un bersaglio alla volta | Watchtower | da subito, sempre |
 | **Arciere** | `archer` | volanti | Frecce rapide verso l'alto | Sacred Oak | estratta, risponde ai **volanti** |
 | **Catapulta** | `catapult` | galleggianti, sommersi | Masso ad arco, colpisce un'area, manca i veloci | Catapult | estratta, risponde ai **sommersi** |
 | **Idolo di pietra** | `stone_idol` | galleggianti, volanti | Sguardo che insegue e **rallenta**; poco danno | Stone Head | estratta |
@@ -119,7 +119,7 @@ In alcune ondate **un nemico è d'élite**: più grosso, con la runa che brilla 
 | Laguz | **Sommerso:** si immerge e riemerge di continuo |
 | Raidho | **Sfuggente:** scarta di lato, e i colpi che non inseguono spesso lo mancano |
 | Ansuz | **Velato:** le torri lo vedono solo a metà della loro portata |
-| Uruz | **Possente:** molta più vita e armatura, ma lento |
+| Uruz | **Possente:** moltissima vita, ma lento |
 
 - La runa cade dove muore l'élite e vola da sola nella **sacca**, nel pannello. Da lì si trascina su una torre, in qualsiasi momento, anche durante l'ondata o in pausa.
 - Se l'élite arriva a riva, chi gli salta addosso recupera la runa: la si ottiene lo stesso, ma è costata vichinghi.
@@ -144,7 +144,7 @@ In alcune ondate **un nemico è d'élite**: più grosso, con la runa che brilla 
 | Laguz (acqua) | Il colpo bagna e spinge | M2 |
 | Raidho (viaggio) | Il colpo insegue il bersaglio, e la torre tira più in fretta | subito |
 | Ansuz (Odino) | **Raddoppia la portata** della torre; una seconda copia la porta a due volte e mezzo | gruppo T |
-| Uruz (forza) | Il colpo fa molto più danno e sente meno le armature | subito |
+| Uruz (forza) | Il colpo fa molto più danno | subito |
 | Fehu, Jera, Gebo, Perthro, Nauthiz | Oro, crescita, scambio, caso, disperazione | dopo |
 
 ### Reazioni
@@ -223,7 +223,7 @@ I nemici si dividono in **classi**: grandezza e modo di muoversi dicono subito c
 | Classe | Nemico | Quota | Domanda alla difesa | Vichinghi persi | Milestone |
 |---|---|---|---|---|---|
 | Piccoli | Barchino | galleggiante | Hai abbastanza colpi? | 1 | M1 |
-| Grandi | Nave scudata | galleggiante | Hai colpi pesanti? L'armatura toglie danno a ogni colpo | 2 | M1 |
+| Grandi | Nave scudata | galleggiante | Hai abbastanza danno? Tantissima vita, e ogni colpo conta per intero (D-049) | 2 | M1 |
 | A pezzi | **Serpente del fiordo** | galleggiante | Sai colpire più punti insieme? | 1 o 2 | M1 |
 | Volanti piccoli | Corvo di Hel | volante | Copri l'aria? Arrivano a stormi | 1 | M1 |
 | Volanti grandi | **Drago di Hel** | volante | Hai danno contro l'aria, non solo copertura? | 2 | M1 |
@@ -276,7 +276,7 @@ Idee conservate, da riprendere solo se la 1.0 piace. Non si progettano ora:
 Dopo il titolo, tre scelte: **Livelli**, **Yggdrasil**, **Edda perduta**.
 
 - **Livelli:** titolo "Scegli il livello", il nome del livello e le **tre difficoltà sempre visibili**, ognuna con i rubini che si guadagnano. Due frecce, a sinistra e a destra, dicono che ce ne sono altri; si può anche scorrere (D-048). Lo sfondo è un'illustrazione semplice che racconta il luogo, non la mappa vera.
-- **Edda perduta** (`The Lost Edda`): il vecchio libro delle saghe, con pagine di pergamena consumate che si **sfogliano**. Raccoglie torri, mostri, rune e fusioni; ciò che non si è ancora visto è una pagina strappata. Ogni pagina mostra il disegno animato e i **numeri veri**, letti dai dati del gioco: danno, cadenza, portata, quote ed effetti per ogni grado; vita, armatura, velocità e vichinghi persi per i nemici; valori delle rune ai due livelli. Niente battute: qui si viene a capire.
+- **Edda perduta** (`The Lost Edda`): il vecchio libro delle saghe, con pagine di pergamena consumate che si **sfogliano**. Raccoglie torri, mostri, rune e fusioni; ciò che non si è ancora visto è una pagina strappata. Ogni pagina mostra il disegno animato e i **numeri veri**, letti dai dati del gioco: danno, cadenza, portata, quote ed effetti per ogni grado; vita, velocità e vichinghi persi per i nemici; valori delle rune ai due livelli. Niente battute: qui si viene a capire.
 
 ## Un mondo per livello
 

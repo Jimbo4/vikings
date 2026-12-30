@@ -334,3 +334,10 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Il vulcano** va al terzo livello, i ciliegi al primo.
 - Decadono la mappa vera come sfondo della scelta e il tocco per far apparire le difficoltà (D-042), `raft_reach` (D-040), l'aumento dei prezzi.
 - Il livello 3 non è uscito da solo: i suoi valori dipendono da questi cambi.
+
+## D-049: niente più armature
+**Data:** 30/12/2026. Per l'utente i nemici con gli scudi sono frustranti: sembrano invulnerabili. È vero, l'armatura 12 toglieva 12 danni a ogni colpo e una lancia ne fa 6.
+- **L'armatura sparisce da tutto il gioco**, non solo dalle navi: Drago, Drago anziano ed élite di Uruz avevano lo stesso difetto in piccolo. Ogni colpo toglie sempre il danno che dichiara: una regola in meno da spiegare.
+- Al suo posto **più vita**. Partenza: Nave scudata 165 → 260, Ammiraglia 135 → 320, élite di Uruz da x3 a x3,5; i draghi restano come sono. Corregge QA.
+- Uruz fa solo più danno. La Catapulta resta la risposta ai gruppi e ai congelati, non alle armature.
+- Sostituisce l'armatura della Nave scudata decisa in D-035 e D-040.
