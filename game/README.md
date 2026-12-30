@@ -143,7 +143,7 @@ Ogni evento ha `type` e `tick`.
 | `rune_offered`, `rune_chosen`, `rune_inscribed`, `bindrune_discovered` | dati della runa |
 | `match_ended` | `won`, `vikings` |
 
-`source` vale `shot`, `shard`, `lightning`, `burning`, `bleeding`, `boiling_steam`, `cut` (un tentacolo tagliato, pagato da chi lo ha messo fuori) oppure l'id della reazione (`conduct`, `shatter`). La generazione è 1 per il colpo, 2 e 3 per ciò che ne deriva, 0 per il danno nel tempo. In `stats`, `damage_by_rune` somma il danno di tutto ciò che portava quella runa: un colpo con due rune conta per entrambe.
+`source` vale `shot`, `shard`, `lightning`, `burning`, `bleeding`, `boiling_steam`, `cut` (un tentacolo tagliato, pagato da chi lo ha messo fuori) oppure l'id della reazione (`shatter`). La generazione è 1 per il colpo, 2 e 3 per ciò che ne deriva, 0 per il danno nel tempo. In `stats`, `damage_by_rune` somma il danno di tutto ciò che portava quella runa: un colpo con due rune conta per entrambe.
 
 ### Laboratorio
 
@@ -159,8 +159,9 @@ lab.step(200)
 ## Regole della simulazione
 
 - 20 passi al secondo. La grafica interpola le posizioni.
-- **Catene:** ogni colpo di torre apre una `HitChain`. Il colpo è la generazione 1; schegge, salti, scariche e frantumi sono la successiva, fino a 3. In ogni generazione ciascun tipo di effetto colpisce un nemico al massimo una volta, quindi salti e schegge non si ostacolano (D-020). A 300 colpi attivi si scartano prima le generazioni più alte (`stats.dropped_projectiles`).
+- **Catene:** ogni colpo di torre apre una `HitChain`. Il colpo è la generazione 1; schegge, salti e frantumi sono la successiva, fino a 3. In ogni generazione ciascun tipo di effetto colpisce un nemico al massimo una volta, quindi salti e schegge non si ostacolano (D-020). A 300 colpi attivi si scartano prima le generazioni più alte (`stats.dropped_projectiles`).
 - **Armatura:** si toglie a ogni colpo. I colpi di una raffica di Berkano se la dividono, altrimenti tre colpi deboli varrebbero meno di uno.
+- **Fulmine** (`SimLightning`): dal nemico colpito al più vicino della stessa quota, un salto ogni due passi, misurando la distanza dall'ultimo colpito e mai due volte lo stesso. Chi è bagnato gli dà `wet_jumps` salti in più, una volta sola. I fulmini in corso sono in `state.bolts`.
 - **Colpi `guided`** (Vedetta, schegge): raggiungono sempre il bersaglio, ma si perdono se muore prima. I colpi `lob` cadono dove il bersaglio era al momento del lancio.
 - **Colpi `swoop`** (Picco dell'aquila): sono le picchiate delle aquile in `tower.eagles`, una per colpo della raffica. La torre riattacca quando sono tornate tutte. Con `prefers` sceglie prima i nemici di quel livello.
 - **Colpi `pierce`** (Arpione): vanno dritti fino in fondo alla portata e colpiscono una volta ciascuno tutti quelli sulla traiettoria, larga `area` per lato. Il primo arretra anche di `drag` caselle, che si sommano a `push`. Salti e schegge delle rune partono dal primo. Quelli di una raffica partono affiancati e si incrociano sul bersaglio; con Raidho curvano fino a raggiungerlo.

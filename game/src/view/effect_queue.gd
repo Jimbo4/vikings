@@ -2,7 +2,7 @@ class_name EffectQueue
 extends RefCounted
 ## Short animations started by the events of the simulation.
 
-const REACTIONS: Dictionary = {"shatter": "shatter", "conduct": "discharge", "flash_freeze": "frost_burst"}
+const REACTIONS: Dictionary = {"shatter": "shatter", "flash_freeze": "frost_burst"}
 const BOLT_SECONDS := 0.22
 const STARE_SECONDS := 0.3
 ## Place of the eyes of an idol above the centre of its cell, in cells.

@@ -48,7 +48,7 @@ func show_event(event: Dictionary, simulation: Simulation) -> void:
 			if event["hits"] > 0 and content.towers.has(event["kind"]) and content.towers[event["kind"]]["attack"]["heavy"]:
 				shake(1.0)
 		"reaction":
-			if event["reaction"] in ["shatter", "conduct"]:
+			if event["reaction"] == "shatter":
 				flash()
 				shake(1.0)
 				hold(0.04)

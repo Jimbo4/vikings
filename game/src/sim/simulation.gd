@@ -81,6 +81,7 @@ func step(count: int = 1) -> void:
 		SimElites.step(state)
 		SimDiving.step(state)
 		SimMovement.step(state)
+		SimLightning.step(state)
 		SimCombat.step(state)
 		state.enemies = state.enemies.filter(func(enemy: Enemy) -> bool: return enemy.alive)
 		SimElites.hatch(state)
@@ -253,6 +254,8 @@ func state_hash() -> int:
 			parts.append([eagle.pos, eagle.returning])
 	for shot: Projectile in s.projectiles:
 		parts.append([shot.id, shot.pos, shot.ticks_left])
+	for bolt: Bolt in s.bolts:
+		parts.append([bolt.last.id, bolt.jumps_left, bolt.wait])
 	for zone: Zone in s.zones:
 		parts.append([zone.id, zone.kind, zone.cell_index, zone.ticks_left])
 	for enemy: Enemy in s.enemies:
@@ -294,7 +297,7 @@ static func replay(content: Content, level_id: String, match_seed: int, moves: A
 ## Between two waves, with nothing left to happen: a long wait costs nothing to play
 ## again.
 func _is_quiet() -> bool:
-	return state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] and state.projectiles.is_empty() and state.zones.is_empty() \
+	return state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] and state.projectiles.is_empty() and state.bolts.is_empty() and state.zones.is_empty() \
 			and state.farewells.is_empty() and state.towers.all(func(tower: Tower) -> bool:
 				return tower.cooldown <= 0.0 and tower.disabled_ticks == 0 and tower.eagles.all(func(eagle: Eagle) -> bool: return eagle.is_at_rest()))
 

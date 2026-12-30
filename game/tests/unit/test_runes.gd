@@ -85,6 +85,9 @@ func test_pairs_add_up() -> void:
 									% [tower, first, second, i, measure, both[measure], rune, alone[measure]])
 							if absf(both[measure] - alone[measure]) > 0.1 * alone[measure]:
 								different[rune] = true
+						# A jump is seen and strikes, also where the flames do most of the damage.
+						if count_events(both["events"], "lightning") > 0 and count_events(alone["events"], "lightning") == 0:
+							different[rune] = true
 				if second == "laguz" or first == "laguz":
 					var other: String = first if second == "laguz" else second
 					if _sailed(content, tower, [first, second]) < _sailed(content, tower, [other]) - 0.1:

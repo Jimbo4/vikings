@@ -2,48 +2,48 @@ keys,en,it
 app.title,Next Stop Valhalla,Next Stop Valhalla
 app.bad_data,The game data has errors:,I dati di gioco contengono errori:
 tower.spearman.name,Spearman,Lanciere
-tower.spearman.desc,"Quick spear, only on the water. Weak against armor.","Lancia rapida, solo sull'acqua. Debole contro le armature."
+tower.spearman.desc,Hits only on the water.,Colpisce solo in acqua.
 tower.archer.name,Archer,Arciere
-tower.archer.desc,"Quick arrows, only in the air.","Frecce rapide, solo in aria."
+tower.archer.desc,Hits only in the sky.,Colpisce solo in cielo.
 tower.stone_idol.name,Stone Idol,Idolo di pietra
-tower.stone_idol.desc,"Its stare follows an enemy and slows it. Little damage.","Il suo sguardo insegue un nemico e lo rallenta. Poco danno."
+tower.stone_idol.desc,Slows whoever it stares at.,Rallenta chi guarda.
 tower.storm_totem.name,Storm Totem,Totem della tempesta
-tower.storm_totem.desc,"A bolt that runs through the water and jumps to whoever is close, even in the air.","Un fulmine che corre nell'acqua e salta su chi è vicino, anche in volo."
+tower.storm_totem.desc,The shock jumps from enemy to enemy.,La scossa salta da un nemico all'altro.
 tower.catapult.name,Catapult,Catapulta
-tower.catapult.desc,"Slow and heavy. Hits an area on or under the water, but fast boats slip away. Shatters frozen enemies.","Lenta e pesante. Colpisce un'area sopra e sott'acqua, ma le barche veloci le sfuggono. Manda in frantumi i nemici congelati."
+tower.catapult.desc,"Hits an area, underwater too.","Colpisce un'area, anche sott'acqua."
 tower.brazier.name,Brazier,Braciere
-tower.brazier.desc,Short range. Throws embers that set boats and water on fire.,Portata corta. Lancia braci che incendiano barche e acqua.
+tower.brazier.desc,Sets enemies and water on fire.,Incendia i nemici e l'acqua.
 tower.eagle_peak.name,Eagle Peak,Picco dell'aquila
-tower.eagle_peak.desc,"Its eagle dives on an enemy, fliers first, and leaves it bleeding: armor does not help.","L'aquila piomba su un nemico, prima i volanti, e lo lascia sanguinante: l'armatura non serve."
+tower.eagle_peak.desc,The eagle dives and makes them bleed.,L'aquila piomba e fa sanguinare.
 tower.sacred_oak.name,Sacred Oak,Quercia sacra
-tower.sacred_oak.desc,"Many light leaves chase the fliers, and only them.","Tante foglie leggere inseguono i volanti, e solo loro."
+tower.sacred_oak.desc,Many leaves that chase fliers.,Tante foglie che inseguono chi vola.
 tower.war_horn.name,War Horn,Corno di guerra
-tower.war_horn.desc,"Its wave hits and pushes back everyone in range, on or under the water.","La sua onda colpisce e respinge tutti nel raggio, sopra e sott'acqua."
+tower.war_horn.desc,Pushes back everyone around.,Respinge tutti quelli intorno.
 tower.harpoon.name,Harpoon,Arpione
-tower.harpoon.desc,"Pierces everyone in a straight line, even underwater, and drags the first one back.","Trafigge tutti in linea retta, anche sott'acqua, e trascina indietro il primo."
+tower.harpoon.desc,Pierces a line and pulls back.,Trafigge in fila e tira indietro.
 rune.kenaz.name,Kenaz,Kenaz
-rune.kenaz.desc,The shot sets fire.,Il colpo incendia.
+rune.kenaz.desc,Sets on fire.,Incendia.
 rune.kenaz.numbers,"{dps} damage a second + {damage_ratio} of the hit, {duration} s","{dps} danni al secondo + {damage_ratio} del colpo, {duration} s"
 rune.isa.name,Isa,Isa
-rune.isa.desc,"The shot chills, then freezes.","Il colpo raffredda, poi congela."
+rune.isa.desc,"Slows, then freezes.","Rallenta, poi congela."
 rune.isa.numbers,"Slows by {slow}, {stacks} chill per hit","Rallenta del {slow}, gelo +{stacks} a colpo"
 rune.thurisaz.name,Thurisaz,Thurisaz
-rune.thurisaz.desc,Lightning jumps from the target to a nearby enemy and spreads on water.,Un fulmine salta dal bersaglio a un nemico vicino e si propaga sull'acqua.
+rune.thurisaz.desc,The shock jumps to a neighbour.,La scossa salta a un vicino.
 rune.thurisaz.numbers,"Jumps: {jumps}, {damage_factor} damage, within {range}","Salti: {jumps}, danno {damage_factor}, entro {range}"
 rune.hagalaz.name,Hagalaz,Hagalaz
-rune.hagalaz.desc,The shot breaks into shards on impact.,All'impatto il colpo si divide in schegge.
+rune.hagalaz.desc,Breaks into shards.,Si spezza in schegge.
 rune.hagalaz.numbers,"{count} shards, {damage_factor} damage, within {range}","{count} schegge, danno {damage_factor}, entro {range}"
 rune.berkano.name,Berkano,Berkano
-rune.berkano.desc,"Three shots in a fan, each one weaker.","Tre colpi a ventaglio, ciascuno più debole."
+rune.berkano.desc,Three weaker shots.,"Tre colpi, più deboli."
 rune.berkano.numbers,"{count} shots, {damage_factor} damage each","{count} colpi, danno {damage_factor} ciascuno"
 rune.laguz.name,Laguz,Laguz
-rune.laguz.desc,The shot wets and pushes back.,Il colpo bagna e spinge indietro.
+rune.laguz.desc,Soaks and pushes back.,Bagna e respinge.
 rune.laguz.numbers,"Pushes back by {push} cells","Spinge indietro di {push} caselle"
 rune.raidho.name,Raidho,Raidho
 rune.raidho.desc,"Chases, and shoots faster.",Insegue e tira più in fretta.
 rune.raidho.numbers,"Rate +{haste}, looks for others within {range}","Cadenza +{haste}, ne cerca altri entro {range}"
 rune.uruz.name,Uruz,Uruz
-rune.uruz.desc,The shot hurts much more and minds armor less.,Il colpo fa molto più danno e sente meno le armature.
+rune.uruz.desc,Much more damage.,Molto più danno.
 rune.uruz.numbers,"+{damage_factor} damage, ignores {armor_factor} of armor","+{damage_factor} danno, ignora il {armor_factor} dell'armatura"
 rune.ansuz.name,Ansuz,Ansuz
 rune.ansuz.desc,Doubles the range.,Raddoppia la portata.
@@ -78,7 +78,7 @@ bindrune.loyly.desc,The shot burns and chills. Where ice meets fire the steam bo
 bindrune.aurora.name,Aurora,Aurora
 bindrune.aurora.desc,Lightning that chills. It jumps farther between frozen enemies.,Un fulmine che raffredda. Tra nemici congelati salta più lontano.
 bindrune.thor_tide.name,Tide of Thor,Marea di Thor
-bindrune.thor_tide.desc,Lightning that wets and pushes back. It runs farther on the water.,Un fulmine che bagna e spinge. Sull'acqua corre più lontano.
+bindrune.thor_tide.desc,Lightning that wets and pushes back. The water carries it two jumps farther.,Un fulmine che bagna e spinge. L'acqua lo porta due salti più in là.
 bindrune.wild_hunt.name,Wild Hunt,Caccia selvaggia
 bindrune.wild_hunt.desc,"A strong shot that chases. If it kills, the damage left goes to the next one.","Un colpo potente che insegue. Se uccide, il danno in eccesso passa al bersaglio successivo."
 bindrune.flock.name,Flock,Stormo

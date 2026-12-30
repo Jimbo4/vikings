@@ -44,7 +44,7 @@
   "storm_totem": {
     "cost": 8,
     "answers": ["submerged"],
-    "attack": { "targets": ["floating", "submerged"], "delivery": "bolt", "seeks": true, "jump_factor": 0.75, "jump_range": 2.0 },
+    "attack": { "targets": ["floating", "submerged", "flying"], "delivery": "bolt", "seeks": true, "jump_factor": 0.75, "jump_range": 2.0 },
     "grades": [
       { "cost": 0, "damage": 12, "range": 2.9, "cooldown": 1.6, "jumps": 2 },
       { "cost": 9, "damage": 21, "range": 3.2, "cooldown": 1.45, "jumps": 3 },

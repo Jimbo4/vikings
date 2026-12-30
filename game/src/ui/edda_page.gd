@@ -128,8 +128,8 @@ func _add_layers(y: float, layers: Array) -> float:
 		for shown: Array in layers:
 			if shown[0] == layer:
 				LayerMarks.create(self, Vector2(x + 5.0, y + 4.0), [layer])
-				_line(Vector2(x + 15.0, y), tr(shown[1]), Palette.WOOD_DARK)
-				x += LAYER_STEP
+				_line(Vector2(x + 13.0, y), tr(shown[1]), Palette.WOOD_DARK)
+				x += minf(ceilf(UiKit.text_width(tr(shown[1]))) + 19.0, LAYER_STEP) if layers.size() > 2 else LAYER_STEP
 	return y + 19.0 + _loose
 
 

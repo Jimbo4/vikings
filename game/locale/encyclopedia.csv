@@ -15,8 +15,8 @@ tower.stone_idol.short,Its stare follows one enemy at a time.,Il suo sguardo ins
 tower.stone_idol.good.01,Slows boats and fliers,Rallenta barche e volanti
 tower.stone_idol.good.02,Gives time to the towers nearby,Regala tempo alle torri vicine
 tower.stone_idol.bad.01,Hurts very little on its own,Da solo fa pochissimo male
-tower.storm_totem.short,"Its lightning runs through the water, over boats and those below.",Il suo fulmine corre nell'acqua: colpisce le barche e chi sta sotto.
-tower.storm_totem.good.01,"Jumps to enemies within {jump_range} cells, even fliers","Salta a chi è entro {jump_range} caselle, anche in volo"
+tower.storm_totem.short,"Its lightning jumps from enemy to enemy: on the water, below and in the sky.","Il suo fulmine salta da un nemico all'altro: in acqua, sotto e in cielo."
+tower.storm_totem.good.01,"Each jump reaches {jump_range} cells, at the same height","Ogni salto arriva a {jump_range} caselle, alla stessa quota"
 tower.storm_totem.good.02,Best against groups,Dà il meglio contro i gruppi
 tower.storm_totem.bad.01,Wasted on a lonely enemy,Sprecato contro un nemico solo
 tower.brazier.short,Throws embers that burn the boats.,Lancia braci che bruciano le barche.
@@ -81,7 +81,7 @@ rune.isa.short,The shot chills and slows down.,Il colpo raffredda e rallenta.
 rune.isa.good.01,Hit after hit it freezes the target,Colpo dopo colpo congela il bersaglio
 rune.isa.bad.01,Big enemies take longer,Con i nemici grandi ci vuole di più
 rune.thurisaz.short,Lightning jumps from the target to a nearby enemy.,Un fulmine salta dal bersaglio a un nemico vicino.
-rune.thurisaz.good.01,Spreads far on water,Sull'acqua si propaga lontano
+rune.thurisaz.good.01,One more jump if it meets someone wet,Un salto in più se incontra chi è bagnato
 rune.thurisaz.bad.01,Needs enemies close together,Vuole nemici vicini tra loro
 rune.hagalaz.good.01,Turns one hit into many,Trasforma un colpo in tanti
 rune.hagalaz.bad.01,Each shard is weak against armour,Ogni scheggia è debole contro le armature
@@ -96,6 +96,9 @@ rune.raidho.good.01,Doesn't waste shots on the dead,Non spreca colpi su chi è g
 rune.raidho.bad.01,Doesn't make a single shot stronger,Non rende più forte il singolo colpo
 rune.uruz.good.01,Goes well with every tower,Sta bene su ogni torre
 rune.uruz.bad.01,No special effect,Nessun effetto speciale
+rune.kenaz.short,The shot sets fire.,Il colpo incendia.
+rune.hagalaz.short,The shot breaks into shards on impact.,All'impatto il colpo si divide in schegge.
+rune.uruz.short,The shot hurts much more.,Il colpo fa molto più danno.
 rune.ansuz.short,Odin sees everything: the range of the tower doubles.,Odino vede tutto: la portata della torre raddoppia.
 rune.ansuz.good.01,Best on towers that see little,Ottima sulle torri che vedono poco
 rune.ansuz.bad.01,Adds no damage,Non aggiunge danno
@@ -107,7 +110,7 @@ enemy.elder_drake.short,A Guardian that flies slowly and takes a lot.,Un Guardia
 bindrune.skadi_hail.numbers,"{count} more shards, {damage_factor} damage each","Altre {count} schegge, danno {damage_factor} ciascuna"
 bindrune.loyly.numbers,Steam: {dps} damage a second + {damage_ratio} of the hit,Vapore: {dps} danni al secondo + {damage_ratio} del colpo
 bindrune.aurora.numbers,Between frozen enemies the jump is {range_factor} times as long,Tra nemici congelati il salto è lungo {range_factor} volte tanto
-bindrune.thor_tide.numbers,On the water it reaches {radius_factor} times as far,Sull'acqua arriva {radius_factor} volte più lontano
+bindrune.thor_tide.numbers,{jumps} more jumps,{jumps} salti in più
 bindrune.wild_hunt.numbers,Looks for the next one within {range} cells,Cerca il successivo entro {range} caselle
 bindrune.flock.numbers,Each shot: {damage_factor} of the damage of Berkano,Ogni colpo: {damage_factor} del danno di Berkano
 bindrune.odin_spear.numbers,+{per_cell} damage for each cell of distance,+{per_cell} di danno per ogni casella di distanza

@@ -4,7 +4,7 @@
   "skadi_hail": { "runes": ["isa", "hagalaz"], "effect": "frozen_burst", "count": 4, "damage_factor": 0.6 },
   "loyly": { "runes": ["kenaz", "isa"], "effect": "hot_steam", "instead_of": "steam", "zone": "boiling_steam", "dps": 4.0, "damage_ratio": 0.3 },
   "aurora": { "runes": ["thurisaz", "isa"], "effect": "frozen_arc", "range_factor": 3.0 },
-  "thor_tide": { "runes": ["thurisaz", "laguz"], "effect": "long_discharge", "radius_factor": 1.8 },
+  "thor_tide": { "runes": ["thurisaz", "laguz"], "effect": "more_jumps", "jumps": 2 },
   "wild_hunt": { "runes": ["raidho", "uruz"], "effect": "overkill", "range": 3.0 },
   "flock": { "runes": ["raidho", "berkano"], "effect": "many_targets", "damage_factor": 1.2 },
   "long_wave": { "runes": ["laguz", "uruz"], "effect": "sweep", "radius": 1.2 },

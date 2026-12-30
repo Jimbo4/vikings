@@ -53,6 +53,8 @@ var farewells: Array[Dictionary] = []
 ## "hand", "rng", "gold"}. Empty when it is too late.
 var last_placement: Dictionary = {}
 var projectiles: Array[Projectile] = []
+## Lightning still jumping.
+var bolts: Array[Bolt] = []
 var zones: Array[Zone] = []
 ## Cell index -> its zones, in the same order. Kept up to date by SimZones.
 var zones_at: Dictionary[int, Array] = {}

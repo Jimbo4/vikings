@@ -58,10 +58,8 @@ static func _check_reactions(content: Content, errors: PackedStringArray) -> voi
 		if not ground.is_empty():
 			if ground != "water":
 				_reference(content.zones, ground, path + ".ground", "zone", errors)
-			if not reaction["effect"] in ["zone", "discharge"]:
-				errors.append("%s.effect: a ground reaction can only be a zone or a discharge" % path)
-		elif reaction["effect"] == "discharge":
-			errors.append("%s.effect: a discharge needs \"ground\"" % path)
+			if reaction["effect"] != "zone":
+				errors.append("%s.effect: a ground reaction can only be a zone" % path)
 		if reaction.has("zone"):
 			_reference(content.zones, reaction["zone"], path + ".zone", "zone", errors)
 

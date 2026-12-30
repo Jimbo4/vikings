@@ -3,7 +3,7 @@ extends RefCounted
 ## Shape of every data file. Cross references are verified by ContentChecks.
 
 const LAYERS: Array[String] = ["floating", "submerged", "flying"]
-const ELEMENTS: Array[String] = ["fire", "cold", "lightning", "heavy"]
+const ELEMENTS: Array[String] = ["fire", "cold", "heavy"]
 const S := preload("res://src/content/data_schema.gd")
 
 
@@ -62,6 +62,8 @@ static func _rules() -> Dictionary:
 		# Coins of an elite, beyond those of its type, for who sinks it.
 		"elite_gold": S.integer(),
 		"rubies": S.object(rubies),
+		# More jumps for the lightning that meets someone wet.
+		"wet_jumps": S.integer(0, 5),
 		"min_damage": S.num(0.0, 100.0),
 		# Tiles of a push shrink each time on the same enemy, after "rest" seconds.
 		"push": S.object({"rest": _seconds(), "repeat_factor": S.num(0.0, 1.0), "min_factor": S.num(0.0, 1.0)}),
@@ -192,7 +194,6 @@ static func _reaction() -> Dictionary:
 		"ground": [S.text(), ""],
 	}
 	var effects: Dictionary = {
-		"discharge": {"damage_factor": _factor(), "radius": S.num(0.1, 5.0)},
 		"freeze": {"zone": S.text()},
 		"burst": {"damage_factor": _factor(), "splash_factor": _factor(), "radius": S.num(0.1, 5.0)},
 		"zone": {"zone": S.text()},
@@ -220,7 +221,7 @@ static func _bindrune() -> Dictionary:
 		"shard_flames": {},
 		"frozen_burst": {"count": S.integer(1, 20), "damage_factor": _factor()},
 		"hot_steam": {"instead_of": S.text(), "zone": S.text(), "dps": S.num(), "damage_ratio": _factor()},
-		"long_discharge": {"radius_factor": S.num(1.0, 5.0)},
+		"more_jumps": {"jumps": S.integer(1, 20)},
 		"frozen_arc": {"range_factor": S.num(1.0, 20.0)},
 		"overkill": {"range": S.num(0.1, 12.0)},
 		"many_targets": {"damage_factor": S.num(1.0, 5.0)},

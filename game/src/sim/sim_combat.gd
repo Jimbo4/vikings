@@ -282,7 +282,7 @@ static func _strike(s: SimState, shot: Projectile, struck: Array[Enemy], pos: Ve
 		s.emit("lightning", {"from": shot.origin, "to": struck[0].pos, "enemy": struck[0].id, "generation": 1})
 	# Lightning goes first, so it can still use the statuses that the hit consumes.
 	if is_first and profile.chain_jumps > 0 and not struck.is_empty():
-		_lightning(s, struck[0], shot, profile)
+		SimLightning.start(s, struck[0], shot)
 	# A ring leaves its element under every boat, a shot where it lands.
 	var places: Array[Vector2] = [pos]
 	if profile.wave and shot.generation == 1:
@@ -293,10 +293,10 @@ static func _strike(s: SimState, shot: Projectile, struck: Array[Enemy], pos: Ve
 		SimEffects.hit(s, enemy, shot.damage, _source(shot), profile, shot.chain, shot.generation)
 	if profile.burn_dps > 0.0 and (on_water or (shot.stray and profile.specials.has("shard_flames"))):
 		for place: Vector2 in places:
-			SimZones.strike(s, place, "fire", profile, shot.damage, shot.chain, shot.generation)
+			SimZones.strike(s, place, "fire", profile)
 	if profile.chill > 0 and on_water:
 		for place: Vector2 in places:
-			SimZones.strike(s, place, "cold", profile, shot.damage, shot.chain, shot.generation)
+			SimZones.strike(s, place, "cold", profile)
 	if is_first and profile.shard_count > 0 and shot.generation == 1 and s.content.rules["max_generations"] > 1:
 		_scatter(s, profile, pos, shot.chain, profile.shard_count, shot.damage * profile.shard_factor, 2)
 
@@ -326,44 +326,6 @@ static func _enemies_near(s: SimState, pos: Vector2, area: float, targets: int) 
 			var gap: float = a.pos.distance_squared_to(pos) - b.pos.distance_squared_to(pos)
 			return gap < 0.0 if gap != 0.0 else a.id < b.id)
 	return found
-
-
-## The bolt leaves the enemy struck by the shot and jumps to the closest others.
-## Every boat it touches passes the current to the water around.
-static func _lightning(s: SimState, first: Enemy, shot: Projectile, profile: ShotProfile) -> void:
-	var generation: int = shot.generation + 1
-	if generation > s.content.rules["max_generations"]:
-		return
-	var amount: float = shot.damage * profile.chain_factor
-	var current: Enemy = first
-	if first.layer != Enemy.LAYER_FLYING:
-		SimZones.strike(s, first.pos, "lightning", profile, amount, shot.chain, generation)
-	for jump: int in profile.chain_jumps:
-		var next: Enemy = _next_jump(s, current, first, shot.chain, generation, profile)
-		if next == null:
-			return
-		s.emit("lightning", {"from": current.pos, "to": next.pos, "enemy": next.id, "generation": generation})
-		current = next
-		SimEffects.hit(s, next, amount, "lightning", profile, shot.chain, generation)
-		if next.layer != Enemy.LAYER_FLYING:
-			SimZones.strike(s, next.pos, "lightning", profile, amount, shot.chain, generation)
-		amount *= profile.chain_factor
-
-
-static func _next_jump(s: SimState, from: Enemy, first: Enemy, chain: HitChain, generation: int, profile: ShotProfile) -> Enemy:
-	var frozen_range: float = profile.chain_range
-	if from.frozen_ticks > 0 and profile.specials.has("frozen_arc"):
-		frozen_range *= profile.specials["frozen_arc"]["range_factor"]
-	var best: Enemy = null
-	var best_distance: float = INF
-	for enemy: Enemy in s.enemies:
-		if not enemy.alive or enemy == first or SimDiving.escapes(enemy, profile) or chain.has_struck(enemy, generation, "lightning"):
-			continue
-		var distance: float = enemy.pos.distance_to(from.pos)
-		if distance < best_distance and distance <= (frozen_range if enemy.frozen_ticks > 0 else profile.chain_range):
-			best = enemy
-			best_distance = distance
-	return best
 
 
 ## Shards chase the closest enemies, first those that the previous generation did

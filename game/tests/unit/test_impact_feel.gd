@@ -15,7 +15,8 @@ func test_never_more_than_three_flashes_per_second() -> void:
 	var lit: Array[int] = []
 	var was_veiled := false
 	var was_lit := false
-	var watched: Enemy = lab.state.enemies[-1]
+	# In front of the towers, and it never falls.
+	var watched: Enemy = Laboratory.add_enemy(lab, "shield_ship", Vector2(4.5, 5.2), {"speed": 0.0, "hp": 1.0e6})
 	# Double speed: 40 steps per second, 60 frames per second.
 	for frame: int in 1200:
 		feel.advance(frame / 60.0)

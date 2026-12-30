@@ -59,7 +59,6 @@ func test_events_have_their_sound() -> void:
 		"kill_sea_serpent_part": {"type": "enemy_killed", "enemy_type": "sea_serpent", "part": "tail"},
 		"status_frozen": {"type": "status_applied", "status": "frozen"},
 		"zone_burning": {"type": "zone_added", "kind": "burning"},
-		"conduct": {"type": "reaction", "reaction": "conduct"},
 		"shatter": {"type": "frozen_burst"},
 		"raft_placed": {"type": "raft_placed"},
 	}

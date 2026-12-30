@@ -203,3 +203,5 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 			volley_factor *= data["damage_factor"]
 		if data["effect"] == "far_jumps":
 			chain_range *= data["range_factor"]
+		if data["effect"] == "more_jumps":
+			chain_jumps += data["jumps"]

@@ -12,19 +12,43 @@ func _reactions(lab: Simulation) -> Dictionary:
 	return lab.state.stats.reactions
 
 
-func test_lightning_spreads_on_water_but_not_from_the_air() -> void:
+## G-06: never an area, never two enemies far from each other, one altitude only.
+func test_lightning_goes_from_one_enemy_to_the_next() -> void:
 	for type: String in ["skiff", "hel_raven"]:
+		var lab: Simulation = _lab({"towers.storm_totem.grades.0.jumps": 3})
+		Laboratory.add_tower(lab, "storm_totem", Vector2i(4, 6))
+		var line: Array[Enemy] = []
+		for i: int in 4:
+			line.append(Laboratory.add_enemy(lab, type, POS + Vector2(1.5 * i, 0.0), STILL))
+			line[i].remaining = float(i)
+		var other: Enemy = Laboratory.add_enemy(lab, "skiff" if type == "hel_raven" else "hel_raven", POS + Vector2(0.3, 0.0), STILL)
+		other.remaining = 9.0
+		var far: Enemy = Laboratory.add_enemy(lab, type, POS + Vector2(0.0, -2.1), STILL)
+		far.remaining = 9.0
+		var order: Array = []
+		for tick: int in 20:
+			lab.step()
+			var now: Array = lab.take_events().filter(func(event: Dictionary) -> bool: return event["type"] == "lightning").map(func(event: Dictionary) -> int: return event["enemy"])
+			check(now.size() <= 1, "one at a time")
+			order.append_array(now)
+		equal(order, line.map(func(enemy: Enemy) -> int: return enemy.id), "from one to the next: " + type)
+		equal([other.hp, far.hp], [other.max_hp, far.max_hp], "another altitude, too far")
+
+
+func test_wet_enemies_carry_lightning_farther() -> void:
+	for case: Array in [[["thurisaz"], false, 2], [["thurisaz"], true, 3], [["thurisaz", "laguz"], false, 4]]:
 		var lab: Simulation = _lab()
-		Laboratory.add_tower(lab, "spearman", Vector2i(4, 6), ["thurisaz"])
-		Laboratory.add_enemy(lab, type, POS, STILL).remaining = 0.0
-		var near: Enemy = Laboratory.add_enemy(lab, "shield_ship", POS + Vector2(0.0, -1.0), STILL)
-		Laboratory.add_enemy(lab, "skiff", POS + Vector2(0.0, -1.2), STILL)
-		var flyer: Enemy = Laboratory.add_enemy(lab, "hel_raven", POS + Vector2(-1.5, -1.5), STILL)
-		lab.state.towers[0].profile.chain_jumps = 0 if type == "hel_raven" else 1
-		lab.step(15)
-		equal(_reactions(lab).has("conduct"), type == "skiff", "conduct from %s" % type)
-		equal(near.hp < near.max_hp, type == "skiff", "boat near %s" % type)
-		equal(flyer.hp, flyer.max_hp, "flier")
+		Laboratory.add_tower(lab, "spearman", Vector2i(4, 6), case[0])
+		for i: int in 5:
+			var enemy: Enemy = Laboratory.add_enemy(lab, "skiff", POS + Vector2(0.9 * i, 0.0), STILL)
+			enemy.remaining = float(i)
+			enemy.wet_ticks = 100 if case[1] else 0
+		while lab.state.bolts.is_empty():
+			lab.step()
+		lab.state.towers.clear()
+		lab.step(20)
+		var struck: int = lab.state.enemies.filter(func(enemy: Enemy) -> bool: return enemy.hp < enemy.max_hp).size()
+		equal(struck, case[2], "struck with %s, wet: %s" % [case[0], case[1]])
 
 
 func test_cold_freezes_wet_enemies_and_the_water() -> void:
@@ -91,7 +115,7 @@ func test_fire_burns_on_water_only() -> void:
 		Laboratory.add_tower(lab, "brazier", Vector2i(4, 5))
 		var enemy := Enemy.new()
 		enemy.pos = POS
-		SimZones.strike(lab.state, POS, "fire", lab.state.towers[0].profile, 1.0, HitChain.new(), 1)
+		SimZones.strike(lab.state, POS, "fire", lab.state.towers[0].profile)
 		equal(lab.cell_states(Vector2i(4, 4)).has("burning"), not rock, "rock: %s" % rock)
 		lab.step(60)
 		equal(lab.state.zones.size(), 0, "flames never go out")

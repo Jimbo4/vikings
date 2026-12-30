@@ -66,33 +66,18 @@ static func find(s: SimState, kind: String, cell_index: int) -> Zone:
 	return null
 
 
-## An element reaches the ground: burning sea, conducted lightning, new ice.
-static func strike(s: SimState, pos: Vector2, element: String, profile: ShotProfile, amount: float, chain: HitChain, generation: int) -> void:
+## An element reaches the ground: burning sea, new ice.
+static func strike(s: SimState, pos: Vector2, element: String, profile: ShotProfile) -> void:
 	var cell_index: int = SimGrid.index_at(pos)
 	if cell_index < 0 or not s.grid.is_open_water(cell_index):
 		return
 	for reaction: Dictionary in s.content.ground_reactions[element]:
 		if reaction["ground"] != "water" and find(s, reaction["ground"], cell_index) == null:
 			continue
-		if reaction["effect"] == "discharge":
-			_discharge(s, pos, reaction, profile, amount, chain, generation + 1)
-			continue
 		if reaction["zone"] == "burning" and profile.specials.has("joined_flames") and find(s, "burning", cell_index) != null:
 			_join_flames(s, cell_index, profile)
 		s.count_reaction(reaction["id"], pos)
 		add(s, reaction["zone"], cell_index, profile)
-
-
-## Lightning spreads on the water and strikes the boats around, not the fliers.
-static func _discharge(s: SimState, pos: Vector2, reaction: Dictionary, profile: ShotProfile, amount: float, chain: HitChain, generation: int) -> void:
-	if generation > s.content.rules["max_generations"]:
-		return
-	s.count_reaction(reaction["id"], pos)
-	var radius: float = reaction["radius"] * profile.specials.get("long_discharge", {}).get("radius_factor", 1.0)
-	for enemy: Enemy in s.enemies:
-		if enemy.alive and enemy.layer != Enemy.LAYER_FLYING and enemy.pos.distance_to(pos) <= radius \
-				and enemy.pos != pos and not SimDiving.escapes(enemy, profile) and chain.claim(enemy, generation, reaction["id"]):
-			SimEffects.deal_damage(s, enemy, amount * reaction["damage_factor"], reaction["id"], profile, chain, generation)
 
 
 ## Muspell: flames that fall on burning water widen the patch by one cell.

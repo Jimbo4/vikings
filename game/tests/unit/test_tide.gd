@@ -12,9 +12,9 @@ func _lab() -> Simulation:
 func test_towers_and_rune_come_only_with_their_nodes() -> void:
 	var content: Content = Content.load_default()
 	var plain := Loadout.new()
-	equal([plain.owned(content, "tower").size(), plain.owned(content, "rune").size()], [7, 7], "without nodes")
+	equal([plain.owned(content, "tower").size(), plain.owned(content, "rune").size()], [7, 8], "without nodes")
 	var grown: Loadout = Loadout.from_data({"nodes": {"sacred_oak": 1, "war_horn": 1, "laguz": 1}})
-	equal([grown.owned(content, "tower").size(), grown.owned(content, "rune").size()], [9, 8], "with nodes")
+	equal([grown.owned(content, "tower").size(), grown.owned(content, "rune").size()], [9, 9], "with nodes")
 	var simulation := Simulation.new(content, "fjord_01", 1, {"loadout": grown})
 	check(simulation.state.rune_pool.has("laguz"), "laguz can be offered")
 	var other: String = content.towers.keys().filter(func(type: String) -> bool: return not simulation.state.hand.has(type))[0]
@@ -86,16 +86,3 @@ func test_laguz_wets_for_the_next_hit() -> void:
 	check(enemy.wet_ticks > 0 and enemy.frozen_ticks == 0, "the first hit wets and chills")
 	lab.step(20)
 	check(count_events(lab.take_events(), "reaction", {"reaction": "flash_freeze"}) > 0, "the second one freezes")
-
-
-func test_tide_of_thor_runs_farther_on_water() -> void:
-	var struck: Array[int] = []
-	for runes: Array in [["thurisaz"], ["thurisaz", "laguz"]]:
-		var lab: Simulation = _lab()
-		Laboratory.add_tower(lab, "spearman", TOWER_CELL, runes)
-		Laboratory.add_enemy(lab, "skiff", AHEAD, {"speed": 0.0, "hp": 1000.0})
-		for x: float in [2.4, 6.6]:
-			Laboratory.add_enemy(lab, "skiff", Vector2(x, 4.7), {"speed": 0.0, "hp": 1000.0})
-		lab.step(20)
-		struck.append(count_events(lab.take_events(), "damage", {"source": "conduct"}))
-	check(struck[0] == 0 and struck[1] > 0, "boats reached: %s" % [struck])

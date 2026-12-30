@@ -1,5 +1,4 @@
 {
-  "conduct": { "on": "lightning", "ground": "water", "effect": "discharge", "damage_factor": 0.4, "radius": 1.3 },
   "flash_freeze": { "on": "cold", "status": ["wet"], "consume": ["wet"], "effect": "freeze", "zone": "frozen" },
   "shatter": { "on": "heavy", "status": ["frozen"], "consume": ["frozen"], "effect": "burst", "damage_factor": 1.0, "splash_factor": 0.6, "radius": 1.3 },
   "steam_quench": { "on": "cold", "status": ["burning"], "effect": "zone", "zone": "steam" },
