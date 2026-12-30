@@ -17,9 +17,17 @@
    - [x] Scogliere della primavera senza verde: roccia nuda e petali. Tre sponde per mondo, dettagli animati (`drift`, `petal`, `flake`, `spark`, `smoke`), rive (`shore`, 360x72, alla scala dell'interfaccia).
    - [x] Lastre del giocatore (`winter/slab`, D-051 e D-052): un pezzo solo in ogni forma, un fotogramma per maschera dei vicini come le zattere. `whole`, `crack`, `melt_0..3`, `trace`; quando si riforma, `melt` al contrario.
    - [x] Torre sott'acqua: `effects/tower_under`, stesso riquadro e perno delle torri, uguale per tutte. **Già esportata**: serve in T1.
-   - [ ] Tavola delle rive con la ciurma, nelle proporzioni vere.
-   - [ ] Sprite entro A-08: torri 28x32, nemici comuni 28, grandi 36. Più stacco dall'acqua per ammiraglia, contrabbandiere, brulotto e drago.
-   - [ ] Tavola finale per GM, poi esportazione d'accordo con DEV.
+   - [x] Sprite entro A-08: torri 28x32, nemici comuni 28, grandi 36 (stesso riquadro e stesso perno di prima). Più stacco dall'acqua: schiuma più larga per ammiraglia, contrabbandiere e brulotto, bordo chiaro per brulotto e drago.
+   - [x] Tavola finale per GM: `art/build/sheet_t_3.png`, tre schermate nelle proporzioni vere.
+   - [ ] Esportazione quando DEV ha le caselle da 32 px: spostare `sprites/next` al suo posto, cancellare `sprites/tiles`, stringere le classi in `sizes.toml` ai valori di A-08, aggiornare STYLE e le scene `field_*`.
+
+**Per DEV, da T2** (riferimento nel codice: `pix/world.py`):
+- Ogni mondo è una cartella: `spring`, `winter`, `volcano`, con gli stessi nomi. Ordine: `sea` (96x96, si ripete), `deep`, `coast` (`step_0..3`), `cliff` sotto le caselle `X` e `R`, `bank_1..3` sotto le `R`, `boulder`, `drift`, zattere o lastre, poi oggetti per riga con i blocchi delle scogliere.
+- Griglia doppia come oggi, con 32 maschere: 16 + 16 per la seconda variante, alternata con `(c * 3 + r) % 2`. Tutta la terra si disegna **6 px più in basso** delle caselle; `deep` no.
+- Tipo di sponda: `World.kind`; massi dove il tipo cambia: `World.seams`; blocchi `block_LxA`, perno al centro delle caselle coperte.
+- `shore` (360x72, 4 fotogrammi) è alla scala dell'interfaccia, centrata: sostituisce la sabbia.
+- Aria: `spring/petal`, `winter/flake`, `volcano/spark` cadono o salgono a caso, pochi; `volcano/smoke` esce dai crateri, posizioni in `CRATERS` (`pix/gen/heights.py`).
+- Niente `raft` in inverno: c'è `winter/slab`. Una lastra in stato `trace` non ha `coast` intorno; sopra la traccia `effects/tower_under`.
 
 **Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.
 

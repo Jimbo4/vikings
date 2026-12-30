@@ -1,0 +1,246 @@
+# Raven of Hel from above: back, wings and tail; the head leans towards the viewer.
+size = [46, 60]
+pivot = [23, 54]
+size_class = "flyer"
+body = ["wing", "wing_up", "wing_low", "back", "back_side", "head", "head_up", "head_side", "tail", "tail_side"]
+[parts.shadow]
+outline = ""
+grid = """
+.....~~~~~~~~~~.....
+..~~~~~~~~~~~~~~~~..
+.~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~.
+..~~~~~~~~~~~~~~~~..
+.....~~~~~~~~~~.....
+"""
+[parts.wing]
+grid = """
+........V
+.......VV
+......VVV
+.....VVVV
+....VVVVV
+..VVVVVVV
+.VVVVVVVV
+VVVVVVVVV
+VVVUUUUUU
+.UU.UU.UU
+.UU.UU.U.
+.UU.UU.U.
+"""
+[parts.wing_up]
+grid = """
+........V
+........V
+.......VV
+......VVV
+.....VVVV
+....VVVVV
+...VVVVVV
+...VVVVVV
+..VVUUUUU
+.UUU.UUUU
+.UUU.UUU.
+"""
+[parts.wing_low]
+grid = """
+........V
+.....VVVV
+..VVVVVVV
+VVVVVVVVV
+VVVVVVVVV
+VVVVVVVVV
+VVVVVVVVV
+VVVVVVVVV
+.UU.UU.V.
+.UU.UU...
+.UU.UU...
+"""
+[parts.back]
+grid = """
+....VV....
+...VVVV...
+..VVVVVV..
+.VVVVVVVV.
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+.VVVVVVVV.
+..VVVVVV..
+...VVVV...
+....VV....
+"""
+[parts.back_side]
+grid = """
+....VVVVVV....
+..VVVVVVVVVV..
+.VVVVVVVVVVVV.
+UVVVVVVVVVVVVU
+UUVVVVVVVVVVUU
+UUUVVVVVVVVUUU
+.UUUVVVVVVUUU.
+..UUUUUUUUUU..
+...UUUUUUUU...
+....UUUUUU....
+"""
+[parts.tail]
+grid = """
+UUUUUU
+UUUUUU
+UUUUUU
+UUUUUU
+.UUUU.
+..UU..
+"""
+[parts.tail_side]
+grid = """
+UUUU...
+UUUUUUU
+UUUUUUU
+UUUUUUU
+UUUUUUU
+UUUUUUU
+UUUU...
+"""
+[parts.far]
+grid = """
+UUVVV.....
+.UUVV.....
+.UUVVV....
+.UUUVVV...
+..UUVVV...
+..UUUVVV..
+...UUVVV..
+...UUUVVV.
+....UUVVV.
+.....UVVVV
+"""
+[parts.far_up]
+grid = """
+UUUVVV....
+.UUUVV....
+..UUVVV...
+..UUUVVV..
+...UUUVV..
+....UUVVV.
+.....UVVV.
+.....UUVVV
+"""
+[parts.far_low]
+grid = """
+UUVVV.....
+.UUVV.....
+.UUVVVV...
+..UUVVV...
+..UUUVVV..
+...UUVVV..
+...UUUVVV.
+....UUVVV.
+....UUVVVV
+"""
+[parts.near]
+grid = """
+.....UVVVV
+....UUVVVV
+...UUVVVV.
+...UUVVVV.
+..UUUVVVV.
+..UUVVVV..
+.UUUVVVV..
+.UUVVVV...
+.UUVV.....
+UUVVV.....
+"""
+[parts.near_up]
+grid = """
+.....UUVVV
+....UUVVV.
+....UUVVV.
+...UUUVV..
+..UUUVVV..
+..UUVVV...
+.UUUVV....
+UUUVVV....
+"""
+[parts.near_low]
+grid = """
+.....UUVVV
+....UUVVV.
+....UUVVV.
+...UUUVVV.
+...UUVVV..
+..UUUVVV..
+..UUVVV...
+.UUUVV....
+UUUVVV....
+"""
+[parts.head]
+grid = """
+.VVVVVV.
+VVVVVVVV
+VVVVVVVV
+VFFVVFFV
+VFFVVFFV
+UUUUUUUU
+.UUUUUU.
+"""
+[parts.head_up]
+grid = """
+.VVVVVV.
+VVVVVVVV
+VVVVVVVV
+VVVVVVVV
+UUUUUUUU
+.UUUUUU.
+"""
+[parts.head_side]
+grid = """
+.VVVVVV.
+VVVVVVVV
+VVVVVFFV
+VVVVVFFV
+UUUUUUUU
+.UUUUUU.
+"""
+[parts.beak]
+grid = """
+jjjj
+jjjj
+.jj.
+.jj.
+"""
+[parts.beak_side]
+grid = """
+jjj..
+jjjjj
+jjj..
+"""
+[animations.down]
+fps = 8
+frames = [
+  [["shadow", 13, 50], ["tail", 20, 7], ["wing_up", 11, 9], ["wing_up", 26, 9, "flip"], ["back", 18, 10], ["head", 19, 21], ["beak", 21, 27]],
+  [["shadow", 13, 50], ["tail", 20, 6], ["wing", 11, 8], ["wing", 26, 8, "flip"], ["back", 18, 9], ["head", 19, 20], ["beak", 21, 26]],
+  [["shadow", 13, 50], ["tail", 20, 5], ["wing_low", 11, 10], ["wing_low", 26, 10, "flip"], ["back", 18, 8], ["head", 19, 19], ["beak", 21, 25]],
+  [["shadow", 13, 50], ["tail", 20, 6], ["wing", 11, 8], ["wing", 26, 8, "flip"], ["back", 18, 9], ["head", 19, 20], ["beak", 21, 26]],
+]
+[animations.up]
+fps = 8
+frames = [
+  [["shadow", 13, 50], ["beak", 21, 5], ["head_up", 19, 7], ["wing_up", 11, 11], ["wing_up", 26, 11, "flip"], ["back", 18, 11], ["tail", 20, 25]],
+  [["shadow", 13, 50], ["beak", 21, 4], ["head_up", 19, 6], ["wing", 11, 10], ["wing", 26, 10, "flip"], ["back", 18, 10], ["tail", 20, 24]],
+  [["shadow", 13, 50], ["beak", 21, 3], ["head_up", 19, 5], ["wing_low", 11, 12], ["wing_low", 26, 12, "flip"], ["back", 18, 9], ["tail", 20, 23]],
+  [["shadow", 13, 50], ["beak", 21, 4], ["head_up", 19, 6], ["wing", 11, 10], ["wing", 26, 10, "flip"], ["back", 18, 10], ["tail", 20, 24]],
+]
+[animations.side]
+fps = 8
+frames = [
+  [["shadow", 13, 50], ["far_up", 17, 13], ["tail_side", 10, 19], ["back_side", 14, 18], ["head_side", 24, 15], ["beak_side", 31, 18], ["near_up", 17, 23]],
+  [["shadow", 13, 50], ["far", 17, 9], ["tail_side", 10, 18], ["back_side", 14, 17], ["head_side", 24, 14], ["beak_side", 31, 17], ["near", 17, 23]],
+  [["shadow", 13, 50], ["far_low", 17, 9], ["tail_side", 10, 17], ["back_side", 14, 16], ["head_side", 24, 13], ["beak_side", 31, 16], ["near_low", 17, 23]],
+  [["shadow", 13, 50], ["far", 17, 9], ["tail_side", 10, 18], ["back_side", 14, 17], ["head_side", 24, 14], ["beak_side", 31, 17], ["near", 17, 23]],
+]

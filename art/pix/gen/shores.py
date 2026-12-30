@@ -8,7 +8,7 @@ from ..canvas import Canvas
 from .terrain import _hash
 
 W, H, STEPS = 360, 72, 4
-GROUND = {"spring": ("q", "p", "f"), "winter": ("7", "5", "6"), "volcano": ("u", "K", "z")}
+GROUND = {"spring": ("q", "p", "f", "d"), "winter": ("7", "5", "6", "h"), "volcano": ("v", "u", "z", "t")}  # ground, wet, foam, sea
 
 
 def _edge(x: int, step: int) -> float:
@@ -17,14 +17,16 @@ def _edge(x: int, step: int) -> float:
 
 
 def shore(world: str):
-    ground, wet, foam = GROUND[world]
+    ground, wet, foam, sea = GROUND[world]
     frames = []
     for step in range(STEPS):
         c = Canvas(W, H)
         for x in range(W):
             line = _edge(x, step)
             for y in range(H):
-                if y >= line - 2:
+                if y < line - 2:
+                    c.set(x, y, sea)
+                else:
                     c.set(x, y, foam if y < line else wet if y < 9 + 1.5 * math.sin(x / 11) else ground)
         DETAILS[world](c, step)
         frames.append(c)
@@ -58,11 +60,11 @@ def _volcano(c: Canvas, step: int) -> None:
     for side in (0, 1):
         for k in range(3):
             y = 20 + 17 * k
-            for i in range(30 - 7 * k):
+            for i in range((40, 58, 66)[k]):
                 x = i if side == 0 else W - 1 - i
-                for j in range(2 + (i < 12)):
-                    c.set(x, y + j + round(3 * math.sin(i / 5 + k + side)), "y" if j == 0 and (i + step * 3) % 12 < 6 and i < 18 else "i")
-    _spots(c, "v", 40, 7)
+                for j in range(2 + (i < 50)):
+                    c.set(x, y + j + round(3 * math.sin(i / 5 + k + side)), "y" if j == 0 and (i + step * 3) % 12 < 6 and i < 54 else "i")
+    _spots(c, "w", 34, 7)
 
 
 DETAILS = {"spring": _spring, "winter": _winter, "volcano": _volcano}

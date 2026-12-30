@@ -22,10 +22,9 @@ fjord = [
   "RR...R...RR",
   "XXR..S..RXX",
 ]
-size = [360, 544]
-origin = [4, 0]
+size = [360, 520]
+origin = [4, -24]
 rafts = [[[8, 7], [8, 8]]]
-effect = []
 ui = []
 [[object]]
 sprite = "towers/spearman"
@@ -89,6 +88,99 @@ animation = "down"
 frame = 0
 [[object]]
 sprite = "enemies/shield_ship"
-cell = [2, 9.5]
+cell = [2, 9]
 animation = "down"
 frame = 0
+[[object]]
+sprite = "enemies/skiff"
+cell = [2, 13]
+animation = "side"
+frame = 0
+[[effect]]
+sprite = "volcano/spark"
+at = [129, 311]
+frame = 1
+[[effect]]
+sprite = "volcano/spark"
+at = [197, 476]
+frame = 3
+[[effect]]
+sprite = "volcano/spark"
+at = [328, 305]
+frame = 0
+[[effect]]
+sprite = "volcano/spark"
+at = [318, 14]
+frame = 3
+[[effect]]
+sprite = "volcano/spark"
+at = [140, 290]
+frame = 1
+[[effect]]
+sprite = "volcano/spark"
+at = [106, 375]
+frame = 3
+[[effect]]
+sprite = "volcano/spark"
+at = [284, 436]
+frame = 3
+[[effect]]
+sprite = "volcano/spark"
+at = [211, 335]
+frame = 1
+[[effect]]
+sprite = "volcano/spark"
+at = [126, 333]
+frame = 1
+[[effect]]
+sprite = "volcano/spark"
+at = [275, 207]
+frame = 0
+[[effect]]
+sprite = "volcano/spark"
+at = [351, 405]
+frame = 0
+[[effect]]
+sprite = "volcano/spark"
+at = [89, 396]
+frame = 0
+[[effect]]
+sprite = "volcano/spark"
+at = [162, 407]
+frame = 0
+[[effect]]
+sprite = "volcano/spark"
+at = [145, 250]
+frame = 3
+[[effect]]
+sprite = "volcano/spark"
+at = [226, 210]
+frame = 3
+[[effect]]
+sprite = "volcano/spark"
+at = [76, 457]
+frame = 2
+[[effect]]
+sprite = "volcano/spark"
+at = [57, 26]
+frame = 1
+[[effect]]
+sprite = "volcano/spark"
+at = [261, 119]
+frame = 2
+[[effect]]
+sprite = "volcano/spark"
+at = [231, 406]
+frame = 2
+[[effect]]
+sprite = "volcano/spark"
+at = [223, 267]
+frame = 3
+[[effect]]
+sprite = "volcano/spark"
+at = [301, 187]
+frame = 3
+[[effect]]
+sprite = "volcano/spark"
+at = [307, 126]
+frame = 2

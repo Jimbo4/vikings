@@ -1,0 +1,313 @@
+# The spearman on a low square bastion. Grades: 1 wood, 2 stone front and a flag, 3 stone floor with a gold rim.
+extends = "../_people"
+size = [34, 46]
+pivot = [17, 39]
+size_class = "small"
+body = ["base_front", "base_top", "base_2_front", "base_2_top", "base_3_front", "base_4_front", "base_3_top", "base_4_top", "body", "head", "helmet", "helmet_4"]
+[parts.shadow]
+outline = ""
+grid = """
+........~~~~~~~~~~~~........
+....~~~~~~~~~~~~~~~~~~~~....
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+....~~~~~~~~~~~~~~~~~~~~....
+........~~~~~~~~~~~~........
+"""
+[parts.base_front]
+grid = """
+..oooooooooooooooooooo..
+.oooooooooooooooooooooo.
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+.oooooooooooooooooooooo.
+..oooooooooooooooooooo..
+"""
+[parts.base_top]
+grid = """
+..pppppppppppppppppppp..
+.pppppppppppppppppppppp.
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+.pppppppppppppppppppppp.
+..pppppppppppppppppppp..
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.base_2_front]
+grid = """
+..22222222222222222222..
+.2222222222222222222222.
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+.2222222222222222222222.
+..22222222222222222222..
+"""
+[parts.base_2_top]
+grid = """
+..pppppppppppppppppppp..
+.pppppppppppppppppppppp.
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+.pppppppppppppppppppppp.
+..pppppppppppppppppppp..
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.base_4_front]
+grid = """
+..22222222222222222222..
+.2222222222222222222222.
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+.2222222222222222222222.
+..22222222222222222222..
+"""
+[parts.base_4_top]
+grid = """
+..jjjjjjjjjjjjjjjjjjjj..
+.jjjjjjjjjjjjjjjjjjjjjj.
+jjjj3333333333333333jjjj
+jjj333333333333333333jjj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jjj333333333333333333jjj
+jjjj3333333333333333jjjj
+.jjjjjjjjjjjjjjjjjjjjjj.
+..jjjjjjjjjjjjjjjjjjjj..
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.flag]
+grid = """
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+"""
+[parts.flag_4]
+like = "flag"
+swap = { M = "j" }
+[parts.helmet_4]
+like = "helmet"
+swap = { 3 = "j", 2 = "i" }
+[parts.pole]
+grid = """
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+oo
+"""
+[parts.tip]
+grid = """
+..33..
+..33..
+.3333.
+.3333.
+333333
+333333
+..33..
+"""
+[parts.tip_4]
+like = "tip"
+swap = { 3 = "j" }
+[parts.base_3_front]
+like = "base_4_front"
+swap = { j = "V", i = "U" }
+[parts.base_3_top]
+like = "base_4_top"
+swap = { j = "V", i = "U" }
+[parts.flag_3]
+grid = """
+ooVV..
+ooVVV.
+ooVVVV
+ooVVV.
+ooVV..
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+"""
+[animations.idle_1]
+fps = 2
+base = [["shadow", 3, 35], ["base_front", 5, 19], ["base_top", 5, 19]]
+frames = [
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11], ["pole", 24, 10], ["tip", 22, 5]],
+]
+[animations.attack_1]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["base_front", 5, 19], ["base_top", 5, 19]]
+frames = [
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 18], ["tip", 22, 13]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 7], ["tip", 22, 2]],
+]
+[animations.idle_2]
+fps = 2
+base = [["shadow", 3, 35], ["base_2_front", 5, 19], ["base_2_top", 5, 19], ["flag", 7, 8]]
+frames = [
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11], ["pole", 24, 10], ["tip", 22, 5]],
+]
+[animations.attack_2]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["base_2_front", 5, 19], ["base_2_top", 5, 19], ["flag", 7, 8]]
+frames = [
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 18], ["tip", 22, 13]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 7], ["tip", 22, 2]],
+]
+[animations.idle_3]
+fps = 2
+base = [["shadow", 3, 35], ["base_3_front", 5, 19], ["base_3_top", 5, 19], ["flag_3", 7, 8]]
+frames = [
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11], ["pole", 24, 10], ["tip", 22, 5]],
+]
+[animations.attack_3]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["base_3_front", 5, 19], ["base_3_top", 5, 19], ["flag_3", 7, 8]]
+frames = [
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 18], ["tip", 22, 13]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 7], ["tip", 22, 2]],
+]
+[animations.idle_4]
+fps = 2
+base = [["shadow", 3, 35], ["base_4_front", 5, 19], ["base_4_top", 5, 19], ["flag_4", 7, 8]]
+frames = [
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10], ["pole", 24, 9], ["tip_4", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet_4", 12, 11], ["pole", 24, 10], ["tip_4", 22, 5]],
+]
+[animations.attack_4]
+fps = 10
+loop = false
+base = [["shadow", 3, 35], ["base_4_front", 5, 19], ["base_4_top", 5, 19], ["flag_4", 7, 8]]
+frames = [
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet_4", 12, 11]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10], ["pole", 24, 18], ["tip_4", 22, 13]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10], ["pole", 24, 7], ["tip_4", 22, 2]],
+]

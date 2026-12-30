@@ -22,10 +22,9 @@ fjord = [
   "XR......RRX",
   "XXXR.S.RXXX",
 ]
-size = [360, 544]
-origin = [4, 0]
-rafts = [[[2, 9], [3, 9]], [[7, 12], [8, 12], [8, 13]], [[5, 11], [6, 11], [5, 12], [6, 12]], [[3, 6]]]
-effect = []
+size = [360, 520]
+origin = [4, -24]
+rafts = [[[2, 9], [3, 9]], [[5, 11], [6, 11], [6, 12]], [[6, 13], [7, 13], [6, 14], [7, 14]], [[8, 6], [8, 7]]]
 ui = []
 float = "slab"
 [[object]]
@@ -35,7 +34,7 @@ animation = "idle_1"
 offset = [0, 5]
 [[object]]
 sprite = "towers/archer"
-cell = [6, 9]
+cell = [6, 8]
 animation = "idle_2"
 offset = [0, 5]
 [[object]]
@@ -45,7 +44,7 @@ animation = "idle_3"
 offset = [0, 5]
 [[object]]
 sprite = "towers/brazier"
-cell = [1, 11]
+cell = [2, 9]
 animation = "idle_4"
 offset = [0, 5]
 [[object]]
@@ -55,7 +54,7 @@ animation = "idle_1"
 offset = [0, 5]
 [[object]]
 sprite = "towers/stone_idol"
-cell = [10, 9]
+cell = [10, 8]
 animation = "idle_2"
 offset = [0, 5]
 [[object]]
@@ -69,8 +68,13 @@ cell = [0, 14]
 animation = "idle_3"
 offset = [0, 5]
 [[object]]
+sprite = "towers/catapult"
+cell = [7, 14]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
 sprite = "enemies/skiff"
-cell = [5, 4]
+cell = [5, 3]
 animation = "down"
 frame = 0
 [[object]]
@@ -85,14 +89,184 @@ animation = "down"
 frame = 0
 [[object]]
 sprite = "enemies/hel_raven"
-cell = [9, 7]
+cell = [3, 4]
 animation = "down"
 frame = 0
 [[object]]
 sprite = "enemies/skiff"
-cell = [4, 11.5]
+cell = [3, 12]
 animation = "down"
 frame = 1
+[[object]]
+sprite = "enemies/shaman_boat"
+cell = [2, 15.2]
+animation = "side"
+frame = 0
+[[effect]]
+sprite = "winter/flake"
+at = [36, 54]
+frame = 0
+[[effect]]
+sprite = "winter/flake"
+at = [192, 435]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [350, 445]
+frame = 2
+[[effect]]
+sprite = "winter/flake"
+at = [136, 318]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [318, 26]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [228, 334]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [268, 494]
+frame = 2
+[[effect]]
+sprite = "winter/flake"
+at = [286, 487]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [265, 145]
+frame = 0
+[[effect]]
+sprite = "winter/flake"
+at = [22, 194]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [171, 472]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [224, 464]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [294, 98]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [126, 20]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [174, 96]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [269, 269]
+frame = 2
+[[effect]]
+sprite = "winter/flake"
+at = [271, 353]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [236, 415]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [276, 472]
+frame = 2
+[[effect]]
+sprite = "winter/flake"
+at = [311, 189]
+frame = 2
+[[effect]]
+sprite = "winter/flake"
+at = [236, 90]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [244, 343]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [258, 150]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [264, 271]
+frame = 2
+[[effect]]
+sprite = "winter/flake"
+at = [346, 460]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [244, 187]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [257, 345]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [174, 425]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [323, 145]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [166, 163]
+frame = 3
+[[effect]]
+sprite = "winter/flake"
+at = [167, 382]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [258, 270]
+frame = 2
+[[effect]]
+sprite = "winter/flake"
+at = [327, 459]
+frame = 0
+[[effect]]
+sprite = "winter/flake"
+at = [182, 379]
+frame = 0
+[[effect]]
+sprite = "winter/flake"
+at = [105, 389]
+frame = 0
+[[effect]]
+sprite = "winter/flake"
+at = [38, 302]
+frame = 0
+[[effect]]
+sprite = "winter/flake"
+at = [147, 310]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [62, 394]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [144, 133]
+frame = 1
+[[effect]]
+sprite = "winter/flake"
+at = [38, 224]
+frame = 0
 [states]
 1 = "crack"
-3 = "melt_1"
+3 = "trace"
+[[ground]]
+sprite = "effects/tower_under"
+cell = [8, 7]
+offset = [0, 5]
+frame = 1

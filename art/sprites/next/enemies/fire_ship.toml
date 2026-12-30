@@ -1,0 +1,415 @@
+# A black ship loaded with barrels on fire: it burns the towers near it when it sinks.
+extends = "../_people"
+size = [54, 58]
+pivot = [27, 38]
+size_class = "ship"
+body = ["d_front", "d_top", "u_front", "u_top", "s_front", "s_top", "body", "pot_helmet"]
+[lint]
+tones = "rim, inner wall and floor of a boat are three planes"
+outline = "flames are light, they use a red edge instead of ink"
+[parts.head]
+swap = { T = "1", K = "F" }
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.body]
+swap = { M = "2", L = "1" }
+grid = """
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+"""
+[parts.hood]
+grid = """
+.22222222.
+2222222222
+2222222222
+22......22
+22......22
+22......22
+22......22
+22......22
+22......22
+"""
+[parts.hood_back]
+grid = """
+.22222222.
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+.22222211.
+"""
+[parts.d_front]
+grid = """
+....kkkkkkkkkkkkkkkkkk....
+...kkkkkkkkkkkkkkkkkkkk...
+..kkkkkkkkkkkkkkkkkkkkkk..
+.kkkkkkkkkkkkkkkkkkkkkkkk.
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+.kkkkkkkkkkkkkkkkkkkkkkkk.
+..kkkkkkkkkkkkkkkkkkkkkk..
+...kkkkkkkkkkkkkkkkkkkk...
+...kkkkkkkkkkkkkkkkkkkk...
+.....kkkkkkkkkkkkkkkk.....
+......kkkkkkkkkkkkkk......
+.......kkkkkkkkkkkk.......
+........kkkkkkkkkk........
+.........kkkkkkkk.........
+...........kkkk...........
+............kk............
+"""
+[parts.d_top]
+grid = """
+....333333333333333333....
+...33333333333333333333...
+..3333kkkkkkkkkkkkkk3333..
+.3333kkkkkkkkkkkkkkkk3333.
+3333kkkkkkkkkkkkkkkkkk3333
+333kkknnnnnnnnnnnnnnkkk333
+33kkknnnnnnnnnnnnnnnnkkk33
+33kknnnnnnnnnnnnnnnnnnkk33
+33knnnnnnnnnnnnnnnnnnnnk33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+333nnnnnnnnnnnnnnnnnnnn333
+3333nnnnnnnnnnnnnnnnnn3333
+.3333nnnnnnnnnnnnnnnn3333.
+..333nnnnnnnnnnnnnnnn333..
+...3333nnnnnnnnnnnn3333...
+...33333nnnnnnnnnn33333...
+.....3333nnnnnnnn3333.....
+......3333nnnnnn3333......
+.......3333nnnn3333.......
+........3333333333........
+.........33333333.........
+...........3333...........
+............33............
+"""
+[parts.u_front]
+grid = """
+............kk............
+...........kkkk...........
+.........kkkkkkkk.........
+........kkkkkkkkkk........
+.......kkkkkkkkkkkk.......
+......kkkkkkkkkkkkkk......
+.....kkkkkkkkkkkkkkkk.....
+...kkkkkkkkkkkkkkkkkkkk...
+...kkkkkkkkkkkkkkkkkkkk...
+..kkkkkkkkkkkkkkkkkkkkkk..
+.kkkkkkkkkkkkkkkkkkkkkkkk.
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkk
+.kkkkkkkkkkkkkkkkkkkkkkkk.
+..kkkkkkkkkkkkkkkkkkkkkk..
+...kkkkkkkkkkkkkkkkkkkk...
+....kkkkkkkkkkkkkkkkkk....
+"""
+[parts.u_top]
+grid = """
+............33............
+...........3333...........
+.........33333333.........
+........3333333333........
+.......3333kkkk3333.......
+......3333kkkkkk3333......
+.....3333kkkkkkkk3333.....
+...33333kkknnnnkkk33333...
+...3333kkknnnnnnkkk3333...
+..333kkkknnnnnnnnkkkk333..
+.3333kkknnnnnnnnnnkkk3333.
+3333kkknnnnnnnnnnnnkkk3333
+333kknnnnnnnnnnnnnnnnkk333
+33kkknnnnnnnnnnnnnnnnkkk33
+33kknnnnnnnnnnnnnnnnnnkk33
+33knnnnnnnnnnnnnnnnnnnnk33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+33nnnnnnnnnnnnnnnnnnnnnn33
+333nnnnnnnnnnnnnnnnnnnn333
+3333nnnnnnnnnnnnnnnnnn3333
+.3333nnnnnnnnnnnnnnnn3333.
+..3333nnnnnnnnnnnnnn3333..
+...33333333333333333333...
+....333333333333333333....
+"""
+[parts.s_front]
+grid = """
+.....kkkkkkkkkkkkkkkkkkk..........
+....kkkkkkkkkkkkkkkkkkkkkk........
+...kkkkkkkkkkkkkkkkkkkkkkkk.......
+..kkkkkkkkkkkkkkkkkkkkkkkkkk......
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkk.....
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkk....
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk...
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk...
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkk....
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkk.....
+..kkkkkkkkkkkkkkkkkkkkkkkkkk......
+...kkkkkkkkkkkkkkkkkkkkkkkk.......
+....kkkkkkkkkkkkkkkkkkkkkk........
+.....kkkkkkkkkkkkkkkkkkk..........
+"""
+[parts.s_top]
+grid = """
+......3333333333333333............
+.....3333333333333333333..........
+...3333kkkkkkkkkkkkkk33333........
+..3333kkkkkkkkkkkkkkkkk3333.......
+.3333kkkkkkkkkkkkkkkkkkk33333.....
+.333kkknnnnnnnnnnnnnnkkkk33333....
+333kkknnnnnnnnnnnnnnnnnkkkk3333...
+333kknnnnnnnnnnnnnnnnnnnkkkk3333..
+33kknnnnnnnnnnnnnnnnnnnnnkkkk3333.
+33knnnnnnnnnnnnnnnnnnnnnnnnnkk3333
+33nnnnnnnnnnnnnnnnnnnnnnnnnnn3333.
+333nnnnnnnnnnnnnnnnnnnnnnnn3333...
+.3333nnnnnnnnnnnnnnnnnnn33333.....
+..3333nnnnnnnnnnnnnnnnn3333.......
+...3333nnnnnnnnnnnnnn33333........
+.....3333333333333333333..........
+......3333333333333333............
+"""
+[parts.foam]
+outline = ""
+grid = """
+............ffffffffffff............
+........ffffffffffffffffffff........
+......ffffffffffffffffffffffff......
+....ffffffffffffffffffffffffffff....
+..ffffffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffffffff.
+.ffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffff.
+.ffffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffffff..
+....ffffffffffffffffffffffffffff....
+......ffffffffffffffffffffffff......
+........ffffffffffffffffffff........
+............ffffffffffff............
+"""
+[parts.foam_2]
+outline = ""
+grid = """
+..........ffffffffffff..........
+.......ffffffffffffffffff.......
+....ffffffffffffffffffffffff....
+...ffffffffffffffffffffffffff...
+..ffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffff..
+...ffffffffffffffffffffffffff...
+....ffffffffffffffffffffffff....
+.......ffffffffffffffffff.......
+..........ffffffffffff..........
+"""
+[parts.foam_side]
+outline = ""
+grid = """
+..............ffffffffffffffff..............
+.........ffffffffffffffffffffffffff.........
+......ffffffffffffffffffffffffffffffff......
+....ffffffffffffffffffffffffffffffffffff....
+..ffffffffffffffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffffffffffffff..
+....ffffffffffffffffffffffffffffffffffff....
+......ffffffffffffffffffffffffffffffff......
+.........ffffffffffffffffffffffffff.........
+..............ffffffffffffffff..............
+"""
+[parts.foam_side_2]
+outline = ""
+grid = """
+.............ffffffffffffff.............
+........ffffffffffffffffffffffff........
+.....ffffffffffffffffffffffffffffff.....
+...ffffffffffffffffffffffffffffffffff...
+.ffffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffffff.
+...ffffffffffffffffffffffffffffffffff...
+.....ffffffffffffffffffffffffffffff.....
+........ffffffffffffffffffffffff........
+.............ffffffffffffff.............
+"""
+[parts.barrel]
+grid = """
+.pppp.
+pppppp
+pppppp
+.pppp.
+oooooo
+oooooo
+nnnnnn
+nnnnnn
+oooooo
+oooooo
+"""
+[parts.fire]
+outline = "r"
+grid = """
+..................
+..................
+.........ii.......
+.........iii......
+........iiii......
+.......iiiiii.....
+.......iiiiii.....
+......iiiiiiiiii..
+..ii..iiiiiiiiii..
+..iiiiiiyyiiiiiii.
+.iiiiiiyyyyiiiiii.
+.iiiiiiyyyyiiiiii.
+.iiiiiyyyyyyiiiiii
+iiiiiyyyyyyyyiiiii
+iiiiiyyyyyyyyiiiii
+iiiiiyyyyyyyyiiiii
+iiiiiyyyyyyyyiiiii
+.iiiiyyyyyyyyiiii.
+"""
+[parts.fire_2]
+outline = "r"
+grid = """
+..................
+.......ii.........
+......iii.........
+......iiii........
+.....iiiii........
+.....iiiiii.......
+.....iiiiii.......
+....iiiiiiii......
+..iiiiiiiiii..ii..
+..iiiiiiyyiiiiii..
+.iiiiiiyyyyiiiiii.
+.iiiiiiyyyyiiiiii.
+.iiiiiyyyyyyiiiii.
+iiiiiyyyyyyyyiiiii
+iiiiiyyyyyyyyiiiii
+iiiiiyyyyyyyyiiiii
+iiiiiyyyyyyyyiiiii
+.iiiiyyyyyyyyiiii.
+"""
+[parts.pot_helmet]
+grid = """
+..3333..
+.333332.
+33333322
+33333322
+33333322
+"""
+[animations.side]
+fps = 6
+frames = [
+  [["foam_side", 5, 34], ["s_front", 10, 23], ["s_top", 10, 23], ["fire", 11, 9], ["barrel", 11, 25], ["barrel", 23, 25], ["barrel", 17, 27], ["body", 32, 28], ["head", 32, 21], ["pot_helmet", 32, 17]],
+  [["foam_side", 5, 34], ["s_front", 10, 23], ["s_top", 10, 23], ["fire_2", 11, 9], ["barrel", 11, 25], ["barrel", 23, 25], ["barrel", 17, 27], ["body", 32, 28], ["head", 32, 21], ["pot_helmet", 32, 17]],
+  [["foam_side_2", 7, 35], ["s_front", 10, 24], ["s_top", 10, 24], ["fire", 11, 10, "flip"], ["barrel", 11, 26], ["barrel", 23, 26], ["barrel", 17, 28], ["body", 32, 29], ["head", 32, 22], ["pot_helmet", 32, 18]],
+  [["foam_side_2", 7, 35], ["s_front", 10, 24], ["s_top", 10, 24], ["fire_2", 11, 10, "flip"], ["barrel", 11, 26], ["barrel", 23, 26], ["barrel", 17, 28], ["body", 32, 29], ["head", 32, 22], ["pot_helmet", 32, 18]],
+]
+[animations.down]
+fps = 6
+frames = [
+  [["foam", 9, 35], ["d_front", 14, 14], ["d_top", 14, 14], ["fire", 18, 3], ["barrel", 17, 18], ["barrel", 31, 18], ["barrel", 24, 20], ["body", 23, 31], ["head", 23, 24], ["pot_helmet", 23, 20]],
+  [["foam", 9, 35], ["d_front", 14, 14], ["d_top", 14, 14], ["fire_2", 18, 3], ["barrel", 17, 18], ["barrel", 31, 18], ["barrel", 24, 20], ["body", 23, 31], ["head", 23, 24], ["pot_helmet", 23, 20]],
+  [["foam_2", 11, 36], ["d_front", 14, 15], ["d_top", 14, 15], ["fire", 18, 4, "flip"], ["barrel", 17, 19], ["barrel", 31, 19], ["barrel", 24, 21], ["body", 23, 32], ["head", 23, 25], ["pot_helmet", 23, 21]],
+  [["foam_2", 11, 36], ["d_front", 14, 15], ["d_top", 14, 15], ["fire_2", 18, 4, "flip"], ["barrel", 17, 19], ["barrel", 31, 19], ["barrel", 24, 21], ["body", 23, 32], ["head", 23, 25], ["pot_helmet", 23, 21]],
+]
+[animations.up]
+fps = 6
+frames = [
+  [["foam", 9, 35], ["u_front", 14, 14], ["u_top", 14, 14], ["body", 23, 24], ["hood_back", 22, 15], ["pot_helmet", 23, 13], ["fire", 18, 14], ["barrel", 18, 29], ["barrel", 30, 29], ["barrel", 24, 31]],
+  [["foam", 9, 35], ["u_front", 14, 14], ["u_top", 14, 14], ["body", 23, 24], ["hood_back", 22, 15], ["pot_helmet", 23, 13], ["fire_2", 18, 14], ["barrel", 18, 29], ["barrel", 30, 29], ["barrel", 24, 31]],
+  [["foam_2", 11, 36], ["u_front", 14, 15], ["u_top", 14, 15], ["body", 23, 25], ["hood_back", 22, 16], ["pot_helmet", 23, 14], ["fire", 18, 15, "flip"], ["barrel", 18, 30], ["barrel", 30, 30], ["barrel", 24, 32]],
+  [["foam_2", 11, 36], ["u_front", 14, 15], ["u_top", 14, 15], ["body", 23, 25], ["hood_back", 22, 16], ["pot_helmet", 23, 14], ["fire_2", 18, 15, "flip"], ["barrel", 18, 30], ["barrel", 30, 30], ["barrel", 24, 32]],
+]

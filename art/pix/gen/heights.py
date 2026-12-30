@@ -238,6 +238,9 @@ def _volcano(c, w, h, n):
         volcano(c, 18, foot + 1, 15, 24, n)
 
 
+# Where smoke comes out: size of the block and variant -> offset from its pivot. Other blocks have no crater.
+CRATERS = {(w, h, n): at for (w, h), variants, at in (((3, 2), (0, 1, 2, 3), (2, -49)), ((2, 2), (0, 1, 2, 3), (0, -45)),
+                                                     ((2, 1), (1, 3), (-10, -27)), ((1, 1), (2,), (0, -16))) for n in variants}
 WORLDS = {"spring": _spring, "winter": _winter, "volcano": _volcano}
 
 

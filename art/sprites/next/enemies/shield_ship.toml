@@ -1,0 +1,421 @@
+# Shielded ship: crew on the deck, shields on the rim, a dragon at the bow.
+extends = "../_people"
+size = [60, 62]
+pivot = [30, 43]
+size_class = "ship"
+body = ["d_front", "d_top", "u_front", "u_top", "s_front", "s_top", "sail", "sail_side"]
+[lint]
+tones = "rim, inner wall and floor of a boat are three planes"
+[parts.head]
+swap = { T = "1", K = "F" }
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTKTTKTT
+TTKTTKTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.body]
+swap = { M = "2", L = "1" }
+grid = """
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+MMMMMMLL
+"""
+[parts.hood]
+grid = """
+.22222222.
+2222222222
+2222222222
+22......22
+22......22
+22......22
+22......22
+22......22
+22......22
+"""
+[parts.hood_back]
+grid = """
+.22222222.
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+2222222211
+.22222211.
+"""
+[parts.d_front]
+grid = """
+....nnnnnnnnnnnnnnnnnnnnnn....
+...nnnnnnnnnnnnnnnnnnnnnnnn...
+..nnnnnnnnnnnnnnnnnnnnnnnnnn..
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnnnnnnnn....
+.....nnnnnnnnnnnnnnnnnnnn.....
+.......nnnnnnnnnnnnnnnn.......
+........nnnnnnnnnnnnnn........
+.........nnnnnnnnnnnn.........
+..........nnnnnnnnnn..........
+............nnnnnn............
+.............nnnn.............
+..............nn..............
+"""
+[parts.d_top]
+grid = """
+....oooooooooooooooooooooo....
+...oooooooooooooooooooooooo...
+..oooonnnnnnnnnnnnnnnnnnoooo..
+.oooonnnnnnnnnnnnnnnnnnnnoooo.
+oooonnnnnnnnnnnnnnnnnnnnnnoooo
+ooonnnppppppppppppppppppnnnooo
+oonnnppppppppppppppppppppnnnoo
+oonnppppppppppppppppppppppnnoo
+oonppppppppppppppppppppppppnoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+oooppppppppppppppppppppppppooo
+.oooppppppppppppppppppppppooo.
+.ooooppppppppppppppppppppoooo.
+...oooppppppppppppppppppooo...
+....oooppppppppppppppppooo....
+....oooooppppppppppppooooo....
+.....oooooppppppppppooooo.....
+.......ooooppppppppoooo.......
+........ooooppppppoooo........
+.........oooooppooooo.........
+..........oooooooooo..........
+............oooooo............
+..............oo..............
+"""
+[parts.u_front]
+grid = """
+..............nn..............
+.............nnnn.............
+............nnnnnn............
+..........nnnnnnnnnn..........
+.........nnnnnnnnnnnn.........
+........nnnnnnnnnnnnnn........
+.......nnnnnnnnnnnnnnnn.......
+.....nnnnnnnnnnnnnnnnnnnn.....
+....nnnnnnnnnnnnnnnnnnnnnn....
+...nnnnnnnnnnnnnnnnnnnnnnnn...
+..nnnnnnnnnnnnnnnnnnnnnnnnnn..
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+..nnnnnnnnnnnnnnnnnnnnnnnnnn..
+...nnnnnnnnnnnnnnnnnnnnnnnn...
+....nnnnnnnnnnnnnnnnnnnnnn....
+"""
+[parts.u_top]
+grid = """
+..............oo..............
+............oooooo............
+..........oooooooooo..........
+.........ooooonnooooo.........
+........oooonnnnnnoooo........
+.......oooonnnnnnnnoooo.......
+.....ooooonnnnppnnnnooooo.....
+....ooooonnnppppppnnnooooo....
+....ooonnnnppppppppnnnnooo....
+...ooonnnnppppppppppnnnnooo...
+..oooonnnppppppppppppnnnoooo..
+.oooonnppppppppppppppppnnoooo.
+.ooonnppppppppppppppppppnnooo.
+ooonnnppppppppppppppppppnnnooo
+ooonnppppppppppppppppppppnnooo
+oonnppppppppppppppppppppppnnoo
+oonppppppppppppppppppppppppnoo
+ooppppppppppppppppppppppppppoo
+ooppppppppppppppppppppppppppoo
+oooppppppppppppppppppppppppooo
+ooooppppppppppppppppppppppoooo
+.ooooppppppppppppppppppppoooo.
+..ooooppppppppppppppppppoooo..
+....oooooooooooooooooooooo....
+"""
+[parts.s_front]
+grid = """
+.....nnnnnnnnnnnnnnnnn...........
+....nnnnnnnnnnnnnnnnnnnn.........
+...nnnnnnnnnnnnnnnnnnnnnn........
+..nnnnnnnnnnnnnnnnnnnnnnnn.......
+.nnnnnnnnnnnnnnnnnnnnnnnnnn......
+.nnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnn....
+.nnnnnnnnnnnnnnnnnnnnnnnnnnn.....
+.nnnnnnnnnnnnnnnnnnnnnnnnnn......
+..nnnnnnnnnnnnnnnnnnnnnnnn.......
+...nnnnnnnnnnnnnnnnnnnnnn........
+....nnnnnnnnnnnnnnnnnnnn.........
+.....nnnnnnnnnnnnnnnnn...........
+"""
+[parts.s_top]
+grid = """
+........oooooooooooooo...........
+.....ooooooooooooooooooo.........
+....ooooonnnnnnnnnnnnoooo........
+...oooonnnnnnnnnnnnnnnnooo.......
+.ooooonnnnnnnnnnnnnnnnnnoooo.....
+.oooonnnnppppppppppppnnnnoooo....
+ooonnnppppppppppppppppppnnnoooo..
+oonnnppppppppppppppppppppnnnnooo.
+oonppppppppppppppppppppppppnnnoo.
+oopppppppppppppppppppppppppppooo.
+ooopppppppppppppppppppppppoooo...
+.oooooppppppppppppppppppoooo.....
+...ooooppppppppppppppppooo.......
+....oooooppppppppppppoooo........
+........oooooooooooooo...........
+"""
+[parts.mast]
+grid = """
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+nn
+"""
+[parts.sail]
+grid = """
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+"""
+[parts.sail_side]
+grid = """
+rrrrrrrrrrrrrx..
+rrrrrrrrrrrrrx..
+rrrrrrrrrrrrrx..
+.rrrrrrrrrrrrx..
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrxxx
+.rrrrrrrrrrrrx..
+.rrrrrrrrrrrrx..
+rrrrrrrrrrrrrx..
+rrrrrrrrrrrrrx..
+"""
+[parts.skull]
+outline = ""
+grid = """
+.6666666666.
+666666666666
+66KKK66KKK66
+66KKK66KKK66
+66KKK66KKK66
+666666666666
+666666666666
+..66666666..
+..66666666..
+"""
+[parts.shield]
+grid = """
+.3333.
+333333
+33rr33
+33rr22
+332222
+.2222.
+"""
+[parts.prow]
+grid = """
+.pppp.
+pppppp
+pppppp
+pFppFp
+pFppFp
+oooooo
+oooooo
+.oooo.
+"""
+[parts.prow_side]
+grid = """
+..ppppp.
+.ppppppp
+.ppFFppp
+.ppFFppp
+.ppppppp
+.ppppppp
+.ppp....
+.ppp....
+.pp.....
+.pp.....
+"""
+[parts.stern]
+grid = """
+pp..
+pppp
+.ppp
+..pp
+..pp
+"""
+[parts.foam]
+outline = ""
+grid = """
+.............ffffffffffff.............
+........ffffffffffffffffffffff........
+......ffffffffffffffffffffffffff......
+....ffffffffffffffffffffffffffffff....
+...ffffffffffffffffffffffffffffffff...
+.ffffffffffffffffffffffffffffffffffff.
+.ffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffff.
+.ffffffffffffffffffffffffffffffffffff.
+...ffffffffffffffffffffffffffffffff...
+....ffffffffffffffffffffffffffffff....
+......ffffffffffffffffffffffffff......
+........ffffffffffffffffffffff........
+.............ffffffffffff.............
+"""
+[parts.foam_2]
+outline = ""
+grid = """
+...........ffffffffffff...........
+.......ffffffffffffffffffff.......
+.....ffffffffffffffffffffffff.....
+...ffffffffffffffffffffffffffff...
+..ffffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffff..
+...ffffffffffffffffffffffffffff...
+.....ffffffffffffffffffffffff.....
+.......ffffffffffffffffffff.......
+...........ffffffffffff...........
+"""
+[parts.foam_side]
+outline = ""
+grid = """
+.............ffffffffffffff.............
+........ffffffffffffffffffffffff........
+.....ffffffffffffffffffffffffffffff.....
+...ffffffffffffffffffffffffffffffffff...
+..ffffffffffffffffffffffffffffffffffff..
+.ffffffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffffffffff..
+...ffffffffffffffffffffffffffffffffff...
+.....ffffffffffffffffffffffffffffff.....
+........ffffffffffffffffffffffff........
+.............ffffffffffffff.............
+"""
+[parts.foam_side_2]
+outline = ""
+grid = """
+...........ffffffffffffff...........
+......ffffffffffffffffffffffff......
+....ffffffffffffffffffffffffffff....
+...ffffffffffffffffffffffffffffff...
+.ffffffffffffffffffffffffffffffffff.
+ffffffffffffffffffffffffffffffffffff
+.ffffffffffffffffffffffffffffffffff.
+..ffffffffffffffffffffffffffffffff..
+...ffffffffffffffffffffffffffffff...
+....ffffffffffffffffffffffffffff....
+......ffffffffffffffffffffffff......
+...........ffffffffffffff...........
+"""
+[animations.side]
+fps = 2
+frames = [
+  [["foam_side", 10, 41], ["stern", 12, 25], ["s_front", 13, 29], ["s_top", 13, 29], ["mast", 22, 17], ["sail_side", 15, 10], ["skull", 16, 14], ["body", 32, 32], ["head", 32, 25], ["hood", 31, 23], ["shield", 17, 42], ["shield", 25, 44], ["shield", 33, 44], ["prow_side", 40, 28]],
+  [["foam_side_2", 12, 42], ["stern", 12, 26], ["s_front", 13, 30], ["s_top", 13, 30], ["mast", 22, 18], ["sail_side", 15, 11], ["skull", 16, 15], ["body", 32, 33], ["head", 32, 26], ["hood", 31, 24], ["shield", 17, 43], ["shield", 25, 45], ["shield", 33, 45], ["prow_side", 40, 29]],
+]
+[animations.down]
+fps = 2
+frames = [
+  [["foam", 11, 41], ["d_front", 15, 22], ["d_top", 15, 22], ["mast", 29, 16], ["sail", 13, 10], ["skull", 24, 11], ["body", 20, 31], ["head", 20, 24], ["hood", 19, 22], ["body", 32, 31], ["head", 32, 24], ["hood", 31, 22], ["shield", 12, 28], ["shield", 12, 36], ["shield", 42, 28], ["shield", 42, 36], ["prow", 27, 42]],
+  [["foam_2", 13, 42], ["d_front", 15, 23], ["d_top", 15, 23], ["mast", 29, 17], ["sail", 13, 11], ["skull", 24, 12], ["body", 20, 32], ["head", 20, 25], ["hood", 19, 23], ["body", 32, 32], ["head", 32, 25], ["hood", 31, 23], ["shield", 12, 29], ["shield", 12, 37], ["shield", 42, 29], ["shield", 42, 37], ["prow", 27, 43]],
+]
+[animations.up]
+fps = 2
+frames = [
+  [["foam", 11, 41], ["u_front", 15, 22], ["u_top", 15, 22], ["mast", 29, 19], ["sail", 13, 13], ["body", 20, 36], ["hood_back", 19, 27], ["body", 32, 36], ["hood_back", 31, 27], ["shield", 12, 29], ["shield", 12, 37], ["shield", 42, 29], ["shield", 42, 37], ["shield", 27, 43]],
+  [["foam_2", 13, 42], ["u_front", 15, 23], ["u_top", 15, 23], ["mast", 29, 20], ["sail", 13, 14], ["body", 20, 37], ["hood_back", 19, 28], ["body", 32, 37], ["hood_back", 31, 28], ["shield", 12, 30], ["shield", 12, 38], ["shield", 42, 30], ["shield", 42, 38], ["shield", 27, 44]],
+]

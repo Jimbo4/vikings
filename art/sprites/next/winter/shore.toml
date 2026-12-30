@@ -3,5 +3,6 @@ generator = "shores.shore"
 pivot = [180, 0]
 [lint]
 detail = "waves and embers end in points"
+tones = "dry, wet and ash"
 [params]
 world = "winter"

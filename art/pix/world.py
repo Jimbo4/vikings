@@ -1,4 +1,5 @@
 """A scene set in one of the worlds of the levels: `world = "spring"` and `unit = 32` in the scene file."""
+from .gen.heights import CRATERS
 from .gen.terrain import _hash
 from .scene import BLOCKS, Scene
 
@@ -12,6 +13,23 @@ class World(Scene):
 
     def block(self, w: int, h: int) -> str:
         return f"{self.spec['world']}/block_{w}x{h}"
+
+    def state(self, piece: int) -> str:
+        """Of a slab: `states = { 1 = "crack" }`, by place in the list of rafts."""
+        return self.spec.get("states", {}).get(str(piece), "")
+
+    def smoke(self) -> None:
+        """A puff over every crater, each at its own moment."""
+        for k, block in enumerate(self.mountains()):
+            w, h = (int(n) for n in block["sprite"].rsplit("_", 1)[1].split("x"))
+            if self.spec["world"] == "volcano" and (at := CRATERS.get((w, h, (block["frame"] + self.step) % 4))):
+                x, y = self.centre(*block["cell"])
+                for age in (0, 2, 4):
+                    self.put({"sprite": "volcano/smoke", "at": [x + at[0] + age, y + at[1] - 6 - 4 * age], "frame": (age + k) % 5 - self.step})
+
+    def objects(self) -> None:
+        super().objects()
+        self.smoke()
 
     def blocks(self, c: int, r: int) -> list:
         """The largest does not always come first, or a wall of cliffs becomes a pattern."""
@@ -33,7 +51,8 @@ class World(Scene):
         for y in range(self.oy % sea.h - sea.h, self.img.height, sea.h):
             for x in range(self.ox % sea.w - sea.w, self.img.width, sea.w):
                 self.draw(sea, x, y)
-        solid = lambda c, r: self.cell(c, r) not in ".ABP" or (c, r) in self.rafts
+        gone = {i for i in self.rafts.values() if self.state(i) == "trace"}
+        solid = lambda c, r: self.cell(c, r) not in ".ABP" or self.rafts.get((c, r), -1) not in gone | {-1}
         self.tiles(lambda c, r: "deep", "mask", lambda c, r: self.cell(c, r) == "P")
         self.tiles(lambda c, r: "coast", f"step_{self.step % 4}", solid)
         self.tiles(lambda c, r: "cliff", "mask", lambda c, r: self.cell(c, r) in "CR")
@@ -45,8 +64,7 @@ class World(Scene):
             around = ((c, r - 1), (c + 1, r), (c, r + 1), (c - 1, r))
             mask = sum(1 << i for i, n in enumerate(around) if self.rafts.get(n) == piece)
             s = self.mine(self.spec.get("float", "raft"))
-            state = self.spec.get("states", {}).get(str(piece), next(iter(s.animations)))
-            self.draw(s.frame(state, mask), self.ox + c * self.unit, self.oy + r * self.unit)
+            self.draw(s.frame(self.state(piece) or next(iter(s.animations)), mask), self.ox + c * self.unit, self.oy + r * self.unit)
 
     def corners(self):
         for r in range(self.first - 1, self.first + len(self.rows) + 1):

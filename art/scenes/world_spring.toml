@@ -22,10 +22,9 @@ fjord = [
   "XRR.....RRX",
   "XXXR.S.RXXX",
 ]
-size = [360, 544]
-origin = [4, 0]
+size = [360, 520]
+origin = [4, -24]
 rafts = [[[4, 9], [5, 9]]]
-effect = []
 ui = []
 [[object]]
 sprite = "spring/jetty"
@@ -66,8 +65,13 @@ cell = [10, 11]
 animation = "idle_3"
 offset = [0, 5]
 [[object]]
+sprite = "towers/harpoon"
+cell = [4, 9]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
 sprite = "enemies/skiff"
-cell = [5, 4]
+cell = [5, 3]
 animation = "down"
 frame = 0
 [[object]]
@@ -86,7 +90,116 @@ cell = [4, 5]
 animation = "down"
 frame = 0
 [[object]]
-sprite = "enemies/skiff"
-cell = [5, 12]
+sprite = "enemies/fire_ship"
+cell = [6, 11.8]
 animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/hel_drake"
+cell = [3, 13.6]
+animation = "side"
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [76, 299]
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [138, 68]
+frame = 3
+[[effect]]
+sprite = "spring/petal"
+at = [238, 249]
+frame = 3
+[[effect]]
+sprite = "spring/petal"
+at = [115, 56]
+frame = 3
+[[effect]]
+sprite = "spring/petal"
+at = [22, 465]
+frame = 3
+[[effect]]
+sprite = "spring/petal"
+at = [229, 319]
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [236, 144]
 frame = 1
+[[effect]]
+sprite = "spring/petal"
+at = [310, 491]
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [170, 23]
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [21, 340]
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [203, 359]
+frame = 1
+[[effect]]
+sprite = "spring/petal"
+at = [224, 379]
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [278, 121]
+frame = 3
+[[effect]]
+sprite = "spring/petal"
+at = [261, 291]
+frame = 1
+[[effect]]
+sprite = "spring/petal"
+at = [184, 126]
+frame = 1
+[[effect]]
+sprite = "spring/petal"
+at = [243, 495]
+frame = 2
+[[effect]]
+sprite = "spring/petal"
+at = [19, 221]
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [103, 330]
+frame = 2
+[[effect]]
+sprite = "spring/petal"
+at = [69, 388]
+frame = 2
+[[effect]]
+sprite = "spring/petal"
+at = [264, 487]
+frame = 3
+[[effect]]
+sprite = "spring/petal"
+at = [267, 432]
+frame = 1
+[[effect]]
+sprite = "spring/petal"
+at = [163, 153]
+frame = 3
+[[effect]]
+sprite = "spring/petal"
+at = [266, 209]
+frame = 0
+[[effect]]
+sprite = "spring/petal"
+at = [253, 132]
+frame = 3
+[[effect]]
+sprite = "spring/petal"
+at = [220, 348]
+frame = 1
+[[effect]]
+sprite = "spring/petal"
+at = [195, 288]
+frame = 2

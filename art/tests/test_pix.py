@@ -9,7 +9,7 @@ from PIL import Image
 
 from pix import ART, SCENES, export, font, lint, palette, scene, sprite
 from pix.canvas import Canvas
-from pix.gen import terrain
+from pix.gen import slabs, terrain
 
 
 class CanvasTest(unittest.TestCase):
@@ -65,8 +65,9 @@ class SourceTest(unittest.TestCase):
     def test_guardians_can_carry_any_tower(self):
         guardians = [s for s in self.sprites if s.size_class == "guardian"]
         self.assertEqual(len({s.id for s in guardians}), 4)
-        for s in guardians:  # a series that waits in `next` carries the towers of its own series
-            towers = {t.id: t.derived[0] for t in self.sprites if t.category == "towers" and t.waiting == s.waiting}
+        every = sorted((t for t in self.sprites if t.category == "towers"), key=lambda t: t.waiting)
+        for s in guardians:  # one that waits in `next` carries the tower that waits there, or that of the game if it does not change
+            towers = {t.id: t.derived[0] for t in every if s.waiting or not t.waiting}
             back, front = s.exports
             drawn = {t: [self.on_board(back, front, tower, f, i) for i in range(len(s.frames)) for f in tower.frames]
                      for t, tower in towers.items()}
@@ -159,6 +160,24 @@ class FloeTest(unittest.TestCase):
             self.assertEqual(frames[form["from"] + form["count"] - 1].px, whole.px)
             self.assertFalse(any("K" in row for row in trace.px), "what is under water is not solid")
         self.assertEqual({(c.w, c.h) for c in frames}, {(24, 24)})
+
+
+class SlabTest(unittest.TestCase):
+    def test_a_piece_is_one_block_without_seams(self):
+        frames, animations = slabs.slab()
+        whole = frames[animations["whole"]["from"]:][:16]
+        for mask, c in enumerate(whole):
+            middle = range(8, 20)
+            sides = ([c.get(k, 0) for k in middle], [c.get(31, k) for k in middle],
+                     [c.get(k, 31) for k in middle], [c.get(0, k) for k in middle])
+            for bit, side in enumerate(sides):
+                if mask >> bit & 1:
+                    self.assertFalse({".", "K"} & set(side), (mask, bit))
+
+    def test_under_water_there_is_no_ink(self):
+        frames, animations = slabs.slab()
+        for c in frames[animations["trace"]["from"]:][:16]:
+            self.assertFalse(any("K" in row for row in c.px))
 
 
 class PaletteTest(unittest.TestCase):
