@@ -1,34 +1,41 @@
 class_name TreeScreen
 extends Screen
-## Yggdrasil: a touch on a node tells what it does, a second one buys it. Taking
-## everything back is free. Layout from art/scenes/yggdrasil.toml and its compact twin.
+## Yggdrasil: points and lines in the dark. A touch on a point tells what it does, a
+## second one buys it and lines run to the next ones. Layout from art/scenes/tree_1.toml
+## and its twins.
 
 signal closed
 
-## Centres of the nodes in the picture, from art/sprites/tree/yggdrasil.toml.
+## Places of the nodes on a screen of 585 units.
 const PLACES: Dictionary[String, Vector2] = {
-	"laguz": Vector2(78, 36), "odins_eye": Vector2(135, 26), "second_thoughts": Vector2(192, 36),
-	"heritage": Vector2(44, 90), "wandering_rune": Vector2(135, 86), "rich_prey": Vector2(226, 90),
-	"heavy_gaze": Vector2(27, 150), "sacred_oak": Vector2(81, 142), "harpoon": Vector2(135, 148),
-	"war_horn": Vector2(189, 142), "extra_spark": Vector2(243, 150), "foundations": Vector2(44, 204),
-	"master_axeman": Vector2(96, 210), "aim": Vector2(174, 210), "big_clan": Vector2(226, 204),
-	"nest_egg": Vector2(30, 284), "carpenters_eye": Vector2(82, 300), "njords_beard": Vector2(135, 304),
-	"last_farewell": Vector2(188, 300), "restless_waters": Vector2(240, 284),
+	"nest_egg": Vector2(135, 261), "laguz": Vector2(69, 184), "second_thoughts": Vector2(135, 171),
+	"rich_prey": Vector2(201, 184), "heritage": Vector2(43, 116), "odins_eye": Vector2(135, 98),
+	"wandering_rune": Vector2(227, 116), "foundations": Vector2(77, 244), "sacred_oak": Vector2(77, 304),
+	"master_axeman": Vector2(23, 206), "big_clan": Vector2(23, 276), "aim": Vector2(193, 244),
+	"war_horn": Vector2(193, 304), "heavy_gaze": Vector2(247, 206), "extra_spark": Vector2(247, 276),
+	"harpoon": Vector2(243, 340), "carpenters_eye": Vector2(85, 368), "last_farewell": Vector2(135, 348),
+	"restless_waters": Vector2(185, 368), "njords_beard": Vector2(35, 406),
 }
-## Who comes to live in a realm when all its nodes are lit.
-const GUESTS: Dictionary[String, Vector2] = {"asgard": Vector2(240, 77), "midgard": Vector2(15, 248), "niflheim": Vector2(135, 352)}
-const GUEST_NAMES: Dictionary[String, String] = {"asgard": "eagle", "midgard": "deer", "niflheim": "dragon"}
-const PICTURE := Vector2(270, 352)
-const SKY := Color("54308a")
-const DEPTHS := Palette.BLUE_DARK
-## Share of the free height that stays above the picture.
-const ABOVE := 0.7
-const PANEL_HEIGHT := 106.0
-const TEXT := Rect2(48, 23, 214, 36)
+const HIGHEST := 98.0
+## On low screens the rows are closer: share of the distance, and free height between the
+## band and the panel on the lowest screen and on the tall one.
+const SQUEEZE := 0.838
+const FREE_LOW := 368.0
+const FREE_TALL := 419.0
+## Distance of the highest node from the band.
+const HEAD_LOW := 54.0
+const HEAD_TALL := 48.0
+const PANEL_HEIGHT := 92.0
+const TEXT := Rect2(12, 22, 246, 24)
 const LINE := 12.0
-const RESET := Rect2(4, 64, 100, 36)
-const ACTION := Rect2(108, 64, 158, 36)
+const ACTION := Rect2(4, 53, 262, 35)
 const TALK_SECONDS := 1.6
+const DOT_STEP := 6
+## How long the lines take to reach the new nodes.
+const REVEAL_SECONDS := 0.5
+## One star for this many square units, and one brighter than the others.
+const STAR_AREA := 2400.0
+const BRIGHT_STAR := 4
 
 ## Node being looked at.
 var node: String
@@ -42,13 +49,13 @@ var _layout: BattleLayout
 ## What Ratatoskr says instead of the line of the node.
 var _answer: String = ""
 var _squirrel: Icon
-var _guests: Array[Icon] = []
 var _now: float = 0.0
 var _said_at: float = 0.0
-## Node just bought, whose leaves are growing, and since when.
-var _grown: String = ""
-var _grown_at: float = 0.0
-var _growing: Icon
+## Node just bought for the first time, and since when.
+var _source: String = ""
+var _bought_at: float = 0.0
+## What waits for the lines.
+var _arriving: Array[Button] = []
 
 
 func _init(content: Content, tree: WorldTree, sounds: SoundPlayer, keep: Callable) -> void:
@@ -75,24 +82,21 @@ func advance(now: float) -> void:
 	_now = now
 	_squirrel.animation = "talk" if now - _said_at < TALK_SECONDS else "idle"
 	_squirrel.seconds = now
-	for guest: Icon in _guests:
-		guest.seconds = now
-	if _growing != null:
-		_growing.seconds = now - _grown_at
+	if _source != "":
+		queue_redraw()
+		if now - _bought_at >= REVEAL_SECONDS:
+			_source = ""
+			for button: Button in _arriving:
+				button.show()
 
 
 func _build() -> void:
 	UiKit.clear(self)
-	_guests.clear()
-	_growing = null
+	_arriving.clear()
 	queue_redraw()
-	var top: Vector2 = _picture_at()
 	for id: String in _content.yggdrasil:
-		_add_node(id, top + PLACES[id])
-	for realm: String in GUESTS:
-		if _is_whole(realm):
-			_guests.append(Icon.create(self, top + GUESTS[realm], "tree/guest_" + GUEST_NAMES[realm]))
-	UiKit.panel(self, Rect2(0.0, 0.0, size.x, _band() - UiKit.PLANE_MARGIN), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
+		if _tree.is_known(_content, id):
+			_add_node(id)
 	var back: Button = UiKit.button(self, Rect2(_layout.left, _layout.hud_top, UiKit.TOUCH, UiKit.TOUCH), closed.emit)
 	Icon.create(back, Vector2(14, 9), "back")
 	UiKit.title(self, Vector2(_layout.left + 135.0, _layout.hud_top + 6.0), tr("ui.yggdrasil"), UiKit.CENTER)
@@ -106,110 +110,104 @@ func _band() -> float:
 
 
 func _panel_top() -> float:
-	return minf(_layout.panel.position.y + 6.0, size.y - PANEL_HEIGHT)
+	return size.y - PANEL_HEIGHT - _layout.below
 
 
-func _picture_at() -> Vector2:
-	return Vector2(_layout.left, _band() + floorf(maxf(_panel_top() - _band() - PICTURE.y, 0.0) * ABOVE))
+func _place(id: String) -> Vector2:
+	var tall: float = clampf(inverse_lerp(FREE_LOW, FREE_TALL, _panel_top() - _band()), 0.0, 1.0)
+	var y: float = lerpf(HEAD_LOW, HEAD_TALL, tall) + (PLACES[id].y - HIGHEST) * lerpf(SQUEEZE, 1.0, tall)
+	return Vector2(_layout.left + PLACES[id].x, roundf(_band() + y))
 
 
-## The picture has a fixed size: its sky, its depths and its sides go on around it.
 func _draw() -> void:
-	var picture: SpriteSheet = SpriteSheet.find("tree/yggdrasil")
-	var at: Vector2 = _picture_at()
-	draw_rect(Rect2(0.0, 0.0, size.x, at.y + 1.0), SKY)
-	draw_rect(Rect2(0.0, at.y + PICTURE.y - 1.0, size.x, size.y), DEPTHS)
-	var region: Rect2 = picture.region(0)
-	for side: Array in [[0.0, 0.0], [PICTURE.x - 1.0, at.x + PICTURE.x]]:
-		if at.x > 0.0:
-			draw_texture_rect_region(picture.texture, Rect2(side[1], at.y, at.x + 1.0, PICTURE.y), Rect2(region.position + Vector2(side[0], 0.0), Vector2(1.0, PICTURE.y)))
-	picture.draw(self, 0, at + picture.pivot)
+	draw_rect(Rect2(Vector2.ZERO, size), Palette.INK)
+	var sky := Vector2i(int(size.x) - 4, int(_panel_top() - _band()) - 4)
+	for i: int in int(sky.x * sky.y / STAR_AREA):
+		var star := Vector2((33 + 97 * i) % sky.x, _band() + 4.0 + (15 + 61 * i) % sky.y)
+		draw_rect(Rect2(star, Vector2.ONE), Palette.STONE if i % BRIGHT_STAR == 0 else Palette.STONE_DARK)
+	for id: String in _content.yggdrasil:
+		var before: String = _content.yggdrasil[id]["after"]
+		if before == "" or not _tree.is_known(_content, id):
+			continue
+		var share: float = clampf((_now - _bought_at) / REVEAL_SECONDS, 0.0, 1.0) if before == _source else 1.0
+		var is_lit: bool = _tree.loadout.nodes.has(id)
+		_draw_line(_place(before), _place(id), 1 if is_lit else DOT_STEP, Palette.FOAM if is_lit else Palette.TIDE, share)
 
 
-func _is_whole(realm: String) -> bool:
-	return _content.yggdrasil.keys().all(func(id: String) -> bool:
-		return _content.yggdrasil[id]["branch"] != realm or _tree.price(_content, id) < 0)
+## Dots of two pixels, one every `step`, up to a share of the way.
+func _draw_line(from: Vector2, to: Vector2, step: int, colour: Color, share: float) -> void:
+	var length: int = int(maxf(absf(to.x - from.x), absf(to.y - from.y)))
+	for i: int in range(0, int(length * share) + 1, step):
+		draw_rect(Rect2((from + (to - from) * i / length).round(), Vector2.ONE * 2.0), colour)
 
 
-func _add_node(id: String, at: Vector2) -> void:
-	var data: Dictionary = _content.yggdrasil[id]
+func _add_node(id: String) -> void:
+	var costs: Array = _content.yggdrasil[id]["costs"]
 	var grade: int = _tree.loadout.nodes.get(id, 0)
 	var refusal: String = _tree.refusal(_content, id)
-	var button: Button = UiKit.button(self, Rect2(at - Vector2.ONE * 17.0, Vector2.ONE * 34.0), _touch.bind(id))
+	var button: Button = UiKit.button(self, Rect2(_place(id) - Vector2.ONE * 17.0, Vector2.ONE * 34.0), _touch.bind(id))
+	if _source != "" and _content.yggdrasil[id]["after"] == _source:
+		button.hide()
+		_arriving.append(button)
 	var middle := Vector2.ONE * 17.0
-	if grade > 0:
-		var leaves: Icon = Icon.create(button, middle, "tree/leaves_" + data["branch"], "grow" if id == _grown else "idle")
-		if id == _grown:
-			_growing = leaves
 	if id == node:
 		Icon.create(button, middle, "tree/chosen")
-	Icon.create(button, middle, "tree/node", "closed" if refusal == WorldTree.COMING else ("owned" if grade > 0 else "idle"))
-	var picture: Icon = Icon.create(button, middle, "tree/node_" + id)
-	if refusal == WorldTree.COMING:
-		UiKit.dim(picture, true)
-		Icon.create(button, middle + Vector2(10, 8), "lock")
-		return
-	var grades: int = data["costs"].size()
-	if grades > 1:
-		for i: int in grades:
-			UiKit.panel(button, Rect2(middle + Vector2(i * 8.0 - 7.0, -19.0), Vector2(6, 6)), Palette.SPARKS if i < grade else Palette.INK_SOFT)
-	if refusal != WorldTree.COMPLETE:
-		var y: float = 24.0 if grade > 0 else 18.0
-		UiKit.dim(UiKit.title(button, middle + Vector2(-3, y), str(_tree.price(_content, id)), UiKit.RIGHT), refusal == WorldTree.POOR)
-		UiKit.dim(Icon.create(button, middle + Vector2(5, y + 4.0), "ruby"), refusal == WorldTree.POOR)
+	Icon.create(button, middle, "tree/node", "owned" if grade > 0 else "idle")
+	Icon.create(button, middle, "tree/node_" + id)
+	if costs.size() > 1:
+		for i: int in costs.size():
+			UiKit.panel(button, Rect2(middle + Vector2(i * 8.0 - 7.0, -20.0), Vector2(6, 6)), Palette.SPARKS if i < grade else Palette.STONE_DARK)
+	# The price of the chosen one is on the button below.
+	if id != node and refusal != WorldTree.COMPLETE:
+		UiKit.dim(UiKit.title(button, middle + Vector2(-3, 16), str(_tree.price(_content, id)), UiKit.RIGHT), refusal == WorldTree.POOR)
+		UiKit.dim(Icon.create(button, middle + Vector2(5, 20), "ruby"), refusal == WorldTree.POOR)
 
 
+## Ratatoskr leans on the edge: he is behind it, his paws are in front.
 func _add_panel() -> void:
 	var effect: String = tr("node.%s.effect" % node)
 	var lines: int = UiKit.line_count(effect, TEXT.size.x)
 	var said: String = _answer if _answer != "" else tr("node.%s.line" % node)
 	var said_lines: int = UiKit.line_count(said, TEXT.size.x)
-	# The longest talks need one more line: the panel rises over the depths.
-	var rise: float = maxf((lines + said_lines) * LINE - TEXT.size.y, 0.0)
+	# The longest talks need more lines: the panel rises over the roots.
+	var rise: float = (lines + said_lines) * LINE - TEXT.size.y
 	var top: float = _panel_top() - rise
+	_squirrel = Icon.create(self, Vector2(_layout.left + 26.0, top + 13.0), "tree/ratatoskr", "talk")
 	UiKit.panel(self, Rect2(0.0, top + UiKit.PLANE_MARGIN, size.x, size.y - top), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	var page := Control.new()
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.position = Vector2(_layout.left, top)
 	add_child(page)
-	_squirrel = Icon.create(page, Vector2(23, 48), "tree/ratatoskr", "talk")
+	Icon.create(page, Vector2(31, 2), "tree/paws")
 	UiKit.title(page, Vector2(TEXT.position.x, 8), tr("node.%s.name" % node))
 	UiKit.paragraph(page, Rect2(TEXT.position, Vector2(TEXT.size.x, lines * LINE)), effect)
 	var rest := Rect2(TEXT.position + Vector2(0.0, lines * LINE), Vector2(TEXT.size.x, said_lines * LINE))
 	UiKit.paragraph(page, rest, said).modulate = Palette.SAND
-	var actions := Control.new()
-	actions.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	actions.position.y = rise
-	page.add_child(actions)
-	var reset: Button = UiKit.button(actions, RESET, _reset, "SoftButton")
-	Icon.create(reset, Vector2(17, 18), "retry")
-	UiKit.line(reset, Vector2(58, 15), tr("ui.reassign"), UiKit.CENTER)
-	reset.disabled = _tree.loadout.nodes.is_empty()
-	UiKit.dim(reset, reset.disabled)
+	var action := Rect2(ACTION.position + Vector2(0.0, rise), ACTION.size)
 	if _content.yggdrasil[node]["effect"] == "start_rune" and _tree.loadout.nodes.has(node):
-		_add_choice(actions)
-	elif _tree.price(_content, node) >= 0 and _tree.refusal(_content, node) != WorldTree.COMING:
-		_add_price(actions)
+		_add_choice(page, action)
+	elif _tree.price(_content, node) >= 0:
+		_add_price(page, action)
 
 
-func _add_price(page: Control) -> void:
-	var button: Button = UiKit.button(page, ACTION, _touch.bind(node), "GoldButton")
+func _add_price(page: Control, place: Rect2) -> void:
+	var button: Button = UiKit.button(page, place, _touch.bind(node), "GoldButton")
 	var can_buy: bool = _tree.refusal(_content, node) == WorldTree.OK
 	if not can_buy:
 		button.theme_type_variation = "SoftButton"
-	var price: Label = UiKit.title(button, Vector2(76, 15), str(_tree.price(_content, node)), UiKit.RIGHT)
+	var price: Label = UiKit.title(button, Vector2(129, 15), str(_tree.price(_content, node)), UiKit.RIGHT)
 	UiKit.on_gold([price], can_buy)
 	UiKit.dim(price, not can_buy)
-	UiKit.dim(Icon.create(button, Vector2(86, 19), "ruby"), not can_buy)
+	UiKit.dim(Icon.create(button, Vector2(139, 19), "ruby"), not can_buy)
 
 
 ## Each touch goes to the next rune.
-func _add_choice(page: Control) -> void:
+func _add_choice(page: Control, place: Rect2) -> void:
 	var chosen: String = _tree.loadout.rune_choice(_content)
-	var button: Button = UiKit.button(page, ACTION, _choose_next, "SoftButton")
+	var button: Button = UiKit.button(page, place, _choose_next, "SoftButton")
 	Icon.create(button, Vector2(20, 18), "runes/" + chosen)
 	UiKit.line(button, Vector2(46, 15), tr("rune.%s.name" % chosen))
-	Icon.create(button, Vector2(144, 18), "play")
+	Icon.create(button, Vector2(246, 18), "play")
 
 
 func _choose_next() -> void:
@@ -221,32 +219,19 @@ func _choose_next() -> void:
 
 func _touch(id: String) -> void:
 	_answer = ""
-	_grown = ""
 	var refusal: String = _tree.refusal(_content, id)
-	if refusal == WorldTree.COMING:
-		_answer = tr("ratatoskr.soon")
-	if id == node and refusal != WorldTree.COMPLETE:
-		if _tree.buy(_content, id):
-			_grown = id
-			_grown_at = _now
-			_sounds.play("node_bought")
-			_keep.call()
-		else:
-			if refusal == WorldTree.POOR:
-				_answer = tr("ratatoskr.poor")
-			_sounds.play("ui_error")
+	if id == node and refusal == WorldTree.OK:
+		if not _tree.loadout.nodes.has(id):
+			_source = id
+			_bought_at = _now
+		_tree.buy(_content, id)
+		_sounds.play("node_bought")
+		_keep.call()
+	elif id == node and refusal == WorldTree.POOR:
+		_answer = tr("ratatoskr.poor")
+		_sounds.play("ui_error")
 	else:
 		_sounds.play("ui_tap")
 	node = id
 	_said_at = _now
-	_build()
-
-
-func _reset() -> void:
-	_tree.reset()
-	_answer = tr("ratatoskr.reset")
-	_grown = ""
-	_said_at = _now
-	_sounds.play("tree_reset")
-	_keep.call()
 	_build()

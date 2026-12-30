@@ -1,10 +1,11 @@
 class_name WorldTree
 extends RefCounted
-## Yggdrasil as the player grows it: rubies are earned once, lit nodes hold some of
-## them and taking everything back is free (G-16).
+## Yggdrasil as the player grows it: every node bought reveals the next ones, and nothing
+## is taken back (G-16).
 
 const OK := ""
-const COMING := "coming"
+## Nobody has reached it yet, or it is still to come.
+const HIDDEN := "hidden"
 const COMPLETE := "complete"
 const POOR := "poor"
 
@@ -18,8 +19,8 @@ func _init(progress: Progress, new_loadout: Loadout = Loadout.new()) -> void:
 	loadout = new_loadout
 
 
-## To call once the content is known. Nodes that no longer exist give their rubies
-## back; a tree worth more than the rubies earned cannot be right and starts again.
+## To call once the content is known. Nodes that no longer exist, or that cannot be
+## reached, give their rubies back; a tree worth more than the rubies earned cannot be right and starts again.
 func repair(content: Content) -> void:
 	for id: String in loadout.nodes.keys():
 		var grade: int = loadout.grade(content, id)
@@ -27,6 +28,11 @@ func repair(content: Content) -> void:
 			loadout.nodes.erase(id)
 		else:
 			loadout.nodes[id] = grade
+	var lost: Array = [""]
+	while not lost.is_empty():
+		lost = loadout.nodes.keys().filter(func(id: String) -> bool: return not is_known(content, id))
+		for id: String in lost:
+			loadout.nodes.erase(id)
 	if available(content) < 0:
 		loadout.nodes.clear()
 
@@ -51,10 +57,16 @@ func price(content: Content, id: String) -> int:
 	return costs[grade] if grade < costs.size() else -1
 
 
+## True for the nodes that the player can see.
+func is_known(content: Content, id: String) -> bool:
+	var before: String = content.yggdrasil[id]["after"]
+	return content.yggdrasil[id]["effect"] != "coming" and (before == "" or loadout.grade(content, before) > 0)
+
+
 ## OK or why the next grade cannot be bought.
 func refusal(content: Content, id: String) -> String:
-	if content.yggdrasil[id]["effect"] == "coming":
-		return COMING
+	if not is_known(content, id):
+		return HIDDEN
 	if price(content, id) < 0:
 		return COMPLETE
 	return OK if price(content, id) <= available(content) else POOR
@@ -67,6 +79,6 @@ func buy(content: Content, id: String) -> bool:
 	return true
 
 
-## Every ruby comes back. The choices stay, for when their nodes are lit again.
+## Every ruby comes back: only for files from before the nodes changed.
 func reset() -> void:
 	loadout.nodes.clear()

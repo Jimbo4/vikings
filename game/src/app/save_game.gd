@@ -6,7 +6,7 @@ extends RefCounted
 
 const VERSION := 1
 ## Raised when the nodes of the tree change: all the rubies spent come back once.
-const TREE_SEASON := 2
+const TREE_SEASON := 3
 const MAX_BYTES := 4 * 1024 * 1024
 
 ## Where the player's file is. Empty for tests and tools, which leave no trace.

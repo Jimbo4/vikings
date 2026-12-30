@@ -10,7 +10,7 @@
 - [x] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; GM avvisato
 - [x] 6a) pannello unico in basso (`panel`, `panel_pause`, `panel_tower`)
 - [x] 6b) livelli a rettangoli (`level_cards*`), via la carta nautica
-- [ ] 6c) Yggdrasil che si scopre (`tree_1`-`3`), `TREE_SEASON` alzato, via la riassegnazione
+- [x] 6c) Yggdrasil che si scopre (`tree_1`-`3`), `TREE_SEASON` alzato, via la riassegnazione
 - [ ] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
 - [ ] 7) prova finale unica: avvio vero e browser
 
@@ -31,6 +31,7 @@
 - Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni provvisori: anello d'oro e runa sopra la testa.
 - Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.
+- Yggdrasil: `after` in `yggdrasil.json` dice chi scopre un nodo (`WorldTree.is_known`), i posti sono in `TreeScreen.PLACES` a 585 e si avvicinano sugli schermi bassi. Un nodo con effetto `coming` (Arpione) resta nascosto.
 - `TREE_SEASON` in `src/app/save_game.gd`: alzarlo restituisce una volta tutti i rubini spesi.
 - Difficoltà e durata: misure in `qa/reports/m2-group-r.md`, valori decisi in D-040. Portata sulle zattere: `raft_reach` in `data/rules.json` (quota in più, 0.25), `ShotProfile.reach`.
 - Torri di un livello: `towers` (da subito); quelle dei Guardiani le estrae `Loadout.entrust` dal seme, tra tutte le possedute. `guardian.answers` nel livello e `answers` nella torre dicono a quale quota rispondono; `ContentChecks` rifiuta volanti e immersioni prima della risposta (`SimWaves.threat_from`).

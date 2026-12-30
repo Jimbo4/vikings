@@ -167,7 +167,6 @@ ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
 ui.ice_cracking,The ice is cracking. After this wave it changes.,Il ghiaccio scricchiola: dopo questa ondata cambia.
 ui.raft_hint,"Drag it onto the water, a touch turns it. Towers reach farther from it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Da lì le torri arrivano più lontano e le barche devono girarle attorno."
 ui.yggdrasil,Yggdrasil,Yggdrasil
-ui.reassign,Reassign,Riassegna
 ui.at_once,At once,Subito
 ui.raft,Raft,Zattera
 ui.raft_reach,On a raft: +{share}% range,Su zattera: +{share}% di portata

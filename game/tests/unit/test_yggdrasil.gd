@@ -1,5 +1,5 @@
 extends TestCase
-## G-16: what every node does, and rubies that always come back.
+## G-16: what every node does, and how each one reveals the next.
 
 const FILE := "user://test_tree.json"
 
@@ -12,19 +12,37 @@ func _with(node: String, grade: int = 1) -> Simulation:
 	return _simulation({"nodes": {node: grade}})
 
 
-func test_buying_and_taking_back() -> void:
+func test_every_purchase_reveals_the_next_ones() -> void:
 	var content: Content = content_with()
 	var progress := Progress.new()
 	progress.rubies = 5
 	var tree := WorldTree.new(progress)
-	equal(tree.refusal(content, "harpoon"), WorldTree.COMING, "still to come")
-	check(tree.buy(content, "nest_egg") and tree.buy(content, "nest_egg"), "two grades")
+	equal(_known(tree, content), ["nest_egg"], "one point at the beginning")
+	equal(tree.refusal(content, "foundations"), WorldTree.HIDDEN, "not revealed")
+	check(not tree.buy(content, "foundations"), "so it cannot be bought")
+	check(tree.buy(content, "nest_egg"), "the first grade")
+	equal(_known(tree, content).size(), 11, "ten more")
+	check(tree.buy(content, "nest_egg"), "the second grade")
 	equal([tree.available(content), tree.price(content, "nest_egg")], [2, -1], "one ruby, then two")
 	equal(tree.refusal(content, "nest_egg"), WorldTree.COMPLETE, "no third grade")
-	equal(tree.refusal(content, "big_clan"), WorldTree.POOR, "too expensive")
-	check(not tree.buy(content, "big_clan") and tree.available(content) == 2, "a refusal costs nothing")
-	tree.reset()
-	equal([tree.available(content), progress.rubies], [5, 5], "everything back")
+	equal(tree.refusal(content, "laguz"), WorldTree.POOR, "too expensive")
+	check(not tree.buy(content, "laguz") and tree.available(content) == 2, "a refusal costs nothing")
+
+
+func test_every_node_can_be_reached() -> void:
+	var content: Content = Content.load_default()
+	var progress := Progress.new()
+	progress.rubies = 100
+	var tree := WorldTree.new(progress)
+	for i: int in content.yggdrasil.size():
+		for id: String in _known(tree, content):
+			tree.buy(content, id)
+	var missing: Array = content.yggdrasil.keys().filter(func(id: String) -> bool: return not tree.loadout.nodes.has(id))
+	equal(missing, ["harpoon"], "only what is still to come")
+
+
+func _known(tree: WorldTree, content: Content) -> Array:
+	return content.yggdrasil.keys().filter(func(id: String) -> bool: return tree.is_known(content, id))
 
 
 func test_whole_tree_costs_sixty() -> void:
@@ -41,12 +59,13 @@ func test_tree_is_saved_and_old_files_still_open() -> void:
 	var content: Content = content_with()
 	var save: SaveGame = SaveGame.open(FILE)
 	save.progress.rubies = 10
+	save.tree.buy(content, "nest_egg")
 	save.tree.buy(content, "aim")
 	save.tree.loadout.first_rune = "isa"
 	save.keep_match(_simulation({"nodes": {"aim": 1, "nest_egg": 2}}))
 	var again: SaveGame = SaveGame.open(FILE)
 	again.tree.repair(content)
-	equal([again.tree.available(content), again.tree.loadout.first_rune], [8, "isa"], "tree")
+	equal([again.tree.available(content), again.tree.loadout.first_rune], [7, "isa"], "tree")
 	equal(again.open_match(content).state.gold, 17, "the match keeps its own nodes")
 	var outer: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 	var data: Dictionary = JSON.parse_string(outer["data"])
@@ -66,10 +85,10 @@ func test_wrong_trees_are_repaired() -> void:
 	var content: Content = content_with()
 	var progress := Progress.new()
 	progress.rubies = 6
-	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"aim": 7, "harpoon": 1, "ghost": 1, "nest_egg": "x", 3: 1}, "first_rune": 5}))
+	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"nest_egg": 1, "aim": 7, "harpoon": 1, "ghost": 1, "heritage": 1, "laguz": "x", 3: 1}, "first_rune": 5}))
 	tree.repair(content)
-	equal(tree.loadout.nodes.keys(), ["aim"], "only what exists")
-	equal([tree.available(content), tree.loadout.first_rune], [2, ""], "grades and choices")
+	equal(tree.loadout.nodes.keys(), ["nest_egg", "aim"], "only what exists and can be reached")
+	equal([tree.available(content), tree.loadout.first_rune], [1, ""], "grades and choices")
 	progress.rubies = 3
 	tree.repair(content)
 	equal(tree.available(content), 3, "worth more than the rubies earned: it starts again")
@@ -166,9 +185,10 @@ func test_rubies_come_back_when_the_nodes_change() -> void:
 	var content: Content = content_with()
 	var save: SaveGame = SaveGame.open(FILE)
 	save.progress.rubies = 10
+	save.tree.buy(content, "nest_egg")
 	save.tree.buy(content, "aim")
 	save.write()
-	var text: String = JSON.parse_string(FileAccess.get_file_as_string(FILE))["data"].replace('"tree_season":2', '"tree_season":1')
+	var text: String = JSON.parse_string(FileAccess.get_file_as_string(FILE))["data"].replace('"tree_season":3', '"tree_season":2')
 	var output := FileAccess.open(FILE, FileAccess.WRITE)
 	output.store_string(JSON.stringify({"version": 1, "checksum": text.sha256_text(), "data": text}))
 	output.close()

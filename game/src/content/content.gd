@@ -23,7 +23,7 @@ var levels: Dictionary
 ## Ids in the order of the map; a level that is not in `levels` is still to come.
 var voyage: Array
 
-## Nodes of the tree of permanent growth, in the order of their branches.
+## Nodes of the tree of permanent growth, the first one first.
 var yggdrasil: Dictionary
 
 ## "tower" or "rune" -> id -> node that gives it. The others are there from the start.

@@ -117,6 +117,13 @@ static func _check_vikings(content: Content, errors: PackedStringArray) -> void:
 static func _check_nodes(content: Content, errors: PackedStringArray) -> void:
 	for id: String in content.yggdrasil:
 		var node: Dictionary = content.yggdrasil[id]
+		var steps: int = 0
+		var before: String = node["after"]
+		while content.yggdrasil.has(before) and steps <= content.yggdrasil.size():
+			before = content.yggdrasil[before]["after"]
+			steps += 1
+		if before != "" or steps > content.yggdrasil.size():
+			errors.append("yggdrasil.%s.after: no way from the first node" % id)
 		if node["effect"] == "tower":
 			_reference(content.towers, node["tower"], "yggdrasil.%s" % id, "tower", errors)
 		elif node["effect"] == "rune":

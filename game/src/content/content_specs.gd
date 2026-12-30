@@ -4,7 +4,6 @@ extends RefCounted
 
 const LAYERS: Array[String] = ["floating", "submerged", "flying"]
 const ELEMENTS: Array[String] = ["fire", "cold", "lightning", "heavy"]
-const BRANCHES: Array[String] = ["midgard", "asgard", "niflheim"]
 const S := preload("res://src/content/data_schema.gd")
 
 
@@ -286,7 +285,7 @@ static func _difficulties(wave: Dictionary) -> Array:
 ## "costs" has the price of each grade. A node that is "coming" can only be seen.
 static func _node() -> Dictionary:
 	var amount: Dictionary = {"amount": S.integer(1, 10)}
-	return _effects({"branch": S.text(BRANCHES), "costs": S.list(S.integer(1, 100), 1, 3)}, {
+	return _effects({"after": S.text(), "costs": S.list(S.integer(1, 100), 1, 3)}, {
 		"coming": {},
 		"tower": {"tower": S.text()},
 		"rune": {"rune": S.text()},

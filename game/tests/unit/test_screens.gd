@@ -185,26 +185,34 @@ func _grow(rubies: int, nodes: Array[String]) -> WorldTree:
 	return _battle.save.tree
 
 
-func test_yggdrasil_is_bought_and_given_back() -> void:
+func test_yggdrasil_grows_from_one_point() -> void:
 	for size: Vector2i in SIZES:
 		_open(size)
-		var tree: WorldTree = _grow(5, [])
+		var tree: WorldTree = _grow(14, [])
 		_tap(tr("ui.yggdrasil"))
 		check(_battle._cover is TreeScreen, "the tree")
-		_tap("tree/node_harpoon")
-		check(_player.has_text(tr("ratatoskr.soon")), "still growing")
+		check(not _player.tap_button("tree/node_laguz"), "only one point")
+		check(_player.has_text(tr("node.nest_egg.effect")), "already chosen")
+		_tap("tree/node_nest_egg")
+		check(not _player.tap_button("tree/node_laguz"), "the lines are still running")
+		_player.play(TreeScreen.REVEAL_SECONDS + 0.1)
+		check(not _player.tap_button("tree/node_harpoon"), "still to come")
+		_tap("tree/node_laguz")
+		check(_player.has_text(tr("node.laguz.effect")) and not tree.loadout.nodes.has("laguz"), "the first touch explains")
+		_tap("tree/node_laguz")
+		_player.play(TreeScreen.REVEAL_SECONDS + 0.1)
+		_check_buttons("tree")
 		_tap("tree/node_heritage")
-		check(_player.has_text(tr("node.heritage.effect")) and tree.loadout.nodes.is_empty(), "the first touch explains")
 		_tap("tree/node_heritage")
-		equal(tree.loadout.nodes, {"heritage": 1} as Dictionary[String, int], "the second one buys")
-		check(_player.has_text("1"), "one ruby left")
+		equal(tree.loadout.nodes, {"nest_egg": 1, "laguz": 1, "heritage": 1} as Dictionary[String, int], "the second one buys")
 		_tap(tr("rune.kenaz.name"))
 		equal(tree.loadout.first_rune, "isa", "the next rune")
+		_player.play(TreeScreen.REVEAL_SECONDS + 0.1)
 		_tap("tree/node_war_horn")
 		_tap("tree/node_war_horn")
-		check(_player.has_text(tr("ratatoskr.poor")), "too poor")
-		_tap(tr("ui.reassign"))
-		check(tree.loadout.nodes.is_empty() and _player.has_text("5"), "all back")
+		_tap("tree/node_sacred_oak")
+		_tap("tree/node_sacred_oak")
+		check(_player.has_text(tr("ratatoskr.poor")) and not tree.loadout.nodes.has("sacred_oak"), "too poor")
 		_tap("back")
 		check(_battle._cover is TitleScreen, "back to the title")
 		_close()
@@ -216,8 +224,8 @@ func test_texts_of_the_tree_fit() -> void:
 		TranslationServer.set_locale(language)
 		for id: String in content.yggdrasil:
 			var effect: int = UiKit.line_count(tr("node.%s.effect" % id), TreeScreen.TEXT.size.x)
-			for said: String in ["node.%s.line" % id, "ratatoskr.poor", "ratatoskr.reset", "ratatoskr.soon"]:
-				check(effect + UiKit.line_count(tr(said), TreeScreen.TEXT.size.x) <= 4, "%s: %s with %s" % [language, id, said])
+			for said: String in ["node.%s.line" % id, "ratatoskr.poor"]:
+				check(effect + UiKit.line_count(tr(said), TreeScreen.TEXT.size.x) <= 3, "%s: %s with %s" % [language, id, said])
 	TranslationServer.set_locale("it")
 
 
