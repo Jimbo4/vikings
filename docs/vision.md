@@ -18,7 +18,7 @@ Ogni idea deve rafforzarne almeno uno. In caso di conflitto vince quello più in
 La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e difficile**. Un livello ha 20 ondate e dura 10-14 minuti a velocità normale; si riprende dall'ultima ondata, quindi si può interrompere quando si vuole. Vincendo si ottengono **rubini**, da spendere nell'albero **Yggdrasil** per talenti, torri e potenziamenti permanenti.
 
 1. **Prepara.** Guarda chi arriva nella prossima ondata, trascina torri e zattere sul fiordo. **Nessun conto alla rovescia:** l'ondata parte solo quando lo decidi tu. All'inizio l'oro basta per una cosa sola.
-2. **Difendi.** 20 ondate: la prima ha 1 o 2 nemici, l'ultima al massimo 16. Pochi nemici, ognuno riconoscibile e importante. Chi chiama l'ondata con nemici ancora in campo riceve una moneta.
+2. **Difendi.** 20 ondate: la prima ha 1 o 2 nemici, l'ultima al massimo 16. Pochi nemici, ognuno riconoscibile e importante. La prossima si può chiamare solo quando il mare è libero (D-045).
 3. **Fondi e sblocca.** A sorpresa arriva un nemico **d'élite** che lascia cadere una runa: la incidi su **una singola torre**. Alle ondate 4, 8, 12 e 16 si aggiunge una **torre estratta a caso**: ogni tentativo è una build nuova.
 4. **Cresci.** A fine livello incassi i rubini, sblocchi qualcosa in Yggdrasil e riparti, con un livello nuovo o con una difficoltà più alta.
 
@@ -58,7 +58,7 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 I punti vita sono dieci guerrieri con nome, faccia e carattere, schierati sulla riva e impazienti di combattere. Quando un nemico supera le difese, uno di loro (o più, se il nemico è grosso) gli salta addosso gridando qualcosa di assurdo, lo porta via con sé e parte per il Valhalla. Per loro è una bella notizia; per te no, perché quando la riva resta vuota il fiordo cade.
 
 - **Sparsi e con un nome (D-042):** niente file ordinate, ma gruppetti disuguali, chi seduto, chi di spalle, chi in disparte. Il nome compare nel fumetto ogni volta che uno parla o salta.
-- **Raccontano la storia:** ogni livello si apre con uno di loro che dice una frase su cosa succede; nel primo sono due, e spiegano obiettivo e comandi.
+- **Raccontano la storia:** ogni livello si apre con uno di loro che dice una frase su cosa succede; nel primo sono tre, e spiegano obiettivo, comandi e zattere.
 - Finché aspettano, reagiscono: esultano, si annoiano, affilano le asce, litigano per chi va prima. **Se li tocchi, parlano:** ognuno ha dieci battute da toccato e dieci da salto, basate su carattere e passioni.
 - **Il grido del salto:** appare in un fumetto, senza fermare il gioco. Le battute escono in ordine casuale e non si ripetono finché non sono finite. L'ultimo rimasto, chiunque sia, grida "Prossima fermata: Valhalla!". I nomi sono in `game/locale/strings.csv`, le battute in `game/locale/vikings.csv`.
 - Ogni livello riparte da dieci.

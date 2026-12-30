@@ -30,13 +30,13 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-30 | M2 | Alcuni nemici si immergono: visibili come sagoma, colpiti solo da chi arriva ai sommersi | Test su ogni torre; nessun nemico comune resta immerso per sempre |
 | G-31 | M2 | Dopo il titolo, menù con Livelli, Yggdrasil, Edda perduta. Livelli come rettangoli a tutto schermo che scorrono | Prova dall'avvio vero |
 | G-32 | M2 | Un tocco su una torre del pannello, una runa o un posto bloccato ne apre la spiegazione con i numeri; il trascinamento resta l'acquisto | Prova con tocchi veri: un tocco non compra, un trascinamento non apre la spiegazione |
-| G-33 | M2 | Ogni livello si apre con uno della ciurma che racconta la storia in una frase; due nel primo, con obiettivo e comandi. Ogni vichingo ha un nome, visibile quando parla o salta | Prova manuale |
+| G-33 | M2 | Ogni livello si apre con uno della ciurma che racconta la storia in una frase; tre nel primo, con obiettivo, comandi e zattere. Ogni vichingo ha un nome, visibile quando parla o salta | Prova manuale |
 | G-04 | M1 | Si costruisce, si migliora (3 gradi) e si vende, anche in pausa | Prova manuale e test |
 | G-05 | M2 | Le rune si incidono sulla singola torre, un incavo per grado, e modificano lancio, volo, impatto e uccisione | Due torri uguali con rune diverse; ogni coppia mostra entrambi gli effetti e non è mai peggiore di una singola |
 | G-06 | M2 | Idolo di pietra che rallenta e Totem la cui scossa si concatena ai nemici vicini. Il Menhir è eliminato | Test; effetto visibile su ogni nemico colpito |
 | G-07 | M1 | Reazioni definite come regole generali, indipendenti dalla fonte | Test per ogni reazione, e ognuna avviene in partite normali del bot |
 | G-08 | M1 | Le catene di effetti hanno un limite: tre generazioni per colpo e 300 colpi attivi, scartando prima le generazioni più alte | Test con le combinazioni peggiori: nessun colpo attivo 10 s dopo l'ultimo attacco |
-| G-09 | M2 | Le ondate partono solo su comando del giocatore, senza conto alla rovescia; una moneta a chi chiama con nemici ancora in campo, al massimo 2 ondate insieme. Velocità normale pari al 75% di quella di bf7aeb3, veloce il doppio, pausa | Test e prova manuale |
+| G-09 | M2 | Le ondate partono solo su comando del giocatore, senza conto alla rovescia, e solo quando non ci sono più nemici in campo; nessun premio per l'anticipo (D-045). Velocità normale pari al 75% di quella di bf7aeb3, veloce il doppio, pausa | Test: il comando è rifiutato finché resta un nemico, Guardiano compreso |
 | G-10 | M1 | 10 vichinghi visibili sulla riva come punti vita; chi supera le difese ne fa partire 1 o 2 secondo il nemico (mai più di 2, boss escluso); il nemico resta visibile finché il salto non lo colpisce (D-034); schermate di vittoria e sconfitta | Prova manuale |
 | G-11 | M1 | Bindrune con nome, simbolo e annuncio alla prima scoperta (almeno 3) | Prova manuale |
 | G-12 | M2 | 3 livelli, ognuno a facile, medio e difficile, definiti nei dati; sblocco progressivo; salvataggio a ogni inizio ondata | Chiudere e riaprire non annulla le perdite e non cambia le rune offerte |

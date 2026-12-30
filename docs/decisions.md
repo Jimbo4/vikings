@@ -301,3 +301,9 @@ Rapporto di QA in `qa/reports/m2-group-s.md` (416da8f). **Proposta accettata per
 - **G-29 è soddisfatto:** con le rotte casuali le zattere valgono 24 punti a difficile, senza toccare `raft_reach`.
 - Difficile al 62% resta così; se all'utente sembra facile si alza il solo `hp_factor` di difficile.
 - **Non misurati:** Yggdrasil con Quercia sacra e Corno di guerra nel sorteggio, un'élite o una runa da sola. Si provano nel prossimo giro unico, insieme al gruppo G.
+
+## D-045: una ondata alla volta, e le zattere spiegate
+**Data:** 30/12/2026. Chiesto dall'utente.
+- **Niente ondate anticipate:** il pulsante d'oro torna disponibile solo quando l'ultimo nemico, Guardiano compreso, è fuori gioco. Sparisce la moneta di premio, e con lei la regola delle due ondate insieme.
+- **Storia del livello 1:** terza frase sulle zattere, che reggono le torri e bloccano i passaggi, tranne l'ultimo. La regola dell'ultimo passaggio esisteva già (G-03), ma nessuno la diceva.
+- Esce insieme al gruppo G.
