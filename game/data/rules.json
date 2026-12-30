@@ -16,6 +16,7 @@
     "defeat_after_wave": 10
   },
   "wet_jumps": 1,
+  "fusion_damage": 1.0,
   "push": { "rest": 1.0, "repeat_factor": 0.75, "min_factor": 0.2 },
   "max_projectiles": 300,
   "max_generations": 3,

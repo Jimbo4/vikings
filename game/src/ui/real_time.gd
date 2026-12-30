@@ -23,6 +23,11 @@ static func text(content: Content, field: String, value: float) -> String:
 	return "%d%%" % roundi(real * 100.0) if field in SHARES else UiKit.number(real)
 
 
+## What `count` fusions add to the damage of their tower.
+static func fusion_damage(content: Content, count: int = 1) -> String:
+	return fill(TranslationServer.translate("ui.fusion_damage"), {"share": content.rules["fusion_damage"] * count}, content)
+
+
 ## Puts the numbers of `data` into the blanks of a sentence.
 static func fill(sentence: String, data: Dictionary, content: Content) -> String:
 	var values: Dictionary = {}

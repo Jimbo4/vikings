@@ -1,7 +1,7 @@
 {
   "view": "ice_sea",
   "narrator": "viking_07",
-  "gold": 5,
+  "gold": 8,
   "towers": ["spearman"],
   "map": [
     "XXXX.E.XXXX",
@@ -214,10 +214,10 @@
     }
   ],
   "difficulties": {
-    "easy": { "hp_factor": 0.45, "thin_groups_from": 3 },
-    "medium": { "hp_factor": 0.82 },
+    "easy": { "hp_factor": 0.5, "thin_groups_from": 3 },
+    "medium": { "hp_factor": 1.2 },
     "hard": {
-      "hp_factor": 1.7,
+      "hp_factor": 2.5,
       "raft_extra_cost": 1,
       "final_waves": [
         {

@@ -16,7 +16,7 @@ func test_build_upgrade_sell() -> void:
 	var cell := Vector2i(2, 1) + Vector2i(1, 1)
 	var gold: int = simulation.state.gold
 	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": cell}), "", "build")
-	equal(simulation.state.gold, gold - 5, "gold after building")
+	equal(simulation.state.gold, gold - 4, "gold after building")
 	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": cell}), "occupied", "same cell")
 	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": Vector2i(4, 1)}), "not_buildable", "on water")
 	equal(simulation.apply({"type": "build", "tower": "spearman", "cell": Vector2i(0, 0)}), "not_buildable", "on a cliff")
@@ -28,7 +28,7 @@ func test_build_upgrade_sell() -> void:
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "", "third upgrade")
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "max_grade", "fourth upgrade")
 	equal(simulation.apply({"type": "sell", "cell": cell}), "", "sell")
-	equal(simulation.state.gold, 100 - 11 - 18 + floori((5 + 6 + 11 + 18) * 0.7), "refund")
+	equal(simulation.state.gold, 100 - 11 - 18 + floori((4 + 6 + 11 + 18) * 0.7), "refund")
 	equal(simulation.apply({"type": "sell", "cell": cell}), "no_tower", "sell twice")
 
 
@@ -39,8 +39,8 @@ func test_the_price_never_changes() -> void:
 	for cell: Vector2i in [Vector2i(1, 1), Vector2i(7, 1), Vector2i(3, 2)]:
 		costs.append(simulation.build_cost("spearman"))
 		simulation.apply({"type": "build", "tower": "spearman", "cell": cell})
-	equal(costs, [5, 5, 5] as Array[int], "costs")
-	equal(simulation.build_cost("catapult"), 8, "another type")
+	equal(costs, [4, 4, 4] as Array[int], "costs")
+	equal(simulation.build_cost("catapult"), 7, "another type")
 
 
 func test_trading_towers_never_earns_gold() -> void:

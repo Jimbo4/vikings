@@ -1,6 +1,6 @@
 {
   "spearman": {
-    "cost": 5,
+    "cost": 4,
     "attack": { "targets": ["floating"], "delivery": "guided", "speed": 9.0 },
     "grades": [
       { "cost": 0, "damage": 6, "range": 2.5, "cooldown": 0.7 },
@@ -10,18 +10,18 @@
     ]
   },
   "archer": {
-    "cost": 5,
+    "cost": 4,
     "answers": ["flying"],
     "attack": { "targets": ["flying"], "delivery": "guided", "speed": 11.0 },
     "grades": [
-      { "cost": 0, "damage": 7, "range": 3.4, "cooldown": 0.6 },
-      { "cost": 5, "damage": 13, "range": 3.8, "cooldown": 0.5 },
-      { "cost": 9, "damage": 23, "range": 4.2, "cooldown": 0.42 },
-      { "cost": 15, "damage": 38, "range": 4.6, "cooldown": 0.36 }
+      { "cost": 0, "damage": 6, "range": 3.4, "cooldown": 0.6 },
+      { "cost": 5, "damage": 12, "range": 3.8, "cooldown": 0.5 },
+      { "cost": 9, "damage": 21, "range": 4.2, "cooldown": 0.42 },
+      { "cost": 15, "damage": 35, "range": 4.6, "cooldown": 0.36 }
     ]
   },
   "catapult": {
-    "cost": 8,
+    "cost": 7,
     "answers": ["submerged"],
     "attack": { "targets": ["floating", "submerged"], "delivery": "lob", "flight_time": 0.9, "area": 0.8, "heavy": true },
     "grades": [
@@ -32,7 +32,7 @@
     ]
   },
   "stone_idol": {
-    "cost": 7,
+    "cost": 6,
     "attack": { "targets": ["floating", "flying"], "delivery": "gaze", "seeks": true, "slow_duration": 0.8 },
     "grades": [
       { "cost": 0, "damage": 3, "range": 3.1, "cooldown": 0.5, "slow": 0.35 },
@@ -42,7 +42,7 @@
     ]
   },
   "storm_totem": {
-    "cost": 8,
+    "cost": 7,
     "answers": ["submerged"],
     "attack": { "targets": ["floating", "submerged", "flying"], "delivery": "bolt", "seeks": true, "jump_factor": 0.75, "jump_range": 2.0 },
     "grades": [
@@ -53,7 +53,7 @@
     ]
   },
   "brazier": {
-    "cost": 6,
+    "cost": 5,
     "attack": { "targets": ["floating"], "delivery": "lob", "flight_time": 0.35, "area": 0.8, "burn_duration": 2.0 },
     "grades": [
       { "cost": 0, "damage": 7, "range": 2.0, "cooldown": 1.3, "burn_dps": 8 },
@@ -63,7 +63,7 @@
     ]
   },
   "eagle_peak": {
-    "cost": 9,
+    "cost": 8,
     "answers": ["flying"],
     "attack": {
       "targets": ["flying", "floating"], "prefers": "flying", "delivery": "swoop", "seeks": true, "speed": 8.0, "orbit": 0.9,
@@ -77,18 +77,18 @@
     ]
   },
   "sacred_oak": {
-    "cost": 6,
+    "cost": 5,
     "answers": ["flying"],
     "attack": { "targets": ["flying"], "delivery": "guided", "speed": 5.5, "seeks": true, "spreads": true },
     "grades": [
-      { "cost": 0, "damage": 6, "range": 3.4, "cooldown": 0.4 },
-      { "cost": 7, "damage": 11, "range": 3.8, "cooldown": 0.35 },
-      { "cost": 12, "damage": 18, "range": 4.2, "cooldown": 0.3 },
-      { "cost": 19, "damage": 28, "range": 4.6, "cooldown": 0.26 }
+      { "cost": 0, "damage": 7, "range": 3.4, "cooldown": 0.4 },
+      { "cost": 7, "damage": 13, "range": 3.8, "cooldown": 0.35 },
+      { "cost": 12, "damage": 21, "range": 4.2, "cooldown": 0.3 },
+      { "cost": 19, "damage": 33, "range": 4.6, "cooldown": 0.26 }
     ]
   },
   "war_horn": {
-    "cost": 8,
+    "cost": 7,
     "answers": ["submerged"],
     "attack": { "targets": ["floating", "submerged"], "delivery": "wave", "flight_time": 0.3 },
     "grades": [
@@ -99,7 +99,7 @@
     ]
   },
   "harpoon": {
-    "cost": 8,
+    "cost": 7,
     "answers": ["submerged"],
     "attack": { "targets": ["floating", "submerged"], "delivery": "pierce", "speed": 14.0, "area": 0.2 },
     "grades": [

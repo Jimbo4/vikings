@@ -97,23 +97,23 @@ func test_wrong_trees_are_repaired() -> void:
 func test_coins_first_tower_and_refund() -> void:
 	equal(_with("nest_egg", 2).state.gold, 17, "nest egg")
 	var simulation: Simulation = _with("foundations")
-	equal(simulation.build_cost("spearman"), 3, "first tower")
+	equal(simulation.build_cost("spearman"), 2, "first tower")
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
-	equal(simulation.build_cost("spearman"), 5, "second tower")
+	equal(simulation.build_cost("spearman"), 4, "second tower")
 	simulation.apply({"type": "undo"})
-	equal([simulation.build_cost("spearman"), simulation.state.gold], [3, 15], "taken back")
+	equal([simulation.build_cost("spearman"), simulation.state.gold], [2, 15], "taken back")
 	simulation = _with("master_axeman")
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
-	equal(simulation.sell_value(simulation.state.towers[0]), 5, "everything between waves")
+	equal(simulation.sell_value(simulation.state.towers[0]), 4, "everything between waves")
 	simulation.apply({"type": "start_wave"})
-	equal(simulation.sell_value(simulation.state.towers[0]), 3, "the usual share during a wave")
+	equal(simulation.sell_value(simulation.state.towers[0]), 2, "the usual share during a wave")
 
 
 func test_reach_and_clan() -> void:
 	var simulation: Simulation = _simulation({"nodes": {"aim": 2, "big_clan": 1}, "clan": "catapult"})
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
 	check(is_equal_approx(simulation.state.towers[0].profile.attack_range, 2.75), "ten percent farther")
-	equal([simulation.build_cost("spearman"), simulation.upgrade_cost(simulation.state.towers[0])], [5, 5], "one coin off the upgrade only")
+	equal([simulation.build_cost("spearman"), simulation.upgrade_cost(simulation.state.towers[0])], [4, 5], "one coin off the upgrade only")
 
 
 func test_runes_of_the_elites() -> void:

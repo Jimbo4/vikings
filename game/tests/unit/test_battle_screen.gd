@@ -55,11 +55,11 @@ func test_tower_dragged_from_its_card() -> void:
 	check(_battle.simulation.state.towers.is_empty(), "nothing is built before the release")
 	_player.press(_cell(ROCK), false)
 	equal(_battle.simulation.state.towers.size(), 1, "towers")
-	equal(_battle.simulation.state.gold, 10, "gold")
+	equal(_battle.simulation.state.gold, 11, "gold")
 	check(_battle.placement == null, "the drag ends")
 	_player.drag(card, _cell(Vector2i(0, 3)))
 	_player.drag(card, _battle.layout.panel.get_center())
-	equal(_battle.simulation.state.gold, 10, "dropping far from any rock or on the panel costs nothing")
+	equal(_battle.simulation.state.gold, 11, "dropping far from any rock or on the panel costs nothing")
 	_battle.simulation.state.gold = 0
 	_player.hold(card, _cell(ROCK))
 	check(_battle.placement == null and _player.has_text(tr("error.not_enough_gold")), "too expensive to pick up")
@@ -642,7 +642,7 @@ func test_tower_panel_tells_everything() -> void:
 			s.hand.assign([type])
 			s.unlocked.assign([type])
 			_battle.play({"type": "build", "tower": type, "cell": ROCK})
-			for runes: Array in [[], ["raidho", "berkano", "kenaz"], ["isa", "hagalaz", "laguz"], ["thurisaz", "ansuz", "uruz"]]:
+			for runes: Array in [[], ["raidho", "berkano", "kenaz"], ["isa", "hagalaz", "laguz"], ["thurisaz", "ansuz", "uruz"], ["kenaz", "isa", "hagalaz"]]:
 				s.tower_at[ROCK].runes.assign(runes)
 				SimCommands.refresh_profiles(s)
 				_battle.simulation.take_events()
@@ -652,7 +652,7 @@ func test_tower_panel_tells_everything() -> void:
 				for rune: String in runes:
 					check(_player.has_text(tr("rune.%s.desc" % rune)), "%s: %s" % [type, rune])
 				if runes.has("berkano"):
-					check(_player.has_text("%s, %s" % [tr("bindrune.muspell_fan.name"), tr("bindrune.flock.name")]), "both fusions")
+					check(_player.has_text("%s, %s: %s" % [tr("bindrune.muspell_fan.name"), tr("bindrune.flock.name"), tr("ui.fusion_damage").format({"share": "200%"})]), "both fusions and their damage")
 				_check_labels(language + " " + type)
 			_battle.selected = null
 			_battle.play({"type": "sell", "cell": ROCK})

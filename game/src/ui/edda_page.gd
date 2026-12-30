@@ -104,6 +104,7 @@ func build() -> void:
 				var carrier: String = tr("encyclopedia.carried_by").format({"elite": tr("elite.%s.name" % id)})
 				y = _write(y + 2.0, "%s. %s" % [carrier, tr("elite.%s.desc" % id)], Palette.WOOD_DARK)
 		"bindrune":
+			y = _write(y, RealTime.fusion_damage(_content))
 			var numbers: String = "bindrune.%s.numbers" % id
 			if tr(numbers) != numbers:
 				y = _write(y, RealTime.fill(tr(numbers), _content.bindrunes[id], _content))

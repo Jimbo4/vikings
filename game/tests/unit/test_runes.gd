@@ -138,6 +138,16 @@ func test_bindrunes_add_their_touch() -> void:
 	check(steam["state"].stats.damage_by_source.get("boiling_steam", 0.0) > 0.0, "loyly: no boiling steam")
 
 
+## D-053.
+func test_each_fusion_adds_to_the_damage() -> void:
+	var content: Content = content_with()
+	var plain: float = ShotProfile.build(content, "spearman", 1, ["kenaz"] as Array[String]).damage
+	equal(ShotProfile.build(content, "spearman", 1, ["kenaz", "laguz"] as Array[String]).damage, plain, "no fusion")
+	equal(ShotProfile.build(content, "spearman", 1, ["kenaz", "isa"] as Array[String]).damage, plain * 2.0, "one fusion")
+	equal(ShotProfile.build(content, "spearman", 1, ["kenaz", "isa", "hagalaz"] as Array[String]).damage, plain * 4.0, "three fusions")
+	equal(RealTime.fusion_damage(content, 2), tr("ui.fusion_damage").format({"share": "200%"}), "as it is read")
+
+
 func test_skadi_bursts_frozen_enemies() -> void:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
 	Laboratory.add_tower(lab, "spearman", TOWER_CELL, ["isa", "hagalaz"])

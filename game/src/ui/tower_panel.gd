@@ -6,6 +6,7 @@ extends Control
 
 const VALUES: Dictionary = {"damage": 59.0, "cooldown": 122.0, "range": 196.0}
 const TEXT_LEFT := 54.0
+const TEXT_RIGHT := 266.0
 const LINE := 12.0
 ## Between two slots on the lowest screens, and where the buttons on the right start.
 const SLOT_STEP := 14.0
@@ -69,7 +70,12 @@ func _show_details(tower: Tower) -> void:
 	var news: Array[Array] = []
 	var fusions: Array = ShotProfile.bindrunes_of(s.content, tower.runes).map(func(id: String) -> String: return tr("bindrune.%s.name" % id))
 	if not fusions.is_empty():
-		news.append([", ".join(fusions), Palette.GOLD])
+		var names: String = ", ".join(fusions)
+		var damage: String = RealTime.fusion_damage(s.content, fusions.size())
+		var together: String = "%s: %s" % [names, damage]
+		var fits: bool = TEXT_LEFT + UiKit.text_width(together) <= TEXT_RIGHT
+		for line: String in [together] if fits else [names, damage]:
+			news.append([line, Palette.GOLD])
 	if ice != "":
 		news.append([ice, Palette.ICE])
 	var y: float = minf(6.0 + loose, _battle.layout.gap * 2.0 + _battle.layout.below - news.size() * LINE + 4.0)

@@ -64,6 +64,8 @@ static func _rules() -> Dictionary:
 		"rubies": S.object(rubies),
 		# More jumps for the lightning that meets someone wet.
 		"wet_jumps": S.integer(0, 5),
+		# More damage for each fusion of a tower, as a share of what it has with its runes.
+		"fusion_damage": S.num(0.0, 5.0),
 		# Tiles of a push shrink each time on the same enemy, after "rest" seconds.
 		"push": S.object({"rest": _seconds(), "repeat_factor": S.num(0.0, 1.0), "min_factor": S.num(0.0, 1.0)}),
 		"max_projectiles": S.integer(1, 300),

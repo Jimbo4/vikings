@@ -199,6 +199,7 @@ ui.remove,Remove,Togli
 ui.sell,Sell,Vendi
 ui.upgrade,Upgrade,Potenzia
 ui.choose_rune,Choose a rune,Scegli una runa
+ui.fusion_damage,Damage +{share},Danno +{share}
 ui.new_bindrune,New bindrune!,Nuova bindrune!
 ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
 ui.levels,Levels,Livelli

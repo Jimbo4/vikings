@@ -182,6 +182,7 @@ lab.step(200)
 - Il contenuto è un testo JSON accompagnato da versione e SHA-256. Si scrive un file provvisorio e poi lo si rinomina. Un file che non si legge diventa `save_damaged.json` e si riparte da zero. Se cambia la struttura, alzare `SaveGame.VERSION` e convertire la precedente.
 - La partita in corso è seme più mosse: riaprendola si rigioca in silenzio (circa 0,2 s) e si confronta `state_hash`. Se i dati del gioco sono cambiati l'impronta non torna e la partita si scarta, mentre progressi e rubini restano.
 - Si salva a ogni inizio ondata, a ogni perdita, alle offerte di rune e quando il gioco va in secondo piano.
+- Ogni fusione aggiunge alla sua torre `fusion_damage` (in `rules.json`) del danno che ha con le rune: +100%, due fusioni +200% (D-053). Scheda ed Edda leggono il numero da lì.
 - Premi in `rules.json`, voce `rubies`. Ordine dei livelli in `voyage.json`: quelli senza file compaiono come "in arrivo".
 
 ## Aggiungere contenuti

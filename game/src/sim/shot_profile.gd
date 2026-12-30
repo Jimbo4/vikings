@@ -193,6 +193,7 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 				if wave:
 					area = attack_range
 	bindrunes = bindrunes_of(content, rune_list)
+	damage *= 1.0 + content.rules["fusion_damage"] * bindrunes.size()
 	for id: String in bindrunes:
 		var data: Dictionary = content.bindrunes[id]
 		specials[data["effect"]] = data

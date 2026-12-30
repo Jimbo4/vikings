@@ -133,7 +133,7 @@ func test_difficulties_change_only_what_they_say() -> void:
 func test_shipped_numbers_stay_small() -> void:
 	var content: Content = Content.load_default()
 	for id: String in content.towers:
-		check(content.towers[id]["cost"] in range(5, 10), "cost of " + id)
+		check(content.towers[id]["cost"] in range(4, 10), "cost of " + id)
 		for grade: Dictionary in content.towers[id]["grades"]:
 			check(grade["cost"] < 100, "upgrade of " + id)
 	for id: String in content.levels:
@@ -141,7 +141,7 @@ func test_shipped_numbers_stay_small() -> void:
 			var level: Dictionary = content.level(id, difficulty)
 			equal(level["towers"], ["spearman"], "one tower to start with")
 			var price: int = content.towers["spearman"]["cost"]
-			check(level["gold"] >= price and level["gold"] < price * 2, "coins for one tower: %d" % level["gold"])
+			check(level["gold"] >= price * 2 and level["gold"] < price * 3, "coins for two towers: %d" % level["gold"])
 			var waves: Array = content.level(id, difficulty)["waves"]
 			equal(waves.size(), 20, "waves")
 			var counts: Array = waves.map(func(wave: Dictionary) -> int:
