@@ -10,7 +10,7 @@ extends SceneTree
 const StyleBot := preload("res://tests/qa/style_bot.gd")
 const LEVEL := "fjord_01"
 const WAVES: Dictionary = {
-	"skiff": {"count": 8, "interval": 1.4}, "draugr": {"count": 6, "interval": 1.6}, "shield_ship": {"count": 4, "interval": 2.6}, "sea_serpent": {"count": 3, "interval": 8.0},
+	"skiff": {"count": 8, "interval": 1.4}, "eel": {"count": 6, "interval": 1.6}, "shield_ship": {"count": 4, "interval": 2.6}, "sea_serpent": {"count": 3, "interval": 8.0},
 	"hel_drake": {"count": 3, "interval": 6.0}, "hel_raven": {"count": 8, "interval": 1.0},
 }
 const STRONGEST := 32.0
@@ -57,13 +57,16 @@ func _stops_half(row: Dictionary, hp_factor: float) -> bool:
 	var raw: Dictionary = _raw.duplicate(true)
 	var group: Dictionary = WAVES[row["enemy"]].merged({"enemy": row["enemy"]})
 	raw["levels"][LEVEL].merge({
-		"gold": row["gold"], "towers": raw["towers"].keys(), "difficulties": {},
+		"gold": row["gold"], "difficulties": {},
 		"waves": [{"bonus": 0, "hp_factor": hp_factor, "groups": [group]}],
 	}, true)
 	raw["enemies"][row["enemy"]]["gold"] = 0
 	var content: Content = Content.build(raw)
 	assert(content.is_valid(), "\n".join(content.errors))
 	var game := Simulation.new(content, LEVEL, 1)
+	# Not in the data: a level cannot give the towers of Yggdrasil.
+	game.state.hand.assign([row["tower"]])
+	game.state.unlocked.assign([row["tower"]])
 	var bot: Bot = StyleBot.new()
 	bot.arguments = {"weights": {row["tower"]: 1}, "rafts": "none", "use_runes": false}
 	bot.start(game)
