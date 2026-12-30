@@ -394,3 +394,11 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Lupo mannaro:** la posa annuncia l'onda; gelo e stordimento la annullano. **Balena:** lo spruzzo avvisa prima che riemerga. **Fenice:** premio raro, mai un danno.
 - **Misure:** lupo e balena al massimo 44 px di larghezza, eccezione ad A-08 per i nemici da 3 cuori: devono sembrare grandi, ma l'utente ha chiesto respiro. I boss restano liberi.
 - **Il Tricheco rompe la lastra al primo urto** (30/12/2026): con due urti, su 74 misurati da DEV, non se ne rompeva nessuna. Una lastra vale quindi uno stordimento, come una zattera vuota vale una sosta del Castoro. Isa la salva. QA controlla che convenga ancora posarle.
+
+## D-057: valori del gruppo U
+**Data:** 30/12/2026. Proposta di QA in `qa/reports/m2-group-u.md` (4380381), **approvata per intero**.
+- **I duelli di medio sono con navi**, alle ondate 12, 14 e 17, non più con volanti alle 16 e 18: i volanti li feriva solo chi aveva estratto l'Arciere. Criterio per ogni boss, anche del gruppo V: **colpibile da tutte le torri iniziali e quasi tutte le altre**.
+- Una nave con la vita da boss **deve sembrare un boss**: stendardo di Hel, nome proprio, barra e annuncio. Una Nave scudata identica alle altre ma quasi indistruttibile tornerebbe a essere il difetto di D-049.
+- **Lastre nel livello 2:** oggi non fanno vincere di più. Si riguardano con il Gran Tricheco, che dà loro uno scopo; se non basta si rivede la mappa.
+- **"Senza fusioni" a difficile** al 14-17% nei livelli 2 e 3: accettato fino alle 400 partite finali, dove il traguardo resta 10%.
+- **Livello 3 a 15 minuti:** accettato. La Balena sostituirà uno dei due duelli con la Nave scudata.

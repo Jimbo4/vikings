@@ -17,7 +17,7 @@ Piano in fondo a `m2.md`, regole in D-054 e D-055.
 | U1. Tre classi di nemici: 1, 2 o 3 cuori | DEV | pronta |
 | U2. Ali dei volanti girate nel verso giusto | ART | pronta |
 | U3. Il Draugr nuotatore diventa un'anguilla | ART, DEV | pronta |
-| Misure: medio con 2-4 vichinghi salvi, Kraken a ogni difficoltà, resa delle zattere | QA | in corso |
+| Valori di D-057, navi boss con stendardo e nome proprio | DEV, ART | in corso |
 | Prova di GM: barra del boss in una partita vera, Kraken che perde le tacche; poi pubblicazione | GM | da fare |
 
 ## 2. Richieste dell'utente del 30/12/2026
@@ -59,6 +59,8 @@ Piano in fondo a `m2.md`.
 | D3 | Musica per menu, preparazione, battaglia e boss (A-05) | da fare |
 | D4 | Codice delle scoperte dell'Edda da scambiare con gli amici | da fare |
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
+| D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
+| D9 | "Senza fusioni" a difficile sotto il 10% nei livelli 2 e 3 | con D6 |
 | D6 | 400 partite per stile sui valori finali, prima di chiudere M2 | da fare |
 | D7 | Riordino di fine milestone: codice, asset e file troppo grandi | da fare |
 | E1 | Pubblicità a fine livello, acquisto da 2,99 €, consensi e privacy (B-01...B-08) | M3 |
