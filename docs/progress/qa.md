@@ -28,12 +28,13 @@
 - M2 gruppo C, misure interrotte da D-048: il livello 3 a medio si perdeva per la mappa, non per il Kraken (inesperto 5%; con la mappa del livello 2, 38%). L'Arpione sembrava debole nel sorteggio (-18 punti su 66 partite), da rimisurare con le regole nuove.
 - M2 gruppo T: `qa/reports/m2-group-t.md`, giro unico sui tre livelli e proposta di valori. Il bot conosce le lastre che si riformano (D-052) e il trascinamento dell'Arpione. `together.gd` evita il crash di Godot con codice nuovo eseguito da più thread.
 
+- `real_launch.gd` adeguato e verde (0 errori): scelta del livello con le frecce, scheda della torre con tre incavi dal primo grado, potenziamenti al prezzo esatto fino al quarto.
+
 ## In corso
-Niente. La proposta del gruppo T aspetta GM.
+Niente. Fermo fino all'avviso di GM, dopo la pubblicazione di T1.
 
 ## Prossimo passo
-- [ ] Dopo la risposta di GM e i valori di DEV su main: se cambia il traguardo dei vichinghi, aggiornare `VIKINGS` in `qa/balance.py`; se cambia il danno delle Aquile, rimisurare `mono_eagle_peak` a medio e l'estrazione.
-- [ ] `real_launch.gd`: potenziamenti (tre volte) e tre incavi della scheda nuova.
+- [ ] "Dopo T1" in `docs/m2.md`: forma della partita a medio (2-4 vichinghi in media, D-053), Aquile da sole, resa di zattere e lastre. Una sola proposta.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compreso l'inesperto a difficile nel livello 2.
 
 ## Da sapere

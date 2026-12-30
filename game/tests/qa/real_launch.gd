@@ -63,17 +63,24 @@ func _run() -> void:
 	quit(1 if _failures > 0 else 0)
 
 
-## A level shows its difficulties when its card is touched.
+## The arrows lead to the level, that shows its difficulties.
 func _choose_level(difficulty: String) -> void:
-	var card: Button = null
-	for button: Button in _buttons():
-		if button.name == "card_" + LEVEL:
-			card = button
-	_check(card != null, "the card of the level is on screen")
-	if card == null:
+	var screen: LevelsScreen = null
+	for node: Node in current_scene.find_children("*", "Control", true, false):
+		if node is LevelsScreen and node.is_visible_in_tree():
+			screen = node
+	_check(screen != null, "the choice of the level is on screen")
+	if screen == null:
 		return
-	await _touch(card.get_global_rect().get_center())
-	await _calm()
+	for i: int in 3:
+		if screen.level == LEVEL:
+			break
+		var way: String = "next" if LEVEL > screen.level else "previous"
+		for button: Button in _buttons():
+			if button.name == way:
+				await _touch(button.get_global_rect().get_center())
+		await _calm()
+	_check(screen.level == LEVEL, "the arrows lead to " + LEVEL)
 	await _look("difficulties")
 	await _press("level_" + difficulty)
 	await _calm()
@@ -145,13 +152,37 @@ func _play_controls() -> void:
 	await _press("play")
 	await _touch_cell(state.towers[0].cell)
 	_check(_battle.selected == state.towers[0], "tower selected")
-	await _look("tower")
-	state.gold += 5000
-	await _frames(3)
-	await _press("up")
-	await _press("up")
-	_check(state.towers[0].grade == 3, "tower upgraded twice")
+	await _upgrade_to_the_top(state.towers[0])
 	_battle.cancel()
+
+
+## The card of a tower: every slot is there from the first grade, and an upgrade takes its
+## exact price or nothing.
+func _upgrade_to_the_top(tower: Tower) -> void:
+	var state: SimState = _battle.simulation.state
+	var slots: int = state.content.rules["rune_slots"]
+	var grades: int = state.content.towers[tower.type]["grades"].size()
+	while tower.grade < grades:
+		var grade: int = tower.grade
+		var cost: int = _battle.simulation.upgrade_cost(tower)
+		state.gold = cost - 1
+		await _frames(3)
+		_check(_shown("slot_empty") == slots - tower.runes.size(), "grade %d: %d empty slots" % [grade, _shown("slot_empty")])
+		await _press("up")
+		_check(tower.grade == grade and state.gold == cost - 1, "grade %d: no upgrade without the last coin" % grade)
+		state.gold = cost
+		await _frames(3)
+		await _look("tower%d" % grade)
+		await _press("up")
+		_check(tower.grade == grade + 1 and state.gold == 0, "grade %d: upgraded for %d coins" % [grade, cost])
+	await _look("tower%d" % grades)
+	_check(_find("up") == null, "no upgrade after grade %d" % grades)
+
+
+## Icons with this symbol on screen.
+func _shown(symbol: String) -> int:
+	return _battle.find_children("*", "Control", true, false).filter(
+			func(node: Node) -> bool: return node is Icon and node.symbol == symbol and node.is_visible_in_tree()).size()
 
 
 func _play_waves() -> void:
@@ -174,7 +205,7 @@ func _play_waves() -> void:
 				await _press("play")
 	Engine.time_scale = 1.0
 	_check(state.is_over(), "the match ends")
-	_check(_inscribed == 3 and _replaced == 1, "runes dragged: %d in a free slot, %d in place of another" % [_inscribed, _replaced])
+	_check(_inscribed == state.content.rules["rune_slots"] and _replaced == 1, "runes dragged: %d in a free slot, %d in place of another" % [_inscribed, _replaced])
 	var found: int = state.runes.size() + _inscribed + _replaced
 	var planned: int = state.planned_runes.slice(0, state.waves_started).filter(func(rune: String) -> bool: return rune != "").size()
 	_check(found == planned, "%d runes found, %d elites in %d waves" % [found, planned, state.waves_started])
@@ -204,7 +235,7 @@ func _use_runes() -> void:
 		var before: Array = tower.runes.duplicate()
 		var bag: int = state.runes.size()
 		await _drag("runes/" + rune, tower.pos, "rune%d" % (_inscribed + 1))
-		if before.size() < tower.grade:
+		if before.size() < state.content.rules["rune_slots"]:
 			_inscribed += 1
 			_check(tower.runes.size() == before.size() + 1 and tower.runes[-1] == rune, "rune inscribed: %s" % [tower.runes])
 		else:
@@ -244,8 +275,7 @@ func _check(condition: bool, message: String) -> void:
 func _look(step: String) -> void:
 	for button: Button in _buttons():
 		var rect: Rect2 = button.get_global_rect()
-		# The cards of the levels at the sides are cut on purpose.
-		if not button.name.begins_with("card_") and not Rect2(Vector2.ZERO, _battle.size).grow(0.5).encloses(rect):
+		if not Rect2(Vector2.ZERO, _battle.size).grow(0.5).encloses(rect):
 			_check(false, "%s: button out of the screen at %s" % [step, rect])
 		if minf(rect.size.x, rect.size.y) < UiKit.TOUCH:
 			_check(false, "%s: button too small, %s" % [step, rect])
