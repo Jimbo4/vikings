@@ -22,14 +22,9 @@ static func can_start(s: SimState) -> bool:
 			and s.waves_started < s.level["waves"].size() and _active_waves(s) < s.content.rules["max_active_waves"]
 
 
-## Gold for calling the next wave now, as long as at least half of the wait is
-## skipped. The first wave has no timer and no reward.
+## Gold for calling the next wave while there are still enemies on the field.
 static func early_bonus(s: SimState) -> int:
-	if not can_start(s) or s.phase == SimState.PHASE_READY:
-		return 0
-	if s.phase == SimState.PHASE_INTERMISSION and s.intermission_ticks * 2 < SimState.ticks(s.content.rules["intermission"]):
-		return 0
-	return s.content.rules["early_call_gold"]
+	return s.content.rules["early_call_gold"] if can_start(s) and s.has_enemies() else 0
 
 
 static func start_next(s: SimState) -> void:
@@ -66,10 +61,6 @@ static func start_next(s: SimState) -> void:
 
 
 static func step(s: SimState) -> void:
-	if s.phase == SimState.PHASE_INTERMISSION:
-		s.intermission_ticks -= 1
-		if s.intermission_ticks <= 0:
-			start_next(s)
 	while not s.spawn_queue.is_empty() and s.spawn_queue[0]["tick"] <= s.tick:
 		_spawn(s, s.spawn_queue.pop_front())
 	if s.phase == SimState.PHASE_SPAWNING and s.spawn_queue.is_empty():
@@ -147,7 +138,8 @@ static func reach_shore(s: SimState, enemy: Enemy) -> void:
 	enemy.serpent.pieces.clear()
 
 
-## End of tick: opens the intermission or ends the match when nobody is left.
+## End of tick: opens the intermission, as long as the player wants, or ends the match
+## when nobody is left.
 static func check_progress(s: SimState) -> void:
 	if s.phase != SimState.PHASE_CLEARING or s.has_enemies():
 		return
@@ -155,7 +147,6 @@ static func check_progress(s: SimState) -> void:
 		_finish(s, SimState.PHASE_WON)
 	else:
 		s.phase = SimState.PHASE_INTERMISSION
-		s.intermission_ticks = SimState.ticks(s.content.rules["intermission"])
 		SimIce.turn(s)
 
 

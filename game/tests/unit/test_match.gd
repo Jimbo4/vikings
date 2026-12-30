@@ -114,12 +114,31 @@ func test_early_call_pays_and_two_waves_at_most() -> void:
 	equal(simulation.apply({"type": "start_wave"}), "wave_not_ready", "third wave with two in play")
 
 
+## G-09: waves start only when the player wants, and waiting changes nothing.
+func test_nothing_happens_until_the_next_wave_is_called() -> void:
+	var one_by_one: Simulation = _simulation()
+	var at_once: Simulation = _simulation()
+	for simulation: Simulation in [one_by_one, at_once]:
+		simulation.state.gold = 100
+		simulation.state.known_bindrunes.clear()
+		for build: Array in [["eagle_peak", [3, 2]], ["brazier", [4, 2]]]:
+			simulation.apply({"type": "build", "tower": build[0], "cell": build[1]})
+		simulation.apply({"type": "start_wave"})
+		while simulation.state.phase != SimState.PHASE_INTERMISSION:
+			simulation.step()
+	for i: int in 5000:
+		one_by_one.step()
+	at_once.step(5000)
+	equal(at_once.state_hash(), one_by_one.state_hash(), "a long wait in one step")
+	equal([at_once.state.phase, at_once.state.waves_started, at_once.early_bonus()], [SimState.PHASE_INTERMISSION, 1, 0], "still waiting, and no prize")
+
+
 ## G-10: every leak takes vikings; with nobody left the match is lost once.
 func test_defeat_without_towers() -> void:
 	var simulation: Simulation = _simulation()
 	var events: Array[Dictionary] = []
-	simulation.apply({"type": "start_wave"})
 	while not simulation.is_over():
+		simulation.apply({"type": "start_wave"})
 		simulation.step()
 		events.append_array(simulation.take_events())
 	check(not simulation.is_won(), "won without towers")

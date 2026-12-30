@@ -98,11 +98,11 @@ func test_fire_burns_on_water_only() -> void:
 
 
 func test_steam_brings_submerged_enemies_up() -> void:
-	var lab: Simulation = _lab({"enemies.shield_ship.layer": "submerged"})
+	var lab: Simulation = _lab({"enemies.hel_drake.layer": "submerged"})
 	Laboratory.add_tower(lab, "spearman", Vector2i(4, 6))
-	var enemy: Enemy = Laboratory.add_enemy(lab, "shield_ship", POS, STILL)
+	var enemy: Enemy = Laboratory.add_enemy(lab, "hel_drake", POS, STILL)
 	lab.step(40)
-	equal(enemy.hp, enemy.max_hp, "a lookout reached a submerged enemy")
+	equal(enemy.hp, enemy.max_hp, "a spearman reached a submerged enemy")
 	SimZones.add(lab.state, "steam", SimGrid.index(Vector2i(4, 4)), ShotProfile.new())
 	lab.step(30)
 	check(enemy.hp < enemy.max_hp, "steam did not bring it up")

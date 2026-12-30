@@ -1,10 +1,9 @@
 class_name Hud
 extends Control
-## Top band: vikings, gold, wave, countdown, speed and pause. Between two waves a
+## Top band: vikings, gold, wave, speed and pause. Between two waves a
 ## tab below it shows who comes next.
 
 const HEIGHT := 20.0
-const HURRY_SECONDS := 5
 const SWITCHES: Array[String] = ["sound", "shake"]
 const PORTRAIT := Vector2(26.0, 17.0)
 
@@ -12,8 +11,6 @@ var _battle: Battle
 var _vikings: Label
 var _gold: Label
 var _wave: Label
-var _countdown: Control
-var _seconds: Label
 var _fast: Panel
 var _pause: Icon
 var _tab: Panel
@@ -34,11 +31,6 @@ func setup(battle: Battle) -> void:
 	_gold = UiKit.title(self, Vector2(62, 6))
 	Icon.create(self, Vector2(95, 9), "wave")
 	_wave = UiKit.title(self, Vector2(105, 6))
-	_countdown = Control.new()
-	_countdown.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_countdown)
-	Icon.create(_countdown, Vector2(153, 10), "cooldown")
-	_seconds = UiKit.title(_countdown, Vector2(162, 6))
 	_fast = UiKit.panel(self, Rect2(208, 1, 29, 18), Palette.STONE_DARK)
 	var speed: Button = UiKit.button(self, Rect2(204, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
 	Icon.create(speed, Vector2(18, 10), "speed")
@@ -59,7 +51,6 @@ func refresh() -> void:
 	_vikings.text = str(s.vikings.size())
 	_gold.text = str(s.gold)
 	_wave.text = "%d/%d" % [s.waves_started, s.level["waves"].size()]
-	_show_countdown(s)
 	# On short screens it covers the first cells: whoever is building needs them.
 	_tab.visible = _tab.get_child_count() > 0 and not _battle.is_using_field()
 	_fast.visible = _battle.speed > 1
@@ -73,16 +64,6 @@ func refresh() -> void:
 	if forecast != _forecast:
 		_forecast = forecast
 		_show_forecast(_battle.simulation.next_wave() if wave >= 0 else [])
-
-
-## Always in sight between two waves, whatever panel is open below.
-func _show_countdown(s: SimState) -> void:
-	_countdown.visible = s.phase == SimState.PHASE_INTERMISSION
-	if not _countdown.visible:
-		return
-	var seconds: int = ceili(float(s.intermission_ticks) / SimState.TICK_RATE)
-	_seconds.text = str(seconds)
-	_seconds.modulate = Palette.GOLD if seconds <= HURRY_SECONDS else Color.WHITE
 
 
 func _show_forecast(groups: Array) -> void:

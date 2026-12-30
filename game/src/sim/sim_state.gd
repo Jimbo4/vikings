@@ -35,7 +35,6 @@ var vikings: Array[String] = []
 
 ## Waves started so far; the next one has this index.
 var waves_started: int = 0
-var intermission_ticks: int = 0
 ## Pending spawns: {tick, enemy, wave, entry}, sorted by tick.
 var spawn_queue: Array[Dictionary] = []
 ## Enemies still to spawn or alive, for each started wave.

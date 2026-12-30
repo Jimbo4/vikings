@@ -54,7 +54,9 @@ static func _rules() -> Dictionary:
 		"raft_cell_cost": S.integer(),
 		# Share of range that a tower gains on a raft.
 		"raft_reach": S.num(0.0, 2.0),
-		"intermission": S.num(1.0, 120.0),
+		# Seconds of a match in a real second at normal speed. Every other value is in
+		# seconds of the match.
+		"pace": S.num(0.1, 2.0),
 		"early_call_gold": S.integer(),
 		# When an elite comes: "longest_gap" waves without one are followed by a sure one.
 		"elites": S.object({"first_wave": S.integer(1, 100), "chance": S.num(0.0, 1.0), "longest_gap": S.integer(0, 100)}),

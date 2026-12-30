@@ -4,7 +4,7 @@ extends Bot
 ## upgrades with the spare gold.
 ##
 ## Arguments: "towers" (build order, repeated), "main" (type that gets the
-## runes), "rafts" (bool), "early" (bool: calls waves as soon as possible).
+## runes), "rafts" (bool), "early" (bool: calls waves with enemies still around).
 
 const RAFTS_AFTER := 2
 ## Cells of a new route that the towers must gain to make a raft worth its price.
@@ -35,7 +35,7 @@ func act(simulation: Simulation) -> void:
 		_buy_raft(simulation)
 	while _build_next(simulation) or _upgrade_one(simulation):
 		pass
-	if simulation.state.phase == SimState.PHASE_READY or _call_early:
+	if not simulation.state.has_enemies() or _call_early:
 		simulation.apply({"type": "start_wave"})
 
 

@@ -24,6 +24,11 @@ func _arrive(type: String, changes: Dictionary = {}) -> Enemy:
 	return enemy
 
 
+## Seconds of the match, which last longer than real ones.
+func _play(seconds: float) -> void:
+	_player.play(seconds / _battle.simulation.state.content.rules["pace"])
+
+
 func _shown() -> Array[Enemy]:
 	return _battle._field.actors.arrivals.enemies(_battle._clock)
 
@@ -35,15 +40,15 @@ func test_enemy_waits_for_the_last_landing() -> void:
 		var ship: Enemy = _arrive("shield_ship")
 		equal(_battle.simulation.state.vikings.size(), 8, "the simulation does not wait")
 		equal(_shown(), [ship] as Array[Enemy], "in sight on arrival")
-		_player.play((Arrivals.JUMP_SECONDS + Arrivals.LEAP_GAP / 2.0) / speed)
+		_play((Arrivals.JUMP_SECONDS + Arrivals.LEAP_GAP / 2.0) / speed)
 		equal(_shown(), [ship] as Array[Enemy], "one has landed, the other is in the air")
 		var vikings: Array[Dictionary] = _battle._field.shore.arrivals.vikings(_battle._clock)
 		check(vikings[0]["progress"] == 1.0 and vikings[1]["progress"] < 1.0, "one after the other")
 		check(vikings[0]["beam"] < 0.0, "no beam before the explosion")
-		_player.play(Arrivals.LEAP_GAP / speed)
+		_play(Arrivals.LEAP_GAP / speed)
 		equal(_shown().size(), 0, "gone with the explosion")
 		check(_battle._field.actors.effects._items.size() > 0, "an explosion")
-		_player.play((Arrivals.BEAM_DELAY + Arrivals.BEAM_SECONDS) / speed)
+		_play((Arrivals.BEAM_DELAY + Arrivals.BEAM_SECONDS) / speed)
 		check(not _battle.voices.arrivals.is_going_on(), "then it is over")
 		_close()
 
@@ -51,12 +56,12 @@ func test_enemy_waits_for_the_last_landing() -> void:
 func test_pause_stops_the_jump() -> void:
 	_open()
 	var skiff: Enemy = _arrive("skiff")
-	_player.play(Arrivals.JUMP_SECONDS / 2.0)
+	_play(Arrivals.JUMP_SECONDS / 2.0)
 	_battle.toggle_pause()
 	_player.play(5.0)
 	equal(_shown(), [skiff] as Array[Enemy], "still there in pause")
 	_battle.toggle_pause()
-	_player.play(Arrivals.JUMP_SECONDS / 2.0 + 0.1)
+	_play(Arrivals.JUMP_SECONDS / 2.0 + 0.1)
 	equal(_shown().size(), 0, "gone after the landing")
 	_close()
 
@@ -80,7 +85,7 @@ func test_news_wait_for_the_explosion() -> void:
 	_arrive("skiff")
 	check(_battle.simulation.is_over() and _battle.awards.size() == 1, "the match is over and paid")
 	equal(_battle._ended_at, INF, "the result waits")
-	_player.play(Arrivals.JUMP_SECONDS + 0.1)
+	_play(Arrivals.JUMP_SECONDS + 0.1)
 	check(_battle._ended_at < INF, "until the explosion")
 	_player.play(Battle.END_DELAY + 0.1)
 	check(_player.open_window() is EndWindow, "then it comes")
@@ -93,7 +98,7 @@ func test_news_wait_for_the_explosion() -> void:
 	_battle._handle_events()
 	_battle.advance(0.0)
 	check(ScreenPlayer._find_button(_battle, "towers/" + type) == null, "unknown during the jumps")
-	_player.play(3.5)
+	_player.play(4.5)
 	check(ScreenPlayer._find_button(_battle, "towers/" + type) != null, "then open")
 	_close()
 

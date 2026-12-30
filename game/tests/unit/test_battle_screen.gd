@@ -184,7 +184,7 @@ func test_wave_pause_and_speed() -> void:
 	_tap_button("play")
 	_tap_button("speed")
 	_play(1.0)
-	check(absi(_battle.simulation.state.tick - tick - 2 * SimState.TICK_RATE) <= 1, "double speed")
+	check(absi(_battle.simulation.state.tick - tick - 30) <= 1, "double speed")
 	_close()
 
 
@@ -248,20 +248,16 @@ func test_only_the_cells_in_the_way_are_crossed() -> void:
 	equal(simulation.preview_raft(0, Vector2i(4, 4))["blocked"].size(), 0, "free water")
 
 
-func test_countdown_waits_for_the_raft() -> void:
+## D-042: a second of the match lasts longer than a real one, and twice as fast is
+## twice as fast.
+func test_pace() -> void:
 	_open()
-	_settle()
-	_battle.simulation.state.phase = SimState.PHASE_INTERMISSION
-	_battle.simulation.state.intermission_ticks = 100
-	_play(1.0)
-	var left: int = _battle.simulation.state.intermission_ticks
-	check(left < 100, "the countdown runs")
-	_battle.pick_up(Placement.for_raft(_battle.simulation, 0))
-	_play(1.0)
-	equal(_battle.simulation.state.intermission_ticks, left, "ticks left while placing a raft")
-	_battle.cancel()
-	_play(1.0)
-	check(_battle.simulation.state.intermission_ticks < left, "then it goes on")
+	var s: SimState = _battle.simulation.state
+	_play(4.0)
+	equal(s.tick, 60, "ticks in four seconds")
+	_battle.toggle_speed()
+	_play(4.0)
+	equal(s.tick, 180, "and in four fast ones")
 	_close()
 
 

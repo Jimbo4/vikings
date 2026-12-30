@@ -14,3 +14,7 @@ var returning := false
 
 func is_ready() -> bool:
 	return dive == null and not returning
+
+
+func is_at_rest() -> bool:
+	return is_ready() and altitude == 1.0

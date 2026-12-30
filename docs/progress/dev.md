@@ -6,7 +6,7 @@
 - [x] 1) solo il Lanciere, 5 monete, torri dei Guardiani estratte dal seme; via la mano
 - [x] 2) 20 ondate, volanti dalla 4, immersioni dalla 8, élite a caso con garanzia
 - [x] 3) rotte casuali, mappe nuove, zattere dopo la prima torre
-- [ ] 4) via il conto alla rovescia, ritmo al 75%; poi avvisare QA (t7)
+- [x] 4) via il conto alla rovescia, ritmo al 75%; poi avvisare QA (t7)
 - [ ] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; poi avvisare GM (t6)
 - [ ] 6) pannello unico, livelli a rettangoli, Yggdrasil, Edda perduta: dopo le schermate di ART approvate
 - [ ] 7) prova finale unica: avvio vero e browser
@@ -25,7 +25,11 @@
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.
 - `TREE_SEASON` in `src/app/save_game.gd`: alzarlo restituisce una volta tutti i rubini spesi.
 - Difficoltà e durata: misure in `qa/reports/m2-group-r.md`, valori decisi in D-040. Portata sulle zattere: `raft_reach` in `data/rules.json` (quota in più, 0.25), `ShotProfile.reach`.
-- Torri di un livello: `towers` (da subito), Guardiani, `more_towers` (affidabili in più: l'Idolo nel livello 2, dove il Braciere viene dal Guardiano).
+- Torri di un livello: `towers` (da subito); quelle dei Guardiani le estrae `Loadout.entrust` dal seme, tra tutte le possedute. `guardian.answers` nel livello e `answers` nella torre dicono a quale quota rispondono; `ContentChecks` rifiuta volanti e immersioni prima della risposta (`SimWaves.threat_from`).
+- Rotte: `src/sim/sim_routes.gd` trova i modi diversi di passare intorno a ogni isola (zattere e ghiaccio compresi, al massimo 6 isole), `SimGrid.ways` li tiene pronti, `SimWaves._choose_way` li sorteggia. Un nemico tiene la sua rotta (`enemy.way`) fino in fondo. `Simulation.routes()` le dà tutte, la più breve per prima.
+- Volanti: linea retta tra due colonne a caso, escluse le due per lato (`FLIGHT_MARGIN`).
+- Ritmo: `pace` in `rules.json` (secondi di partita per secondo vero). `summary()["seconds"]` è già tempo vero a velocità normale. Durate e cadenze nei dati restano in secondi di partita.
+- Tra due ondate il tempo della partita scorre, ma quando non succede più nulla `Simulation.step(n)` salta in un colpo: riprendere una partita lasciata ferma non costa nulla.
 - Le regole delle rune sono in `src/sim/sim_runes.gd`.
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.
 - A riva la simulazione toglie subito nemico e vichinghi; `src/view/arrivals.gd` li mostra ancora. Notizie che rovinerebbero il salto passano da `VikingVoices.holds_back`.
@@ -35,7 +39,6 @@
 - I test usano il livello fisso `TEST_LEVEL`: i valori veri si cambiano liberamente.
 - `tests/qa/real_launch.gd` (di QA) va lanciato con `--max-fps 60`; dal gruppo A va adattato: `SaveGame.file` prima di aprire la scena, tocco su `level_easy` nella mappa, `FieldTouches.finger_offset(piece)` per le zattere, `ui.next` o `ui.map` alla fine, `is_visible_in_tree()` in `_open_window`.
 - `tools/screen_player.gd` (`ScreenPlayer`) gioca la schermata vera a tocchi, anche con un bot: lo usano i test e `shoot.gd` (passi `bot:` e `window:`).
-- Il conto alla rovescia tra le ondate si ferma mentre si posa una zattera, come durante la scelta delle rune.
 - La pesca delle zattere ha un generatore casuale proprio: dipende dal seme e dagli acquisti, non dai combattimenti.
 - `godot --path game --script res://tools/shoot.gd -- --help`: gioca una sequenza di tocchi e salva schermate. `tests/unit/test_battle_screen.gd` prova la schermata con tocchi simulati, senza finestra.
 - Dopo un clone, o dopo aver aggiunto uno script con `class_name`, serve `godot --headless --path game --import`. Al primo import Godot segnala che mancano le traduzioni: è normale, le sta creando.

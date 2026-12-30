@@ -3,8 +3,8 @@ extends RefCounted
 ## A match in progress as JSON-ready data: its seed and its moves. Playing them
 ## again gives the same match, with the same losses and the same runes on offer.
 
-## An hour of play: more than any match, little enough to be played again quickly.
-const MAX_TICKS := 60 * 60 * SimState.TICK_RATE
+## A day: more than any match. Waiting between two waves takes no time to play again.
+const MAX_TICKS := 24 * 60 * 60 * SimState.TICK_RATE
 const MAX_MOVES := 10000
 
 

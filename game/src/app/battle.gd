@@ -178,10 +178,11 @@ func advance(delta: float) -> void:
 	_field.actors.feel.advance(real_clock)
 	if _field.actors.feel.is_holding():
 		delta = 0.0
-	if not is_stopped() or simulation.is_over() or _cover != null or _only_waits_for_raft():
-		_clock += delta * speed
+	delta *= speed * simulation.state.content.rules["pace"]
+	if not is_stopped() or simulation.is_over() or _cover != null:
+		_clock += delta
 	if not is_stopped():
-		_pending = minf(_pending + delta * speed * SimState.TICK_RATE, MAX_STEPS)
+		_pending = minf(_pending + delta * SimState.TICK_RATE, MAX_STEPS)
 		while _pending >= 1.0 and not is_stopped():
 			_pending -= 1.0
 			_field.actors.remember_positions()
@@ -209,17 +210,7 @@ func advance(delta: float) -> void:
 
 
 func is_stopped() -> bool:
-	return _cover != null or paused or simulation.is_over() or _panels.is_asking() or _is_placing_raft()
-
-
-## Rafts go in the water only between two waves: the countdown waits for them.
-func _is_placing_raft() -> bool:
-	return placement != null and placement.is_raft() and simulation.state.phase == SimState.PHASE_INTERMISSION
-
-
-## What moves on the field goes on, for example a viking in the middle of a jump.
-func _only_waits_for_raft() -> bool:
-	return _is_placing_raft() and not paused and not _panels.is_asking()
+	return _cover != null or paused or simulation.is_over() or _panels.is_asking()
 
 
 ## Leaving the game is the last chance to save.

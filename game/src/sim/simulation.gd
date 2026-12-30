@@ -65,9 +65,12 @@ func check(command: Dictionary) -> String:
 
 ## Advances by `count` fixed ticks of 1/20 s, stopping at the end of the match.
 func step(count: int = 1) -> void:
-	for i: int in count:
-		if state.is_over():
-			return
+	while count > 0 and not state.is_over():
+		if count > 1 and _is_quiet():
+			# Only the last tick counts, for who moves with the clock.
+			state.tick += count - 1
+			count = 1
+		count -= 1
 		state.tick += 1
 		state.hits_this_tick = 0
 		SimWaves.step(state)
@@ -232,7 +235,8 @@ func summary() -> Dictionary:
 		"seed": state.match_seed,
 		"phase": state.phase,
 		"won": is_won(),
-		"seconds": float(state.tick) / SimState.TICK_RATE,
+		# Real time at normal speed, without the pauses.
+		"seconds": float(state.tick) / SimState.TICK_RATE / state.content.rules["pace"],
 		"waves_started": state.waves_started,
 		"vikings_left": state.vikings.size(),
 		"gold": state.gold,
@@ -290,6 +294,14 @@ static func replay(content: Content, level_id: String, match_seed: int, moves: A
 		simulation.apply(move["command"])
 	simulation.step(until_tick - simulation.state.tick)
 	return simulation
+
+
+## Between two waves, with nothing left to happen: a long wait costs nothing to play
+## again.
+func _is_quiet() -> bool:
+	return state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] and state.projectiles.is_empty() and state.zones.is_empty() \
+			and state.farewells.is_empty() and state.towers.all(func(tower: Tower) -> bool:
+				return tower.cooldown == 0 and tower.disabled_ticks == 0 and tower.eagles.all(func(eagle: Eagle) -> bool: return eagle.is_at_rest()))
 
 
 func _check(command: Dictionary, normalized: Dictionary) -> String:
