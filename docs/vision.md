@@ -105,7 +105,7 @@ Il Menhir è eliminato: una torre che non attacca non piace. Le torri comprate i
 
 ### Come si ottengono: i nemici d'élite
 
-In alcune ondate **un nemico è d'élite**: più grosso, con la runa che brilla addosso e un comportamento che anticipa cosa fa quella runa. L'annuncio della prossima ondata mostra se c'è e quale runa porta.
+In alcune ondate **un nemico è d'élite**: del colore della sua runa, con una piccola aura intorno (D-050) e un comportamento che anticipa cosa fa quella runa. L'annuncio della prossima ondata mostra se c'è e quale runa porta.
 
 **Quando arriva (D-042):** dalla seconda ondata, il 35% delle volte. Dopo due ondate di fila senza élite, la successiva ne ha una di sicuro: in 20 ondate le rune sono **almeno 6**, in media circa 9. Le ondate sono estratte all'inizio della partita, quindi riaprire il gioco non cambia nulla. L'élite che si immerge arriva solo dall'ondata 8.
 

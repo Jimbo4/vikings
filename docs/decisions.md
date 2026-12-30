@@ -341,3 +341,10 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - Al suo posto **più vita**. Partenza: Nave scudata 165 → 260, Ammiraglia 135 → 320, élite di Uruz da x3 a x3,5; i draghi restano come sono. Corregge QA.
 - Uruz fa solo più danno. La Catapulta resta la risposta ai gruppi e ai congelati, non alle armature.
 - Sostituisce l'armatura della Nave scudata decisa in D-035 e D-040.
+
+## D-050: chi porta una runa ne prende il colore
+**Data:** 30/12/2026. Per l'utente l'arco sotto le élite non si capisce.
+- Via gli otto archi. Il nemico è **tinto del colore della sua runa** (circa 40%, il disegno deve restare riconoscibile) e ha intorno una **piccola aura dello stesso colore**, che respira piano: contorno di 1-2 px più un alone tenue. Mai lampeggiante (U-06).
+- Resta la runa piccola sopra la testa: il colore da solo non basta a chi non lo distingue (U-04).
+- Vale per ogni parte del nemico e in ogni stato: fuoco e gelo restano visibili sopra la tinta. Da immerso, l'aura colora la sagoma.
+- Il colore di ogni runa è un dato unico, usato da tessera, tinta, aura, colonna di luce della runa che cade ed Edda.
