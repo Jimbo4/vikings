@@ -12,8 +12,9 @@ Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, a
 
 | Attività | Chi | Stato |
 |---|---|---|
-| Passo 4: ondate, Edda, annunci, piuma della fenice | DEV | in corso |
-| Giro unico sui valori | QA | da fare |
+| Passo 4: ondate, Edda, annunci, piuma della fenice; musica collegata | DEV | pronta |
+| Giro a schermo sui nemici nuovi | ART | in corso |
+| Giro unico sui valori | QA | in corso |
 | Schermata di Yggdrasil di oggi: usa già i nodi nuovi da 33 px nella disposizione vecchia, controllare che nulla si tocchi | ART | fatto, si legge bene |
 | Prova e pubblicazione | GM | da fare |
 
@@ -51,6 +52,7 @@ Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati, codice da fare dop
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
 | D9 | "Senza fusioni" a difficile sotto il 10% nei livelli 2 e 3 | con D6 |
+| D10 | Audio e gioco su Safari per iPhone: finora provato solo Chrome | serve l'utente |
 | D6 | 400 partite per stile sui valori finali, prima di chiudere M2 | da fare |
 | D7 | Riordino di fine milestone: codice, asset e file troppo grandi | da fare |
 | E1 | Pubblicità a fine livello, acquisto da 2,99 €, consensi e privacy (B-01...B-08) | M3 |
