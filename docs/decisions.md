@@ -386,3 +386,10 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Scelta di GM:** i Guardiani con la torre restano a 2, perché arrivano comunque e sono un premio; i boss tolgono un cuore per tacca intera. La grandezza si deve capire dal disegno, e la scheda del nemico mostra i cuori.
 - **Il Draugr nuotatore diventa un'anguilla:** stesse regole.
 - **`docs/backlog.md`** è l'unico elenco di ciò che resta da fare.
+
+## D-056: boss finali e nemici del gruppo V
+**Data:** 30/12/2026. Idee di ART (`scene ideas_v`) sulle richieste dell'utente V1-V4, approvate da GM.
+- **Livello 1, Re Castoro:** mangia le zattere vuote sulla sua strada, ma mentre rosicchia sta fermo: una zattera è un'esca. **Livello 2, Gran Tricheco:** prende la mira, scivola dritto a tutta velocità e resta stordito contro la prima sponda o lastra: le curve lo fermano. **Livello 3, Kraken**, com'è.
+- Il criterio per ogni boss: la sua trovata usa **ciò che il giocatore posa in quel livello**, e si vince capendola, non solo con più danno.
+- **Lupo mannaro:** la posa annuncia l'onda; gelo e stordimento la annullano. **Balena:** lo spruzzo avvisa prima che riemerga. **Fenice:** premio raro, mai un danno.
+- **Misure:** lupo e balena al massimo 44 px di larghezza, eccezione ad A-08 per i nemici da 3 cuori: devono sembrare grandi, ma l'utente ha chiesto respiro. I boss restano liberi.

@@ -33,12 +33,14 @@ Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.
 - Stesse regole, disegno e nome nuovi, anche in Edda e anteprime.
 
 ### Gruppo V: nemici e boss finali
+Piano in fondo a `m2.md`.
+
 | N. | Parole dell'utente | Note di GM | Stato |
 |---|---|---|---|
-| V1 | "ogni fine livello, come 20esima ondata, arriva il boss finale: ogni livello ne ha uno diverso, tematico, caratterizzato da una meccanica o gimmick unica, con molta vita" | A **ogni difficoltà**. Livello 3: Kraken (tentacoli). Livelli 1 e 2: da inventare, legati a primavera e ghiaccio; sostituiscono il Drago anziano dell'ondata 20. Barra a tacche | da fare |
-| V2 | "fare nemico avanzato (lupo mannaro body builder con occhiali da sole che nuota) che ogni tot secondi fa un'onda d'urto che disabilita le torrette vicine" | Grande, 3 cuori. L'onda si annuncia con una posa da culturista: si capisce e si può prevenire. Le torri si riaccendono da sole | da fare |
-| V3 | "aggiungi la balena come nemico grande subacqueo" | Grande, 3 cuori, si immerge. Deve sempre riemergere a tratti | da fare |
-| V4 | "aggiungere nemico raro che è una fenice con drop coda di fenice, che fa risorgere una vita" | Volante, rara, passa e se ne va: premio se la abbatti, nessun danno se scappa. La coda riporta sulla spiaggia un vichingo caduto; con la ciurma completa dà oro | da fare |
+| V1 | "ogni fine livello, come 20esima ondata, arriva il boss finale: ogni livello ne ha uno diverso, tematico, caratterizzato da una meccanica o gimmick unica, con molta vita" | A **ogni difficoltà**. Livello 3: Kraken (tentacoli). Livello 1: Re Castoro. Livello 2: Gran Tricheco (D-056); sostituiscono il Drago anziano dell'ondata 20. Barra a tacche | in corso |
+| V2 | "fare nemico avanzato (lupo mannaro body builder con occhiali da sole che nuota) che ogni tot secondi fa un'onda d'urto che disabilita le torrette vicine" | Grande, 3 cuori. L'onda si annuncia con una posa da culturista: si capisce e si può prevenire. Le torri si riaccendono da sole | in corso |
+| V3 | "aggiungi la balena come nemico grande subacqueo" | Grande, 3 cuori, si immerge. Deve sempre riemergere a tratti | in corso |
+| V4 | "aggiungere nemico raro che è una fenice con drop coda di fenice, che fa risorgere una vita" | Volante, rara, passa e se ne va: premio se la abbatti, nessun danno se scappa. La coda riporta sulla spiaggia un vichingo caduto; con la ciurma completa dà oro | in corso |
 
 ### Gruppo W: Yggdrasil e torri nuove
 **W1. L'albero.** "la forma dei talenti di yggdrasil deve essere più come un albero: il primo talento è al centro, e tutti gli altri sono oscurati. Poi quando compro il primo una linea lunga va verso l'alto e una linea lunga va verso il basso (metaforicamente tronco dell'albero astratto) e entrambe si diramano in tre. Sotto i tre rami avranno come potenziamenti nuove torri da sbloccare, all'inizio ce ne sono 3 fra cui scegliere che poi si diramano sotto. Sopra la chioma è divisa in 3 sezioni di cui all'inizio si può scegliere una ciascuna: in alto a sinistra potenziamenti legati ai soldi, in alto al centro sblocca rune e potenziamenti relativi alle rune, in alto a destra potenziamenti generici delle torri (più range, più danno) e varie ed eventuali"
