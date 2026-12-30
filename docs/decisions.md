@@ -255,3 +255,9 @@ Rapporto di QA in `qa/reports/m2-group-a.md` (9e396e3), prova di GM dall'avvio v
 - Menù con Livelli, Yggdrasil, Enciclopedia. Prospettiva unica per tutti gli asset.
 
 **Prove riprese:** termina la pausa di D-037, restano le regole di D-027. **Il gruppo B non esce da solo:** esce insieme al gruppo R, per non provare due volte regole che cambiano.
+
+## D-039: prima il gioco, poi la grafica definitiva
+**Data:** 30/12/2026. I passi 1-5 del gruppo R sono su main (6b5c9ce); il ridisegno completo aspetta il parere dell'utente sulla prospettiva.
+- Appena QA finisce il giro unico e i valori sono corretti, il gruppo R può uscire **con la grafica provvisoria**, se regge alla prova di GM: le regole nuove sono la parte più rischiosa e conviene che l'utente le provi prima di rifare tutti gli asset.
+- **Confermate le scelte di DEV:** Runa errante una volta per pausa, tramite la sacca; mano scelta nel livello 2 anche senza nodi; una fusione già scoperta non riapre la finestra; l'élite è l'ultimo nemico del primo gruppo adatto, mai un serpente.
+- Nell'Enciclopedia la descrizione non ripete le righe + e -: dove succede si accorcia la descrizione.
