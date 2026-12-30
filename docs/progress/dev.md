@@ -5,11 +5,11 @@
 **In corso:** M2, gruppo G (`docs/m2.md`, D-043, grafica in 9e69ade), un commit con push per passo; la simulazione non cambia:
 - [x] 1) via `stand_ins.gd`, segni delle élite, runa che cade, lancia, strati di Raidho e Uruz, sagoma immersa
 - [x] 2) terreno, montagne, torri a bordo, barre della vita, ordine di disegno
-- [ ] 3) numero di versione leggibile sul menù
-- [ ] 4) tutte le schermate a 270x480 e 270x585, pannello ed Edda compresi
+- [x] 3) numero di versione leggibile sul menù
+- [x] 4) tutte le schermate a 270x480 e 270x585, pannello ed Edda compresi
 - [ ] 5) serie completa, avvio vero, browser, 60 fps; poi avvisare GM (t6) e QA (t7)
 
-**Prossimo passo:** guardare con `tools/shoot.gd` élite, Guardiani e nemici in ogni direzione.
+**Prossimo passo:** prova finale unica (serie completa, avvio vero, browser), poi avvisare GM e QA.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 

@@ -198,6 +198,12 @@ func _add_points(y: float, numbers: Dictionary) -> float:
 func _add_levels(y: float) -> float:
 	var levels: Array = _content.runes[id]["levels"]
 	for i: int in levels.size():
+		# Small runes are always on something dark (art/STYLE.md).
+		var plate := ColorRect.new()
+		plate.color = Palette.INK
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(plate)
+		UiKit.place(plate, Rect2(LEFT, y - 1.0, (i + 1) * 10.0 + 1.0, 11.0))
 		for copy: int in i + 1:
 			Icon.create(self, Vector2(LEFT + 5.0 + copy * 10.0, y + 4.0), "runes_small/" + id)
 		_line(Vector2(LEFT + 25.0, y), RealTime.fill(tr("rune.%s.numbers" % id), levels[i], _content))

@@ -95,7 +95,7 @@ rune.uruz.bad.01,No special effect,Nessun effetto speciale
 enemy.shaman_boat.short,Heals the boats around it. Sink it first.,Cura le barche intorno. Affondala per prima.
 enemy.smuggler.short,A Guardian with a big hull.,Un Guardiano dallo scafo grosso.
 enemy.flagship.short,A Guardian covered in shields.,Un Guardiano coperto di scudi.
-enemy.raven_chief.short,A Guardian that flies with its cargo in its claws.,Un Guardiano che vola con il carico tra gli artigli.
+enemy.raven_chief.short,A Guardian that flies with its cargo on its back.,Un Guardiano che vola con il carico in groppa.
 enemy.elder_drake.short,A Guardian that flies slowly and takes a lot.,Un Guardiano che vola piano e regge molto.
 bindrune.skadi_hail.numbers,"{count} more shards, {damage_factor} damage each","Altre {count} schegge, danno {damage_factor} ciascuna"
 bindrune.loyly.numbers,Steam: {dps} damage a second + {damage_ratio} of the hit,Vapore: {dps} danni al secondo + {damage_ratio} del colpo

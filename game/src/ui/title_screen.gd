@@ -45,9 +45,10 @@ func _init(can_continue: bool, rubies: int, sound_on: bool, note: String = "") -
 	_add_choice(1 + int(can_continue), 2 + int(can_continue), "book", tr("encyclopedia.title"), edda_pressed.emit)
 	UiKit.line(_page, Vector2(BattleLayout.WIDTH / 2.0, -12.0), note, UiKit.CENTER)
 	var sound: Button = UiKit.button(_corner, Rect2(BattleLayout.WIDTH - UiKit.TOUCH, 0, UiKit.TOUCH, UiKit.TOUCH), sound_pressed.emit)
+	UiKit.panel(sound, Rect2(4, 5, 24, 18), Palette.INK_SOFT)
 	_sound = Icon.create(sound, Vector2(16, 14), "")
 	show_sound(sound_on)
-	UiKit.line(_corner, Vector2(6, 6), _version()).modulate.a = 0.6
+	_add_version(_version())
 
 
 func show_sound(is_on: bool) -> void:
@@ -82,6 +83,14 @@ func _add_choice(index: int, count: int, icon: String, text: String, action: Cal
 func _add_rubies(button: Button, at: Vector2, rubies: int) -> void:
 	UiKit.title(button, at, str(rubies))
 	Icon.create(button, at + Vector2(UiKit.text_width(str(rubies), UiKit.SAGA) + 7.0, 4), "ruby")
+
+
+## On a dark plane, to be read over the mountains.
+func _add_version(text: String) -> void:
+	if text == "":
+		return
+	var plate: Panel = UiKit.panel(_corner, Rect2(5, 5, UiKit.text_width(text) + 10.0, UiKit.FONT_SIZE + 6.0), Palette.INK_SOFT)
+	UiKit.line(plate, Vector2(5, 6), text)
 
 
 static func _version() -> String:

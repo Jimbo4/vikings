@@ -6,7 +6,7 @@ extends Button
 
 const FEET := Vector2(17, 34)
 const PRICE := Vector2(33, 9)
-const LAYERS := Vector2(37, 26)
+const LAYERS := Vector2(36, 26)
 const MYSTERY := Rect2(4, 4, 26, 31)
 const WAVE := Vector2(40, 11)
 

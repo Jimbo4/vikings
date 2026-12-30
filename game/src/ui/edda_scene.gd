@@ -58,7 +58,8 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 	match kind:
 		"enemy":
 			_cast = [id]
-			_entries = [Vector2i(5, 0)]
+			# Just above the window, so that it is not empty for long.
+			_entries = [Vector2i(5, maxi(floori(-_layout.field.y / BattleLayout.CELL) - 2, 0))]
 		"tower":
 			var tower: Tower = Laboratory.add_tower(_simulation, id, MIDDLE)
 			_reach = tower.profile.attack_range
@@ -73,6 +74,9 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 			_entries = [Vector2i(3, 0), Vector2i(7, 0)]
 	for i: int in int(HEAD_START * SimState.TICK_RATE):
 		_step()
+		# The page of a monster opens with the monster in the middle.
+		if kind == "enemy" and _simulation.state.enemies.any(func(enemy: Enemy) -> bool: return enemy.pos.y >= MIDDLE.y):
+			break
 	_simulation.take_events()
 
 
