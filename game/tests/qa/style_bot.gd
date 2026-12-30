@@ -15,8 +15,6 @@ extends Bot
 ##               (longest average way first, once before each wave), "detour" (before
 ##               each wave the one that adds most steps for its price, from two
 ##               a coin, then as "best"), "random" (one before each wave) or "none"
-##   call        "ready" (as soon as the sea is clear) or "rush" (as soon as the
-##               rules allow, for the coin that it pays)
 ##   max_towers  stops building at this number and only upgrades
 ##   save        how much more than the gold in hand a purchase may cost before
 ##               the bot prefers a cheaper one
@@ -25,7 +23,7 @@ extends Bot
 const TowerValue := preload("res://tests/qa/tower_value.gd")
 const DEFAULTS: Dictionary = {
 	"weights": {},
-	"main": "", "runes": [], "use_runes": true, "cells": "best", "rafts": "best", "call": "ready",
+	"main": "", "runes": [], "use_runes": true, "cells": "best", "rafts": "best",
 	"max_towers": 14, "save": 1.3, "random": false,
 }
 
@@ -88,7 +86,7 @@ func _spend(simulation: Simulation) -> void:
 
 func _call_wave(simulation: Simulation) -> void:
 	var phase: String = simulation.state.phase
-	if _style["call"] == "rush" or phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION]:
+	if phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION]:
 		simulation.apply({"type": "start_wave"})
 
 

@@ -58,7 +58,6 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 | `random_cells` | Quanto conta dove si costruisce? Stesse scelte di `mixed`, caselle a caso tra quelle che vedono la rotta (G-01) |
 | `no_<torre>` | Ogni torre è utile ma non obbligatoria? |
 | `no_rafts` / `maze` / `detour` | Quanto valgono le zattere? Allungare sempre il percorso, o deviarlo prima di costruire, conviene troppo, o mai? |
-| `rush` | Chiamare le ondate con i nemici in campo, per una moneta, è sempre meglio, o mai? |
 | `no_runes` | Le rune contano davvero? |
 | `--pairs` | Ognuna delle 10 coppie di M1 ha almeno una build che vince? |
 | `--search` | Parte dalla partita migliore, la modifica e tiene ciò che migliora: cerca le strategie rotte che non abbiamo previsto |
@@ -82,7 +81,6 @@ Livello 1, difficoltà media, albero vuoto (D-015).
 | Vittorie togliendo una torre qualsiasi | almeno la metà di prima | Torre obbligatoria |
 | `no_runes` | almeno 30 punti sotto `mixed` | Le rune non contano |
 | Ogni runa (G-17) | almeno una build che la usa vince almeno il 60% | Runa inutile |
-| `rush` contro `mixed` | differenza sotto 20 punti | Scelta finta |
 | `mixed` contro `no_rafts` (G-29) | almeno 20 punti in più | Zattere inutili |
 | `mixed` contro `random_cells` (G-01) | almeno 30 punti in più | La posizione non conta |
 | Reazioni di M1 (elenco sotto) | tutte presenti in almeno il 20% delle partite `mixed` | Il mare non reagisce |
@@ -148,7 +146,7 @@ Da M2: vapore che fa emergere i sommersi, onda che sposta le fiamme.
 | G-06 | Idolo e Totem su ogni nemico: rallentamento, salti, runa che si somma | Un nemico colpito senza effetto visibile, una runa che non cambia nulla |
 | G-07 | Vedi "Reazioni di M1" | Una reazione errata, o che non avviene mai in partita |
 | G-08 | Combinazioni peggiori con 80 nemici ravvicinati che non muoiono | Oltre 300 colpi, una quarta generazione, un nemico colpito due volte dallo stesso effetto nella stessa generazione di una catena (D-020), colpi ancora attivi 10 s dopo l'ultimo attacco, passo sempre più lento |
-| G-09 | Stesso seme e stesse mosse a x1, x2 e con pause; ondata anticipata subito e all'ultimo istante | Risultato diverso, premio oltre il 15% o non proporzionale all'attesa, terza ondata in campo |
+| G-09 | Stesso seme e stesse mosse a x1, x2 e con pause; ondata chiamata con nemici in campo o con il Guardiano in arrivo (D-045) | Risultato diverso, seconda ondata accettata |
 | G-10 | Fuga di ogni tipo di nemico (i valori sono in `enemies.json`; per il Serpente dipende dai pezzi rimasti), anche con un solo vichingo rimasto; vittoria e sconfitta nello stesso passo | Vichinghi sulla riva diversi dal conteggio, numero negativo, due schermate insieme |
 | G-11 | Prima e seconda scoperta di ogni bindrune | Annuncio assente o ripetuto |
 | G-17 | Vedi "Soglie di bilanciamento" | Una soglia non è rispettata |
@@ -176,7 +174,7 @@ Da M2: vapore che fa emergere i sommersi, onda che sposta le fiamme.
 
 ## Tentativi di aggirare il gioco
 
-Da ripetere a ogni milestone: comprare e vendere a ripetizione, anche in pausa; migliorare e poi vendere; posare zattere nell'istante in cui entra un nemico; chiamare tutte le ondate insieme; vendere tutto prima dell'ultima fuga; cambiare runa mentre i colpi sono in volo; toccare due comandi nello stesso istante; uscire e rientrare durante una scelta.
+Da ripetere a ogni milestone: comprare e vendere a ripetizione, anche in pausa; migliorare e poi vendere; posare zattere nell'istante in cui entra un nemico; vendere tutto prima dell'ultima fuga; cambiare runa mentre i colpi sono in volo; toccare due comandi nello stesso istante; uscire e rientrare durante una scelta.
 
 ## Accessibilità
 

@@ -2,7 +2,7 @@
 """Plays the QA bot styles and checks the balance thresholds of qa/plan.md.
 
   qa/balance.py                          all the styles, 400 matches each
-  qa/balance.py --seeds 100 mixed rush   only some styles, quicker
+  qa/balance.py --seeds 100 mixed maze   only some styles, quicker
   qa/balance.py --pairs                  every rune pair on every attacking tower
   qa/balance.py --search 150             looks for stronger styles by mutation
   qa/balance.py --set towers.spearman.cost=6   tries a change of the data
@@ -161,7 +161,7 @@ def checks(results, difficulty, loadout):
         if all(name in rates for name in names):
             rows.append([text, value(), "ok" if passed() else "**FAIL**"])
 
-    mixes = [n for n in rates if n in ("mixed", "rush", "maze") or n.startswith("main_")]
+    mixes = [n for n in rates if n in ("mixed", "maze") or n.startswith("main_")]
     targets = {} if loadout else TARGETS[difficulty]
     if loadout == WHOLE_TREE:
         targets = TREE_TARGETS[difficulty]
@@ -204,8 +204,6 @@ def checks(results, difficulty, loadout):
             lambda: f"{percent(rates[name])} against {percent(rates['mixed'])}", lambda: rates[name] >= 0.5 * rates["mixed"])
     add(["no_runes", "mixed"], "`no_runes` at least 30 points under `mixed`",
         lambda: f"{percent(rates['no_runes'])} against {percent(rates['mixed'])}", lambda: rates["mixed"] - rates["no_runes"] >= 0.3)
-    add(["rush", "mixed"], "`rush` and `mixed` within 20 points",
-        lambda: f"{percent(rates['rush'])} against {percent(rates['mixed'])}", lambda: abs(rates["rush"] - rates["mixed"]) < 0.2)
     if "mixed" in results:
         seen = Counter(r for m in results["mixed"] for r in m["stats"]["reactions"])
         groups = {"lightning on water": ["conduct"], "wet + cold": ["flash_freeze", "sea_freeze"], "frozen + heavy": ["shatter"],
@@ -263,7 +261,7 @@ def quality(matches):
 
 def mutate(style, rng):
     new = json.loads(json.dumps(style))
-    kind = rng.choice(["weight", "weight", "main", "runes", "call", "max_towers", "save"])
+    kind = rng.choice(["weight", "weight", "main", "runes", "max_towers", "save"])
     if kind == "weight":
         tower = rng.choice(list(TOWERS))
         new["weights"][tower] = rng.choice([0, 0.3, 0.6, 1, 1.6, 2.5, 4])
@@ -273,8 +271,6 @@ def mutate(style, rng):
         new[kind] = rng.choice(["", *TOWERS])
     elif kind == "runes":
         new["runes"] = rng.sample(RUNES, rng.randint(0, 3))
-    elif kind == "call":
-        new["call"] = rng.choice(["ready", "rush"])
     elif kind == "max_towers":
         new["max_towers"] = rng.randint(2, 18)
     else:
