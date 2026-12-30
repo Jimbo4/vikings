@@ -29,7 +29,7 @@ func _tap(mark: String) -> void:
 func _finish(vikings: int) -> void:
 	var s: SimState = _battle.simulation.state
 	s.vikings.resize(vikings)
-	s.waves_started = 7
+	s.waves_started = 11
 	SimWaves._finish(s, SimState.PHASE_WON if vikings > 0 else SimState.PHASE_LOST)
 	_battle._handle_events()
 	_player.play(Battle.END_DELAY + 0.5)

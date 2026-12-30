@@ -16,7 +16,7 @@ func _write(bytes: PackedByteArray) -> void:
 
 
 ## A match at its end, without playing it.
-func _finished(won: bool, vikings: int = 10, waves: int = 10, difficulty: String = Difficulty.EASY) -> Simulation:
+func _finished(won: bool, vikings: int = 10, waves: int = 20, difficulty: String = Difficulty.EASY) -> Simulation:
 	var simulation := Simulation.new(content_with(), "fjord_01", 1, {"difficulty": difficulty})
 	simulation.state.phase = SimState.PHASE_WON if won else SimState.PHASE_LOST
 	simulation.state.vikings.resize(vikings)
@@ -120,15 +120,15 @@ func test_wrong_matches_are_forgotten() -> void:
 ## G-13: each prize is paid once.
 func test_rubies_are_paid_once() -> void:
 	var progress := Progress.new()
-	equal(_reasons(progress.finish(_finished(false, 0, 5))), [], "a defeat in the first half")
-	equal(_reasons(progress.finish(_finished(false, 0, 6))), ["defeat"], "a defeat in the second half")
-	equal(_reasons(progress.finish(_finished(false, 0, 9))), [], "only the first time")
+	equal(_reasons(progress.finish(_finished(false, 0, 10))), [], "a defeat in the first half")
+	equal(_reasons(progress.finish(_finished(false, 0, 11))), ["defeat"], "a defeat in the second half")
+	equal(_reasons(progress.finish(_finished(false, 0, 19))), [], "only the first time")
 	equal(progress.rubies, 1, "rubies after the defeats")
 	equal(_reasons(progress.finish(_finished(true, 4))), ["won"], "first victory")
 	equal(_reasons(progress.finish(_finished(true, 10))), ["again", "feat"], "the feat can come later")
 	equal(_reasons(progress.finish(_finished(true, 10))), ["again"], "then only the small prize")
 	equal(progress.rubies, 1 + 3 + 1 + 1 + 1, "rubies at easy")
-	equal(_reasons(progress.finish(_finished(true, 10, 10, Difficulty.HARD))), ["won", "feat"], "every difficulty has its own")
+	equal(_reasons(progress.finish(_finished(true, 10, 20, Difficulty.HARD))), ["won", "feat"], "every difficulty has its own")
 	equal(progress.rubies, 7 + 8 + 3, "rubies at hard")
 
 
@@ -144,8 +144,8 @@ func test_difficulties_and_levels_open_in_order() -> void:
 	equal(open.call("fjord_01"), ["easy", "medium"], "after easy")
 	equal(open.call(TEST_LEVEL), ["easy"], "the second level opens")
 	equal(progress.suggested(content, "fjord_01"), "medium", "the next one")
-	progress.finish(_finished(true, 10, 10, Difficulty.MEDIUM))
-	progress.finish(_finished(true, 10, 10, Difficulty.HARD))
+	progress.finish(_finished(true, 10, 20, Difficulty.MEDIUM))
+	progress.finish(_finished(true, 10, 20, Difficulty.HARD))
 	equal(progress.suggested(content, "fjord_01"), "easy", "the missing feat")
 	progress.finish(_finished(true))
 	equal(progress.suggested(content, "fjord_01"), "", "nothing left")
@@ -167,7 +167,7 @@ func test_the_screen_saves_what_happens() -> void:
 	battle.open_match(SaveGame.open(FILE).open_match(content_with()))
 	equal(battle.simulation.state.vikings.size(), left, "closing the game undoes no loss")
 	battle.simulation.state.vikings.resize(1)
-	battle.simulation.state.waves_started = 7
+	battle.simulation.state.waves_started = 11
 	player.play(60.0)
 	check(battle.simulation.is_over(), "defeat")
 	equal(battle.awards.size(), 1, "awards")
