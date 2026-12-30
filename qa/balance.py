@@ -7,14 +7,14 @@
   qa/balance.py --search 150             looks for stronger styles by mutation
   qa/balance.py --set towers.spearman.cost=6   tries a change of the data
   qa/balance.py --difficulty hard example mixed   one difficulty, with its targets
-  qa/balance.py --level fjord_02 --loadout all mixed oak horn   a level, with the whole tree
+  qa/balance.py --level fjord_02 --loadout all mixed   a level, with the whole tree
   qa/balance.py --loadout '{"nodes": {"aim": 2}}' mixed         or with some nodes
 
 Without --difficulty the level is played as it is and judged as medium.
-mono_, no_ and main_ styles exist for each tower that needs no node; a style with a
-"hand" chooses the towers of the guardians, so it needs --loadout. example is the
+mono_, no_ and main_ styles exist for each tower that needs no node. example is the
 inexperienced player of tools/example_bot.gd, the others are in styles.json. Every style
-plays the same seeds. Needs Python 3.9 and Godot, nothing else."""
+plays the same seeds. The seed draws the towers of the guardians: a table compares the
+draws, on all the matches played. Needs Python 3.9 and Godot, nothing else."""
 import argparse
 import itertools
 import json
@@ -35,11 +35,14 @@ RUNES = [r for r in json.loads((GAME / "data/runes.json").read_text()) if r not 
 ALL_ATTACKERS = [t for t, data in TOWERS.items() if "attack" in data]
 ATTACKERS = [t for t in ALL_ATTACKERS if t not in GIVEN]
 WHOLE_TREE = {"nodes": {id: len(node["costs"]) for id, node in NODES.items()}}
+# What a beginner buys, in turn, among the towers unlocked: one in three strikes who flies,
+# as the game announces them. Without that, half of the draws lose to the first ravens.
+BEGINNER = ["spearman", "archer", "eagle_peak", "spearman", "archer", "eagle_peak", "stone_idol", "catapult", "storm_totem", "brazier"]
 STYLES = {**json.loads((GAME / "tests/qa/styles.json").read_text()),
           **{f"mono_{t}": {"weights": {t: 1}, "main": t} for t in ATTACKERS},
           **{f"no_{t}": {"weights": {"*": 1, t: 0}} for t in TOWERS if t not in GIVEN},
           **{f"main_{t}": {"main": t} for t in ATTACKERS},
-          "example": {}}
+          "example": {"towers": BEGINNER}}
 BOT = "res://tests/qa/style_bot.gd"
 EXAMPLE_BOT = "res://tools/example_bot.gd"
 # Lowest and highest win rate of each style without Yggdrasil (docs/m2.md).
@@ -60,10 +63,7 @@ def play_all(styles, seeds, setup=(), first=1):
 
 def play(style, seeds, setup=(), first=1):
     """One dictionary per match, as written by play.gd."""
-    bot = EXAMPLE_BOT if style is STYLES["example"] else BOT
-    if "hand" in style:
-        setup = [with_hand(option, style["hand"]) for option in setup]
-        style = {key: value for key, value in style.items() if key != "hand"}
+    bot = EXAMPLE_BOT if "towers" in style else BOT
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "out.jsonl"
         command = ["godot", "--headless", "--no-header", "--path", str(GAME), "--script", "res://tools/play.gd", "--",
@@ -77,11 +77,6 @@ def play(style, seeds, setup=(), first=1):
         if done.returncode or not out.exists() or "ERROR" in done.stderr:
             sys.exit(f"play.gd failed:\n{done.stdout}{done.stderr}")
         return [json.loads(line) for line in out.read_text().splitlines()]
-
-
-def with_hand(option, hand):
-    name, _, value = option.partition("=")
-    return f"--loadout={json.dumps(dict(json.loads(value), hand=hand))}" if name == "--loadout" else option
 
 
 def share(part, whole):
@@ -166,7 +161,7 @@ def checks(results, difficulty, loadout):
         if all(name in rates for name in names):
             rows.append([text, value(), "ok" if passed() else "**FAIL**"])
 
-    mixes = [n for n in rates if n in ("mixed", "patient", "rush", "maze") or n.startswith("main_")]
+    mixes = [n for n in rates if n in ("mixed", "rush", "maze") or n.startswith("main_")]
     targets = {} if loadout else TARGETS[difficulty]
     if loadout == WHOLE_TREE:
         targets = TREE_TARGETS[difficulty]
@@ -209,8 +204,8 @@ def checks(results, difficulty, loadout):
             lambda: f"{percent(rates[name])} against {percent(rates['mixed'])}", lambda: rates[name] >= 0.5 * rates["mixed"])
     add(["no_runes", "mixed"], "`no_runes` at least 30 points under `mixed`",
         lambda: f"{percent(rates['no_runes'])} against {percent(rates['mixed'])}", lambda: rates["mixed"] - rates["no_runes"] >= 0.3)
-    add(["rush", "patient"], "`rush` and `patient` within 20 points",
-        lambda: f"{percent(rates['rush'])} against {percent(rates['patient'])}", lambda: abs(rates["rush"] - rates["patient"]) < 0.2)
+    add(["rush", "mixed"], "`rush` and `mixed` within 20 points",
+        lambda: f"{percent(rates['rush'])} against {percent(rates['mixed'])}", lambda: abs(rates["rush"] - rates["mixed"]) < 0.2)
     if "mixed" in results:
         seen = Counter(r for m in results["mixed"] for r in m["stats"]["reactions"])
         groups = {"lightning on water": ["conduct"], "wet + cold": ["flash_freeze", "sea_freeze"], "frozen + heavy": ["shatter"],
@@ -218,19 +213,31 @@ def checks(results, difficulty, loadout):
         rates_seen = {g: max(share(seen[i], len(results["mixed"])) for i in ids) for g, ids in groups.items()}
         rows.append(["Each reaction in 20% of the `mixed` matches", "; ".join(f"{g} {percent(v)}" for g, v in rates_seen.items()),
                      "ok" if min(rates_seen.values()) >= 0.2 else "**FAIL**"])
-    for name in ("example", "mixed", "patient"):
+    for name in ("example", "mixed"):
         won = [m["seconds"] for m in results.get(name, []) if m["won"]]
         if won:
-            inside = mean(240 <= seconds <= 360 for seconds in won)
-            rows.append([f"Won `{name}` matches lasting 4-6 minutes: at least 80%", f"{percent(inside)}, mean {mean(won):.0f} s",
+            inside = mean(600 <= seconds <= 840 for seconds in won)
+            rows.append([f"Won `{name}` matches lasting 10-14 minutes: at least 80%", f"{percent(inside)}, mean {mean(won):.0f} s",
                          "ok" if inside >= 0.8 else "**FAIL**"])
     return rows
+
+
+def draws(matches):
+    """How the draw moves the wins: each pair of the first two towers, then each tower."""
+    groups = {}
+    for m in matches:
+        for name in (" + ".join(m["hand"][1:3]), *m["hand"][1:]):
+            groups.setdefault(name, []).append(m)
+    whole = win_rate(matches)
+    return [[name, len(group), percent(win_rate(group)), f"{100 * (win_rate(group) - whole):+.0f}", f"{mean(m['waves_started'] for m in group):.1f}"]
+            for name, group in sorted(groups.items(), key=lambda item: ("+" not in item[0], item[0]))]
 
 
 def run_styles(names, seeds, setup, difficulty, loadout):
     results = {}
     results.update(zip(names, play_all([STYLES[name] for name in names], seeds, setup)))
     table(HEADER, [describe(name, matches) for name, matches in results.items()])
+    table(["Towers drawn", "Matches", "Wins", "Against the mean", "Waves"], draws([m for name in results for m in results[name]]))
     table(["Threshold", "Measured", "Outcome"], checks(results, difficulty, loadout))
 
 
@@ -267,7 +274,7 @@ def mutate(style, rng):
     elif kind == "runes":
         new["runes"] = rng.sample(RUNES, rng.randint(0, 3))
     elif kind == "call":
-        new["call"] = rng.choice(["patient", "ready", "rush"])
+        new["call"] = rng.choice(["ready", "rush"])
     elif kind == "max_towers":
         new["max_towers"] = rng.randint(2, 18)
     else:
@@ -320,14 +327,12 @@ def main():
     loadout = WHOLE_TREE if options.loadout == "all" else json.loads(options.loadout)
     if loadout:
         setup.append(f"--loadout={json.dumps(loadout)}")
-    elif any("hand" in STYLES[name] for name in options.styles):
-        parser.error("styles with a hand need --loadout")
     if options.pairs:
         run_pairs(options.seeds, setup)
     elif options.search:
         run_search(options.search, setup, options.search_seed)
     else:
-        names = options.styles or [name for name in STYLES if loadout or "hand" not in STYLES[name]]
+        names = options.styles or list(STYLES)
         run_styles(names, options.seeds, setup, options.difficulty or "medium", loadout)
 
 

@@ -12,11 +12,11 @@ extends Bot
 ##   cells       "best", or "random": any place that sees some of the way
 ##   rafts       "best" (buys the raft that, alone or with a tower on it, is
 ##               worth more for its price than any other purchase), "maze"
-##               (longest route first, once before each wave), "detour" (before
+##               (longest average way first, once before each wave), "detour" (before
 ##               each wave the one that adds most steps for its price, from two
 ##               a coin, then as "best"), "random" (one before each wave) or "none"
-##   call        "patient" (waits for the timer), "ready" (as soon as the sea is
-##               clear) or "rush" (as soon as the rules allow)
+##   call        "ready" (as soon as the sea is clear) or "rush" (as soon as the
+##               rules allow, for the coin that it pays)
 ##   max_towers  stops building at this number and only upgrades
 ##   save        how much more than the gold in hand a purchase may cost before
 ##               the bot prefers a cheaper one
@@ -33,7 +33,7 @@ var _style: Dictionary
 var _value: TowerValue
 var _gold_seen: int = -1
 ## Possible rafts for `_rafts_key`: finding them is slow, and they change only
-## with the grid and its ice. Each one is {"command", "cost", "route", "cells"}.
+## with the grid and its ice. Each one is {"command", "cost", "ways", "cells"}.
 var _rafts: Array[Dictionary] = []
 var _rafts_key: Array = []
 var _raft_wave: int = -1
@@ -88,28 +88,22 @@ func _spend(simulation: Simulation) -> void:
 
 func _call_wave(simulation: Simulation) -> void:
 	var phase: String = simulation.state.phase
-	var wanted: bool = phase == SimState.PHASE_READY
-	match _style["call"]:
-		"ready":
-			wanted = wanted or phase == SimState.PHASE_INTERMISSION
-		"rush":
-			wanted = true
-	if wanted:
+	if _style["call"] == "rush" or phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION]:
 		simulation.apply({"type": "start_wave"})
 
 
 func _buy_first_raft(simulation: Simulation) -> void:
 	var options: Array[Dictionary] = _affordable_rafts(simulation)
 	if _style["rafts"] == "maze":
-		var longest: int = _value.route_length()
+		var longest: float = _value.route_length()
 		for option: Dictionary in options:
-			longest = maxi(longest, option["route"].size())
+			longest = maxf(longest, TowerValue.mean_length(option["ways"]))
 		options = options.filter(func(option: Dictionary) -> bool:
-			return option["route"].size() == longest and longest > _value.route_length())
+			return longest > _value.route_length() and is_equal_approx(TowerValue.mean_length(option["ways"]), longest))
 	elif _style["rafts"] == "detour":
-		var steps: Callable = func(option: Dictionary) -> float: return float(option["route"].size() - _value.route_length()) / maxi(option["cost"], 1)
+		var steps: Callable = func(option: Dictionary) -> float: return (TowerValue.mean_length(option["ways"]) - _value.route_length()) / maxi(option["cost"], 1)
 		var most: float = options.reduce(func(most: float, option: Dictionary) -> float: return maxf(most, steps.call(option)), 0.0)
-		options = options.filter(func(option: Dictionary) -> bool: return most >= 2.0 and steps.call(option) == most)
+		options = options.filter(func(option: Dictionary) -> bool: return most >= 2.0 and is_equal_approx(steps.call(option), most))
 	if not options.is_empty():
 		_buy_raft(simulation, options[rng.randi_range(0, options.size() - 1)])
 
@@ -123,7 +117,7 @@ func _buy_raft(simulation: Simulation, raft: Dictionary) -> bool:
 
 func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
 	var state: SimState = simulation.state
-	var key: Array = [state.waves_started, state.rafts_bought, state.grid.ice]
+	var key: Array = [state.waves_started, state.rafts_bought, state.towers.is_empty(), state.grid.ice]
 	if key != _rafts_key:
 		_rafts_key = key
 		_rafts.clear()
@@ -138,7 +132,7 @@ func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
 							continue
 						_rafts.append({
 							"command": {"type": "place_raft", "raft": raft, "cell": Vector2i(x, y), "rotation": rotation},
-							"cost": simulation.raft_cost(raft), "route": TowerValue.centers(preview["routes"]), "cells": preview["cells"],
+							"cost": simulation.raft_cost(raft), "ways": TowerValue.lanes(preview["routes"]), "cells": preview["cells"],
 						})
 	return _rafts.filter(func(raft: Dictionary) -> bool: return raft["cost"] <= state.gold)
 

@@ -6,8 +6,5 @@
   "maze": {"rafts": "maze"},
   "detour": {"rafts": "detour"},
   "no_runes": {"use_runes": false, "main": ""},
-  "patient": {"call": "patient"},
-  "rush": {"call": "rush"},
-  "oak": {"main": "sacred_oak", "hand": ["catapult", "stone_idol", "storm_totem", "sacred_oak"]},
-  "horn": {"main": "war_horn", "hand": ["war_horn", "stone_idol", "storm_totem", "eagle_peak"]}
+  "rush": {"call": "rush"}
 }

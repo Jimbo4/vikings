@@ -35,7 +35,7 @@ Un comando che non risponde qui è di gravità bloccante, anche se tutti i test 
 
 | Comando | Cosa fa |
 |---|---|
-| `game/tests/run.sh qa` | Test di QA: partite ripetibili, oro, rune delle ondate, regola della somma fino a 2 rune |
+| `game/tests/run.sh qa` | Test di QA: partite ripetibili, oro, regola della somma fino a 2 rune |
 | `qa/balance.py` | Gioca gli stili e confronta le soglie qui sotto. Gli stili `mono_`, `no_` e `main_` nascono dai dati, uno per torre; gli altri sono in `game/tests/qa/styles.json` |
 | `qa/balance.py --set PERCORSO=VALORE` | Prova una modifica dei dati senza toccare i file |
 | `qa/variants.py VARIANTI.json stile ...` | Confronta più modifiche dei dati fra loro. Con `--rafts` misura quanto valgono le zattere a parità di torri e posizioni (D-022) |
@@ -58,13 +58,14 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 | `random_cells` | Quanto conta dove si costruisce? Stesse scelte di `mixed`, caselle a caso tra quelle che vedono la rotta (G-01) |
 | `no_<torre>` | Ogni torre è utile ma non obbligatoria? |
 | `no_rafts` / `maze` / `detour` | Quanto valgono le zattere? Allungare sempre il percorso, o deviarlo prima di costruire, conviene troppo, o mai? |
-| `rush` / `patient` | Chiamare subito le ondate è sempre meglio, o mai? |
+| `rush` | Chiamare le ondate con i nemici in campo, per una moneta, è sempre meglio, o mai? |
 | `no_runes` | Le rune contano davvero? |
-| `oak` / `horn` | Quercia sacra e Corno di guerra reggono una build? Vogliono `--loadout` |
 | `--pairs` | Ognuna delle 10 coppie di M1 ha almeno una build che vince? |
 | `--search` | Parte dalla partita migliore, la modifica e tiene ciò che migliora: cerca le strategie rotte che non abbiamo previsto |
 
 **Misure per livello:** vittoria, vichinghi rimasti, durata, oro speso e avanzato, danno per torre e runa, reazioni avvenute, lunghezza del percorso, massimo di colpi attivi, tempo per passo.
+
+**Torri estratte (D-042):** `balance.py` confronta le vittorie per coppia delle prime due torri e per ogni torre. Nessuna coppia può stare più di 15 punti sotto la media.
 
 **Campione (D-027):** circa 40 partite per caso per decidere (errore fino a ±15 punti), 400 solo prima di chiudere la milestone (±5). **Stessi semi** per tutti gli stili. Un giro per gruppo di funzioni: si salta ciò che non cambierebbe una decisione e non si ripete ciò che ha già provato chi consegna. Un salto grande per una modifica piccola va spiegato guardando le mosse del bot, prima di riferirlo.
 
@@ -81,11 +82,11 @@ Livello 1, difficoltà media, albero vuoto (D-015).
 | Vittorie togliendo una torre qualsiasi | almeno la metà di prima | Torre obbligatoria |
 | `no_runes` | almeno 30 punti sotto `mixed` | Le rune non contano |
 | Ogni runa (G-17) | almeno una build che la usa vince almeno il 60% | Runa inutile |
-| `rush` contro `patient` | differenza sotto 20 punti | Scelta finta |
+| `rush` contro `mixed` | differenza sotto 20 punti | Scelta finta |
 | `mixed` contro `no_rafts` (G-29) | almeno 20 punti in più | Zattere inutili |
 | `mixed` contro `random_cells` (G-01) | almeno 30 punti in più | La posizione non conta |
 | Reazioni di M1 (elenco sotto) | tutte presenti in almeno il 20% delle partite `mixed` | Il mare non reagisce |
-| Durata a velocità x1, pause escluse (G-27) | 4-6 minuti in almeno l'80% dei casi | Ritmo sbagliato |
+| Durata a velocità x1, pause escluse (G-27) | 10-14 minuti in almeno l'80% dei casi | Ritmo sbagliato |
 
 ### Difficoltà e Yggdrasil (G-20, da M2)
 
@@ -151,7 +152,7 @@ Da M2: vapore che fa emergere i sommersi, onda che sposta le fiamme.
 | G-10 | Fuga di ogni tipo di nemico (i valori sono in `enemies.json`; per il Serpente dipende dai pezzi rimasti), anche con un solo vichingo rimasto; vittoria e sconfitta nello stesso passo | Vichinghi sulla riva diversi dal conteggio, numero negativo, due schermate insieme |
 | G-11 | Prima e seconda scoperta di ogni bindrune | Annuncio assente o ripetuto |
 | G-17 | Vedi "Soglie di bilanciamento" | Una soglia non è rispettata |
-| G-18 | Rune delle ondate su 1.000 semi; ogni élite per tutta la partita (`rune_worth.gd`) | Stessa runa due volte di fila, prime tre non diverse, un'élite che sposta le vittorie di oltre 25 punti |
+| G-18 | Rune delle ondate su 1.000 semi (`test_elites.gd` di DEV); ogni élite per tutta la partita (`rune_worth.gd`) | Stessa runa due volte di fila, prime tre non diverse, un'élite che sposta le vittorie di oltre 25 punti |
 | G-19 | Posa con un nemico in campo, in pausa e nell'istante in cui ne entra uno; due zattere che si toccano per lo spigolo | Posa accettata, o barca che passa in diagonale |
 | G-21 | Fughe ripetute dello stesso vichingo, più fughe insieme, l'ultimo rimasto | Fumetto assente, ripetuto prima del tempo, fuori schermo o che ferma il gioco |
 | G-22 | Posa di zattere e torri, schermate comprese | Percorso mostrato, o un segnale che lo rivela |
