@@ -68,11 +68,12 @@ func head_of(viking: String) -> Vector2:
 	return place_of(viking) - Vector2(0.0, BODY_HEIGHT)
 
 
-## A point that the jumping viking never covers, for the speech bubble.
-func above_jump(viking: String, target: Vector2) -> Vector2:
+## A point for the speech bubble that covers neither the jumping viking nor the head of
+## the enemy, which is at height `top`.
+func above_jump(viking: String, target: Vector2, top: float) -> Vector2:
 	var from: Vector2 = place_of(viking)
 	var to: Vector2 = layout.to_canvas(target)
-	return Vector2((from.x + to.x) / 2.0, minf(from.y, to.y) - JUMP_HEIGHT - BODY_HEIGHT)
+	return Vector2((from.x + to.x) / 2.0, minf(minf(from.y, to.y) - JUMP_HEIGHT - BODY_HEIGHT, top))
 
 
 func _draw() -> void:

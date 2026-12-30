@@ -28,11 +28,13 @@ func _init(battle: Battle, field: FieldView, shouts: Shouts) -> void:
 ## `event` is "enemy_leaked".
 func jump(event: Dictionary) -> void:
 	var leaving: Array = event["vikings"]
-	arrivals.add(event, _field.actors.motion.pieces_of(event["enemy"]), _field.actors.motion.clock)
+	var enemies: Array[Enemy] = _field.actors.motion.pieces_of(event["enemy"])
+	var top: float = _field.actors.top_of(enemies)
+	arrivals.add(event, enemies, _field.actors.motion.clock)
 	for viking: String in leaving:
 		var is_last: bool = event["left"] == 0 and viking == leaving[-1]
 		var key: String = VikingLines.LAST_FAREWELL if is_last else lines.next(viking, VikingLines.FAREWELL)
-		_shouts.say_farewell(viking, _battle.tr(key), _field.shore.above_jump(viking, event["pos"]), bounds())
+		_shouts.say_farewell(viking, _battle.tr(key), _field.shore.above_jump(viking, event["pos"], top), bounds())
 
 
 ## True when the battle has to show the event later: `advance` will hand it back.

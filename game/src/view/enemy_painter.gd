@@ -83,7 +83,7 @@ func draw_health(enemy: Enemy) -> void:
 		width = GUARDIAN_BAR_WIDTH
 	if enemy.part in [Serpent.BODY, Serpent.TAIL]:
 		width = BAR_WIDTH * 0.6
-	var corner: Vector2 = (_head_of(enemy) - Vector2(width / 2.0, BAR_GAP)).round()
+	var corner: Vector2 = (head_of(enemy) - Vector2(width / 2.0, BAR_GAP)).round()
 	canvas.draw_rect(Rect2(corner, Vector2(width, 4.0)), Palette.INK)
 	canvas.draw_rect(Rect2(corner + Vector2.ONE, Vector2(maxf(1.0, roundf((width - 2.0) * enemy.hp / enemy.max_hp)), 2.0)),
 			Palette.GREEN_LIGHT if enemy.hp > enemy.max_hp * 0.35 else Palette.RED_LIGHT)
@@ -91,7 +91,7 @@ func draw_health(enemy: Enemy) -> void:
 
 ## The rune that it carries, over its head.
 func draw_elite_rune(enemy: Enemy) -> void:
-	SpriteSheet.find("runes/" + enemy.elite).draw(canvas, 0, _head_of(enemy) - Vector2(0.0, RUNE_GAP))
+	SpriteSheet.find("runes/" + enemy.elite).draw(canvas, 0, head_of(enemy) - Vector2(0.0, RUNE_GAP))
 
 
 ## What an elite does is seen around it.
@@ -134,7 +134,7 @@ func _place_of(enemy: Enemy) -> Vector2:
 
 
 ## Top of the picture of an enemy, tower on board included.
-func _head_of(enemy: Enemy) -> Vector2:
+func head_of(enemy: Enemy) -> Vector2:
 	var sheet: SpriteSheet = SpriteSheet.find(sprite_of(enemy))
 	var height: float = 12.0
 	if enemy.holds != null:

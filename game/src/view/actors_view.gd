@@ -73,6 +73,11 @@ func _tower(id: int) -> Tower:
 	return null
 
 
+## Height on the screen of the highest head.
+func top_of(enemies: Array[Enemy]) -> float:
+	return enemies.reduce(func(top: float, enemy: Enemy) -> float: return minf(top, _enemies.head_of(enemy).y), INF)
+
+
 func _draw() -> void:
 	if motion.simulation == null:
 		return
