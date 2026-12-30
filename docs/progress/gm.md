@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** T1 e livello 3 online dal 30/12/2026, versione `26.12.30-c594dcf`, controllata sul sito. Partita T2: DEV su caselle da 32 px, campo a 3/4 e mondi; ART esporta quando DEV lo chiede. QA sulla forma della partita a medio (`docs/m2.md`, "Dopo T1").
+**In corso:** T1, livello 3 e T2 (tre mondi) online dal 30/12/2026, versione `26.12.30-82e9915`, controllata sul sito. QA lavora sulla forma della partita a medio (`docs/m2.md`, "Dopo T1"). DEV e ART fermi.
 
-**Prossimo passo:** pareri dell'utente su T1, che hanno la precedenza; decidere sulla proposta di QA; provare T2 dall'avvio vero, pubblicare, avvisare l'utente. Se Godot resta fermo all'avvio sul Mac è il servizio audio bloccato: `--audio-driver Dummy`.
+**Prossimo passo:** pareri dell'utente, che hanno la precedenza; decidere sulla proposta di QA; poi piano del gruppo D (tutorial, accessibilità, musica, telefoni veri). Se Godot resta fermo all'avvio sul Mac è il servizio audio bloccato: `--audio-driver Dummy`.
 
 **Da sapere:**
 - **L'utente è lontano dal computer per qualche giorno dal 30/12/2026:** niente file locali; tutto ciò che deve vedere o sentire va dentro il gioco online, senza pagine a parte (D-046).
