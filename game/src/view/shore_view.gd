@@ -4,10 +4,23 @@ extends Node2D
 
 const JUMP_HEIGHT := 22.0
 const BODY_HEIGHT := 24.0
-const MARGIN := 13.0
-const ROW_HEIGHT := 20.0
-## Distance of the first row from the top of the shore.
-const FIRST_ROW := 21.0
+## Heights of the shore for which ART has placed the crew: art/scenes/intro_compact.toml
+## and intro.toml.
+const LOW_SHORE := 26.0
+const HIGH_SHORE := 64.0
+## Viking -> what he does while waiting, his place on the low shore and on the high one.
+const CREW: Dictionary = {
+	"viking_03": ["idle", Vector2(20, 11), Vector2(22, 24)],
+	"viking_05": ["sit", Vector2(41, 21), Vector2(45, 37)],
+	"viking_09": ["idle", Vector2(60, 11), Vector2(64, 20)],
+	"viking_07": ["sit_back", Vector2(88, 23), Vector2(97, 48)],
+	"viking_08": ["idle", Vector2(116, 20), Vector2(124, 30)],
+	"viking_01": ["idle", Vector2(139, 12), Vector2(147, 23)],
+	"viking_04": ["sit", Vector2(163, 22), Vector2(168, 54)],
+	"viking_02": ["back", Vector2(187, 11), Vector2(196, 21)],
+	"viking_06": ["idle", Vector2(212, 21), Vector2(221, 36)],
+	"viking_10": ["idle", Vector2(242, 13), Vector2(247, 25)],
+}
 
 ## How far from the middle of a viking a touch still reaches him.
 const TOUCH_DISTANCE := 17.0
@@ -33,13 +46,9 @@ func advance(seconds: float) -> void:
 
 ## Every viking keeps the same place for the whole match.
 func place_of(viking: String) -> Vector2:
-	var everyone: Array = simulation.state.content.vikings
-	var index: int = everyone.find(viking)
-	var rows: int = 2 if layout.shore.size.y >= FIRST_ROW + ROW_HEIGHT + 2.0 else 1
-	var columns: int = ceili(everyone.size() / float(rows))
-	var step: float = (BattleLayout.WIDTH - 2.0 * MARGIN) / (columns - (0.5 if rows == 2 else 1.0))
-	var row: int = index % rows
-	return layout.shore.position + Vector2(MARGIN + (index / rows + row * 0.5) * step, FIRST_ROW + row * ROW_HEIGHT)
+	var places: Array = CREW[viking]
+	var height: float = clampf(inverse_lerp(LOW_SHORE, HIGH_SHORE, layout.shore.size.y), 0.0, 1.0)
+	return (layout.shore.position + places[1].lerp(places[2], height)).round()
 
 
 ## The viking on the shore under a touch, empty if there is none.
@@ -73,7 +82,7 @@ func _draw() -> void:
 	waiting.sort_custom(func(a: String, b: String) -> bool: return place_of(a).y < place_of(b).y)
 	var cheering: bool = simulation.is_won() and not arrivals.is_before_impact()
 	for viking: String in waiting:
-		_draw_viking(viking, "talk" if viking == talking else ("cheer" if cheering else "idle"), place_of(viking))
+		_draw_viking(viking, "talk" if viking == talking else ("cheer" if cheering else CREW[viking][0]), place_of(viking))
 	for item: Dictionary in arrivals.vikings(_clock):
 		_draw_leaving(item)
 

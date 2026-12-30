@@ -22,7 +22,7 @@ const HERE_Y := -34.0
 const CARD := Vector2(86, 42)
 const CARD_STEP := 88.0
 const CARD_TOP := 23.0
-const PRIZE_ROWS: Dictionary = {Progress.WON: 77.0, Progress.FEAT: 94.0}
+const PRIZE_Y := 82.0
 
 ## Stop being looked at.
 var level: String
@@ -166,15 +166,13 @@ func _add_card(page: Control, index: int, is_gold: bool) -> void:
 		UiKit.dim(flames, true)
 		text.modulate = Palette.STONE
 		Icon.create(card, Vector2(76, 25), "lock")
-	for mark: String in PRIZE_ROWS:
-		var y: float = PRIZE_ROWS[mark]
-		if _progress.has(level, difficulty, mark):
-			Icon.create(page, Vector2(left + 43.0, y), mark)
-			continue
-		UiKit.dim(Icon.create(page, Vector2(left + 23.0, y), mark), true)
-		var prize: Label = UiKit.title(page, Vector2(left + 34.0, y - 3.0), "+%d" % _content.rules["rubies"][difficulty][mark])
-		prize.modulate = Color.WHITE if is_open else Palette.STONE
-		UiKit.dim(Icon.create(page, Vector2(left + 60.0, y + 1.0), "ruby"), not is_open)
+	if _progress.has(level, difficulty, Progress.WON):
+		Icon.create(page, Vector2(left + 43.0, PRIZE_Y), "won")
+		return
+	UiKit.dim(Icon.create(page, Vector2(left + 23.0, PRIZE_Y), "won"), true)
+	var prize: Label = UiKit.title(page, Vector2(left + 34.0, PRIZE_Y - 3.0), "+%d" % _content.rules["rubies"][difficulty][Progress.WON])
+	prize.modulate = Color.WHITE if is_open else Palette.STONE
+	UiKit.dim(Icon.create(page, Vector2(left + 60.0, PRIZE_Y + 1.0), "ruby"), not is_open)
 
 
 func _pick_stop(id: String) -> void:

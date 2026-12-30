@@ -12,22 +12,20 @@ const SHORT_SECONDS := 1.4
 const LIMIT := 2
 ## Longer lines wrap.
 const TEXT_WIDTH := 150.0
-const MARGIN := Vector2(5.0, 4.0)
-const TAIL := 5.0
 
 ## Viking on the shore who is speaking, empty when there is none.
 var talking: String = ""
 
-## Farewells: {text, anchor, bounds}
+## Farewells: {viking, text, anchor, bounds}
 var _waiting: Array[Dictionary] = []
-var _bubble: Panel
+var _bubble: SpeechBubble
 var _since: float = -INF
 var _seconds: float = 0.0
 
 
 ## `anchor` is the head of the viking; the bubble stays inside `bounds`.
-func say_farewell(text: String, anchor: Vector2, bounds: Rect2) -> void:
-	_waiting.append({"text": text, "anchor": anchor, "bounds": bounds})
+func say_farewell(viking: String, text: String, anchor: Vector2, bounds: Rect2) -> void:
+	_waiting.append({"viking": viking, "text": text, "anchor": anchor, "bounds": bounds})
 	if _waiting.size() > LIMIT:
 		_waiting.pop_front()
 
@@ -42,7 +40,7 @@ func answer(viking: String, text: String, anchor: Vector2, bounds: Rect2, now: f
 	_close()
 	talking = viking
 	_since = now
-	_show({"text": text, "anchor": anchor, "bounds": bounds})
+	_show({"viking": viking, "text": text, "anchor": anchor, "bounds": bounds})
 
 
 ## `now` is real time in seconds.
@@ -67,14 +65,4 @@ func _close() -> void:
 func _show(line: Dictionary) -> void:
 	var text: String = line["text"]
 	_seconds = SECONDS + LETTER_SECONDS * text.length()
-	var bounds: Rect2 = line["bounds"]
-	var width: float = minf(ceilf(UiKit.text_width(text)) + 1.0, TEXT_WIDTH)
-	var height: float = UiKit.line_count(text, width) * UiKit.FONT_SIZE
-	var box: Vector2 = Vector2(width, height) + MARGIN * 2.0
-	var corner: Vector2 = line["anchor"] - Vector2(box.x / 2.0, box.y + TAIL)
-	corner = corner.clamp(bounds.position, bounds.end - box - Vector2(0.0, TAIL)).round()
-	_bubble = UiKit.panel(self, Rect2(corner, box), Color.WHITE)
-	var label: Label = UiKit.paragraph(_bubble, Rect2(MARGIN + Vector2(0.0, 2.0), Vector2(width, height)), text, UiKit.CENTER)
-	label.add_theme_font_override("font", UiKit.SKALD_PLAIN)
-	label.add_theme_color_override("font_color", Palette.INK)
-	Icon.create(_bubble, Vector2(clampf(line["anchor"].x - corner.x, 8.0, box.x - 8.0), box.y + 2.0).round(), "tail")
+	_bubble = SpeechBubble.create(self, line["viking"], text, line["anchor"], line["bounds"], TEXT_WIDTH)

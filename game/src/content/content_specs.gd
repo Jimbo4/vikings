@@ -41,8 +41,8 @@ static func _factor() -> Dictionary:
 
 
 static func _rules() -> Dictionary:
-	# See Progress: "won" and "feat" are paid once, "again" for every other victory.
-	var prizes: Dictionary = S.object({"won": S.integer(0, 100), "feat": S.integer(0, 100), "again": S.integer(0, 100)})
+	# See Progress: "won" is paid once, "again" for every other victory.
+	var prizes: Dictionary = S.object({"won": S.integer(0, 100), "again": S.integer(0, 100)})
 	var rubies: Dictionary = {"defeat": S.integer(0, 100), "defeat_after_wave": S.integer(0, 100)}
 	for id: String in Difficulty.ALL:
 		rubies[id] = prizes
@@ -256,6 +256,8 @@ static func _level() -> Dictionary:
 		"gold": S.integer(),
 		"towers": S.list(S.text(), 1, 5),
 		"map": S.list(S.text(), 3, SimGrid.MAX_HEIGHT),
+		# The viking that tells the story of the level: see Story.
+		"narrator": S.text(),
 		"rafts": S.list(S.text(), 0, 50),
 		"waves": S.list(wave, 1, 20),
 	}, {

@@ -128,7 +128,7 @@ func _show_values(tower: Tower) -> void:
 	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons, is_on_raft), grades[next_grade - 1])
 	for value: String in _values:
 		var parts: Array = _values[value]
-		parts[1].text = _short(now[value])
+		parts[1].text = UiKit.number(now[value])
 		parts[2].text = _next(now, next, value)
 		parts[2].position.x = parts[1].position.x + UiKit.text_width(parts[1].text) + 1.0
 
@@ -139,8 +139,4 @@ static func _values_of(profile: ShotProfile, grade: Dictionary) -> Dictionary:
 
 
 static func _next(now: Dictionary, next: Dictionary, value: String) -> String:
-	return "" if now[value] == next[value] else "→" + _short(next[value])
-
-
-static func _short(value: float) -> String:
-	return String.num(value, 2).trim_suffix(".0")
+	return "" if now[value] == next[value] else "→" + UiKit.number(next[value])

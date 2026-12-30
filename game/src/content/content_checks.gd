@@ -128,6 +128,8 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 	var path: String = "levels.%s" % id
 	for raft: String in level["rafts"]:
 		_reference(content.rafts, raft, path + ".rafts", "raft", errors)
+	if not content.vikings.has(level["narrator"]):
+		errors.append("%s.narrator: unknown viking \"%s\"" % [path, level["narrator"]])
 	var kinds: Dictionary = {}
 	for raft: String in level["rafts"]:
 		kinds[raft] = true

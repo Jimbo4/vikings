@@ -24,6 +24,8 @@ var dragged := DraggedPiece.new()
 var selected: Tower
 ## Cell of the raft being looked at, only when it could be removed.
 var selected_raft := SimGrid.NO_CELL
+## Card of the panel that the player wants to know about.
+var explained: Placement
 ## Rune waiting for the player to choose which one of the selected tower it replaces.
 var replacing: String = ""
 ## The player is choosing which rune goes back into the bag.
@@ -85,6 +87,7 @@ func open_match(new_simulation: Simulation) -> void:
 	placement = null
 	dragged.stop()
 	selected = null
+	explained = null
 	replacing = ""
 	taking = false
 	selected_raft = SimGrid.NO_CELL
@@ -100,6 +103,8 @@ func open_match(new_simulation: Simulation) -> void:
 	_field.show_match(simulation)
 	if not simulation.state.offers.is_empty():
 		_panels.runes.open_next()
+	# A touch could come before the first frame.
+	_panels.refresh(real_clock)
 
 
 ## Puts a screen in front of the battle, which waits, in place of the previous one.
@@ -124,6 +129,11 @@ func leave() -> void:
 	cancel()
 	_keep_match()
 	left.emit()
+
+
+## The opening of the level, before anything else.
+func tell_story() -> void:
+	_panels.story.tell()
 
 
 func restart() -> void:
@@ -198,7 +208,7 @@ func advance(delta: float) -> void:
 	_field.planning.raft_cells = simulation.state.grid.cells_of_raft(selected_raft) if selected_raft != SimGrid.NO_CELL else ([] as Array[Vector2i])
 	_field.advance(_clock, real_clock, _pending)
 	_panels.shouts.advance(real_clock)
-	_field.shore.talking = _panels.shouts.talking
+	_field.shore.talking = _panels.shouts.talking if _panels.story.narrator == "" else _panels.story.narrator
 	if real_clock - _ended_at >= END_DELAY:
 		_ended_at = INF
 		_panels.end.open_result()
@@ -235,6 +245,8 @@ func _handle_events() -> void:
 			cancel()
 			awards = save.finish_match(simulation)
 		elif event["type"] == "tower_unlocked":
+			# The surprise belongs to the party.
+			explained = null
 			_panels.home.await_party(event["tower_type"])
 		if not voices.holds_back(event):
 			_show_event(event)
@@ -333,23 +345,15 @@ func hold_rune(id: String) -> void:
 	_touches.hold(Placement.for_rune(simulation, id))
 
 
-## A simple touch: it turns a raft and describes a tower.
+## A simple touch: it turns a raft and explains the rest.
 func touch_card(piece: Placement) -> void:
 	if piece.is_raft():
 		raft_turns[piece.raft] = (piece.rotation + 1) % 4
 		notify(tr("ui.raft_hint"))
 		sounds.play("ui_rotate")
-	elif piece.is_rune():
-		notify("%s: %s" % [tr("rune.%s.name" % piece.rune), tr("rune.%s.desc" % piece.rune)])
-		sounds.play("ui_tap")
-	elif piece.refusal() == "tower_locked":
-		var guardian: Dictionary = simulation.guardian_of(piece.tower_type)
-		var text: String = tr("ui.guardian_brings").format({"guardian": tr("enemy.%s.name" % guardian["enemy"]), "wave": guardian["wave"] + 1})
-		notify(text + (" " + tr("ui.answers_" + guardian["answers"]) if guardian["answers"] != "" else ""))
-		sounds.play("ui_tap")
 	else:
-		notify("%s: %s" % [tr("tower.%s.name" % piece.tower_type), tr("tower.%s.desc" % piece.tower_type)])
-		sounds.play("ui_tap")
+		explained = piece
+		sounds.play("ui_open")
 
 
 func pick_up(piece: Placement) -> void:
@@ -388,6 +392,7 @@ func cancel() -> void:
 		dragged.go_home(_panels.home.place_of(placement))
 	placement = null
 	selected = null
+	explained = null
 	replacing = ""
 	taking = false
 	selected_raft = SimGrid.NO_CELL

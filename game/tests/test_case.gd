@@ -6,6 +6,7 @@ extends RefCounted
 ## A level that never changes, so that new values of the real ones break no test.
 const TEST_LEVEL := "test"
 const LEVEL_DATA: Dictionary = {
+	"narrator": "viking_01",
 	"gold": 15,
 	"towers": ["spearman", "catapult", "brazier", "eagle_peak", "archer"],
 	"map": [

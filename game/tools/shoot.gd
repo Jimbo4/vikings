@@ -25,11 +25,12 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
   window:S       Let it play until a window opens, or up to S seconds.
   press:MARK     Touch the button with that icon or text.
   marks:JSON     Set the progress (with --title), for example
-                 {"rubies":4,"levels":{"fjord_01":{"easy":["won","feat"]}}}.
+                 {"rubies":4,"levels":{"fjord_01":{"easy":["won"]}}}.
   seen:JSON      Fill the Encyclopedia, for example {"tower":["catapult"],"rune":[]},
                  or "all".
   nodes:JSON     Light nodes of Yggdrasil without paying, for
                  example {"aim":2}. With --title, before starting the match.
+  story:1        Tell the story of the level.
   end:N          Win with N vikings left; 0 is a defeat.
   shot:FILE      Save a PNG."""
 
@@ -118,6 +119,8 @@ func _do(action: String, value: String) -> void:
 		"unlock":
 			_battle.simulation.state.unlocked = _battle.simulation.state.hand.duplicate()
 			_battle.open_match(_battle.simulation)
+		"story":
+			_battle.tell_story()
 		"end":
 			var s: SimState = _battle.simulation.state
 			s.vikings.resize(int(numbers[0]))

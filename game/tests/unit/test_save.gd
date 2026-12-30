@@ -51,7 +51,7 @@ func test_everything_survives() -> void:
 	var again: SaveGame = SaveGame.open(FILE)
 	check(not again.settings.is_on("sound") and again.settings.is_on("shake"), "settings")
 	equal(again.progress.rubies, 4, "rubies")
-	check(again.progress.has("fjord_01", Difficulty.EASY, Progress.FEAT), "marks")
+	check(again.progress.has("fjord_01", Difficulty.EASY, Progress.WON), "marks")
 	check(again.open_match(content_with()) != null, "match")
 	_clean()
 
@@ -125,11 +125,10 @@ func test_rubies_are_paid_once() -> void:
 	equal(_reasons(progress.finish(_finished(false, 0, 19))), [], "only the first time")
 	equal(progress.rubies, 1, "rubies after the defeats")
 	equal(_reasons(progress.finish(_finished(true, 4))), ["won"], "first victory")
-	equal(_reasons(progress.finish(_finished(true, 10))), ["again", "feat"], "the feat can come later")
-	equal(_reasons(progress.finish(_finished(true, 10))), ["again"], "then only the small prize")
-	equal(progress.rubies, 1 + 3 + 1 + 1 + 1, "rubies at easy")
-	equal(_reasons(progress.finish(_finished(true, 10, 20, Difficulty.HARD))), ["won", "feat"], "every difficulty has its own")
-	equal(progress.rubies, 7 + 8 + 3, "rubies at hard")
+	equal(_reasons(progress.finish(_finished(true, 10))), ["again"], "then only the small prize, however good")
+	equal(progress.rubies, 1 + 4 + 1, "rubies at easy")
+	equal(_reasons(progress.finish(_finished(true, 10, 20, Difficulty.HARD))), ["won"], "every difficulty has its own")
+	equal(progress.rubies, 6 + 11, "rubies at hard")
 
 
 func test_difficulties_and_levels_open_in_order() -> void:
@@ -146,8 +145,6 @@ func test_difficulties_and_levels_open_in_order() -> void:
 	equal(progress.suggested(content, "fjord_01"), "medium", "the next one")
 	progress.finish(_finished(true, 10, 20, Difficulty.MEDIUM))
 	progress.finish(_finished(true, 10, 20, Difficulty.HARD))
-	equal(progress.suggested(content, "fjord_01"), "easy", "the missing feat")
-	progress.finish(_finished(true))
 	equal(progress.suggested(content, "fjord_01"), "", "nothing left")
 	check(not progress.is_open(content, "atlantis"), "a level still to come")
 

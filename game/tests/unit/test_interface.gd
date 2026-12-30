@@ -62,7 +62,7 @@ func test_bubbles_wait_for_their_turn_below_the_band() -> void:
 	var shouts := Shouts.new()
 	var bounds := Rect2(2, 22, 266, 340)
 	for i: int in 3:
-		shouts.say_farewell("Next stop: Valhalla! Number %d" % i, Vector2(200, 10), bounds)
+		shouts.say_farewell("viking_01", "Next stop: Valhalla! Number %d" % i, Vector2(200, 10), bounds)
 	var seen: Array[Rect2] = []
 	for i: int in 200:
 		shouts.advance(i * 0.05)

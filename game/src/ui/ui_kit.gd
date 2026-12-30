@@ -163,6 +163,12 @@ static func text_width(text: String, font: Font = SKALD) -> float:
 	return font.get_string_size(text, LEFT, -1, FONT_SIZE).x
 
 
+## At most two decimals, with the separator of the language.
+static func number(value: float) -> String:
+	var text: String = String.num(value, 2).trim_suffix(".0")
+	return text.replace(".", TranslationServer.translate("ui.decimal"))
+
+
 static func line_count(text: String, width: float) -> int:
 	return roundi(SKALD.get_multiline_string_size(text, LEFT, width, FONT_SIZE).y / SKALD.get_height(FONT_SIZE))
 

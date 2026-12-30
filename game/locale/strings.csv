@@ -21,20 +21,28 @@ tower.war_horn.name,War Horn,Corno di guerra
 tower.war_horn.desc,"Its wave hits and pushes back everyone in range, on or under the water.","La sua onda colpisce e respinge tutti nel raggio, sopra e sott'acqua."
 rune.kenaz.name,Kenaz,Kenaz
 rune.kenaz.desc,The shot sets fire.,Il colpo incendia.
+rune.kenaz.numbers,"{dps} damage a second + {damage_ratio} of the hit, {duration} s","{dps} danni al secondo + {damage_ratio} del colpo, {duration} s"
 rune.isa.name,Isa,Isa
 rune.isa.desc,"The shot chills, then freezes.","Il colpo raffredda, poi congela."
+rune.isa.numbers,"Slows by {slow}, {stacks} chill per hit","Rallenta del {slow}, gelo +{stacks} a colpo"
 rune.thurisaz.name,Thurisaz,Thurisaz
 rune.thurisaz.desc,Lightning jumps from the target to a nearby enemy and spreads on water.,Un fulmine salta dal bersaglio a un nemico vicino e si propaga sull'acqua.
+rune.thurisaz.numbers,"Jumps: {jumps}, {damage_factor} damage, within {range}","Salti: {jumps}, danno {damage_factor}, entro {range}"
 rune.hagalaz.name,Hagalaz,Hagalaz
 rune.hagalaz.desc,The shot breaks into shards on impact.,All'impatto il colpo si divide in schegge.
+rune.hagalaz.numbers,"{count} shards, {damage_factor} damage, within {range}","{count} schegge, danno {damage_factor}, entro {range}"
 rune.berkano.name,Berkano,Berkano
 rune.berkano.desc,"Three shots in a fan, each one weaker.","Tre colpi a ventaglio, ciascuno più debole."
+rune.berkano.numbers,"{count} shots, {damage_factor} damage each","{count} colpi, danno {damage_factor} ciascuno"
 rune.laguz.name,Laguz,Laguz
 rune.laguz.desc,The shot wets and pushes back.,Il colpo bagna e spinge indietro.
+rune.laguz.numbers,"Pushes back by {push} cells","Spinge indietro di {push} caselle"
 rune.raidho.name,Raidho,Raidho
 rune.raidho.desc,"The shot chases its target from farther and, if it dies, finds another.","Il colpo insegue il bersaglio, anche più lontano, e se muore ne cerca un altro."
+rune.raidho.numbers,"Range +{reach}, looks for others within {range}","Portata +{reach}, ne cerca altri entro {range}"
 rune.uruz.name,Uruz,Uruz
 rune.uruz.desc,The shot hurts much more and minds armor less.,Il colpo fa molto più danno e sente meno le armature.
+rune.uruz.numbers,"+{damage_factor} damage, ignores {armor_factor} of armor","+{damage_factor} danno, ignora il {armor_factor} dell'armatura"
 elite.kenaz.name,Ardent,Ardente
 elite.kenaz.desc,"Fire does nothing to it. Below half of its health it runs.","Immune al fuoco. Sotto metà vita divampa e accelera."
 elite.isa.name,Glacial,Glaciale
@@ -140,7 +148,9 @@ error.rune_stays,The runes stay where they are for now.,Per ora le rune restano 
 error.raft_in_use,There is a tower on this raft. Sell it first.,Su questa zattera c'è una torre. Prima vendila.
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
-ui.guardian_brings,"A surprise tower, from wave {wave}. On board of the guardian: {guardian}.","Una torre a sorpresa, dall'ondata {wave}. È a bordo del Guardiano: {guardian}."
+ui.guardian_brings,"It comes from wave {wave}, on board of the guardian: {guardian}.","Arriva dall'ondata {wave}, a bordo del Guardiano: {guardian}."
+ui.tower_to_come,Surprise tower,Torre a sorpresa
+ui.decimal,.,","
 ui.answers_flying,It hits those who fly.,Colpisce chi vola.
 ui.answers_submerged,It hits those who dive.,Colpisce chi si immerge.
 ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!

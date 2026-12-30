@@ -22,7 +22,7 @@ window/handheld/orientation=1
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://locale/vikings.en.translation", "res://locale/vikings.it.translation", "res://locale/strings.en.translation", "res://locale/strings.it.translation", "res://locale/yggdrasil.en.translation", "res://locale/yggdrasil.it.translation", "res://locale/encyclopedia.en.translation", "res://locale/encyclopedia.it.translation")
+locale/translations=PackedStringArray("res://locale/vikings.en.translation", "res://locale/vikings.it.translation", "res://locale/strings.en.translation", "res://locale/strings.it.translation", "res://locale/yggdrasil.en.translation", "res://locale/yggdrasil.it.translation", "res://locale/encyclopedia.en.translation", "res://locale/encyclopedia.it.translation", "res://locale/story.en.translation", "res://locale/story.it.translation")
 locale/fallback="en"
 
 [rendering]

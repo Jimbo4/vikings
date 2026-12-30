@@ -7,7 +7,7 @@
 - [x] 2) 20 ondate, volanti dalla 4, immersioni dalla 8, élite a caso con garanzia
 - [x] 3) rotte casuali, mappe nuove, zattere dopo la prima torre
 - [x] 4) via il conto alla rovescia, ritmo al 75%; poi avvisare QA (t7)
-- [ ] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; poi avvisare GM (t6)
+- [x] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; poi avvisare GM (t6)
 - [ ] 6) pannello unico, livelli a rettangoli, Yggdrasil, Edda perduta: dopo le schermate di ART approvate
 - [ ] 7) prova finale unica: avvio vero e browser
 
@@ -17,7 +17,10 @@
 
 **Da sapere:**
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
-- Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna. Arciere e Totem cambiano un colore, per non sembrare Lanciere e Quercia. Le quote sono disegnate da `src/ui/layer_marks.gd` finché mancano `ui/layer_air`, `ui/layer_water`, `ui/layer_deep`.
+- Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna torri e nemici (prospettiva ancora da scegliere). Arciere e Totem cambiano un colore, per non sembrare Lanciere e Quercia.
+- Spiegazione al tocco: `Battle.explained` e `src/ui/info_panel.gd`; numeri delle rune in `rune.<id>.numbers`, riempiti dai dati per una e due copie. Il gioco non si ferma.
+- Storia: `src/ui/story.gd`, frasi `story.<livello>.<n>`, chi parla in `narrator` del livello. Si racconta entrando dalla scelta dei livelli, non con "Riprova". Nelle prove `ScreenPlayer.hear_story()` la salta.
+- Posti e pose della ciurma: `CREW` in `src/view/shore_view.gd`, dalle scene `intro` e `intro_compact` di ART.
 - Runa di Eredità: si sceglie nel pannello di Yggdrasil dopo l'acquisto, ogni tocco passa alla successiva.
 - Enciclopedia: `EncyclopediaScreen` (pagine), `EntryScreen` (voce), `EntryScene` (una vera partita di laboratorio sopra il testo), `Seen` (voci viste, nel salvataggio). Una fusione già scoperta non riapre la finestra nelle partite seguenti. `.short` in `encyclopedia.csv` sostituisce lì la descrizione `.desc`, che in battaglia deve bastare da sola.
 - Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni provvisori: anello d'oro e runa sopra la testa.
@@ -33,7 +36,7 @@
 - Le regole delle rune sono in `src/sim/sim_runes.gd`.
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.
 - A riva la simulazione toglie subito nemico e vichinghi; `src/view/arrivals.gd` li mostra ancora. Notizie che rovinerebbero il salto passano da `VikingVoices.holds_back`.
-- I Guardiani si disegnano in tre strati, `enemies/<id>_back`, `carried/<torre>`, `enemies/<id>_front`, con la torre scelta nella mano. `enemies/<id>` con la torre dipinta non serve più.
+- I Guardiani si disegnano in tre strati, `enemies/<id>_back`, `carried/<torre>`, `enemies/<id>_front` e la torre estratta in mezzo. `enemies/<id>` con la torre dipinta non serve più.
 - La griglia legge le misure dalla mappa (`grid.width`, `grid.height`); in memoria le righe sono lunghe 16.
 - Torri di partenza e Guardiani sono dati del livello (`towers`, `guardian`). Si può incidere una runa su una torre ancora bloccata.
 - I test usano il livello fisso `TEST_LEVEL`: i valori veri si cambiano liberamente.

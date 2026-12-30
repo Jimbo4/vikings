@@ -93,6 +93,7 @@ func _open_entry(kind: String, id: String) -> void:
 func _play(level: String, difficulty: String) -> void:
 	battle.start(_content, level, randi(), difficulty)
 	battle.uncover()
+	battle.tell_story()
 
 
 ## The match waits in pause, so that it does not start again by surprise.

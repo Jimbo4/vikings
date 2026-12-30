@@ -32,7 +32,7 @@ func jump(event: Dictionary) -> void:
 	for viking: String in leaving:
 		var is_last: bool = event["left"] == 0 and viking == leaving[-1]
 		var key: String = VikingLines.LAST_FAREWELL if is_last else lines.next(viking, VikingLines.FAREWELL)
-		_shouts.say_farewell(_battle.tr(key), _field.shore.above_jump(viking, event["pos"]), _bounds())
+		_shouts.say_farewell(viking, _battle.tr(key), _field.shore.above_jump(viking, event["pos"]), bounds())
 
 
 ## True when the battle has to show the event later: `advance` will hand it back.
@@ -73,13 +73,18 @@ func _blow_up(event: Dictionary, enemies: Array[Enemy], clock: float) -> void:
 func touch(pos: Vector2) -> bool:
 	var viking: String = _field.shore.viking_at(pos)
 	if viking != "" and _shouts.can_answer():
-		_shouts.answer(viking, _battle.tr(lines.next(viking, VikingLines.TAP)), _field.shore.head_of(viking), _bounds(), _battle.real_clock)
+		_shouts.answer(viking, _battle.tr(lines.next(viking, VikingLines.TAP)), head_of(viking), bounds(), _battle.real_clock)
 		_battle.sounds.play("ui_tap")
 	return viking != ""
 
 
+## Where the bubble of who is on the shore points to.
+func head_of(viking: String) -> Vector2:
+	return _field.shore.head_of(viking)
+
+
 ## Where bubbles can go: between the top band and the panel.
-func _bounds() -> Rect2:
+func bounds() -> Rect2:
 	var layout: BattleLayout = _battle.layout
 	var top: float = layout.hud_top + Hud.HEIGHT + 2.0
 	return Rect2(layout.left + 2.0, top, BattleLayout.WIDTH - 4.0, layout.panel.position.y - top)

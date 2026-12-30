@@ -63,6 +63,15 @@ static func _find_button(parent: Node, mark: String) -> Button:
 	return null
 
 
+## Touches until the story of the level is over. Returns what has been said.
+func hear_story() -> Array[String]:
+	var said: Array[String] = []
+	while battle._panels.story.visible:
+		said.append(battle._panels.story.narrator)
+		tap(battle.layout.panel.get_center())
+	return said
+
+
 func has_text(text: String) -> bool:
 	return battle.find_children("*", "Label", true, false).any(func(label: Label) -> bool: return label.is_visible_in_tree() and label.text == text)
 

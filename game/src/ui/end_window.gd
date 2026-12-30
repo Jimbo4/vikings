@@ -14,7 +14,7 @@ const LANDING_STEP := 0.3
 ## Each ruby sounds a little higher than the one before.
 const PITCH_STEP := 1.06
 ## Reason of an award -> its icon.
-const REASONS: Dictionary = {Progress.WON: "won", Progress.AGAIN: "won", Progress.FEAT: "feat", Progress.DEFEAT: "wave"}
+const REASONS: Dictionary = {Progress.WON: "won", Progress.AGAIN: "won", Progress.DEFEAT: "wave"}
 
 var _band := Control.new()
 var _top := Control.new()

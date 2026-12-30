@@ -128,11 +128,54 @@ func test_light_shows_where_the_piece_falls() -> void:
 	_close()
 
 
-func test_touch_on_a_tower_card_describes_it() -> void:
+## G-32: a touch explains and buys nothing, a drag buys and explains nothing.
+func test_touch_explains_and_drag_buys() -> void:
 	_open()
+	var s: SimState = _battle.simulation.state
+	_battle.start(content_with(), "fjord_01", 1)
+	s = _battle.simulation.state
+	s.runes.assign(["isa"])
+	s.gold = 100
+	_battle.advance(0.0)
+	var before: int = _battle.simulation.state_hash()
+	for card: Array in [["towers/spearman", tr("tower.spearman.short")], ["runes/isa", tr("rune.isa.desc")], ["?", tr("ui.tower_to_come")]]:
+		_tap_button(card[0])
+		check(_battle._panels.info.visible and not _battle._panels.home.visible, card[0] + ": the explanation takes the place of the shop")
+		check(_player.has_text(card[1]), card[0])
+		_tap_button("close")
+		check(_battle.explained == null and _battle._panels.home.visible, "back to the shop")
+	equal(_battle.simulation.state_hash(), before, "nothing changes")
+	_player.drag_card("towers/spearman", Vector2i(3, 9))
+	check(_battle.explained == null, "no explanation after a drag")
+	equal(s.towers.size(), 1, "built")
 	_tap_button("towers/spearman")
-	check(_battle.placement == null and _battle._panels.notice.visible, "a description")
-	check(_battle._panels.notice.text.contains(tr("tower.spearman.desc")), _battle._panels.notice.text)
+	_player.tap_cell(Vector2i(5, 6))
+	check(_battle.explained == null, "a touch on the field closes it")
+	_close()
+
+
+func test_explanations_fit_the_panel() -> void:
+	_open()
+	for language: String in ["en", "it"]:
+		TranslationServer.set_locale(language)
+		_battle.start(content_with(), "fjord_01", 1)
+		var content: Content = _battle.simulation.state.content
+		var pieces: Array = content.runes.keys().map(func(id: String) -> Placement: return Placement.for_rune(_battle.simulation, id))
+		pieces.append_array(_battle.simulation.state.hand.slice(1).map(func(id: String) -> Placement: return Placement.for_tower(_battle.simulation, id)))
+		for type: String in content.towers:
+			_battle.simulation.state.unlocked.append(type)
+			pieces.append(Placement.for_tower(_battle.simulation, type))
+		for piece: Placement in pieces:
+			_battle.explained = piece
+			_battle.advance(0.0)
+			for part: Control in _battle._panels.info._page.get_children():
+				if part is Label:
+					var place: String = "%s %s%s: %s" % [language, piece.tower_type, piece.rune, part.text]
+					check(part.position.y + part.size.y <= BattleLayout.PANEL_HEIGHT, "too low, " + place)
+					check(not part.text.contains("{") and part.text != "", "blanks, " + place)
+					var room: float = BattleLayout.WIDTH - part.position.x
+					check(part.autowrap_mode != TextServer.AUTOWRAP_OFF or part.horizontal_alignment != UiKit.LEFT or UiKit.text_width(part.text) <= room, "too wide, " + place)
+	TranslationServer.set_locale("it")
 	_close()
 
 
@@ -226,7 +269,8 @@ func test_locked_tower_opens_with_a_party() -> void:
 	var type: String = s.hand[1]
 	_battle.advance(0.0)
 	check(_player.tap_button("?"), "nobody knows which one")
-	check(_battle._panels.notice.text.contains(tr("enemy.smuggler.name")), _battle._panels.notice.text)
+	check(_player.has_text(tr("ui.guardian_brings").format({"guardian": tr("enemy.smuggler.name"), "wave": 4})), "who brings it, and when")
+	_tap_button("close")
 	_player.hold(_card("?"), _cell(Vector2i(5, 5)))
 	check(_battle.placement == null, "it cannot be picked up")
 	_player.press(Vector2.ZERO, false)
@@ -272,7 +316,8 @@ func test_rune_dragged_onto_a_tower() -> void:
 	s.planned_runes[0] = "thurisaz"
 	_play(0.2)
 	_tap_button("runes/isa")
-	check(_player.has_text("%s: %s" % [tr("rune.isa.name"), tr("rune.isa.desc")]), "a touch describes it")
+	check(_player.has_text(tr("rune.isa.desc")), "a touch explains it")
+	_tap_button("close")
 	_player.drag(_card("runes/kenaz"), _cell(Vector2i(4, 5)))
 	equal(s.runes.size(), 2, "on the water it goes back to the bag")
 	_play(0.3)
@@ -316,6 +361,7 @@ func test_bag_with_many_runes() -> void:
 	check(_player.has_text("2"), "copies are counted")
 	for page: Array in [["kenaz", "+3"], ["berkano", "+3"], ["thurisaz", "+4"]]:
 		_tap_button("runes/" + page[0])
+		_tap_button("close")
 		_tap_button(page[1])
 		_battle.advance(0.0)
 	_tap_button("runes/kenaz")
@@ -456,6 +502,8 @@ func test_touches_reach_the_field_in_the_main_scene() -> void:
 	_touch(easy, easy)
 	battle.advance(0.0)
 	check(not battle.is_stopped() and battle._panels.visible, "the match starts")
+	while battle._panels.story.visible:
+		_touch(field, field)
 	var card: Vector2 = ScreenPlayer._find_button(battle, "towers/spearman").get_global_rect().get_center()
 	_touch(card, battle.layout.to_canvas(SimGrid.center(rock)))
 	equal(battle.simulation.state.towers.size(), 1, "a tower built by dragging")

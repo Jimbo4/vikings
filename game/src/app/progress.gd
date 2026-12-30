@@ -4,11 +4,9 @@ extends RefCounted
 ## marks that can be paid only once.
 
 const WON := "won"
-## Victory without losing a viking.
-const FEAT := "feat"
 ## Defeat after half of the level, a small push for who is stuck.
 const DEFEAT := "defeat"
-const MARKS: Array[String] = [WON, FEAT, DEFEAT]
+const MARKS: Array[String] = [WON, DEFEAT]
 ## Reason of an award that leaves no mark: a level already won.
 const AGAIN := "again"
 
@@ -61,13 +59,11 @@ func is_open(content: Content, level: String, difficulty: String = Difficulty.EA
 	return index == 0 or has(level, Difficulty.ALL[index - 1], WON)
 
 
-## The difficulty to try next: the first still to win, then the first without the
-## feat. Empty when there is nothing left to earn.
+## The difficulty to try next: the first still to win. Empty when there is none.
 func suggested(content: Content, level: String) -> String:
-	for mark: String in [WON, FEAT]:
-		for difficulty: String in Difficulty.ALL:
-			if is_open(content, level, difficulty) and not has(level, difficulty, mark):
-				return difficulty
+	for difficulty: String in Difficulty.ALL:
+		if is_open(content, level, difficulty) and not has(level, difficulty, WON):
+			return difficulty
 	return ""
 
 
@@ -80,8 +76,6 @@ func finish(simulation: Simulation) -> Array[Dictionary]:
 	if simulation.is_won():
 		var is_first: bool = _add(s.level_id, s.difficulty, WON)
 		awards.append({"reason": WON if is_first else AGAIN, "rubies": prizes[s.difficulty][WON if is_first else AGAIN]})
-		if s.vikings.size() == s.content.vikings.size() and _add(s.level_id, s.difficulty, FEAT):
-			awards.append({"reason": FEAT, "rubies": prizes[s.difficulty][FEAT]})
 	elif s.waves_started > prizes["defeat_after_wave"] and _add(s.level_id, s.difficulty, DEFEAT):
 		awards.append({"reason": DEFEAT, "rubies": prizes["defeat"]})
 	for award: Dictionary in awards:

@@ -25,6 +25,12 @@ func _tap(mark: String) -> void:
 	check(_player.tap_button(mark), "no visible button for " + mark)
 
 
+## Chooses a difficulty on the map and listens to the story.
+func _begin(mark: String) -> void:
+	_tap(mark)
+	_player.hear_story()
+
+
 ## Ends the match in progress, without playing it.
 func _finish(vikings: int) -> void:
 	var s: SimState = _battle.simulation.state
@@ -47,6 +53,9 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	equal(_battle._cover.level, "fjord_01", "a closed stop cannot be chosen")
 	_tap("level_easy")
 	check(_battle._cover == null, "the match starts")
+	check(_player.has_text(tr("viking.viking_09.name")) and _player.has_text(tr("story.fjord_01.1")), "somebody tells the story")
+	equal(_player.hear_story(), ["viking_09", "viking_09"] as Array[String], "in two sentences")
+	check(_battle.explained == null and _battle.placement == null, "touches do nothing else")
 	equal(_battle.simulation.state.difficulty, Difficulty.EASY, "difficulty")
 	_finish(10)
 	check(_player.open_window() is EndWindow, "the result")
@@ -55,12 +64,12 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	_tap(tr("ui.next"))
 	check(_battle._cover is MapScreen, "back to the map")
 	_tap("stops/fjord_02")
-	_tap("level_easy")
+	_begin("level_easy")
 	equal(_battle.simulation.state.level_id, "fjord_02", "the second level is open too")
 	_finish(0)
 	_tap(tr("ui.map"))
 	_tap("stops/fjord_01")
-	_tap("level_medium")
+	_begin("level_medium")
 	equal(_battle.simulation.state.difficulty, Difficulty.MEDIUM, "and so is medium")
 	_close()
 
@@ -68,11 +77,12 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 func test_defeat_offers_another_try() -> void:
 	_open()
 	_tap(tr("ui.levels"))
-	_tap("level_easy")
+	_begin("level_easy")
 	var first: Simulation = _battle.simulation
 	_finish(0)
 	_tap(tr("ui.again"))
 	check(_battle.simulation != first and _battle._cover == null, "a new match")
+	check(not _battle._panels.story.visible, "the story has already been told")
 	equal(_battle.simulation.state.difficulty, Difficulty.EASY, "same difficulty")
 	_finish(0)
 	_tap(tr("ui.map"))
@@ -84,7 +94,7 @@ func test_match_left_in_pause_and_continued() -> void:
 	DirAccess.remove_absolute(FILE)
 	_open(SIZES[1], FILE)
 	_tap(tr("ui.levels"))
-	_tap("level_easy")
+	_begin("level_easy")
 	_battle.call_wave()
 	_player.play(5.0)
 	_tap("pause")
@@ -107,7 +117,7 @@ func test_buttons_are_large_and_inside() -> void:
 		_check_buttons("title")
 		_tap(tr("ui.levels"))
 		_check_buttons("map")
-		_tap("level_easy")
+		_begin("level_easy")
 		_check_buttons("match")
 		_tap("pause")
 		_check_buttons("pause")
@@ -176,13 +186,13 @@ func test_texts_of_the_tree_fit() -> void:
 func test_next_difficulty_starts_right_after_a_victory() -> void:
 	_open()
 	_tap(tr("ui.levels"))
-	_tap("level_easy")
+	_begin("level_easy")
 	_battle.play({"type": "start_wave"})
 	_finish(10)
 	_player.play(3.5)
 	_tap(tr("ui.next"))
 	_player.play(0.4)
-	_tap("level_medium")
+	_begin("level_medium")
 	_player.play(0.1)
 	check(_battle.is_playable() and _battle.simulation.state.waves_started == 0, "a new match")
 	equal(_battle.simulation.state.difficulty, Difficulty.MEDIUM, "difficulty")
