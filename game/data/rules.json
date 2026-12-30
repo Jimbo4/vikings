@@ -6,6 +6,7 @@
   "raft_cell_cost": 1,
   "intermission": 10.0,
   "early_call_gold": 1,
+  "elite_gold": 2,
   "rubies": {
     "easy": { "won": 3, "feat": 1, "again": 1 },
     "medium": { "won": 5, "feat": 2, "again": 1 },

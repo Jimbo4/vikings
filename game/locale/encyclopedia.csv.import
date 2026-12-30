@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://qi7tdu751kqf"
+
+[deps]
+
+files=["res://locale/encyclopedia.en.translation", "res://locale/encyclopedia.it.translation"]
+
+source_file="res://locale/encyclopedia.csv"
+dest_files=["res://locale/encyclopedia.en.translation", "res://locale/encyclopedia.it.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -100,8 +100,10 @@ static func gone(s: SimState, enemy: Enemy) -> int:
 	var is_last: bool = not s.enemies.any(func(other: Enemy) -> bool: return other.alive and other != enemy and _is_twin(other.wave, other.elite, enemy)) \
 			and not s.spawn_queue.any(func(spawn: Dictionary) -> bool: return _is_twin(spawn["wave"], spawn.get("elite", ""), enemy))
 	if is_last:
-		s.gold += s.boons.elite_gold
-		s.stats.gold_earned += s.boons.elite_gold
+		if enemy.hp <= 0.0:
+			var prize: int = s.content.rules["elite_gold"] + s.boons.elite_gold
+			s.gold += prize
+			s.stats.gold_earned += prize
 		SimRunes.fall(s, enemy.wave, enemy.pos)
 	return born
 

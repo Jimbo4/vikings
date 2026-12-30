@@ -26,7 +26,7 @@
 - [ ] 5) mappe e ondate dei due livelli, menù, Enciclopedia, nodi cambiati; poi avvisare QA (t7)
 - [ ] 6) grafica di ART, una sola prova finale: avvio vero e browser, con la lista qui sotto
 
-**Prossimo passo:** passo 5, già fatti i nodi cambiati (Sguardo pesante, Scintilla in più, Runa errante, Preda ricca). Restano, un commit per pezzo: 1) mappa del livello 1 da `docs/m2.md` in `data/levels/fjord_01.json`, livello 2 con lo stesso criterio e le lastre, ondate con il Draugr (prima 1-2 nemici, ultima massimo 14); 2) menù dopo il titolo in `src/app/main.gd` (Livelli, Yggdrasil, Enciclopedia); 3) Enciclopedia, con le voci viste nel salvataggio. Poi avvisare QA e GM.
+**Prossimo passo:** resta del passo 5: menù (`src/ui/title_screen.gd`) ed Enciclopedia (`src/ui/encyclopedia_screen.gd`, voci viste in `src/app/seen.gd`), sulle schermate `menu`, `encyclopedia_*`, `entry_*` di `art/scenes`; testi in `locale/encyclopedia.csv`. Poi avvisare QA e GM.
 
 **Da provare nel passo 6:**
 - Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`) con le regole nuove.
@@ -41,6 +41,7 @@
 - Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.
 - `TREE_SEASON` in `src/app/save_game.gd`: alzarlo restituisce una volta tutti i rubini spesi.
+- Ondate nuove, misura con il bot di esempio (16 partite, senza nodi): facile sempre vinto; medio 5/16 nel livello 1 e 12/16 nel 2; difficile mai, con l'albero intero 2-3/16. Le partite durano 6-8 minuti contro i 4-6 di G-27 (il bot non anticipa le ondate). Un élite affondato dà 2 monete (`elite_gold`), si parte con 20.
 - Torri di un livello: `towers` (da subito), Guardiani, `more_towers` (affidabili in più: l'Idolo nel livello 2, dove il Braciere viene dal Guardiano).
 - Fino all'avviso dopo il passo 5 i test in `tests/qa` possono fallire: QA adegua il suo bot allora.
 - Le regole delle rune sono in `src/sim/sim_runes.gd`. Con una runa per torre il bot di esempio perde verso l'ondata 5: si riequilibra al passo 5.

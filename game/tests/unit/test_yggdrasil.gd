@@ -193,6 +193,7 @@ func test_idol_totem_and_rich_prey() -> void:
 		var enemy: Enemy = Laboratory.add_enemy(simulation, "skiff", Vector2(4.5, 4.5))
 		enemy.wave = 0
 		enemy.elite = "uruz"
+		enemy.hp = 0.0
 		SimElites.gone(simulation.state, enemy)
 		return [idol.profile.slow, totem.profile.chain_jumps, simulation.state.gold - gold])
 	check(values[1][0] > values[0][0], "slower: %s" % [values])

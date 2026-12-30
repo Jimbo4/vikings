@@ -54,6 +54,8 @@ static func _rules() -> Dictionary:
 		"raft_cell_cost": S.integer(),
 		"intermission": S.num(1.0, 120.0),
 		"early_call_gold": S.integer(),
+		# Coins of an elite, beyond those of its type, for who sinks it.
+		"elite_gold": S.integer(),
 		"rubies": S.object(rubies),
 		"max_active_waves": S.integer(1, 20),
 		"min_damage": S.num(0.0, 100.0),

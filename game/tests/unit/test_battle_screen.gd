@@ -215,7 +215,7 @@ func test_locked_tower_opens_with_a_party() -> void:
 	_battle.advance(0.0)
 	check(_player.tap_button("ui/locked_catapult"), "its shadow")
 	check(_battle._panels.notice.text.contains(tr("enemy.smuggler.name")), _battle._panels.notice.text)
-	_player.hold(_card("ui/locked_catapult"), _cell(Vector2i(3, 3)))
+	_player.hold(_card("ui/locked_catapult"), _cell(Vector2i(5, 5)))
 	check(_battle.placement == null, "it cannot be picked up")
 	_player.press(Vector2.ZERO, false)
 	s.unlocked.append("catapult")
@@ -224,7 +224,7 @@ func test_locked_tower_opens_with_a_party() -> void:
 	_play(0.3)
 	check(not _player.tap_button("towers/catapult"), "the party comes first")
 	_play(1.0)
-	check(_player.drag_card("towers/catapult", Vector2i(3, 3)), "its card")
+	check(_player.drag_card("towers/catapult", Vector2i(5, 5)), "its card")
 	equal(s.towers.size(), 1, "built")
 	_close()
 
@@ -458,9 +458,11 @@ func test_empty_raft_is_removed_with_its_node() -> void:
 	_battle.save.tree.loadout.nodes["njords_beard"] = 1
 	_battle.start(content_with(), "fjord_01", 1)
 	var s: SimState = _battle.simulation.state
-	for cell: Vector2i in [Vector2i(4, 4), Vector2i(3, 4), Vector2i(5, 5)]:
-		if s.rafts.size() == 3:
-			_battle.play({"type": "place_raft", "raft": 0, "cell": cell, "rotation": 0})
+	for index: int in s.grid.width * s.grid.height:
+		@warning_ignore("integer_division")
+		var place := Vector2i(index % s.grid.width, index / s.grid.width)
+		if s.grid.raft.find(0) < 0 and _battle.simulation.check({"type": "place_raft", "raft": 0, "cell": place, "rotation": 0}) == "":
+			_battle.play({"type": "place_raft", "raft": 0, "cell": place, "rotation": 0})
 	var cell: Vector2i = SimGrid.cell_of(s.grid.raft.find(0))
 	var gold: int = s.gold
 	_player.tap_cell(cell)
