@@ -221,13 +221,23 @@ func best_purchase(budget: int, max_towers: int, upgrades: bool = true) -> Dicti
 func strengths() -> Dictionary[int, float]:
 	var result: Dictionary[int, float] = {}
 	var towers: Array[Dictionary] = _current_towers()
-	var threats: Array[Dictionary] = _threats()
 	for entry: Dictionary in towers:
-		var strength: float = 0.0
-		for threat: Dictionary in _on_lanes(threats):
-			strength += (_damage(entry, towers, threat) + _burn(entry, threat)) * threat["weight"] / threat["hp"]
-		result[entry["tower"].id] = strength
+		result[entry["tower"].id] = _strength(entry, towers)
 	return result
+
+
+func _strength(entry: Dictionary, towers: Array[Dictionary]) -> float:
+	return _on_lanes(_threats()).reduce(func(sum: float, threat: Dictionary) -> float:
+		return sum + (_damage(entry, towers, threat) + _burn(entry, threat)) * threat["weight"] / threat["hp"], 0.0)
+
+
+## What a tower gains when its range grows by `factor`, in runes: 1 is worth any other.
+func worth_of_reach(tower: Tower, factor: float) -> float:
+	var towers: Array[Dictionary] = _current_towers()
+	var entry: Dictionary = towers.filter(func(other: Dictionary) -> bool: return other["tower"] == tower)[0]
+	var before: float = _strength(entry, towers)
+	entry["stretch"] = factor
+	return 1.0 if before <= 0.0 else (_strength(entry, towers) / before - 1.0) / RUNE_BONUS
 
 
 ## True for a tower whose presence makes the others hit for longer.
@@ -437,7 +447,7 @@ func _tiles_in_range(cell: Vector2i, reach: float, threat: Dictionary, only_shal
 ## A tower in place keeps what its runes add, whatever they are.
 func _reach(entry: Dictionary) -> float:
 	var grades: Array = _content.towers[entry["type"]]["grades"]
-	var reach: float = grades[entry["grade"] - 1]["range"]
+	var reach: float = grades[entry["grade"] - 1]["range"] * entry.get("stretch", 1.0)
 	var tower: Tower = entry.get("tower")
 	return reach * (_simulation.state.boons.reach if tower == null else tower.profile.attack_range / grades[tower.grade - 1]["range"])
 

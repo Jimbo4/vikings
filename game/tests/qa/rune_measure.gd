@@ -95,7 +95,7 @@ func problems() -> PackedStringArray:
 
 ## The set against the same set without one rune: never worse, somewhere different.
 func _compare(found: PackedStringArray, id: String, whole: Dictionary, rune: String, part: Dictionary) -> void:
-	var different: bool = whole["reach"] > part["reach"]
+	var different: bool = whole["reach"] > part["reach"] or whole["wait"] < part["wait"]
 	for scene: String in whole["scenes"]:
 		for measure: String in MEASURES:
 			var now: float = whole["scenes"][scene][measure]
@@ -121,6 +121,7 @@ func _work(index: int) -> void:
 	var plain: ShotProfile = ShotProfile.build(_content, job["tower"], 1, [])
 	var inscribed: ShotProfile = ShotProfile.build(_content, job["tower"], 1, runes)
 	job["reach"] = inscribed.attack_range
+	job["wait"] = inscribed.cooldown_ticks
 	# These change the shot itself, no event tells them.
 	job["effects"] = []
 	if inscribed.damage > plain.damage:

@@ -173,18 +173,18 @@ func _best_place(simulation: Simulation, rune: String) -> Dictionary:
 
 
 func _fits(simulation: Simulation, tower: Tower, rune: String) -> bool:
-	return tower.runes.size() < _slots(simulation, tower) and tower.runes.count(rune) < simulation.state.content.runes[rune]["levels"].size()
+	return tower.runes.size() < _slots(simulation) and tower.runes.count(rune) < simulation.state.content.runes[rune]["levels"].size()
 
 
 ## The same rule as SimRunes.check_inscribe, which only answers for the runes already in
-## the bag: "rune_slots" with D-048, before it one for each grade.
-func _slots(simulation: Simulation, tower: Tower) -> int:
-	return simulation.state.content.rules.get("rune_slots", tower.grade)
+## the bag.
+func _slots(simulation: Simulation) -> int:
+	return simulation.state.content.rules["rune_slots"]
 
 
 ## Bindrunes that this rune could still complete, in the slots left after it.
 func _hopes(simulation: Simulation, tower: Tower, rune: String) -> int:
-	if tower.runes.size() + 1 >= _slots(simulation, tower):
+	if tower.runes.size() + 1 >= _slots(simulation):
 		return 0
 	return simulation.state.content.bindrunes.values().filter(func(bindrune: Dictionary) -> bool:
 		var pair: Array = bindrune["runes"]
@@ -195,7 +195,12 @@ func _hopes(simulation: Simulation, tower: Tower, rune: String) -> int:
 ## A bindrune is worth more, and so is a rune that can still become one. Following a
 ## target that the tower already follows is worth less.
 func _fitness(simulation: Simulation, tower: Tower, rune: String) -> float:
-	var fitness: float = 1.0
+	var levels: Array = simulation.state.content.runes[rune]["levels"]
+	var owned: int = tower.runes.count(rune)
+	var reach: float = 1.0 + levels[owned].get("reach", 0.0)
+	if owned > 0:
+		reach /= 1.0 + levels[owned - 1].get("reach", 0.0)
+	var fitness: float = 1.0 if reach == 1.0 else _value.worth_of_reach(tower, reach)
 	if _style["fusions"] == "seek":
 		fitness += FUSION * simulation.fusions(tower, rune).size() + HOPE * _hopes(simulation, tower, rune)
 	if _style["runes"].has(rune) and tower.runes.any(func(other: String) -> bool: return other != rune and _style["runes"].has(other)):
