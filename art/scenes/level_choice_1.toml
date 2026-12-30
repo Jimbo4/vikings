@@ -1,0 +1,121 @@
+# Choice of the level 1 (D-048).
+fjord = [
+  ".",
+]
+size = [270, 480]
+origin = [0, 0]
+[[ground]]
+sprite = "views/home_fjord"
+at = [-45, -108]
+[[ui]]
+sprite = "ui/back"
+at = [14, 32]
+[[ui]]
+text = "SCEGLI IL LIVELLO"
+at = [135, 28]
+align = "centre"
+[[ui]]
+text = "24"
+at = [246, 28]
+align = "right"
+[[ui]]
+sprite = "ui/ruby"
+at = [255, 32]
+[[ui]]
+text = "FIORDO DI CASA"
+at = [135, 54]
+align = "centre"
+scale = 2
+[[ui]]
+sprite = "ui/level_arrow"
+at = [22, 258]
+animation = "off"
+[[ui]]
+sprite = "ui/level_arrow"
+at = [248, 258]
+flip = true
+animation = "idle"
+[[ui]]
+sprite = "ui/level_dot"
+at = [121, 86]
+animation = "current"
+[[ui]]
+sprite = "ui/level_dot"
+at = [135, 86]
+animation = "idle"
+[[ui]]
+sprite = "ui/level_dot"
+at = [149, 86]
+animation = "idle"
+[[ui]]
+plane = "k"
+rect = [16, 358, 76, 84]
+[[ui]]
+sprite = "ui/level_easy"
+at = [54, 376]
+animation = "idle"
+[[ui]]
+text = "Facile"
+at = [54, 394]
+font = "skald"
+align = "centre"
+colour = "6"
+outline = "K"
+[[ui]]
+text = "1"
+at = [52, 419]
+align = "right"
+colour = "6"
+outline = "K"
+[[ui]]
+sprite = "ui/ruby"
+at = [62, 423]
+[[ui]]
+sprite = "ui/won"
+at = [81, 369]
+[[ui]]
+plane = "j"
+rect = [97, 358, 76, 84]
+[[ui]]
+sprite = "ui/level_medium"
+at = [135, 376]
+animation = "on_gold"
+[[ui]]
+text = "Medio"
+at = [135, 394]
+font = "skald"
+align = "centre"
+colour = "K"
+outline = ""
+[[ui]]
+text = "2"
+at = [133, 419]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+sprite = "ui/ruby"
+at = [143, 423]
+[[ui]]
+plane = "k"
+rect = [178, 358, 76, 84]
+[[ui]]
+sprite = "ui/level_hard"
+at = [216, 376]
+animation = "idle"
+[[ui]]
+text = "Difficile"
+at = [216, 394]
+font = "skald"
+align = "centre"
+colour = "6"
+outline = "K"
+[[ui]]
+text = "3"
+at = [214, 419]
+align = "right"
+colour = "6"
+outline = "K"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 423]

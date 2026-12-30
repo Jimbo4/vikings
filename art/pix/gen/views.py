@@ -1,6 +1,7 @@
-"""Pictures for the choice of the level, one per world: a page of 270x480 seen from the sea, not the map.
+"""Pictures for the choice of the level, one per world, seen from the sea: not the map.
 
-The upper third and the lower quarter stay calm: title, name and buttons go there.
+360x640, centred on the screen: the subject is in the 270x480 in the middle, the rest covers long phones and
+tablets. The upper third and the lower quarter stay calm: title, name and buttons go there.
 """
 import math
 
@@ -8,8 +9,8 @@ from ..canvas import Canvas
 from .heights import _stamp, cherry, columns, fir, peak, rock, volcano
 from .terrain import _hash
 
-W, H = 270, 480
-HORIZON = 268
+W, H = 360, 640
+HORIZON = 348
 
 
 def _backdrop(sky: list, sea: str, crest: str) -> Canvas:
@@ -21,8 +22,8 @@ def _backdrop(sky: list, sea: str, crest: str) -> Canvas:
                 c.set(x, y, sea)
                 continue
             c.set(x, y, next(key for end, key in sky if y + 3 * math.sin(x / 23 + end) < end))
-    for k in range(26):
-        y = HORIZON + 5 + int((k / 26) ** 1.4 * (H - HORIZON - 12))
+    for k in range(34):
+        y = HORIZON + 5 + int((k / 34) ** 1.4 * (H - HORIZON - 12))
         length = 8 + (y - HORIZON) // 7
         x = int(_hash(k, 5) * (W - length))
         for i in range(length):
@@ -120,53 +121,62 @@ def _still(c: Canvas):
 
 def spring():
     """The home fjord: cherry trees in bloom on both sides, the crew leaves."""
-    c = _backdrop([(150, "d"), (215, "e"), (999, "f")], "c", "d")
-    _cloud(c, 66, 126, 13, "6"), _cloud(c, 214, 158, 10, "6")
-    _ridge(c, "3", 246, 66, 2), _ridge(c, "2", 262, 34, 5)
-    _cliff(c, 1, 104, 214, 306, "21", "H", 3), _cliff(c, -1, 96, 226, 322, "21", "H", 1)
-    cherry(c, 236, 226, 30), cherry(c, 196, 262, 19)
-    cherry(c, 28, 240, 34), cherry(c, 74, 272, 20)
-    _foam(c, 30, 323, 74, "f"), _foam(c, 238, 307, 78, "f")
-    _boat(c, 140, 346)
-    rock(c, 214, 356, 34, 12, 9, "321", "H"), _foam(c, 231, 379, 24, "f")
-    _scatter(c, "bab", 160, 400, 34, 4)
+    c = _backdrop([(230, "d"), (295, "e"), (999, "f")], "c", "d")
+    _cloud(c, 111, 206, 13, "6"), _cloud(c, 259, 238, 10, "6"), _cloud(c, 318, 176, 11, "6"), _cloud(c, 34, 250, 9, "6")
+    _ridge(c, "3", 326, 66, 2.4), _ridge(c, "2", 342, 34, 5.5)
+    _cliff(c, 1, 149, 294, 386, "21", "H", 3), _cliff(c, -1, 141, 306, 402, "21", "H", 1)
+    cherry(c, 281, 306, 30), cherry(c, 334, 300, 24), cherry(c, 241, 342, 19)
+    cherry(c, 73, 320, 34), cherry(c, 18, 316, 26), cherry(c, 119, 352, 20)
+    _foam(c, 60, 403, 90, "f"), _foam(c, 300, 387, 92, "f")
+    _boat(c, 185, 426)
+    rock(c, 259, 436, 34, 12, 9, "321", "H"), _foam(c, 276, 459, 24, "f")
+    _scatter(c, "bab", 240, 480, 44, 4)
     return _still(c)
 
 
 def winter():
     """The sea of ice: high peaks under the aurora, slabs on the water."""
-    c = _backdrop([(96, "L"), (190, "M"), (999, "h")], "g", "h")
-    for band, (key, y0) in enumerate((("B", 112), ("C", 120), ("V", 132))):
+    c = _backdrop([(176, "L"), (270, "M"), (999, "h")], "g", "h")
+    for band, (key, y0) in enumerate((("B", 192), ("C", 200), ("V", 212))):
         for x in range(W):
-            y = y0 + 15 * math.sin(x / 38 + band * .35) + 6 * math.sin(x / 15)
+            y = y0 + 15 * math.sin((x - 45) / 38 + band * .35) + 6 * math.sin((x - 45) / 15)
             for j in range(9 if band < 2 else 6):
                 c.set(x, round(y) + j, key)
-    _ridge(c, "5", 250, 56, 4)
-    peak(c, 214, 284, 62, 148), peak(c, 52, 290, 66, 126), peak(c, 134, 280, 36, 74), peak(c, 254, 296, 34, 70), peak(c, 6, 300, 34, 76)
-    for side, wide, top in ((-1, 88, 286), (1, 78, 280)):
+    _ridge(c, "5", 330, 56, 4)
+    peak(c, 330, 372, 46, 104), peak(c, 20, 374, 44, 96)
+    peak(c, 259, 364, 62, 148), peak(c, 97, 370, 66, 126), peak(c, 179, 360, 36, 74)
+    for side, wide, top in ((-1, 133, 366), (1, 123, 360)):
         bank = Canvas(W, H)
         for k in range(wide):
             x = k if side < 0 else W - 1 - k
-            for y in range(top + round(k * .12 + 2 * math.sin(k / 6)), top + 30 - k // 9):
-                bank.set(x, y, "6" if y < top + 16 - k // 9 else "e" if (k + y // 2) % 15 > 5 else "g")
+            thin = max(0, k - 45) // 9
+            for y in range(top + round(k * .1 + 2 * math.sin(k / 6)), top + 32 - thin):
+                bank.set(x, y, "6" if y < top + 18 - thin else "e" if (k + y // 2) % 15 > 5 else "g")
         _stamp(c, bank)
-        _foam(c, wide // 2 if side < 0 else W - wide // 2, top + 30, wide // 2 + 8, "6")
-    fir(c, 24, 300, 48), fir(c, 56, 302, 36), fir(c, 246, 296, 50), fir(c, 214, 296, 34)
-    _boat(c, 134, 350, foam="6")
-    for x, y, w in ((206, 350, 44), (18, 366, 50), (88, 388, 24), (232, 392, 26)):
+        _foam(c, wide // 2 if side < 0 else W - wide // 2, top + 32, wide // 2 + 8, "6")
+    fir(c, 24, 378, 40), fir(c, 69, 380, 48), fir(c, 101, 382, 36), fir(c, 338, 374, 42), fir(c, 291, 376, 50), fir(c, 259, 376, 34)
+    _boat(c, 179, 430, foam="6")
+    for x, y, w in ((251, 430, 44), (63, 446, 50), (133, 474, 24), (300, 478, 30), (12, 420, 34)):
         rock(c, x, y, w, 11, 6, "6eg"), _foam(c, x + w // 2, y + 18, w // 2 + 6, "h")
-    _scatter(c, "6", 130, 420, 46, 9)
+    _scatter(c, "6", 220, 510, 60, 9)
     return _still(c)
 
 
 def volcano_view():
-    """The mouth of the Kraken: volcanoes awake, and somebody at the spa."""
-    c = _backdrop([(110, "x"), (178, "r"), (232, "i"), (999, "j")], "s", "t")
-    _cloud(c, 204, 116, 17, "k"), _cloud(c, 160, 96, 13, "k"), _cloud(c, 238, 92, 12, "k"), _cloud(c, 46, 158, 11, "k")
-    _ridge(c, "w", 262, 40, 3)
-    volcano(c, 196, 288, 76, 150, 1), volcano(c, 46, 294, 58, 108, 2)
-    columns(c, 212, 300, [(0, 0, 26), (1, -.6, 40), (2, 0, 30), (3, -.6, 52), (4, 0, 38), (5, -.6, 58), (6, 0, 34)], 10)
-    columns(c, -4, 306, [(0, -.6, 50), (1, 0, 34), (2, -.6, 40), (3, 0, 22), (4, 0, 14), (5, .4, 8)], 10)
-    _foam(c, 30, 308, 40, "z"), _foam(c, 242, 302, 42, "z")
-    _scatter(c, "yi", 130, 300, 30, 6)
+    """The mouth of the Kraken: volcanoes awake. The Kraken at the spa is its own sprite, laid over at (173, 432)."""
+    c = _backdrop([(190, "x"), (258, "r"), (312, "i"), (999, "j")], "s", "t")
+    _cloud(c, 249, 200, 17, "k"), _cloud(c, 200, 180, 13, "k"), _cloud(c, 300, 178, 12, "k"), _cloud(c, 91, 238, 11, "k"), _cloud(c, 30, 210, 12, "k")
+    _ridge(c, "w", 342, 40, 4)
+    volcano(c, 241, 368, 76, 150, 1), volcano(c, 91, 374, 58, 108, 2)
+    columns(c, 257, 380, [(0, 0, 26), (1, -.6, 40), (2, 0, 30), (3, -.6, 52), (4, 0, 38), (5, -.6, 58), (6, 0, 34),
+                          (7, -.6, 66), (8, 0, 48), (9, -.6, 72), (10, 0, 56), (11, -.6, 78)], 10)
+    columns(c, -4, 386, [(0, -.6, 74), (1, 0, 58), (2, -.6, 66), (3, 0, 44), (4, -.6, 50), (5, 0, 34), (6, -.6, 40), (7, 0, 22),
+                         (8, 0, 14), (9, .4, 8)], 10)
+    _foam(c, 45, 388, 60, "z"), _foam(c, 305, 382, 60, "z")
+    for x, y, r in ((114, 430, 5), (100, 444, 4), (240, 422, 4), (252, 438, 5), (122, 452, 4)):  # hot bubbles
+        for j in range(-r, r):
+            for i in range(-r, r):
+                if math.hypot(i + .5, j + .5) < r:
+                    c.set(x + i, y + j, "z" if math.hypot(i + 2, j + 2) < r * .6 else "t")
+    _scatter(c, "yi", 210, 380, 40, 6)
     return _still(c)

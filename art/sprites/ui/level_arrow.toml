@@ -1,0 +1,86 @@
+# Choice of the level: to the next one, on a dark plate that reads on snow and on fire. Drawn for the left, mirrored
+# for the right. `off`: there is nothing beyond.
+size = [35, 45]
+pivot = [17, 22]
+[parts.plate]
+grid = """
+...kkkkkkkkkkkkkkkkkkkkkkkkkkk...
+..kkkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.
+..kkkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+...kkkkkkkkkkkkkkkkkkkkkkkkkkk...
+"""
+[parts.on]
+outline = ""
+grid = """
+.........66666
+........66666.
+.......66666..
+......66666...
+.....66666....
+....66666.....
+...66666......
+..66666.......
+.66666........
+66666.........
+.66666........
+..66666.......
+...66666......
+....66666.....
+.....66666....
+......66666...
+.......66666..
+........66666.
+.........66666
+"""
+[parts.off]
+like = "on"
+swap = { 6 = "1" }
+[animations.idle]
+fps = 6
+frames = [
+  [["plate", 1, 1], ["on", 9, 13]],
+]
+[animations.off]
+fps = 6
+frames = [
+  [["plate", 1, 1], ["off", 9, 13]],
+]

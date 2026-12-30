@@ -1,0 +1,128 @@
+# Choice of the level 3 (D-048).
+fjord = [
+  ".",
+]
+size = [360, 480]
+origin = [0, 0]
+[[ground]]
+sprite = "views/kraken_mouth"
+at = [0, -108]
+[[ground]]
+sprite = "enemies/kraken"
+at = [173, 324]
+animation = "down"
+[[ui]]
+sprite = "ui/back"
+at = [59, 32]
+[[ui]]
+text = "SCEGLI IL LIVELLO"
+at = [180, 28]
+align = "centre"
+[[ui]]
+text = "24"
+at = [291, 28]
+align = "right"
+[[ui]]
+sprite = "ui/ruby"
+at = [300, 32]
+[[ui]]
+text = "BOCCA DEL KRAKEN"
+at = [180, 54]
+align = "centre"
+scale = 2
+[[ui]]
+sprite = "ui/level_arrow"
+at = [67, 258]
+animation = "idle"
+[[ui]]
+sprite = "ui/level_arrow"
+at = [293, 258]
+flip = true
+animation = "off"
+[[ui]]
+sprite = "ui/level_dot"
+at = [166, 86]
+animation = "idle"
+[[ui]]
+sprite = "ui/level_dot"
+at = [180, 86]
+animation = "idle"
+[[ui]]
+sprite = "ui/level_dot"
+at = [194, 86]
+animation = "current"
+[[ui]]
+plane = "k"
+rect = [61, 358, 76, 84]
+[[ui]]
+sprite = "ui/level_easy"
+at = [99, 376]
+animation = "idle"
+[[ui]]
+text = "Facile"
+at = [99, 394]
+font = "skald"
+align = "centre"
+colour = "6"
+outline = "K"
+[[ui]]
+text = "1"
+at = [97, 419]
+align = "right"
+colour = "6"
+outline = "K"
+[[ui]]
+sprite = "ui/ruby"
+at = [107, 423]
+[[ui]]
+sprite = "ui/won"
+at = [126, 369]
+[[ui]]
+plane = "k"
+rect = [142, 358, 76, 84]
+[[ui]]
+sprite = "ui/level_medium"
+at = [180, 376]
+animation = "idle"
+[[ui]]
+text = "Medio"
+at = [180, 394]
+font = "skald"
+align = "centre"
+colour = "6"
+outline = "K"
+[[ui]]
+text = "2"
+at = [178, 419]
+align = "right"
+colour = "6"
+outline = "K"
+[[ui]]
+sprite = "ui/ruby"
+at = [188, 423]
+[[ui]]
+sprite = "ui/won"
+at = [207, 369]
+[[ui]]
+plane = "j"
+rect = [223, 358, 76, 84]
+[[ui]]
+sprite = "ui/level_hard"
+at = [261, 376]
+animation = "on_gold"
+[[ui]]
+text = "Difficile"
+at = [261, 394]
+font = "skald"
+align = "centre"
+colour = "K"
+outline = ""
+[[ui]]
+text = "3"
+at = [259, 419]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+sprite = "ui/ruby"
+at = [269, 423]

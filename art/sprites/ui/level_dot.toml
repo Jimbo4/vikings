@@ -1,0 +1,31 @@
+# Choice of the level: one dot each. The current one is larger, not only of another colour.
+size = [11, 11]
+pivot = [5, 5]
+[parts.current]
+grid = """
+..jjj..
+.jjjjj.
+jjjjjjj
+jjjjjjj
+jjjjjjj
+.jjjjj.
+..jjj..
+"""
+[parts.other]
+grid = """
+.333.
+33333
+33333
+33333
+.333.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["other", 3, 3]],
+]
+[animations.current]
+fps = 6
+frames = [
+  [["current", 2, 2]],
+]

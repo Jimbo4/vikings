@@ -1,0 +1,61 @@
+# Choice of the level 2 (D-048). Closed: the picture in the shade, the lock and what to win.
+fjord = [
+  ".",
+]
+size = [270, 480]
+origin = [0, 0]
+[[ground]]
+sprite = "views/ice_sea"
+at = [-45, -108]
+multiply = [0.42, 0.4, 0.55]
+[[ui]]
+sprite = "ui/back"
+at = [14, 32]
+[[ui]]
+text = "SCEGLI IL LIVELLO"
+at = [135, 28]
+align = "centre"
+[[ui]]
+text = "24"
+at = [246, 28]
+align = "right"
+[[ui]]
+sprite = "ui/ruby"
+at = [255, 32]
+[[ui]]
+text = "MARE DI GHIACCIO"
+at = [135, 54]
+align = "centre"
+scale = 2
+[[ui]]
+sprite = "ui/level_arrow"
+at = [22, 258]
+animation = "idle"
+[[ui]]
+sprite = "ui/level_arrow"
+at = [248, 258]
+flip = true
+animation = "idle"
+[[ui]]
+sprite = "ui/level_dot"
+at = [121, 86]
+animation = "idle"
+[[ui]]
+sprite = "ui/level_dot"
+at = [135, 86]
+animation = "current"
+[[ui]]
+sprite = "ui/level_dot"
+at = [149, 86]
+animation = "idle"
+[[ui]]
+plane = "k"
+rect = [14, 358, 242, 84]
+[[ui]]
+sprite = "ui/lock"
+at = [135, 380]
+[[ui]]
+text = "Prima vinci Fiordo di casa"
+at = [135, 410]
+font = "skald"
+align = "centre"

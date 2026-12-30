@@ -7,10 +7,15 @@
 2. [x] Ansuz in tre misure, `bindrunes/odin_spear`, `bindrunes/open_sky`, `tree/node_big_clan`: approvati da QA ed esportati.
    - **Colore delle rune (D-050):** dato unico in `art/runes.toml`, esportato in `game/assets/runes.json` (`{"kenaz": "#d23a47", ...}`). Lo usano già le tessere.
    - [ ] Quando DEV ha tolto gli archi: cancellare `sprites/effects/elite_*` e i file esportati.
-3. [x] Tavola di prova dei tre mondi a caselle da 32 px e tre illustrazioni: sorgenti in `sprites/next`, non esportati. **Fermo in attesa del via di GM.**
-   - Si vede con `uv run pix scene world_spring` (`world_winter`, `world_volcano`, `view_1..3`), da `art/`.
-   - Da fare dopo il via: spiaggia, lastre di ghiaccio, animazioni di petali, neve, bolle e fumo; frecce grandi; riduzione degli sprite oltre A-08 (otto torri di 1-4 px in altezza; barca, corvo, nave scudata, sciamano, brulotto e draghetto in larghezza).
-   - In grigio alcuni nemici hanno quasi il valore dell'acqua: ammiraglia e contrabbandiere nel mondo 2, brulotto e draghetto nell'1. Li staccano contorno e schiuma: da rivedere insieme alla riduzione.
+3. [x] Tavola di prova dei tre mondi: approvata da GM (correzioni in fondo a `docs/m2.md`).
+4. [x] **Scelta del livello (T1), esportata.** Riferimenti: `uv run pix scene level_choice_1` (schermo corto), `_2`, `_3` (lungo), `_locked`, `_tablet`.
+   - `views/home_fjord`, `views/ice_sea`, `views/kraken_mouth`: 360x640. Orizzontale: centrate. Verticale: la riga 466 dell'illustrazione coincide con il bordo superiore dei pannelli, così barca e Kraken restano sempre visibili. Se lo schermo è più grande, fuori si continua con il colore della prima e dell'ultima riga.
+   - Il Kraken è lo sprite animato `enemies/kraken` (`down`), 34 px sopra i pannelli e 7 a sinistra del centro.
+   - `ui/level_arrow` 35x45: `idle` e `off` (oltre non c'è nulla), specchiata per la destra. `ui/level_dot`: `idle` e `current`.
+   - Oro solo sulla difficoltà consigliata, con le fiamme `on_gold`. Livello chiuso: illustrazione moltiplicata per (0.42, 0.40, 0.55), `ui/lock` e cosa vincere.
+   - [ ] Quando DEV ha cambiato schermata: cancellare le scene `level_card*`.
+5. [ ] T2, in quest'ordine: scogliere della primavera senza verde; lastre come zattere (D-051); spiagge; dettagli animati; sprite entro A-08 e più stacco dall'acqua; tavola finale. Tutto in `sprites/next`: si esporta quando DEV ha le caselle da 32 px.
+   - Si vede con `uv run pix scene world_spring` (`world_winter`, `world_volcano`), da `art/`.
 4. [ ] Dopo il via: tutti i terreni, lastre, zattere, rive, dettagli animati.
 
 **Fatto, gruppo C (`docs/m2.md`):** tutto disegnato ed esportato. Scene: `kraken_up`, `kraken_down`, `kraken_side`, `kraken_beaten`, `level_card_kraken`. Suoni in `sounds/kraken.toml` e `sounds/shots.toml`.
