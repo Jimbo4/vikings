@@ -6,9 +6,12 @@
 - [x] 1) solo il Lanciere, 5 monete, torri dei Guardiani estratte dal seme; via la mano
 - [x] 2) 20 ondate, volanti dalla 4, immersioni dalla 8, élite a caso con garanzia
 - [x] 3) rotte casuali, mappe nuove, zattere dopo la prima torre
-- [x] 4) via il conto alla rovescia, ritmo al 75%; poi avvisare QA (t7)
-- [x] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; poi avvisare GM (t6)
-- [ ] 6) pannello unico, livelli a rettangoli, Yggdrasil, Edda perduta: dopo le schermate di ART approvate
+- [x] 4) via il conto alla rovescia, ritmo al 75%; QA avvisato
+- [x] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; GM avvisato
+- [ ] 6a) pannello unico in basso (`panel`, `panel_pause`, `panel_tower`)
+- [ ] 6b) livelli a rettangoli (`level_cards*`), via la carta nautica
+- [ ] 6c) Yggdrasil che si scopre (`tree_1`-`3`), `TREE_SEASON` alzato, via la riassegnazione
+- [ ] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
 - [ ] 7) prova finale unica: avvio vero e browser
 
 **Prossimo passo:** il primo passo senza segno qui sopra. I valori di oro e vita li corregge QA dopo il passo 4.
@@ -31,7 +34,7 @@
 - Torri di un livello: `towers` (da subito); quelle dei Guardiani le estrae `Loadout.entrust` dal seme, tra tutte le possedute. `guardian.answers` nel livello e `answers` nella torre dicono a quale quota rispondono; `ContentChecks` rifiuta volanti e immersioni prima della risposta (`SimWaves.threat_from`).
 - Rotte: `src/sim/sim_routes.gd` trova i modi diversi di passare intorno a ogni isola (zattere e ghiaccio compresi, al massimo 6 isole), `SimGrid.ways` li tiene pronti, `SimWaves._choose_way` li sorteggia. Un nemico tiene la sua rotta (`enemy.way`) fino in fondo. `Simulation.routes()` le dà tutte, la più breve per prima.
 - Volanti: linea retta tra due colonne a caso, escluse le due per lato (`FLIGHT_MARGIN`).
-- Ritmo: `pace` in `rules.json` (secondi di partita per secondo vero). `summary()["seconds"]` è già tempo vero a velocità normale. Durate e cadenze nei dati restano in secondi di partita.
+- Ritmo: `pace` in `rules.json` (secondi di partita per secondo vero). `summary()["seconds"]` è già tempo vero a velocità normale. Nei dati durate, cadenze e velocità restano in secondi di partita; ogni numero mostrato passa da `RealTime.of` (`src/ui/real_time.gd`), che lo converte a tempo vero.
 - Tra due ondate il tempo della partita scorre, ma quando non succede più nulla `Simulation.step(n)` salta in un colpo: riprendere una partita lasciata ferma non costa nulla.
 - Le regole delle rune sono in `src/sim/sim_runes.gd`.
 - Salvataggio: una partita nuova sostituisce quella in corso alla prima ondata, senza avviso; quella ripresa parte in pausa. Se cambiano i dati del gioco la partita in corso si scarta, progressi e rubini restano. Test e strumenti impostano `SaveGame.file`, per non toccare il file del giocatore.

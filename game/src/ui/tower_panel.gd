@@ -124,8 +124,8 @@ func _show_values(tower: Tower) -> void:
 	_raft_note.text = tr("ui.raft_reach").format({"share": roundi(s.content.rules["raft_reach"] * 100.0)}) if is_on_raft else ""
 	var grades: Array = s.content.towers[tower.type]["grades"]
 	var next_grade: int = mini(tower.grade + 1, grades.size())
-	var now: Dictionary = _values_of(tower.profile, grades[tower.grade - 1])
-	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons, is_on_raft), grades[next_grade - 1])
+	var now: Dictionary = _values_of(tower.profile, grades[tower.grade - 1], s.content)
+	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons, is_on_raft), grades[next_grade - 1], s.content)
 	for value: String in _values:
 		var parts: Array = _values[value]
 		parts[1].text = UiKit.number(now[value])
@@ -134,8 +134,8 @@ func _show_values(tower: Tower) -> void:
 
 
 ## What the tower really does, runes and raft included.
-static func _values_of(profile: ShotProfile, grade: Dictionary) -> Dictionary:
-	return {"damage": roundf(profile.damage), "range": snappedf(profile.attack_range, 0.1), "cooldown": grade["cooldown"]}
+static func _values_of(profile: ShotProfile, grade: Dictionary, content: Content) -> Dictionary:
+	return {"damage": roundf(profile.damage), "range": snappedf(profile.attack_range, 0.1), "cooldown": RealTime.of(content, "cooldown", grade["cooldown"])}
 
 
 static func _next(now: Dictionary, next: Dictionary, value: String) -> String:

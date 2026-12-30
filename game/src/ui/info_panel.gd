@@ -49,10 +49,10 @@ func refresh() -> void:
 
 
 ## `numbers` is the text of a rune with blanks, `level` what goes into them.
-static func fill(numbers: String, level: Dictionary) -> String:
+static func fill(numbers: String, level: Dictionary, content: Content) -> String:
 	var values: Dictionary = {}
 	for key: String in level:
-		values[key] = "%d%%" % roundi(level[key] * 100.0) if key in SHARES else UiKit.number(level[key])
+		values[key] = "%d%%" % roundi(level[key] * 100.0) if key in SHARES else UiKit.number(RealTime.of(content, key, level[key]))
 	if level.has("armor_factor"):
 		# The text tells what is left out.
 		values["armor_factor"] = "%d%%" % roundi((1.0 - level["armor_factor"]) * 100.0)
@@ -73,7 +73,7 @@ func _explain_tower(type: String, cost: int) -> void:
 	LayerMarks.create(_page, Vector2(marks + (layers.size() - 1) * LayerMarks.STEP / 2.0, 12), layers)
 	var y: float = _write(23.0, tr("tower.%s.short" % type))
 	var profile: ShotProfile = ShotProfile.build(s.content, type, 1, [] as Array[String], s.boons, false)
-	var values: Dictionary = {"damage": roundf(profile.damage), "cooldown": data["grades"][0]["cooldown"], "range": snappedf(profile.attack_range, 0.1)}
+	var values: Dictionary = {"damage": roundf(profile.damage), "cooldown": RealTime.of(s.content, "cooldown", data["grades"][0]["cooldown"]), "range": snappedf(profile.attack_range, 0.1)}
 	# After two lines of text the rest stands closer.
 	var gap: float = 5.0 if y <= 23.0 + LINE else 2.0
 	for value: String in NUMBERS:
@@ -98,7 +98,7 @@ func _explain_rune(id: String) -> void:
 	for i: int in levels.size():
 		for copy: int in i + 1:
 			Icon.create(_page, Vector2(LEFT + 4.0 + copy * 10.0, y + 4.0), "runes_small/" + id)
-		UiKit.line(_page, Vector2(LEFT + 24.0, y), fill(tr("rune.%s.numbers" % id), levels[i]))
+		UiKit.line(_page, Vector2(LEFT + 24.0, y), fill(tr("rune.%s.numbers" % id), levels[i], _battle.simulation.state.content))
 		y += LINE + 3.0
 
 

@@ -179,6 +179,14 @@ func test_explanations_fit_the_panel() -> void:
 	_close()
 
 
+## The clock of the player, not the one of the match.
+func test_numbers_in_real_time() -> void:
+	var content: Content = content_with({"rules.pace": 0.5})
+	equal([RealTime.of(content, "cooldown", 1.2), RealTime.of(content, "speed", 1.2), RealTime.of(content, "damage", 1.2)], [2.4, 0.6, 1.2], "seconds, speed and the rest")
+	var numbers: String = InfoPanel.fill("{dps} {duration} {damage_ratio}", {"dps": 2.0, "duration": 2.5, "damage_ratio": 0.2}, content)
+	equal(numbers, "1 5 20%", "a rune")
+
+
 func test_undo_the_last_placement() -> void:
 	_open()
 	var before: int = _battle.simulation.state_hash()
