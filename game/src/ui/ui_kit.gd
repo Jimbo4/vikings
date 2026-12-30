@@ -120,6 +120,14 @@ static func button(parent: Control, rect: Rect2, action: Callable, variation: St
 	return result
 
 
+## The cross in the corner of every card of the bottom panel, on the line of a title at `y`.
+static func close_button(parent: Control, action: Callable, y: float = 8.0) -> Button:
+	var result: Button = button(parent, Rect2(BattleLayout.WIDTH - TOUCH, y - 8.0, TOUCH, TOUCH), action)
+	result.name = "close"
+	Icon.create(result, Vector2(17, 12), "close")
+	return result
+
+
 static func panel(parent: Control, rect: Rect2, tint: Color, bleed: float = 0.0) -> Panel:
 	var result := Panel.new()
 	result.add_theme_stylebox_override("panel", plane(tint, bleed))

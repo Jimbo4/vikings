@@ -93,12 +93,18 @@ func _tell_fusion(piece: Placement) -> void:
 
 
 func _press(pos: Vector2) -> void:
-	if _battle.paused or _battle.voices.touch(pos) or not _battle.layout.in_field(pos):
+	if _battle.paused or _battle.is_on_panel(pos):
 		return
-	var cell: Vector2i = _battle.layout.cell_at(pos)
-	var was_open: bool = _battle.selected != null or _battle.explained != null or _battle.wave_explained or _battle.selected_raft != SimGrid.NO_CELL
+	var was_open: bool = _battle.has_card()
+	# An open card is closed by any touch out of it, before the vikings can answer.
+	if not was_open and _battle.voices.touch(pos):
+		return
 	_battle.cancel()
-	if _battle.simulation.state.tower_at.has(cell):
+	var cell: Vector2i = _battle.layout.cell_at(pos) if _battle.layout.in_field(pos) else SimGrid.NO_CELL
+	if cell == SimGrid.NO_CELL:
+		if was_open:
+			_battle.sounds.play("ui_close")
+	elif _battle.simulation.state.tower_at.has(cell):
 		_battle.selected = _battle.simulation.state.tower_at[cell]
 		_battle.sounds.play("ui_open")
 	elif _battle.has_news(cell):

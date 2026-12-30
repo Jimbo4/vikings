@@ -415,6 +415,21 @@ func cancel() -> void:
 	_panels.notice.dismiss()
 
 
+## A tower, a card of the shop, a raft or the next wave is being looked at in the bottom panel.
+func has_card() -> bool:
+	return selected != null or explained != null or wave_explained or selected_raft != SimGrid.NO_CELL
+
+
+func close_card() -> void:
+	cancel()
+	sounds.play("ui_close")
+
+
+## True on the bottom panel, with whatever it shows.
+func is_on_panel(pos: Vector2) -> bool:
+	return _panels.covers(pos)
+
+
 func undo() -> void:
 	cancel()
 	play({"type": "undo"})

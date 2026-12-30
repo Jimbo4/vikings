@@ -1,8 +1,7 @@
 class_name TowerPanel
 extends Control
 ## Bottom panel for a tower already built: what it does now and after the upgrade, a line
-## for each rune, sale and upgrade, or the choice of the rune to replace. Touching the
-## field elsewhere closes it.
+## for each rune, sale and upgrade, or the choice of the rune to replace.
 
 const VALUES: Dictionary = {"damage": 59.0, "cooldown": 122.0, "range": 196.0}
 const TEXT_LEFT := 54.0
@@ -23,6 +22,9 @@ var _details := Control.new()
 var _exchange_shown: Array = []
 ## What the details were written for, to write them again only when it changes.
 var _shown: Array = []
+var _close: Button
+## Where the title of the details is: below zero they also cover some of the beach.
+var _title_y: float = 0.0
 
 
 func setup(battle: Battle) -> void:
@@ -34,6 +36,7 @@ func setup(battle: Battle) -> void:
 	_figure = Icon.create(self, Vector2(25, 39), "")
 	for i: int in 4:
 		_grades.append(UiKit.panel(self, Rect2(10 + i * 8, 43, 6, 6), Color.WHITE))
+	_close = UiKit.close_button(self, battle.close_card)
 
 
 func refresh() -> void:
@@ -53,6 +56,12 @@ func refresh() -> void:
 		_show_exchange(tower)
 	else:
 		_show_details(tower)
+	_close.position.y = 0.0 if _exchange.visible else _title_y - 8.0
+
+
+## The part of the card over the beach, empty when there is none.
+func over_the_beach() -> Rect2:
+	return Rect2(0.0, _title_y - 6.0, BattleLayout.WIDTH, 6.0 - _title_y) if _details.visible and _title_y < 0.0 else Rect2()
 
 
 func _show_details(tower: Tower) -> void:
@@ -79,16 +88,17 @@ func _show_details(tower: Tower) -> void:
 	if ice != "":
 		news.append([ice, Palette.ICE])
 	var y: float = minf(6.0 + loose, _battle.layout.gap * 2.0 + _battle.layout.below - news.size() * LINE + 4.0)
+	_title_y = y
 	if y < 0.0:
-		UiKit.panel(_details, Rect2(0.0, y - 6.0, BattleLayout.WIDTH, 12.0 - y), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
+		UiKit.panel(_details, over_the_beach().grow_side(SIDE_BOTTOM, 6.0), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	var title: String = tr("tower.%s.name" % tower.type)
 	UiKit.title(_details, Vector2(TEXT_LEFT, y), title)
 	var layers: Array = s.content.towers[tower.type]["attack"]["targets"]
 	LayerMarks.create(_details, Vector2(TEXT_LEFT + UiKit.text_width(title.to_upper(), UiKit.SAGA) + 10.0 + (layers.size() - 1) * LayerMarks.STEP / 2.0, y + 4.0), layers)
-	# The first row of the shop is hidden: the coins are needed here too.
-	UiKit.title(_details, Vector2(258, y), str(s.gold), UiKit.RIGHT)
-	Icon.create(_details, Vector2(265, y + 4.0), "coin")
 	y += LINE
+	# The first row of the shop is hidden: the coins are needed here too.
+	UiKit.title(_details, Vector2(247, y), str(s.gold), UiKit.RIGHT)
+	Icon.create(_details, Vector2(254, y + 4.0), "coin")
 	UiKit.line(_details, Vector2(TEXT_LEFT, y), tr("tower.%s.desc" % tower.type)).modulate = Palette.STONE_LIGHT
 	for line: Array in news:
 		y += LINE
@@ -165,7 +175,7 @@ func _show_exchange(tower: Tower) -> void:
 	UiKit.title(_exchange, Vector2(54, 8), tr("ui.take_rune" if taking else "ui.replace"))
 	UiKit.line(_exchange, Vector2(54, 20), tr("ui.take_rune_note" if taking else "ui.replace_note")).modulate = Palette.STONE_LIGHT
 	if not taking:
-		Icon.create(_exchange, Vector2(252, 14), "runes/" + _battle.replacing)
+		Icon.create(_exchange, Vector2(224, 14), "runes/" + _battle.replacing)
 	for i: int in tower.runes.size():
 		var place := Rect2(54 + i * 72, 36, 70, 56)
 		var button: Button = UiKit.button(_exchange, place, (_battle.take_rune if taking else _battle.replace_rune).bind(i), "SoftButton")

@@ -128,6 +128,65 @@ func test_light_shows_where_the_piece_falls() -> void:
 	_close()
 
 
+## The bottom panel hides pause, speed and next wave: any touch out of a card gives them back,
+## and so does its cross.
+func test_every_card_closes_with_a_touch() -> void:
+	for size: Vector2i in [Vector2i(270, 585), Vector2i(270, 480), Vector2i(360, 480)]:
+		_open(size)
+		_battle.start(content_with(), "fjord_02", 1)
+		var s: SimState = _battle.simulation.state
+		s.gold = 1000
+		s.runes.assign(["isa"])
+		_battle.play({"type": "build", "tower": "spearman", "cell": Vector2i(5, 6)})
+		s.rafts.assign(["single", "single", "single"])
+		_battle.play({"type": "place_raft", "raft": 0, "cell": Vector2i(5, 1), "rotation": 0})
+		s.tower_at[Vector2i(5, 6)].runes.assign(["kenaz", "isa", "hagalaz"])
+		SimCommands.refresh_profiles(s)
+		_battle.simulation.take_events()
+		_play(1.0)
+		var panel: Rect2 = _battle.layout.panel
+		var shore: Rect2 = _battle.layout.shore
+		var viking: Vector2 = _battle.voices.head_of("viking_09") + Vector2(0, 6)
+		var cards: Dictionary[String, Callable] = {
+			"tower": _tap_cell.bind(Vector2i(5, 6)), "slab": _tap_cell.bind(Vector2i(5, 1)),
+			"tower of the shop": _tap_button.bind("towers/spearman"), "rune": _tap_button.bind("runes/isa"),
+		}
+		for card: String in cards:
+			var out: Array[Vector2] = [Vector2(panel.position.x + 135, 5), Vector2(panel.position.x + 200, shore.position.y + 1), _cell(Vector2i(5, 3)), viking]
+			for pos: Vector2 in out:
+				cards[card].call()
+				_battle.advance(0.0)
+				check(_battle.has_card() and not _battle._panels.hud.visible, "%s opens at %s" % [card, size])
+				_check_close(card)
+				if _battle.is_on_panel(pos):
+					_battle.cancel()
+					continue
+				_player.tap(pos)
+				check(not _battle.has_card() and _battle._panels.hud.visible, "%s closed by a touch at %s of %s" % [card, pos, size])
+			cards[card].call()
+			_battle.advance(0.0)
+			_player.tap(Vector2(panel.position.x + 60, panel.end.y - 1))
+			check(_battle.has_card(), card + ": a touch on the card itself")
+			_tap_button("close")
+			check(not _battle.has_card(), card + ": the cross")
+		_close()
+
+
+## The cross can be touched, in the corner, and no text is under its sign.
+func _check_close(card: String) -> void:
+	for panel: Control in [_battle._panels.tower, _battle._panels.raft, _battle._panels.info]:
+		if not panel.visible:
+			continue
+		var close: Button = panel.get_node("close")
+		check(minf(close.size.x, close.size.y) >= UiKit.TOUCH and close.get_global_rect().end.x == _battle.layout.panel.end.x, card + ": the cross is in the corner")
+		var mark := Rect2(close.global_position + Vector2(11, 6), Vector2(12, 12))
+		for label: Label in panel.find_children("*", "Label", true, false):
+			if label.is_visible_in_tree() and label.horizontal_alignment != HORIZONTAL_ALIGNMENT_CENTER:
+				var width: float = minf(UiKit.text_width(label.text, label.get_theme_font("font")), 246.0)
+				var from: float = label.global_position.x if label.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT else label.get_global_rect().end.x - width
+				check(not mark.intersects(Rect2(from, label.global_position.y, width, 8.0)), "%s: \"%s\" under the cross" % [card, label.text])
+
+
 ## G-32: a touch explains and buys nothing, a drag buys and explains nothing.
 func test_touch_explains_and_drag_buys() -> void:
 	_open()

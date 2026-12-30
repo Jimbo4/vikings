@@ -21,11 +21,7 @@ func setup(battle: Battle) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_page)
-	var close: Button = UiKit.button(self, Rect2(BattleLayout.WIDTH - UiKit.TOUCH, 0, UiKit.TOUCH, UiKit.TOUCH), func() -> void:
-		battle.cancel()
-		battle.sounds.play("ui_close"))
-	close.name = "close"
-	Icon.create(close, Vector2(17, 12), "close")
+	UiKit.close_button(self, battle.close_card)
 
 
 func refresh() -> void:
