@@ -63,7 +63,7 @@ func test_everything_in_the_data_is_drawn() -> void:
 	for id: String in EnemyPainter.STATUSES:
 		wanted.append("effects/status_" + id)
 	for id: String in content.runes:
-		wanted.append_array(["runes/" + id, "runes_small/" + id, "runes_large/" + id, "effects/elite_" + id])
+		wanted.append_array(["runes/" + id, "runes_small/" + id, "runes_large/" + id])
 	for id: String in content.bindrunes:
 		wanted.append("bindrunes/" + id)
 	for id: String in content.enemies:

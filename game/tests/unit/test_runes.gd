@@ -57,8 +57,10 @@ func _sailed(content: Content, tower: String, runes: Array) -> float:
 	return enemy.pos.y
 
 
-func _cooldown(content: Content, tower: String, runes: Array[String]) -> float:
-	return ShotProfile.build(content, tower, 1, runes).cooldown_ticks
+func _is_quicker_or_farther(content: Content, tower: String, runes: Array[String], than: Array[String]) -> bool:
+	var profile: ShotProfile = ShotProfile.build(content, tower, 1, runes)
+	var other: ShotProfile = ShotProfile.build(content, tower, 1, than)
+	return profile.cooldown_ticks < other.cooldown_ticks or profile.attack_range > other.attack_range
 
 
 ## G-05: no pair is worse than one of its runes, and it differs from both.
@@ -88,9 +90,10 @@ func test_pairs_add_up() -> void:
 					if _sailed(content, tower, [first, second]) < _sailed(content, tower, [other]) - 0.1:
 						different["laguz"] = true
 					different[other] = different.has(other) or other == "laguz"
-				if first == "raidho" or second == "raidho":
-					var other: String = first if second == "raidho" else second
-					if _cooldown(content, tower, [first, second]) < _cooldown(content, tower, [other]):
+				# What the range and the rate add is not always seen in a still scene.
+				for i: int in 2:
+					var other: String = [first, second][i]
+					if [first, second][1 - i] in ["raidho", "ansuz"] and _is_quicker_or_farther(content, tower, [first, second], [other]):
 						different[other] = true
 				check(different.has(first) and different.has(second), "%s: %s+%s is like a single rune" % [tower, first, second])
 
@@ -182,6 +185,31 @@ func test_third_copy_and_replacement() -> void:
 	equal(simulation.apply({"type": "inscribe", "rune": "berkano", "cell": [3, 2], "slot": 0}), "", "replace")
 	equal(simulation.state.towers[0].runes, ["berkano", "isa", "kenaz"] as Array[String], "runes")
 	equal(simulation.state.runes, [] as Array[String], "the old rune is lost")
+
+
+## D-048: double, then two and a half times, also for a ring and a thrown harpoon.
+func test_ansuz_sees_far() -> void:
+	var content: Content = content_with()
+	for tower: String in content.towers:
+		var ranges: Array = [[], ["ansuz"], ["ansuz", "ansuz"]].map(func(runes: Array) -> float:
+			return ShotProfile.build(content, tower, 1, Array(runes, TYPE_STRING, "", null)).attack_range)
+		check(is_equal_approx(ranges[1], ranges[0] * 2.0) and is_equal_approx(ranges[2], ranges[0] * 2.5), "%s: %s" % [tower, ranges])
+	for tower: String in ["spearman", "war_horn", "harpoon"]:
+		var distance: float = content.towers[tower]["grades"][0]["range"]
+		distance = minf(distance * 1.8, 6.9)
+		for runes: Array in [[], ["ansuz"]]:
+			var struck: float = _measure(content, tower, runes, [Vector2(4.5, 6.5 - distance)], 6)["damage"]
+			equal(struck > 0.0, runes.size() == 1, "%s with %s, far away" % [tower, runes])
+
+
+func test_fusions_of_ansuz() -> void:
+	var content: Content = content_with()
+	var hits: Array = [2.0, 5.0].map(func(distance: float) -> float:
+		var events: Array = _measure(content, "spearman", ["ansuz", "uruz"], [Vector2(4.5, 6.5 - distance)], 3)["events"]
+		return events.filter(func(event: Dictionary) -> bool: return event["type"] == "damage")[0]["amount"])
+	check(is_equal_approx(hits[1] / hits[0], 1.4 / 1.16), "8%% more for each cell: %s" % [hits])
+	for case: Array in [[["thurisaz"], 1], [["thurisaz", "ansuz"], 2]]:
+		equal(_measure(content, "spearman", case[0], [AHEAD, AHEAD + Vector2(3.0, 0.0)])["struck"], case[1], "a jump of three cells with %s" % [case[0]])
 
 
 ## D-038: two equal towers with different runes; D-048: three slots from the start.

@@ -3,7 +3,7 @@ extends RefCounted
 ## Draws shots and eagles with the layers of their runes.
 
 const SHOT_BODIES: Dictionary = {"spearman": "spear", "archer": "arrow", "catapult": "boulder", "brazier": "ember", "sacred_oak": "leaf", "harpoon": "harpoon", "shard": "shard"}
-const LAYERS_UNDER: Array[String] = ["laguz", "raidho", "kenaz", "isa", "thurisaz"]
+const LAYERS_UNDER: Array[String] = ["ansuz", "laguz", "raidho", "kenaz", "isa", "thurisaz"]
 const LAYERS_OVER: Array[String] = ["hagalaz", "uruz"]
 const IDLE: Array[String] = ["idle"]
 const LOB_HEIGHT := 26.0

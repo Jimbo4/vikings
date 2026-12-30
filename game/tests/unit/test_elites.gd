@@ -136,6 +136,15 @@ func test_mighty_is_tough_and_slow() -> void:
 	check(scene[1].max_hp > 2000.0 and scene[1].armor > 0.0 and scene[1].speed < 1.0 / SimState.TICK_RATE, "health, armor, speed")
 
 
+## D-048: the spearman reaches 2.5 cells, and sees who is veiled at half of that.
+func test_veiled_is_seen_only_from_close() -> void:
+	for case: Array in [[1.0, [], true], [1.5, [], false], [1.5, ["ansuz"], true]]:
+		var scene: Array = _lab_elite("ansuz", "spearman", case[1])
+		scene[1].pos = Vector2(4.5, 6.5 - case[0])
+		scene[0].step(60)
+		equal(scene[1].hp < scene[1].max_hp, case[2], "at %s cells with %s" % [case[0], case[1]])
+
+
 func test_raidho_finds_another_target() -> void:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
 	Laboratory.add_tower(lab, "catapult", CELL, ["raidho"])

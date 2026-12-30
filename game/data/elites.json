@@ -6,5 +6,6 @@
   "berkano": { "hp_factor": 0.6, "copies": 3 },
   "laguz": { "hp_factor": 1.6, "floats": true, "dive": { "up": 2.0, "down": 2.0 } },
   "raidho": { "hp_factor": 1.6, "dodge": 0.5 },
-  "uruz": { "hp_factor": 3.0, "armor": 6, "speed_factor": 0.7 }
+  "uruz": { "hp_factor": 3.0, "armor": 6, "speed_factor": 0.7 },
+  "ansuz": { "hp_factor": 1.6, "veil": 0.5 }
 }

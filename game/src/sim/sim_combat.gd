@@ -38,7 +38,7 @@ static func pick_target(s: SimState, pos: Vector2, reach: float, targets: int, p
 	var best: Enemy = null
 	for enemy: Enemy in s.enemies:
 		if enemy.alive and enemy.pos.y > TOP_EDGE and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
-				and enemy.pos.distance_to(pos) <= reach and not spared.has(enemy):
+				and enemy.pos.distance_to(pos) <= reach * enemy.sight and not spared.has(enemy):
 			best = enemy
 	return best
 
@@ -128,7 +128,10 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 		chain.armor_scale = profile.volley_factor
 		chain.armor_share = profile.armor_share
 		var origin: Vector2 = tower.eagles[i].pos if profile.swoop else tower.pos
-		var shot: Projectile = _spawn(s, tower.type, profile, origin, target.pos, profile.damage * profile.volley_factor, chain, 1)
+		var damage: float = profile.damage * profile.volley_factor
+		if profile.specials.has("far_strike"):
+			damage *= 1.0 + profile.specials["far_strike"]["per_cell"] * tower.pos.distance_to(target.pos)
+		var shot: Projectile = _spawn(s, tower.type, profile, origin, target.pos, damage, chain, 1)
 		if shot == null:
 			break
 		ids.append(shot.id)

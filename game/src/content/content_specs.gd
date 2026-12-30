@@ -209,6 +209,7 @@ static func _rune() -> Dictionary:
 		"volley": {"levels": _levels({"count": S.integer(2, 9), "damage_factor": _factor(), "spread": S.num(0.0, 3.0)})},
 		"surge": {"levels": _levels({"push": S.num(0.0, 5.0)})},
 		"seek": {"levels": _levels({"range": S.num(0.1, 12.0), "haste": S.num(0.0, 5.0)})},
+		"reach": {"levels": _levels({"reach": S.num(0.0, 5.0)})},
 		"might": {"levels": _levels({"damage_factor": S.num(1.0, 10.0), "armor_factor": _factor()})},
 	})
 
@@ -224,6 +225,9 @@ static func _bindrune() -> Dictionary:
 		"overkill": {"range": S.num(0.1, 12.0)},
 		"many_targets": {"damage_factor": S.num(1.0, 5.0)},
 		"sweep": {"radius": S.num(0.1, 5.0)},
+		# More damage for each cell between the tower and its target.
+		"far_strike": {"per_cell": S.num(0.0, 1.0)},
+		"far_jumps": {"range_factor": S.num(1.0, 20.0)},
 	})
 
 
@@ -243,6 +247,8 @@ static func _elite() -> Dictionary:
 		"copies": [S.integer(1, 9), 1],
 		# How often it avoids a shot that does not follow it.
 		"dodge": [S.num(0.0, 1.0), 0.0],
+		# Share of their range within which the towers see it.
+		"veil": [S.num(0.1, 1.0), 1.0],
 		"dive": [_dive(), {}],
 		# Only boats can do it.
 		"floats": [S.flag(), false],

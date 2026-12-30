@@ -45,6 +45,9 @@ rune.raidho.numbers,"Rate +{haste}, looks for others within {range}","Cadenza +{
 rune.uruz.name,Uruz,Uruz
 rune.uruz.desc,The shot hurts much more and minds armor less.,Il colpo fa molto più danno e sente meno le armature.
 rune.uruz.numbers,"+{damage_factor} damage, ignores {armor_factor} of armor","+{damage_factor} danno, ignora il {armor_factor} dell'armatura"
+rune.ansuz.name,Ansuz,Ansuz
+rune.ansuz.desc,Doubles the range.,Raddoppia la portata.
+rune.ansuz.numbers,Range +{reach},Portata +{reach}
 elite.kenaz.name,Ardent,Ardente
 elite.kenaz.desc,"Fire does nothing to it. Below half of its health it runs.","Immune al fuoco. Sotto metà vita divampa e accelera."
 elite.isa.name,Glacial,Glaciale
@@ -61,6 +64,8 @@ elite.raidho.name,Elusive,Sfuggente
 elite.raidho.desc,"It swerves: shots that do not chase it often miss.","Scarta di lato: i colpi che non inseguono spesso lo mancano."
 elite.uruz.name,Mighty,Possente
 elite.uruz.desc,"Much more health and armor, but slow.","Molta più vita e armatura, ma lento."
+elite.ansuz.name,Veiled,Velato
+elite.ansuz.desc,Towers see it only within half of their range.,Le torri lo vedono solo a metà della loro portata.
 bindrune.unknown.name,???,???
 bindrune.muspell_fan.name,Muspell's Fan,Ventaglio di Muspell
 bindrune.muspell_fan.desc,Three burning shots. Flames that fall close together join into a large patch.,Tre colpi infuocati. Le fiamme che cadono vicine si uniscono in una chiazza grande.
@@ -78,6 +83,10 @@ bindrune.wild_hunt.name,Wild Hunt,Caccia selvaggia
 bindrune.wild_hunt.desc,"A strong shot that chases. If it kills, the damage left goes to the next one.","Un colpo potente che insegue. Se uccide, il danno in eccesso passa al bersaglio successivo."
 bindrune.flock.name,Flock,Stormo
 bindrune.flock.desc,"Three shots that chase, each one a different enemy.","Tre colpi che inseguono, ognuno un nemico diverso."
+bindrune.odin_spear.name,Odin's Spear,Lancia di Odino
+bindrune.odin_spear.desc,"A strong shot from very far. The farther the target, the more it hurts.","Un colpo potente da lontanissimo. Più il bersaglio è lontano, più fa male."
+bindrune.open_sky.name,Open Sky,Cielo aperto
+bindrune.open_sky.desc,"Lightning from afar that jumps, twice as far too.","Un fulmine da lontano che salta, anche lui al doppio della distanza."
 bindrune.long_wave.name,Long Wave,Onda lunga
 bindrune.long_wave.desc,A strong shot that wets and pushes back also who comes right behind.,Un colpo potente che bagna e spinge. Travolge anche chi sta subito dietro.
 enemy.skiff.name,Skiff,Barchino

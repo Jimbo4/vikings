@@ -4,7 +4,7 @@
 
 **In corso:** M2, gruppo T, uscita T1 (`docs/m2.md`, D-048), un commit con push per passo. Il gruppo C (Kraken) è finito tranne i valori: esce insieme.
 - [x] 1) prezzo fisso, tre potenziamenti, via `raft_reach`, Clan numeroso, portata +10% da 7 monete; già qui tre incavi (`rune_slots`) e cadenza di Raidho
-- [ ] 2) Ansuz con élite (`veil`) e fusioni (`odin_spear`, `open_sky`: id concordati con ART)
+- [x] 2) Ansuz con élite (`veil`) e fusioni (`odin_spear`, `open_sky`: id concordati con ART)
 - [ ] 3) fulmine a catena, via `conduct`
 - [ ] 5) via l'armatura (D-049), testi pronti in `docs/m2.md`
 - [ ] 8) mappa del livello 3; poi avvisare QA (t7)

@@ -7,5 +7,7 @@
   "thor_tide": { "runes": ["thurisaz", "laguz"], "effect": "long_discharge", "radius_factor": 1.8 },
   "wild_hunt": { "runes": ["raidho", "uruz"], "effect": "overkill", "range": 3.0 },
   "flock": { "runes": ["raidho", "berkano"], "effect": "many_targets", "damage_factor": 1.2 },
-  "long_wave": { "runes": ["laguz", "uruz"], "effect": "sweep", "radius": 1.2 }
+  "long_wave": { "runes": ["laguz", "uruz"], "effect": "sweep", "radius": 1.2 },
+  "odin_spear": { "runes": ["ansuz", "uruz"], "effect": "far_strike", "per_cell": 0.08 },
+  "open_sky": { "runes": ["ansuz", "thurisaz"], "effect": "far_jumps", "range_factor": 2.0 }
 }

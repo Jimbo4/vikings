@@ -96,6 +96,9 @@ rune.raidho.good.01,Doesn't waste shots on the dead,Non spreca colpi su chi è g
 rune.raidho.bad.01,Doesn't make a single shot stronger,Non rende più forte il singolo colpo
 rune.uruz.good.01,Goes well with every tower,Sta bene su ogni torre
 rune.uruz.bad.01,No special effect,Nessun effetto speciale
+rune.ansuz.short,Odin sees everything: the range of the tower doubles.,Odino vede tutto: la portata della torre raddoppia.
+rune.ansuz.good.01,Best on towers that see little,Ottima sulle torri che vedono poco
+rune.ansuz.bad.01,Adds no damage,Non aggiunge danno
 enemy.shaman_boat.short,Heals the boats around it. Sink it first.,Cura le barche intorno. Affondala per prima.
 enemy.smuggler.short,A Guardian with a big hull.,Un Guardiano dallo scafo grosso.
 enemy.flagship.short,A Guardian covered in shields.,Un Guardiano coperto di scudi.
@@ -107,6 +110,8 @@ bindrune.aurora.numbers,Between frozen enemies the jump is {range_factor} times 
 bindrune.thor_tide.numbers,On the water it reaches {radius_factor} times as far,Sull'acqua arriva {radius_factor} volte più lontano
 bindrune.wild_hunt.numbers,Looks for the next one within {range} cells,Cerca il successivo entro {range} caselle
 bindrune.flock.numbers,Each shot: {damage_factor} of the damage of Berkano,Ogni colpo: {damage_factor} del danno di Berkano
+bindrune.odin_spear.numbers,+{per_cell} damage for each cell of distance,+{per_cell} di danno per ogni casella di distanza
+bindrune.open_sky.numbers,Jumps reach {range_factor} times as far,I salti arrivano {range_factor} volte più lontano
 bindrune.long_wave.numbers,Sweeps whoever is within {radius} cells behind,Travolge chi è dietro entro {radius} caselle
 enemy.kraken.good.01,"A tentacle every {interval} seconds, {most} at most","Un tentacolo ogni {interval} secondi, al massimo {most}"
 enemy.kraken.good.02,"Pushes don't move it, ice only slows it down","Le spinte non lo muovono, il gelo lo rallenta soltanto"

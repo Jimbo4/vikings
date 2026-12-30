@@ -191,9 +191,15 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 				seeks = true
 				seek_range = level["range"]
 				cooldown_ticks /= 1.0 + level["haste"]
+			"reach":
+				attack_range *= 1.0 + level["reach"]
+				if wave:
+					area = attack_range
 	bindrunes = bindrunes_of(content, rune_list)
 	for id: String in bindrunes:
 		var data: Dictionary = content.bindrunes[id]
 		specials[data["effect"]] = data
 		if data["effect"] == "many_targets":
 			volley_factor *= data["damage_factor"]
+		if data["effect"] == "far_jumps":
+			chain_range *= data["range_factor"]
