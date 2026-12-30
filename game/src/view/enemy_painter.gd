@@ -60,14 +60,14 @@ func _draw_body(enemy: Enemy, sprite: String, frame: int, pos: Vector2, tint: Co
 		sheet.draw(canvas, frame, pos, is_left, 0.0, tint)
 		return
 	var shape: SpriteSheet = SpriteSheet.find_shape(sprite)
-	var colour: Color = RuneColours.of(enemy.elite)
+	var aura: Color = RuneColours.aura(enemy.elite)
 	var breath: float = 0.5 - 0.5 * cos(motion.clock * TAU / BREATH_SECONDS)
 	for side: Vector2 in GLOW_SIDES:
-		shape.draw(canvas, frame, pos + side, is_left, 0.0, Color(colour, lerpf(ELITE_GLOW.x, ELITE_GLOW.y, breath)))
+		shape.draw(canvas, frame, pos + side, is_left, 0.0, Color(aura, lerpf(ELITE_GLOW.x, ELITE_GLOW.y, breath)))
 	for side: Vector2 in LINE_SIDES:
-		shape.draw(canvas, frame, pos + side, is_left, 0.0, Color(colour, ELITE_LINE))
+		shape.draw(canvas, frame, pos + side, is_left, 0.0, Color(aura, ELITE_LINE))
 	sheet.draw(canvas, frame, pos, is_left, 0.0, tint)
-	SpriteSheet.find_filling(sprite).draw(canvas, frame, pos, is_left, 0.0, Color(colour, ELITE_TINT))
+	SpriteSheet.find_filling(sprite).draw(canvas, frame, pos, is_left, 0.0, Color(RuneColours.of(enemy.elite), ELITE_TINT))
 
 
 ## Around the tower that it holds, on the same foot.
