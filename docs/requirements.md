@@ -26,7 +26,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-26 | M1 | Oro solo in numeri interi: nemici comuni 1, torri da 5 a 9, mai prezzi oltre le decine | Controllo sui dati; nessun arrotondamento visibile |
 | G-27 | M1 | 10 ondate: 1-2 nemici nella prima, crescita graduale, massimo 14 nell'ultima; livello di 4-6 minuti | Controllo sui dati; durata misurata con il bot |
 | G-28 | M2 | Si parte con Lanciere e Arciere; i Guardiani delle ondate 2, 4, 6 e 8 sbloccano le altre torri secondo `vision.md` | Test: sblocco alla morte e all'arrivo a riva; torre bloccata non acquistabile |
-| G-29 | M2 | Una zattera usata bene fa vincere di più: apre una posizione migliore o cambia la rotta | Bot |
+| G-29 | M2 | Una zattera usata bene fa vincere di più: la torre che ospita ha +25% di portata (D-040), e può cambiare la rotta | Bot |
 | G-30 | M2 | Alcuni nemici si immergono: visibili come sagoma, colpiti solo da chi arriva ai sommersi | Test su ogni torre; nessun nemico comune resta immerso per sempre |
 | G-31 | M2 | Dopo il titolo, menù con Livelli, Yggdrasil, Enciclopedia | Prova dall'avvio vero |
 | G-04 | M1 | Si costruisce, si migliora (3 gradi) e si vende, anche in pausa | Prova manuale e test |

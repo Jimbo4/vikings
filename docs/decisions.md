@@ -261,3 +261,12 @@ Rapporto di QA in `qa/reports/m2-group-a.md` (9e396e3), prova di GM dall'avvio v
 - Appena QA finisce il giro unico e i valori sono corretti, il gruppo R può uscire **con la grafica provvisoria**, se regge alla prova di GM: le regole nuove sono la parte più rischiosa e conviene che l'utente le provi prima di rifare tutti gli asset.
 - **Confermate le scelte di DEV:** Runa errante una volta per pausa, tramite la sacca; mano scelta nel livello 2 anche senza nodi; una fusione già scoperta non riapre la finestra; l'élite è l'ultimo nemico del primo gruppo adatto, mai un serpente.
 - Nell'Enciclopedia la descrizione non ripete le righe + e -: dove succede si accorcia la descrizione.
+
+## D-040: valori del gruppo R e un pregio per le zattere
+Rapporto di QA in `qa/reports/m2-group-r.md` (b249186). **Proposta accettata per intero.** In più:
+- **Zattere:** la torre che sta su una zattera ha **+25% di portata** (valore nei dati, `raft_reach`). Si vede: il raggio cresce mentre la torre passa sopra la zattera, e la scheda della torre lo dice. La terra è comoda e gratuita, l'acqua costa ma arriva più lontano.
+- **Raidho:** portata +30% e +50% (era +15% e +30%), così serve anche alle torri che inseguono già.
+- **Uruz:** danno x1,45 e x1,9 (era x1,6 e x2,2): resta la runa più semplice, non la migliore per tutti.
+- **Thurisaz sul Totem** aumenta anche la forza dei salti (`jump_factor`): la somma si deve notare a ogni grado (G-05).
+- Livello 2 a difficile: stesso `hp_factor` 2,5 del livello 1, **non misurato**.
+- **Accettato per ora:** Lanciere più Idolo vince sempre a medio con il bot esperto, come le difese miste; Isa con Laguz e una terza runa perde un po' di controllo. Si riguardano con i pareri di chi gioca.
