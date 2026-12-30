@@ -11,7 +11,7 @@ from .shapes import draw
 
 NEXT = "next"
 KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint",
-         "size_class", "body", "squares", "carries"}
+         "size_class", "body", "squares", "carries", "waterline"}
 
 
 @dataclass
@@ -80,13 +80,15 @@ def _extent(layers, built, body) -> tuple[int, int]:
     return (max(xs) - min(xs) + 1, max(ys) - min(ys) + 1) if points else (0, 0)
 
 
-def _compose(size, layers, built) -> Canvas:
+def _compose(size, layers, built, waterline: int = 0) -> Canvas:
+    """A layer with the flag "wet" is cut at the waterline: what sinks."""
     c = Canvas(*size)
     for name, x, y, *flags in layers:
         if name not in built:
             raise ValueError(f"unknown part {name!r}")
         part, grown = built[name]
-        c.blit(_turned(part, flags), x - grown, y - grown)
+        part = _turned(part, flags)
+        c.blit(part.above(waterline - y + grown) if "wet" in flags else part, x - grown, y - grown)
     return c
 
 
@@ -168,7 +170,7 @@ def _load(path: Path) -> Sprite:
         for layers in anim["frames"]:
             base, over = (anim.get(k, raw.get(k, [])) for k in ("base", "over"))
             stack = [*base, *layers, *over]
-            frames.append(_compose(size, stack, built))
+            frames.append(_compose(size, stack, built, raw.get("waterline", 0)))
             stacks.append(stack)
             used |= {layer[0] for layer in stack}
         extent[name] = _extent(stack, built, raw.get("body"))

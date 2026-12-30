@@ -1,0 +1,72 @@
+{
+  "frame": [
+    108,
+    96
+  ],
+  "pivot": [
+    54,
+    80
+  ],
+  "animations": {
+    "side": {
+      "from": 0,
+      "count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "down": {
+      "from": 4,
+      "count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "up": {
+      "from": 8,
+      "count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "aim_side": {
+      "from": 12,
+      "count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "aim_down": {
+      "from": 16,
+      "count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "aim_up": {
+      "from": 20,
+      "count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "slide_side": {
+      "from": 24,
+      "count": 2,
+      "fps": 12,
+      "loop": true
+    },
+    "slide_down": {
+      "from": 26,
+      "count": 2,
+      "fps": 12,
+      "loop": true
+    },
+    "slide_up": {
+      "from": 28,
+      "count": 2,
+      "fps": 12,
+      "loop": true
+    },
+    "stun": {
+      "from": 30,
+      "count": 4,
+      "fps": 4,
+      "loop": true
+    }
+  }
+}

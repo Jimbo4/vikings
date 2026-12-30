@@ -1,0 +1,30 @@
+{
+  "frame": [
+    32,
+    32
+  ],
+  "pivot": [
+    16,
+    16
+  ],
+  "animations": {
+    "bite_0": {
+      "from": 0,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "bite_1": {
+      "from": 16,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "bite_2": {
+      "from": 32,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    }
+  }
+}

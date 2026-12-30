@@ -1,0 +1,59 @@
+# Group V on the ice (D-056): the Great Walrus slides and is dizzy, the werewolf shows off, a whale.
+world = "winter"
+phase = 0
+unit = 32
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXX.....XXX",
+  "XXX.....XXX",
+  "XR.......RX",
+  "R...XXX...X",
+  "R...RRR...R",
+  "R..RRRRR..R",
+  "RR..RRR..RR",
+  "RR.......RX",
+  "RRR....RRRR",
+  "RR.....RRRR",
+  "R...RR....R",
+  "R..RRR...RR",
+  "XR......RRX",
+  "XXXR.S.RXXX",
+]
+size = [360, 520]
+origin = [4, -24]
+ui = []
+float = "slab"
+[[object]]
+sprite = "enemies/great_walrus"
+cell = [5, 3.6]
+animation = "slide_down"
+frame = 0
+[[object]]
+sprite = "enemies/great_walrus"
+cell = [5, 10]
+animation = "stun"
+frame = 2
+[[object]]
+sprite = "enemies/werewolf"
+cell = [8, 6.6]
+animation = "pose"
+frame = 2
+[[object]]
+sprite = "enemies/whale"
+cell = [2.2, 6]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/whale_under"
+cell = [3, 12.6]
+animation = "side"
+frame = 0
+[[object]]
+sprite = "towers/archer"
+cell = [10, 8]
+animation = "idle_2"
+frame = 0
+offset = [0, 5]
+multiply = [0.5, 0.48, 0.62]

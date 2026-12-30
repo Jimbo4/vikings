@@ -1,0 +1,51 @@
+# Group V in the volcano (D-056): werewolf, whale above and below, phoenix.
+world = "volcano"
+phase = 1
+unit = 32
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXX.....XXX",
+  "X.........X",
+  "X..XX.XX..X",
+  "X..XR.RX..X",
+  "R..RR.RR..R",
+  "RR..PPP..RR",
+  "RR.PPPPP.RR",
+  "RRR.PPP.RRR",
+  "XRRR.P.RRRX",
+  "RR.......RR",
+  "R...RRR...R",
+  "R..RRRRR..R",
+  "RR...R...RR",
+  "XXR..S..RXX",
+]
+size = [360, 520]
+origin = [4, -24]
+ui = []
+[[object]]
+sprite = "enemies/werewolf"
+cell = [5, 4]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/werewolf"
+cell = [2, 5]
+animation = "pose"
+frame = 4
+[[object]]
+sprite = "enemies/whale"
+cell = [5, 8.6]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/whale_under"
+cell = [8.4, 5]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/phoenix"
+cell = [5, 12]
+animation = "side"
+frame = 2

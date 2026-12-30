@@ -1,0 +1,50 @@
+# In the strip of the next wave: King Beaver, crown and teeth.
+size = [26, 19]
+pivot = [13, 9]
+[lint]
+detail = "flowers"
+[parts.ear]
+grid = """
+oooo
+oooo
+oooo
+"""
+[parts.face]
+grid = """
+.oooooooooooooooo.
+oooooooooooooooooo
+oooooooooooooooooo
+oooooooooooooooooo
+oooooooooooooooooo
+nooooooooooooooon.
+"""
+[parts.crown]
+grid = """
+CC....CC....CC
+CCC..CCCC..CCC
+CCbbCCbbCCbbCC
+BBbbBBbbBBbbBB
+"""
+[parts.eye]
+outline = ""
+grid = """
+66
+KK
+KK
+"""
+[parts.muzzle]
+grid = """
+pppKKKKppp
+ppppKKpppp
+pppppppppp
+"""
+[parts.teeth]
+grid = """
+66K66
+66K66
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["ear", 2, 5], ["ear", 20, 5], ["face", 4, 7], ["crown", 6, 1], ["eye", 7, 8], ["eye", 17, 8], ["teeth", 10, 15], ["muzzle", 8, 11]],
+]

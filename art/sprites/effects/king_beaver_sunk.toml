@@ -1,0 +1,23 @@
+# King Beaver is beaten: he goes down with a full belly, and the crown of flowers stays afloat. `sink` once, then `hat`.
+extends = "../_king_beaver"
+[animations.sink]
+fps = 7
+loop = false
+frames = [
+  [["foam", 0, 0], ["tail", 0, 3, "wet"], ["torso", 0, 3, "wet"], ["ear", 0, 3, "wet"], ["ear", 0, 3, "flip", "wet"], ["skull", 0, 3, "wet"], ["crown", 0, 3, "wet"], ["flowers", 0, 3, "wet"], ["bib", 0, 3, "wet"], ["teeth", 0, 3, "wet"], ["muzzle", 0, 3, "wet"], ["nose", 0, 3, "wet"], ["eye", 0, 3, "wet"], ["eye", 0, 3, "flip", "wet"], ["log", 0, 3, "wet"], ["paw", 0, 3, "wet"], ["paw", 0, 3, "flip", "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["tail", 0, 9, "wet"], ["torso", 0, 9, "wet"], ["ear", 0, 9, "wet"], ["ear", 0, 9, "flip", "wet"], ["skull", 0, 9, "wet"], ["crown", 0, 9, "wet"], ["flowers", 0, 9, "wet"], ["bib", 0, 9, "wet"], ["teeth", 0, 9, "wet"], ["muzzle", 0, 9, "wet"], ["nose", 0, 9, "wet"], ["eye_shut", 0, 9, "wet"], ["eye_shut", 0, 9, "flip", "wet"], ["log", 0, 9, "wet"], ["paw", 0, 9, "wet"], ["paw", 0, 9, "flip", "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["tail", 0, 17, "wet"], ["torso", 0, 17, "wet"], ["ear", 0, 17, "wet"], ["ear", 0, 17, "flip", "wet"], ["skull", 0, 17, "wet"], ["crown", 0, 17, "wet"], ["flowers", 0, 17, "wet"], ["bib", 0, 17, "wet"], ["teeth", 0, 17, "wet"], ["muzzle", 0, 17, "wet"], ["nose", 0, 17, "wet"], ["eye_shut", 0, 17, "wet"], ["eye_shut", 0, 17, "flip", "wet"], ["log", 0, 17, "wet"], ["paw", 0, 17, "wet"], ["paw", 0, 17, "flip", "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["tail", 0, 26, "wet"], ["torso", 0, 26, "wet"], ["ear", 0, 26, "wet"], ["ear", 0, 26, "flip", "wet"], ["skull", 0, 26, "wet"], ["crown", 0, 26, "wet"], ["flowers", 0, 26, "wet"], ["bib", 0, 26, "wet"], ["teeth", 0, 26, "wet"], ["muzzle", 0, 26, "wet"], ["nose", 0, 26, "wet"], ["eye_shut", 0, 26, "wet"], ["eye_shut", 0, 26, "flip", "wet"], ["log", 0, 26, "wet"], ["paw", 0, 26, "wet"], ["paw", 0, 26, "flip", "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["tail", 0, 35, "wet"], ["torso", 0, 35, "wet"], ["ear", 0, 35, "wet"], ["ear", 0, 35, "flip", "wet"], ["skull", 0, 35, "wet"], ["crown", 0, 35, "wet"], ["flowers", 0, 35, "wet"], ["bib", 0, 35, "wet"], ["teeth", 0, 35, "wet"], ["muzzle", 0, 35, "wet"], ["nose", 0, 35, "wet"], ["eye_shut", 0, 35, "wet"], ["eye_shut", 0, 35, "flip", "wet"], ["log", 0, 35, "wet"], ["paw", 0, 35, "wet"], ["paw", 0, 35, "flip", "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["ear", 0, 44, "wet"], ["ear", 0, 44, "flip", "wet"], ["skull", 0, 44, "wet"], ["crown", 0, 43], ["flowers", 0, 43], ["front", 0, 0]],
+  [["foam_low", 0, 0], ["crown", 0, 44], ["flowers", 0, 44]],
+  [["foam_low", 0, 0], ["crown", 0, 48], ["flowers", 0, 48]],
+]
+[animations.hat]
+fps = 3
+frames = [
+  [["foam_low", 0, 0], ["crown", 0, 47], ["flowers", 0, 47]],
+  [["foam_low", 0, 0], ["crown", 0, 48], ["flowers", 0, 48]],
+  [["foam_low", 0, 0], ["crown", 0, 49], ["flowers", 0, 49]],
+  [["foam_low", 0, 0], ["crown", 0, 48], ["flowers", 0, 48]],
+]

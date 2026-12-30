@@ -149,3 +149,200 @@ at = 0.38
 volume = 0.5
 attack = 0.15
 decay = 0.4
+
+[king_beaver]
+about = "Lunch time: two big wooden chomps, then a fat, happy honk"
+kind = "event"
+[[king_beaver.layer]]
+wave = "noise"
+low = [3600, 900]
+high = 400
+volume = 0.9
+decay = 0.07
+[[king_beaver.layer]]
+wave = "triangle"
+notes = [[420, 260], [380, 230]]
+step = 0.2
+volume = 0.9
+decay = 0.09
+[[king_beaver.layer]]
+wave = "noise"
+low = [3400, 800]
+high = 400
+at = 0.2
+volume = 0.9
+decay = 0.07
+[[king_beaver.layer]]
+wave = "triangle"
+freq = [260, 400]
+fm = [0.5, 1.8]
+vibrato = [9, 0.05]
+low = 2400
+at = 0.5
+attack = 0.06
+hold = 0.25
+decay = 0.4
+
+[gnaw]
+about = "Teeth on wood: a quick run of small dry bites, with a crumb falling"
+kind = "act"
+variants = 2
+jitter = 1.5
+[[gnaw.layer]]
+wave = "triangle"
+notes = [[620, 420], [560, 380], [640, 430], [540, 360], [600, 400]]
+step = 0.09
+volume = 0.8
+decay = 0.05
+[[gnaw.layer]]
+wave = "noise"
+low = 4200
+high = 900
+volume = 0.4
+attack = 0.02
+hold = 0.35
+decay = 0.12
+
+[kill_king_beaver]
+about = "Too full to float: a long sinking honk, a burp of bubbles, the crown pops up"
+kind = "event"
+level = -16
+longest = 2.4
+[[kill_king_beaver.layer]]
+wave = "triangle"
+freq = [460, 150]
+fm = [0.5, 1.8]
+vibrato = [7, 0.07]
+low = 2200
+attack = 0.05
+hold = 0.3
+decay = 0.6
+[[kill_king_beaver.layer]]
+wave = "noise"
+low = [2200, 500]
+high = 250
+at = 0.25
+volume = 0.8
+attack = 0.15
+decay = 0.7
+[[kill_king_beaver.layer]]
+wave = "sine"
+notes = [[300, 620], [260, 560], [230, 500], [260, 580]]
+at = 0.95
+step = 0.13
+volume = 0.6
+decay = 0.09
+[[kill_king_beaver.layer]]
+wave = "sine"
+notes = [[620, 980]]
+at = 1.6
+volume = 0.7
+decay = 0.12
+
+[great_walrus]
+about = "Here he comes: a deep trumpeting bark, twice, then the runners bite the ice"
+kind = "event"
+[[great_walrus.layer]]
+wave = "triangle"
+freq = [300, 230]
+fm = [0.5, 2.4]
+vibrato = [13, 0.06]
+low = 2200
+attack = 0.04
+hold = 0.12
+decay = 0.16
+[[great_walrus.layer]]
+wave = "triangle"
+freq = [360, 210]
+fm = [0.5, 2.4]
+vibrato = [13, 0.07]
+low = 2200
+at = 0.38
+attack = 0.04
+hold = 0.22
+decay = 0.3
+[[great_walrus.layer]]
+wave = "noise"
+low = [2500, 6000]
+high = 1500
+at = 0.85
+volume = 0.4
+attack = 0.15
+decay = 0.3
+
+[slide]
+about = "Off he goes: a sled whistling faster and faster over the ice"
+kind = "act"
+longest = 1.2
+[[slide.layer]]
+wave = "noise"
+low = [1200, 6500]
+high = [400, 1800]
+attack = 0.3
+hold = 0.2
+decay = 0.45
+[[slide.layer]]
+wave = "sine"
+freq = [380, 1150]
+vibrato = [8, 0.03]
+volume = 0.45
+attack = 0.15
+hold = 0.3
+decay = 0.4
+
+[crash]
+about = "Bump: a soft heavy thud, ice cracking, and three little bells going round"
+kind = "event"
+[[crash.layer]]
+wave = "triangle"
+freq = [340, 110]
+fm = [1.4, 2.0]
+decay = 0.2
+[[crash.layer]]
+wave = "noise"
+low = [5200, 1000]
+high = 350
+decay = 0.16
+[[crash.layer]]
+wave = "sine"
+notes = [[1320, 1320], [1100, 1100], [1240, 1240]]
+at = 0.35
+step = 0.15
+volume = 0.35
+decay = 0.22
+
+[kill_great_walrus]
+about = "Out of ice: a bark that turns into a yawn, the sled goes glug, the cap pops up"
+kind = "event"
+level = -16
+longest = 2.4
+[[kill_great_walrus.layer]]
+wave = "triangle"
+freq = [400, 130]
+fm = [0.5, 2.2]
+vibrato = [10, 0.08]
+low = 2200
+attack = 0.05
+hold = 0.35
+decay = 0.6
+[[kill_great_walrus.layer]]
+wave = "noise"
+low = [2600, 500]
+high = 250
+at = 0.3
+volume = 0.8
+attack = 0.15
+decay = 0.75
+[[kill_great_walrus.layer]]
+wave = "sine"
+notes = [[360, 700], [310, 620], [270, 560]]
+at = 1.0
+step = 0.17
+volume = 0.6
+decay = 0.1
+[[kill_great_walrus.layer]]
+wave = "sine"
+notes = [[560, 900]]
+at = 1.62
+volume = 0.7
+decay = 0.12

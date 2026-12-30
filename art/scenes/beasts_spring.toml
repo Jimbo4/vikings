@@ -1,0 +1,47 @@
+# Group V in the spring (D-056): King Beaver walks and eats, a phoenix goes by.
+world = "spring"
+phase = 0
+unit = 32
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX...XXXX",
+  "XXX.....XXX",
+  "XR.......RX",
+  "X...XXX...X",
+  "R..RXXXR..R",
+  "R...RRR...R",
+  "RR.......RR",
+  "RRRR....RRR",
+  "XRRRR....RR",
+  "RRR.......R",
+  "RR...RR...R",
+  "R...RRR..RR",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+size = [360, 520]
+origin = [4, -24]
+ui = []
+[[object]]
+sprite = "enemies/king_beaver"
+cell = [5, 4]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/king_beaver"
+cell = [7, 11]
+animation = "gnaw"
+frame = 1
+[[object]]
+sprite = "enemies/phoenix"
+cell = [2.3, 7]
+animation = "side"
+frame = 1
+[[object]]
+sprite = "towers/archer"
+cell = [3, 8]
+animation = "idle_2"
+frame = 0
+offset = [0, 5]

@@ -1,0 +1,45 @@
+# In the strip of the next wave: the Great Walrus, goggles and tusks.
+size = [26, 19]
+pivot = [13, 9]
+[parts.face]
+grid = """
+.SSSSSSSSSSSSSSSS.
+SSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSS
+"""
+[parts.cap]
+grid = """
+....66....
+.rrr66rrr.
+.rrrrrrrr.
+6666666666
+6666666666
+"""
+[parts.goggle]
+grid = """
+.jjjj.
+jjddjj
+jjddjj
+.jjjj.
+"""
+[parts.muzzle]
+grid = """
+TTTTKKTTTT
+TTTTTTTTTT
+TTTTTTTTTT
+"""
+[parts.tusk]
+grid = """
+66
+66
+66
+66
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["face", 4, 7], ["cap", 8, 1], ["goggle", 5, 6], ["goggle", 15, 6], ["tusk", 9, 14], ["tusk", 15, 14], ["muzzle", 8, 11]],
+]

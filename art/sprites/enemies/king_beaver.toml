@@ -1,0 +1,40 @@
+# King Beaver, the final boss of the spring (D-056): flower crown, napkin on, a snack in his paws. `gnaw`: he eats a raft.
+extends = "../_king_beaver"
+size_class = "boss"
+body = ["tail", "torso", "skull", "crown", "ear", "log", "log_bitten", "paw", "tail_side", "torso_side", "skull_side", "crown_side", "muzzle_side", "log_side", "torso_up", "nape", "tail_up"]
+[animations.side]
+fps = 5
+base = [["foam", 0, 0]]
+frames = [
+  [["tail_side", 0, 0], ["torso_side", 0, 0], ["ear_side", 0, 0], ["skull_side", 0, 0], ["crown_side", 0, 0], ["flowers_side", 0, 0], ["bib_side", 0, 0], ["teeth_side", 0, 0], ["muzzle_side", 0, 0], ["nose_side", 0, 0], ["eye_side", 0, 0], ["log_side", 0, 0], ["paw_side", 0, 0]],
+  [["tail_side", 0, -2], ["torso_side", 0, 1], ["ear_side", 0, 1], ["skull_side", 0, 1], ["crown_side", 0, 1], ["flowers_side", 0, 1], ["bib_side", 0, 1], ["teeth_side", 0, 1], ["muzzle_side", 0, 1], ["nose_side", 0, 1], ["eye_side", 0, 1], ["log_side", 0, 1], ["paw_side", 0, 1]],
+  [["tail_side", 0, 0], ["torso_side", 0, 2], ["ear_side", 0, 2], ["skull_side", 0, 2], ["crown_side", 0, 2], ["flowers_side", 0, 2], ["bib_side", 0, 2], ["teeth_side", 0, 2], ["muzzle_side", 0, 2], ["nose_side", 0, 2], ["eye_side", 0, 2], ["log_side", 0, 2], ["paw_side", 0, 2]],
+  [["tail_side", 0, 2], ["torso_side", 0, 1], ["ear_side", 0, 1], ["skull_side", 0, 1], ["crown_side", 0, 1], ["flowers_side", 0, 1], ["bib_side", 0, 1], ["teeth_side", 0, 1], ["muzzle_side", 0, 1], ["nose_side", 0, 1], ["eye_side", 0, 1], ["log_side", 0, 1], ["paw_side", 0, 1]],
+]
+[animations.down]
+fps = 5
+base = [["foam", 0, 0]]
+frames = [
+  [["tail", 0, 0], ["torso", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["crown", 0, 0], ["flowers", 0, 0], ["bib", 0, 0], ["teeth", 0, 0], ["muzzle", 0, 0], ["nose", 0, 0], ["eye", 0, 0], ["eye", 0, 0, "flip"], ["log", 0, 0], ["paw", 0, 0], ["paw", 0, 0, "flip"]],
+  [["tail", 0, -2], ["torso", 0, 1], ["ear", 0, 1], ["ear", 0, 1, "flip"], ["skull", 0, 1], ["crown", 0, 1], ["flowers", 0, 1], ["bib", 0, 1], ["teeth", 0, 1], ["muzzle", 0, 1], ["nose", 0, 1], ["eye", 0, 1], ["eye", 0, 1, "flip"], ["log", 0, 1], ["paw", 0, 1], ["paw", 0, 1, "flip"]],
+  [["tail", 0, 0], ["torso", 0, 2], ["ear", 0, 2], ["ear", 0, 2, "flip"], ["skull", 0, 2], ["crown", 0, 2], ["flowers", 0, 2], ["bib", 0, 2], ["teeth", 0, 2], ["muzzle", 0, 2], ["nose", 0, 2], ["eye", 0, 2], ["eye", 0, 2, "flip"], ["log", 0, 2], ["paw", 0, 2], ["paw", 0, 2, "flip"]],
+  [["tail", 0, 2], ["torso", 0, 1], ["ear", 0, 1], ["ear", 0, 1, "flip"], ["skull", 0, 1], ["crown", 0, 1], ["flowers", 0, 1], ["bib", 0, 1], ["teeth", 0, 1], ["muzzle", 0, 1], ["nose", 0, 1], ["eye", 0, 1], ["eye", 0, 1, "flip"], ["log", 0, 1], ["paw", 0, 1], ["paw", 0, 1, "flip"]],
+]
+[animations.up]
+fps = 5
+base = [["foam", 0, 0]]
+frames = [
+  [["torso_up", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["nape", 0, 0], ["crown", 0, 0], ["flowers", 0, 0], ["knot", 0, 0], ["tail_up", 0, 0]],
+  [["torso_up", 0, 1], ["ear", 0, 1], ["ear", 0, 1, "flip"], ["nape", 0, 1], ["crown", 0, 1], ["flowers", 0, 1], ["knot", 0, 1], ["tail_up", 0, -1]],
+  [["torso_up", 0, 2], ["ear", 0, 2], ["ear", 0, 2, "flip"], ["nape", 0, 2], ["crown", 0, 2], ["flowers", 0, 2], ["knot", 0, 2], ["tail_up", 0, -2]],
+  [["torso_up", 0, 1], ["ear", 0, 1], ["ear", 0, 1, "flip"], ["nape", 0, 1], ["crown", 0, 1], ["flowers", 0, 1], ["knot", 0, 1], ["tail_up", 0, -1]],
+]
+[animations.gnaw]
+fps = 8
+base = [["foam", 0, 0]]
+frames = [
+  [["tail", 0, 0], ["torso", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["crown", 0, 0], ["flowers", 0, 0], ["teeth", 0, 0], ["cheeks", 0, 0], ["nose", 0, 0], ["eye", 0, 0], ["eye", 0, 0, "flip"], ["log_bitten", 0, -8], ["paw", 0, -8], ["paw", 0, -8, "flip"], ["chip", 24, 50], ["chip_small", 30, 56], ["chip", 72, 52], ["chip_small", 68, 57]],
+  [["tail", 0, 0], ["torso", 0, 0], ["ear", 0, 2], ["ear", 0, 2, "flip"], ["skull", 0, 2], ["crown", 0, 2], ["flowers", 0, 2], ["teeth", 0, 2], ["cheeks", 0, 2], ["nose", 0, 2], ["eye_shut", 0, 2], ["eye_shut", 0, 2, "flip"], ["log_bitten", 0, -8], ["paw", 0, -8], ["paw", 0, -8, "flip"], ["chip", 20, 44], ["chip_small", 28, 46], ["chip", 77, 45], ["chip_small", 71, 47]],
+  [["tail", 0, 0], ["torso", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["crown", 0, 0], ["flowers", 0, 0], ["teeth", 0, 0], ["cheeks", 0, 0], ["nose", 0, 0], ["eye", 0, 0], ["eye", 0, 0, "flip"], ["log_bitten", 0, -8], ["paw", 0, -8], ["paw", 0, -8, "flip"], ["chip", 16, 42], ["chip_small", 24, 38], ["chip", 81, 42], ["chip_small", 76, 38]],
+  [["tail", 0, 0], ["torso", 0, 0], ["ear", 0, 2], ["ear", 0, 2, "flip"], ["skull", 0, 2], ["crown", 0, 2], ["flowers", 0, 2], ["teeth", 0, 2], ["cheeks", 0, 2], ["nose", 0, 2], ["eye_shut", 0, 2], ["eye_shut", 0, 2, "flip"], ["log_bitten", 0, -8], ["paw", 0, -8], ["paw", 0, -8, "flip"], ["chip", 12, 46], ["chip_small", 20, 34], ["chip", 84, 45], ["chip_small", 80, 33]],
+]

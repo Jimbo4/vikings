@@ -87,6 +87,12 @@ class Canvas:
         c.px = [list(row) for row in reversed(self.px)]
         return c
 
+    def above(self, row: int) -> "Canvas":
+        """Only the rows before this one."""
+        c = Canvas(self.w, self.h)
+        c.px = [list(line) if y < row else [CLEAR] * self.w for y, line in enumerate(self.px)]
+        return c
+
     def outlined(self, key: str = INK) -> "Canvas":
         """Grow by one pixel on each side and add a 4-connected outline."""
         c = Canvas(self.w + 2, self.h + 2)

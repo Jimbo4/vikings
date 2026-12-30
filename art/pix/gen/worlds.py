@@ -251,3 +251,26 @@ def raft(plank: str = "p", side: str = "o", cover: str = "", front: int = 7):
                     c.set(x, y, "q")
         frames.append(c)
     return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}
+
+
+BITES = [(0, [(6, 3, 6), (25, 4, 7)]), (10, [(4, 10, 5), (16, 9, 7), (28, 11, 5)]), (17, [(3, 18, 5), (14, 17, 5), (26, 17, 7)])]
+
+
+def raft_gnawed():
+    """The raft while King Beaver eats it: the 16 masks of `raft` in three stages, fresh wood along the bites.
+
+    He eats from the far side only, so a strip is left: holes all around would leave hooked shapes (D-006).
+    """
+    whole, frames = raft()[0], []
+    for gone, bites in BITES:
+        for mask, cell in enumerate(whole):
+            c = Canvas(TILE, TILE)
+            for y in range(TILE):
+                for x in range(TILE):
+                    px = x if mask % 3 else TILE - 1 - x  # not the same bites in every cell
+                    away = min(math.hypot(px - bx, y - by) - r for bx, by, r in bites)
+                    away = min(away, y - gone) if gone else away
+                    if away >= 0 and cell.solid(x, y):
+                        c.set(x, y, INK if away < 1.2 else "q" if away < 3 and cell.get(x, y) != INK else cell.get(x, y))
+            frames.append(c)
+    return frames, {f"bite_{k}": {"from": 16 * k, "count": 16, "fps": 0, "loop": False} for k in range(3)}

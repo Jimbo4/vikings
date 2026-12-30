@@ -1,0 +1,7 @@
+# Spring: the raft that King Beaver is eating (D-056). `bite_0..2`, one frame for each mask of `raft`; then nothing is left.
+generator = "worlds.raft_gnawed"
+pivot = [16, 16]
+[lint]
+detail = "splinters and gaps between the planks"
+tones = "planks, front and fresh wood"
+[params]

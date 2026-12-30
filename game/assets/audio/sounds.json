@@ -203,6 +203,56 @@
     "gap": 0.3,
     "voices": 1
   },
+  "king_beaver": {
+    "files": [
+      "king_beaver.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "gnaw": {
+    "files": [
+      "gnaw_1.wav",
+      "gnaw_2.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_king_beaver": {
+    "files": [
+      "kill_king_beaver.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "great_walrus": {
+    "files": [
+      "great_walrus.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "slide": {
+    "files": [
+      "slide.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "crash": {
+    "files": [
+      "crash.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "kill_great_walrus": {
+    "files": [
+      "kill_great_walrus.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
   "ui_tap": {
     "files": [
       "ui_tap_1.wav",

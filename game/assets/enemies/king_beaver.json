@@ -1,0 +1,36 @@
+{
+  "frame": [
+    100,
+    100
+  ],
+  "pivot": [
+    50,
+    84
+  ],
+  "animations": {
+    "side": {
+      "from": 0,
+      "count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "down": {
+      "from": 4,
+      "count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "up": {
+      "from": 8,
+      "count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "gnaw": {
+      "from": 12,
+      "count": 4,
+      "fps": 8,
+      "loop": true
+    }
+  }
+}

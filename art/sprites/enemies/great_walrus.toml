@@ -1,0 +1,86 @@
+# The Great Walrus, the final boss of the ice (D-056): goggles, scarf and a sled that is too small. He aims, slides, crashes.
+# `aim_*` lasts a second, `slide_*` goes on until the first bank, `stun` is the same from every side; over it goes `effects/stars_big`.
+extends = "../_great_walrus"
+size_class = "boss"
+body = ["torso", "fluke", "sled", "skull", "cap", "pom", "flipper", "tusk", "torso_side", "fluke_side", "skull_side", "sled_side", "runner_side", "muzzle_side", "cap_side", "pom_side", "nape", "fluke_up"]
+[animations.side]
+fps = 4
+base = [["foam", 0, 0]]
+frames = [
+  [["fluke_side", 0, 0], ["torso_side", 0, 0], ["sled_side", 0, 0], ["runner_side", 0, 0], ["skull_side", 0, 0], ["scarf_side", 0, 0], ["cap_side", 0, 0], ["pom_side", 0, 0], ["strap_side", 0, 0], ["goggle_side", 0, 0], ["tusk_side", 0, 0], ["muzzle_side", 0, 0], ["nose_side", 0, 0], ["flipper_side", 0, 0]],
+  [["fluke_side", 0, 1], ["torso_side", 0, 1], ["sled_side", 0, 0], ["runner_side", 0, 0], ["skull_side", 0, 1], ["scarf_side", 0, 1], ["cap_side", 0, 1], ["pom_side", 0, 1], ["strap_side", 0, 1], ["goggle_side", 0, 1], ["tusk_side", 0, 1], ["muzzle_side", 0, 1], ["nose_side", 0, 1], ["flipper_side_back", 0, 1]],
+  [["fluke_side", 0, 1], ["torso_side", 0, 1], ["sled_side", 0, 0], ["runner_side", 0, 0], ["skull_side", 0, 1], ["scarf_side", 0, 1], ["cap_side", 0, 1], ["pom_side", 0, 1], ["strap_side", 0, 1], ["goggle_side", 0, 1], ["tusk_side", 0, 1], ["muzzle_side", 0, 1], ["nose_side", 0, 1], ["flipper_side_back", 0, 1]],
+  [["fluke_side", 0, 0], ["torso_side", 0, 0], ["sled_side", 0, 0], ["runner_side", 0, 0], ["skull_side", 0, 0], ["scarf_side", 0, 0], ["cap_side", 0, 0], ["pom_side", 0, 0], ["strap_side", 0, 0], ["goggle_side", 0, 0], ["tusk_side", 0, 0], ["muzzle_side", 0, 0], ["nose_side", 0, 0], ["flipper_side", 0, 0]],
+]
+[animations.down]
+fps = 4
+base = [["foam", 0, 0]]
+frames = [
+  [["fluke", 0, 0], ["scarf_end", 0, 0], ["torso", 0, 0], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 0], ["flipper", 0, 0, "flip"], ["scarf", 0, 0], ["skull", 0, 0], ["cap", 0, 0], ["pom", 0, 0], ["strap", 0, 0], ["goggle", 0, 0], ["goggle", 0, 0, "flip"], ["tusk", 0, 0], ["tusk", 0, 0, "flip"], ["muzzle", 0, 0], ["nose", 0, 0]],
+  [["fluke", 0, 1], ["scarf_end", 0, 1], ["torso", 0, 1], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 3], ["flipper", 0, 3, "flip"], ["scarf", 0, 1], ["skull", 0, 1], ["cap", 0, 1], ["pom", 0, 1], ["strap", 0, 1], ["goggle", 0, 1], ["goggle", 0, 1, "flip"], ["tusk", 0, 1], ["tusk", 0, 1, "flip"], ["muzzle", 0, 1], ["nose", 0, 1]],
+  [["fluke", 0, 1], ["scarf_end", 0, 1], ["torso", 0, 1], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 4], ["flipper", 0, 4, "flip"], ["scarf", 0, 1], ["skull", 0, 1], ["cap", 0, 1], ["pom", 0, 1], ["strap", 0, 1], ["goggle", 0, 1], ["goggle", 0, 1, "flip"], ["tusk", 0, 1], ["tusk", 0, 1, "flip"], ["muzzle", 0, 1], ["nose", 0, 1]],
+  [["fluke", 0, 0], ["scarf_end", 0, 0], ["torso", 0, 0], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 1], ["flipper", 0, 1, "flip"], ["scarf", 0, 0], ["skull", 0, 0], ["cap", 0, 0], ["pom", 0, 0], ["strap", 0, 0], ["goggle", 0, 0], ["goggle", 0, 0, "flip"], ["tusk", 0, 0], ["tusk", 0, 0, "flip"], ["muzzle", 0, 0], ["nose", 0, 0]],
+]
+[animations.up]
+fps = 4
+base = [["foam", 0, 0]]
+frames = [
+  [["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 0], ["flipper", 0, 0], ["flipper", 0, 0, "flip"], ["nape", 0, 0], ["cap", 0, 0], ["pom", 0, 0], ["scarf", 0, -4], ["scarf_end_up", 0, -2], ["fluke_up", 0, 0]],
+  [["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 1], ["flipper", 0, 1], ["flipper", 0, 1, "flip"], ["nape", 0, 1], ["cap", 0, 1], ["pom", 0, 1], ["scarf", 0, -3], ["scarf_end_up", 0, -1], ["fluke_up", 0, 0]],
+  [["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 1], ["flipper", 0, 1], ["flipper", 0, 1, "flip"], ["nape", 0, 1], ["cap", 0, 1], ["pom", 0, 1], ["scarf", 0, -3], ["scarf_end_up", 0, -1], ["fluke_up", 0, 0]],
+  [["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 0], ["flipper", 0, 0], ["flipper", 0, 0, "flip"], ["nape", 0, 0], ["cap", 0, 0], ["pom", 0, 0], ["scarf", 0, -4], ["scarf_end_up", 0, -2], ["fluke_up", 0, 0]],
+]
+[animations.aim_side]
+fps = 8
+base = [["foam", 0, 0]]
+frames = [
+  [["fluke_side", 0, 1], ["torso_side", 0, 1], ["sled_side", 0, 0], ["runner_side", 0, 0], ["skull_side", -4, 1], ["scarf_side", -4, 1], ["cap_side", -4, 1], ["pom_side", -4, 1], ["strap_side", -4, 1], ["goggle_side", -4, 1], ["tusk_side", -4, 1], ["muzzle_side", -4, 1], ["nose_side", -4, 1], ["flipper_side_back", 0, 1], ["glint", 33, 3]],
+  [["fluke_side", 0, 1], ["torso_side", 0, 1], ["sled_side", 0, 0], ["runner_side", 0, 0], ["skull_side", -3, 1], ["scarf_side", -3, 1], ["cap_side", -3, 1], ["pom_side", -3, 1], ["strap_side", -3, 1], ["goggle_side", -3, 1], ["tusk_side", -3, 1], ["muzzle_side", -3, 1], ["nose_side", -3, 1], ["flipper_side_back", 0, 1], ["glint", 33, 3]],
+  [["fluke_side", 0, 1], ["torso_side", 0, 1], ["sled_side", 0, 0], ["runner_side", 0, 0], ["skull_side", -4, 1], ["scarf_side", -4, 1], ["cap_side", -4, 1], ["pom_side", -4, 1], ["strap_side", -4, 1], ["goggle_side", -4, 1], ["tusk_side", -4, 1], ["muzzle_side", -4, 1], ["nose_side", -4, 1], ["flipper_side_back", 0, 1]],
+  [["fluke_side", 0, 1], ["torso_side", 0, 1], ["sled_side", 0, 0], ["runner_side", 0, 0], ["skull_side", -5, 1], ["scarf_side", -5, 1], ["cap_side", -5, 1], ["pom_side", -5, 1], ["strap_side", -5, 1], ["goggle_side", -5, 1], ["tusk_side", -5, 1], ["muzzle_side", -5, 1], ["nose_side", -5, 1], ["flipper_side_back", 0, 1]],
+]
+[animations.aim_down]
+fps = 8
+base = [["foam", 0, 0]]
+frames = [
+  [["fluke", 0, -1], ["scarf_end", 0, -1], ["torso", 0, -1], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 2], ["flipper", 0, 2, "flip"], ["scarf", 0, -1], ["skull", 0, -3], ["cap", 0, -3], ["pom", 0, -3], ["strap", 0, -3], ["goggle", 0, -3], ["goggle", 0, -3, "flip"], ["tusk", 0, -3], ["tusk", 0, -3, "flip"], ["muzzle", 0, -3], ["nose", 0, -3], ["glint", 0, -3]],
+  [["fluke", 0, -1], ["scarf_end", 0, -1], ["torso", 0, -1], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 2], ["flipper", 0, 2, "flip"], ["scarf", 0, -1], ["skull", 1, -3], ["cap", 1, -3], ["pom", 1, -3], ["strap", 1, -3], ["goggle", 1, -3], ["goggle", 1, -3, "flip"], ["tusk", 1, -3], ["tusk", 1, -3, "flip"], ["muzzle", 1, -3], ["nose", 1, -3], ["glint", 0, -3]],
+  [["fluke", 0, -1], ["scarf_end", 0, -1], ["torso", 0, -1], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 2], ["flipper", 0, 2, "flip"], ["scarf", 0, -1], ["skull", 0, -3], ["cap", 0, -3], ["pom", 0, -3], ["strap", 0, -3], ["goggle", 0, -3], ["goggle", 0, -3, "flip"], ["tusk", 0, -3], ["tusk", 0, -3, "flip"], ["muzzle", 0, -3], ["nose", 0, -3]],
+  [["fluke", 0, -1], ["scarf_end", 0, -1], ["torso", 0, -1], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 2], ["flipper", 0, 2, "flip"], ["scarf", 0, -1], ["skull", -1, -3], ["cap", -1, -3], ["pom", -1, -3], ["strap", -1, -3], ["goggle", -1, -3], ["goggle", -1, -3, "flip"], ["tusk", -1, -3], ["tusk", -1, -3, "flip"], ["muzzle", -1, -3], ["nose", -1, -3]],
+]
+[animations.aim_up]
+fps = 8
+base = [["foam", 0, 0]]
+frames = [
+  [["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 3], ["flipper_back", 0, 3], ["flipper_back", 0, 3, "flip"], ["nape", 0, 3], ["cap", 0, 3], ["pom", 0, 3], ["scarf", 0, -1], ["scarf_end_up", 0, 1], ["fluke_up", 0, 0]],
+  [["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 4], ["flipper_back", 0, 4], ["flipper_back", 0, 4, "flip"], ["nape", 0, 4], ["cap", 0, 4], ["pom", 0, 4], ["scarf", 0, 0], ["scarf_end_up", 0, 2], ["fluke_up", 0, 0]],
+  [["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 3], ["flipper_back", 0, 3], ["flipper_back", 0, 3, "flip"], ["nape", 0, 3], ["cap", 0, 3], ["pom", 0, 3], ["scarf", 0, -1], ["scarf_end_up", 0, 1], ["fluke_up", 0, 0]],
+  [["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 4], ["flipper_back", 0, 4], ["flipper_back", 0, 4, "flip"], ["nape", 0, 4], ["cap", 0, 4], ["pom", 0, 4], ["scarf", 0, 0], ["scarf_end_up", 0, 2], ["fluke_up", 0, 0]],
+]
+[animations.slide_side]
+fps = 12
+frames = [
+  [["speed_side", 2, 34], ["speed_side", 6, 58], ["bow", -4, 0], ["fluke_side", 0, 0], ["torso_side", 0, 0], ["sled_side", 0, 0], ["runner_side", 0, 0], ["scarf_side_fly", 2, 0], ["skull_side", 2, 0], ["scarf_side", 2, 0], ["cap_side", 2, 0], ["pom_side", 2, 0], ["strap_side", 2, 0], ["goggle_side", 2, 0], ["tusk_side", 2, 0], ["muzzle_side", 2, 0], ["nose_side", 2, 0], ["flipper_side_back", 0, 0]],
+  [["speed_side", 8, 30], ["speed_side", 0, 62], ["bow", -4, 0], ["fluke_side", 0, 1], ["torso_side", 0, 1], ["sled_side", 0, 0], ["runner_side", 0, 0], ["scarf_side_fly", 2, 1], ["skull_side", 2, 1], ["scarf_side", 2, 1], ["cap_side", 2, 1], ["pom_side", 2, 1], ["strap_side", 2, 1], ["goggle_side", 2, 1], ["tusk_side", 2, 1], ["muzzle_side", 2, 1], ["nose_side", 2, 1], ["flipper_side_back", 0, 1]],
+]
+[animations.slide_down]
+fps = 12
+frames = [
+  [["speed", 26, 2], ["speed", 80, 6], ["bow", 0, 0], ["fluke", 0, 0], ["scarf_fly", 0, 0], ["torso", 0, 0], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper_back", 0, 0], ["flipper_back", 0, 0, "flip"], ["scarf", 0, 0], ["skull", 0, 2], ["cap", 0, 2], ["pom", 0, 2], ["strap", 0, 2], ["goggle", 0, 2], ["goggle", 0, 2, "flip"], ["tusk", 0, 2], ["tusk", 0, 2, "flip"], ["muzzle", 0, 2], ["nose", 0, 2]],
+  [["speed", 28, 8], ["speed", 78, 0], ["bow", 0, 0], ["fluke", 0, 1], ["scarf_fly", 0, 1], ["torso", 0, 1], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper_back", 0, 1], ["flipper_back", 0, 1, "flip"], ["scarf", 0, 1], ["skull", 0, 3], ["cap", 0, 3], ["pom", 0, 3], ["strap", 0, 3], ["goggle", 0, 3], ["goggle", 0, 3, "flip"], ["tusk", 0, 3], ["tusk", 0, 3, "flip"], ["muzzle", 0, 3], ["nose", 0, 3]],
+]
+[animations.slide_up]
+fps = 12
+frames = [
+  [["bow", 0, -4], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 0], ["flipper_back", 0, 0], ["flipper_back", 0, 0, "flip"], ["nape", 0, 0], ["cap", 0, 0], ["pom", 0, 0], ["scarf", 0, -4], ["scarf_fly_up", 0, -2], ["fluke_up", 0, 0], ["speed", 24, 74], ["speed", 81, 77]],
+  [["bow", 0, -4], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["torso", 0, 1], ["flipper_back", 0, 1], ["flipper_back", 0, 1, "flip"], ["nape", 0, 1], ["cap", 0, 1], ["pom", 0, 1], ["scarf", 0, -3], ["scarf_fly_up", 0, -1], ["fluke_up", 0, 0], ["speed", 24, 78], ["speed", 81, 73]],
+]
+[animations.stun]
+fps = 4
+base = [["foam", 0, 0]]
+frames = [
+  [["fluke", 0, 3], ["scarf_end", 0, 3], ["torso", 0, 3], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 6], ["flipper", 0, 6, "flip"], ["scarf", 0, 3], ["skull", -2, 4], ["cap", -2, 4], ["pom", -2, 4], ["strap", -2, 4], ["goggle_dizzy", -2, 4], ["goggle_dizzy", -2, 4, "flip"], ["tusk", -2, 4], ["tusk", -2, 4, "flip"], ["muzzle", -2, 4], ["nose", -2, 4], ["tongue", -2, 5]],
+  [["fluke", 0, 3], ["scarf_end", 0, 3], ["torso", 0, 3], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 6], ["flipper", 0, 6, "flip"], ["scarf", 0, 3], ["skull", 0, 5], ["cap", 0, 5], ["pom", 0, 5], ["strap", 0, 5], ["goggle_dizzy", 0, 5], ["goggle_dizzy", 0, 5, "flip"], ["tusk", 0, 5], ["tusk", 0, 5, "flip"], ["muzzle", 0, 5], ["nose", 0, 5], ["tongue", 0, 6]],
+  [["fluke", 0, 3], ["scarf_end", 0, 3], ["torso", 0, 3], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 6], ["flipper", 0, 6, "flip"], ["scarf", 0, 3], ["skull", 2, 4], ["cap", 2, 4], ["pom", 2, 4], ["strap", 2, 4], ["goggle_dizzy", 2, 4], ["goggle_dizzy", 2, 4, "flip"], ["tusk", 2, 4], ["tusk", 2, 4, "flip"], ["muzzle", 2, 4], ["nose", 2, 4], ["tongue", 2, 5]],
+  [["fluke", 0, 3], ["scarf_end", 0, 3], ["torso", 0, 3], ["sled", 0, 0], ["runner", 0, 0], ["runner", 0, 0, "flip"], ["flipper", 0, 6], ["flipper", 0, 6, "flip"], ["scarf", 0, 3], ["skull", 0, 5], ["cap", 0, 5], ["pom", 0, 5], ["strap", 0, 5], ["goggle_dizzy", 0, 5], ["goggle_dizzy", 0, 5, "flip"], ["tusk", 0, 5], ["tusk", 0, 5, "flip"], ["muzzle", 0, 5], ["nose", 0, 5], ["tongue", 0, 6]],
+]

@@ -1,0 +1,23 @@
+# The Great Walrus is beaten: the sled goes down with him, and the cap stays afloat. `sink` once, then `hat`.
+extends = "../_great_walrus"
+[animations.sink]
+fps = 7
+loop = false
+frames = [
+  [["foam", 0, 0], ["fluke", 0, 3, "wet"], ["scarf_end", 0, 3, "wet"], ["torso", 0, 3, "wet"], ["sled", 0, 3, "wet"], ["runner", 0, 3, "wet"], ["runner", 0, 3, "flip", "wet"], ["flipper", 0, 3, "wet"], ["flipper", 0, 3, "flip", "wet"], ["scarf", 0, 3, "wet"], ["skull", 0, 3, "wet"], ["cap", 0, 3, "wet"], ["pom", 0, 3, "wet"], ["strap", 0, 3, "wet"], ["goggle_dizzy", 0, 3, "wet"], ["goggle_dizzy", 0, 3, "flip", "wet"], ["tusk", 0, 3, "wet"], ["tusk", 0, 3, "flip", "wet"], ["muzzle", 0, 3, "wet"], ["nose", 0, 3, "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["fluke", 0, 10, "wet"], ["scarf_end", 0, 10, "wet"], ["torso", 0, 10, "wet"], ["sled", 0, 10, "wet"], ["runner", 0, 10, "wet"], ["runner", 0, 10, "flip", "wet"], ["flipper", 0, 10, "wet"], ["flipper", 0, 10, "flip", "wet"], ["scarf", 0, 10, "wet"], ["skull", 0, 10, "wet"], ["cap", 0, 10, "wet"], ["pom", 0, 10, "wet"], ["strap", 0, 10, "wet"], ["goggle_dizzy", 0, 10, "wet"], ["goggle_dizzy", 0, 10, "flip", "wet"], ["tusk", 0, 10, "wet"], ["tusk", 0, 10, "flip", "wet"], ["muzzle", 0, 10, "wet"], ["nose", 0, 10, "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["fluke", 0, 19, "wet"], ["scarf_end", 0, 19, "wet"], ["torso", 0, 19, "wet"], ["sled", 0, 19, "wet"], ["runner", 0, 19, "wet"], ["runner", 0, 19, "flip", "wet"], ["flipper", 0, 19, "wet"], ["flipper", 0, 19, "flip", "wet"], ["scarf", 0, 19, "wet"], ["skull", 0, 19, "wet"], ["cap", 0, 19, "wet"], ["pom", 0, 19, "wet"], ["strap", 0, 19, "wet"], ["goggle_dizzy", 0, 19, "wet"], ["goggle_dizzy", 0, 19, "flip", "wet"], ["tusk", 0, 19, "wet"], ["tusk", 0, 19, "flip", "wet"], ["muzzle", 0, 19, "wet"], ["nose", 0, 19, "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["fluke", 0, 29, "wet"], ["scarf_end", 0, 29, "wet"], ["torso", 0, 29, "wet"], ["sled", 0, 29, "wet"], ["runner", 0, 29, "wet"], ["runner", 0, 29, "flip", "wet"], ["flipper", 0, 29, "wet"], ["flipper", 0, 29, "flip", "wet"], ["scarf", 0, 29, "wet"], ["skull", 0, 29, "wet"], ["cap", 0, 29, "wet"], ["pom", 0, 29, "wet"], ["strap", 0, 29, "wet"], ["goggle_dizzy", 0, 29, "wet"], ["goggle_dizzy", 0, 29, "flip", "wet"], ["tusk", 0, 29, "wet"], ["tusk", 0, 29, "flip", "wet"], ["muzzle", 0, 29, "wet"], ["nose", 0, 29, "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["fluke", 0, 39, "wet"], ["scarf_end", 0, 39, "wet"], ["torso", 0, 39, "wet"], ["sled", 0, 39, "wet"], ["runner", 0, 39, "wet"], ["runner", 0, 39, "flip", "wet"], ["flipper", 0, 39, "wet"], ["flipper", 0, 39, "flip", "wet"], ["scarf", 0, 39, "wet"], ["skull", 0, 39, "wet"], ["cap", 0, 39, "wet"], ["pom", 0, 39, "wet"], ["strap", 0, 39, "wet"], ["goggle_dizzy", 0, 39, "wet"], ["goggle_dizzy", 0, 39, "flip", "wet"], ["tusk", 0, 39, "wet"], ["tusk", 0, 39, "flip", "wet"], ["muzzle", 0, 39, "wet"], ["nose", 0, 39, "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["skull", 0, 50, "wet"], ["strap", 0, 50, "wet"], ["goggle_dizzy", 0, 50, "wet"], ["goggle_dizzy", 0, 50, "flip", "wet"], ["cap", 0, 50], ["pom", 0, 50], ["front", 0, 0]],
+  [["foam_low", 0, 0], ["cap", 0, 55], ["pom", 0, 55]],
+  [["foam_low", 0, 0], ["cap", 0, 59], ["pom", 0, 59]],
+]
+[animations.hat]
+fps = 3
+frames = [
+  [["foam_low", 0, 0], ["cap", 0, 58], ["pom", 0, 58]],
+  [["foam_low", 0, 0], ["cap", 0, 59], ["pom", 0, 59]],
+  [["foam_low", 0, 0], ["cap", 0, 60], ["pom", 0, 60]],
+  [["foam_low", 0, 0], ["cap", 0, 59], ["pom", 0, 59]],
+]
