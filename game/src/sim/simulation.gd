@@ -44,6 +44,7 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	s.raft_rng.seed = hash([match_seed, "rafts"])
 	SimCommands.fill_raft_hand(s)
 	SimRunes.plan(s)
+	SimVisitor.plan(s)
 	state = s
 
 
@@ -77,6 +78,7 @@ func step(count: int = 1) -> void:
 		SimZones.step(state)
 		SimEffects.step(state)
 		SimAbilities.step(state)
+		SimActs.step(state)
 		SimTentacles.step(state)
 		SimElites.step(state)
 		SimDiving.step(state)
@@ -247,7 +249,8 @@ func summary() -> Dictionary:
 		# At the start of each wave, and now.
 		"left": state.stats.vikings_by_wave + ([state.vikings.size()] as Array[int]),
 		"bosses": state.stats.bosses.duplicate(true),
-		"gold": state.gold,
+		"visitor_wave": state.visitor_wave + 1,
+		"vikings_back": state.stats.vikings_back,
 		"hand": state.hand.duplicate(),
 		"towers": state.towers.map(func(tower: Tower) -> Dictionary:
 			return {"type": tower.type, "grade": tower.grade, "runes": tower.runes.duplicate()}),
@@ -283,6 +286,8 @@ func state_hash() -> int:
 			parts.append([enemy.id, enemy.under, enemy.dive_ticks])
 		if enemy.elite != "":
 			parts.append([enemy.id, enemy.elite, enemy.crust, enemy.elite_ticks])
+		if enemy.act != "" or enemy.act_wait > 0:
+			parts.append([enemy.id, enemy.act, enemy.act_ticks, enemy.act_wait])
 	for tower: Tower in s.towers:
 		if tower.disabled_ticks > 0:
 			parts.append([tower.id, tower.disabled_ticks])

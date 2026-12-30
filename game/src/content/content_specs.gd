@@ -133,6 +133,11 @@ static func _enemy() -> Dictionary:
 		"heal": [S.object({"share": S.num(0.0, 1.0), "range": S.num(0.1, 12.0), "interval": _seconds()}), {}],
 		"dive": [_dive(), {}],
 		"blast": [S.object({"range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
+		# See SimActs. "duration" is how long the towers around stay off.
+		"flex": [S.object({"interval": _seconds(), "pose": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
+		# See SimVisitor. "gold" is for who has nobody to bring back.
+		"crosses": [S.flag(), false],
+		"gift": [S.object({"gold": S.integer()}), {}],
 		# See SimTentacles. "most" at the same time, "toll" is the share of health that each
 		# one costs when it is cut.
 		"grips": [S.flag(), false],
@@ -157,7 +162,8 @@ static func _enemy() -> Dictionary:
 
 ## See SimDiving.
 static func _dive() -> Dictionary:
-	return S.object({"up": _seconds(), "down": _seconds()})
+	# "spout": how long before coming up it shows where it is.
+	return S.object({"up": _seconds(), "down": _seconds()}, {"spout": [S.num(0.0, 60.0), 0.0]})
 
 
 static func _statuses() -> Dictionary:
@@ -289,6 +295,10 @@ static func _level() -> Dictionary:
 		"waves": S.list(wave, 1, 20),
 	}, {
 		"difficulties": _difficulties(wave),
+		# Who may come, once, in a wave between two: see SimVisitor.
+		"visitor": [S.object({
+			"enemy": S.text(), "chance": S.num(0.0, 1.0), "first_wave": S.integer(1, 20), "last_wave": S.integer(1, 20),
+		}), {}],
 		# Waves that a raft lasts, 0 for ever: with any it is a slab of ice, see SimIce. Then
 		# the waves before it comes back.
 		"raft_waves": [S.integer(0, 20), 0],

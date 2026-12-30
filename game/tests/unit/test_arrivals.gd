@@ -115,3 +115,20 @@ func test_spark_has_no_colour() -> void:
 
 func _close() -> void:
 	_screen.free()
+
+
+## D-056: the simulation counts him at once, the player sees him when the tail lands.
+func test_who_comes_back_waits_for_the_tail() -> void:
+	_open()
+	var s: SimState = _battle.simulation.state
+	s.vikings.resize(9)
+	var phoenix: Enemy = Laboratory.add_enemy(_battle.simulation, "phoenix", Vector2(4.5, 5.5), {"speed": 0.0})
+	SimEffects.deal_damage(s, phoenix, 1.0e6, "shot", ShotProfile.new())
+	equal(s.vikings.size(), 10, "back for the rules")
+	_play(Returns.FLY_SECONDS / 2.0)
+	var shore: ShoreView = _battle._field.shore
+	var place: Vector2 = shore.head_of(s.vikings[-1]) + Vector2(0, 6)
+	check(shore.returns.is_awaited(s.vikings[-1]) and shore.viking_at(place) != s.vikings[-1], "not on the shore yet")
+	_play(Returns.FLY_SECONDS / 2.0 + 0.4)
+	equal([shore.viking_at(place), shore.talking, shore.cheering], [s.vikings[-1], s.vikings[-1], s.vikings[-1]], "he stands there and says something")
+	_close()

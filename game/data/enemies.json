@@ -38,6 +38,21 @@
     "gold": 2, "vikings": 2, "freeze_threshold": 5,
     "blast": { "range": 1.8, "duration": 4.0 }
   },
+  "werewolf": {
+    "layer": "floating", "size": 1, "radius": 0.5, "hp": 240, "speed": 0.9,
+    "gold": 3, "vikings": 3, "freeze_threshold": 6,
+    "flex": { "interval": 8.0, "pose": 1.5, "range": 2.0, "duration": 3.0 }
+  },
+  "whale": {
+    "layer": "floating", "size": 1, "radius": 0.6, "hp": 380, "speed": 0.7,
+    "gold": 4, "vikings": 3, "freeze_threshold": 8,
+    "dive": { "up": 4.0, "down": 3.5, "spout": 1.0 }
+  },
+  "phoenix": {
+    "layer": "flying", "size": 1, "radius": 0.5, "hp": 160, "speed": 1.1,
+    "gold": 0, "vikings": 0, "freeze_threshold": 6,
+    "crosses": true, "gift": { "gold": 5 }
+  },
   "smuggler": {
     "layer": "floating", "size": 1, "radius": 0.6, "hp": 100, "speed": 0.95,
     "gold": 5, "vikings": 2, "freeze_threshold": 6, "kin": "skiff"

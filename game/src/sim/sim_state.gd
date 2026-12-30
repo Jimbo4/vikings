@@ -37,6 +37,8 @@ var waves_started: int = 0
 var spawn_queue: Array[Dictionary] = []
 ## Enemies still to spawn or alive, for each started wave.
 var wave_enemies: Array[int] = []
+## The wave of the rare visitor, -1 in a match without: see SimVisitor.
+var visitor_wave: int = -1
 ## Last wave whose guardian has been called.
 var guardian_wave: int = -1
 

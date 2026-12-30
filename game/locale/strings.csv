@@ -103,6 +103,14 @@ enemy.shaman_boat.name,Shaman's Boat,Barca dello sciamano
 enemy.shaman_boat.desc,Its broth works wonders. Sink it first.,Il suo brodo fa miracoli. Affondala per prima.
 enemy.fire_ship.name,Fire Ship,Nave incendiaria
 enemy.fire_ship.desc,Loaded with fire up to the brim.,Carica di fuoco fino all'orlo.
+enemy.werewolf.name,Werewolf,Lupo mannaro
+enemy.werewolf.desc,"Swims little, trains a lot. His pose leaves the towers speechless.",Nuota poco e si allena molto. La sua posa lascia le torri senza parole.
+enemy.whale.name,Whale,Balena
+enemy.whale.desc,A long time below. Its spout tells you where it comes up.,Sta sotto a lungo. Lo spruzzo dice dove torna su.
+enemy.phoenix.name,Phoenix,Fenice
+enemy.phoenix.desc,"Just passing by. Its tail brings back a fallen viking.",È solo di passaggio. La sua coda riporta un vichingo caduto.
+enemy.phoenix.coming,A phoenix! Bring it down before it leaves.,Una fenice! Abbattila prima che se ne vada.
+ui.tail_gold,The crew is complete: {gold} gold.,Ciurma al completo: {gold} monete.
 enemy.smuggler.name,Smuggler's Barge,Barcone del contrabbandiere
 enemy.smuggler.desc,Slow and stubborn. He swears the goods are his.,Lento e testardo. Giura che la merce è sua.
 enemy.flagship.name,Shield Flagship,Ammiraglia scudata

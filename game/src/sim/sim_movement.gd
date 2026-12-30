@@ -18,6 +18,8 @@ static func step(s: SimState) -> void:
 			_drift(enemy, minf(DRIFT, enemy.push_left))
 			enemy.push_left = maxf(enemy.push_left - DRIFT, 0.0)
 			continue
+		if SimActs.holds(enemy):
+			continue
 		var distance: float = enemy.speed * _freedom(s, enemy)
 		if enemy.serpent != null:
 			_slither(s, enemy.serpent)
@@ -139,7 +141,10 @@ static func _fly(s: SimState, enemy: Enemy, distance: float) -> void:
 	enemy.pos = enemy.pos.move_toward(goal, distance)
 	enemy.remaining = enemy.pos.distance_to(goal)
 	if enemy.remaining < 0.001:
-		SimWaves.reach_shore(s, enemy)
+		if s.content.enemies[enemy.type]["crosses"]:
+			SimVisitor.leave(s, enemy)
+		else:
+			SimWaves.reach_shore(s, enemy)
 
 
 static func _refresh_slow(s: SimState) -> void:

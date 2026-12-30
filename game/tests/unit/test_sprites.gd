@@ -68,7 +68,7 @@ func test_everything_in_the_data_is_drawn() -> void:
 		wanted.append_array(["runes/" + id, "runes_small/" + id, "runes_large/" + id])
 	for id: String in content.bindrunes:
 		wanted.append("bindrunes/" + id)
-	for id: String in content.enemies:
+	for id: String in content.enemies_in_play():
 		var parts: Array = ["_head", "_body", "_tail"] if not content.enemies[id]["segments"].is_empty() else [""]
 		if content.enemies[id]["kin"] != "" and SpriteSheet.find("enemies/" + id) == null:
 			parts = ["_back", "_front"]

@@ -10,7 +10,14 @@
 6. [x] U3: `draugr` è `eel` ovunque. Il vecchio nome nei salvataggi si traduce in `Seen.RENAMED`.
 4. [ ] Valori approvati e prova finale unica, dopo il giro di QA.
 
-**Prossimo passo:** il passo 4, che aspetta il giro di QA e i valori di GM. Gli eventuali pareri dell'utente passano avanti.
+**In corso, gruppo V** (`docs/m2.md`, D-056). Finché U non è online niente di V nelle ondate; l'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
+1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
+2. [ ] Re Castoro: `gnaw`, zattera rosicchiata `spring/raft_gnawed` (`bite_0..2`).
+3. [ ] Gran Tricheco: `aim`, `slide`, `stun`, lastra incrinata.
+4. [ ] Dopo l'uscita di U: ondate, `visitor` nei tre livelli, pagine dell'Edda (frasi `good`/`bad`, `pose` e simili in `RealTime.SECONDS`), annunci, `effects/stars` sopra le torri spente al posto del fumo. Poi avvisare QA.
+5. [ ] Valori e prova finale unica.
+
+**Prossimo passo:** i passi 2 e 3 di V; i valori di QA per U passano avanti appena arrivano (passo 4 di U, che aspetta il giro di QA e i valori di GM). Gli eventuali pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

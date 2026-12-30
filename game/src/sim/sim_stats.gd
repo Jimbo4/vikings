@@ -19,6 +19,8 @@ var dropped_projectiles: int
 var dropped_hits: int
 ## Vikings at the start of each wave.
 var vikings_by_wave: Array[int] = []
+## Vikings that a phoenix has brought back.
+var vikings_back: int
 ## {"enemy", "wave", "notches", "broken", "ashore"}, one for each boss.
 var bosses: Array[Dictionary] = []
 

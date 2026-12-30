@@ -54,6 +54,7 @@ static func _kill(s: SimState, enemy: Enemy, source: String, profile: ShotProfil
 		"source": source, "tower_type": profile.tower,
 	})
 	SimAbilities.sunk(s, enemy)
+	SimVisitor.fallen(s, enemy)
 	SimWaves.enemy_gone(s, enemy)
 	SimTentacles.cut(s, enemy, profile)
 

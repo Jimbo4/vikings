@@ -55,7 +55,7 @@ func show_event(event: Dictionary, simulation: Simulation) -> void:
 		"blast":
 			flash()
 			shake(SHAKE_MAX)
-		"frozen_burst":
+		"frozen_burst", "flex":
 			shake(1.0)
 		"notch_broken":
 			flash()

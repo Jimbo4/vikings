@@ -127,6 +127,24 @@ func node_of(kind: String, id: String) -> String:
 	return _givers[kind].get(id, "")
 
 
+## Every enemy that some match can meet. The others are still to come: no wave has them.
+func enemies_in_play() -> Array[String]:
+	var met: Dictionary[String, bool] = {}
+	for id: String in levels:
+		if not levels[id]["visitor"].is_empty():
+			met[levels[id]["visitor"]["enemy"]] = true
+		for difficulty: String in Difficulty.ALL:
+			for wave: Dictionary in _played[id][difficulty]["waves"]:
+				for group: Dictionary in wave["groups"] + ([wave["guardian"]] if not wave["guardian"].is_empty() else []):
+					met[group["enemy"]] = true
+	for id: String in met.keys():
+		if not enemies[id]["limbs"].is_empty():
+			met[enemies[id]["limbs"]["enemy"]] = true
+	var result: Array[String] = []
+	result.assign(enemies.keys().filter(func(id: String) -> bool: return met.has(id)))
+	return result
+
+
 func _index_reactions() -> void:
 	for element: String in ContentSpecs.ELEMENTS:
 		status_reactions[element] = []

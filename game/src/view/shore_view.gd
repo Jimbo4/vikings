@@ -25,6 +25,8 @@ const CREW: Dictionary = {
 ## How far from the middle of a viking a touch still reaches him.
 const TOUCH_DISTANCE := 17.0
 
+## The first two drawings of the flames of a phoenix.
+const FLAMES_SECONDS := 2.0 / 12.0
 ## Drawings of the waves on the beach per second.
 const WAVES_PER_SECOND := 3.0
 
@@ -41,7 +43,11 @@ var cheering: String = ""
 var beach := Node2D.new()
 ## Vikings that leave.
 var arrivals := Arrivals.new()
+## Vikings that come back.
+var returns := Returns.new()
 
+## Viking -> when he came back.
+var _risen: Dictionary[String, float] = {}
 var _clock: float = 0.0
 var _wave: int = 0
 
@@ -52,6 +58,8 @@ func _init() -> void:
 
 func show_match(new_simulation: Simulation) -> void:
 	simulation = new_simulation
+	returns = Returns.new()
+	_risen.clear()
 
 
 func advance(clock: float, real_clock: float) -> void:
@@ -74,12 +82,18 @@ func place_of(viking: String) -> Vector2:
 func viking_at(pos: Vector2) -> String:
 	var best: String = ""
 	var best_distance: float = TOUCH_DISTANCE
-	for viking: String in simulation.state.vikings:
+	for viking: String in _standing():
 		var distance: float = (place_of(viking) - Vector2(0.0, BODY_HEIGHT / 2.0)).distance_to(pos)
 		if distance < best_distance:
 			best = viking
 			best_distance = distance
 	return best
+
+
+## Everybody but who still waits for the tail of a phoenix, or is hidden by its first flames.
+func _standing() -> Array[String]:
+	return simulation.state.vikings.filter(func(viking: String) -> bool:
+		return not returns.is_awaited(viking) and _clock - _risen.get(viking, -INF) >= FLAMES_SECONDS)
 
 
 ## Top of the head of who is standing on the shore.
@@ -110,13 +124,37 @@ func _draw_beach() -> void:
 func _draw() -> void:
 	if simulation == null:
 		return
-	var waiting: Array[String] = simulation.state.vikings.duplicate()
+	var waiting: Array[String] = _standing()
 	waiting.sort_custom(func(a: String, b: String) -> bool: return place_of(a).y < place_of(b).y)
 	var is_party: bool = simulation.is_won() and not arrivals.is_before_impact()
 	for viking: String in waiting:
 		_draw_viking(viking, _pose_of(viking, is_party), place_of(viking))
 	for item: Dictionary in arrivals.vikings(_clock):
 		_draw_leaving(item)
+	var flames: SpriteSheet = SpriteSheet.find("effects/phoenix_rise")
+	for viking: String in _risen:
+		if flames != null and _clock - _risen[viking] < flames.duration("play"):
+			flames.draw(self, flames.frame_at("play", _clock - _risen[viking]), place_of(viking))
+	for tail: Dictionary in returns.tails(_clock):
+		_draw_tail(tail)
+
+
+## Where a tail lands: on its viking, or in the middle of the beach.
+func landing_of(viking: String) -> Vector2:
+	return place_of(viking) if viking != "" else layout.shore.get_center().round()
+
+
+func _draw_tail(tail: Dictionary) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("effects/phoenix_tail")
+	if sheet != null:
+		var progress: float = tail["progress"]
+		var pos: Vector2 = tail["from"].lerp(landing_of(tail["viking"]), ease(progress, 1.6)) - Vector2(0.0, sin(progress * PI) * Returns.ARC)
+		sheet.draw(self, sheet.frame_at(sheet.pick(["loop"]), _clock), pos.round())
+
+
+## Flames where a viking stands up again.
+func rise(viking: String) -> void:
+	_risen[viking] = _clock
 
 
 func _pose_of(viking: String, is_party: bool) -> String:

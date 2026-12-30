@@ -213,7 +213,7 @@ func test_routes_change_with_the_seed_and_with_the_rafts() -> void:
 	var content: Content = content_with({"levels.fjord_01.map": ISLANDS})
 	var chosen: Array = [1, 1, 2].map(func(match_seed: int) -> Array:
 		var simulation := Simulation.new(content, "fjord_01", match_seed)
-		return range(20).map(func(wave: int) -> float: return SimWaves._luck(simulation.state, wave, "groups").randf()))
+		return range(20).map(func(wave: int) -> float: return SimWaves.luck_of(simulation.state, wave, "groups").randf()))
 	check(chosen[0] == chosen[1] and chosen[0] != chosen[2], "same seed, same routes")
 	var simulation := Simulation.new(content, "fjord_01", 1)
 	var s: SimState = simulation.state

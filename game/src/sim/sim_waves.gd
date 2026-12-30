@@ -26,7 +26,7 @@ static func start_next(s: SimState) -> void:
 	s.last_placement = {}
 	var wave_index: int = s.waves_started
 	var total: int = 0
-	var luck: RandomNumberGenerator = _luck(s, wave_index, "groups")
+	var luck: RandomNumberGenerator = luck_of(s, wave_index, "groups")
 	var rune: String = s.planned_runes[wave_index]
 	var elite_group: int = SimElites.group_of(s.content, s.level["waves"][wave_index], rune) if rune != "" else -1
 	for number: int in s.level["waves"][wave_index]["groups"].size():
@@ -45,6 +45,7 @@ static func start_next(s: SimState) -> void:
 			spawn["order"] = total
 			total += 1
 		s.spawn_queue.append_array(spawns)
+	total += SimVisitor.enlist(s, wave_index)
 	_sort_queue(s)
 	# The guardian counts from the start: it is still to come when it is the only one left.
 	s.wave_enemies.append(total + int(not s.level["waves"][wave_index]["guardian"].is_empty()))
@@ -90,7 +91,7 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 
 
 ## Routes depend on the seed, not on the play: they have a random stream of their own.
-static func _luck(s: SimState, wave: int, who: String) -> RandomNumberGenerator:
+static func luck_of(s: SimState, wave: int, who: String) -> RandomNumberGenerator:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([s.match_seed, "routes", wave, who])
 	return rng
@@ -103,7 +104,7 @@ static func _sort_queue(s: SimState) -> void:
 
 static func _call_guardian(s: SimState, wave: int, guardian: Dictionary) -> void:
 	s.guardian_wave = wave
-	var luck: RandomNumberGenerator = _luck(s, wave, "guardian")
+	var luck: RandomNumberGenerator = luck_of(s, wave, "guardian")
 	s.spawn_queue.append({
 		"tick": s.tick + SimState.ticks(GUARDIAN_DELAY), "enemy": guardian["enemy"], "wave": wave, "order": 0,
 		"unlocks": guardian["unlocks"], "luck": [luck.randf(), luck.randf()],
@@ -162,10 +163,13 @@ static func _spawn(s: SimState, spawn: Dictionary) -> void:
 		SimTentacles.come(s, enemy, spawn["wave"])
 		return
 	enemy.unlocks = spawn.get("unlocks", "")
-	_choose_way(s, enemy, spawn["luck"])
-	enemy.next = enemy.cell
-	# Enemies come into view from one tile above their entry.
-	enemy.pos = SimGrid.center(enemy.cell, enemy.size) + Vector2.UP
+	if s.content.enemies[enemy.type]["crosses"]:
+		SimVisitor.place(s, enemy, spawn["luck"])
+	else:
+		_choose_way(s, enemy, spawn["luck"])
+		enemy.next = enemy.cell
+		# Enemies come into view from one tile above their entry.
+		enemy.pos = SimGrid.center(enemy.cell, enemy.size) + Vector2.UP
 	enter(s, enemy)
 	for piece: Enemy in pieces_of(enemy):
 		piece.wave = spawn["wave"]

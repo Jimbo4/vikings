@@ -47,6 +47,12 @@ static func _check_enemies(content: Content, errors: PackedStringArray) -> void:
 			_reference(content.enemies, limb, "enemies.%s.limbs" % id, "enemy", errors)
 			if content.enemies.has(limb) and not content.enemies[limb]["grips"]:
 				errors.append("enemies.%s.limbs: \"%s\" does not grip" % [id, limb])
+		if not enemy["flex"].is_empty() and enemy["flex"]["pose"] >= enemy["flex"]["interval"]:
+			errors.append("enemies.%s.flex: the pose is longer than what comes before" % id)
+		if not enemy["dive"].is_empty() and enemy["dive"]["spout"] >= enemy["dive"]["down"]:
+			errors.append("enemies.%s.dive: it would come up before its spout" % id)
+		if enemy["crosses"] and (enemy["layer"] != "flying" or enemy["vikings"] > 0):
+			errors.append("enemies.%s.crosses: only for who flies and takes nobody away" % id)
 		if enemy["kin"] != "":
 			_reference(content.enemies, enemy["kin"], "enemies.%s.kin" % id, "enemy", errors)
 
@@ -152,6 +158,13 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 		errors.append("%s.rafts: too few shapes to fill a hand of %d" % [path, content.rules["raft_hand"]])
 	if not kinds.is_empty() and not level["rafts"].any(func(raft: String) -> bool: return SimCommands.is_small_raft(content, raft)):
 		errors.append("%s.rafts: at least one of %d cells or less is needed" % [path, content.rules["raft_small_cells"]])
+	var visitor: Dictionary = level["visitor"]
+	if not visitor.is_empty():
+		_reference(content.enemies, visitor["enemy"], path + ".visitor", "enemy", errors)
+		if content.enemies.has(visitor["enemy"]) and not content.enemies[visitor["enemy"]]["crosses"]:
+			errors.append("%s.visitor: \"%s\" does not cross the fjord" % [path, visitor["enemy"]])
+		if visitor["first_wave"] > visitor["last_wave"] or visitor["last_wave"] > level["waves"].size() or visitor["first_wave"] <= SimWaves.threat_from(level, "flying"):
+			errors.append("%s.visitor: not in these waves" % path)
 	for difficulty: String in Difficulty.ALL:
 		var changes: Dictionary = level["difficulties"][difficulty]
 		if changes["shape"] != "":

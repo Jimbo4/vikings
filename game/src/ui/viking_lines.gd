@@ -6,6 +6,7 @@ extends RefCounted
 const TAP := "tap"
 const FAREWELL := "farewell"
 const CHEER := "cheer"
+const BACK := "back"
 const LAST_FAREWELL := "viking.last_farewell"
 
 ## "viking.<id>.<kind>" -> keys still to say, the next one at the end.

@@ -49,6 +49,8 @@ func holds_back(event: Dictionary) -> bool:
 
 ## `clock` is the one of the battle. Returns the events that can be shown now.
 func advance(clock: float) -> Array[Dictionary]:
+	for event: Dictionary in _field.shore.returns.advance(clock):
+		_land(event)
 	for reached: Dictionary in arrivals.advance(clock):
 		match reached["moment"]:
 			Arrivals.LEAP:
@@ -86,10 +88,30 @@ func touch(pos: Vector2) -> bool:
 ## A notch of a boss is broken: somebody on the shore is safe, and says so.
 func cheer() -> void:
 	var waiting: Array[String] = _battle.simulation.state.vikings
-	if waiting.is_empty() or not _shouts.can_answer():
-		return
-	cheering = waiting.pick_random()
-	_shouts.answer(cheering, _battle.tr(lines.next("all", VikingLines.CHEER)), head_of(cheering), bounds(), _battle.real_clock)
+	if not waiting.is_empty():
+		_rejoice(waiting.pick_random(), VikingLines.CHEER)
+
+
+func _rejoice(viking: String, kind: String) -> void:
+	if _shouts.can_answer():
+		cheering = viking
+		_shouts.answer(viking, _battle.tr(lines.next("all", kind)), head_of(viking), bounds(), _battle.real_clock)
+
+
+## `event` is "viking_back" or "gift_gold": the tail starts from the body of the phoenix.
+func fly_back(event: Dictionary) -> void:
+	var from: Vector2 = _battle.layout.to_canvas(event["pos"]) - Vector2(0.0, Motion.FLYER_LIFT * BattleLayout.FIELD_SCALE)
+	_field.shore.returns.add(event, from, _battle.clock())
+
+
+## The tail has landed.
+func _land(event: Dictionary) -> void:
+	_battle.sounds.play("phoenix_tail")
+	if event["type"] == "gift_gold":
+		_battle.notify(_battle.tr("ui.tail_gold").format({"gold": event["gold"]}))
+	elif _battle.simulation.state.vikings.has(event["viking"]):
+		_field.shore.rise(event["viking"])
+		_rejoice(event["viking"], VikingLines.BACK)
 
 
 ## Where the bubble of who is on the shore points to.

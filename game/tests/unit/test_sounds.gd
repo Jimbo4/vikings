@@ -14,7 +14,7 @@ func test_index_is_valid_and_names_match_the_content() -> void:
 		if not content.towers[type]["attack"].is_empty():
 			var lands: bool = content.towers[type]["attack"]["delivery"] != "wave"
 			check(bank.sounds.has("fire_" + type) and (not lands or bank.sounds.has("hit_" + type)), "sounds of " + type)
-	for type: String in content.enemies:
+	for type: String in content.enemies_in_play():
 		var kin: String = content.enemies[type]["kin"]
 		check(bank.sounds.has("kill_" + (kin if kin != "" else type)), "sound of " + type)
 

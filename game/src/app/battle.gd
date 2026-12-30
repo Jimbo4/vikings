@@ -295,6 +295,10 @@ func _show_event(event: Dictionary) -> void:
 			voices.jump(event)
 		"notch_broken":
 			voices.cheer()
+		"viking_back", "gift_gold":
+			voices.fly_back(event)
+		"enemy_spawned" when simulation.state.content.enemies[event["enemy_type"]]["crosses"]:
+			notify(tr("enemy.%s.coming" % event["enemy_type"]))
 		"match_ended":
 			_ended_at = real_clock
 			if event["won"]:

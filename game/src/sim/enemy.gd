@@ -89,6 +89,14 @@ var dive_ticks: int
 var under := false
 ## Under because of the deep water, and not of its own times.
 var in_deep := false
+## Ticks before it comes up when its spout can be seen, 0 for who has none.
+var dive_spout: int
+## What it is doing instead of going on, empty when it goes on, the ticks left, the tick
+## when it began, and those since the last time: see SimActs.
+var act: String = ""
+var act_ticks: int
+var act_since: int
+var act_wait: int
 ## Tiles still to drift back, ticks before another push and pushes received.
 var push_left: float
 var push_rest: int

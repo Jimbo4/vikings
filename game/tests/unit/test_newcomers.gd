@@ -1,0 +1,145 @@
+extends TestCase
+## Werewolf, whale and phoenix (D-056).
+
+const BESIDE := Vector2i(3, 5)
+const PHOENIX: Dictionary = {"enemy": "phoenix", "chance": 1.0, "first_wave": 2, "last_wave": 2}
+
+
+func _wolf(tower: Vector2i = BESIDE) -> Array:
+	var lab: Simulation = Laboratory.create(content_with(), 1)
+	var near: Tower = Laboratory.add_tower(lab, "spearman", tower)
+	return [lab, near, Laboratory.add_enemy(lab, "werewolf", Vector2(4.5, 5.5), {"speed": 0.0, "hp": 100000.0})]
+
+
+func test_the_pose_warns_and_then_towers_go_out() -> void:
+	var scene: Array = _wolf()
+	var lab: Simulation = scene[0]
+	var far: Tower = Laboratory.add_tower(lab, "spearman", Vector2i(4, 9))
+	lab.step(159)
+	equal(scene[2].act, "", "not yet")
+	lab.step()
+	equal(scene[2].act, SimActs.POSE, "eight seconds")
+	lab.step(29)
+	equal(scene[1].disabled_ticks, 0, "time to react")
+	lab.step()
+	equal([scene[1].disabled_ticks, far.disabled_ticks, scene[2].act], [60, 0, ""], "only who is close, for three seconds")
+	equal(count_events(lab.take_events(), "flex"), 1, "one wave")
+	lab.step(60)
+	equal(scene[1].disabled_ticks, 0, "it starts again")
+	equal(lab.state.towers.size(), 2, "nothing is destroyed")
+
+
+func test_ice_and_pushes_spoil_the_pose() -> void:
+	for how: String in ["ice", "push"]:
+		var scene: Array = _wolf()
+		var lab: Simulation = scene[0]
+		lab.step(170)
+		equal(scene[2].act, SimActs.POSE, "posing")
+		if how == "ice":
+			SimEffects.freeze(lab.state, scene[2])
+		else:
+			scene[2].push_left = 0.5
+		lab.step(60)
+		equal([scene[2].act, scene[1].disabled_ticks], ["", 0], how)
+		var events: Array[Dictionary] = lab.take_events()
+		equal([count_events(events, "pose_broken"), count_events(events, "flex")], [1, 0], how)
+
+
+func test_it_stands_still_and_only_for_a_tower() -> void:
+	var lab: Simulation = Laboratory.create(content_with(), 1)
+	var wolf: Enemy = Laboratory.add_enemy(lab, "werewolf", Vector2(4.5, 1.5), {"speed": 0.2})
+	lab.step(300)
+	equal(wolf.act, "", "nobody to impress")
+	Laboratory.add_tower(lab, "spearman", Vector2i(3, 5))
+	wolf.hp = 1.0e9
+	lab.step()
+	equal(wolf.act, SimActs.POSE, "it was ready")
+	var where: Vector2 = wolf.pos
+	lab.step(20)
+	equal(wolf.pos, where, "it stops")
+	lab.step(20)
+	check(wolf.pos.y > where.y, "then it goes on")
+
+
+func test_the_spout_comes_a_second_before_the_whale() -> void:
+	for deep: bool in [false, true]:
+		var map: Array[String] = Laboratory.OPEN_SEA.duplicate()
+		if deep:
+			map[3] = "PPPPPPPPP"
+		var lab: Simulation = Laboratory.create(content_with(), 1, map)
+		var whale: Enemy = Laboratory.add_enemy(lab, "whale", Vector2(4.5, 1.5), {"speed": 0.4 if deep else 0.0})
+		var spouts: Array[int] = []
+		var rises: Array[int] = []
+		for i: int in 400:
+			lab.step()
+			for event: Dictionary in lab.take_events():
+				if event["type"] in ["spout", "surfaced"]:
+					(spouts if event["type"] == "spout" else rises).append(lab.state.tick)
+		check(rises.size() >= 2 and spouts.size() >= rises.size(), "deep %s: %s, %s" % [deep, spouts, rises])
+		for i: int in rises.size():
+			equal(rises[i] - spouts[i], 20, "deep %s: a second" % deep)
+		check(whale.alive, "still there")
+
+
+func _with_visitor(visitor: Dictionary) -> Content:
+	var wave: Dictionary = {"bonus": 0, "groups": [{"enemy": "skiff", "count": 1, "interval": 1.0}]}
+	return content_with({"levels.test": LEVEL_DATA.merged({"waves": [wave, wave, wave], "visitor": PHOENIX.merged(visitor, true)}, true)})
+
+
+func _match(chance: float = 1.0, match_seed: int = 1) -> Simulation:
+	return Simulation.new(_with_visitor({"chance": chance}), TEST_LEVEL, match_seed)
+
+
+func _phoenix(simulation: Simulation) -> Enemy:
+	simulation.state.waves_started = 1
+	simulation.state.wave_enemies.append(0)
+	simulation.apply({"type": "start_wave"})
+	for i: int in 400:
+		simulation.step()
+		for enemy: Enemy in simulation.state.enemies:
+			if enemy.type == "phoenix":
+				return enemy
+	return null
+
+
+func test_a_phoenix_crosses_and_hurts_nobody() -> void:
+	var simulation: Simulation = _match()
+	var phoenix: Enemy = _phoenix(simulation)
+	var from: float = phoenix.pos.x
+	simulation.take_events()
+	simulation.step(20 * 60)
+	var events: Array[Dictionary] = simulation.take_events()
+	equal([count_events(events, "visitor_left"), count_events(events, "enemy_leaked", {"enemy_type": "phoenix"})], [1, 0], "it only leaves")
+	check(absf(phoenix.pos.x - from) > simulation.state.grid.width, "from side to side")
+	equal(simulation.state.phase, SimState.PHASE_INTERMISSION, "the wave is over")
+
+
+func test_its_tail_brings_a_viking_back_or_gold() -> void:
+	for missing: int in [0, 3]:
+		var simulation: Simulation = _match()
+		var s: SimState = simulation.state
+		s.vikings.resize(10 - missing)
+		var phoenix: Enemy = _phoenix(simulation)
+		var gold: int = s.gold
+		SimEffects.deal_damage(s, phoenix, 1.0e6, "shot", ShotProfile.new())
+		equal([s.vikings.size(), s.gold - gold], [10, 5] if missing == 0 else [8, 0], "with %d missing" % missing)
+		var once: Dictionary = {}
+		for viking: String in s.vikings:
+			once[viking] = true
+		equal(once.size(), s.vikings.size(), "nobody twice")
+
+
+func test_it_comes_in_about_as_many_matches_as_it_should() -> void:
+	var count: int = 0
+	var content: Content = _with_visitor({"chance": 0.5})
+	for match_seed: int in 200:
+		var simulation := Simulation.new(content, TEST_LEVEL, match_seed)
+		check(simulation.state.visitor_wave in [-1, 1], "wave %d" % simulation.state.visitor_wave)
+		count += int(simulation.state.visitor_wave == 1)
+	check(count in range(75, 126), "%d of 200" % count)
+	equal(_match(0.5, 7).state.visitor_wave, _match(0.5, 7).state.visitor_wave, "it depends on the seed")
+
+
+func test_wrong_visitors_are_refused() -> void:
+	for change: Dictionary in [{"enemy": "hel_raven"}, {"first_wave": 3}, {"last_wave": 9}]:
+		check(not _with_visitor(change).is_valid(), "accepted %s" % change)

@@ -21,6 +21,8 @@ const GLOW_SIDES: Array[Vector2] = [Vector2(3, 0), Vector2(-3, 0), Vector2(0, 3)
 
 ## Tentacle -> when it came out.
 var risen: Dictionary[int, float] = {}
+## [enemy, tick when it began to do something] -> the same on the clock of the drawings.
+var _began: Dictionary[Array, float] = {}
 var canvas: CanvasItem
 var motion: Motion
 var feel: ImpactFeel
@@ -40,11 +42,19 @@ func draw(enemy: Enemy) -> void:
 		return
 	var seconds: float = 0.0 if enemy.frozen_ticks > 0 else motion.clock
 	var frame: int = sheet.frame_at(sheet.pick([_way(enemy)]), seconds, enemy.id)
+	if enemy.act != "":
+		frame = _frame_of_act(enemy, sheet)
 	var tint: Color = LIT if feel.is_lit(enemy.id) else Color.WHITE
 	_draw_body(enemy, sprite_of(enemy), frame, pos, tint)
 	if not sheet.mounts.is_empty():
 		_draw_cargo(enemy, sheet, frame, pos, tint)
 	_draw_statuses(enemy, pos)
+
+
+## Its own drawing for what it is doing, if there is one, from the first frame.
+func _frame_of_act(enemy: Enemy, sheet: SpriteSheet) -> int:
+	var since: float = motion.clock - _began.get_or_add([enemy.id, enemy.act_since], motion.clock)
+	return sheet.frame_at(sheet.pick([enemy.act + "_" + _way(enemy), enemy.act, _way(enemy)]), since)
 
 
 ## The sprite, and around it the aura of an elite.

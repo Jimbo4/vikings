@@ -25,12 +25,21 @@ static func sunk(s: SimState, enemy: Enemy) -> void:
 	var data: Dictionary = s.content.enemies[enemy.type]["blast"]
 	if data.is_empty():
 		return
-	var hit: Array[int] = []
-	for tower: Tower in s.towers:
-		if not tower.sunk and tower.pos.distance_to(enemy.pos) <= data["range"]:
-			tower.disabled_ticks = maxi(tower.disabled_ticks, SimState.ticks(data["duration"]))
-			hit.append(tower.id)
+	var hit: Array[int] = switch_off(s, enemy.pos, data["range"], data["duration"])
 	s.emit("blast", {"enemy": enemy.id, "pos": enemy.pos, "range": data["range"], "towers": hit})
+
+
+## The towers around stop for a while. Returns their ids.
+static func switch_off(s: SimState, pos: Vector2, reach: float, seconds: float) -> Array[int]:
+	var hit: Array[int] = []
+	for tower: Tower in towers_near(s, pos, reach):
+		tower.disabled_ticks = maxi(tower.disabled_ticks, SimState.ticks(seconds))
+		hit.append(tower.id)
+	return hit
+
+
+static func towers_near(s: SimState, pos: Vector2, reach: float) -> Array[Tower]:
+	return s.towers.filter(func(tower: Tower) -> bool: return not tower.sunk and tower.pos.distance_to(pos) <= reach)
 
 
 ## The blow of a leap also hurts who is close to the enemy that is gone.

@@ -49,7 +49,7 @@ func _init(content: Content, seen: Seen, sounds: SoundPlayer) -> void:
 ## Kind and id of everything in the book.
 static func entries(content: Content) -> Array[Array]:
 	var result: Array[Array] = []
-	var tables: Dictionary = {"tower": content.towers, "enemy": content.enemies, "rune": content.runes, "bindrune": content.bindrunes}
+	var tables: Dictionary = {"tower": content.towers, "enemy": content.enemies_in_play(), "rune": content.runes, "bindrune": content.bindrunes}
 	for kind: String in CHAPTERS:
 		for id: String in tables[kind]:
 			result.append([kind, id])

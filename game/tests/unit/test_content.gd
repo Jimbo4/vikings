@@ -166,7 +166,15 @@ func test_enemies_are_of_three_classes() -> void:
 		classes.get_or_add(content.enemies[id]["vikings"], []).append(id)
 	equal(classes[1], ["skiff", "eel", "hel_raven"], "small")
 	equal(classes[2], ["shaman_boat", "fire_ship", "smuggler", "flagship", "raven_chief", "elder_drake"], "medium, and guardians")
-	equal(classes[3], ["shield_ship", "sea_serpent", "hel_drake"], "large")
+	equal(classes[3], ["shield_ship", "sea_serpent", "hel_drake", "werewolf", "whale"], "large")
+
+
+## D-056: what is not ready stays out of the waves and of the Edda.
+func test_who_is_still_to_come_is_nowhere() -> void:
+	var met: Array[String] = Content.load_default().enemies_in_play()
+	for id: String in ["werewolf", "whale", "phoenix"]:
+		check(not met.has(id), id + " is already in play")
+	check(met.has("tentacle") and met.has("kraken") and met.has("elder_drake"), "limbs and bosses are")
 
 
 ## G-26, G-27: small whole numbers of gold, few enemies per wave.
