@@ -23,12 +23,13 @@
 - M2 gruppo R, punto 2: `qa/reports/m2-group-r.md`, su 6b5c9ce. Bot adeguato (rune sulla singola torre, élite, immersione, Idolo e Totem), stili `random_cells` e `detour`, nuovo `rune_worth.gd`. Proposta accettata (D-040). `real_launch.gd` adeguato a menù, sacca e sostituzione delle rune.
 - Misura breve sui valori di D-040 fatta: stesso rapporto, ultima sezione.
 - M2 gruppo S, giro unico: `qa/reports/m2-group-s.md`, su 1e2797f e dde94d0. Il bot valuta ogni rotta e ogni linea di volo per conto suo, `balance.py` confronta le torri estratte e usa un inesperto che si difende dai volanti. `real_launch.gd` adeguato a schede, storia ed élite a sorpresa.
+- M2 gruppo G: `qa/reports/m2-group-g.md`. Simboli e riconoscibilità approvati, Yggdrasil misurato con le regole nuove. Il bot gioca una ondata alla volta (D-045), tolto lo stile `rush`.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Proposta del gruppo S accettata per intero (D-044), la applica DEV. Aspettare GM per il prossimo giro unico, con la grafica nuova: Yggdrasil con Quercia sacra e Corno di guerra nel sorteggio.
+- [ ] Aspettare GM sulla proposta del gruppo G: Quercia sacra, medio del livello 2, soglia `no_runes` da medio a difficile. Se approva la soglia: `TREE_TARGETS` in `qa/balance.py` e tabella di G-20 in `qa/plan.md`.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere
