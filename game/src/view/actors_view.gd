@@ -8,6 +8,9 @@ extends Node2D
 const DISABLED := Color(0.45, 0.42, 0.5)
 ## A tower in the grip of a tentacle: lighter, or it could not be told under it.
 const WRAPPED := Color(0.68, 0.64, 0.74)
+## A tower under water: its own colours, darker, and the sea over them.
+const DROWNED := Color(0.6, 0.7, 0.9)
+const DEEP_BLUE := Color(0.122, 0.337, 0.561, 0.55)
 ## Towers stand a little below the centre of their cell, so they fill it.
 const TOWER_DROP := Vector2(0.0, 5.0)
 ## Top of the stone with the runes from the centre of the cell, and room of each rune.
@@ -98,10 +101,9 @@ func _draw() -> void:
 	for zone: Zone in s.zones:
 		if not zone.kind.ends_with("steam"):
 			_draw_zone(zone)
-	var silhouette: SpriteSheet = SpriteSheet.find("effects/tower_under")
 	for tower: Tower in s.towers:
 		if tower.sunk:
-			silhouette.draw(self, silhouette.frame_at(silhouette.pick(["loop"]), motion.clock, tower.id), layout.to_canvas(tower.pos) + TOWER_DROP)
+			_draw_under_water(tower)
 	var enemies: Array[Enemy] = s.enemies + arrivals.enemies(motion.clock)
 	for enemy: Enemy in enemies:
 		if enemy.under:
@@ -127,7 +129,7 @@ func _draw() -> void:
 			_enemies.draw(enemy)
 	for tower: Tower in s.towers:
 		for eagle: Eagle in tower.eagles:
-			if eagle.dive == null:
+			if eagle.dive == null and not tower.sunk:
 				_shots.draw_eagle(tower, eagle)
 	# After the end nothing moves any more: shots would hang in the air.
 	if not motion.simulation.is_over():
@@ -160,6 +162,17 @@ func _draw_zone(zone: Zone) -> void:
 		draw_circle(center, 9.0, Color(Palette.FOAM, 0.4))
 		return
 	sheet.draw(self, sheet.frame_at(sheet.pick(["loop"]), motion.clock, zone.id), center)
+
+
+## The tower itself, blue, to tell which one will come back, and a ripple over it.
+func _draw_under_water(tower: Tower) -> void:
+	var pos: Vector2 = layout.to_canvas(tower.pos)
+	draw_tower(self, tower.type, tower.grade, pos, 0.0, INF, _facing_left.get(tower.id, false), 0, DROWNED)
+	var path: String = "towers/" + tower.type
+	var sheet: SpriteSheet = SpriteSheet.find(path)
+	SpriteSheet.find_shape(path).draw(self, sheet.frame_at(sheet.pick([sheet.of_grade("idle", tower.grade), "idle"]), 0.0), pos + TOWER_DROP, _facing_left.get(tower.id, false), 0.0, DEEP_BLUE)
+	var ripple: SpriteSheet = SpriteSheet.find("effects/tower_under")
+	ripple.draw(self, ripple.frame_at(ripple.pick(["loop"]), motion.clock, tower.id), pos + TOWER_DROP)
 
 
 func _draw_tower(tower: Tower) -> void:
