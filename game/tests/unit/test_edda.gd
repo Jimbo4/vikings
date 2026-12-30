@@ -63,7 +63,7 @@ func test_pages_turn_and_missing_ones_are_torn() -> void:
 	_open(SIZES[1])
 	_battle.save.seen.add("tower", "archer")
 	var edda: EddaScreen = _edda()
-	check(_player.has_text("2/9") and _player.has_text("0/12") and _player.has_text("2 pagine su 38"), "two towers are known")
+	check(_player.has_text("2/9") and _player.has_text("0/12") and _player.has_text(tr("encyclopedia.count").format({"known": 2, "all": 38})), "two towers are known")
 	_choose("tower", "archer")
 	equal(edda.page, 2, "a touch goes to its page")
 	check(_player.has_text(tr("tower.archer.name")) and _player.has_text("3"), "name and number")
