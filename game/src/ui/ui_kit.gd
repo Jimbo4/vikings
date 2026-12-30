@@ -18,6 +18,7 @@ const FONT_SIZE := 12
 ## Rows of a line above the capitals.
 const ABOVE_CAPITALS := 3.0
 const TOUCH := 33.0
+const HEART_STEP := 6.0
 ## Opacity of what cannot be used now.
 const DIM := 0.35
 
@@ -138,6 +139,12 @@ static func close_button(parent: Control, action: Callable, y: float = 8.0) -> B
 	result.name = "close"
 	Icon.create(result, Vector2(17, 12), "close")
 	return result
+
+
+## One for each viking that an enemy takes away. `at` is the middle of the first.
+static func hearts(parent: Control, at: Vector2, count: int) -> void:
+	for i: int in count:
+		Icon.create(parent, at + Vector2(i * HEART_STEP, 0.0), "heart")
 
 
 static func panel(parent: Control, rect: Rect2, tint: Color, bleed: float = 0.0) -> Panel:

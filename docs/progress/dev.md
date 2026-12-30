@@ -6,8 +6,8 @@
 1. [x] Boss a tacche: `hp_factor` del guardiano, `Enemy.notches`, evento `notch_broken`, barra in alto (`src/ui/boss_bar.gd`, sotto `BattleLayout.safe_top`), reazione di un vichingo (`viking.all.cheer`), testi. `summary()` ha `left` e `bosses` per QA.
 2. [x] Medio e difficile secondo `qa/reports/m2-medium-shape.md`: la forma comune in `data/shapes.json`, i duelli nel livello.
 3. [x] Mappe 1 e 2 con stretti (`tools/straits.gd`): tre barriere, ognuna con uno stretto da una casella vicino e un'apertura lontana. Da 22 passi in media a 30 con uno stretto chiuso, 33-35 con due.
-5. [ ] U1, cuori per classe (D-055): [x] dati 1/2/3; [ ] cuori nella scheda dell'ondata e nell'Edda.
-6. [ ] U3: `draugr` diventa `eel` (dati, testi, test, salvataggi vecchi); disegno e suoni di ART.
+5. [ ] U1, cuori per classe (D-055): [x] dati 1/2/3; [x] codice dei cuori nella scheda dell'ondata e nell'Edda (`UiKit.hearts`); [ ] manca il simbolo `ui/heart`, chiesto ad ART, poi guardarli.
+6. [ ] U3: `draugr` diventa `eel` (dati, testi, test, salvataggi vecchi); aspetta da ART `enemies/eel`, `ui/enemy_eel`, `kill_eel`. Vecchio nome nei salvataggi: tabella di nomi in `Seen`.
 4. [ ] Valori approvati e prova finale unica, dopo il giro di QA.
 
 **Prossimo passo:** il primo non spuntato; il passo 4 aspetta il giro di QA e i valori di GM. Gli eventuali pareri dell'utente passano avanti.

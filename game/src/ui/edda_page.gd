@@ -151,6 +151,7 @@ func _add_grades(y: float) -> float:
 func _add_enemy_numbers(y: float) -> float:
 	var data: Dictionary = _content.enemies[id]
 	var parts: Dictionary = data["segments"]
+	UiKit.hearts(self, Vector2(VALUE_RIGHT - 12.0 - data["vikings"] * UiKit.HEART_STEP, y + 3.0), data["vikings"])
 	y = _add_row(y, "vikings", "viking", [str(data["vikings"])])
 	y = _add_row(y, "gold", "coin", [str(data["gold"])])
 	if parts.is_empty():

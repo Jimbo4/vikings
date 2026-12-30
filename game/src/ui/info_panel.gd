@@ -119,7 +119,8 @@ func _refresh_wave() -> void:
 		var layers: Array = [data["layer"]] + ([] if data["dive"].is_empty() else ["submerged"])
 		# Who has no number leaves its place.
 		var beside: float = 21.0 if types[i]["guardian"] else 27.0
-		LayerMarks.create(_page, middle + Vector2(beside + (layers.size() - 1) * LayerMarks.STEP / 2.0, 0.0), layers)
+		LayerMarks.create(_page, middle + Vector2(beside + (layers.size() - 1) * LayerMarks.STEP / 2.0, -3.0), layers)
+		UiKit.hearts(_page, middle + Vector2(beside - 3.0, 6.0), data["vikings"])
 	if rune == "":
 		return
 	var text: String = "%s: %s" % [tr("elite.%s.name" % rune), tr("elite.%s.desc" % rune)]
