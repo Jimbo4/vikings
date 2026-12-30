@@ -27,7 +27,7 @@ La prima versione ha **3 livelli**, ognuno giocabile a **facile, medio e diffici
 | Livello | Idea | Domanda | Finale |
 |---|---|---|---|
 | **1. Fiordo di casa** | Acque calme, due passaggi | Sai scegliere dove costruire? | Ondata mista |
-| **2. Mare di ghiaccio** | Lastre che si sciolgono e si riformano, cambiando il percorso | Sai adattarti? | Flotta di Navi scudate |
+| **2. Mare di ghiaccio** | Al posto delle zattere si posano lastre di ghiaccio, che dopo qualche ondata si sciolgono | Sai adattarti? | Flotta di Navi scudate |
 | **3. Bocca del Kraken** | Acque profonde, nemici sommersi | Sai difendere tutte le quote? | Boss: il Kraken in ferie |
 
 ### Le tre difficoltà
@@ -47,6 +47,7 @@ Facile è sempre aperto. Medio si apre vincendo facile, difficile vincendo medio
 - Griglia verticale di 11x15 caselle: acqua, roccia edificabile, scogliera non edificabile. **Terra soprattutto a metà e in basso (D-042):** circa 50 caselle edificabili nel livello 1, coste irregolari. Nelle prime cinque righe, dove arrivano i nemici e la posizione è più forte, al massimo due o tre: chi vuole difendere lì compra le zattere.
 - I nemici entrano dall'alto e puntano alla riva in basso. Hanno tre quote: **galleggianti**, **sommersi**, **volanti**. **Ogni nemico sceglie a caso una rotta tra quelle aperte** (D-042): i passaggi intorno alle isole si usano tutti. Anche i volanti scelgono a caso da dove entrare e dove puntare. Chiudere un passaggio con una zattera toglie quella rotta a tutti.
 - **Zattere:** si comprano con l'oro, **una moneta a quadretto**, sempre. In mano ci sono 3 forme, da 1 a 4 quadretti: quella comprata sparisce e se ne pesca un'altra a caso. Ospitano torri, senza altri vantaggi (D-048), e deviano le barche: servono per la posizione e per scegliere i passaggi. Si comprano dopo aver posato la prima torre, per non restare senza difesa. Si posano solo quando non ci sono nemici in campo, non si rivendono e un pezzo che chiude ogni passaggio è rifiutato con una spiegazione.
+- **Lastre di ghiaccio (livello 2, D-051):** prendono il posto delle zattere, con le stesse forme e le stesse regole, ma durano **4 ondate**. Nell'ultima si incrinano, poi si sciolgono a fine ondata, senza nemici in campo. Se sopra c'è una torre, tornano tutto l'oro speso, potenziamenti compresi, e le rune. Una torre con Isa tiene ghiacciata la lastra su cui sta.
 - **Si compra trascinando:** torri e zattere si trascinano dal pannello al fiordo; rilasciando su una casella valida si paga e si posa, altrimenti l'oggetto torna al suo posto. Un tocco sulla zattera la ruota. **Un tocco su una torre del pannello, su una runa o su un posto bloccato apre la spiegazione**, con i numeri. L'ultima posa si può annullare finché non se ne fa un'altra o parte l'ondata.
 - **Oro in numeri piccoli:** solo interi, da 1 a poche decine. Una torre costa meno di 10, un nemico comune vale 1.
 - **Ritmo tranquillo:** la velocità base è il 75% di quella di prima (D-042). Il pulsante veloce la raddoppia.
@@ -90,7 +91,7 @@ Il punto di partenza sono le torri di Viking Defense, reinterpretate con nomi, a
 | **Idolo di pietra** | `stone_idol` | galleggianti, volanti | Sguardo che insegue e **rallenta**; poco danno | Stone Head | estratta |
 | **Totem della tempesta** | `storm_totem` | galleggianti, sommersi, volanti | **Fulmine a catena:** colpisce il primo, da lì salta a un vicino della stessa quota, e così via, sempre più debole | Sparkling Pillar | estratta, risponde ai **sommersi** |
 | **Picco dell'aquila** | `eagle_peak` | volanti, galleggianti | Montagna con un'aquila che piomba, artiglia (**sanguinamento**) e torna a girare | Falcon Cliff | estratta, risponde ai **volanti** |
-| **Braciere** | `brazier` | galleggianti | Portata corta, lascia acqua in fiamme, scioglie il ghiaccio | Greek Fire | estratta |
+| **Braciere** | `brazier` | galleggianti | Portata corta, lascia acqua in fiamme | Greek Fire | estratta |
 | **Quercia sacra** | `sacred_oak` | volanti | Tante foglie leggere che inseguono bersagli diversi | Sacred Oak | Yggdrasil, poi estratta; risponde ai **volanti** |
 | **Corno di guerra** | `war_horn` | galleggianti, sommersi | Onda sonora che colpisce e respinge **tutti** nel raggio | Bastion | Yggdrasil, poi estratta; risponde ai **sommersi** |
 | **Arpione** | `harpoon` | galleggianti, sommersi | Trafigge in linea retta e trascina indietro | nostra | Yggdrasil, poi estratta; risponde ai **sommersi** |

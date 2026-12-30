@@ -348,3 +348,10 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - Resta la runa piccola sopra la testa: il colore da solo non basta a chi non lo distingue (U-04).
 - Vale per ogni parte del nemico e in ogni stato: fuoco e gelo restano visibili sopra la tinta. Da immerso, l'aura colora la sagoma.
 - Il colore di ogni runa è un dato unico, usato da tessera, tinta, aura, colonna di luce della runa che cade ed Edda.
+
+## D-051: nel mare di ghiaccio le lastre le posa il giocatore
+**Data:** 30/12/2026. Richiesta dell'utente: niente ghiaccio già nella mappa, al suo posto zattere di ghiaccio che spariscono.
+- Il livello 2 non ha zattere di legno. Le lastre hanno le stesse forme e lo stesso prezzo di partenza, ma **si sciolgono dopo 4 ondate**, con un'ondata di preavviso (incrinate).
+- **Scelte di GM:** la torre sopra non si perde mai, si riprendono oro e rune per intero: perdere un investimento per il tempo che passa sarebbe frustrante. Le lastre non si riformano da sole: rimetterle, altrove o nello stesso posto, è la decisione del livello. Isa tiene il ghiaccio, perché è la runa del ghiaccio.
+- **Il Braciere non scioglie più il ghiaccio:** ora punirebbe chi lo usa. Se QA lo trova senza un ruolo, si corregge nei valori.
+- Sostituisce D-033 e la parte di D-036 sul Braciere e le lastre.
