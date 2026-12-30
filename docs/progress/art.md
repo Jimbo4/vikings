@@ -4,15 +4,9 @@
 
 **In corso:** niente.
 
-**Prossimo passo:** DEV adatta il gioco (elenco sotto), poi QA guarda i simboli nuovi (D-006): rune `raidho` e `uruz`, bindrune `wild_hunt`, `flock`, `long_wave`, `effects/elite_*`, `status_slowed`. Se un simbolo non passa si corregge il sorgente e si riesporta.
+**Prossimo passo:** DEV ha adattato il gioco (d2ab7ba); QA guarda i simboli nuovi (D-006): rune `raidho` e `uruz`, bindrune `wild_hunt`, `flock`, `long_wave`, `effects/elite_*`, `status_slowed`. Se un simbolo non passa si corregge il sorgente e si riesporta.
 
-**Per DEV, novità dell'esportazione:**
-- `tiles/scree` e `skerry` senza `coast` in mezzo: tra roccia ed erba niente acqua (`Scene.terrain` disegna `scree` anche sotto l'erba).
-- `tiles/meadow` sulle caselle `R` con `n = (37c + 71r + 13cr) % 19 < 4`, fotogramma `n`, sotto le torri (`Scene.on_cells`).
-- `spearman` lancia `projectiles/spear`. Ordine degli strati: `laguz`, `raidho`, `kenaz`, `isa`, `thurisaz`, corpo, `hagalaz`, `uruz`.
-- `effects/elite_<runa>` sopra il nemico, sul pivot: `small`, oppure `large` da `shield_ship` in su. `rune_drop` una volta sotto la runa che cade, `rune_trail` lungo il volo, `status_slowed` per lo sguardo dell'Idolo, `sunk` è la sagoma sott'acqua.
-- Le navi si allungano di lato, quindi riquadri e pivot sono cambiati. I Guardiani volanti portano la torre in groppa.
-- `horn_wave` resta tonda: mostra il raggio vero su caselle non schiacciate.
+**Possibile compito, da decidere con GM:** suoni propri per Lanciere, Arciere, Idolo, Totem (`fire_<id>`, `hit_<id>`) e Draugr (`kill_draugr`). Oggi usano quelli in `SHARED` di `game/src/audio/sound_bank.gd`; un suono con il loro nome prende il posto da solo.
 
 **Da sapere:**
 - Schermate: da `art/`, `uv run pix scene field_1`, `field_2`, `field_3`; interfaccia `panel*`, `menu*`, `edda_*`, `tree_*`, `level_cards*`, `end_*`. `_match.toml` è la parte condivisa di `end_*`.

@@ -246,28 +246,6 @@ step = 0.1
 volume = 0.4
 decay = 0.45
 
-[early_call]
-about = "The next wave is called early: horn and coins"
-kind = "event"
-level = -20
-[[early_call.layer]]
-wave = "sine"
-fm = [1.0, 2.2]
-vibrato = [5, 0.008]
-attack = 0.05
-freq = "E4"
-hold = 0.05
-decay = 0.25
-volume = 0.8
-[[early_call.layer]]
-wave = "triangle"
-notes = ["B5", "E6", "B5", "E6"]
-step = 0.06
-at = 0.12
-low = 3400
-volume = 0.5
-decay = 0.16
-
 [raft_placed]
 about = "Logs slap the water"
 kind = "act"
