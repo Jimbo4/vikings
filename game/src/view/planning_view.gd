@@ -64,7 +64,10 @@ func _draw_range(pos: Vector2, reach: float, colour: Color) -> void:
 
 
 func _draw_dot(pos: Vector2, colour: Color) -> void:
-	draw_rect(Rect2((pos - Vector2.ONE).round(), Vector2(2.0, 2.0)), colour)
+	var corner: Vector2 = (pos - Vector2.ONE).round()
+	# The ink keeps it in sight on the snow.
+	draw_rect(Rect2(corner - Vector2.ONE, Vector2(4.0, 4.0)), Palette.INK)
+	draw_rect(Rect2(corner, Vector2(2.0, 2.0)), colour)
 
 
 func _draw_mark(cell: Vector2i, symbol: String, colour: Color = Color.WHITE) -> void:

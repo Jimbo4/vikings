@@ -7,8 +7,11 @@ const PORTRAIT := Vector2(26.0, 17.0)
 ## Touch areas go up over the shore, where nobody aims at the row below.
 const TOUCH_TOP := -13.0
 const FORECAST := Rect2(187, TOUCH_TOP, 83, UiKit.TOUCH)
-## Centres of the portraits, by how many there are.
-const PORTRAIT_PLACES: Dictionary = {1: [244.0], 2: [212.0, 244.0], 3: [198.0, 226.0, 254.0]}
+## Room of the forecast in its button, and between who comes and the next one.
+const FORECAST_WIDTH := 80.0
+const FORECAST_GAP := 4.0
+## A number starts over the corner of its portrait.
+const NUMBER_OVERLAP := 3.0
 
 const GOLD := Vector2(48, 11)
 
@@ -78,19 +81,41 @@ static func coming(simulation: Simulation) -> Array[Dictionary]:
 	return first
 
 
-## Three portraits at most: with more types the last place counts the others.
+## As many portraits as there is room for, from the right edge; the others are counted.
 func _show_forecast(types: Array[Dictionary]) -> void:
 	UiKit.clear(_next)
 	_next.visible = not types.is_empty()
 	if types.is_empty():
 		return
-	var places: Array = PORTRAIT_PLACES[mini(types.size(), 3)]
-	for i: int in places.size():
-		var at := Vector2(places[i] - FORECAST.position.x, 10.0 - TOUCH_TOP)
-		if i == 2 and types.size() > 3:
-			UiKit.title(_next, at - Vector2(0.0, 3.0), "+%d" % (types.size() - 2), UiKit.CENTER)
-		else:
-			add_portrait(_next, at, types[i])
+	var shown: int = types.size()
+	while shown > 1 and _forecast_width(types, shown) > FORECAST_WIDTH:
+		shown -= 1
+	var at := Vector2(FORECAST_WIDTH - _forecast_width(types, shown), 10.0 - TOUCH_TOP)
+	for i: int in shown:
+		add_portrait(_next, at + Vector2(portrait_size(types[i]["enemy"]).x / 2.0, 0.0), types[i])
+		at.x += _width(types[i]) + FORECAST_GAP
+	if shown < types.size():
+		UiKit.title(_next, at - Vector2(0.0, 3.0), _others(types, shown))
+
+
+## Width of the first `shown` types, and of the number of the others.
+static func _forecast_width(types: Array[Dictionary], shown: int) -> float:
+	var width: float = (shown - 1) * FORECAST_GAP
+	for i: int in shown:
+		width += _width(types[i])
+	if shown < types.size():
+		width += FORECAST_GAP + UiKit.text_width(_others(types, shown), UiKit.SAGA)
+	return width
+
+
+static func _others(types: Array[Dictionary], shown: int) -> String:
+	return "+%d" % (types.size() - shown)
+
+
+## A portrait with its number.
+static func _width(item: Dictionary) -> float:
+	var number: float = 0.0 if item["guardian"] else UiKit.text_width(str(item["count"]), UiKit.SAGA) - NUMBER_OVERLAP
+	return portrait_size(item["enemy"]).x + number
 
 
 ## Portrait with the number on the right and the rune of the elite on the left.
@@ -99,23 +124,37 @@ static func add_portrait(parent: Control, middle: Vector2, item: Dictionary) -> 
 	parent.add_child(picture)
 	picture.position = (middle - picture.size / 2.0).round()
 	if not item["guardian"]:
-		UiKit.title(parent, middle + Vector2(18, -1), str(item["count"]), UiKit.RIGHT)
+		UiKit.title(parent, Vector2(picture.position.x + picture.size.x - NUMBER_OVERLAP, middle.y - 1.0), str(item["count"]))
 	if item["rune"] != "":
 		Icon.create(parent, middle + Vector2(-9, 5), "runes_small/" + item["rune"])
 
 
-## "ui/enemy_<id>" when ART has drawn it, otherwise the top of the sprite.
-static func portrait(enemy: String) -> Control:
-	var window := Control.new()
-	window.clip_contents = true
-	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+## "ui/enemy_<id>" when ART has drawn it, otherwise the sprite.
+static func _portrait_sprite(enemy: String) -> String:
 	var sprite: String = "ui/enemy_" + enemy
 	for other: String in ["enemies/" + enemy, "enemies/%s_%s" % [enemy, Serpent.HEAD]]:
 		if SpriteSheet.find(sprite) == null:
 			sprite = other
+	return sprite
+
+
+static func _portrait_region(sheet: SpriteSheet) -> Rect2:
+	return sheet.visible_region(sheet.frame_at(sheet.pick(["down"]), 0.0))
+
+
+static func portrait_size(enemy: String) -> Vector2:
+	return _portrait_region(SpriteSheet.find(_portrait_sprite(enemy))).size.min(PORTRAIT)
+
+
+## The top of the picture of an enemy.
+static func portrait(enemy: String) -> Control:
+	var window := Control.new()
+	window.clip_contents = true
+	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sprite: String = _portrait_sprite(enemy)
 	var sheet: SpriteSheet = SpriteSheet.find(sprite)
-	var shown: Rect2 = sheet.visible_region(sheet.frame_at(sheet.pick(["down"]), 0.0))
-	window.size = shown.size.min(PORTRAIT)
+	var shown: Rect2 = _portrait_region(sheet)
+	window.size = portrait_size(enemy)
 	var corner: Vector2 = shown.position - sheet.pivot
 	corner.x += floorf((shown.size.x - window.size.x) / 2.0)
 	Icon.create(window, -corner, sprite, "down")

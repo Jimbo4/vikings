@@ -1,10 +1,10 @@
 # Avanzamento: DEV
 
-**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf). T2 finita e provata, su main, da pubblicare.
+**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf). T2 online (82e9915).
 
 **In corso:** niente.
 
-**Prossimo passo:** la pubblicazione di T2 la lancia GM; poi il compito che assegna.
+**Prossimo passo:** aspettare i pareri dell'utente e i valori di QA, tramite GM. Su main, per la prossima versione: anteprima dell'ondata sempre dentro il bordo e puntini della portata visibili sulla neve.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

@@ -565,6 +565,23 @@ func test_mountains_cover_each_cliff_once() -> void:
 			equal(covered.has(Vector2i(x, y)), is_cliff.call(Vector2i(x, y)), "cell %d, %d" % [x, y])
 
 
+## No wave of any level goes out of its button, and no picture covers a number.
+func test_forecast_fits_whoever_comes() -> void:
+	_open()
+	var content: Content = Content.load_default()
+	for level: String in content.levels:
+		var simulation := Simulation.new(content, level, 1, {"difficulty": "hard"})
+		for wave: int in simulation.state.level["waves"].size():
+			simulation.state.waves_started = wave
+			_battle._panels.hud._show_forecast(Hud.coming(simulation))
+			var last: float = 0.0
+			for part: Control in _battle._panels.hud._next.get_children().filter(func(child: Node) -> bool: return child is Label or child.clip_contents):
+				check(part.position.x >= last - Hud.NUMBER_OVERLAP, "%s, wave %d: one over the other" % [level, wave + 1])
+				last = part.position.x + (UiKit.text_width(part.text, UiKit.SAGA) if part is Label else part.size.x)
+			check(last > 0.0 and last <= Hud.FORECAST_WIDTH + 1.0, "%s, wave %d: up to %s" % [level, wave + 1, last])
+	_close()
+
+
 ## Peaks, trees and smoke never cover a cell where a tower or a raft can be.
 func test_nothing_rises_over_a_cell_to_build_on() -> void:
 	var levels: Dictionary = Content.load_default().levels
