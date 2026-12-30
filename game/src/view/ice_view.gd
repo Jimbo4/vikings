@@ -52,9 +52,10 @@ func _find() -> Dictionary[Vector2i, int]:
 
 
 func _draw() -> void:
-	var sheet: SpriteSheet = SpriteSheet.find("tiles/floe")
-	if simulation == null or layout == null or sheet == null:
+	if simulation == null or layout == null:
 		return
+	var world: String = simulation.state.level["world"]
+	var sheet: SpriteSheet = SpriteSheet.find(world + "/floe")
 	for cells: Array in simulation.state.grid.melted.values():
 		for cell: Vector2i in cells:
 			sheet.draw(self, sheet.frame_at(sheet.pick(["trace_%d" % _shape(cell)]), _clock), layout.to_canvas(SimGrid.center(cell)))
@@ -66,7 +67,7 @@ func _draw() -> void:
 			sheet.draw(self, sheet.frame_at(change, _clock - _changed[cell]), layout.to_canvas(SimGrid.center(cell)))
 	for cell: Vector2i in _slabs:
 		if not _changed.has(cell):
-			draw_cell(self, layout, cell, _crack(_slabs[cell]))
+			draw_cell(self, layout, world, cell, _crack(_slabs[cell]))
 
 
 ## 0 for a whole slab, then two warnings: the second when the last enemies are here.
@@ -77,8 +78,8 @@ func _crack(raft: int) -> int:
 
 
 ## Shared with the piece in the hand.
-static func draw_cell(canvas: CanvasItem, where: BattleLayout, cell: Vector2i, crack: int = 0) -> void:
-	var sheet: SpriteSheet = SpriteSheet.find("tiles/floe")
+static func draw_cell(canvas: CanvasItem, where: BattleLayout, world: String, cell: Vector2i, crack: int = 0) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find(world + "/floe")
 	var frame: int = sheet.frame_at("whole_%d" % _shape(cell), 0.0) if crack == 0 else int(sheet.animations["crack_%d" % _shape(cell)]["from"]) + crack - 1
 	sheet.draw(canvas, frame, where.to_canvas(SimGrid.center(cell)))
 

@@ -7,10 +7,13 @@ extends Control
 const FALL_SECONDS := 0.1
 const RETURN_SECONDS := 0.18
 
-var layout: BattleLayout
+## In the pixels of the field, like all that is drawn here.
+var layout: BattleLayout:
+	set(value):
+		layout = value.for_field()
 ## Null when the hand is empty and nothing is flying.
 var piece: Placement
-## Centre of the piece on the canvas.
+## Centre of the piece.
 var point: Vector2
 
 var _is_flying := false
@@ -23,6 +26,7 @@ var _now: float = 0.0
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scale = Vector2.ONE * BattleLayout.FIELD_SCALE
 
 
 func follow(new_piece: Placement) -> void:
@@ -32,12 +36,14 @@ func follow(new_piece: Placement) -> void:
 	queue_redraw()
 
 
+## `to` is a point in cells.
 func fall(to: Vector2) -> void:
-	_fly(to, false)
+	_fly(layout.to_canvas(to), false)
 
 
+## `to` is a point of the canvas.
 func go_home(to: Vector2) -> void:
-	_fly(to, true)
+	_fly(to / BattleLayout.FIELD_SCALE, true)
 
 
 ## The card stays empty while its piece is away.
@@ -87,11 +93,12 @@ func _draw() -> void:
 	if not piece.is_raft():
 		ActorsView.draw_tower(self, piece.tower_type, 1, point.round(), _now)
 		return
-	var sheet: SpriteSheet = SpriteSheet.find("tiles/raft")
+	var world: String = piece.simulation.state.level["world"]
+	var sheet: SpriteSheet = SpriteSheet.find(world + "/raft")
 	draw_set_transform((point - layout.to_canvas(piece.middle())).round())
 	for cell: Vector2i in piece.shape:
 		if piece.simulation.state.level["raft_waves"] > 0:
-			IceView.draw_cell(self, layout, cell)
+			IceView.draw_cell(self, layout, world, cell)
 			continue
 		TerrainView.draw_raft_cell(self, layout, sheet, cell, func(other: Vector2i) -> bool: return piece.shape.has(other))
 	draw_set_transform(Vector2.ZERO)

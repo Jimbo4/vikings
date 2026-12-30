@@ -142,3 +142,22 @@ func test_every_rune_has_its_colour_and_every_enemy_a_shape() -> void:
 				var at := Vector2i(i % filling.get_width(), i / filling.get_width())
 				stained += int(filling.get_pixelv(at).a > 0.0 and original.get_pixelv(at).is_equal_approx(Palette.INK))
 			equal(stained, 0, path + ": the outlines stay dark")
+
+
+## The field can have pixels of its own size: every place stays where it was.
+func test_field_keeps_its_places_at_any_scale() -> void:
+	for size: Vector2 in [Vector2(270, 480), Vector2(270, 585), Vector2(360, 480)]:
+		var layout := BattleLayout.new(size, Vector2i(11, 15))
+		var field: BattleLayout = layout.for_field()
+		equal([field.cell, field.size * BattleLayout.FIELD_SCALE], [BattleLayout.FIELD_CELL, size], "the whole screen")
+		for cell: Vector2 in [Vector2.ZERO, Vector2(5.5, 3.25), Vector2(11, 15)]:
+			check((field.to_canvas(cell) * BattleLayout.FIELD_SCALE).distance_to(layout.to_canvas(cell)) < 0.01, "%s at %s" % [cell, size])
+
+
+func test_every_world_has_its_drawings() -> void:
+	var content: Content = Content.load_default()
+	for level: String in content.levels:
+		var needed: Array[String] = ["water", "deep", "coast", "scree", "shore", "skerry", "meadow", "cliff"]
+		needed.append("floe" if content.levels[level]["raft_waves"] > 0 else "raft")
+		for sprite: String in needed:
+			check(SpriteSheet.find("%s/%s" % [content.levels[level]["world"], sprite]) != null, "%s: %s" % [level, sprite])

@@ -44,7 +44,7 @@ func _add_waves(tower: Tower, count: int, clock: float) -> void:
 			tint = WAVE_TINTS[rune]
 			break
 	var frames: int = sheet.animations["play"]["count"]
-	var last: int = clampi(ceili((tower.profile.attack_range * BattleLayout.CELL - WAVE_START) / WAVE_GROWTH), 0, frames - 1)
+	var last: int = clampi(ceili((tower.profile.attack_range * BattleLayout.FIELD_CELL - WAVE_START) / WAVE_GROWTH), 0, frames - 1)
 	var seconds: float = sheet.duration("play") * (last + 1) / frames
 	for i: int in count:
 		if _items.size() < LIMIT:
@@ -112,7 +112,7 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 		"tower_freed":
 			var stump: SpriteSheet = SpriteSheet.find("effects/%s_cut" % event["enemy_type"])
 			if stump != null:
-				_items.append({"sheet": stump, "pos": event["pos"] + ActorsView.TOWER_DROP / BattleLayout.CELL, "start": clock, "tint": Color.WHITE,
+				_items.append({"sheet": stump, "pos": event["pos"] + ActorsView.TOWER_DROP / BattleLayout.FIELD_CELL, "start": clock, "tint": Color.WHITE,
 						"play": "land" if event["side"] == Vector2i.ZERO else "water", "flip": event["side"].x > 0})
 		"enemy_killed" when not simulation.state.content.enemies[event["enemy_type"]]["grips"]:
 			var data: Dictionary = simulation.state.content.enemies[event["enemy_type"]]

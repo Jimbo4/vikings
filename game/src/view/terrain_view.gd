@@ -19,6 +19,8 @@ var map: Array
 var shore_rows: int = 3
 ## Symbol of everything below the map.
 var below: String = "V"
+## Folder of its drawings: the "world" of the level.
+var world: String = "tiles"
 ## Slabs of ice are drawn by IceView.
 var has_slabs := false
 
@@ -78,8 +80,8 @@ func _draw() -> void:
 	if grid == null or layout == null:
 		return
 	_draw_water()
-	_draw_tiles(self, "tiles/deep", "mask", _deep)
-	_draw_tiles(self, "tiles/coast", "step_%d" % posmod(_step, 4), _coast)
+	_draw_tiles(self, "deep", "mask", _deep)
+	_draw_tiles(self, "coast", "step_%d" % posmod(_step, 4), _coast)
 
 
 ## Mountains rise over the cell behind them: grass and rafts come after them, so that no
@@ -88,14 +90,14 @@ func _draw_land() -> void:
 	if grid == null or layout == null:
 		return
 	# The rock goes on under the grass: no water between them.
-	_draw_ground("tiles/scree", ["X", "R"])
-	_draw_ground("tiles/shore", ["V"])
+	_draw_ground("scree", ["X", "R"])
+	_draw_ground("shore", ["V"])
 	for mountain: Mountains in _mountains:
-		var sheet: SpriteSheet = SpriteSheet.find(mountain.sprite())
+		var sheet: SpriteSheet = SpriteSheet.find(world + "/" + mountain.sprite())
 		if sheet != null:
 			var variants: Dictionary = sheet.animations[sheet.pick(["variant"])]
 			sheet.draw(_land, int(variants["from"]) + mountain.variant % int(variants["count"]), layout.to_canvas(mountain.center))
-	_draw_ground("tiles/skerry", ["R"])
+	_draw_ground("skerry", ["R"])
 	_draw_meadows()
 	_draw_rafts()
 
@@ -106,7 +108,7 @@ func _draw_ground(sprite: String, symbols: Array[String]) -> void:
 
 ## Few cells of grass have a tuft or two stones, always the same ones.
 func _draw_meadows() -> void:
-	var sheet: SpriteSheet = SpriteSheet.find("tiles/meadow")
+	var sheet: SpriteSheet = SpriteSheet.find(world + "/meadow")
 	if sheet == null:
 		return
 	for y: int in grid.height:
@@ -118,7 +120,7 @@ func _draw_meadows() -> void:
 
 func _draw_water() -> void:
 	draw_rect(Rect2(Vector2.ZERO, layout.size), Palette.WATER)
-	var water: SpriteSheet = SpriteSheet.find("tiles/water")
+	var water: SpriteSheet = SpriteSheet.find(world + "/water")
 	if water == null:
 		return
 	var animation: String = water.pick(["idle"])
@@ -131,8 +133,8 @@ func _draw_water() -> void:
 
 ## Tiles of the dual grid that touch at least one cell of the kind.
 func _dual_tiles(belongs: Callable) -> Array[Array]:
-	var first := Vector2i((-layout.field / BattleLayout.CELL).floor()) - Vector2i.ONE
-	var last := Vector2i(((layout.size - layout.field) / BattleLayout.CELL).ceil())
+	var first := Vector2i((-layout.field / layout.cell).floor()) - Vector2i.ONE
+	var last := Vector2i(((layout.size - layout.field) / layout.cell).ceil())
 	last.y = mini(last.y, grid.height + shore_rows)
 	var tiles: Array[Array] = []
 	for y: int in range(first.y, last.y + 1):
@@ -146,8 +148,8 @@ func _dual_tiles(belongs: Callable) -> Array[Array]:
 	return tiles
 
 
-func _draw_tiles(canvas: CanvasItem, path: String, animation: String, tiles: Array[Array]) -> void:
-	var sheet: SpriteSheet = SpriteSheet.find(path)
+func _draw_tiles(canvas: CanvasItem, sprite: String, animation: String, tiles: Array[Array]) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find(world + "/" + sprite)
 	if sheet == null:
 		return
 	var from: int = int(sheet.animations[sheet.pick([animation])]["from"])
@@ -156,7 +158,7 @@ func _draw_tiles(canvas: CanvasItem, path: String, animation: String, tiles: Arr
 
 
 func _draw_rafts() -> void:
-	var sheet: SpriteSheet = SpriteSheet.find("tiles/raft")
+	var sheet: SpriteSheet = SpriteSheet.find(world + "/raft")
 	for y: int in grid.height:
 		for x: int in grid.width:
 			var cell := Vector2i(x, y)

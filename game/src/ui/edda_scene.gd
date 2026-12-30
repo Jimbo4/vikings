@@ -42,7 +42,9 @@ var _end: float
 func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 	_layout = BattleLayout.new(area, Vector2i(COLUMNS, 15))
 	_layout.field = Vector2(floorf((area.x - COLUMNS * BattleLayout.CELL) / 2.0), floorf(area.y / 2.0) - MIDDLE.y * BattleLayout.CELL)
-	_end = (area.y - _layout.field.y) / BattleLayout.CELL + 1.5
+	_layout = _layout.for_field()
+	scale = Vector2.ONE * BattleLayout.FIELD_SCALE
+	_end = (_layout.size.y - _layout.field.y) / _layout.cell + 1.5
 	var grips: bool = kind == "enemy" and content.enemies[id]["grips"]
 	var pieces: Dictionary = BENDS if kind == "enemy" and not grips else ISLAND
 	var map: Array[String] = []
@@ -68,7 +70,7 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 		"enemy":
 			_cast = [id]
 			# Just above the window, so that it is not empty for long.
-			_entries = [Vector2i(5, maxi(floori(-_layout.field.y / BattleLayout.CELL) - 2, 0))]
+			_entries = [Vector2i(5, maxi(floori(-_layout.field.y / _layout.cell) - 2, 0))]
 		"tower":
 			var tower: Tower = Laboratory.add_tower(_simulation, id, MIDDLE)
 			_reach = tower.profile.attack_range
@@ -132,5 +134,5 @@ func _send(s: SimState) -> void:
 
 func _draw_ring() -> void:
 	for i: int in RINGS if _reach > 0.0 else 0:
-		var dot: Vector2 = _layout.to_canvas(SimGrid.center(MIDDLE)) + Vector2.from_angle(TAU * i / RINGS) * _reach * BattleLayout.CELL
+		var dot: Vector2 = _layout.to_canvas(SimGrid.center(MIDDLE)) + Vector2.from_angle(TAU * i / RINGS) * _reach * _layout.cell
 		_ring.draw_rect(Rect2(dot.round() - Vector2.ONE, Vector2.ONE * 2.0), Palette.SNOW)

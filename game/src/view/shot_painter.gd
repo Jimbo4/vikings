@@ -46,7 +46,7 @@ func draw(shot: Projectile) -> void:
 		if in_fan:
 			var path: Array[Vector2] = fan_path(shot, progress, 0.0)
 			drawn = path[0]
-			direction = path[1] / BattleLayout.CELL
+			direction = path[1] / motion.layout.cell
 		else:
 			var bend: int = shot.id % 3 - 1 if FLUTTERING.has(shot.kind) else shot.fan
 			drawn += side * sin(progress * PI) * bend * FAN_WIDTH
@@ -56,11 +56,11 @@ func draw(shot: Projectile) -> void:
 			_draw_flying_eagle(drawn, lerpf(EAGLE_HEIGHT, lift, progress), direction.x < 0.0, "dive", shot.profile, shot.id)
 			return
 		drawn.y -= lift * progress
-		direction.y -= lift / BattleLayout.CELL
+		direction.y -= lift / motion.layout.cell
 	else:
 		var progress: float = clampf(1.0 - (shot.ticks_left + 1.0 - motion.blend) / shot.ticks_total, 0.0, 1.0)
 		var height: float = LOB_HEIGHT if shot.generation == 1 else 8.0
-		direction *= BattleLayout.CELL
+		direction *= motion.layout.cell
 		if in_fan:
 			var path: Array[Vector2] = fan_path(shot, progress, shot.profile.volley_spread)
 			ground = path[0]
@@ -125,7 +125,7 @@ func fan_path(shot: Projectile, progress: float, spread: float) -> Array[Vector2
 	var from: Vector2 = motion.layout.to_canvas(shot.origin)
 	var to: Vector2 = motion.layout.to_canvas(shot.destination)
 	var length: float = maxf(from.distance_to(to), 0.01)
-	var aside: float = asin(clampf(shot.fan * spread * BattleLayout.CELL / length, -1.0, 1.0))
+	var aside: float = asin(clampf(shot.fan * spread * motion.layout.cell / length, -1.0, 1.0))
 	var way: Vector2 = (to - from).rotated(aside - shot.fan * FAN_ANGLE) / length
 	var start: Vector2 = from + way * minf(FAN_START, length * 0.6)
 	var bend: Vector2 = start + way * start.distance_to(to) * 0.4

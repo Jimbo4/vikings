@@ -19,6 +19,8 @@
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
+**T2, preparato senza cambiare il gioco:** `BattleLayout.FIELD_CELL` (pixel di una casella nei disegni, oggi 24) e `FIELD_SCALE` (quanto si rimpicciolisce il campo, oggi 1); `for_field()` dà le misure alle viste del campo; `world` nei dati del livello è la cartella dei terreni (oggi `tiles`). Provato in una copia con 32 px: caselle, tocchi, mano, riva ed Edda sono al posto giusto. Quando T1 è pubblicata: portare `FIELD_CELL` a 32 insieme ai terreni di ART, riscrivere `TerrainView` con le sue regole (`docs/progress/art.md`, "Per DEV, da T2"). Da decidere allora: numeri del danno, rune ai piedi delle torri e frecce stanno nel campo, quindi si vedrebbero a 3/4.
+
 **Da sapere:**
 - Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
 - Colore delle rune: `RuneColours` legge `assets/runes.json` (tinta e aura delle élite, luce della runa che cade). Niente shader: `SpriteSheet.find_shape` dà la sagoma bianca e `find_filling` la stessa senza inchiostro per il velo (idea di ART): 14 disegni, solo per le élite (`EnemyPainter._draw_body`). Costo con 80 nemici da misurare nella prova finale.

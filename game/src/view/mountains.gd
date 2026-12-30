@@ -73,4 +73,4 @@ static func _block(corner: Vector2i, block: Vector2i, step: int) -> Mountains:
 
 
 func sprite() -> String:
-	return "tiles/cliff" if size == Vector2i.ONE else "tiles/mountain_%dx%d" % [size.x, size.y]
+	return "cliff" if size == Vector2i.ONE else "mountain_%dx%d" % [size.x, size.y]

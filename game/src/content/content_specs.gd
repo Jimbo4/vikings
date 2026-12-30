@@ -282,6 +282,8 @@ static func _level() -> Dictionary:
 		"raft_melted_waves": [S.integer(1, 20), 1],
 		# Picture of the choice of the level, in assets/views.
 		"view": [S.text(), "home_fjord"],
+		# Folder of the drawings of its land and sea, in assets.
+		"world": [S.text(), "tiles"],
 	})
 
 

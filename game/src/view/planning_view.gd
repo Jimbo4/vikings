@@ -57,7 +57,7 @@ func _follow_reach(delta: float) -> void:
 ## Dots around what the tower can reach.
 func _draw_range(pos: Vector2, reach: float, colour: Color) -> void:
 	var center: Vector2 = layout.to_canvas(pos)
-	var radius: float = reach * BattleLayout.CELL
+	var radius: float = reach * layout.cell
 	var count: int = roundi(TAU * radius / DOT_STEP)
 	for i: int in count:
 		_draw_dot(center + Vector2.from_angle(TAU * i / count) * radius, colour)

@@ -74,7 +74,7 @@ func raised(event: Dictionary) -> Dictionary:
 		if event.get(key) is Vector2 and (_air.has(event[key]) or event["type"] == "impact" and _is_near_flyer(event[key])):
 			if is_same(result, event):
 				result = event.duplicate()
-			result[key] = event[key] - Vector2(0.0, FLYER_LIFT / BattleLayout.CELL)
+			result[key] = event[key] - Vector2(0.0, FLYER_LIFT / BattleLayout.FIELD_CELL)
 	return result
 
 

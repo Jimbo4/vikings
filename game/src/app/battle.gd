@@ -397,7 +397,7 @@ func drop() -> void:
 		replacing = piece.rune
 		sounds.play("ui_open")
 	elif play(piece.command()):
-		dragged.fall(layout.to_canvas(Vector2(piece.cell) + (piece.middle() if piece.is_raft() else Vector2.ONE / 2.0)))
+		dragged.fall(Vector2(piece.cell) + (piece.middle() if piece.is_raft() else Vector2.ONE / 2.0))
 		if piece.is_raft():
 			raft_turns.erase(piece.raft)
 

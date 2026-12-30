@@ -4,7 +4,11 @@ extends RefCounted
 ## tablets, and more shore, panel and cliffs on tall phones. Everything to read or touch
 ## is below the field. Measures from art/scenes/panel.toml and panel_compact.toml.
 
+## Side of a cell on the canvas, and in the pixels of the sprites of the field. The field
+## is drawn at its own pixels and shown at FIELD_SCALE: see `for_field`.
 const CELL := 24.0
+const FIELD_CELL := 24.0
+const FIELD_SCALE := CELL / FIELD_CELL
 const WIDTH := 270.0
 const PANEL_HEIGHT := 94.0
 const SHORE_MIN := 26.0
@@ -19,6 +23,8 @@ const BAND := 20.0
 const BAND_TOP := 30.0
 
 var size: Vector2
+## Side of a cell in the units of this layout.
+var cell: float = CELL
 ## Column of the game, centred on wide screens.
 var left: float
 ## Top-left corner of cell (0, 0). Above it the cliffs go on, also under the notch.
@@ -56,13 +62,26 @@ func _init(canvas: Vector2, map: Vector2i, safe_top: float = 0.0, safe_bottom: f
 	panel = Rect2(left, shore.end.y, WIDTH, canvas.y - shore.end.y)
 
 
-## Canvas position of a point given in cells.
+## The same places in the pixels of the field, for the views that draw it.
+func for_field() -> BattleLayout:
+	var copy := BattleLayout.new(size, Vector2i((field_size / CELL).round()))
+	copy.cell = FIELD_CELL
+	copy.size = size / FIELD_SCALE
+	copy.left = left / FIELD_SCALE
+	copy.field = field / FIELD_SCALE
+	copy.field_size = field_size / FIELD_SCALE
+	copy.shore = Rect2(shore.position / FIELD_SCALE, shore.size / FIELD_SCALE)
+	copy.panel = Rect2(panel.position / FIELD_SCALE, panel.size / FIELD_SCALE)
+	return copy
+
+
+## Position of a point given in cells.
 func to_canvas(pos: Vector2) -> Vector2:
-	return field + pos * CELL
+	return field + pos * cell
 
 
 func cell_at(canvas_pos: Vector2) -> Vector2i:
-	return Vector2i(((canvas_pos - field) / CELL).floor())
+	return Vector2i(((canvas_pos - field) / cell).floor())
 
 
 func in_field(canvas_pos: Vector2) -> bool:
