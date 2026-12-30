@@ -2,12 +2,15 @@
 
 **Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online.
 
-**In corso:** M2, gruppo C (`docs/m2.md`, D-047), un commit con push per passo. Grafica e suoni di ART sono già su main (6cb04d6, uso in `art.md`, "Per DEV, dal gruppo C"). Tentacoli e acque profonde sono campi dei dati, non casi speciali:
-- [x] 0) valori di D-047; avvisare GM (t6) e QA (t7)
-- [x] 1) acque profonde, livello 3 con le tre difficoltà, sblocco
-- [x] 2) Arpione e il suo nodo
-- [x] 3) Kraken, tentacoli, anteprime, Edda; avvisare GM e QA
-- [ ] 4) grafica e suoni sono già collegati; Kraken, Edda e scheda del livello guardati a 270x480 e 270x585 (12ef908); restano i valori approvati da GM dopo il giro di QA e la prova finale unica (avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa)
+**In corso:** M2, gruppo T, uscita T1 (`docs/m2.md`, D-048), un commit con push per passo. Il gruppo C (Kraken) è finito tranne i valori: esce insieme.
+- [ ] 1) prezzo fisso, tre potenziamenti, via `raft_reach`, Clan numeroso, portata +10% da 7 monete
+- [ ] 2) tre incavi, Ansuz con élite e fusioni, Raidho con cadenza
+- [ ] 3) fulmine a catena, via `conduct`
+- [ ] 7) mappa del livello 3 (prima di 4); poi avvisare QA (t7)
+- [ ] 4) scheda della torre posata e freccia
+- [ ] 5) scelta del livello
+- [ ] 6) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
+- [ ] 8) valori approvati e prova finale unica: avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa
 
 **Prossimo passo:** il primo senza spunta.
 
