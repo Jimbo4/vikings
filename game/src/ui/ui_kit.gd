@@ -96,14 +96,15 @@ static func silhouette(icon: Icon, tint: Color) -> void:
 	icon.material = flat
 
 
-## Shows a button lower than the area that can be touched. The styles come from our
+## Shows a button lower than the area that can be touched, and shorter by `below`. The styles come from our
 ## theme: the button may not be in the scene yet, and would answer with Godot's.
-static func lower_top(target: Button, pixels: float) -> void:
+static func lower_top(target: Button, pixels: float, below: float = 0.0) -> void:
 	var source: Theme = theme()
 	var type: StringName = target.theme_type_variation if target.theme_type_variation != &"" else &"Button"
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var style: StyleBox = source.get_stylebox(state, type).duplicate()
 		style.expand_margin_top = -pixels
+		style.expand_margin_bottom = -below
 		target.add_theme_stylebox_override(state, style)
 
 
@@ -171,12 +172,6 @@ static func number(value: float) -> String:
 
 static func line_count(text: String, width: float) -> int:
 	return roundi(SKALD.get_multiline_string_size(text, LEFT, width, FONT_SIZE).y / SKALD.get_height(FONT_SIZE))
-
-
-## Column of the tower `index` out of `count`, the same in every panel.
-static func column(index: int, count: int) -> Rect2:
-	var width: float = floorf(BattleLayout.WIDTH / count)
-	return Rect2(index * width, 0.0, width, BattleLayout.PANEL_HEIGHT)
 
 
 static func dim(control: Control, dimmed: bool) -> void:

@@ -38,7 +38,7 @@ func tap_cell(cell: Vector2i) -> void:
 	tap(battle.layout.to_canvas(SimGrid.center(cell)))
 
 
-## Touches the first visible button with that icon or text, only in the window
+## Touches the first visible button with that icon, text or name, only in the window
 ## when one is open. False if there is none.
 func tap_button(mark: String) -> bool:
 	var window: Modal = open_window()
@@ -58,7 +58,7 @@ func drag_card(mark: String, cell: Vector2i) -> bool:
 
 static func _find_button(parent: Node, mark: String) -> Button:
 	for button: Button in _buttons(parent):
-		if button.get_children().any(func(child: Node) -> bool: return child is Icon and child.symbol == mark or child is Label and child.text == mark):
+		if button.name == mark or button.find_children("*", "", true, false).any(func(child: Node) -> bool: return child is Icon and child.symbol == mark or child is Label and child.text == mark):
 			return button
 	return null
 

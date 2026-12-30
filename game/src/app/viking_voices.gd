@@ -83,8 +83,8 @@ func head_of(viking: String) -> Vector2:
 	return _field.shore.head_of(viking)
 
 
-## Where bubbles can go: between the top band and the panel.
+## Where bubbles can go: between the notch and the panel.
 func bounds() -> Rect2:
 	var layout: BattleLayout = _battle.layout
-	var top: float = layout.hud_top + Hud.HEIGHT + 2.0
+	var top: float = layout.top + 2.0
 	return Rect2(layout.left + 2.0, top, BattleLayout.WIDTH - 4.0, layout.panel.position.y - top)

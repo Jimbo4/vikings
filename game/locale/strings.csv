@@ -149,6 +149,16 @@ error.raft_in_use,There is a tower on this raft. Sell it first.,Su questa zatter
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
 ui.guardian_brings,"It comes from wave {wave}, on board of the guardian: {guardian}.","Arriva dall'ondata {wave}, a bordo del Guardiano: {guardian}."
+ui.wave,Wave {wave},Ondata {wave}
+ui.pause,Pause,Pausa
+ui.resume,Resume,Riprendi
+ui.sound,Sound,Suono
+ui.shake,Screen shake,Scosse dello schermo
+ui.yes,Yes,Sì
+ui.no,No,No
+ui.restart,Start over,Ricomincia
+ui.sure,Really?,Davvero?
+ui.menu,Menu,Menù
 ui.tower_to_come,Surprise tower,Torre a sorpresa
 ui.decimal,.,","
 ui.answers_flying,It hits those who fly.,Colpisce chi vola.

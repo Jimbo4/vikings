@@ -61,7 +61,7 @@ func _build() -> void:
 	for i: int in mini(_content.voyage.size(), STOPS.size()):
 		_add_stop(i)
 	_add_tree()
-	var band: float = _layout.hud_top + Hud.HEIGHT
+	var band: float = _layout.hud_top + BattleLayout.BAND
 	UiKit.panel(self, Rect2(0.0, 0.0, size.x, band - UiKit.PLANE_MARGIN), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	var back: Button = UiKit.button(self, Rect2(_layout.left, _layout.hud_top, UiKit.TOUCH, UiKit.TOUCH), closed.emit)
 	Icon.create(back, Vector2(14, 9), "back")
@@ -98,7 +98,7 @@ func _stop_at(index: int) -> Vector2:
 
 
 func _on_chart(place: Vector2) -> Vector2:
-	var top: float = _layout.hud_top + Hud.HEIGHT
+	var top: float = _layout.hud_top + BattleLayout.BAND
 	return Vector2(_layout.left + place.x, top + place.y * (_panel_top() - top)).round()
 
 

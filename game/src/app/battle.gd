@@ -26,6 +26,8 @@ var selected: Tower
 var selected_raft := SimGrid.NO_CELL
 ## Card of the panel that the player wants to know about.
 var explained: Placement
+## The player wants to know who comes with the next wave.
+var wave_explained := false
 ## Rune waiting for the player to choose which one of the selected tower it replaces.
 var replacing: String = ""
 ## The player is choosing which rune goes back into the bag.
@@ -88,6 +90,7 @@ func open_match(new_simulation: Simulation) -> void:
 	dragged.stop()
 	selected = null
 	explained = null
+	wave_explained = false
 	replacing = ""
 	taking = false
 	selected_raft = SimGrid.NO_CELL
@@ -356,6 +359,12 @@ func touch_card(piece: Placement) -> void:
 		sounds.play("ui_open")
 
 
+func explain_wave() -> void:
+	cancel()
+	wave_explained = true
+	sounds.play("ui_open")
+
+
 func pick_up(piece: Placement) -> void:
 	cancel()
 	if not is_playable():
@@ -393,6 +402,7 @@ func cancel() -> void:
 	placement = null
 	selected = null
 	explained = null
+	wave_explained = false
 	replacing = ""
 	taking = false
 	selected_raft = SimGrid.NO_CELL
@@ -407,11 +417,6 @@ func undo() -> void:
 ## False behind a screen and after the end.
 func is_playable() -> bool:
 	return simulation != null and not simulation.is_over() and _cover == null
-
-
-## True while the player is dragging something or looking at a tower.
-func is_using_field() -> bool:
-	return placement != null or selected != null or selected_raft != SimGrid.NO_CELL
 
 
 func upgrade_selected() -> void:

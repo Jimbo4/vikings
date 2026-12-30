@@ -93,10 +93,10 @@ func _tell_fusion(piece: Placement) -> void:
 
 
 func _press(pos: Vector2) -> void:
-	if _battle.voices.touch(pos) or not _battle.layout.in_field(pos):
+	if _battle.paused or _battle.voices.touch(pos) or not _battle.layout.in_field(pos):
 		return
 	var cell: Vector2i = _battle.layout.cell_at(pos)
-	var was_open: bool = _battle.selected != null or _battle.explained != null or _battle.selected_raft != SimGrid.NO_CELL
+	var was_open: bool = _battle.selected != null or _battle.explained != null or _battle.wave_explained or _battle.selected_raft != SimGrid.NO_CELL
 	_battle.cancel()
 	if _battle.simulation.state.tower_at.has(cell):
 		_battle.selected = _battle.simulation.state.tower_at[cell]

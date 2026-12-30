@@ -16,7 +16,7 @@ var layout: BattleLayout:
 var grid: SimGrid
 var map: Array
 ## Rows of shore drawn below the map.
-var shore_rows: int = 2
+var shore_rows: int = 3
 
 var _step: int = -1
 var _mountains: Array[Mountains] = []

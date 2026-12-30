@@ -102,7 +102,7 @@ func _build() -> void:
 
 
 func _band() -> float:
-	return _layout.hud_top + Hud.HEIGHT
+	return _layout.hud_top + BattleLayout.BAND
 
 
 func _panel_top() -> float:

@@ -1,49 +1,41 @@
 class_name Hud
 extends Control
-## Top band: vikings, gold, wave, speed and pause. Between two waves a
-## tab below it shows who comes next.
+## First row of the bottom panel: vikings, gold, wave, speed, pause and who comes next,
+## right above the button that calls them. Layout from art/scenes/panel.toml.
 
-const HEIGHT := 20.0
-const SWITCHES: Array[String] = ["sound", "shake"]
 const PORTRAIT := Vector2(26.0, 17.0)
+## Touch areas go up over the shore, where nobody aims at the row below.
+const TOUCH_TOP := -13.0
+const FORECAST := Rect2(187, TOUCH_TOP, 83, UiKit.TOUCH)
+## Centres of the portraits, by how many there are.
+const PORTRAIT_PLACES: Dictionary = {1: [244.0], 2: [212.0, 244.0], 3: [198.0, 226.0, 254.0]}
 
 var _battle: Battle
 var _vikings: Label
 var _gold: Label
 var _wave: Label
 var _fast: Panel
-var _pause: Icon
-var _tab: Panel
-## Setting -> icon of its switch, shown while the game is paused.
-var _switches: Dictionary[String, Icon] = {}
-## Back to the title, shown while the game is paused.
-var _leave: Button
-## Wave, rune and possible change of the forecast on screen.
+var _next: Button
+## Wave and rune of the forecast on screen.
 var _forecast: Array = []
 
 
 func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	Icon.create(self, Vector2(13, 9), "viking")
-	_vikings = UiKit.title(self, Vector2(23, 6))
-	Icon.create(self, Vector2(54, 10), "coin")
-	_gold = UiKit.title(self, Vector2(62, 6))
-	Icon.create(self, Vector2(95, 9), "wave")
-	_wave = UiKit.title(self, Vector2(105, 6))
-	_fast = UiKit.panel(self, Rect2(208, 1, 29, 18), Palette.STONE_DARK)
-	var speed: Button = UiKit.button(self, Rect2(204, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
-	Icon.create(speed, Vector2(18, 10), "speed")
-	var pause: Button = UiKit.button(self, Rect2(237, 0, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
-	_pause = Icon.create(pause, Vector2(16, 10), "pause")
-	_tab = UiKit.panel(self, Rect2(), Palette.INK_SOFT)
-	# In the corner of the cliffs.
-	for key: String in SWITCHES:
-		var place := Rect2(BattleLayout.WIDTH - (2 - _switches.size()) * (UiKit.TOUCH + 1.0), HEIGHT + 1.0, UiKit.TOUCH, UiKit.TOUCH)
-		var button: Button = UiKit.button(self, place, battle.toggle_setting.bind(key), "PlaneButton")
-		_switches[key] = Icon.create(button, Vector2(16, 16), "")
-	_leave = UiKit.button(self, Rect2(1.0, HEIGHT + 1.0, UiKit.TOUCH, UiKit.TOUCH), battle.leave, "PlaneButton")
-	Icon.create(_leave, Vector2(15, 16), "back")
+	Icon.create(self, Vector2(13, 10), "viking")
+	_vikings = UiKit.title(self, Vector2(23, 7))
+	Icon.create(self, Vector2(48, 11), "coin")
+	_gold = UiKit.title(self, Vector2(55, 7))
+	Icon.create(self, Vector2(78, 10), "wave")
+	_wave = UiKit.title(self, Vector2(88, 7))
+	_fast = UiKit.panel(self, Rect2(124, 2, 27, 17), Palette.STONE_DARK)
+	var speed: Button = UiKit.button(self, Rect2(120, TOUCH_TOP, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_speed)
+	Icon.create(speed, Vector2(17, 10 - TOUCH_TOP), "speed")
+	var pause: Button = UiKit.button(self, Rect2(153, TOUCH_TOP, UiKit.TOUCH, UiKit.TOUCH), battle.toggle_pause)
+	Icon.create(pause, Vector2(15, 10 - TOUCH_TOP), "pause")
+	_next = UiKit.button(self, FORECAST, battle.explain_wave)
+	_next.name = "forecast"
 
 
 func refresh() -> void:
@@ -51,59 +43,67 @@ func refresh() -> void:
 	_vikings.text = str(s.vikings.size())
 	_gold.text = str(s.gold)
 	_wave.text = "%d/%d" % [s.waves_started, s.level["waves"].size()]
-	# On short screens it covers the first cells: whoever is building needs them.
-	_tab.visible = _tab.get_child_count() > 0 and not _battle.is_using_field()
 	_fast.visible = _battle.speed > 1
-	_pause.symbol = "play" if _battle.paused else "pause"
-	_leave.visible = _battle.paused
-	for key: String in _switches:
-		_switches[key].symbol = key + ("_on" if _battle.save.settings.is_on(key) else "_off")
-		_switches[key].get_parent().visible = _battle.paused
-	var wave: int = s.waves_started if s.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] else -1
-	var forecast: Array = [wave, _battle.simulation.next_rune(), _battle.simulation.check({"type": "reroll"}) == ""]
+	var forecast: Array = [s.waves_started, _battle.simulation.next_rune()]
 	if forecast != _forecast:
 		_forecast = forecast
-		_show_forecast(_battle.simulation.next_wave() if wave >= 0 else [])
+		_show_forecast(coming(_battle.simulation))
 
 
-func _show_forecast(groups: Array) -> void:
-	UiKit.clear(_tab)
-	var counts: Dictionary[String, int] = {}
-	var guardian: String = ""
-	for group: Dictionary in groups:
-		if group.has("unlocks"):
-			guardian = group["enemy"]
-		counts[group["enemy"]] = counts.get(group["enemy"], 0) + group["count"]
-	var x: float = 3.0
-	for enemy: String in counts:
-		var portrait: Control = _portrait(enemy)
-		_tab.add_child(portrait)
-		portrait.position = Vector2(x, 1.0)
-		var data: Dictionary = _battle.simulation.state.content.enemies[enemy]
-		var layers: Array = [data["layer"]] + (["submerged"] if not data["dive"].is_empty() else [])
-		LayerMarks.create(_tab, Vector2(x + (4.0 if layers.size() == 1 else 9.0), 16.0), layers)
-		x += portrait.size.x + 2.0
-		if enemy != guardian:
-			UiKit.title(_tab, Vector2(x, 7.0), str(counts[enemy]))
-			x += UiKit.text_width(str(counts[enemy]), UiKit.SAGA) + 5.0
-	if not groups.is_empty() and _forecast[1] != "":
-		var rune: Button = UiKit.button(_tab, Rect2(x - 5.0, 0.0, UiKit.TOUCH, UiKit.TOUCH), _describe_elite.bind(_forecast[1]))
-		Icon.create(rune, Vector2(15.0, 10.0), "runes/" + _forecast[1])
-		x += 22.0
-		if _forecast[2]:
-			Icon.create(UiKit.button(_tab, Rect2(x, 0.0, UiKit.TOUCH, UiKit.TOUCH), _battle.reroll), Vector2(12, 10), "retry")
-			x += 24.0
-	UiKit.place(_tab, Rect2(floorf((BattleLayout.WIDTH - x) / 2.0), HEIGHT, x, PORTRAIT.y + 3.0))
+## Who comes with the next wave: {"enemy", "count", "guardian", "rune"}, one for each
+## type, the guardian first and then the one that carries the rune.
+static func coming(simulation: Simulation) -> Array[Dictionary]:
+	var groups: Array = simulation.next_wave()
+	var result: Array[Dictionary] = []
+	if groups.is_empty():
+		return result
+	var rune: String = simulation.next_rune()
+	var s: SimState = simulation.state
+	var carrier: int = SimElites.group_of(s.content, s.level["waves"][s.waves_started], rune) if rune != "" else -1
+	for i: int in groups.size():
+		var type: String = groups[i]["enemy"]
+		var same: Array = result.filter(func(item: Dictionary) -> bool: return item["enemy"] == type)
+		if same.is_empty():
+			same = [{"enemy": type, "count": 0, "guardian": false, "rune": ""}]
+			result.append(same[0])
+		same[0]["count"] += groups[i]["count"]
+		same[0]["guardian"] = same[0]["guardian"] or groups[i].has("unlocks")
+		if i == carrier:
+			same[0]["rune"] = rune
+	var first: Array[Dictionary] = []
+	for wanted: Callable in [func(item: Dictionary) -> bool: return item["guardian"], func(item: Dictionary) -> bool: return item["rune"] != "" and not item["guardian"], func(item: Dictionary) -> bool: return item["rune"] == "" and not item["guardian"]]:
+		first.append_array(result.filter(wanted))
+	return first
 
 
-func _describe_elite(rune: String) -> void:
-	_battle.notify("%s: %s" % [tr("elite.%s.name" % rune), tr("elite.%s.desc" % rune)])
-	_battle.sounds.play("ui_tap")
+## Three portraits at most: with more types the last place counts the others.
+func _show_forecast(types: Array[Dictionary]) -> void:
+	UiKit.clear(_next)
+	_next.visible = not types.is_empty()
+	if types.is_empty():
+		return
+	var places: Array = PORTRAIT_PLACES[mini(types.size(), 3)]
+	for i: int in places.size():
+		var at := Vector2(places[i] - FORECAST.position.x, 10.0 - TOUCH_TOP)
+		if i == 2 and types.size() > 3:
+			UiKit.title(_next, at - Vector2(0.0, 3.0), "+%d" % (types.size() - 2), UiKit.CENTER)
+		else:
+			add_portrait(_next, at, types[i])
 
 
-## "ui/enemy_<id>" when ART has drawn it, otherwise the top of the sprite: the tab
-## must stay thin, because towers are built while it is there.
-func _portrait(enemy: String) -> Control:
+## Portrait with the number on the right and the rune of the elite on the left.
+static func add_portrait(parent: Control, middle: Vector2, item: Dictionary) -> void:
+	var portrait: Control = _portrait(item["enemy"])
+	parent.add_child(portrait)
+	portrait.position = (middle - portrait.size / 2.0).round()
+	if not item["guardian"]:
+		UiKit.title(parent, middle + Vector2(18, -1), str(item["count"]), UiKit.RIGHT)
+	if item["rune"] != "":
+		Icon.create(parent, middle + Vector2(-9, 5), "runes_small/" + item["rune"])
+
+
+## "ui/enemy_<id>" when ART has drawn it, otherwise the top of the sprite.
+static func _portrait(enemy: String) -> Control:
 	var window := Control.new()
 	window.clip_contents = true
 	window.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -1,15 +1,18 @@
 class_name HomePanel
 extends Control
-## Bottom panel: rafts, bag of the runes, next wave and towers. Rafts, runes and
+## Bottom panel, below the first row (see Hud): rafts, bag of the runes, next wave and towers. Rafts, runes and
 ## towers are dragged from here to the field.
 
-const FEET := 69.0
-const PRICE_Y := 75.0
+## Rows from the top of the panel, before the gaps of tall screens: see BattleLayout.
+const SHOP_TOP := 20.0
+const TOWERS := Rect2(0, 53, BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT - 53.0)
 ## Width of a raft card, narrower with a fourth raft.
 const RAFT_WIDTHS: Dictionary = {3: 36.0, 4: 32.0}
 const WAVE := Rect2(211, 0, 56, UiKit.TOUCH)
 
 var _battle: Battle
+## Rafts, bag and next wave.
+var _shop := Control.new()
 var _rafts: Array[Button] = []
 var _undo: Button
 var _wave: Button
@@ -32,9 +35,8 @@ func setup(battle: Battle) -> void:
 	var s: SimState = battle.simulation.state
 	var types: Array[String] = s.hand
 	for i: int in types.size():
-		var column: TowerColumn = TowerColumn.create(self, types[i], i, types.size(), 0.0)
+		var column: TowerColumn = TowerColumn.create(self, types[i], i, types.size(), TOWERS)
 		column.button_down.connect(battle.hold_tower.bind(types[i]))
-		column.add_figure(FEET)
 		if not s.unlocked.has(types[i]):
 			column.lock()
 		var row := Control.new()
@@ -43,22 +45,24 @@ func setup(battle: Battle) -> void:
 		_towers.append(column)
 		_prices.append(row)
 		_shown.append(null)
+	_shop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_shop)
 	var raft_width: float = RAFT_WIDTHS.get(s.rafts.size(), 32.0)
 	for i: int in s.rafts.size():
-		var raft: Button = UiKit.button(self, Rect2(i * raft_width, 0, raft_width, UiKit.TOUCH), Callable())
+		var raft: Button = UiKit.button(_shop, Rect2(i * raft_width, 0, raft_width, UiKit.TOUCH), Callable())
 		raft.button_down.connect(battle.hold_raft.bind(i))
 		Icon.create(raft, Vector2(14, 16), "")
 		UiKit.title(raft, Vector2(raft_width - 9.0, 13))
 		_rafts.append(raft)
 	var bag_left: float = s.rafts.size() * raft_width + 2.0
 	_bag.position.x = bag_left
-	add_child(_bag)
+	_shop.add_child(_bag)
 	_bag.setup(battle, WAVE.position.x - 2.0 - bag_left)
-	# In the corner of the cliffs: see `refresh`.
+	# In the corner of the cliffs: see `arrange`.
 	_undo = UiKit.button(self, Rect2(1, 0, UiKit.TOUCH, UiKit.TOUCH), battle.undo, "PlaneButton")
 	Icon.create(_undo, Vector2(15, 16), "undo")
-	_wave = UiKit.button(self, WAVE, battle.call_wave, "GoldButton")
-	UiKit.lower_top(_wave, 2.0)
+	_wave = UiKit.button(_shop, WAVE, battle.call_wave, "GoldButton")
+	UiKit.lower_top(_wave, 2.0, 3.0)
 	_wave_icon = Icon.create(_wave, Vector2(13, 16), "play")
 	_bonus = Control.new()
 	_bonus.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -67,11 +71,18 @@ func setup(battle: Battle) -> void:
 	_bonus_coin = UiKit.coin_on_gold(_bonus, Vector2(45, 17))
 
 
+func arrange(layout: BattleLayout) -> void:
+	position = layout.panel.position
+	_shop.position.y = SHOP_TOP + layout.gap
+	for column: TowerColumn in _towers:
+		column.position.y = TOWERS.position.y + 2.0 * layout.gap
+	_undo.position.y = -layout.shore.size.y - UiKit.TOUCH - 1.0
+
+
 func refresh() -> void:
 	var simulation: Simulation = _battle.simulation
 	var s: SimState = simulation.state
 	_undo.visible = simulation.check({"type": "undo"}) == ""
-	_undo.position.y = -_battle.layout.shore.size.y - UiKit.TOUCH - 1.0
 	_bag.refresh()
 	for i: int in _rafts.size():
 		var cost: int = simulation.raft_cost(i)
@@ -88,7 +99,7 @@ func refresh() -> void:
 		var shown: Array = [cost]
 		if _shown[i] != shown:
 			_shown[i] = shown
-			_towers[i].show_price(_prices[i], PRICE_Y, cost, s.content.towers[type]["attack"]["targets"])
+			_towers[i].show_price(_prices[i], cost, s.content.towers[type]["attack"]["targets"])
 		UiKit.dim(_towers[i], s.gold < cost)
 		_towers[i].show_figure(not _battle.dragged.is_from_card(type, -1))
 	_refresh_wave()
@@ -133,7 +144,7 @@ func _is_locked(index: int) -> bool:
 		var wave: int = _battle.simulation.guardian_of(type)["wave"] + 1
 		if _shown[index] != [wave]:
 			_shown[index] = [wave]
-			_towers[index].show_wave(_prices[index], PRICE_Y, wave)
+			_towers[index].show_wave(_prices[index], wave)
 		return true
 	return false
 

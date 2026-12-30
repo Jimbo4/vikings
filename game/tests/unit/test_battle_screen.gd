@@ -392,16 +392,48 @@ func test_eye_of_odin_asks_to_choose() -> void:
 	_close()
 
 
-func test_next_wave_does_not_cover_the_field_while_building() -> void:
+## D-042: everything is below the field; who comes next is explained by a touch.
+func test_next_wave_is_explained_in_the_panel() -> void:
 	_open(Vector2i(270, 480))
-	_settle()
-	check(_battle._panels.hud._tab.visible, "shown at rest")
-	_battle.pick_up(Placement.for_raft(_battle.simulation, 0))
+	_battle.start(content_with(ELITES_ALWAYS), "fjord_01", 1)
+	var s: SimState = _battle.simulation.state
+	for wave: int in s.level["waves"].size():
+		s.waves_started = wave
+		_battle.advance(0.0)
+		_tap_button("forecast")
+		check(_battle._panels.info.visible, "wave %d is explained" % (wave + 1))
+		var rune: String = _battle.simulation.next_rune()
+		check(rune == "" or _player.has_text("%s: %s" % [tr("elite.%s.name" % rune), tr("elite.%s.desc" % rune)]), "its elite")
+		var seen: int = 0
+		for part: Node in _battle._panels.info._page.get_children():
+			if part is LayerMarks:
+				seen += 1
+			elif part is Label:
+				check(part.position.y + part.size.y <= BattleLayout.PANEL_HEIGHT, "wave %d, too low: %s" % [wave + 1, part.text])
+		equal(seen, Hud.coming(_battle.simulation).size(), "every type")
+		_tap_button("close")
+	for button: Button in _battle._panels.find_children("*", "Button", true, false):
+		check(not button.is_visible_in_tree() or button.get_global_rect().position.y > _battle.layout.shore.position.y, "a button over the field")
+	_close()
+
+
+func test_pause_has_words_and_asks_before_starting_over() -> void:
+	_open()
+	_battle.play({"type": "build", "tower": "spearman", "cell": ROCK})
+	_tap_button("pause")
 	_battle.advance(0.0)
-	check(not _battle._panels.hud._tab.visible, "hidden while dragging")
-	_battle.cancel()
+	var first: Simulation = _battle.simulation
+	check(_player.has_text(tr("ui.shake")) and _player.has_text(tr("ui.yes")), "words")
+	_tap_button("shake_on")
 	_battle.advance(0.0)
-	check(_battle._panels.hud._tab.visible, "back at rest")
+	check(_player.has_text(tr("ui.no")), "switched off")
+	_tap_cell(ROCK)
+	check(_battle.selected == null, "nothing else can be touched")
+	_tap_button(tr("ui.restart"))
+	_battle.advance(0.0)
+	check(_battle.simulation == first, "it asks first")
+	_tap_button(tr("ui.sure"))
+	check(_battle.simulation != first and not _battle.paused, "a new match")
 	_close()
 
 
@@ -541,11 +573,13 @@ func test_empty_raft_is_removed_with_its_node() -> void:
 func test_next_rune_can_be_changed_with_its_node() -> void:
 	_open()
 	_battle.advance(0.0)
+	_tap_button("forecast")
 	check(not _player.tap_button("retry"), "not without the node")
 	_battle.save.tree.loadout.nodes.assign({"second_thoughts": 1})
 	_battle.start(content_with(ELITES_ALWAYS), "fjord_01", 1)
 	_play(0.1)
 	var before: String = _battle.simulation.next_rune()
+	_tap_button("forecast")
 	_tap_button("retry")
 	check(_battle.simulation.next_rune() != before, "changed")
 	_battle.advance(0.0)

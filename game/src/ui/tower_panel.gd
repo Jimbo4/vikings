@@ -9,6 +9,8 @@ var _battle: Battle
 var _figure: Icon
 var _grades: Array[Panel] = []
 var _name: Label
+## The first row of the shop is hidden: the coins are needed here too.
+var _gold: Label
 var _runes: Array[Icon] = []
 ## Value name -> [icon, value now, value of the next grade].
 var _values: Dictionary[String, Array] = {}
@@ -35,6 +37,8 @@ func setup(battle: Battle) -> void:
 	_figure = Icon.create(self, Vector2(25, 54), "")
 	for i: int in 3:
 		_grades.append(UiKit.panel(self, Rect2(14 + i * 8, 63, 6, 6), Color.WHITE))
+	Icon.create(self, Vector2(16, 82), "coin")
+	_gold = UiKit.title(self, Vector2(23, 78))
 	for part: Control in [_exchange, _details]:
 		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(part)
@@ -71,6 +75,7 @@ func refresh() -> void:
 		_figure.queue_redraw()
 	for i: int in _grades.size():
 		_grades[i].self_modulate = Palette.SNOW if i < tower.grade else Palette.STONE_DARK
+	_gold.text = str(simulation.state.gold)
 	_exchange.visible = _battle.replacing != "" or _battle.taking
 	_details.visible = not _exchange.visible
 	if _exchange.visible:

@@ -13,13 +13,13 @@ var _first: int = 0
 func setup(battle: Battle, width: float) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiKit.panel(self, Rect2(0, 2, width, UiKit.TOUCH - 4), Palette.STONE_DARK)
+	UiKit.panel(self, Rect2(0, 2, width, UiKit.TOUCH - 5), Palette.STONE_DARK)
 	var count: int = floori(width / UiKit.TOUCH)
 	for i: int in count:
 		var pile: Button = UiKit.button(self, Rect2(floorf(i * width / count), 0, floorf(width / count), UiKit.TOUCH), Callable())
 		pile.button_down.connect(_hold.bind(i))
 		pile.pressed.connect(_show_more.bind(i))
-		Icon.create(pile, Vector2(floorf(pile.size.x / 2.0), 15), "slot")
+		Icon.create(pile, Vector2(floorf(pile.size.x / 2.0), 16), "slot")
 		UiKit.title(pile, Vector2(pile.size.x - 2.0, 20), "", UiKit.RIGHT)
 		_piles.append(pile)
 

@@ -93,7 +93,7 @@ func _show_band(won: bool) -> void:
 func _show_total() -> void:
 	UiKit.clear(_top)
 	var above: float = _top.position.y
-	UiKit.panel(_top, Rect2(-_battle.layout.left, -above, _battle.layout.size.x, above + Hud.HEIGHT - UiKit.PLANE_MARGIN), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
+	UiKit.panel(_top, Rect2(-_battle.layout.left, -above, _battle.layout.size.x, above + BattleLayout.BAND - UiKit.PLANE_MARGIN), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	var won: int = _battle.awards.reduce(func(sum: int, award: Dictionary) -> int: return sum + award["rubies"], 0)
 	_total = UiKit.title(_top, Vector2(246, 6), str(_battle.save.progress.rubies - won), UiKit.RIGHT)
 	Icon.create(_top, Vector2(255, 10), "ruby")
