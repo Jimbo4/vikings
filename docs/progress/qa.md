@@ -30,12 +30,15 @@
 
 - `real_launch.gd` adeguato e verde (0 errori): scelta del livello con le frecce, scheda della torre con tre incavi dal primo grado, potenziamenti al prezzo esatto fino al quarto.
 
+- "Dopo T1", forma della partita a medio: `qa/reports/m2-medium-shape.md`, proposta unica con tre guardiani nel finale.
+
 ## In corso
-Niente. Fermo fino all'avviso di GM, dopo la pubblicazione di T1.
+Niente. La proposta sulla forma di medio aspetta GM.
 
 ## Prossimo passo
-- [ ] "Dopo T1" in `docs/m2.md`: forma della partita a medio (2-4 vichinghi in media, D-053), Aquile da sole, resa di zattere e lastre. Una sola proposta.
-- [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compreso l'inesperto a difficile nel livello 2.
+- [ ] Quando DEV aggiunge `hp_factor` al guardiano: in `_threats()` di `tower_value.gd` moltiplicare la vita per `group.get("hp_factor", 1.0)`, altrimenti il bot sottovaluta i duelli.
+- [ ] Se GM sposta la soglia `mono_` a difficile: `qa/balance.py` e `qa/plan.md`.
+- [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
