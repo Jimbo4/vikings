@@ -10,6 +10,7 @@ from .palette import CLEAR, SHADOW
 from .shapes import draw
 
 NEXT = "next"
+MOUNT = "mount"  # a layer that draws nothing: `["mount", x, y]` is where the pivot of what comes on board goes
 KNOWN = {"size", "pivot", "outline", "parts", "base", "over", "animations", "generator", "params", "margins", "lint",
          "size_class", "body", "squares", "carries", "waterline"}
 
@@ -31,11 +32,12 @@ class Sprite:
     extent: dict[str, tuple[int, int]] = field(default_factory=dict)  # animation -> size of the body
     mounts: list[tuple[int, int] | None] | None = None  # for each frame, where the pivot of the tower on board goes, or smoke comes out
     derived: list["Sprite"] = field(default_factory=list)  # exported together with this one
+    only_halves: bool = False  # the whole one stays here, for the scenes
 
     @property
     def exports(self) -> list["Sprite"]:
         """What reaches the game. A Guardian goes only in halves: its tower depends on the hand of the player."""
-        return self.derived if self.derived and self.derived[0].mounts else [self, *self.derived]
+        return self.derived if self.only_halves else [self, *self.derived]
 
     def frame(self, animation: str | None = None, index: int = 0) -> Canvas:
         if animation is None:
@@ -74,7 +76,7 @@ def _turned(part: Canvas, flags: list[str]) -> Canvas:
 
 def _extent(layers, built, body) -> tuple[int, int]:
     """Size covered by the parts listed in `body`, shadows excluded."""
-    points = [(x - built[n][1] + i, y - built[n][1] + j) for n, x, y, *flags in layers if not body or n in body
+    points = [(x - built[n][1] + i, y - built[n][1] + j) for n, x, y, *flags in layers if n != MOUNT and (not body or n in body)
               for j, row in enumerate(_turned(built[n][0], flags).px) for i, key in enumerate(row) if key not in ".~"]
     xs, ys = [p[0] for p in points], [p[1] for p in points]
     return (max(xs) - min(xs) + 1, max(ys) - min(ys) + 1) if points else (0, 0)
@@ -84,6 +86,8 @@ def _compose(size, layers, built, waterline: int = 0) -> Canvas:
     """A layer with the flag "wet" is cut at the waterline: what sinks."""
     c = Canvas(*size)
     for name, x, y, *flags in layers:
+        if name == MOUNT:
+            continue
         if name not in built:
             raise ValueError(f"unknown part {name!r}")
         part, grown = built[name]
@@ -98,9 +102,11 @@ def _without_cargo(s: Sprite, stacks: list, built: dict, parts: dict, cargo: lis
     for stack in stacks:
         at = next(i for i, layer in enumerate(stack) if layer[0] in cargo)
         name, x, y = stack[at]
-        tower, drawn = _borrowed(parts[name])
-        left, top, *_ = drawn.bounds()
-        mounts.append((x - left + tower.pivot[0], y - top + tower.pivot[1]))
+        if name != MOUNT:
+            tower, drawn = _borrowed(parts[name])
+            left, top, *_ = drawn.bounds()
+            x, y = x - left + tower.pivot[0], y - top + tower.pivot[1]
+        mounts.append((x, y))
         back.append(_compose(s.size, stack[:at], built))
         front.append(_compose(s.size, stack[at + 1:], built))
     return [Sprite(f"{s.id}_{side}", s.category, s.size, s.pivot, frames, s.animations, mounts=mounts)
@@ -176,8 +182,9 @@ def _load(path: Path) -> Sprite:
         extent[name] = _extent(stack, built, raw.get("body"))
     s = Sprite(size=size, pivot=tuple(raw["pivot"]), frames=frames, animations=animations, extent=extent,
                parts={n: c for n, c in drawn.items() if n in used}, size_class=raw.get("size_class", ""), **common)
-    if "carries" in raw:
-        s.derived = _without_cargo(s, stacks, built, parts, raw["carries"])
+    if "carries" in raw or MOUNT in used:
+        s.derived = _without_cargo(s, stacks, built, parts, raw.get("carries", [MOUNT]))
+        s.only_halves = "carries" in raw
     elif s.category == "towers":
         s.derived = [_on_board(s)]
     return s

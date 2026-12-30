@@ -404,18 +404,18 @@ ffffffffffffffffffffffffffffffffffff
 [animations.side]
 fps = 2
 frames = [
-  [["foam_side", 10, 41], ["stern", 12, 25], ["s_front", 13, 29], ["s_top", 13, 29], ["mast", 22, 17], ["sail_side", 15, 10], ["skull", 16, 14], ["body", 32, 32], ["head", 32, 25], ["hood", 31, 23], ["shield", 17, 42], ["shield", 25, 44], ["shield", 33, 44], ["prow_side", 40, 28]],
-  [["foam_side_2", 12, 42], ["stern", 12, 26], ["s_front", 13, 30], ["s_top", 13, 30], ["mast", 22, 18], ["sail_side", 15, 11], ["skull", 16, 15], ["body", 32, 33], ["head", 32, 26], ["hood", 31, 24], ["shield", 17, 43], ["shield", 25, 45], ["shield", 33, 45], ["prow_side", 40, 29]],
+  [["foam_side", 10, 41], ["mount", 31, 40], ["stern", 12, 25], ["s_front", 13, 29], ["s_top", 13, 29], ["mast", 22, 17], ["sail_side", 15, 10], ["skull", 16, 14], ["body", 32, 32], ["head", 32, 25], ["hood", 31, 23], ["shield", 17, 42], ["shield", 25, 44], ["shield", 33, 44], ["prow_side", 40, 28]],
+  [["foam_side_2", 12, 42], ["mount", 31, 41], ["stern", 12, 26], ["s_front", 13, 30], ["s_top", 13, 30], ["mast", 22, 18], ["sail_side", 15, 11], ["skull", 16, 15], ["body", 32, 33], ["head", 32, 26], ["hood", 31, 24], ["shield", 17, 43], ["shield", 25, 45], ["shield", 33, 45], ["prow_side", 40, 29]],
 ]
 [animations.down]
 fps = 2
 frames = [
-  [["foam", 11, 41], ["d_front", 15, 22], ["d_top", 15, 22], ["mast", 29, 16], ["sail", 13, 10], ["skull", 24, 11], ["body", 20, 31], ["head", 20, 24], ["hood", 19, 22], ["body", 32, 31], ["head", 32, 24], ["hood", 31, 22], ["shield", 12, 28], ["shield", 12, 36], ["shield", 42, 28], ["shield", 42, 36], ["prow", 27, 42]],
-  [["foam_2", 13, 42], ["d_front", 15, 23], ["d_top", 15, 23], ["mast", 29, 17], ["sail", 13, 11], ["skull", 24, 12], ["body", 20, 32], ["head", 20, 25], ["hood", 19, 23], ["body", 32, 32], ["head", 32, 25], ["hood", 31, 23], ["shield", 12, 29], ["shield", 12, 37], ["shield", 42, 29], ["shield", 42, 37], ["prow", 27, 43]],
+  [["foam", 11, 41], ["mount", 30, 36], ["d_front", 15, 22], ["d_top", 15, 22], ["mast", 29, 16], ["sail", 13, 10], ["skull", 24, 11], ["body", 20, 31], ["head", 20, 24], ["hood", 19, 22], ["body", 32, 31], ["head", 32, 24], ["hood", 31, 22], ["shield", 12, 28], ["shield", 12, 36], ["shield", 42, 28], ["shield", 42, 36], ["prow", 27, 42]],
+  [["foam_2", 13, 42], ["mount", 30, 37], ["d_front", 15, 23], ["d_top", 15, 23], ["mast", 29, 17], ["sail", 13, 11], ["skull", 24, 12], ["body", 20, 32], ["head", 20, 25], ["hood", 19, 23], ["body", 32, 32], ["head", 32, 25], ["hood", 31, 23], ["shield", 12, 29], ["shield", 12, 37], ["shield", 42, 29], ["shield", 42, 37], ["prow", 27, 43]],
 ]
 [animations.up]
 fps = 2
 frames = [
-  [["foam", 11, 41], ["u_front", 15, 22], ["u_top", 15, 22], ["mast", 29, 19], ["sail", 13, 13], ["body", 20, 36], ["hood_back", 19, 27], ["body", 32, 36], ["hood_back", 31, 27], ["shield", 12, 29], ["shield", 12, 37], ["shield", 42, 29], ["shield", 42, 37], ["shield", 27, 43]],
-  [["foam_2", 13, 42], ["u_front", 15, 23], ["u_top", 15, 23], ["mast", 29, 20], ["sail", 13, 14], ["body", 20, 37], ["hood_back", 19, 28], ["body", 32, 37], ["hood_back", 31, 28], ["shield", 12, 30], ["shield", 12, 38], ["shield", 42, 30], ["shield", 42, 38], ["shield", 27, 44]],
+  [["foam", 11, 41], ["mount", 30, 42], ["u_front", 15, 22], ["u_top", 15, 22], ["mast", 29, 19], ["sail", 13, 13], ["body", 20, 36], ["hood_back", 19, 27], ["body", 32, 36], ["hood_back", 31, 27], ["shield", 12, 29], ["shield", 12, 37], ["shield", 42, 29], ["shield", 42, 37], ["shield", 27, 43]],
+  [["foam_2", 13, 42], ["mount", 30, 43], ["u_front", 15, 23], ["u_top", 15, 23], ["mast", 29, 20], ["sail", 13, 14], ["body", 20, 37], ["hood_back", 19, 28], ["body", 32, 37], ["hood_back", 31, 28], ["shield", 12, 30], ["shield", 12, 38], ["shield", 42, 30], ["shield", 42, 38], ["shield", 27, 44]],
 ]

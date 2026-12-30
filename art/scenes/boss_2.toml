@@ -1,4 +1,4 @@
-# A boss worth two vikings (D-054): the banner of Hel in place of a tower, one notch broken. Both bosses, to compare them.
+# A boss worth two vikings (D-054): the banner of Hel in place of a tower, one notch broken. Every boss with a banner, to compare them (D-057).
 world = "spring"
 fjord = [
   "XXXX.E.XXXX",
@@ -59,6 +59,16 @@ sprite = "enemies/raven_chief"
 cargo = "carried/war_banner"
 cell = [7.6, 11.6]
 animation = "side"
+[[object]]
+sprite = "enemies/shield_ship"
+cargo = "carried/war_banner"
+cell = [2.4, 6]
+animation = "side"
+[[object]]
+sprite = "enemies/fire_ship"
+cargo = "carried/war_banner"
+cell = [2, 10.4]
+animation = "down"
 [[object]]
 sprite = "viking_03"
 animation = "idle"

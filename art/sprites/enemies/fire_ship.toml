@@ -392,24 +392,24 @@ grid = """
 [animations.side]
 fps = 6
 frames = [
-  [["foam_side", 5, 34], ["s_front", 10, 23], ["s_top", 10, 23], ["fire", 11, 9], ["barrel", 11, 25], ["barrel", 23, 25], ["barrel", 17, 27], ["body", 32, 28], ["head", 32, 21], ["pot_helmet", 32, 17]],
-  [["foam_side", 5, 34], ["s_front", 10, 23], ["s_top", 10, 23], ["fire_2", 11, 9], ["barrel", 11, 25], ["barrel", 23, 25], ["barrel", 17, 27], ["body", 32, 28], ["head", 32, 21], ["pot_helmet", 32, 17]],
-  [["foam_side_2", 7, 35], ["s_front", 10, 24], ["s_top", 10, 24], ["fire", 11, 10, "flip"], ["barrel", 11, 26], ["barrel", 23, 26], ["barrel", 17, 28], ["body", 32, 29], ["head", 32, 22], ["pot_helmet", 32, 18]],
-  [["foam_side_2", 7, 35], ["s_front", 10, 24], ["s_top", 10, 24], ["fire_2", 11, 10, "flip"], ["barrel", 11, 26], ["barrel", 23, 26], ["barrel", 17, 28], ["body", 32, 29], ["head", 32, 22], ["pot_helmet", 32, 18]],
+  [["foam_side", 5, 34], ["mount", 26, 37], ["s_front", 10, 23], ["s_top", 10, 23], ["fire", 11, 9], ["barrel", 11, 25], ["barrel", 23, 25], ["barrel", 17, 27], ["body", 32, 28], ["head", 32, 21], ["pot_helmet", 32, 17]],
+  [["foam_side", 5, 34], ["mount", 26, 37], ["s_front", 10, 23], ["s_top", 10, 23], ["fire_2", 11, 9], ["barrel", 11, 25], ["barrel", 23, 25], ["barrel", 17, 27], ["body", 32, 28], ["head", 32, 21], ["pot_helmet", 32, 17]],
+  [["foam_side_2", 7, 35], ["mount", 26, 38], ["s_front", 10, 24], ["s_top", 10, 24], ["fire", 11, 10, "flip"], ["barrel", 11, 26], ["barrel", 23, 26], ["barrel", 17, 28], ["body", 32, 29], ["head", 32, 22], ["pot_helmet", 32, 18]],
+  [["foam_side_2", 7, 35], ["mount", 26, 38], ["s_front", 10, 24], ["s_top", 10, 24], ["fire_2", 11, 10, "flip"], ["barrel", 11, 26], ["barrel", 23, 26], ["barrel", 17, 28], ["body", 32, 29], ["head", 32, 22], ["pot_helmet", 32, 18]],
 ]
 [animations.down]
 fps = 6
 frames = [
-  [["foam", 9, 35], ["d_front", 14, 14], ["d_top", 14, 14], ["fire", 18, 3], ["barrel", 17, 18], ["barrel", 31, 18], ["barrel", 24, 20], ["body", 23, 31], ["head", 23, 24], ["pot_helmet", 23, 20]],
-  [["foam", 9, 35], ["d_front", 14, 14], ["d_top", 14, 14], ["fire_2", 18, 3], ["barrel", 17, 18], ["barrel", 31, 18], ["barrel", 24, 20], ["body", 23, 31], ["head", 23, 24], ["pot_helmet", 23, 20]],
-  [["foam_2", 11, 36], ["d_front", 14, 15], ["d_top", 14, 15], ["fire", 18, 4, "flip"], ["barrel", 17, 19], ["barrel", 31, 19], ["barrel", 24, 21], ["body", 23, 32], ["head", 23, 25], ["pot_helmet", 23, 21]],
-  [["foam_2", 11, 36], ["d_front", 14, 15], ["d_top", 14, 15], ["fire_2", 18, 4, "flip"], ["barrel", 17, 19], ["barrel", 31, 19], ["barrel", 24, 21], ["body", 23, 32], ["head", 23, 25], ["pot_helmet", 23, 21]],
+  [["foam", 9, 35], ["mount", 27, 28], ["d_front", 14, 14], ["d_top", 14, 14], ["fire", 18, 3], ["barrel", 17, 18], ["barrel", 31, 18], ["barrel", 24, 20], ["body", 23, 31], ["head", 23, 24], ["pot_helmet", 23, 20]],
+  [["foam", 9, 35], ["mount", 27, 28], ["d_front", 14, 14], ["d_top", 14, 14], ["fire_2", 18, 3], ["barrel", 17, 18], ["barrel", 31, 18], ["barrel", 24, 20], ["body", 23, 31], ["head", 23, 24], ["pot_helmet", 23, 20]],
+  [["foam_2", 11, 36], ["mount", 27, 29], ["d_front", 14, 15], ["d_top", 14, 15], ["fire", 18, 4, "flip"], ["barrel", 17, 19], ["barrel", 31, 19], ["barrel", 24, 21], ["body", 23, 32], ["head", 23, 25], ["pot_helmet", 23, 21]],
+  [["foam_2", 11, 36], ["mount", 27, 29], ["d_front", 14, 15], ["d_top", 14, 15], ["fire_2", 18, 4, "flip"], ["barrel", 17, 19], ["barrel", 31, 19], ["barrel", 24, 21], ["body", 23, 32], ["head", 23, 25], ["pot_helmet", 23, 21]],
 ]
 [animations.up]
 fps = 6
 frames = [
-  [["foam", 9, 35], ["u_front", 14, 14], ["u_top", 14, 14], ["body", 23, 24], ["hood_back", 22, 15], ["pot_helmet", 23, 13], ["fire", 18, 14], ["barrel", 18, 29], ["barrel", 30, 29], ["barrel", 24, 31]],
-  [["foam", 9, 35], ["u_front", 14, 14], ["u_top", 14, 14], ["body", 23, 24], ["hood_back", 22, 15], ["pot_helmet", 23, 13], ["fire_2", 18, 14], ["barrel", 18, 29], ["barrel", 30, 29], ["barrel", 24, 31]],
-  [["foam_2", 11, 36], ["u_front", 14, 15], ["u_top", 14, 15], ["body", 23, 25], ["hood_back", 22, 16], ["pot_helmet", 23, 14], ["fire", 18, 15, "flip"], ["barrel", 18, 30], ["barrel", 30, 30], ["barrel", 24, 32]],
-  [["foam_2", 11, 36], ["u_front", 14, 15], ["u_top", 14, 15], ["body", 23, 25], ["hood_back", 22, 16], ["pot_helmet", 23, 14], ["fire_2", 18, 15, "flip"], ["barrel", 18, 30], ["barrel", 30, 30], ["barrel", 24, 32]],
+  [["foam", 9, 35], ["mount", 27, 35], ["u_front", 14, 14], ["u_top", 14, 14], ["body", 23, 24], ["hood_back", 22, 15], ["pot_helmet", 23, 13], ["fire", 18, 14], ["barrel", 18, 29], ["barrel", 30, 29], ["barrel", 24, 31]],
+  [["foam", 9, 35], ["mount", 27, 35], ["u_front", 14, 14], ["u_top", 14, 14], ["body", 23, 24], ["hood_back", 22, 15], ["pot_helmet", 23, 13], ["fire_2", 18, 14], ["barrel", 18, 29], ["barrel", 30, 29], ["barrel", 24, 31]],
+  [["foam_2", 11, 36], ["mount", 27, 36], ["u_front", 14, 15], ["u_top", 14, 15], ["body", 23, 25], ["hood_back", 22, 16], ["pot_helmet", 23, 14], ["fire", 18, 15, "flip"], ["barrel", 18, 30], ["barrel", 30, 30], ["barrel", 24, 32]],
+  [["foam_2", 11, 36], ["mount", 27, 36], ["u_front", 14, 15], ["u_top", 14, 15], ["body", 23, 25], ["hood_back", 22, 16], ["pot_helmet", 23, 14], ["fire_2", 18, 15, "flip"], ["barrel", 18, 30], ["barrel", 30, 30], ["barrel", 24, 32]],
 ]

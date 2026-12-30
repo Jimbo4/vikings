@@ -78,6 +78,18 @@ class SourceTest(unittest.TestCase):
                 ys = [y for _, y in back.mounts[a["from"]:a["from"] + a["count"]]]
                 self.assertLessEqual(max(abs(p - q) for p, q in zip(ys, ys[1:])), 1, s.id)
 
+    def test_ships_with_a_place_for_the_banner_look_the_same_without_it(self):
+        ships = [s for s in self.sprites if s.id in ("fire_ship", "shield_ship")]
+        self.assertEqual(len(ships), 2)
+        for s in ships:
+            whole, back, front = s.exports
+            self.assertIs(whole, s)
+            for i, drawn in enumerate(s.frames):
+                c = Canvas(*s.size)
+                c.blit(back.frames[i], 0, 0)
+                c.blit(front.frames[i], 0, 0)
+                self.assertEqual(c.px, drawn.px, f"{s.id} {i}")
+
     @staticmethod
     def on_board(back, front, tower, frame, i):
         c, (x, y) = Canvas(*back.size), back.mounts[i]
