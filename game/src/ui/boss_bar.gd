@@ -82,7 +82,7 @@ func _find() -> Enemy:
 ## Notches that broke before, in a match opened again, have nothing to show.
 func _meet(enemy: Enemy) -> void:
 	boss = enemy
-	_name.text = tr("enemy.%s.name" % boss.type)
+	_name.text = UiKit.enemy_name(boss.type, true)
 	UiKit.place(_name, Rect2(-BattleLayout.WIDTH / 2.0, NAME_Y - UiKit.ABOVE_CAPITALS, BattleLayout.WIDTH, UiKit.FONT_SIZE))
 	_broken.clear()
 	for i: int in range(boss.vikings, boss.notches):

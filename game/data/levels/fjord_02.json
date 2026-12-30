@@ -220,13 +220,14 @@
       "hp_factor": 1.2,
       "shape": "duels",
       "guardians": [
-        { "wave": 16, "enemy": "raven_chief", "boss": true, "hp_factor": 5.2 },
-        { "wave": 18, "enemy": "elder_drake", "boss": true, "hp_factor": 3.9 },
-        { "wave": 20, "enemy": "elder_drake", "boss": true, "hp_factor": 4.7 }
+        { "wave": 12, "enemy": "fire_ship", "boss": true, "hp_factor": 53.4 },
+        { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 66.8 },
+        { "wave": 17, "enemy": "flagship", "boss": true, "hp_factor": 81.4 },
+        { "wave": 20, "enemy": "elder_drake", "boss": true, "hp_factor": 5.1 }
       ]
     },
     "hard": {
-      "hp_factor": 2.4,
+      "hp_factor": 2.35,
       "raft_extra_cost": 1,
       "final_waves": [
         {

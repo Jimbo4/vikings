@@ -187,6 +187,13 @@ static func paragraph(parent: Control, rect: Rect2, text: String = "", align: Ho
 	return result
 
 
+## A ship that comes as a boss has a name of its own, "enemy.<id>.boss".
+static func enemy_name(type: String, is_boss: bool = false) -> String:
+	var own: String = "enemy.%s.boss" % type
+	var text: String = TranslationServer.translate(own)
+	return text if is_boss and text != own else TranslationServer.translate("enemy.%s.name" % type)
+
+
 static func text_width(text: String, font: Font = SKALD) -> float:
 	return font.get_string_size(text, LEFT, -1, FONT_SIZE).x
 

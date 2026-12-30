@@ -46,6 +46,7 @@ enemy.eel.good.02,"Below for {down} seconds, above for {up}","Sotto per {down} s
 enemy.eel.bad.01,Keeps coming back to the surface,Torna sempre a galla
 enemy.shield_ship.good.01,Its shields take a lot of hits,Gli scudi reggono tantissimi colpi
 enemy.shield_ship.bad.01,Slow,Lenta
+enemy.shield_ship.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"
 enemy.sea_serpent.good.01,Speeds up by {haste} with every piece it loses,A ogni pezzo perso accelera del {haste}
 enemy.sea_serpent.good.02,"Below for {down} seconds, above for {up}","Sotto per {down} secondi, sopra per {up}"
 enemy.sea_serpent.bad.01,"Suffers lightning, shards and areas","Soffre fulmini, schegge e aree"
@@ -61,16 +62,17 @@ enemy.shaman_boat.bad.01,Can't heal itself,Non sa curare se stesso
 enemy.fire_ship.good.01,Explodes when it sinks,Esplode quando affonda
 enemy.fire_ship.good.02,Puts out the towers within {range} cells for {duration} s,Spegne per {duration} s le torri entro {range} caselle
 enemy.fire_ship.bad.01,Harmless if stopped far away,Innocua se fermata lontano
+enemy.fire_ship.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"
 enemy.smuggler.good.01,"Big hull, a lot of life","Scafo grosso, tanta vita"
 enemy.smuggler.good.02,Carries a tower for you,Ti porta una torre
 enemy.smuggler.bad.01,Slow,Lento
 enemy.flagship.good.01,The toughest on the water,La più resistente sull'acqua
 enemy.flagship.good.02,Carries a tower for you,Ti porta una torre
 enemy.flagship.bad.01,Very slow,Molto lenta
+enemy.flagship.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"
 enemy.raven_chief.good.01,Flies over every defence on the water,Sorvola ogni difesa d'acqua
 enemy.raven_chief.good.02,Carries a tower for you,Ti porta una torre
 enemy.raven_chief.bad.01,Arrows are enough,Bastano le frecce
-enemy.raven_chief.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"
 enemy.elder_drake.good.01,The most life of all the Guardians,Il Guardiano con più vita
 enemy.elder_drake.good.02,Carries a tower for you,Ti porta una torre
 enemy.elder_drake.bad.01,So slow you can prepare,Così lento che puoi prepararti

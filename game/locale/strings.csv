@@ -94,6 +94,8 @@ enemy.skiff.desc,The most common boat in the fjord.,La barca più comune del fio
 enemy.eel.name,Eel,Anguilla
 enemy.eel.desc,"Now above the water, now below.",Nuota un po' sopra e un po' sotto l'acqua.
 enemy.shield_ship.name,Shield Ship,Nave scudata
+enemy.shield_ship.boss,Wall of Hel,Muro di Hel
+enemy.shield_ship.coming,The Wall of Hel! Hit it with every tower.,Il Muro di Hel! Colpitelo con tutte le torri.
 enemy.shield_ship.desc,Its shields take a lot of hits.,Gli scudi reggono tantissimi colpi.
 enemy.hel_raven.name,Raven of Hel,Corvo di Hel
 enemy.hel_raven.desc,Heads for the shore and ignores the rafts.,Punta alla riva e ignora le zattere.
@@ -102,6 +104,8 @@ enemy.hel_drake.desc,"Covering the sky is not enough, it takes real damage.",Cop
 enemy.shaman_boat.name,Shaman's Boat,Barca dello sciamano
 enemy.shaman_boat.desc,Its broth works wonders. Sink it first.,Il suo brodo fa miracoli. Affondala per prima.
 enemy.fire_ship.name,Fire Ship,Nave incendiaria
+enemy.fire_ship.boss,The Pyre,La Pira
+enemy.fire_ship.coming,The Pyre! It puts out the towers where it sinks.,La Pira! Dove affonda spegne le torri.
 enemy.fire_ship.desc,Loaded with fire up to the brim.,Carica di fuoco fino all'orlo.
 enemy.werewolf.name,Werewolf,Lupo mannaro
 enemy.werewolf.desc,"Swims little, trains a lot. His pose leaves the towers speechless.",Nuota poco e si allena molto. La sua posa lascia le torri senza parole.
@@ -114,6 +118,8 @@ ui.tail_gold,The crew is complete: {gold} gold.,Ciurma al completo: {gold} monet
 enemy.smuggler.name,Smuggler's Barge,Barcone del contrabbandiere
 enemy.smuggler.desc,Slow and stubborn. He swears the goods are his.,Lento e testardo. Giura che la merce è sua.
 enemy.flagship.name,Shield Flagship,Ammiraglia scudata
+enemy.flagship.boss,Flagship of Hel,Ammiraglia di Hel
+enemy.flagship.coming,The Flagship of Hel! It is slow: hit it at every bend.,L'Ammiraglia di Hel! È lenta: colpitela a ogni curva.
 enemy.flagship.desc,More shields than crew.,Più scudi che equipaggio.
 enemy.raven_chief.name,Hel's Flock Leader,Capostormo di Hel
 enemy.raven_chief.desc,It carries its cargo on its back.,Porta il carico in groppa.

@@ -204,7 +204,7 @@
         { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 8 },
         { "enemy": "hel_raven", "count": 4, "interval": 1, "delay": 12 }
       ],
-      "guardian": { "enemy": "kraken", "boss": true }
+      "guardian": { "enemy": "kraken", "boss": true, "hp_factor": 15 }
     }
   ],
   "difficulties": {
@@ -213,13 +213,13 @@
       "hp_factor": 1.25,
       "shape": "duels",
       "guardians": [
-        { "wave": 16, "enemy": "raven_chief", "boss": true, "hp_factor": 4.4 },
-        { "wave": 18, "enemy": "elder_drake", "boss": true, "hp_factor": 3.4 },
-        { "wave": 20, "enemy": "kraken", "boss": true, "hp_factor": 24.2 }
+        { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 71.8 },
+        { "wave": 17, "enemy": "shield_ship", "boss": true, "hp_factor": 98.1 },
+        { "wave": 20, "enemy": "kraken", "boss": true, "hp_factor": 50.3 }
       ]
     },
     "hard": {
-      "hp_factor": 2.5,
+      "hp_factor": 2.45,
       "raft_extra_cost": 1,
       "final_waves": [
         {
@@ -312,7 +312,7 @@
             { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 9 },
             { "enemy": "hel_raven", "count": 5, "interval": 0.8, "delay": 13 }
           ],
-          "guardian": { "enemy": "kraken", "boss": true }
+          "guardian": { "enemy": "kraken", "boss": true, "hp_factor": 25 }
         }
       ]
     }

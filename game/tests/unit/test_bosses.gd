@@ -94,12 +94,31 @@ func test_a_serpent_cannot_be_a_boss() -> void:
 ## What each boss does is told in the announcement and in the Edda.
 func test_bosses_have_their_texts() -> void:
 	var content: Content = Content.load_default()
-	for id: String in ["raven_chief", "elder_drake", "kraken"]:
+	var bosses: Dictionary[String, bool] = {}
+	for level: String in ["fjord_01", "fjord_02", "fjord_03"]:
+		for difficulty: String in Difficulty.ALL:
+			for wave: Dictionary in content.level(level, difficulty)["waves"]:
+				if wave["guardian"].get("boss", false):
+					bosses[wave["guardian"]["enemy"]] = true
+	check(bosses.size() >= 5, "ships too: %s" % [bosses.keys()])
+	for id: String in bosses:
 		for language: String in ["en", "it"]:
 			var strings: Translation = load("res://locale/strings.%s.translation" % language)
 			var book: Translation = load("res://locale/encyclopedia.%s.translation" % language)
 			check(strings.get_message("enemy.%s.coming" % id) != &"" and book.get_message("enemy.%s.bad.02" % id) != &"", "%s: %s" % [language, id])
 	check(content.is_valid(), "content")
+
+
+## D-057: a ship with the health of a boss is not taken for the others of its kind.
+func test_a_ship_that_is_a_boss_has_its_own_name_and_place() -> void:
+	var changes: Dictionary = _changes("shield_ship")
+	changes["levels.test.waves"][0]["groups"].append({"enemy": "shield_ship", "count": 2, "interval": 1.0})
+	var simulation := Simulation.new(content_with(changes), TEST_LEVEL, 1)
+	var ships: Array = Hud.coming(simulation).filter(func(item: Dictionary) -> bool: return item["enemy"] == "shield_ship")
+	equal(ships.map(func(item: Dictionary) -> Array: return [item["boss"], item["count"]]), [[true, 1], [false, 2]], "two portraits, the boss first")
+	check(UiKit.enemy_name("shield_ship", true) != UiKit.enemy_name("shield_ship", false), "two names")
+	equal(UiKit.enemy_name("elder_drake", true), UiKit.enemy_name("elder_drake", false), "who has one name keeps it")
+	equal(EventSounds.id_for({"type": "guardian_coming", "enemy_type": "shield_ship", "tower_type": ""}, simulation), "wave_started", "a sound that exists")
 
 
 func test_the_bar_shows_the_notches_and_goes_away() -> void:

@@ -274,7 +274,7 @@ static func _guardian(required: Dictionary = {}) -> Dictionary:
 	return S.object({"enemy": S.text()}.merged(required), {
 		"answers": [S.text(LAYERS), ""],
 		"boss": [S.flag(), false],
-		"hp_factor": [S.num(0.1, 100.0), 1.0],
+		"hp_factor": [S.num(0.1, 200.0), 1.0],
 	})
 
 

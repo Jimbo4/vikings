@@ -150,12 +150,14 @@ func test_a_shape_gives_its_health_to_the_waves() -> void:
 	check(not content_with(changes).is_valid(), "more waves than the level")
 
 
-## Medium ends with three duels.
-func test_medium_ends_with_three_duels() -> void:
+## D-057: medium has its duels, and never in place of a guardian that brings a tower.
+func test_medium_has_its_duels() -> void:
+	var expected: Dictionary[String, Array] = {"fjord_01": [12, 14, 17, 20], "fjord_02": [12, 14, 17, 20], "fjord_03": [14, 17, 20]}
 	var content: Content = Content.load_default()
 	for id: String in content.levels:
 		var waves: Array = content.level(id, Difficulty.MEDIUM)["waves"]
-		equal(range(20).filter(func(i: int) -> bool: return waves[i]["guardian"].get("boss", false)), [15, 17, 19], id)
+		equal(range(1, 21).filter(func(wave: int) -> bool: return waves[wave - 1]["guardian"].get("boss", false)), expected[id], id)
+		equal(waves.filter(func(wave: Dictionary) -> bool: return not wave["guardian"].is_empty() and not wave["guardian"].get("boss", false)).size(), 4, "towers of " + id)
 
 
 ## D-055: small enemies take one viking, medium ones two, large ones three.

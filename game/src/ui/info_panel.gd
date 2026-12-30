@@ -114,7 +114,7 @@ func _refresh_wave() -> void:
 		var middle := Vector2(24.0 + place % columns * 62.0, first + place / columns * step)
 		middle.x += Hud.sign_width(types[i])
 		if columns == 1:
-			UiKit.line(_page, middle + Vector2(48, -4), tr("enemy.%s.name" % types[i]["enemy"]))
+			UiKit.line(_page, middle + Vector2(48, -4), UiKit.enemy_name(types[i]["enemy"], types[i]["boss"]))
 		Hud.add_portrait(_page, middle, types[i])
 		var data: Dictionary = simulation.state.content.enemies[types[i]["enemy"]]
 		var layers: Array = [data["layer"]] + ([] if data["dive"].is_empty() else ["submerged"])

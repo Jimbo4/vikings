@@ -58,7 +58,7 @@ func refresh() -> void:
 
 
 ## Who comes with the next wave: {"enemy", "count", "guardian", "boss", "rune"}, one for each
-## type, the guardian first and then the one that carries the rune.
+## type and one for the boss, the guardian first and then the one that carries the rune.
 static func coming(simulation: Simulation) -> Array[Dictionary]:
 	var groups: Array = simulation.next_wave()
 	var result: Array[Dictionary] = []
@@ -69,13 +69,13 @@ static func coming(simulation: Simulation) -> Array[Dictionary]:
 	var carrier: int = SimElites.group_of(s.content, s.level["waves"][s.waves_started], rune) if rune != "" else -1
 	for i: int in groups.size():
 		var type: String = groups[i]["enemy"]
-		var same: Array = result.filter(func(item: Dictionary) -> bool: return item["enemy"] == type)
+		var is_boss: bool = groups[i].get("boss", false)
+		var same: Array = result.filter(func(item: Dictionary) -> bool: return item["enemy"] == type and item["boss"] == is_boss)
 		if same.is_empty():
-			same = [{"enemy": type, "count": 0, "guardian": false, "boss": false, "rune": ""}]
+			same = [{"enemy": type, "count": 0, "guardian": false, "boss": is_boss, "rune": ""}]
 			result.append(same[0])
 		same[0]["count"] += groups[i]["count"]
 		same[0]["guardian"] = same[0]["guardian"] or groups[i].has("unlocks")
-		same[0]["boss"] = same[0]["boss"] or groups[i].get("boss", false)
 		if i == carrier:
 			same[0]["rune"] = rune
 	var first: Array[Dictionary] = []
