@@ -1,6 +1,6 @@
 class_name SimMovement
 extends RefCounted
-## Enemy movement: sailing along the shortest route, or flying straight. Pushes send
+## Enemy movement: sailing along the chosen route, or flying straight. Pushes send
 ## them back the way they came.
 
 ## Tiles per tick of an enemy that is being pushed.
@@ -15,7 +15,7 @@ static func step(s: SimState) -> void:
 			continue
 		enemy.push_rest = maxi(enemy.push_rest - 1, 0)
 		if enemy.push_left > 0.0:
-			_drift(s, enemy, minf(DRIFT, enemy.push_left))
+			_drift(enemy, minf(DRIFT, enemy.push_left))
 			enemy.push_left = maxf(enemy.push_left - DRIFT, 0.0)
 			continue
 		var distance: float = enemy.speed * _freedom(s, enemy)
@@ -40,34 +40,34 @@ static func push(s: SimState, enemy: Enemy, tiles: float, by_water: bool) -> voi
 	enemy.push_count += 1
 	var way: Vector2 = -Vector2(enemy.heading)
 	if enemy.layer == Enemy.LAYER_FLYING:
-		way = _landing(s, enemy).direction_to(enemy.pos)
+		way = enemy.landing.direction_to(enemy.pos)
 	s.emit("pushed", {"enemy": enemy.id, "pos": enemy.pos, "way": way, "by_water": by_water})
 
 
-static func _drift(s: SimState, enemy: Enemy, distance: float) -> void:
+static func _drift(enemy: Enemy, distance: float) -> void:
 	if enemy.layer == Enemy.LAYER_FLYING:
-		var goal: Vector2 = _landing(s, enemy)
+		var goal: Vector2 = enemy.landing
 		var back: Vector2 = enemy.pos + goal.direction_to(enemy.pos) * distance
 		if back.y > 0.5:
 			enemy.pos = back
 			enemy.remaining = back.distance_to(goal)
 		return
 	# Who is still entering has nothing behind.
-	if enemy.next == enemy.cell and (enemy.pos.y < 0.0 or not _step_back(s, enemy)):
+	if enemy.next == enemy.cell and (enemy.pos.y < 0.0 or not _step_back(enemy)):
 		return
 	while distance > 0.0:
 		var goal: Vector2 = SimGrid.center(enemy.cell, enemy.size)
 		var gap: float = enemy.pos.distance_to(goal)
 		enemy.pos = enemy.pos.move_toward(goal, distance)
 		distance -= gap
-		if distance >= 0.0 and not _step_back(s, enemy):
+		if distance >= 0.0 and not _step_back(enemy):
 			break
-	update_remaining(s, enemy)
+	update_remaining(enemy)
 
 
 ## The boat is now between the cell before and the one where it was.
-static func _step_back(s: SimState, enemy: Enemy) -> bool:
-	var before: Vector2i = SimGrid.cell_before(s.grid.field(enemy.size), enemy.cell, enemy.heading)
+static func _step_back(enemy: Enemy) -> bool:
+	var before: Vector2i = SimGrid.cell_before(enemy.way, enemy.cell, enemy.heading)
 	if before == SimGrid.NO_CELL:
 		return false
 	enemy.next = enemy.cell
@@ -106,11 +106,11 @@ static func _slither(s: SimState, serpent: Serpent) -> void:
 	serpent.place_pieces()
 
 
-static func update_remaining(s: SimState, enemy: Enemy) -> void:
+static func update_remaining(enemy: Enemy) -> void:
 	if enemy.layer == Enemy.LAYER_FLYING:
-		enemy.remaining = enemy.pos.distance_to(_landing(s, enemy))
+		enemy.remaining = enemy.pos.distance_to(enemy.landing)
 	else:
-		enemy.remaining = s.grid.field(enemy.size)[SimGrid.index(enemy.next)] \
+		enemy.remaining = enemy.way[SimGrid.index(enemy.next)] \
 				+ enemy.pos.distance_to(SimGrid.center(enemy.next, enemy.size))
 
 
@@ -124,31 +124,21 @@ static func _sail(s: SimState, enemy: Enemy, distance: float) -> void:
 		distance -= gap
 		enemy.pos = goal
 		enemy.cell = enemy.next
-		var next: Vector2i = SimGrid.next_cell(s.grid.field(enemy.size), enemy.cell, enemy.heading)
+		var next: Vector2i = SimGrid.next_cell(enemy.way, enemy.cell, enemy.heading)
 		if next == SimGrid.NO_CELL:
 			SimWaves.reach_shore(s, enemy)
 			return
 		enemy.heading = next - enemy.cell
 		enemy.next = next
-	update_remaining(s, enemy)
+	update_remaining(enemy)
 
 
 static func _fly(s: SimState, enemy: Enemy, distance: float) -> void:
-	var goal: Vector2 = _landing(s, enemy)
+	var goal: Vector2 = enemy.landing
 	enemy.pos = enemy.pos.move_toward(goal, distance)
 	enemy.remaining = enemy.pos.distance_to(goal)
 	if enemy.remaining < 0.001:
 		SimWaves.reach_shore(s, enemy)
-
-
-## Fliers head for the shore cell closest to their entry.
-static func _landing(s: SimState, enemy: Enemy) -> Vector2:
-	var best: Vector2 = SimGrid.center(s.grid.shore[0])
-	var start: Vector2 = SimGrid.center(enemy.cell)
-	for cell: Vector2i in s.grid.shore:
-		if SimGrid.center(cell).distance_squared_to(start) < best.distance_squared_to(start):
-			best = SimGrid.center(cell)
-	return best
 
 
 static func _refresh_slow(s: SimState) -> void:

@@ -78,7 +78,7 @@ func refresh() -> void:
 		_rafts[i].get_child(0).symbol = "raft_" + s.rafts[i]
 		_rafts[i].get_child(1).text = str(cost)
 		_rafts[i].get_child(0).rotation_degrees = 90.0 * _battle.raft_turns.get(i, 0)
-		UiKit.dim(_rafts[i], s.has_enemies() or s.gold < cost)
+		UiKit.dim(_rafts[i], s.has_enemies() or s.towers.is_empty() or s.gold < cost)
 		_rafts[i].get_child(0).visible = not _battle.dragged.is_from_card("", i)
 	for i: int in _towers.size():
 		var type: String = _towers[i].type

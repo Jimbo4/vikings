@@ -4,6 +4,8 @@ extends RefCounted
 
 ## Seconds between the end of a wave and its guardian.
 const GUARDIAN_DELAY := 1.5
+## Columns at the sides of the map where no flier comes in or lands.
+const FLIGHT_MARGIN := 2
 
 
 ## First wave, from 0, where an altitude can come: the one after the guardian that
@@ -34,6 +36,7 @@ static func start_next(s: SimState) -> void:
 	s.last_placement = {}
 	var wave_index: int = s.waves_started
 	var total: int = 0
+	var luck: RandomNumberGenerator = _luck(s, wave_index, "groups")
 	var rune: String = s.planned_runes[wave_index]
 	var elite_group: int = SimElites.group_of(s.content, s.level["waves"][wave_index], rune) if rune != "" else -1
 	for number: int in s.level["waves"][wave_index]["groups"].size():
@@ -44,11 +47,11 @@ static func start_next(s: SimState) -> void:
 				"tick": s.tick + 1 + roundi((group["delay"] + i * group["interval"]) * SimState.TICK_RATE),
 				"enemy": group["enemy"],
 				"wave": wave_index,
-				"entry": group["entry"] if group["entry"] >= 0 else i,
 			})
 		if number == elite_group:
 			SimElites.enlist(s, spawns, rune)
 		for spawn: Dictionary in spawns:
+			spawn["luck"] = [luck.randf(), luck.randf()]
 			spawn["order"] = total
 			total += 1
 		s.spawn_queue.append_array(spawns)
@@ -98,15 +101,23 @@ static func enemy_gone(s: SimState, enemy: Enemy) -> void:
 		SimRunes.fall(s, enemy.wave, enemy.pos)
 
 
+## Routes depend on the seed, not on the play: they have a random stream of their own.
+static func _luck(s: SimState, wave: int, who: String) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([s.match_seed, "routes", wave, who])
+	return rng
+
+
 static func _sort_queue(s: SimState) -> void:
 	s.spawn_queue.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return a["tick"] < b["tick"] if a["tick"] != b["tick"] else a["order"] < b["order"])
 
 
 static func _call_guardian(s: SimState, wave: int, guardian: Dictionary) -> void:
+	var luck: RandomNumberGenerator = _luck(s, wave, "guardian")
 	s.spawn_queue.append({
-		"tick": s.tick + SimState.ticks(GUARDIAN_DELAY), "enemy": guardian["enemy"], "wave": wave, "entry": 0, "order": 0,
-		"unlocks": guardian["unlocks"],
+		"tick": s.tick + SimState.ticks(GUARDIAN_DELAY), "enemy": guardian["enemy"], "wave": wave, "order": 0,
+		"unlocks": guardian["unlocks"], "luck": [luck.randf(), luck.randf()],
 	})
 	_sort_queue(s)
 	s.emit("guardian_coming", {"enemy_type": guardian["enemy"], "tower_type": guardian["unlocks"]})
@@ -160,9 +171,7 @@ static func _finish(s: SimState, phase: String) -> void:
 static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	var enemy: Enemy = create_enemy(s, spawn["enemy"])
 	enemy.unlocks = spawn.get("unlocks", "")
-	var flying: bool = enemy.layer == Enemy.LAYER_FLYING
-	var entries: Array[Vector2i] = s.grid.entries if flying else s.grid.open_entries(enemy.size)
-	enemy.cell = entries[spawn["entry"] % entries.size()]
+	_choose_way(s, enemy, spawn["luck"])
 	enemy.next = enemy.cell
 	# Enemies come into view from one tile above their entry.
 	enemy.pos = SimGrid.center(enemy.cell, enemy.size) + Vector2.UP
@@ -177,14 +186,36 @@ static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	s.emit("enemy_spawned", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos, "elite": enemy.elite})
 
 
+## Boats take one of the open routes, fliers a straight line between any two columns.
+## `luck` are two numbers from 0 to 1.
+static func _choose_way(s: SimState, enemy: Enemy, luck: Array) -> void:
+	if enemy.layer == Enemy.LAYER_FLYING:
+		var columns: int = s.grid.width - 2 * FLIGHT_MARGIN
+		enemy.cell = Vector2i(FLIGHT_MARGIN + int(luck[0] * columns), 0)
+		enemy.landing = SimGrid.center(Vector2i(FLIGHT_MARGIN + int(luck[1] * columns), s.grid.height - 1))
+		return
+	var ways: Array = s.grid.ways(enemy.size)
+	enemy.way = ways[mini(int(luck[0] * ways.size()), ways.size() - 1)]
+	for entry: Vector2i in s.grid.entries:
+		if enemy.way[SimGrid.index(entry)] >= 0:
+			enemy.cell = entry
+
+
 ## The enemy itself, or every piece of a serpent.
 static func pieces_of(enemy: Enemy) -> Array[Enemy]:
 	return [enemy] if enemy.serpent == null else enemy.serpent.pieces
 
 
-## Puts on the field an enemy whose position is already set.
+## Puts on the field an enemy whose position is already set. Without a route it takes
+## the shortest one, or flies to the closest shore.
 static func enter(s: SimState, enemy: Enemy) -> void:
-	SimMovement.update_remaining(s, enemy)
+	if enemy.way.is_empty():
+		enemy.way = s.grid.field(enemy.size)
+	if enemy.landing == Vector2.INF:
+		for cell: Vector2i in s.grid.shore:
+			if enemy.pos.distance_to(SimGrid.center(cell)) < enemy.pos.distance_to(enemy.landing):
+				enemy.landing = SimGrid.center(cell)
+	SimMovement.update_remaining(enemy)
 	if enemy.serpent != null:
 		enemy.serpent.start_wake()
 	s.enemies.append_array(pieces_of(enemy))

@@ -33,6 +33,8 @@ var shore: Array[Vector2i] = []
 ## Group of each floe, 0 for the other cells.
 var _groups: PackedByteArray
 var _fields: Dictionary[int, PackedInt32Array] = {}
+## Size -> ways of the enemies of that size, as the steps left from each cell.
+var _ways: Dictionary[int, Array] = {}
 
 
 func _init(map: Array) -> void:
@@ -132,7 +134,7 @@ func whole_ice(group: int) -> PackedByteArray:
 
 func set_ice(layer: PackedByteArray) -> void:
 	ice = layer
-	_fields.clear()
+	_forget()
 
 
 func is_buildable(cell: Vector2i) -> bool:
@@ -149,13 +151,13 @@ func has_raft(cell: Vector2i) -> bool:
 func place_raft(raft_index: int, cells: Array[Vector2i]) -> void:
 	for cell: Vector2i in cells:
 		raft[index(cell)] = raft_index
-	_fields.clear()
+	_forget()
 
 
 func remove_raft(cells: Array[Vector2i]) -> void:
 	for cell: Vector2i in cells:
 		raft[index(cell)] = -1
-	_fields.clear()
+	_forget()
 
 
 ## Every cell of the raft that covers this one.
@@ -187,14 +189,9 @@ func compute_field(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByt
 	var distance: PackedInt32Array = []
 	distance.resize(CELLS)
 	distance.fill(UNREACHABLE)
-	var queue: Array[Vector2i] = []
-	for goal: Vector2i in shore:
-		for dy: int in size:
-			for dx: int in size:
-				var cell := Vector2i(goal.x - dx, goal.y - dy)
-				if inside(cell) and open[index(cell)] == 1 and distance[index(cell)] < 0:
-					distance[index(cell)] = 0
-					queue.append(cell)
+	var queue: Array[Vector2i] = _goals(size, open)
+	for goal: Vector2i in queue:
+		distance[index(goal)] = 0
 	var head: int = 0
 	while head < queue.size():
 		var cell: Vector2i = queue[head]
@@ -206,6 +203,24 @@ func compute_field(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByt
 				distance[index(next)] = next_distance
 				queue.append(next)
 	return distance
+
+
+## Every way that an enemy can choose now, from any entry: see SimRoutes. Each one is
+## like a `field` where only its cells can be reached.
+func ways(size: int) -> Array:
+	if not _ways.has(size):
+		_ways[size] = compute_routes(size, raft, ice).map(SimRoutes.steps_of)
+	return _ways[size]
+
+
+## The same ways as lists of cells, with other rafts and ice.
+func compute_routes(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByteArray) -> Array[Array]:
+	var open: PackedByteArray = _open_cells(size, raft_layer, ice_layer)
+	var routes: Array[Array] = []
+	for entry: Vector2i in entries:
+		if open[index(entry)] == 1:
+			routes.append_array(SimRoutes.find(open, entry, _goals(size, open)))
+	return routes
 
 
 ## Next cell on the shortest route, going straight when several are as short.
@@ -267,10 +282,21 @@ func _has_route_with(size: int, raft_layer: PackedInt32Array, ice_layer: PackedB
 	return open_count == entries.size() if size == 1 else open_count > 0
 
 
-## Entries usable right now by enemies of the given size.
-func open_entries(size: int) -> Array[Vector2i]:
-	var distance: PackedInt32Array = field(size)
-	return entries.filter(func(entry: Vector2i) -> bool: return distance[index(entry)] >= 0)
+func _forget() -> void:
+	_fields.clear()
+	_ways.clear()
+
+
+## Where the enemies of a size touch the shore.
+func _goals(size: int, open: PackedByteArray) -> Array[Vector2i]:
+	var goals: Array[Vector2i] = []
+	for cell: Vector2i in shore:
+		for dy: int in size:
+			for dx: int in size:
+				var goal := Vector2i(cell.x - dx, cell.y - dy)
+				if inside(goal) and open[index(goal)] == 1 and not goals.has(goal):
+					goals.append(goal)
+	return goals
 
 
 static func _is_stored(cell: Vector2i) -> bool:

@@ -21,6 +21,12 @@ func _close() -> void:
 	_screen.free()
 
 
+## Rafts can be bought only after the first tower.
+func _settle() -> void:
+	Laboratory.add_tower(_battle.simulation, "spearman", Vector2i(1, 1))
+	_battle.advance(0.0)
+
+
 func _cell(cell: Vector2i) -> Vector2:
 	return _battle.layout.to_canvas(SimGrid.center(cell))
 
@@ -74,7 +80,7 @@ func _slide(pos: Vector2) -> void:
 func test_piece_follows_the_finger_everywhere() -> void:
 	_open()
 	_battle.simulation.state.rafts.assign(["single", "duo", "square"])
-	_battle.advance(0.0)
+	_settle()
 	var panel: Rect2 = _battle.layout.panel
 	# Panel, shore, rock, open water, between two cells, cliff, above the field.
 	var places: Array[Vector2] = [
@@ -133,6 +139,7 @@ func test_touch_on_a_tower_card_describes_it() -> void:
 func test_undo_the_last_placement() -> void:
 	_open()
 	var before: int = _battle.simulation.state_hash()
+	_settle()
 	check(not _player.tap_button("undo"), "nothing to undo yet")
 	_battle.simulation.state.rafts.assign(["single", "duo", "bend"])
 	before = _battle.simulation.state_hash()
@@ -143,7 +150,7 @@ func test_undo_the_last_placement() -> void:
 	_player.drag_card("towers/spearman", ROCK)
 	_tap_button("undo")
 	equal(_battle.simulation.state.gold, 15, "gold")
-	check(_battle.simulation.state.towers.is_empty() and not _player.tap_button("undo"), "only one step")
+	check(_battle.simulation.state.towers.size() == 1 and not _player.tap_button("undo"), "only one step")
 	_player.drag_card("towers/spearman", ROCK)
 	_battle.call_wave()
 	_battle.advance(0.0)
@@ -195,6 +202,10 @@ func test_raft_turned_and_dragged() -> void:
 	_open()
 	_battle.simulation.state.rafts.assign(["single", "duo", "bend"])
 	_battle.advance(0.0)
+	_player.hold(_card("raft_duo"), _cell(Vector2i(5, 4)))
+	check(_battle.placement == null, "first a tower")
+	_player.press(Vector2.ZERO, false)
+	_settle()
 	_tap_button("raft_duo")
 	equal(_battle.raft_turns, {1: 1} as Dictionary[int, int], "a touch turns it")
 	_player.hold(_card("raft_duo"), _cell(Vector2i(5, 4)))
@@ -225,7 +236,7 @@ func test_locked_tower_opens_with_a_party() -> void:
 	_play(0.3)
 	check(not _player.tap_button("towers/" + type), "the party comes first")
 	_play(1.0)
-	check(_player.drag_card("towers/" + type, Vector2i(5, 5)), "its card")
+	check(_player.drag_card("towers/" + type, Vector2i(3, 5)), "its card")
 	equal(s.towers.size(), 1, "built")
 	_close()
 
@@ -239,6 +250,7 @@ func test_only_the_cells_in_the_way_are_crossed() -> void:
 
 func test_countdown_waits_for_the_raft() -> void:
 	_open()
+	_settle()
 	_battle.simulation.state.phase = SimState.PHASE_INTERMISSION
 	_battle.simulation.state.intermission_ticks = 100
 	_play(1.0)
@@ -332,7 +344,7 @@ func test_eye_of_odin_asks_to_choose() -> void:
 
 func test_next_wave_does_not_cover_the_field_while_building() -> void:
 	_open(Vector2i(270, 480))
-	_battle.advance(0.0)
+	_settle()
 	check(_battle._panels.hud._tab.visible, "shown at rest")
 	_battle.pick_up(Placement.for_raft(_battle.simulation, 0))
 	_battle.advance(0.0)
@@ -459,6 +471,7 @@ func test_empty_raft_is_removed_with_its_node() -> void:
 	_battle.save.tree.loadout.nodes["njords_beard"] = 1
 	_battle.start(content_with(), "fjord_01", 1)
 	var s: SimState = _battle.simulation.state
+	_settle()
 	for index: int in s.grid.width * s.grid.height:
 		@warning_ignore("integer_division")
 		var place := Vector2i(index % s.grid.width, index / s.grid.width)

@@ -7,8 +7,8 @@ extends Bot
 ## runes), "rafts" (bool), "early" (bool: calls waves as soon as possible).
 
 const RAFTS_AFTER := 2
-## Steps that a raft must add to the route to be worth its price.
-const RAFT_GAIN := 3
+## Cells of a new route that the towers must gain to make a raft worth its price.
+const RAFT_GAIN := 1.0
 
 var _order: Array = ["spearman", "archer", "spearman", "stone_idol", "catapult", "storm_totem"]
 var _main: String = "spearman"
@@ -39,10 +39,10 @@ func act(simulation: Simulation) -> void:
 		simulation.apply({"type": "start_wave"})
 
 
-## Buys the affordable raft that makes the route longest.
+## Buys the affordable raft that takes the enemies closest to the towers.
 func _buy_raft(simulation: Simulation) -> void:
 	var best: Dictionary = {}
-	var best_length: int = simulation.routes()[0].size() + RAFT_GAIN - 1
+	var best_worth: float = _worth(simulation, simulation.routes()) + RAFT_GAIN
 	for raft: int in simulation.state.rafts.size():
 		if simulation.state.gold < simulation.raft_cost(raft):
 			continue
@@ -50,11 +50,22 @@ func _buy_raft(simulation: Simulation) -> void:
 			for x: int in simulation.state.grid.width:
 				for rotation: int in 4:
 					var preview: Dictionary = simulation.preview_raft(raft, Vector2i(x, y), rotation)
-					if preview["error"] == "" and preview["routes"][0].size() > best_length:
-						best_length = preview["routes"][0].size()
+					var worth: float = _worth(simulation, preview["routes"]) if preview["error"] == "" else 0.0
+					if worth > best_worth:
+						best_worth = worth
 						best = {"type": "place_raft", "raft": raft, "cell": Vector2i(x, y), "rotation": rotation}
 	if not best.is_empty():
 		simulation.apply(best)
+
+
+## Cells of the average route that the towers can strike.
+func _worth(simulation: Simulation, routes: Array[Array]) -> float:
+	var covered: int = 0
+	for route: Array in routes:
+		for cell: Vector2i in route:
+			for tower: Tower in simulation.state.towers:
+				covered += int(tower.pos.distance_to(SimGrid.center(cell)) <= tower.profile.attack_range)
+	return float(covered) / routes.size()
 
 
 ## Each rune goes on the first tower with a free slot, those of the main type before.
@@ -92,7 +103,7 @@ func _next_type(simulation: Simulation) -> String:
 
 func _best_cell(simulation: Simulation, type: String) -> Vector2i:
 	var reach: float = simulation.state.content.towers[type]["grades"][0]["range"]
-	var route: Array = simulation.routes()[0]
+	var routes: Array[Array] = simulation.routes()
 	var best := SimGrid.NO_CELL
 	var best_score: int = -1
 	for y: int in simulation.state.grid.height:
@@ -101,9 +112,10 @@ func _best_cell(simulation: Simulation, type: String) -> Vector2i:
 			if not simulation.state.grid.is_buildable(cell) or simulation.state.tower_at.has(cell):
 				continue
 			var score: int = 0
-			for step: Vector2i in route:
-				if Vector2(step).distance_to(cell) <= maxf(reach, 1.5):
-					score += 1
+			for route: Array in routes:
+				for step: Vector2i in route:
+					if Vector2(step).distance_to(cell) <= maxf(reach, 1.5):
+						score += 1
 			if score > best_score:
 				best_score = score
 				best = cell

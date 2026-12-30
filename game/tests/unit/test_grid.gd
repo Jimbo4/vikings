@@ -59,6 +59,7 @@ func test_random_rafts_never_close_the_route() -> void:
 	for match_index: int in 80:
 		var simulation := Simulation.new(content, TEST_LEVEL, match_index)
 		simulation.state.gold = 100000
+		simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
 		for attempt: int in 25:
 			var command: Dictionary = {
 				"type": "place_raft", "raft": rng.randi_range(0, 2), "rotation": rng.randi_range(0, 3),
@@ -84,6 +85,9 @@ func test_rafts_are_bought_and_drawn_again() -> void:
 	equal(s.rafts, Simulation.new(content, TEST_LEVEL, 5).state.rafts, "same seed, same shapes")
 	s.rafts.assign(["duo", "single", "bend"])
 	equal([simulation.raft_cost(0), simulation.raft_cost(1), simulation.raft_cost(2)], [2, 1, 3], "prices")
+	equal(simulation.check({"type": "place_raft", "raft": 1, "cell": [4, 4], "rotation": 0}), "raft_before_tower", "first a tower")
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
+	s.gold = 15
 	equal(simulation.apply({"type": "place_raft", "raft": 1, "cell": [4, 0], "rotation": 0}), "raft_reserved_cell", "refused")
 	equal(s.gold, 15, "gold after a refusal")
 	equal(simulation.apply({"type": "place_raft", "raft": 1, "cell": [4, 4], "rotation": 0}), "", "bought")
@@ -99,6 +103,7 @@ func test_hand_never_has_three_equal_shapes() -> void:
 	for match_seed: int in 50:
 		var simulation := Simulation.new(content, TEST_LEVEL, match_seed)
 		simulation.state.gold = 100000
+		simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
 		for cell: Array in [[4, 4], [2, 4], [6, 4], [4, 9]]:
 			simulation.apply({"type": "place_raft", "raft": 0, "cell": cell, "rotation": 0})
 			equal(simulation.state.rafts.size(), 3, "hand")
@@ -117,6 +122,7 @@ func test_corner_contact_closes_the_passage() -> void:
 func test_rafts_need_an_empty_field() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	var raft: Dictionary = {"type": "place_raft", "raft": 0, "cell": [4, 4], "rotation": 0}
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
 	equal(simulation.check(raft), "", "before the first wave")
 	simulation.apply({"type": "start_wave"})
 	equal(simulation.check(raft), "enemies_on_field", "wave called, nobody in sight yet")
@@ -124,20 +130,72 @@ func test_rafts_need_an_empty_field() -> void:
 	equal(simulation.check(raft), "enemies_on_field", "enemies in sight")
 
 
-func test_boats_follow_the_route_and_fliers_go_straight() -> void:
+## G-02: boats keep to the route they chose, fliers to their line.
+func test_boats_follow_their_route_and_fliers_go_straight() -> void:
 	var content: Content = content_with({"levels.test.waves": [{"bonus": 0, "groups": [
-		{"enemy": "skiff", "count": 1, "interval": 1.0}, {"enemy": "hel_raven", "count": 1, "interval": 1.0},
+		{"enemy": "skiff", "count": 5, "interval": 1.0}, {"enemy": "hel_raven", "count": 4, "interval": 1.0},
 	]}]})
 	var simulation := Simulation.new(content, TEST_LEVEL, 1)
-	var route: Array = simulation.routes()[0]
+	var routes: Array[Array] = simulation.routes()
 	simulation.apply({"type": "start_wave"})
-	var visited: Array[Vector2i] = []
+	var visited: Dictionary[int, Array] = {}
+	var starts: Dictionary[int, Vector2] = {}
 	while not simulation.is_over():
 		simulation.step()
 		for enemy: Enemy in simulation.state.enemies:
-			if enemy.type == "skiff" and (visited.is_empty() or visited[-1] != enemy.cell):
-				visited.append(enemy.cell)
-			elif enemy.type == "hel_raven":
-				check(absf(enemy.pos.x - 4.5) < 0.001, "the raven left the straight line")
-	equal(visited, route.slice(0, visited.size()), "cells crossed")
-	check(visited.size() >= route.size() - 1, "the boat stopped early")
+			if enemy.type == "hel_raven":
+				var line: Vector2 = enemy.landing - starts.get_or_add(enemy.id, enemy.pos)
+				check(absf(line.normalized().cross(enemy.pos - starts[enemy.id])) < 0.01, "a raven left its line")
+			elif visited.get_or_add(enemy.id, []).is_empty() or visited[enemy.id][-1] != enemy.cell:
+				visited[enemy.id].append(enemy.cell)
+	equal([visited.size(), starts.size()], [5, 4], "enemies")
+	for crossed: Array in visited.values():
+		check(routes.any(func(route: Array) -> bool: return crossed.size() >= route.size() - 1 and crossed == route.slice(0, crossed.size())), "cells crossed: %s" % [crossed])
+
+
+## G-02: on the real maps every side of every island is used by a quarter of the boats,
+## and no route is much longer than the shortest.
+func test_every_passage_is_used() -> void:
+	var content: Content = Content.load_default()
+	for id: String in content.levels:
+		var simulation := Simulation.new(content, id, 1)
+		var grid: SimGrid = simulation.state.grid
+		for group: int in ([1, 2] if grid.has_floes() else [1]):
+			grid.set_ice(grid.whole_ice(group))
+			var routes: Array[Array] = simulation.routes()
+			check(routes.size() >= 2 and routes[-1].size() - 1 <= 1.5 * (routes[0].size() - 1), "%s: lengths %s" % [id, routes.map(func(route: Array) -> int: return route.size())])
+			var used: Dictionary[Vector2i, int] = {}
+			for i: int in 400:
+				var boat: Enemy = SimWaves.create_enemy(simulation.state, "skiff")
+				var luck: RandomNumberGenerator = SimWaves._luck(simulation.state, i, "groups")
+				SimWaves._choose_way(simulation.state, boat, [luck.randf(), luck.randf()])
+				for cell: Vector2i in SimGrid.route(boat.way, boat.cell):
+					used[cell] = used.get(cell, 0) + 1
+			# In a row with land in the middle, each stretch of water that leads somewhere.
+			for y: int in grid.height:
+				var sides: Array[int] = [0]
+				for x: int in grid.width:
+					if not grid.is_open_water(SimGrid.index(Vector2i(x, y))):
+						sides.append(0)
+					sides[-1] = maxi(sides[-1], used.get(Vector2i(x, y), 0))
+				for count: int in sides:
+					check(count == 0 or count >= 100, "%s, row %d: %s boats of 400" % [id, y, sides])
+
+
+func test_routes_change_with_the_seed_and_with_the_rafts() -> void:
+	var content: Content = Content.load_default()
+	var chosen: Array = [1, 1, 2].map(func(match_seed: int) -> Array:
+		var simulation := Simulation.new(content, "fjord_01", match_seed)
+		return range(20).map(func(wave: int) -> float: return SimWaves._luck(simulation.state, wave, "groups").randf()))
+	check(chosen[0] == chosen[1] and chosen[0] != chosen[2], "same seed, same routes")
+	var simulation := Simulation.new(content, "fjord_01", 1)
+	var s: SimState = simulation.state
+	equal(simulation.routes().size(), 4, "two islands, two sides each")
+	s.grid.place_raft(0, [Vector2i(1, 6), Vector2i(2, 6), Vector2i(3, 6)] as Array[Vector2i])
+	equal(simulation.routes().size(), 2, "the left side of the first one is closed")
+	for i: int in 40:
+		var boat: Enemy = SimWaves.create_enemy(s, "skiff")
+		SimWaves._choose_way(s, boat, [i / 40.0, 0.0])
+		check(not SimGrid.route(boat.way, boat.cell).any(func(cell: Vector2i) -> bool: return cell.y == 6 and cell.x < 4), "nobody goes there")
+	s.grid.place_raft(1, [Vector2i(6, 9)] as Array[Vector2i])
+	check(simulation.routes().size() > 2, "a raft in the middle of the water is an island too")

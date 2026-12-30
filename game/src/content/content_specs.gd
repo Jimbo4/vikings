@@ -242,7 +242,6 @@ static func _level() -> Dictionary:
 		"interval": _seconds(),
 	}, {
 		"delay": [S.num(0.0, 120.0), 0.0],
-		"entry": [S.integer(0, 8), -1],
 	})
 	# Comes alone after the rest of its wave and brings a tower, any or one that answers
 	# an altitude: see Loadout.entrust.

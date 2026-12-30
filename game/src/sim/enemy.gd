@@ -44,6 +44,10 @@ var pos: Vector2
 var cell: Vector2i
 var next: Vector2i
 var heading := Vector2i.DOWN
+## The route it has chosen, as the steps left from each of its cells: see SimGrid.ways.
+var way: PackedInt32Array
+## Where a flier is going.
+var landing := Vector2.INF
 ## Tiles left to the shore. Towers aim at the lowest value.
 var remaining: float
 

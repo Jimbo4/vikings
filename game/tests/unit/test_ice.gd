@@ -52,6 +52,7 @@ func test_groups_take_turns_between_waves() -> void:
 func test_rafts_leave_a_way_in_both_states() -> void:
 	var simulation: Simulation = _simulation()
 	simulation.state.rafts.assign(["duo", "single", "trio"])
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [5, 3]})
 	for cell: Array in [[2, 2], [4, 4]]:
 		equal(simulation.check({"type": "place_raft", "raft": 1, "cell": cell, "rotation": 0}), "raft_on_floe", "solid or not")
 	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [8, 2], "rotation": 0}), "raft_blocks_path", "closed now")

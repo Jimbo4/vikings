@@ -137,9 +137,9 @@ func cell_states(cell: Vector2i) -> PackedStringArray:
 	return kinds
 
 
-## Current route of single cell boats, one list of cells for each entry.
+## Routes that single cell boats can choose now, the shortest first, as lists of cells.
 func routes() -> Array[Array]:
-	return _routes(state.grid.field(1))
+	return state.grid.compute_routes(1, state.grid.raft, state.grid.ice)
 
 
 ## Price of a raft in the hand.
@@ -157,7 +157,7 @@ func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
 		cells = SimCommands.raft_cells(state, raft, cell, rotation)
 	var after: Array[Array] = []
 	if error == "":
-		after = _routes(state.grid.compute_field(1, state.grid.with_raft(cells), state.grid.ice))
+		after = state.grid.compute_routes(1, state.grid.with_raft(cells), state.grid.ice)
 	var blocked: Array[Vector2i] = cells.filter(func(covered: Vector2i) -> bool:
 		return error == "raft_blocks_path" or SimCommands.raft_cell_error(state, covered) != "")
 	return {"error": error, "cells": cells, "blocked": blocked, "routes": after}
@@ -296,13 +296,6 @@ func _check(command: Dictionary, normalized: Dictionary) -> String:
 	if normalized.is_empty():
 		return "bad_arguments" if SimCommands.FIELDS.has(command.get("type")) else "unknown_command"
 	return SimCommands.check(state, normalized)
-
-
-func _routes(distance: PackedInt32Array) -> Array[Array]:
-	var result: Array[Array] = []
-	for entry: Vector2i in state.grid.entries:
-		result.append(SimGrid.route(distance, entry))
-	return result
 
 
 static func _to_json(command: Dictionary) -> Dictionary:

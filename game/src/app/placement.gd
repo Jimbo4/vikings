@@ -80,6 +80,8 @@ func refusal() -> String:
 		return "" if simulation.state.runes.has(rune) else "rune_not_owned"
 	if is_raft() and simulation.state.has_enemies():
 		return "enemies_on_field"
+	if is_raft() and simulation.state.towers.is_empty():
+		return "raft_before_tower"
 	if not is_raft() and not simulation.state.unlocked.has(tower_type):
 		return "tower_locked"
 	return "" if simulation.state.gold >= cost() else "not_enough_gold"

@@ -132,6 +132,7 @@ func test_rafts() -> void:
 	equal(_simulation({}).check({"type": "remove_raft", "cell": [4, 4]}), "raft_fixed", "without the node")
 	var simulation: Simulation = _with("njords_beard")
 	simulation.state.rafts.assign(["trio", "single", "duo"])
+	Laboratory.add_tower(simulation, "archer", Vector2i(1, 1))
 	equal(simulation.check({"type": "remove_raft", "cell": [4, 4]}), "no_raft", "no raft")
 	equal(simulation.apply({"type": "place_raft", "raft": 0, "cell": [3, 4], "rotation": 0}), "", "placed")
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 4]})

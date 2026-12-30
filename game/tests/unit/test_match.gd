@@ -70,12 +70,16 @@ func test_malformed_commands_are_refused() -> void:
 
 
 func test_legal_moves_are_all_accepted() -> void:
+	const FIRST: Dictionary = {"type": "build", "tower": "spearman", "cell": [3, 2]}
 	var simulation: Simulation = _simulation()
+	simulation.apply(FIRST)
 	var moves: Array[Dictionary] = simulation.legal_moves()
 	for type: String in ["build", "place_raft", "start_wave"]:
 		check(moves.any(func(move: Dictionary) -> bool: return move["type"] == type), "no %s" % type)
 	for move: Dictionary in moves:
-		equal(_simulation().apply(move), "", str(move))
+		simulation = _simulation()
+		simulation.apply(FIRST)
+		equal(simulation.apply(move), "", str(move))
 
 
 func test_the_rune_of_a_wave_goes_in_the_bag() -> void:

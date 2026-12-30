@@ -121,6 +121,8 @@ static func _hatch(s: SimState, from: Enemy, type: String, index: int) -> void:
 	small.cell = from.cell
 	small.next = from.next
 	small.heading = from.heading
+	small.way = from.way
+	small.landing = from.landing
 	small.push_left = index * SPLIT_GAP
 	s.hatching.append(small)
 
