@@ -1,0 +1,24 @@
+{
+  "frame": [
+    48,
+    48
+  ],
+  "pivot": [
+    24,
+    24
+  ],
+  "animations": {
+    "idle": {
+      "from": 0,
+      "count": 1,
+      "fps": 0,
+      "loop": false
+    }
+  },
+  "margins": [
+    12,
+    12,
+    12,
+    12
+  ]
+}

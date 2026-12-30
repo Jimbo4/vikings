@@ -1,0 +1,30 @@
+# Node: one more spark. The bolt of the totem, and one more enemy to reach.
+size = [21, 21]
+pivot = [10, 10]
+[parts.bolt]
+grid = """
+....yyyy
+...yyyy.
+..yyyy..
+.yyyyyyy
+yyyyyyy.
+...yyy..
+..yyy...
+.yyy....
+.yy.....
+.yy.....
+"""
+[parts.p]
+grid = """
+..ff..
+..ff..
+ffffff
+ffffff
+..ff..
+..ff..
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["bolt", 3, 4], ["p", 13, 12]],
+]

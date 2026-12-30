@@ -123,38 +123,32 @@ Minimale (D-021). Riferimento: le scene `battle`, `battle_compact`, `battle_rune
 - **Torri:** lo sprite del gioco in piedi sul pannello. Prezzo e `runes_small` sotto la torre. Se costa troppo si attenua tutto: opacità 35%.
 - **Trascinamento:** chi si trascina resta attenuato al suo posto. L'anteprima sta due caselle sopra il dito, agganciata alla casella valida più vicina. Torre: `cell_mark` sulle caselle libere, `cell_ok` su quella scelta, cerchio della portata. Zattera: `cell_ok` su ogni quadretto, oppure `cell_no` (rosso con croce) solo sui quadretti che impediscono la posa e `cell_mark` sugli altri; se il pezzo chiuderebbe ogni passaggio, `cell_no` su tutti.
 - **Torri da conquistare:** `ui/locked_<torre>` sui piedi della torre vera, `ui/lock` in basso a destra (+13, -5), sotto `ui/wave` e il numero dell'ondata del Guardiano.
-- **Scelta del livello** (`levels`, `levels_compact`): carta nautica, `stops/paper` ripetuta. Una tappa aperta è a colori (`stops/<livello>`), una chiusa è uno schizzo (`_closed`) con `ui/lock` e "In arrivo". `stops/here` saltella sulla tappa scelta; sotto, una `ui/won` per difficoltà, tinta `o` se manca. Rotta: `stops/dot` tinta `o`.
 - **Difficoltà:** `ui/level_easy|medium|hard`, una, due, tre fiammelle: si contano. Sul pulsante d'oro l'animazione `on_gold`, senza tinta. Oro solo sulla prossima da vincere.
 - **Premi:** `ui/won` vittoria e `ui/feat` impresa, una riga ciascuno; se mancano sono al 35% con i rubini accanto, se ottenuti a colori e senza numero.
 - **Fine livello** (`end_win`, `end_loss`): fascia con titolo `saga` a scala 2, la riva resta visibile con i vichinghi salvi in `cheer`. I `ui/ruby_large` arrivano uno alla volta (`shine`) accanto al loro motivo.
 - **Annulla:** `ui/undo`, visibile solo quando c'è qualcosa da annullare.
 - **Scelta della runa:** `runes_large` e, sotto le torri, `runes` con `ui/slot`. Il nome di una fusione compare solo se già scoperta, altrimenti "???".
 - **Menù** (`menu`, `menu_compact`): logo sul fiordo, vichinghi a riva. Oro a tutta larghezza per `Livelli`, oppure `Continua` se c'è una partita sospesa; le altre scelte sono piani `1`. Accanto a Yggdrasil i rubini da spendere.
-- **Enciclopedia** (`encyclopedia_towers`, `_monsters`, `_runes` e `_compact`): ogni famiglia nel suo ambiente, torri sulla terra, mostri in mare, rune sulla pietra. Una pagina per scheda, senza scorrere. Mai visto: sprite in tinta piatta (`1` sulla terra, `L` in mare) e "???" in `3`; per rune e bindrune una sagoma vuota `k` con "?", mai il segno. Schede in basso, vicino al pollice; in alto a destra i visti sul totale.
-- **Voce** (`entry_tower`, `entry_monster`, `entry_rune` e `_compact`): sopra la cosa vera in azione, a grandezza naturale; frecce ai lati per la voce vicina già vista. Sotto: nome, numeri a destra, quote con simbolo e parola, descrizione, fino a tre righe `+` e `-`, riga ironica in `q`. Per una runa, le sue fusioni scoperte.
 - **Quote:** `layer_water`, `layer_air`, `layer_deep`, larghe 9 px, una ogni 11.
 - **Sacca** (`view45`, `view45_compact`): tra zattere e pulsante d'oro, tre pile da toccare; Annulla sta nell'angolo della scogliera.
-- **Yggdrasil** (`yggdrasil`, `yggdrasil_compact`): `tree/yggdrasil` è un quadro fisso 270x352, i centri dei nodi sono in `sprites/tree/yggdrasil.toml` (`params.nodes`). Sopra si continua con `U`, sotto con `L`. Un nodo, dal fondo: `leaves_<regno>` se comprato (`grow` all'acquisto), `chosen` se scelto, `node` (`idle`, `owned`, `closed`), `node_<id>`, `ui/lock` in basso a destra (+10, +8) se chiuso. Prezzo 18 px sotto il centro, 24 se ci sono le foglie; spento se mancano rubini. Due puntini in alto per i nodi a 2 gradi.
 - **Ratatoskr:** `tree/ratatoskr`, `talk` mentre appare il testo. Effetto in `6`, battuta in `q`.
-- **Abitanti** (`yggdrasil_full`), quando tutti i nodi di un regno sono comprati: `tree/guest_eagle` in (240, 77), `guest_deer` in (15, 248), `guest_dragon` in (135, 352), coordinate del quadro.
-- **Mano** (`hand`, `hand_compact`): le torri scelte stanno sulle zattere sotto `ui/enemy_<guardiano>` e l'ondata, le altre a riva. Si trascinano come in partita.
 - **Caratteri:** `fonts/saga` per titoli e numeri (solo maiuscole: passare il testo in maiuscolo), `fonts/skald` per le frasi. Sempre a dimensione 12 o multipli interi. `_outline` ha già il contorno `ink`; la versione liscia serve sul bianco del fumetto.
 - **Fumetto:** `ui/plane` senza tinta, `ui/tail` sotto, testo `skald` color `K`.
 - Aree da toccare di almeno 31x31 px (base 270 px) anche quando il simbolo è più piccolo.
 - I tre colpi di Berkano partono già aperti: 22 gradi e almeno 34 px dalla torre, così si contano.
 
-### Gruppo S (D-042, in attesa del via)
+### Gruppo S (D-042)
 
 Dove dice altro rispetto alle righe sopra, vale questo. Ogni scena ha la versione `_compact` a 480; le misure esatte sono nei file delle scene.
 
 - **Campo:** niente in alto. Le scogliere continuano sopra la mappa, sotto la tacca. A 480 la riva è alta 26 px e il pannello 94; a 585 sono 64 e 131, con 6 px in più tra le righe.
 - **Pannello** (`panel`), tre righe: vichinghi, oro, ondata, velocità, pausa e, sopra il pulsante d'oro, chi arriva (`enemy_*`, numero in basso a destra, runa dell'élite in basso a sinistra); zattere, sacca, prossima ondata; cinque torri larghe 54 px, prezzo e quote a destra dello sprite. Torre non estratta: piano `1` con "?" e l'ondata accanto. Zattere al 35% finché non c'è una torre.
 - **Spiegazione** (`panel_tower`): prende il posto del pannello, mai del fiordo. **Pausa** (`panel_pause`): sale di più, perché il gioco è fermo; ogni simbolo ha la sua parola e lo stato è scritto (Sì, No).
-- **Ciurma:** gruppi di 3, 1, 2, 1 e 3 su più file, mai alla stessa altezza. Pose `sit`, `back`, `sit_back` in `draft/crew_*`: di spalle si vede la nuca e l'arma passa a sinistra.
+- **Ciurma:** gruppi di 3, 1, 2, 1 e 3 su più file, mai alla stessa altezza. Pose `sit` (seduto), `back` (in piedi, guarda il mare), `sit_back` (seduto, guarda il mare): di spalle si vede la nuca e l'arma passa a sinistra. Eskil non si gira mai: le sue `back` e `sit_back` sono di fronte, il gioco non deve fare eccezioni.
 - **Storia** (`intro`): fumetto con il nome in `saga` color `L`, `talk` per chi parla, freccia per andare avanti.
-- **Livelli** (`level_cards`, `level_cards_next`): schede larghe 230 px, distanti 8. La vicina spunta in ombra, un velo `~`; quella chiusa è in ombra tutta. Tre difficoltà, un solo numero di rubini ciascuna, oro sulla prossima da vincere.
-- **Yggdrasil** (`tree_1`, `tree_2`, `tree_3`): fondo `K` con qualche stella. Linea piena `f` tra nodi comprati, punti `M` ogni 6 px verso quelli da comprare; gli altri non si vedono. Il nodo scelto non ripete il prezzo, che è sul pulsante. Ratatoskr sta dietro il bordo, `paws` davanti.
-- **Edda** (`edda_index`, `edda_tower`, `edda_monster`, `edda_torn`): `page` a nove parti sopra due `page_under`, copertina `x`. Testo `K`, secondario `n`, titoli `x`, senza contorno. Mai visto: buco `p` con "?" nell'indice, `page_torn` al posto della pagina.
+- **Livelli** (`level_cards`, `level_cards_next`): schede larghe 230 px, distanti 8. A riposo solo il nome; le difficoltà salgono dal bordo quando si tocca la scheda (la scena le mostra aperte). La vicina spunta in ombra, un velo `~`; quella chiusa è in ombra tutta. Tre difficoltà, un solo numero di rubini ciascuna, oro sulla prossima da vincere.
+- **Yggdrasil** (`tree_1`, `tree_2`, `tree_3`): fondo `K` con qualche stella. Linea piena `f` tra nodi comprati, punti `M` ogni 6 px verso quelli da comprare; gli altri non si vedono. Il nodo scelto non ripete il prezzo, che è sul pulsante. `tree/ratatoskr` sta dietro il bordo, `tree/paws` davanti. Un nodo, dal fondo: `node` (`idle`, `owned`), `chosen` se scelto, `node_<id>`; due puntini in alto per i nodi a 2 gradi.
+- **Edda** (`edda_index`, `edda_tower`, `edda_monster`, `edda_torn`): `page` a nove parti sopra due `page_under`, copertina `x`, icona `ui/book`. Sotto la vita dei mostri, in `n`, "La vita cresce con le ondate e la difficoltà." Testo `K`, secondario `n`, titoli `x`, senza contorno. Mai visto: buco `p` con "?" nell'indice, `page_torn` al posto della pagina.
 - **Pagina che gira** (`edda_turn_1`-`4`): `page_fold`, alta come il libro, corre da destra a sinistra larga 34, 58, 66, 40 px. A sinistra della sua metà resta la pagina vecchia, a destra c'è già la nuova.
 
 ## I dieci vichinghi

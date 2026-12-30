@@ -3,7 +3,7 @@ extends = "../_people"
 size = [30, 32]
 pivot = [14, 26]
 size_class = "person"
-body = ["head", "head_shout", "body", "legs", "legs_run", "legs_tap"]
+body = ["head", "head_shout", "nape", "body", "legs", "legs_run", "legs_tap", "legs_sit"]
 base = [["shadow", 7, 24]]
 
 [parts.shadow]
@@ -25,6 +25,24 @@ grid = """
 nnnnnn
 nn..nn
 """
+[parts.legs_sit]
+grid = """
+nnn..nnn
+nnn..nnn
+"""
+# Seen from behind: `nape` is the head without a face, `rear` the hat or the hair that covers it.
+[parts.nape]
+grid = """
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+TTTTTTTT
+"""
+[parts.rear]
+like = "hat"
 [parts.chin]
 outline = ""
 grid = """
@@ -81,4 +99,29 @@ frames = [
   [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
   [["offhand", 2, 13], ["weapon", 20, 8], ["legs", 11, 23], ["body", 10, 18], ["head_shout", 10, 10], ["mouth", 12, 15], ["chin", 10, 18], ["hat", 8, 5]],
   [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+]
+# Waiting on the shore: sitting, watching the sea on foot, watching it from the sand.
+[animations.sit]
+fps = 2
+frames = [
+  [["offhand", 2, 16], ["weapon", 20, 10], ["body", 10, 20], ["legs_sit", 10, 23], ["head", 10, 13], ["beard", 10, 18], ["hat", 8, 8]],
+  [["offhand", 2, 16], ["weapon", 20, 10], ["body", 10, 20], ["legs_sit", 10, 23], ["head", 10, 13], ["beard", 10, 18], ["hat", 8, 8]],
+  [["offhand", 2, 16], ["weapon", 20, 10], ["body", 10, 20], ["legs_sit", 10, 23], ["head", 10, 14], ["beard", 10, 19], ["hat", 8, 9]],
+  [["offhand", 2, 16], ["weapon", 20, 10], ["body", 10, 20], ["legs_sit", 10, 23], ["head", 10, 13], ["beard", 10, 18], ["hat", 8, 8]],
+]
+[animations.back]
+fps = 2
+frames = [
+  [["weapon", 2, 9, "flip"], ["offhand", 18, 14, "flip"], ["legs", 11, 23], ["body", 10, 18], ["nape", 10, 11], ["rear", 8, 6]],
+  [["weapon", 2, 9, "flip"], ["offhand", 18, 14, "flip"], ["legs", 11, 23], ["body", 10, 18], ["nape", 10, 11], ["rear", 8, 6]],
+  [["weapon", 2, 9, "flip"], ["offhand", 18, 14, "flip"], ["legs", 11, 23], ["body", 10, 18], ["nape", 10, 12], ["rear", 8, 7]],
+  [["weapon", 2, 9, "flip"], ["offhand", 18, 14, "flip"], ["legs", 11, 23], ["body", 10, 18], ["nape", 10, 11], ["rear", 8, 6]],
+]
+[animations.sit_back]
+fps = 2
+frames = [
+  [["weapon", 2, 10, "flip"], ["offhand", 18, 16, "flip"], ["body", 10, 20], ["nape", 10, 13], ["rear", 8, 8]],
+  [["weapon", 2, 10, "flip"], ["offhand", 18, 16, "flip"], ["body", 10, 20], ["nape", 10, 13], ["rear", 8, 8]],
+  [["weapon", 2, 10, "flip"], ["offhand", 18, 16, "flip"], ["body", 10, 20], ["nape", 10, 14], ["rear", 8, 9]],
+  [["weapon", 2, 10, "flip"], ["offhand", 18, 16, "flip"], ["body", 10, 20], ["nape", 10, 13], ["rear", 8, 8]],
 ]

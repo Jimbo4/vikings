@@ -47,7 +47,7 @@ class SourceTest(unittest.TestCase):
     def test_vikings_share_animations_and_differ(self):
         vikings = [s for s in self.sprites if s.category == "vikings"]
         self.assertEqual(len(vikings), 10)
-        self.assertTrue(all(set(v.animations) == {"idle", "talk", "cheer", "charge", "leap"} for v in vikings))
+        self.assertTrue(all(set(v.animations) == {"idle", "talk", "cheer", "charge", "leap", "sit", "back", "sit_back"} for v in vikings))
         self.assertEqual(len({str(v.frames[0].px) for v in vikings}), 10)
 
     def test_shot_layers_share_frame_and_pivot(self):

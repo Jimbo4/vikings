@@ -185,7 +185,7 @@ plane = "k"
 rect = [0, 0, 270, 160]
 [[ui]]
 anchor = "panel"
-sprite = "paws"
+sprite = "tree/paws"
 at = [31, 2]
 [[ui]]
 anchor = "panel"

@@ -1,0 +1,52 @@
+# Node: rich prey. An enemy with its pockets full.
+size = [21, 21]
+pivot = [10, 10]
+[parts.hood]
+grid = """
+....22222....
+..222222221..
+.22222222211.
+.22222222211.
+2222222222111
+22KKKKKKK2111
+22KKKKKKK2111
+22KKKKKKK2111
+22KKKKKKK2111
+2222222222111
+"""
+[parts.eyes]
+outline = ""
+grid = """
+FF..FF
+FF..FF
+FF..FF
+"""
+[parts.a]
+grid = """
+.jjjjj.
+jjjjjii
+jjjjjii
+jjjjjii
+.iiiii.
+"""
+[parts.b]
+grid = """
+.jjjjj.
+jjjjjii
+jjjjjii
+jjjjjii
+.iiiii.
+"""
+[parts.c]
+grid = """
+.jjjjj.
+jjjjjii
+jjjjjii
+jjjjjii
+.iiiii.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["hood", 4, 1], ["eyes", 7, 7], ["a", 1, 13], ["b", 13, 13], ["c", 7, 15]],
+]

@@ -1,0 +1,53 @@
+# Node: heavy gaze. The idol frowns, and its eyes light up.
+size = [21, 21]
+pivot = [10, 10]
+[parts.face]
+grid = """
+.333333333322.
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+33333333333222
+"""
+[parts.brow]
+outline = ""
+grid = """
+11111111111111
+11111111111111
+.111111111111.
+"""
+[parts.left]
+outline = ""
+grid = """
+yyyy
+yyyy
+yyyy
+"""
+[parts.right]
+outline = ""
+grid = """
+yyyy
+yyyy
+yyyy
+"""
+[parts.mouth]
+outline = ""
+grid = """
+KKKKKK
+KKKKKK
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["face", 3, 3], ["brow", 3, 6], ["left", 4, 9], ["right", 11, 9], ["mouth", 6, 14]],
+]

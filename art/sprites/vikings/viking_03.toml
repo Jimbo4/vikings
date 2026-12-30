@@ -50,3 +50,19 @@ grid = """
 ......oo
 ......oo
 """
+[parts.rear]
+grid = """
+............
+............
+............
+..jjjjjjjj..
+.jjjjjjjjjj.
+jjjjjjjjjjjj
+jjjjjjjjjjjj
+jjjjjjjjjjjj
+jjjjjjjjjjjj
+jjjjjjjjjjjj
+jjjjjjjjjjjj
+jjjjjjjjjjjj
+............
+"""

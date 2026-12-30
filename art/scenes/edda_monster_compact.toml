@@ -79,7 +79,7 @@ sprite = "skiff"
 at = [206, 120]
 animation = "down"
 [[ui]]
-sprite = "layer_water_45"
+sprite = "ui/layer_water"
 at = [29, 201]
 [[ui]]
 text = "Galleggiante"
@@ -88,7 +88,7 @@ font = "skald"
 colour = "n"
 outline = ""
 [[ui]]
-sprite = "layer_deep_45"
+sprite = "ui/layer_deep"
 at = [109, 201]
 [[ui]]
 text = "A tratti sommerso"
@@ -169,35 +169,41 @@ colour = "K"
 outline = ""
 align = "right"
 [[ui]]
+text = "La vita cresce con le ondate e la difficoltà."
+at = [24, 322]
+font = "skald"
+colour = "n"
+outline = ""
+[[ui]]
 text = "+"
-at = [24, 326]
+at = [24, 341]
 colour = "B"
 outline = ""
 [[ui]]
 text = "A ogni pezzo perso accelera del 15%"
-at = [36, 326]
+at = [36, 341]
 font = "skald"
 colour = "K"
 outline = ""
 [[ui]]
 text = "+"
-at = [24, 342]
+at = [24, 357]
 colour = "B"
 outline = ""
 [[ui]]
 text = "Sotto per 2,5 secondi, sopra per 5"
-at = [36, 342]
+at = [36, 357]
 font = "skald"
 colour = "K"
 outline = ""
 [[ui]]
 text = "-"
-at = [24, 358]
+at = [24, 373]
 colour = "x"
 outline = ""
 [[ui]]
 text = "Soffre fulmini, schegge e aree"
-at = [36, 358]
+at = [36, 373]
 font = "skald"
 colour = "K"
 outline = ""

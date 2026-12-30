@@ -37,6 +37,24 @@
       "count": 4,
       "fps": 7,
       "loop": true
+    },
+    "sit": {
+      "from": 20,
+      "count": 4,
+      "fps": 2,
+      "loop": true
+    },
+    "back": {
+      "from": 24,
+      "count": 4,
+      "fps": 2,
+      "loop": true
+    },
+    "sit_back": {
+      "from": 28,
+      "count": 4,
+      "fps": 2,
+      "loop": true
     }
   }
 }

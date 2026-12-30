@@ -52,3 +52,20 @@ TTTT..
 ..oo..
 ..oo..
 """
+# Bald, and the beard is on the other side: from behind he would be a rectangle, so he never turns round.
+[animations.back]
+fps = 2
+frames = [
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 12], ["beard", 10, 17], ["hat", 8, 7]],
+  [["offhand", 2, 14], ["weapon", 20, 9], ["legs", 11, 23], ["body", 10, 18], ["head", 10, 11], ["beard", 10, 16], ["hat", 8, 6]],
+]
+[animations.sit_back]
+fps = 2
+frames = [
+  [["offhand", 2, 16], ["weapon", 20, 10], ["body", 10, 20], ["legs_sit", 10, 23], ["head", 10, 13], ["beard", 10, 18], ["hat", 8, 8]],
+  [["offhand", 2, 16], ["weapon", 20, 10], ["body", 10, 20], ["legs_sit", 10, 23], ["head", 10, 13], ["beard", 10, 18], ["hat", 8, 8]],
+  [["offhand", 2, 16], ["weapon", 20, 10], ["body", 10, 20], ["legs_sit", 10, 23], ["head", 10, 14], ["beard", 10, 19], ["hat", 8, 9]],
+  [["offhand", 2, 16], ["weapon", 20, 10], ["body", 10, 20], ["legs_sit", 10, 23], ["head", 10, 13], ["beard", 10, 18], ["hat", 8, 8]],
+]

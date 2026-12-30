@@ -241,7 +241,7 @@ sprite = "tree/node"
 at = [201, 145]
 animation = "idle"
 [[ui]]
-sprite = "tree/node_uruz"
+sprite = "tree/node_rich_prey"
 at = [201, 145]
 [[ui]]
 text = "3"
@@ -384,7 +384,7 @@ plane = "k"
 rect = [0, 0, 270, 160]
 [[ui]]
 anchor = "panel"
-sprite = "paws"
+sprite = "tree/paws"
 at = [31, 2]
 [[ui]]
 anchor = "panel"

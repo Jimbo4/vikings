@@ -268,7 +268,7 @@ at = [12, 75]
 anchor = "panel"
 
 [[ui]]
-sprite = "layer_water_45"
+sprite = "ui/layer_water"
 at = [26, 79]
 anchor = "panel"
 
@@ -283,7 +283,7 @@ at = [57, 75]
 anchor = "panel"
 
 [[ui]]
-sprite = "layer_air_45"
+sprite = "ui/layer_air"
 at = [71, 79]
 anchor = "panel"
 
@@ -298,12 +298,12 @@ at = [96, 75]
 anchor = "panel"
 
 [[ui]]
-sprite = "layer_water_45"
+sprite = "ui/layer_water"
 at = [110, 79]
 anchor = "panel"
 
 [[ui]]
-sprite = "layer_deep_45"
+sprite = "ui/layer_deep"
 at = [121, 79]
 anchor = "panel"
 

@@ -44,3 +44,19 @@ TTTT..
 ..oo..
 ..oo..
 """
+[parts.rear]
+grid = """
+............
+.ooo....ooo.
+.ooo....ooo.
+.oooooooooo.
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+oooooooooooo
+............
+"""

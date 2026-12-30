@@ -85,7 +85,7 @@ sprite = "effects/splash"
 frame = 1
 at = [204, 144]
 [[ui]]
-sprite = "layer_water_45"
+sprite = "ui/layer_water"
 at = [29, 201]
 [[ui]]
 text = "Galleggianti"
@@ -94,7 +94,7 @@ font = "skald"
 colour = "n"
 outline = ""
 [[ui]]
-sprite = "layer_deep_45"
+sprite = "ui/layer_deep"
 at = [109, 201]
 [[ui]]
 text = "Sommersi"

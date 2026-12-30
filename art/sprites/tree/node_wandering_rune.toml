@@ -1,0 +1,43 @@
+# Node: the wandering rune. A blank stone that walks away, no sign on it.
+size = [21, 21]
+pivot = [10, 10]
+[parts.feet]
+grid = """
+oo....ooo
+oo....ooo
+oo....ooo
+ooo...ooo
+"""
+[parts.stone]
+grid = """
+.333333332.
+33333333322
+33333333322
+33333333322
+33333333322
+33333333322
+33333333322
+33333333322
+33333333322
+33333333322
+.333333322.
+"""
+[parts.dash]
+outline = ""
+grid = """
+.fff
+.fff
+....
+....
+fff.
+fff.
+....
+....
+.fff
+.fff
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["feet", 8, 14], ["stone", 7, 3], ["dash", 1, 4]],
+]

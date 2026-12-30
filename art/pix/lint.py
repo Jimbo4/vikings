@@ -97,8 +97,9 @@ def _size(s: Sprite) -> list[str]:
         return out
     if s.size_class not in sizes()["classes"]:
         return [*out, f"size class {s.size_class!r} is not one of {list(sizes()['classes'])}"]
-    w0, w1, h0, h1 = sizes()["classes"][s.size_class]
     for name, (w, h) in s.extent.items():
+        size = "seated" if s.size_class == "person" and name.startswith("sit") else s.size_class
+        w0, w1, h0, h1 = sizes()["classes"][size]
         if not (w0 <= w <= w1 and h0 <= h <= h1):
-            out.append(f"{name}: {w}x{h} does not fit class {s.size_class} ({w0}-{w1} x {h0}-{h1})")
+            out.append(f"{name}: {w}x{h} does not fit class {size} ({w0}-{w1} x {h0}-{h1})")
     return out

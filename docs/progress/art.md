@@ -27,13 +27,9 @@
 
 **Fatto, in attesa della scelta dell'utente:** confronto tra tre quarti (A) e dall'alto (B): `uv run pix views` scrive `build/compare_views.png`. Le scene `view45` e `view_top` hanno in comune `scenes/_view.toml`: cambia solo il disegno. Bozze B in `sprites/draft/*_top.toml` e `crest_*`, in `hold`. Scelta la prospettiva, le bozze dell'altra si cancellano.
 
-**Fatto, in attesa del via di GM:** gruppo S (D-042), punti 2 e 3. Schermate finte 270x585 e 270x480 con gli sprite attuali, regole in `STYLE.md` ("Gruppo S"): `panel`, `panel_tower`, `panel_pause`, `intro`, `level_cards`, `level_cards_next`, `tree_1`-`3`, `edda_index`, `edda_tower`, `edda_monster`, `edda_torn`, `edda_turn_1`-`4`. Pezzi nuovi in `sprites/draft`, in `hold`: `crew_*`, `page*`, `paws`.
+**Fatto:** gruppo S (D-042) esportato: pose `sit`, `back`, `sit_back` dei vichinghi, `ui/page*`, `ui/book`, `ui/layer_*`, `tree/paws`, icone `node_rich_prey`, `node_wandering_rune`, `node_heavy_gaze`, `node_extra_spark`, punteggiatura di `skald`. Regole in `STYLE.md`, "Gruppo S". Tolte le scene superate (carta dei livelli, vecchio albero, mano, Enciclopedia).
 
-**Dopo il via del gruppo S:**
-1. Portare le pose `sit`, `back`, `sit_back` in `sprites/vikings` ed esportarle; esportare `page*`, `paws` e `ui/layer_*`.
-2. Togliere le scene superate: `levels`, `yggdrasil*`, `hand`, `encyclopedia_*`, `entry_*` e le loro `_compact`.
-3. Se GM vuole: nel font `skald` il punto e i due punti stanno 1 px troppo in alto (difetto vecchio, trovato ora).
-4. Icone ancora provvisorie nell'albero: Preda ricca, Runa errante, Sguardo pesante, Scintilla in più.
+**Quando DEV ha finito il passo 6 del gruppo S:** togliere gli asset che il gioco non usa piu' (`tree/yggdrasil`, `leaves_*`, `guest_*`, `stops/*`, `ui/locked_*`), dopo averlo chiesto a DEV.
 
 **Appunti di GM per gli asset:** prati un po' vuoti: pochi ciuffi e sassolini, senza trama.
 

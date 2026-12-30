@@ -175,11 +175,11 @@ plane = "1"
 rect = [180, 51, 86, 42]
 [[ui]]
 anchor = "panel"
-sprite = "book_45"
+sprite = "ui/book"
 at = [223, 66]
 [[ui]]
 anchor = "panel"
-text = "Enciclopedia"
+text = "Edda perduta"
 font = "skald"
 at = [223, 79]
 align = "centre"

@@ -244,7 +244,7 @@ sprite = "tree/node"
 at = [201, 184]
 animation = "idle"
 [[ui]]
-sprite = "tree/node_uruz"
+sprite = "tree/node_rich_prey"
 at = [201, 184]
 [[ui]]
 text = "3"
@@ -364,7 +364,7 @@ sprite = "tree/node"
 at = [247, 206]
 animation = "idle"
 [[ui]]
-sprite = "tree/node_stone_idol"
+sprite = "tree/node_heavy_gaze"
 at = [247, 206]
 [[ui]]
 text = "3"
@@ -379,7 +379,7 @@ sprite = "tree/node"
 at = [247, 276]
 animation = "idle"
 [[ui]]
-sprite = "tree/node_storm_totem"
+sprite = "tree/node_extra_spark"
 at = [247, 276]
 [[ui]]
 text = "3"
@@ -458,7 +458,7 @@ plane = "k"
 rect = [0, 0, 270, 160]
 [[ui]]
 anchor = "panel"
-sprite = "paws"
+sprite = "tree/paws"
 at = [31, 2]
 [[ui]]
 anchor = "panel"
