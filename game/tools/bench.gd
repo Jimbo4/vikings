@@ -7,6 +7,7 @@ const HELP := """Usage: godot --path game --script res://tools/bench.gd -- [opti
   --shots=N      Shots in flight (default 300).
   --seconds=N    Length of the measure (default 8).
   --speed=N      Speed of the game, 1 or 2 (default 2).
+  --elites=N     1 to give every enemy the look of an elite (default 0).
 
 Prints milliseconds per frame: mean, 95th percentile and worst. "step" is one tick
 of the simulation, "advance" the logic of a frame, "draw" the scripts of the views,
@@ -16,7 +17,7 @@ const RUNES: Array = [["isa", "thurisaz", "berkano"], ["kenaz", "hagalaz", "berk
 const TYPES: Array[String] = ["spearman", "catapult", "brazier", "eagle_peak"]
 const ENEMIES: Array[String] = ["skiff", "shield_ship", "hel_raven"]
 
-var _options: Dictionary = {"enemies": "80", "shots": "300", "seconds": "8", "speed": "2"}
+var _options: Dictionary = {"enemies": "80", "shots": "300", "seconds": "8", "speed": "2", "elites": "0"}
 var _battle: Battle
 var _mark: int = 0
 
@@ -108,7 +109,9 @@ func _keep_full() -> void:
 	var s: SimState = _battle.simulation.state
 	while s.enemies.size() < int(_options["enemies"]):
 		var i: int = s.enemies.size()
-		Laboratory.add_enemy(_battle.simulation, ENEMIES[i % ENEMIES.size()], Vector2(3.5 + i % 3, 0.5 + i % 40 * 0.2), {"speed": 0.05, "hp": 1e6})
+		var enemy: Enemy = Laboratory.add_enemy(_battle.simulation, ENEMIES[i % ENEMIES.size()], Vector2(3.5 + i % 3, 0.5 + i % 40 * 0.2), {"speed": 0.05, "hp": 1e6})
+		if _options["elites"] == "1":
+			enemy.elite = s.content.elites.keys()[i % s.content.elites.size()]
 	_battle.paused = false
 	for window: Modal in [_battle._panels.runes, _battle._panels.discovery]:
 		window.hide()
