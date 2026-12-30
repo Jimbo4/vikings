@@ -129,6 +129,35 @@ func test_difficulties_change_only_what_they_say() -> void:
 	equal(content.level(TEST_LEVEL, Difficulty.MEDIUM), level, "medium is the level itself")
 
 
+## D-054: the waves of medium, written once for every level.
+func test_a_shape_gives_its_health_to_the_waves() -> void:
+	var shape: Dictionary = {"hp_factors": [0.5, 0.6, 0.7], "most": [{"enemy": "hel_raven", "count": 1, "waves": [2]}]}
+	var changes: Dictionary = {"levels.test.difficulties": {"medium": {
+		"hp_factor": 2.0, "shape": "duels", "guardians": [{"wave": 3, "enemy": "elder_drake", "boss": true, "hp_factor": 4.0}],
+	}}, "shapes.duels": shape}
+	# The levels of the game have more waves.
+	for id: String in Content.load_default().levels:
+		changes["levels.%s.difficulties" % id] = {}
+	var content: Content = content_with(changes)
+	equal(content.errors, PackedStringArray(), "errors")
+	var waves: Array = content.level(TEST_LEVEL, Difficulty.MEDIUM)["waves"]
+	equal(waves.map(func(wave: Dictionary) -> float: return wave["hp_factor"]), [1.0, 1.2, 1.4], "health")
+	equal(waves[1]["groups"].map(func(group: Dictionary) -> int: return group["count"]), [6, 1], "only the ravens")
+	equal(waves[2]["groups"][3]["count"], 5, "not in the other waves")
+	equal([waves[2]["guardian"]["enemy"], waves[2]["guardian"]["hp_factor"], waves[2]["guardian"].has("wave")], ["elder_drake", 4.0, false], "guardian")
+	equal(content.level(TEST_LEVEL, Difficulty.HARD)["waves"][1]["hp_factor"], 1.3, "the others keep theirs")
+	shape["hp_factors"].append(1.0)
+	check(not content_with(changes).is_valid(), "more waves than the level")
+
+
+## Medium ends with three duels.
+func test_medium_ends_with_three_duels() -> void:
+	var content: Content = Content.load_default()
+	for id: String in content.levels:
+		var waves: Array = content.level(id, Difficulty.MEDIUM)["waves"]
+		equal(range(20).filter(func(i: int) -> bool: return waves[i]["guardian"].get("boss", false)), [15, 17, 19], id)
+
+
 ## G-26, G-27: small whole numbers of gold, few enemies per wave.
 func test_shipped_numbers_stay_small() -> void:
 	var content: Content = Content.load_default()
@@ -146,4 +175,4 @@ func test_shipped_numbers_stay_small() -> void:
 			equal(waves.size(), 20, "waves")
 			var counts: Array = waves.map(func(wave: Dictionary) -> int:
 				return wave["groups"].reduce(func(sum: int, group: Dictionary) -> int: return sum + group["count"], int(not wave["guardian"].is_empty())))
-			check(counts[0] <= 2 and counts.max() <= 16 and counts[-1] == counts.max(), "enemies per wave: %s" % [counts])
+			check(counts[0] <= 2 and counts.max() <= 17 and counts[-1] == counts.max(), "enemies per wave: %s" % [counts])

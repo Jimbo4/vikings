@@ -4,7 +4,7 @@ extends RefCounted
 
 const DATA_DIR := "res://data"
 const FILES: Array[String] = [
-	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "elites", "rafts", "vikings", "voyage", "yggdrasil",
+	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "elites", "rafts", "vikings", "voyage", "yggdrasil", "shapes",
 ]
 
 var rules: Dictionary
@@ -25,6 +25,9 @@ var voyage: Array
 
 ## Nodes of the tree of permanent growth, the first one first.
 var yggdrasil: Dictionary
+
+## How hard the waves are, shared by the levels: see Difficulty.
+var shapes: Dictionary
 
 ## "tower" or "rune" -> id -> node that gives it. The others are there from the start.
 var _givers: Dictionary[String, Dictionary] = {"tower": {}, "rune": {}}
@@ -100,7 +103,7 @@ static func build(raw: Dictionary) -> Content:
 		for id: String in content.levels:
 			content._played[id] = {}
 			for difficulty: String in Difficulty.ALL:
-				content._played[id][difficulty] = Difficulty.apply(content.levels[id], difficulty)
+				content._played[id][difficulty] = Difficulty.apply(content.levels[id], difficulty, content.shapes)
 		for id: String in content.yggdrasil:
 			var node: Dictionary = content.yggdrasil[id]
 			if content._givers.has(node["effect"]):

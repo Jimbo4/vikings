@@ -107,7 +107,7 @@
     },
     {
       "bonus": 3,
-      "hp_factor": 1.2,
+      "hp_factor": 1.0,
       "groups": [
         { "enemy": "shield_ship", "count": 2, "interval": 4 },
         { "enemy": "draugr", "count": 2, "interval": 2.5, "delay": 4 },
@@ -209,9 +209,17 @@
   ],
   "difficulties": {
     "easy": { "hp_factor": 0.5, "thin_groups_from": 3 },
-    "medium": { "hp_factor": 1.25 },
+    "medium": {
+      "hp_factor": 1.25,
+      "shape": "duels",
+      "guardians": [
+        { "wave": 16, "enemy": "raven_chief", "boss": true, "hp_factor": 4.4 },
+        { "wave": 18, "enemy": "elder_drake", "boss": true, "hp_factor": 3.4 },
+        { "wave": 20, "enemy": "kraken", "boss": true, "hp_factor": 24.2 }
+      ]
+    },
     "hard": {
-      "hp_factor": 2.6,
+      "hp_factor": 2.5,
       "raft_extra_cost": 1,
       "final_waves": [
         {

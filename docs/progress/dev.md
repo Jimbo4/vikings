@@ -4,7 +4,7 @@
 
 **In corso:** gruppo U (`docs/m2.md`, D-054), un commit per passo.
 1. [x] Boss a tacche: `hp_factor` del guardiano, `Enemy.notches`, evento `notch_broken`, barra in alto (`src/ui/boss_bar.gd`, sotto `BattleLayout.safe_top`), reazione di un vichingo (`viking.all.cheer`), testi. `summary()` ha `left` e `bosses` per QA.
-2. [ ] Medio e difficile secondo `qa/reports/m2-medium-shape.md`: la forma comune in `data/shapes.json`, i duelli nel livello.
+2. [x] Medio e difficile secondo `qa/reports/m2-medium-shape.md`: la forma comune in `data/shapes.json`, i duelli nel livello.
 3. [ ] Mappe 1 e 2 con stretti: misurare i passi con uno stretto chiuso (almeno +30%). Poi avvisare QA.
 4. [ ] Valori approvati e prova finale unica, dopo il giro di QA.
 

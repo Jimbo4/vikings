@@ -13,6 +13,9 @@ static func run(content: Content, errors: PackedStringArray) -> void:
 	_check_rafts(content, errors)
 	_check_vikings(content, errors)
 	_check_nodes(content, errors)
+	for id: String in content.shapes:
+		for limit: Dictionary in content.shapes[id]["most"]:
+			_reference(content.enemies, limit["enemy"], "shapes.%s.most" % id, "enemy", errors)
 	if content.levels.is_empty():
 		errors.append("levels: at least one level is needed")
 	elif not content.levels.has(content.voyage[0]):
@@ -149,6 +152,15 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 		errors.append("%s.rafts: too few shapes to fill a hand of %d" % [path, content.rules["raft_hand"]])
 	if not kinds.is_empty() and not level["rafts"].any(func(raft: String) -> bool: return SimCommands.is_small_raft(content, raft)):
 		errors.append("%s.rafts: at least one of %d cells or less is needed" % [path, content.rules["raft_small_cells"]])
+	for difficulty: String in Difficulty.ALL:
+		var changes: Dictionary = level["difficulties"][difficulty]
+		if changes["shape"] != "":
+			_reference(content.shapes, changes["shape"], "%s.difficulties.%s.shape" % [path, difficulty], "shape", errors)
+			if content.shapes.has(changes["shape"]) and content.shapes[changes["shape"]]["hp_factors"].size() != level["waves"].size():
+				errors.append("%s.difficulties.%s.shape: not as many waves as the level" % [path, difficulty])
+		for guardian: Dictionary in changes["guardians"]:
+			if guardian["wave"] > level["waves"].size():
+				errors.append("%s.difficulties.%s.guardians: there is no wave %d" % [path, difficulty, guardian["wave"]])
 	errors.append_array(SimGrid.map_errors(level["map"], path + ".map"))
 
 

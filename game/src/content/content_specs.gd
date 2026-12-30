@@ -26,6 +26,7 @@ static func all() -> Dictionary:
 		# Order of the levels on the map. Those without a file are still to come.
 		"voyage": S.list(S.text(), 1, 9),
 		"yggdrasil": S.table(_node()),
+		"shapes": S.table(_shape()),
 	}
 
 
@@ -255,6 +256,17 @@ static func _elite() -> Dictionary:
 	})
 
 
+## Comes alone after the rest of its wave and brings a tower, any or one that answers
+## an altitude: see Loadout.entrust. A boss brings nothing, and its health is divided
+## into notches: see Enemy. "hp_factor" is multiplied by the one of the wave.
+static func _guardian(required: Dictionary = {}) -> Dictionary:
+	return S.object({"enemy": S.text()}.merged(required), {
+		"answers": [S.text(LAYERS), ""],
+		"boss": [S.flag(), false],
+		"hp_factor": [S.num(0.1, 100.0), 1.0],
+	})
+
+
 static func _level() -> Dictionary:
 	var group: Dictionary = S.object({
 		"enemy": S.text(),
@@ -263,17 +275,9 @@ static func _level() -> Dictionary:
 	}, {
 		"delay": [S.num(0.0, 120.0), 0.0],
 	})
-	# Comes alone after the rest of its wave and brings a tower, any or one that answers
-	# an altitude: see Loadout.entrust. A boss brings nothing, and its health is divided
-	# into notches: see Enemy. "hp_factor" is multiplied by the one of the wave.
-	var guardian: Dictionary = S.object({"enemy": S.text()}, {
-		"answers": [S.text(LAYERS), ""],
-		"boss": [S.flag(), false],
-		"hp_factor": [S.num(0.1, 100.0), 1.0],
-	})
 	var wave: Dictionary = S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {
 		"hp_factor": [S.num(0.1, 100.0), 1.0],
-		"guardian": [guardian, {}],
+		"guardian": [_guardian(), {}],
 	})
 	return S.object({
 		"gold": S.integer(),
@@ -298,6 +302,14 @@ static func _level() -> Dictionary:
 	})
 
 
+## How hard the waves of a level are one after the other, the same for several levels:
+## health of each wave, and the largest groups that some of them can have. See Difficulty.
+static func _shape() -> Dictionary:
+	return S.object({"hp_factors": S.list(S.num(0.1, 100.0), 1, 20)}, {
+		"most": [S.list(S.object({"enemy": S.text(), "count": S.integer(1, 200), "waves": S.list(S.integer(1, 20), 1, 20)})), []],
+	})
+
+
 ## See Difficulty.SAME for the meaning of the fields.
 static func _difficulties(wave: Dictionary) -> Array:
 	var changes: Dictionary = S.object({}, {
@@ -306,6 +318,8 @@ static func _difficulties(wave: Dictionary) -> Array:
 		"thin_groups_from": [S.integer(2, 200), Difficulty.SAME["thin_groups_from"]],
 		"raft_extra_cost": [S.integer(), Difficulty.SAME["raft_extra_cost"]],
 		"final_waves": [S.list(wave, 0, 20), Difficulty.SAME["final_waves"]],
+		"shape": [S.text(), Difficulty.SAME["shape"]],
+		"guardians": [S.list(_guardian({"wave": S.integer(1, 20)}), 0, 20), Difficulty.SAME["guardians"]],
 	})
 	var fields: Dictionary = {}
 	var unchanged: Dictionary = {}

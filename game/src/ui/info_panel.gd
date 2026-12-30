@@ -111,12 +111,15 @@ func _refresh_wave() -> void:
 	for i: int in types.size():
 		@warning_ignore("integer_division")
 		var middle := Vector2(24.0 + i % columns * 62.0, first + i / columns * step)
+		middle.x += Hud.sign_width(types[i])
 		if columns == 1:
 			UiKit.line(_page, middle + Vector2(48, -4), tr("enemy.%s.name" % types[i]["enemy"]))
 		Hud.add_portrait(_page, middle, types[i])
 		var data: Dictionary = simulation.state.content.enemies[types[i]["enemy"]]
 		var layers: Array = [data["layer"]] + ([] if data["dive"].is_empty() else ["submerged"])
-		LayerMarks.create(_page, middle + Vector2(27.0 + (layers.size() - 1) * LayerMarks.STEP / 2.0, 0.0), layers)
+		# Who has no number leaves its place.
+		var beside: float = 21.0 if types[i]["guardian"] else 27.0
+		LayerMarks.create(_page, middle + Vector2(beside + (layers.size() - 1) * LayerMarks.STEP / 2.0, 0.0), layers)
 	if rune == "":
 		return
 	var text: String = "%s: %s" % [tr("elite.%s.name" % rune), tr("elite.%s.desc" % rune)]

@@ -12,6 +12,8 @@ const FORECAST_WIDTH := 80.0
 const FORECAST_GAP := 4.0
 ## A number starts over the corner of its portrait.
 const NUMBER_OVERLAP := 3.0
+## The sign of a boss covers only the edge of its portrait, on the left.
+const BOSS_SIGN := 11.0
 
 const GOLD := Vector2(48, 11)
 
@@ -93,7 +95,7 @@ func _show_forecast(types: Array[Dictionary]) -> void:
 		shown -= 1
 	var at := Vector2(FORECAST_WIDTH - _forecast_width(types, shown), 10.0 - TOUCH_TOP)
 	for i: int in shown:
-		add_portrait(_next, at + Vector2(portrait_size(types[i]["enemy"]).x / 2.0, 0.0), types[i])
+		add_portrait(_next, at + Vector2(portrait_size(types[i]["enemy"]).x / 2.0 + sign_width(types[i]), 0.0), types[i])
 		at.x += _width(types[i]) + FORECAST_GAP
 	if shown < types.size():
 		UiKit.title(_next, at - Vector2(0.0, 3.0), _others(types, shown))
@@ -116,7 +118,11 @@ static func _others(types: Array[Dictionary], shown: int) -> String:
 ## A portrait with its number.
 static func _width(item: Dictionary) -> float:
 	var number: float = 0.0 if item["guardian"] else UiKit.text_width(str(item["count"]), UiKit.SAGA) - NUMBER_OVERLAP
-	return portrait_size(item["enemy"]).x + number
+	return portrait_size(item["enemy"]).x + number + sign_width(item)
+
+
+static func sign_width(item: Dictionary) -> float:
+	return BOSS_SIGN if item["boss"] else 0.0
 
 
 ## Portrait with the number on the right and the rune of the elite on the left.
@@ -129,7 +135,7 @@ static func add_portrait(parent: Control, middle: Vector2, item: Dictionary) -> 
 	if item["rune"] != "":
 		Icon.create(parent, middle + Vector2(-9, 5), "runes_small/" + item["rune"])
 	if item["boss"]:
-		Icon.create(parent, middle + Vector2(-10, 0), "boss")
+		Icon.create(parent, Vector2(picture.position.x - 1.0, middle.y), "boss")
 
 
 ## "ui/enemy_<id>" when ART has drawn it, otherwise the sprite.

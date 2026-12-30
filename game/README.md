@@ -192,7 +192,7 @@ Una torre, un nemico, una runa, una bindrune, una zattera o un livello con effet
 
 Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano le altre. La griglia prende le misure dalla mappa, fino a 16x24 caselle; l'interfaccia è pensata per 11x15.
 
-**Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera) e `final_waves` (sostituisce altrettante ondate alla fine). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
+**Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera), `final_waves` (sostituisce altrettante ondate alla fine), `shape` (la forma di `data/shapes.json`, comune a più livelli: vita di ogni ondata e gruppi più piccoli in alcune) e `guardians` (Guardiani o boss al posto di quelli della loro `wave`, da 1). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `P` acque profonde.
 

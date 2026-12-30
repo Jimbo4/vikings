@@ -111,7 +111,7 @@
     },
     {
       "bonus": 3,
-      "hp_factor": 1.2,
+      "hp_factor": 1.0,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 1.8 },
         { "enemy": "fire_ship", "count": 1, "interval": 1, "delay": 3 },
@@ -216,9 +216,17 @@
   ],
   "difficulties": {
     "easy": { "hp_factor": 0.5, "thin_groups_from": 3 },
-    "medium": { "hp_factor": 1.2 },
+    "medium": {
+      "hp_factor": 1.2,
+      "shape": "duels",
+      "guardians": [
+        { "wave": 16, "enemy": "raven_chief", "boss": true, "hp_factor": 5.2 },
+        { "wave": 18, "enemy": "elder_drake", "boss": true, "hp_factor": 3.9 },
+        { "wave": 20, "enemy": "elder_drake", "boss": true, "hp_factor": 4.7 }
+      ]
+    },
     "hard": {
-      "hp_factor": 2.5,
+      "hp_factor": 2.4,
       "raft_extra_cost": 1,
       "final_waves": [
         {
