@@ -110,14 +110,15 @@ func draw_under_water(enemy: Enemy) -> void:
 
 
 ## The tip of its banner, for a boss that dives with one: it shows where it is, among all
-## that floats.
+## that floats. Its spout does the same, and stands in the same place.
 func draw_afloat(enemy: Enemy) -> void:
 	var banner: SpriteSheet = _cargo_of(enemy)
 	banner.draw(canvas, banner.frame_at("afloat", motion.clock), _place_of(enemy).round(), enemy.heading.x < 0)
 
 
 static func is_banner_afloat(enemy: Enemy) -> bool:
-	return enemy.under and enemy.notches > 0 and SpriteSheet.find("enemies/%s_back" % enemy.type) != null
+	var spouts: bool = enemy.dive_spout > 0 and not enemy.in_deep and enemy.dive_ticks >= enemy.dive_down - enemy.dive_spout
+	return enemy.under and enemy.notches > 0 and not spouts and SpriteSheet.find("enemies/%s_back" % enemy.type) != null
 
 
 ## The tower that it brings, or the banner of a boss.

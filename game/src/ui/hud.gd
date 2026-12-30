@@ -16,7 +16,8 @@ const NUMBER_OVERLAP := 3.0
 ## The sign of a boss covers only the edge of its portrait, on the left.
 const BOSS_SIGN := 11.0
 
-const GOLD := Vector2(48, 11)
+## Three digits stay clear of the flag of the waves.
+const GOLD := Vector2(43, 11)
 
 var _battle: Battle
 var _vikings: Label
@@ -34,7 +35,7 @@ func setup(battle: Battle) -> void:
 	Icon.create(self, Vector2(13, 10), "viking")
 	_vikings = UiKit.title(self, Vector2(23, 7))
 	Icon.create(self, GOLD, "coin")
-	_gold = UiKit.title(self, Vector2(55, 7))
+	_gold = UiKit.title(self, Vector2(50, 7))
 	Icon.create(self, Vector2(78, 10), "wave")
 	_wave = UiKit.title(self, Vector2(88, 7))
 	_fast = UiKit.panel(self, Rect2(124, 2, 27, 17), Palette.STONE_DARK)

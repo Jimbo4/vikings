@@ -77,6 +77,11 @@ func test_boss_ships_carry_the_banner() -> void:
 	check(not EnemyPainter.is_banner_afloat(whale), "a common whale only leaves a shadow")
 	whale.become_boss()
 	check(EnemyPainter.is_banner_afloat(whale), "the banner tells where the boss is")
+	whale.dive_down = 80
+	whale.dive_spout = 20
+	check(EnemyPainter.is_banner_afloat(whale), "until it is about to come up")
+	whale.dive_ticks = 60
+	check(not EnemyPainter.is_banner_afloat(whale), "then its spout does")
 
 
 ## There are no stand-ins any more: whatever is in the data must have its own drawing.
