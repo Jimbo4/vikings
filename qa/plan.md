@@ -98,7 +98,7 @@ Bot sulle 9 combinazioni di livello e difficoltà. Con l'albero vuoto valgono i 
 | Medio | 75-90% | 2-4 | | |
 | Difficile | al massimo 5% | | 40-60% | meno del 10% |
 
-Con l'albero le soglie sono quelle di prima di D-048, da riconfermare con GM dopo il giro del gruppo T:
+Con l'albero le soglie sono quelle di prima di D-048. Con i valori proposti nel gruppo T reggono (`qa/reports/m2-group-t.md`):
 
 | Difficoltà | A metà, `mixed` | Completo |
 |---|---|---|

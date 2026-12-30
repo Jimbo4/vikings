@@ -26,18 +26,15 @@
 - M2 gruppo G: `qa/reports/m2-group-g.md`. Simboli e riconoscibilità approvati, Yggdrasil misurato con le regole nuove. Il bot gioca una ondata alla volta (D-045), tolto lo stile `rush`.
 - M2 gruppo C, grafica: `qa/reports/m2-group-c.md`. Tre icone approvate; il tentacolo resta coperto dalla torre davanti, segnalato ad ART e DEV.
 - M2 gruppo C, misure interrotte da D-048: il livello 3 a medio si perdeva per la mappa, non per il Kraken (inesperto 5%; con la mappa del livello 2, 38%). L'Arpione sembrava debole nel sorteggio (-18 punti su 66 partite), da rimisurare con le regole nuove.
+- M2 gruppo T: `qa/reports/m2-group-t.md`, giro unico sui tre livelli e proposta di valori. Il bot conosce le lastre che si riformano (D-052) e il trascinamento dell'Arpione. `together.gd` evita il crash di Godot con codice nuovo eseguito da più thread.
 
 ## In corso
-Niente.
+Niente. La proposta del gruppo T aspetta GM.
 
 ## Prossimo passo
-- [ ] Gruppo T (D-048): bot e traguardi pronti. Aspettare l'avviso di DEV a fine passo 3, che comprende la mappa nuova del livello 3 (passo 7). Poi, prima di misurare:
-  - tarare `FUSION` in `style_bot.gd` (ora 1): quanto l'esperto preferisce una fusione a una torre più forte. Provare 1, 2 e 4 a difficile e tenere il migliore, altrimenti il confronto con `no_fusions` non dice nulla;
-  - lastre di D-051: il bot conta già il prezzo di ricomprarle (`_rent` in `tower_value.gd`, campo del livello `raft_waves`, nome da confermare con DEV). Manca: valere meno una casella su una lastra che sta per sciogliersi, preferire Isa per la torre su una lastra, un test che la lastra sciolta si rimette;
-  - `real_launch.gd`: potenziamenti e incavi della scheda nuova.
-- [ ] Giro unico sui tre livelli, vichinghi rimasti compresi, e una sola proposta di valori (elenco in `docs/m2.md`, gruppo T).
-- [ ] Nello stesso giro: durata (3, 4, 5 ondate) e prezzo delle lastre, contro `no_rafts` nel livello 2; Braciere nel sorteggio, ora che non scioglie il ghiaccio (D-051).
-- [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
+- [ ] Dopo la risposta di GM e i valori di DEV su main: se cambia il traguardo dei vichinghi, aggiornare `VIKINGS` in `qa/balance.py`; se cambia il danno delle Aquile, rimisurare `mono_eagle_peak` a medio e l'estrazione.
+- [ ] `real_launch.gd`: potenziamenti (tre volte) e tre incavi della scheda nuova.
+- [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compreso l'inesperto a difficile nel livello 2.
 
 ## Da sapere
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
@@ -46,3 +43,4 @@ Niente.
 - Da rivedere in Q3: ombra del masso e barra della vita; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.
 - Dove `mixed` vince il 100% i confronti tra stili non dicono nulla: si alza `hp_factor` finché vince circa metà.
 - Una differenza di 15 punti tra due stili non si vede con 40 partite: ne servono almeno 160 per stile, su due gruppi di semi (con 80 un +14 è sparito sui semi nuovi).
+- GDScript prepara alcune operazioni alla prima esecuzione: più thread insieme fanno cadere Godot 4.8 (24 volte su 25 in una prova apposta, 0 su 25 se il codice è già stato eseguito). Nelle prove in parallelo si usa sempre `together.gd`.
