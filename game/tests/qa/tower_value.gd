@@ -280,8 +280,10 @@ func _free_cells() -> Array[Vector2i]:
 	return result
 
 
-## One entry per enemy type of the next waves, or of the last one, and one for the
-## elite of the next wave, that the game announces.
+## One entry per enemy type of the next waves, or of the last one, one for each boss and one
+## for the elite of the next wave, that the game announces. Whatever a boss loses counts,
+## because each notch of its health saves a viking (D-054): the score gives credit for a
+## part of the damage to every enemy already.
 func _threats() -> Array[Dictionary]:
 	var waves: Array = _simulation.state.level["waves"]
 	var first: int = clampi(_simulation.state.waves_started, 0, waves.size() - 1)
@@ -293,10 +295,12 @@ func _threats() -> Array[Dictionary]:
 			if data["grips"]:
 				# A tentacle does not travel: whoever is close to the wrapped tower cuts it.
 				continue
-			var entry: Dictionary = found.get(group["enemy"], {"data": data, "hp": 0.0, "weight": 0.0, "dodge": 0.0})
-			entry["hp"] = maxf(entry["hp"], _health(data) * waves[index]["hp_factor"])
+			# A boss has a health of its own, that says nothing of the others of its type.
+			var key: String = group["enemy"] + (" boss" if group.get("boss", false) else "")
+			var entry: Dictionary = found.get(key, {"data": data, "hp": 0.0, "weight": 0.0, "dodge": 0.0})
+			entry["hp"] = maxf(entry["hp"], _health(data) * waves[index]["hp_factor"] * group.get("hp_factor", 1.0))
 			entry["weight"] += float(group["count"]) * data["vikings"]
-			found[group["enemy"]] = entry
+			found[key] = entry
 	var result: Array[Dictionary] = []
 	result.assign(found.values())
 	var rune: String = _simulation.next_rune()

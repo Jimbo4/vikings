@@ -72,18 +72,18 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 
 ### Soglie di bilanciamento per M1
 
-Livello 1, difficoltà media, albero vuoto (D-015).
+Livello 1, difficoltà media, albero vuoto (D-015). Da D-054 `mono` e `no_rafts` si misurano a difficile, in ogni livello: a medio l'esperto vince quasi sempre e i confronti non dicono nulla.
 
 | Misura | Soglia | Se fallisce |
 |---|---|---|
 | Build diverse che vincono almeno il 60% | almeno 3, diverse per torre principale o bindrune | Blocca il passaggio a M2 |
 | Vittorie di `random` | sotto il 10% | Livello troppo facile |
-| Ogni `mono` (G-23) | sotto il 30% | Strategia dominante |
+| Ogni `mono` (G-23, D-054), a difficile | mai meglio di `mixed`, salvo il caso | Strategia dominante |
 | Quota di danno di una torre, media delle vittorie | sotto il 50% | Strategia dominante |
 | Vittorie togliendo una torre qualsiasi | almeno la metà di prima | Torre obbligatoria |
 | `no_runes` | almeno 30 punti sotto `mixed` | Le rune non contano |
 | Ogni runa (G-17) | almeno una build che la usa vince almeno il 60% | Runa inutile |
-| `mixed` contro `no_rafts` (G-29) | almeno 20 punti in più | Zattere inutili |
+| `mixed` contro `no_rafts` (G-29), a difficile | almeno 20 punti in più | Zattere inutili |
 | `mixed` contro `random_cells` (G-01) | almeno 30 punti in più | La posizione non conta |
 | Reazioni di M1 (elenco sotto) | tutte presenti in almeno il 20% delle partite `mixed` | Il mare non reagisce |
 | Durata a velocità x1, pause escluse (G-27) | 10-14 minuti in almeno l'80% dei casi | Ritmo sbagliato |

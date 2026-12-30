@@ -32,13 +32,14 @@
 
 - "Dopo T1", forma della partita a medio: `qa/reports/m2-medium-shape.md`, proposta unica con tre guardiani nel finale.
 
+- Forma di medio approvata (D-054). Bot pronto ai boss: vita propria (`hp_factor` del guardiano), separata da quella dei nemici comuni dello stesso tipo. Il danno parziale valeva già. In `balance.py`, `mono_` e `no_rafts` si giudicano a difficile.
+
 ## In corso
-Niente. La proposta sulla forma di medio aspetta GM.
+Niente. Il giro del gruppo U parte quando DEV avvisa, dopo il passo 3.
 
 ## Prossimo passo
-- [ ] Quando DEV aggiunge `hp_factor` al guardiano: in `_threats()` di `tower_value.gd` moltiplicare la vita per `group.get("hp_factor", 1.0)`, altrimenti il bot sottovaluta i duelli.
-- [ ] Se GM sposta la soglia `mono_` a difficile: `qa/balance.py` e `qa/plan.md`.
-- [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
+- [ ] Gruppo U, un giro solo (`docs/m2.md`), circa 40 partite per caso su semi nuovi: `example` a medio (75-90%, 2-4 vichinghi), il Kraken nel livello 3 a ogni difficoltà, `mixed`, `no_rafts` e `no_fusions` a difficile. Le tacche salvano vichinghi: a medio ne resteranno più di 3,9-4,4, e la leva è la vita dei boss.
+- [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.

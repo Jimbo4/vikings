@@ -176,14 +176,18 @@ def checks(results, difficulty, loadout):
         rows.append([f"`example` at {difficulty}: from {low} to {high} vikings left when it wins", f"{left:.1f}",
                      "ok" if low <= left <= high else "**FAIL**"])
     if difficulty == "medium" and not loadout:
-        for name in [n for n in rates if n.startswith("mono_")]:
-            add([name], f"`{name}` wins less than 30%", lambda: percent(rates[name]), lambda: rates[name] < 0.3)
-        add(["mixed", "no_rafts"], "`mixed` at least 20 points over `no_rafts`",
-            lambda: f"{percent(rates['mixed'])} against {percent(rates['no_rafts'])}",
-            lambda: rates["mixed"] - rates["no_rafts"] >= 0.2)
         add(["mixed", "random_cells"], "`mixed` at least 30 points over `random_cells` (G-01)",
             lambda: f"{percent(rates['mixed'])} against {percent(rates['random_cells'])}",
             lambda: rates["mixed"] - rates["random_cells"] >= 0.3)
+    # At medium the expert wins almost always: only here the styles can be compared (D-054).
+    if difficulty == "hard" and not loadout:
+        for name in [n for n in rates if n.startswith("mono_")]:
+            chance = len(results[name]) ** -0.5
+            add([name, "mixed"], f"`{name}` not better than `mixed`, beyond the {percent(chance)} of chance",
+                lambda: f"{percent(rates[name])} against {percent(rates['mixed'])}", lambda: rates[name] <= rates["mixed"] + chance)
+        add(["mixed", "no_rafts"], "`mixed` at least 20 points over `no_rafts` (G-29)",
+            lambda: f"{percent(rates['mixed'])} against {percent(rates['no_rafts'])}",
+            lambda: rates["mixed"] - rates["no_rafts"] >= 0.2)
     builds = Counter()
     played = Counter()
     for name in rates:
