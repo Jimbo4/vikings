@@ -300,7 +300,6 @@ func _threats() -> Array[Dictionary]:
 
 func _elite(data: Dictionary, elite: Dictionary, hp_factor: float) -> Dictionary:
 	var changed: Dictionary = data.duplicate()
-	changed["armor"] += elite["armor"]
 	changed["speed"] *= elite["speed_factor"]
 	if not elite["dive"].is_empty() and data["layer"] == "floating":
 		changed["dive"] = elite["dive"]
@@ -388,7 +387,7 @@ func _damage(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -
 	if tiles <= 0.0:
 		return 0.0
 	var seconds: float = (tiles + _tiles_again(entry, towers, threat)) / enemy["speed"] * in_sight
-	var hit: float = maxf(grade["damage"] - enemy["armor"], _content.rules["min_damage"])
+	var hit: float = grade["damage"]
 	if attack["bleed_ratio"] > 0.0:
 		var stacked: float = minf(attack["bleed_duration"], grade["cooldown"] * _content.statuses["bleeding"]["max_stacks"])
 		hit *= 1.0 + attack["bleed_ratio"] * stacked

@@ -53,13 +53,12 @@ func _run() -> int:
 	return 1 if not problems.is_empty() else 0
 
 
-## Damage per second on a group and on an armored group, as "group/armored".
+## Damage per second on a group.
 func _print_table(content: Content, measure: RuneMeasure) -> void:
 	var towers: Array[String] = RuneMeasure.attackers(content)
 	print("| Runes | " + " | ".join(towers) + " |\n|" + "---|".repeat(towers.size() + 1))
 	for runes: Array in RuneMeasure.sets(content, 2):
 		var cells: PackedStringArray = []
 		for tower: String in towers:
-			var scenes: Dictionary = measure.results[RuneMeasure.key(tower, runes)]["scenes"]
-			cells.append("%.0f / %.0f" % [scenes["group"]["damage"] / RuneMeasure.SECONDS, scenes["armored"]["damage"] / RuneMeasure.SECONDS])
+			cells.append("%.0f" % (measure.results[RuneMeasure.key(tower, runes)]["scenes"]["group"]["damage"] / RuneMeasure.SECONDS))
 		print("| %s | %s |" % ["+".join(runes) if not runes.is_empty() else "none", " | ".join(cells)])

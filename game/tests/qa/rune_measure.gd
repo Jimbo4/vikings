@@ -13,6 +13,8 @@ const STREAM_TOLERANCE := 0.9
 ## the runes from chance, and does not change with the data of the enemies.
 const STREAM_SPEEDS: Array[float] = [0.9, 1.0, 1.1, 1.2, 1.3]
 const DIFFERENCE := 0.1
+## A longer range than any rune but Ansuz gives.
+const FAR := 1.6
 const MEASURES: Array[String] = ["damage", "struck", "control"]
 ## Event that proves each effect: [type, field, value].
 const PROOFS: Dictionary = {
@@ -119,17 +121,19 @@ func _work(index: int) -> void:
 	var plain: ShotProfile = ShotProfile.build(_content, job["tower"], 1, [])
 	var inscribed: ShotProfile = ShotProfile.build(_content, job["tower"], 1, runes)
 	job["reach"] = inscribed.attack_range
-	# These two change the shot itself, no event tells them.
+	# These change the shot itself, no event tells them.
 	job["effects"] = []
-	if inscribed.damage > plain.damage and inscribed.armor_share < plain.armor_share:
+	if inscribed.damage > plain.damage:
 		job["effects"].append("uruz")
-	if inscribed.seeks and inscribed.attack_range > plain.attack_range:
+	if inscribed.seeks and (inscribed.attack_range > plain.attack_range or inscribed.cooldown_ticks < plain.cooldown_ticks):
 		job["effects"].append("raidho")
+	if inscribed.attack_range > plain.attack_range * FAR:
+		job["effects"].append("ansuz")
 	job["scenes"] = {}
 	job["peak"] = 0
 	job["generation"] = 0
 	job["shots_left"] = 0
-	for scene: String in ["single", "group", "row", "armored", "stream", "serpent"]:
+	for scene: String in ["single", "group", "row", "stream", "serpent"]:
 		var speeds: Array[float] = STREAM_SPEEDS if scene == "stream" else ([0.0] as Array[float])
 		var sum: Dictionary = {}
 		for speed: float in speeds:
@@ -192,14 +196,12 @@ static func _slowdown(enemy: Enemy, remaining_before: float) -> float:
 func _populate(lab: Simulation, scene: String, boats: bool, speed: float) -> void:
 	var still: Dictionary = TOUGH.merged({"speed": 0.0})
 	var small: String = "skiff" if boats else "hel_raven"
-	var large: String = "shield_ship" if boats else "raven_chief"
-	var armored: Dictionary = still if boats else still.merged({"armor": _content.enemies["elder_drake"]["armor"]})
 	match scene:
 		"single":
 			Laboratory.add_enemy(lab, small, AHEAD, still)
-		"group", "armored":
+		"group":
 			for offset: Vector2 in [Vector2.ZERO, Vector2(0.7, 0.2), Vector2(-0.8, 0.1), Vector2(0.2, -0.9)]:
-				Laboratory.add_enemy(lab, small if scene == "group" else large, AHEAD + offset, still if scene == "group" else armored)
+				Laboratory.add_enemy(lab, small, AHEAD + offset, still)
 		"row":
 			for i: int in 8:
 				Laboratory.add_enemy(lab, small, AHEAD + Vector2(0.9 * (i - 3), 0.0), still)
