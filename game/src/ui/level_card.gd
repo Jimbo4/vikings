@@ -116,7 +116,7 @@ func _add_sea() -> void:
 		view.set("layout", place)
 		add_child(view)
 	_terrain.show_level(SimGrid.new(map), map)
-	_actors.visible = _actors.simulation != null
+	_actors.visible = _actors.motion.simulation != null
 
 
 func _add_guests(simulation: Simulation) -> void:

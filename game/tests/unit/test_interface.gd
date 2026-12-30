@@ -92,10 +92,10 @@ func test_volley_starts_open_and_symmetric() -> void:
 		var angles: Array[int] = []
 		for shot: Projectile in lab.state.projectiles:
 			var spread: float = 0.0 if shot.guided else shot.profile.volley_spread
-			var start: Vector2 = view._fan_path(shot, 0.0, spread)[0] - tower
+			var start: Vector2 = view._shots.fan_path(shot, 0.0, spread)[0] - tower
 			angles.append(roundi(rad_to_deg(way.angle_to(start))))
-			check(start.length() >= ActorsView.FAN_START * 0.8, "%s: %.1f px from the tower" % [type, start.length()])
-			check(view._fan_path(shot, 1.0, spread)[0].distance_to(view.layout.to_canvas(shot.destination)) < 0.1, "it arrives")
+			check(start.length() >= ShotPainter.FAN_START * 0.8, "%s: %.1f px from the tower" % [type, start.length()])
+			check(view._shots.fan_path(shot, 1.0, spread)[0].distance_to(view.layout.to_canvas(shot.destination)) < 0.1, "it arrives")
 		angles.sort()
 		equal(angles, [-22, 0, 22] as Array[int], type)
 		view.free()

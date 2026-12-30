@@ -198,7 +198,7 @@ func advance(delta: float) -> void:
 		_pending = minf(_pending + delta * SimState.TICK_RATE, MAX_STEPS)
 		while _pending >= 1.0 and not is_stopped():
 			_pending -= 1.0
-			_field.actors.remember_positions()
+			_field.actors.motion.remember()
 			simulation.step()
 			_handle_events()
 	for event: Dictionary in voices.advance(_clock):

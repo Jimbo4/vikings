@@ -28,7 +28,7 @@ func _init(battle: Battle, field: FieldView, shouts: Shouts) -> void:
 ## `event` is "enemy_leaked".
 func jump(event: Dictionary) -> void:
 	var leaving: Array = event["vikings"]
-	arrivals.add(event, _field.actors.pieces_of(event["enemy"]), _field.actors.clock)
+	arrivals.add(event, _field.actors.motion.pieces_of(event["enemy"]), _field.actors.motion.clock)
 	for viking: String in leaving:
 		var is_last: bool = event["left"] == 0 and viking == leaving[-1]
 		var key: String = VikingLines.LAST_FAREWELL if is_last else lines.next(viking, VikingLines.FAREWELL)

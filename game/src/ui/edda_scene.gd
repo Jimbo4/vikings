@@ -87,7 +87,7 @@ func advance(now: float) -> void:
 	_pending += delta * SimState.TICK_RATE
 	while _pending >= 1.0:
 		_pending -= 1.0
-		_actors.remember_positions()
+		_actors.motion.remember()
 		_step()
 		for event: Dictionary in _simulation.take_events():
 			_actors.show_event(event)

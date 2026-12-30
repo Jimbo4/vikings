@@ -26,7 +26,7 @@ static func enemy(parent: Control, at: Vector2, id: String, content: Content, ti
 		figure._add("enemies/%s_back" % id, Vector2.ZERO, "down", tint)
 		var brought: String = tower_of(id, content)
 		if SpriteSheet.find("carried/" + brought) != null:
-			figure._add("carried/" + brought, ActorsView.mount_of(back, back.frame_at(back.pick(["down"]), 0.0), false), "idle", tint)
+			figure._add("carried/" + brought, EnemyPainter.mount_of(back, back.frame_at(back.pick(["down"]), 0.0), false), "idle", tint)
 		if SpriteSheet.find("enemies/%s_front" % id) != null:
 			figure._add("enemies/%s_front" % id, Vector2.ZERO, "down", tint)
 	elif not content.enemies[id]["segments"].is_empty():

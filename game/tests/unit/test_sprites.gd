@@ -39,7 +39,7 @@ func test_guardians_carry_the_tower_of_the_hand() -> void:
 			var id: String = wave["guardian"]["enemy"]
 			var enemy := Enemy.new()
 			enemy.type = id
-			equal(ActorsView._enemy_sprite(enemy), "enemies/%s_back" % id, "first half")
+			equal(EnemyPainter.sprite_of(enemy), "enemies/%s_back" % id, "first half")
 			var back: SpriteSheet = SpriteSheet.find("enemies/%s_back" % id)
 			var front: SpriteSheet = SpriteSheet.find("enemies/%s_front" % id)
 			if back == null or front == null:
@@ -47,8 +47,8 @@ func test_guardians_carry_the_tower_of_the_hand() -> void:
 			equal([front.pivot, front.frame_size, front.animations], [back.pivot, back.frame_size, back.animations], id + ": the halves match")
 			equal(back.mounts.size(), back._regions.size(), id + ": a mount for each frame")
 			for frame: int in back.mounts.size():
-				var right: Vector2 = ActorsView.mount_of(back, frame, false)
-				equal(ActorsView.mount_of(back, frame, true), Vector2(-right.x, right.y), id + ": mirrored")
+				var right: Vector2 = EnemyPainter.mount_of(back, frame, false)
+				equal(EnemyPainter.mount_of(back, frame, true), Vector2(-right.x, right.y), id + ": mirrored")
 				check(Rect2(-back.pivot, back.frame_size).has_point(right), "%s: mount %s out of the frame" % [id, right])
 
 
@@ -58,9 +58,9 @@ func test_everything_in_the_data_is_drawn() -> void:
 	var wanted: Array[String] = ["effects/sunk", "effects/rune_drop", "effects/rune_trail", "tiles/meadow"]
 	for id: String in content.towers:
 		wanted.append("towers/" + id)
-	for id: String in ActorsView.SHOT_BODIES.values():
+	for id: String in ShotPainter.SHOT_BODIES.values():
 		wanted.append("projectiles/" + id)
-	for id: String in ActorsView.STATUSES:
+	for id: String in EnemyPainter.STATUSES:
 		wanted.append("effects/status_" + id)
 	for id: String in content.runes:
 		wanted.append_array(["runes/" + id, "runes_small/" + id, "runes_large/" + id, "effects/elite_" + id])
@@ -80,27 +80,26 @@ func test_everything_in_the_data_is_drawn() -> void:
 
 func test_hits_are_seen_on_the_body_of_who_flies() -> void:
 	var simulation: Simulation = Simulation.new(content_with(), TEST_LEVEL, 1)
-	var view := ActorsView.new()
-	view.show_match(simulation)
+	var motion := Motion.new()
+	motion.show_match(simulation)
 	var raven: Enemy = Laboratory.add_enemy(simulation, "hel_raven", Vector2(3.5, 4.5))
 	var skiff: Enemy = Laboratory.add_enemy(simulation, "skiff", Vector2(5.5, 4.5))
-	var lift := Vector2(0.0, ActorsView.FLYER_LIFT / BattleLayout.CELL)
+	var lift := Vector2(0.0, Motion.FLYER_LIFT / BattleLayout.CELL)
 	var event: Dictionary = {"type": "lightning", "from": skiff.pos, "to": raven.pos}
-	var seen: Dictionary = view._raised(event)
+	var seen: Dictionary = motion.raised(event)
 	equal([seen["from"], seen["to"]], [skiff.pos, raven.pos - lift], "only the raven is in the air")
 	equal(event["to"], raven.pos, "the event stays as it was")
 	# In a real step the shots land exactly where the raven is.
 	Laboratory.add_tower(simulation, "archer", Vector2i(3, 2))
 	var raised: int = 0
 	for i: int in 100:
-		view.remember_positions()
+		motion.remember()
 		simulation.step()
 		for hit: Dictionary in simulation.take_events():
 			if hit["type"] == "impact" and hit["hits"] > 0:
 				raised += 1
-				check(view._raised(hit)["pos"].y < hit["pos"].y, "impact at %s" % hit["pos"])
+				check(motion.raised(hit)["pos"].y < hit["pos"].y, "impact at %s" % hit["pos"])
 	check(raised > 0, "the archer strikes")
-	view.free()
 
 
 func test_only_boats_sink() -> void:
