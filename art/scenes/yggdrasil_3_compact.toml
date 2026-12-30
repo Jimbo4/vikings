@@ -6,6 +6,18 @@ extends = ["_yggdrasil"]
 [anchors]
 panel = [0, 364]
 [[ui]]
+line = [23, 40, 23, 16, 23, -8]
+colour = "k"
+thick = 2
+[[ui]]
+line = [157, 24, 157, 0, 157, -24]
+colour = "k"
+thick = 2
+[[ui]]
+line = [203, 30, 203, 6, 203, -18]
+colour = "k"
+thick = 2
+[[ui]]
 line = [45, 88, 23, 64, 23, 40]
 colour = "M"
 step = 6
@@ -81,6 +93,18 @@ thick = 4
 line = [135, 182, 189, 196, 225, 229]
 colour = "o"
 thick = 4
+[[ui]]
+sprite = "tree/node"
+at = [23, -8]
+animation = "closed"
+[[ui]]
+sprite = "tree/node"
+at = [157, -24]
+animation = "closed"
+[[ui]]
+sprite = "tree/node"
+at = [203, -18]
+animation = "closed"
 [[ui]]
 line = [137, 116, 137, 200]
 colour = "n"
@@ -393,7 +417,7 @@ at = [135, -53]
 align = "centre"
 colour = "3"
 [[ui]]
-text = "TORRI"
+text = "POTENZA"
 at = [225, -47]
 align = "centre"
 colour = "3"

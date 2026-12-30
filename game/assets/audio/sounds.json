@@ -617,5 +617,37 @@
     ],
     "gap": 0.06,
     "voices": 3
+  },
+  "ragnarok_step": {
+    "files": [
+      "ragnarok_step.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "fire_ragnarok": {
+    "files": [
+      "fire_ragnarok.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "fire_little_kraken": {
+    "files": [
+      "fire_little_kraken_1.wav",
+      "fire_little_kraken_2.wav",
+      "fire_little_kraken_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
+  },
+  "hit_little_kraken": {
+    "files": [
+      "hit_little_kraken_1.wav",
+      "hit_little_kraken_2.wav",
+      "hit_little_kraken_3.wav"
+    ],
+    "gap": 0.06,
+    "voices": 3
   }
 }

@@ -42,11 +42,11 @@
    - Niente stendardo sui due boss: hanno già corona e slittino. Suoni in `sounds/beasts.toml`, mai ascoltati.
    - [x] Tolte le bozze e la scena `ideas_v`.
    - [x] Guardato tutto nel gioco: posa e onda, tuffo e spruzzo, coda della fenice, morsi alla zattera, mira, scivolata e stordimento, resti del Castoro. Non ancora visti: ritorno del vichingo con la fenice, resti del Tricheco, `stars` sulle torri spente (arriva con il passo 4 di DEV).
-8. [ ] **Gruppo W (`docs/backlog.md`, W1-W3), solo tavola: poi si aspetta il via di GM.** Bozze in `sprites/next`, che non si esporta.
+8. [ ] **Gruppo W (`docs/m2.md`, D-058).** Tavola approvata da GM. Le bozze stanno in `sprites/next`, che non si esporta, fino al parere di QA su Algiz.
    - [x] `next/towers/ragnarok` (nome provvisorio): quattro gradi, carica sugli artigli, onda e dissolvenza bianca.
    - [x] `next/towers/little_kraken`: quattro gradi, in acqua. Entrambe sul campo: scena `towers_new`.
    - [x] Yggdrasil in tre momenti: scene `yggdrasil_1`, `_2`, `_3` e `_compact`. I rami lasciano il tronco ad altezze diverse: tre bracci da un punto solo sarebbero la runa Algiz, diritta e rovesciata (D-006). Da mostrare a QA prima dell'esportazione.
-   - [x] Tavola unica `art/build/sheet_w.png`, poi messaggio a GM. **Prossimo passo:** aspettare il suo via, poi gradi, suoni ed esportazione.
+   - [x] Tavola unica `art/build/sheet_w.png`, poi messaggio a GM.
 
 **Per DEV, dal gruppo U** (tutto alla scala dell'interfaccia, tranne lo stendardo):
 - **Targa:** `ui/plane` tinta `ink_soft`, alta 35, 3 px sotto il margine sicuro, centrata, 6 px più larga del contenuto per lato. Nome in `saga` 5 px sotto il suo bordo. `ui/boss` a cavallo del bordo sinistro, perno 2 px fuori e 10 px sotto il bordo alto.
@@ -98,3 +98,8 @@
 - Icona adattiva di Android: non ancora fatta. La maschera rotonda taglierebbe le punte delle ali se usasse `app_1024` come primo piano: serve una V più piccola su fondo trasparente (`logo.mark`).
 - Guardiani: la torre a bordo è lo sprite vero, preso con `sprite = "towers/<id>"` in una parte. Se la torre cambia, il Guardiano si aggiorna da solo.
 - Montagne: la forma dipende da riga e colonna del blocco; la formula in `World.covered` (`pix/world.py`) deve restare uguale a quella di `game/src/view/mountains.gd`.
+   - [x] Correzioni di D-058: nodi chiusi come dischi scurissimi, Potenza al posto di Torri, titoli staccati. Regole in `art/STYLE.md`.
+   - [x] Suoni in `sounds/towers.toml`: `fire_ragnarok`, `ragnarok_step` (a ogni passo della carica, il gioco alza l'altezza), `fire_little_kraken`, `hit_little_kraken`. Mai ascoltati.
+   - [ ] **Prossimo passo, dopo il sì di QA:** spostare `sprites/next/*` al loro posto, togliere `next = true` dalle scene `yggdrasil_*` e `towers_new`, cancellare le scene `tree_*`, esportare, avvisare DEV e GM.
+   - Posizioni dei nodi dal centro del Tesoretto, in px (x, y verso il basso): `nest_egg` +0,+0; `foundations` -90,-70 da `nest_egg`; `master_axeman` -112,-118 da `foundations`; `rich_prey` -68,-118 da `foundations`; `big_clan` -112,-166 da `master_axeman`; `njords_beard` -68,-166 da `rich_prey`; `second_thoughts` +0,-86 da `nest_egg`; `laguz` -22,-134 da `second_thoughts`; `odins_eye` +22,-134 da `second_thoughts`; `heritage` -22,-182 da `laguz`; `wandering_rune` +22,-182 da `odins_eye`; `aim` +90,-80 da `nest_egg`; `hard_hitting` +68,-128 da `aim`; `carpenters_eye` +112,-128 da `aim`; `last_farewell` +68,-176 da `hard_hitting`; `restless_waters` +112,-176 da `carpenters_eye`; `sacred_oak` -90,+81 da `nest_egg`; `heavy_gaze` -112,+129 da `sacred_oak`; `extra_spark` -68,+129 da `sacred_oak`; `war_horn` +0,+86 da `nest_egg`; `ragnarok` +0,+182 da `war_horn`; `harpoon` +90,+71 da `nest_egg`; `little_kraken` +112,+119 da `harpoon`.
+   - Rami dal tronco: curva quadratica da (0, ±f) a (nodo), tirata da (0,6 · x, ±(f + 14)); f vale 24 a sinistra e 40 a destra in alto, 40 a sinistra e 24 a destra in basso, 30 al centro (tirato da x = 9 in alto e -9 in basso). Gli altri: dal nodo precedente, tirati da (x del nodo, metà altezza).
