@@ -12,7 +12,7 @@
 - [ ] 9, dopo 7) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
 - [x] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
 - [x] 6) scelta del livello
-- [ ] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
+- [x] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
 - [ ] 10) valori approvati e prova finale unica: avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa
 
 **Prossimo passo:** il primo senza spunta.

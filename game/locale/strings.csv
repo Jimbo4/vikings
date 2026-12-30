@@ -183,6 +183,8 @@ ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
 ui.ice_cracking,The ice is cracking: it melts after this wave.,Il ghiaccio scricchiola: a fine ondata si scioglie.
 ui.raft_hint,"Drag it onto the water, a touch turns it. Towers fit on it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
 ui.yggdrasil,Yggdrasil,Yggdrasil
+ui.touch_a_node,Touch a point to see what it does,Tocca un punto per vedere cosa fa
+ui.buy,Buy,Compra
 ui.at_once,At once,Subito
 ui.raft,Raft,Zattera
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."

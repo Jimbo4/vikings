@@ -1,7 +1,7 @@
 class_name TreeScreen
 extends Screen
-## Yggdrasil: points and lines in the dark. A touch on a point tells what it does, a
-## second one buys it and lines run to the next ones. Layout from art/scenes/tree_1.toml
+## Yggdrasil: points and lines in the dark. A touch on a point tells what it does, then a
+## button buys it, lines run to the next ones, and nothing is chosen any more. Layout from art/scenes/tree_1.toml
 ## and its twins.
 
 signal closed
@@ -37,8 +37,8 @@ const REVEAL_SECONDS := 0.5
 const STAR_AREA := 2400.0
 const BRIGHT_STAR := 4
 
-## Node being looked at.
-var node: String
+## Node being looked at, empty at first and after every purchase.
+var node: String = ""
 
 var _content: Content
 var _tree: WorldTree
@@ -63,11 +63,6 @@ func _init(content: Content, tree: WorldTree, sounds: SoundPlayer, keep: Callabl
 	_tree = tree
 	_sounds = sounds
 	_keep = keep
-	node = content.yggdrasil.keys()[0]
-	for id: String in content.yggdrasil:
-		if tree.refusal(content, id) == WorldTree.OK:
-			node = id
-			break
 
 
 func arrange(layout: BattleLayout) -> void:
@@ -165,12 +160,12 @@ func _add_node(id: String) -> void:
 
 ## Ratatoskr leans on the edge: he is behind it, his paws are in front.
 func _add_panel() -> void:
-	var effect: String = tr("node.%s.effect" % node)
+	var effect: String = tr("node.%s.effect" % node) if node != "" else ""
 	var lines: int = UiKit.line_count(effect, TEXT.size.x)
-	var said: String = _answer if _answer != "" else tr("node.%s.line" % node)
+	var said: String = _answer if _answer != "" or node == "" else tr("node.%s.line" % node)
 	var said_lines: int = UiKit.line_count(said, TEXT.size.x)
 	# The longest talks need more lines: the panel rises over the roots.
-	var rise: float = (lines + said_lines) * LINE - TEXT.size.y
+	var rise: float = (lines + said_lines) * LINE - TEXT.size.y if node != "" else 0.0
 	var top: float = _panel_top() - rise
 	_squirrel = Icon.create(self, Vector2(_layout.left + 26.0, top + 13.0), "tree/ratatoskr", "talk")
 	UiKit.panel(self, Rect2(0.0, top + UiKit.PLANE_MARGIN, size.x, size.y - top), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
@@ -179,6 +174,9 @@ func _add_panel() -> void:
 	page.position = Vector2(_layout.left, top)
 	add_child(page)
 	Icon.create(page, Vector2(31, 2), "tree/paws")
+	if node == "":
+		UiKit.line(page, Vector2(135, 38), tr("ui.touch_a_node"), UiKit.CENTER)
+		return
 	UiKit.title(page, Vector2(TEXT.position.x, 8), tr("node.%s.name" % node))
 	UiKit.paragraph(page, Rect2(TEXT.position, Vector2(TEXT.size.x, lines * LINE)), effect)
 	var rest := Rect2(TEXT.position + Vector2(0.0, lines * LINE), Vector2(TEXT.size.x, said_lines * LINE))
@@ -191,14 +189,16 @@ func _add_panel() -> void:
 
 
 func _add_price(page: Control, place: Rect2) -> void:
-	var button: Button = UiKit.button(page, place, _touch.bind(node), "GoldButton")
+	var button: Button = UiKit.button(page, place, _buy, "GoldButton")
+	button.name = "buy"
 	var can_buy: bool = _tree.refusal(_content, node) == WorldTree.OK
 	if not can_buy:
 		button.theme_type_variation = "SoftButton"
-	var price: Label = UiKit.title(button, Vector2(129, 15), str(_tree.price(_content, node)), UiKit.RIGHT)
-	UiKit.on_gold([price], can_buy)
-	UiKit.dim(price, not can_buy)
-	UiKit.dim(Icon.create(button, Vector2(139, 19), "ruby"), not can_buy)
+	var verb: Label = UiKit.title(button, Vector2(128, 15), tr("ui.buy"), UiKit.RIGHT)
+	var price: Label = UiKit.title(button, Vector2(152, 15), str(_tree.price(_content, node)), UiKit.RIGHT)
+	UiKit.on_gold([verb, price], can_buy)
+	for part: Control in [verb, price, Icon.create(button, Vector2(162, 19), "ruby")]:
+		UiKit.dim(part, not can_buy)
 
 
 ## Each touch goes to the next rune.
@@ -219,19 +219,28 @@ func _choose_next() -> void:
 
 func _touch(id: String) -> void:
 	_answer = ""
-	var refusal: String = _tree.refusal(_content, id)
-	if id == node and refusal == WorldTree.OK:
-		if not _tree.loadout.nodes.has(id):
-			_source = id
+	node = id
+	_sounds.play("ui_tap")
+	_talk()
+
+
+## Only for the node that is being looked at.
+func _buy() -> void:
+	if _tree.refusal(_content, node) == WorldTree.OK:
+		if not _tree.loadout.nodes.has(node):
+			_source = node
 			_bought_at = _now
-		_tree.buy(_content, id)
+		_tree.buy(_content, node)
+		node = ""
+		_answer = ""
 		_sounds.play("node_bought")
 		_keep.call()
-	elif id == node and refusal == WorldTree.POOR:
+	else:
 		_answer = tr("ratatoskr.poor")
 		_sounds.play("ui_error")
-	else:
-		_sounds.play("ui_tap")
-	node = id
+	_talk()
+
+
+func _talk() -> void:
 	_said_at = _now
 	_build()
