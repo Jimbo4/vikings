@@ -2,6 +2,7 @@ extends TestCase
 ## Whole matches played by the QA bot. They check the match, not the balance.
 
 const StyleBot := preload("res://tests/qa/style_bot.gd")
+const Together := preload("res://tests/qa/together.gd")
 const LEVEL := "fjord_01"
 const LIMIT := 20 * 60 * SimState.TICK_RATE
 const STYLES: Array[Dictionary] = [{}, {"random": true}, {"rafts": "random"}, {"rafts": "maze"}]
@@ -26,7 +27,7 @@ func _play_all(matches: Array[Dictionary]) -> Array[Simulation]:
 	var played: Array[Simulation] = []
 	played.resize(matches.size())
 	var play: Callable = func(i: int) -> void: played[i] = _play(content, matches[i]["style"], matches[i]["seed"])
-	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(play, matches.size()))
+	Together.run(play, matches.size())
 	return played
 
 

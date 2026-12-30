@@ -14,6 +14,7 @@ const WAVES: Dictionary = {
 	"hel_drake": {"count": 3, "interval": 6.0}, "hel_raven": {"count": 8, "interval": 1.0},
 }
 const STRONGEST := 32.0
+const Together := preload("res://tests/qa/together.gd")
 const HALVINGS := 8
 const LIMIT := 5 * 60 * SimState.TICK_RATE
 
@@ -30,7 +31,8 @@ func _initialize() -> void:
 		for enemy: String in WAVES:
 			for tower: String in towers:
 				_rows.append({"gold": gold, "enemy": enemy, "tower": tower})
-	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(_measure, _rows.size()))
+	# Every tower once.
+	Together.run(_measure, _rows.size(), Array(range(towers.size()), TYPE_INT, "", null))
 	for i: int in _rows.size():
 		if i % towers.size() == 0:
 			print("\n%d gold, %s" % [_rows[i]["gold"], _rows[i]["enemy"]])

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Laboratory measures for sets of runes, shared by rune_lab.gd and the tests.
 
+const Together := preload("res://tests/qa/together.gd")
 const SECONDS := 20
 const TOWER_CELL := Vector2i(4, 6)
 const AHEAD := Vector2(4.5, 5.0)
@@ -68,10 +69,24 @@ func run(largest: int) -> void:
 			# The scene "mortal" compares a set with a longer range to the same without it.
 			var farther: bool = runes.any(func(rune: String) -> bool: return _content.runes[rune]["effect"] == "reach")
 			_jobs.append({"tower": tower, "runes": runes, "mortal": farther or runes.size() < largest})
-	var group: int = WorkerThreadPool.add_group_task(_work, _jobs.size())
-	WorkerThreadPool.wait_for_group_task_completion(group)
+	Together.run(_work, _jobs.size(), _firsts())
 	for job: Dictionary in _jobs:
 		results[key(job["tower"], job["runes"])] = job
+
+
+## The first job with each tower, each rune and each bindrune: together they reach every effect.
+func _firsts() -> Array[int]:
+	var firsts: Array[int] = []
+	var seen: Dictionary = {}
+	for i: int in _jobs.size():
+		var runes: Array[String] = []
+		runes.assign(_jobs[i]["runes"])
+		for part: String in [_jobs[i]["tower"]] + runes + ShotProfile.bindrunes_of(_content, runes):
+			if not seen.has(part):
+				seen[part] = true
+				if not firsts.has(i):
+					firsts.append(i)
+	return firsts
 
 
 ## One line for each broken condition of "Regola della somma" in qa/plan.md.

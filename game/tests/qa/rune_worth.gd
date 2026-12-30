@@ -12,6 +12,7 @@ const HELP := """Usage: godot --headless --path game --script res://tests/qa/run
 Choose a difficulty where the first row wins about half of the matches: near 0 or 100%
 nothing can be compared."""
 const StyleBot := preload("res://tests/qa/style_bot.gd")
+const Together := preload("res://tests/qa/together.gd")
 const LIMIT := 20 * 60 * SimState.TICK_RATE
 
 var _content: Content
@@ -47,7 +48,7 @@ func _run() -> int:
 	for case: Array in cases:
 		for match_seed: int in range(1, int(_options["seeds"]) + 1):
 			_jobs.append({"kind": case[0], "rune": case[1], "seed": match_seed})
-	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(_play, _jobs.size()))
+	Together.run(_play, _jobs.size())
 	print("| Case | Wins | Vikings left, defeats included | Waves |\n|---|---|---|---|")
 	for case: Array in cases:
 		var played: Array = _jobs.filter(func(job: Dictionary) -> bool: return job["kind"] == case[0] and job["rune"] == case[1])
