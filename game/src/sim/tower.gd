@@ -6,14 +6,15 @@ var id: int
 var type: String
 var cell: Vector2i
 var pos: Vector2
-## 1 to 3.
+## 1 to 4.
 var grade: int = 1
-## Inscribed runes, one for each grade at most.
+## Inscribed runes, at most "rune_slots" of the rules.
 var runes: Array[String] = []
 ## Gold paid so far, used for the sell refund.
 var invested: int
-## Ticks before the next shot.
-var cooldown: int
+## Ticks before the next shot; what is left below 0 shortens the following wait, so that
+## the rate is exact.
+var cooldown: float
 ## Enemy of the last shot, for the towers that look for a different one.
 var last_target: int = -1
 ## Out of action after the blast of a fire ship.

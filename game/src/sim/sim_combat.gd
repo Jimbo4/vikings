@@ -118,7 +118,7 @@ static func _step_tower(s: SimState, tower: Tower) -> void:
 	if chosen.is_empty():
 		return
 	tower.last_target = chosen[0].id
-	tower.cooldown = profile.cooldown_ticks
+	tower.cooldown += profile.cooldown_ticks
 	if s.last_placement.get("tower") == tower.id:
 		s.last_placement = {}
 	var ids: Array[int] = []

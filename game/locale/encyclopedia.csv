@@ -91,9 +91,9 @@ rune.berkano.bad.01,Each shot is weaker,Ogni colpo è più debole
 rune.laguz.short,The shot wets its target.,Il colpo bagna il bersaglio.
 rune.laguz.good.01,Pushes back and prepares lightning and ice,Respinge e prepara fulmini e gelo
 rune.laguz.bad.01,Serpents don't move an inch,I serpenti non si spostano
-rune.raidho.short,"The shot chases its target, even farther away.","Il colpo insegue il bersaglio, anche più lontano."
+rune.raidho.short,"The shot chases its target, and the tower shoots faster.","Il colpo insegue il bersaglio e la torre tira più in fretta."
 rune.raidho.good.01,Doesn't waste shots on the dead,Non spreca colpi su chi è già morto
-rune.raidho.bad.01,Adds no damage by itself,Da sola non aggiunge danno
+rune.raidho.bad.01,Doesn't make a single shot stronger,Non rende più forte il singolo colpo
 rune.uruz.good.01,Goes well with every tower,Sta bene su ogni torre
 rune.uruz.bad.01,No special effect,Nessun effetto speciale
 enemy.shaman_boat.short,Heals the boats around it. Sink it first.,Cura le barche intorno. Affondala per prima.

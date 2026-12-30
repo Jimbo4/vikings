@@ -40,8 +40,8 @@ rune.laguz.name,Laguz,Laguz
 rune.laguz.desc,The shot wets and pushes back.,Il colpo bagna e spinge indietro.
 rune.laguz.numbers,"Pushes back by {push} cells","Spinge indietro di {push} caselle"
 rune.raidho.name,Raidho,Raidho
-rune.raidho.desc,"The shot chases its target from farther and, if it dies, finds another.","Il colpo insegue il bersaglio, anche più lontano, e se muore ne cerca un altro."
-rune.raidho.numbers,"Range +{reach}, looks for others within {range}","Portata +{reach}, ne cerca altri entro {range}"
+rune.raidho.desc,"Chases, and shoots faster.",Insegue e tira più in fretta.
+rune.raidho.numbers,"Rate +{haste}, looks for others within {range}","Cadenza +{haste}, ne cerca altri entro {range}"
 rune.uruz.name,Uruz,Uruz
 rune.uruz.desc,The shot hurts much more and minds armor less.,Il colpo fa molto più danno e sente meno le armature.
 rune.uruz.numbers,"+{damage_factor} damage, ignores {armor_factor} of armor","+{damage_factor} danno, ignora il {armor_factor} dell'armatura"
@@ -144,7 +144,7 @@ error.raft_on_deep,The water is too deep here for a raft.,Qui l'acqua è troppo 
 error.raft_on_floe,The ice comes back here. No rafts.,Qui torna il ghiaccio: niente zattere.
 error.raft_blocks_path,Boats would have no way through. They must be able to reach the shore.,Le barche non avrebbero più un passaggio: devono poter raggiungere la riva.
 error.rune_not_owned,You do not have this rune.,Non hai questa runa.
-error.no_free_slot,No free slot: a higher grade opens one.,Nessun incavo libero: un grado in più ne apre uno.
+error.no_free_slot,The three slots are taken.,I tre incavi sono pieni.
 error.rune_at_max,"Two copies of this rune are already here, a third has no effect.","Ci sono già due copie di questa runa, una terza non ha effetto."
 error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
@@ -173,11 +173,10 @@ ui.answers_flying,It hits those who fly.,Colpisce chi vola.
 ui.answers_submerged,It hits those who dive.,Colpisce chi si immerge.
 ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
 ui.ice_cracking,The ice is cracking. After this wave it changes.,Il ghiaccio scricchiola: dopo questa ondata cambia.
-ui.raft_hint,"Drag it onto the water, a touch turns it. Towers reach farther from it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Da lì le torri arrivano più lontano e le barche devono girarle attorno."
+ui.raft_hint,"Drag it onto the water, a touch turns it. Towers fit on it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
 ui.yggdrasil,Yggdrasil,Yggdrasil
 ui.at_once,At once,Subito
 ui.raft,Raft,Zattera
-ui.raft_reach,On a raft: +{share}% range,Su zattera: +{share}% di portata
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
 ui.remove,Remove,Togli
 ui.sell,Sell,Vendi

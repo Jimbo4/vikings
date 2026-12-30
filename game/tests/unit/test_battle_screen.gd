@@ -340,8 +340,7 @@ func test_full_tower_asks_which_rune_goes() -> void:
 	var s: SimState = _battle.simulation.state
 	s.gold = 100
 	_battle.play({"type": "build", "tower": "spearman", "cell": ROCK})
-	_battle.play({"type": "upgrade", "cell": ROCK})
-	s.tower_at[ROCK].runes.assign(["kenaz", "isa"])
+	s.tower_at[ROCK].runes.assign(["kenaz", "isa", "uruz"])
 	s.runes.assign(["berkano", "isa"])
 	s.planned_runes[0] = "thurisaz"
 	_play(0.2)
@@ -354,7 +353,7 @@ func test_full_tower_asks_which_rune_goes() -> void:
 	_player.drag(_card("runes/berkano"), _cell(ROCK))
 	_battle.advance(0.0)
 	_tap_button("runes_large/isa")
-	equal(s.tower_at[ROCK].runes, ["kenaz", "berkano"] as Array[String], "the second rune is replaced")
+	equal(s.tower_at[ROCK].runes, ["kenaz", "berkano", "uruz"] as Array[String], "the second rune is replaced")
 	equal(s.runes, ["isa"] as Array[String], "the old one is lost")
 	check(_player.open_window() is DiscoveryWindow, "new bindrunes are announced")
 	_close()

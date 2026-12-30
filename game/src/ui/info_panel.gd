@@ -59,7 +59,7 @@ func _explain_tower(type: String, cost: int) -> void:
 	var marks: float = LEFT + UiKit.text_width(title.to_upper(), UiKit.SAGA) + 10.0
 	LayerMarks.create(_page, Vector2(marks + (layers.size() - 1) * LayerMarks.STEP / 2.0, 12), layers)
 	var y: float = _write(23.0, tr("tower.%s.short" % type))
-	var profile: ShotProfile = ShotProfile.build(s.content, type, 1, [] as Array[String], s.boons, false)
+	var profile: ShotProfile = ShotProfile.build(s.content, type, 1, [] as Array[String], s.boons)
 	var values: Dictionary = {"damage": roundf(profile.damage), "cooldown": RealTime.of(s.content, "cooldown", data["grades"][0]["cooldown"]), "range": snappedf(profile.attack_range, 0.1)}
 	# After two lines of text the rest stands closer.
 	var gap: float = 5.0 if y <= 23.0 + LINE else 1.0

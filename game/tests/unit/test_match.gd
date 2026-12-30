@@ -25,19 +25,21 @@ func test_build_upgrade_sell() -> void:
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "not_enough_gold", "second upgrade")
 	simulation.state.gold = 100
 	equal(simulation.apply({"type": "upgrade", "cell": cell}), "", "second upgrade with gold")
-	equal(simulation.apply({"type": "upgrade", "cell": cell}), "max_grade", "third upgrade")
+	equal(simulation.apply({"type": "upgrade", "cell": cell}), "", "third upgrade")
+	equal(simulation.apply({"type": "upgrade", "cell": cell}), "max_grade", "fourth upgrade")
 	equal(simulation.apply({"type": "sell", "cell": cell}), "", "sell")
-	equal(simulation.state.gold, 100 - 11 + floori((5 + 6 + 11) * 0.7), "refund")
+	equal(simulation.state.gold, 100 - 11 - 18 + floori((5 + 6 + 11 + 18) * 0.7), "refund")
 	equal(simulation.apply({"type": "sell", "cell": cell}), "no_tower", "sell twice")
 
 
-func test_each_copy_costs_a_quarter_more() -> void:
+## D-048.
+func test_the_price_never_changes() -> void:
 	var simulation: Simulation = _rich()
 	var costs: Array[int] = []
 	for cell: Vector2i in [Vector2i(1, 1), Vector2i(7, 1), Vector2i(3, 2)]:
 		costs.append(simulation.build_cost("spearman"))
 		simulation.apply({"type": "build", "tower": "spearman", "cell": cell})
-	equal(costs, [5, 6, 8] as Array[int], "costs")
+	equal(costs, [5, 5, 5] as Array[int], "costs")
 	equal(simulation.build_cost("catapult"), 8, "another type")
 
 

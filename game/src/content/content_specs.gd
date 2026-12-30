@@ -47,14 +47,13 @@ static func _rules() -> Dictionary:
 		rubies[id] = prizes
 	return S.object({
 		"sell_refund": S.num(0.0, 1.0),
-		"copy_cost_growth": S.num(0.0, 1.0),
+		# Of each tower, from its first grade.
+		"rune_slots": S.integer(1, 3),
 		"raft_hand": S.integer(0, 5),
 		"raft_same_max": S.integer(1, 5),
 		# One raft of the hand is never larger than this: there is always a cheap one.
 		"raft_small_cells": S.integer(1, 16),
 		"raft_cell_cost": S.integer(),
-		# Share of range that a tower gains on a raft.
-		"raft_reach": S.num(0.0, 2.0),
 		# Seconds of a match in a real second at normal speed. Every other value is in
 		# seconds of the match.
 		"pace": S.num(0.1, 2.0),
@@ -104,7 +103,7 @@ static func _tower() -> Dictionary:
 		"slow": [S.num(0.0, 0.9), 0.0],
 		"jumps": [S.integer(0, 20), 0],
 	})
-	return S.object({"cost": S.integer(1), "attack": attack, "grades": S.list(grade, 3, 3)}, {
+	return S.object({"cost": S.integer(1), "attack": attack, "grades": S.list(grade, 4, 4)}, {
 		# Altitudes against which it is enough: a guardian can ask for one of them.
 		"answers": [S.list(S.text(LAYERS), 0, 3), []],
 		# Ice floes in its range stay water: see SimIce.
@@ -209,7 +208,7 @@ static func _rune() -> Dictionary:
 		"shards": {"levels": _levels({"count": S.integer(1, 20), "damage_factor": _factor(), "range": S.num(0.1, 12.0)})},
 		"volley": {"levels": _levels({"count": S.integer(2, 9), "damage_factor": _factor(), "spread": S.num(0.0, 3.0)})},
 		"surge": {"levels": _levels({"push": S.num(0.0, 5.0)})},
-		"seek": {"levels": _levels({"range": S.num(0.1, 12.0), "reach": S.num(0.0, 2.0)})},
+		"seek": {"levels": _levels({"range": S.num(0.1, 12.0), "haste": S.num(0.0, 5.0)})},
 		"might": {"levels": _levels({"damage_factor": S.num(1.0, 10.0), "armor_factor": _factor()})},
 	})
 
@@ -306,7 +305,8 @@ static func _node() -> Dictionary:
 		"first_tower": {"discount": S.integer(1, 10)},
 		"full_refund": {},
 		"reach": {"share": S.num(0.0, 1.0)},
-		"clan": {},
+		# Coins off every upgrade.
+		"clan": {"discount": S.integer(1, 10)},
 		"offer": amount,
 		"reroll": amount,
 		"start_rune": {},

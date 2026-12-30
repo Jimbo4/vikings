@@ -15,8 +15,6 @@ var _runes: Array[Icon] = []
 ## Value name -> [icon, value now, value of the next grade].
 var _values: Dictionary[String, Array] = {}
 var _layers: LayerMarks
-## Said only for a tower on a raft.
-var _raft_note: Label
 ## Behind the runes, when one of them can go back into the bag.
 var _take: Button
 var _price: Label
@@ -35,8 +33,8 @@ func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_figure = Icon.create(self, Vector2(25, 54), "")
-	for i: int in 3:
-		_grades.append(UiKit.panel(self, Rect2(14 + i * 8, 63, 6, 6), Color.WHITE))
+	for i: int in 4:
+		_grades.append(UiKit.panel(self, Rect2(10 + i * 8, 63, 6, 6), Color.WHITE))
 	Icon.create(self, Vector2(16, 82), "coin")
 	_gold = UiKit.title(self, Vector2(23, 78))
 	for part: Control in [_exchange, _details]:
@@ -45,14 +43,12 @@ func setup(battle: Battle) -> void:
 	_name = UiKit.title(_details, Vector2(54, 8))
 	_take = UiKit.button(_details, Rect2(222, 0, 46, UiKit.TOUCH), func() -> void: battle.taking = true, "SoftButton")
 	UiKit.lower_top(_take, 1.0)
-	for i: int in _grades.size():
+	for i: int in 3:
 		_runes.append(Icon.create(_details, Vector2(231 + i * 13, 11), "slot"))
 	for value: String in VALUES:
 		var now: Label = UiKit.line(_details, Vector2(VALUES[value] + 9.0, 28))
 		now.modulate = Palette.STONE_LIGHT
 		_values[value] = [Icon.create(_details, Vector2(VALUES[value], 31), value), now, UiKit.line(_details, Vector2(0, 28))]
-	_raft_note = UiKit.line(_details, Vector2(54, 38))
-	_raft_note.modulate = Palette.SAND
 	_layers = LayerMarks.create(_details, Vector2(200, 11), [])
 	var sell: Button = UiKit.button(_details, Rect2(54, 48, 88, UiKit.TOUCH), battle.sell_selected, "SoftButton")
 	UiKit.line(sell, Vector2(8, 12), tr("ui.sell"))
@@ -70,8 +66,9 @@ func refresh() -> void:
 		return
 	var simulation: Simulation = _battle.simulation
 	_figure.symbol = "towers/" + tower.type
-	if _figure.animation != "idle_%d" % tower.grade:
-		_figure.animation = "idle_%d" % tower.grade
+	var look: String = SpriteSheet.find(_figure.symbol).of_grade("idle", tower.grade)
+	if _figure.animation != look:
+		_figure.animation = look
 		_figure.queue_redraw()
 	for i: int in _grades.size():
 		_grades[i].self_modulate = Palette.SNOW if i < tower.grade else Palette.STONE_DARK
@@ -85,7 +82,6 @@ func refresh() -> void:
 	_take.visible = simulation.check({"type": "take_rune", "cell": tower.cell, "slot": 0}) == ""
 	_name.text = tr("tower.%s.name" % tower.type)
 	for i: int in _runes.size():
-		_runes[i].visible = i < tower.grade
 		_runes[i].symbol = "runes/" + tower.runes[i] if i < tower.runes.size() else "slot"
 	_show_values(tower)
 	_price.text = "+%d" % simulation.sell_value(tower)
@@ -125,12 +121,10 @@ func _show_exchange(tower: Tower) -> void:
 
 func _show_values(tower: Tower) -> void:
 	var s: SimState = _battle.simulation.state
-	var is_on_raft: bool = s.grid.has_raft(tower.cell)
-	_raft_note.text = tr("ui.raft_reach").format({"share": roundi(s.content.rules["raft_reach"] * 100.0)}) if is_on_raft else ""
 	var grades: Array = s.content.towers[tower.type]["grades"]
 	var next_grade: int = mini(tower.grade + 1, grades.size())
 	var now: Dictionary = _values_of(tower.profile, grades[tower.grade - 1], s.content)
-	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons, is_on_raft), grades[next_grade - 1], s.content)
+	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons), grades[next_grade - 1], s.content)
 	for value: String in _values:
 		var parts: Array = _values[value]
 		parts[1].text = UiKit.number(now[value])
@@ -138,9 +132,9 @@ func _show_values(tower: Tower) -> void:
 		parts[2].position.x = parts[1].position.x + UiKit.text_width(parts[1].text) + 1.0
 
 
-## What the tower really does, runes and raft included.
+## What the tower really does, runes included.
 static func _values_of(profile: ShotProfile, grade: Dictionary, content: Content) -> Dictionary:
-	return {"damage": roundf(profile.damage), "range": snappedf(profile.attack_range, 0.1), "cooldown": RealTime.of(content, "cooldown", grade["cooldown"])}
+	return {"damage": roundf(profile.damage), "range": snappedf(profile.attack_range, 0.1), "cooldown": RealTime.of(content, "cooldown", profile.cooldown_ticks / SimState.TICK_RATE)}
 
 
 static func _next(now: Dictionary, next: Dictionary, value: String) -> String:

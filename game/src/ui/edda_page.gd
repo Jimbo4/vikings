@@ -10,7 +10,8 @@ const LINE := 12.0
 const LABEL := 41.0
 const POINT := 36.0
 const VALUE_RIGHT := 238.0
-const GRADES: Array[float] = [150.0, 194.0, 238.0]
+const GRADES: Array[float] = [148.0, 178.0, 208.0, 238.0]
+const GRADE_NAMES: Array[String] = ["I", "II", "III", "IV"]
 const LAYER_STEP := 80.0
 const FUSION_STEP := 74.0
 ## The scene, from the top of the paper, and how much it grows on tall screens.
@@ -135,7 +136,7 @@ func _add_layers(y: float, layers: Array) -> float:
 func _add_grades(y: float) -> float:
 	_line(Vector2(LABEL, y), tr("encyclopedia.grade"), Palette.WOOD_DARK)
 	for i: int in GRADES.size():
-		_title(Vector2(GRADES[i], y), "I".repeat(i + 1), Palette.WINE, UiKit.RIGHT)
+		_title(Vector2(GRADES[i], y), GRADE_NAMES[i], Palette.WINE, UiKit.RIGHT)
 	y = _next_row(y)
 	var tower: Dictionary = _content.towers[id]
 	var grades: Array = tower["grades"]

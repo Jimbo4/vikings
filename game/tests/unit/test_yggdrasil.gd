@@ -99,7 +99,7 @@ func test_coins_first_tower_and_refund() -> void:
 	var simulation: Simulation = _with("foundations")
 	equal(simulation.build_cost("spearman"), 3, "first tower")
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
-	equal(simulation.build_cost("spearman"), 6, "second tower")
+	equal(simulation.build_cost("spearman"), 5, "second tower")
 	simulation.apply({"type": "undo"})
 	equal([simulation.build_cost("spearman"), simulation.state.gold], [3, 15], "taken back")
 	simulation = _with("master_axeman")
@@ -113,13 +113,7 @@ func test_reach_and_clan() -> void:
 	var simulation: Simulation = _simulation({"nodes": {"aim": 2, "big_clan": 1}, "clan": "catapult"})
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
 	check(is_equal_approx(simulation.state.towers[0].profile.attack_range, 2.75), "ten percent farther")
-	var first: int = _simulation({}).build_cost("spearman")
-	simulation = _with("big_clan")
-	simulation.state.gold = 100
-	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
-	equal(simulation.build_cost("spearman"), first, "the second copy")
-	simulation.apply({"type": "build", "tower": "spearman", "cell": [4, 2]})
-	check(simulation.build_cost("spearman") > first, "the third one")
+	equal([simulation.build_cost("spearman"), simulation.upgrade_cost(simulation.state.towers[0])], [5, 5], "one coin off the upgrade only")
 
 
 func test_runes_of_the_elites() -> void:

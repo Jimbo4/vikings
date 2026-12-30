@@ -50,7 +50,7 @@ func _follow_reach(delta: float) -> void:
 		_reach = 0.0
 		return
 	var s: SimState = simulation.state
-	var wanted: float = ShotProfile.reach(s.content, placement.tower_type, 1, s.boons, s.grid.has_raft(placement.cell))
+	var wanted: float = ShotProfile.reach(s.content, placement.tower_type, 1, s.boons)
 	_reach = wanted if _reach == 0.0 else move_toward(_reach, wanted, delta * GROWTH)
 
 

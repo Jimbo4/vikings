@@ -24,7 +24,7 @@ node.aim.name,Aim,Mira
 node.aim.effect,Towers reach 5% farther per grade.,Le torri arrivano il 5% più lontano per grado.
 node.aim.line,I hit an eagle with a nut from here. Twice.,Da qui ho colpito un'aquila con una noce. Due volte.
 node.big_clan.name,Big Clan,Clan numeroso
-node.big_clan.effect,The second copy of every tower costs as much as the first.,La seconda copia di ogni torre costa quanto la prima.
+node.big_clan.effect,Every upgrade costs 1 coin less.,Ogni potenziamento costa 1 moneta in meno.
 node.big_clan.line,I have 43 cousins. Ask me about dinner.,Ho 43 cugini. Chiedimi delle cene.
 node.laguz.name,Laguz,Laguz
 node.laguz.effect,Elites can also carry the water rune.,Gli élite possono portare anche la runa dell'acqua.

@@ -3,14 +3,16 @@
 **Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online.
 
 **In corso:** M2, gruppo T, uscita T1 (`docs/m2.md`, D-048), un commit con push per passo. Il gruppo C (Kraken) è finito tranne i valori: esce insieme.
-- [ ] 1) prezzo fisso, tre potenziamenti, via `raft_reach`, Clan numeroso, portata +10% da 7 monete
-- [ ] 2) tre incavi, Ansuz con élite e fusioni, Raidho con cadenza
+- [x] 1) prezzo fisso, tre potenziamenti, via `raft_reach`, Clan numeroso, portata +10% da 7 monete; già qui tre incavi (`rune_slots`) e cadenza di Raidho
+- [ ] 2) Ansuz con élite (`veil`) e fusioni (`odin_spear`, `open_sky`: id concordati con ART)
 - [ ] 3) fulmine a catena, via `conduct`
-- [ ] 7) mappa del livello 3 (prima di 4); poi avvisare QA (t7)
-- [ ] 4) scheda della torre posata e freccia
-- [ ] 5) scelta del livello
-- [ ] 6) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
-- [ ] 8) valori approvati e prova finale unica: avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa
+- [ ] 5) via l'armatura (D-049), testi pronti in `docs/m2.md`
+- [ ] 8) mappa del livello 3; poi avvisare QA (t7)
+- [ ] 9) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
+- [ ] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
+- [ ] 6) scelta del livello
+- [ ] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)
+- [ ] 10) valori approvati e prova finale unica: avvio vero, browser, 60 fps con il Kraken, annuncio del Kraken con il testo intero a 270x480, serie completa
 
 **Prossimo passo:** il primo senza spunta.
 
@@ -40,7 +42,7 @@
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.
 - Yggdrasil: `after` in `yggdrasil.json` dice chi scopre un nodo (`WorldTree.is_known`), i posti sono in `TreeScreen.PLACES` a 585 e si avvicinano sugli schermi bassi.
 - `TREE_SEASON` in `src/app/save_game.gd`: alzarlo restituisce una volta tutti i rubini spesi.
-- Difficoltà e durata: misure in `qa/reports/m2-group-r.md`, valori decisi in D-040. Portata sulle zattere: `raft_reach` in `data/rules.json` (quota in più, 0.25), `ShotProfile.reach`.
+- Difficoltà e durata: misure in `qa/reports/m2-group-r.md`, valori decisi in D-040.
 - Torri di un livello: `towers` (da subito); quelle dei Guardiani le estrae `Loadout.entrust` dal seme, tra tutte le possedute. `guardian.answers` nel livello e `answers` nella torre dicono a quale quota rispondono; `ContentChecks` rifiuta volanti e immersioni prima della risposta (`SimWaves.threat_from`).
 - Rotte: `src/sim/sim_routes.gd` trova i modi diversi di passare intorno a ogni isola (zattere e ghiaccio compresi, al massimo 6 isole), `SimGrid.ways` li tiene pronti, `SimWaves._choose_way` li sorteggia. Un nemico tiene la sua rotta (`enemy.way`) fino in fondo. `Simulation.routes()` le dà tutte, la più breve per prima.
 - Volanti: linea retta tra due colonne a caso, escluse le due per lato (`FLIGHT_MARGIN`).

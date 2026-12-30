@@ -66,28 +66,27 @@ func test_new_towers_carry_the_runes() -> void:
 		check(boat.has_status("burning") and boat.has_status("chilled"), type)
 
 
-## Six copies of the same tower: only the price grows.
+## Six copies of the same tower.
 func test_no_limit_of_copies() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	simulation.state.gold = 1000
 	var cells: Array[Vector2i] = Placement.for_tower(simulation, "spearman").free_cells()
 	for i: int in 6:
 		equal(simulation.apply({"type": "build", "tower": "spearman", "cell": cells[i]}), "", "copy %d" % (i + 1))
-	check(simulation.build_cost("spearman") > simulation.build_cost("archer") * 2, "the price")
 
 
-## D-040: water costs, but from there towers reach farther.
-func test_raft_gives_more_range() -> void:
+## D-048: a raft is worth only its place.
+func test_raft_gives_no_range() -> void:
 	var lab: Simulation = _lab()
 	var land: Tower = Laboratory.add_tower(lab, "spearman", CELL, ["raidho"])
 	lab.state.grid.place_raft(0, [CELL + Vector2i(1, 0)] as Array[Vector2i])
 	var raft: Tower = Laboratory.add_tower(lab, "spearman", CELL + Vector2i(1, 0), ["raidho"])
-	check(is_equal_approx(raft.profile.attack_range / land.profile.attack_range, 1.0 + lab.state.content.rules["raft_reach"]), "range, also with a rune")
+	equal(raft.profile.attack_range, land.profile.attack_range, "range, also with a rune")
 
 
 ## The sum is seen at every grade, also where the bolt already jumps.
 func test_thurisaz_strengthens_the_bolt_of_the_totem() -> void:
-	for grade: int in [1, 2, 3]:
+	for grade: int in [1, 2, 3, 4]:
 		var factors: Array[float] = []
 		for copies: int in 3:
 			var runes: Array[String] = []
@@ -112,7 +111,7 @@ func test_harpoon_goes_through_a_whole_line() -> void:
 	line[1].dive_down = 0
 	line[1].under = true
 	var aside: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(6.0, 5.0), STILL)
-	var far: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 1.5), STILL)
+	var far: Enemy = Laboratory.add_enemy(lab, "skiff", Vector2(4.5, 1.0), STILL)
 	var flier: Enemy = Laboratory.add_enemy(lab, "hel_raven", Vector2(4.5, 5.0), STILL)
 	aside.remaining = 99.0
 	lab.step(20)

@@ -395,8 +395,6 @@ func drop() -> void:
 		selected = simulation.state.tower_at[piece.cell]
 		replacing = piece.rune
 		sounds.play("ui_open")
-		if selected.grade < 3:
-			notify(tr("error.no_free_slot"))
 	elif play(piece.command()):
 		dragged.fall(layout.to_canvas(Vector2(piece.cell) + (piece.middle() if piece.is_raft() else Vector2.ONE / 2.0)))
 		if piece.is_raft():

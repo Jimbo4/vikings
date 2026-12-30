@@ -107,7 +107,7 @@ func legal_moves() -> Array[Dictionary]:
 						candidates.append({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
 	for tower: Tower in state.towers:
 		for rune: String in state.rune_pool:
-			for slot: int in tower.grade:
+			for slot: int in state.content.rules["rune_slots"]:
 				candidates.append({"type": "inscribe", "rune": rune, "cell": tower.cell, "slot": slot})
 		for slot: int in tower.runes.size():
 			candidates.append({"type": "take_rune", "cell": tower.cell, "slot": slot})
@@ -174,10 +174,6 @@ func raft_refund(cell: Vector2i) -> int:
 
 func build_cost(tower_type: String) -> int:
 	return SimCommands.build_cost(state, tower_type)
-
-
-func tower_count(tower_type: String) -> int:
-	return SimCommands.tower_count(state, tower_type)
 
 
 ## Price of the next grade, or -1 at the top grade.
@@ -300,7 +296,7 @@ static func replay(content: Content, level_id: String, match_seed: int, moves: A
 func _is_quiet() -> bool:
 	return state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] and state.projectiles.is_empty() and state.zones.is_empty() \
 			and state.farewells.is_empty() and state.towers.all(func(tower: Tower) -> bool:
-				return tower.cooldown == 0 and tower.disabled_ticks == 0 and tower.eagles.all(func(eagle: Eagle) -> bool: return eagle.is_at_rest()))
+				return tower.cooldown <= 0.0 and tower.disabled_ticks == 0 and tower.eagles.all(func(eagle: Eagle) -> bool: return eagle.is_at_rest()))
 
 
 func _check(command: Dictionary, normalized: Dictionary) -> String:

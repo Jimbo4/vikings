@@ -179,24 +179,15 @@ static func _undo(s: SimState) -> void:
 	s.emit("placement_undone", {"raft": last.has("raft"), "gold": gold})
 
 
-## Every copy costs more; with a big clan the second one costs as much as the first.
+## The same for every copy (D-048), less for the first tower with its node.
 static func build_cost(s: SimState, type: String) -> int:
-	var copies: int = maxi(tower_count(s, type) - int(s.boons.clan), 0)
-	var cost: int = roundi(s.content.towers[type]["cost"] * pow(1.0 + s.content.rules["copy_cost_growth"], copies))
+	var cost: int = s.content.towers[type]["cost"]
 	var is_first: bool = s.stats.towers_built.values().all(func(count: int) -> bool: return count == 0)
 	return maxi(cost - s.boons.first_tower, 1) if is_first else cost
 
 
-static func tower_count(s: SimState, type: String) -> int:
-	var count: int = 0
-	for tower: Tower in s.towers:
-		if tower.type == type:
-			count += 1
-	return count
-
-
 static func upgrade_cost(s: SimState, tower: Tower) -> int:
-	return s.content.towers[tower.type]["grades"][tower.grade]["cost"]
+	return maxi(s.content.towers[tower.type]["grades"][tower.grade]["cost"] - s.boons.upgrade_discount, 1)
 
 
 static func sell_value(s: SimState, tower: Tower) -> int:
@@ -244,7 +235,7 @@ static func raft_cells(s: SimState, raft: int, origin: Vector2i, rotation: int) 
 ## Recomputes what each tower shoots.
 static func refresh_profiles(s: SimState) -> void:
 	for tower: Tower in s.towers:
-		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons, s.grid.has_raft(tower.cell))
+		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons)
 		SimRunes.discover(s, tower.runes, tower.type)
 	SimIce.refresh(s)
 

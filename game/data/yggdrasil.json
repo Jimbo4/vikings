@@ -5,7 +5,7 @@
   "foundations": { "after": "nest_egg", "costs": [2], "effect": "first_tower", "discount": 2 },
   "master_axeman": { "after": "foundations", "costs": [2], "effect": "full_refund" },
   "aim": { "after": "nest_egg", "costs": [2, 2], "effect": "reach", "share": 0.05 },
-  "big_clan": { "after": "foundations", "costs": [4], "effect": "clan" },
+  "big_clan": { "after": "foundations", "costs": [4], "effect": "clan", "discount": 1 },
   "heavy_gaze": { "after": "aim", "costs": [3], "effect": "gaze", "slow": 0.1 },
   "extra_spark": { "after": "aim", "costs": [3], "effect": "spark", "amount": 1 },
   "harpoon": { "after": "war_horn", "costs": [3], "effect": "tower", "tower": "harpoon" },

@@ -104,6 +104,13 @@ func pick(names: Array[String]) -> String:
 	return animations.keys()[0]
 
 
+## The animation of a grade of a tower, or of the closest one before it.
+func of_grade(animation: String, grade: int) -> String:
+	while grade > 1 and not animations.has("%s_%d" % [animation, grade]):
+		grade -= 1
+	return "%s_%d" % [animation, grade]
+
+
 func duration(animation: String) -> float:
 	var data: Dictionary = animations[animation]
 	return data["count"] / data["fps"] if data["fps"] > 0 else 0.0

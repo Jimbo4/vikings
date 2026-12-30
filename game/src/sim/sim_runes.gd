@@ -1,7 +1,7 @@
 class_name SimRunes
 extends RefCounted
 ## Runes of a match: which waves bring one, the bag of the player and the
-## slots of each single tower, one for each grade (D-038).
+## slots of each single tower.
 
 ## Runes at the start that are all different, so that a bindrune is possible soon.
 const DIFFERENT_AT_START := 3
@@ -65,7 +65,7 @@ static func check_inscribe(s: SimState, command: Dictionary) -> String:
 	if not s.runes.has(rune):
 		return "rune_not_owned"
 	var slot: int = command.get("slot", tower.runes.size())
-	if slot < 0 or slot > tower.runes.size() or slot >= tower.grade:
+	if slot < 0 or slot > tower.runes.size() or slot >= s.content.rules["rune_slots"]:
 		return "no_free_slot"
 	var after: Array[String] = tower.runes.duplicate()
 	if slot < after.size():

@@ -172,8 +172,8 @@ static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector
 	if sheet == null:
 		canvas.draw_rect(Rect2(pos - Vector2(8.0, 16.0), Vector2(16.0, 22.0)), Palette.WOOD * tint)
 		return
-	var attack: String = "attack_%d" % grade
+	var attack: String = sheet.of_grade("attack", grade)
 	if sheet.animations.has(attack) and since_attack < sheet.duration(attack):
 		sheet.draw(canvas, sheet.frame_at(attack, since_attack), pos, flip, 0.0, tint)
 	else:
-		sheet.draw(canvas, sheet.frame_at(sheet.pick(["idle_%d" % grade, "idle"]), seconds, offset), pos, flip, 0.0, tint)
+		sheet.draw(canvas, sheet.frame_at(sheet.pick([sheet.of_grade("idle", grade), "idle"]), seconds, offset), pos, flip, 0.0, tint)

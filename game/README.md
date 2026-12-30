@@ -79,7 +79,6 @@ var simulation := Simulation.new(content, "fjord_01", seed, {"difficulty": "hard
 | `preview_raft(zattera, casella, rotazione)` | `error`, `cells`, `blocked` (caselle che impediscono la posa) e nuovo percorso `routes` |
 | `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
 | `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `next_wave()`, `guardian_of(tipo)` | Informazioni per decidere |
-| `tower_count(tipo)` | Torri possedute di quel tipo |
 | `is_over()`, `is_won()`, `summary()` | Esito e statistiche |
 | `state_hash()` | Impronta dello stato, per confrontare due esecuzioni |
 | `history`, `Simulation.replay(...)` | Mosse accettate e loro ripetizione |
@@ -92,10 +91,10 @@ Le caselle sono `Vector2i` oppure `[x, y]`, con `[0, 0]` in alto a sinistra.
 |---|---|
 | `{"type": "build"}` | `tower`, `cell` |
 | `{"type": "upgrade"}`, `{"type": "sell"}` | `cell` |
-| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro). Costa una moneta per quadretto (`raft_cell_cost`): la forma comprata lascia il posto a un'altra. Una torre sopra ha più portata (`raft_reach`) |
+| `{"type": "place_raft"}` | `raft` (indice in `state.rafts`), `cell`, `rotation` (quarti di giro). Costa una moneta per quadretto (`raft_cell_cost`): la forma comprata lascia il posto a un'altra. |
 | `{"type": "choose_rune"}` | `choice` (0 o 1, dalla prima offerta in attesa): solo con il nodo Occhio di Odino |
 | `{"type": "reroll"}` | nessuno. Cambia la runa della prossima ondata, con il nodo Ripensamento |
-| `{"type": "inscribe"}` | `rune` e `cell` della torre: un incavo per grado. `slot` è facoltativo e sostituisce la runa già presente, che va persa |
+| `{"type": "inscribe"}` | `rune` e `cell` della torre: `rune_slots` incavi, tre. `slot` è facoltativo e sostituisce la runa già presente, che va persa |
 | `{"type": "start_wave"}` | nessuno. Solo quando non resta nessun nemico, Guardiano compreso (D-045) |
 | `{"type": "undo"}` | nessuno. Annulla l'ultima posa di torre o zattera, a costo zero. Non più possibile quando parte un'ondata, quando la torre ha già sparato o dopo un'altra posa |
 

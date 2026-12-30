@@ -57,10 +57,8 @@ func _sailed(content: Content, tower: String, runes: Array) -> float:
 	return enemy.pos.y
 
 
-## True when an enemy a little farther than the usual range is struck.
-func _reaches(content: Content, tower: String, runes: Array) -> bool:
-	var distance: float = content.towers[tower]["grades"][0]["range"] * (1.05 + 0.1 * runes.count("raidho"))
-	return _measure(content, tower, runes, [Vector2(4.5, 6.5 - distance)], 6)["damage"] > 0.0
+func _cooldown(content: Content, tower: String, runes: Array[String]) -> float:
+	return ShotProfile.build(content, tower, 1, runes).cooldown_ticks
 
 
 ## G-05: no pair is worse than one of its runes, and it differs from both.
@@ -92,9 +90,8 @@ func test_pairs_add_up() -> void:
 					different[other] = different.has(other) or other == "laguz"
 				if first == "raidho" or second == "raidho":
 					var other: String = first if second == "raidho" else second
-					if _reaches(content, tower, [first, second]) and not _reaches(content, tower, [other]):
-						different["raidho"] = true
-					different[other] = different.has(other) or other == "raidho"
+					if _cooldown(content, tower, [first, second]) < _cooldown(content, tower, [other]):
+						different[other] = true
 				check(different.has(first) and different.has(second), "%s: %s+%s is like a single rune" % [tower, first, second])
 
 
@@ -161,7 +158,7 @@ func test_bindrune_is_discovered_once() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1, {"known_bindrunes": ["loyly"]})
 	simulation.state.gold = 1000
 	simulation.state.runes.assign(["kenaz", "isa", "berkano"])
-	_build_top(simulation, Vector2i(3, 2))
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 2]})
 	for rune: String in ["kenaz", "isa", "berkano"]:
 		equal(simulation.apply({"type": "inscribe", "rune": rune, "cell": [3, 2]}), "", rune)
 	var events: Array[Dictionary] = simulation.take_events()
@@ -169,18 +166,11 @@ func test_bindrune_is_discovered_once() -> void:
 	equal(count_events(events, "bindrune_discovered", {"bindrune": "muspell_fan"}), 1, "muspell_fan")
 
 
-## A tower of the last grade, with its three slots.
-func _build_top(simulation: Simulation, cell: Vector2i) -> void:
-	simulation.apply({"type": "build", "tower": "spearman", "cell": cell})
-	for grade: int in 2:
-		simulation.apply({"type": "upgrade", "cell": cell})
-
-
 func test_third_copy_and_replacement() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	simulation.state.gold = 1000
 	simulation.state.runes.assign(["isa", "isa", "isa", "kenaz", "berkano"])
-	_build_top(simulation, Vector2i(3, 2))
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 2]})
 	var inscribe: Dictionary = {"type": "inscribe", "rune": "isa", "cell": [3, 2]}
 	simulation.apply(inscribe)
 	simulation.apply(inscribe)
@@ -194,11 +184,11 @@ func test_third_copy_and_replacement() -> void:
 	equal(simulation.state.runes, [] as Array[String], "the old rune is lost")
 
 
-## D-038: two equal towers with different runes, one slot for each grade.
+## D-038: two equal towers with different runes; D-048: three slots from the start.
 func test_runes_on_single_towers() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	simulation.state.gold = 1000
-	simulation.state.runes.assign(["kenaz", "isa", "berkano"])
+	simulation.state.runes.assign(["kenaz", "isa", "berkano", "berkano", "uruz"])
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 2]})
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
 	equal(simulation.apply({"type": "inscribe", "rune": "kenaz", "cell": [4, 4]}), "no_tower", "on the water")
@@ -206,10 +196,10 @@ func test_runes_on_single_towers() -> void:
 	equal(simulation.apply({"type": "inscribe", "rune": "isa", "cell": [1, 1]}), "", "second tower")
 	equal(simulation.state.towers[0].profile.runes, {"kenaz": 1}, "runes of the first")
 	equal(simulation.state.towers[1].profile.runes, {"isa": 1}, "runes of the second")
-	equal(simulation.apply({"type": "inscribe", "rune": "berkano", "cell": [3, 2]}), "no_free_slot", "one slot at the first grade")
-	simulation.apply({"type": "upgrade", "cell": [3, 2]})
-	equal(simulation.apply({"type": "inscribe", "rune": "berkano", "cell": [3, 2]}), "", "two at the second")
+	equal(simulation.apply({"type": "inscribe", "rune": "berkano", "cell": [3, 2]}), "", "second slot")
+	equal(simulation.apply({"type": "inscribe", "rune": "berkano", "cell": [3, 2]}), "", "third slot")
+	equal(simulation.apply({"type": "inscribe", "rune": "uruz", "cell": [3, 2]}), "no_free_slot", "no more")
 	simulation.apply({"type": "sell", "cell": [3, 2]})
-	equal(simulation.state.runes, ["kenaz", "berkano"] as Array[String], "the runes come back with the sale")
+	equal(simulation.state.runes, ["uruz", "kenaz", "berkano", "berkano"] as Array[String], "the runes come back with the sale")
 	equal(simulation.apply({"type": "undo"}), "", "the last tower is taken back")
-	equal(simulation.state.runes, ["kenaz", "berkano", "isa"] as Array[String], "and gives its rune back too")
+	equal(simulation.state.runes, ["uruz", "kenaz", "berkano", "berkano", "isa"] as Array[String], "and gives its rune back too")

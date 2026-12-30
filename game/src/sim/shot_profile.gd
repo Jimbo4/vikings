@@ -36,7 +36,7 @@ var speed: float
 var flight_ticks: int
 var damage: float
 var attack_range: float
-var cooldown_ticks: int
+var cooldown_ticks: float
 var area: float
 var heavy: bool
 
@@ -70,7 +70,7 @@ var bindrunes: Array[String] = []
 var specials: Dictionary = {}
 
 
-static func build(content: Content, type: String, grade: int, rune_list: Array[String], boons: Boons = Boons.new(), on_raft: bool = false) -> ShotProfile:
+static func build(content: Content, type: String, grade: int, rune_list: Array[String], boons: Boons = Boons.new()) -> ShotProfile:
 	var tower_data: Dictionary = content.towers[type]
 	var attack: Dictionary = tower_data["attack"]
 	var stats: Dictionary = tower_data["grades"][grade - 1]
@@ -88,8 +88,8 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 		profile.speed = INSTANT
 	profile.flight_ticks = SimState.ticks(attack["flight_time"])
 	profile.damage = stats["damage"]
-	profile.attack_range = reach(content, type, grade, boons, on_raft)
-	profile.cooldown_ticks = SimState.ticks(stats["cooldown"])
+	profile.attack_range = reach(content, type, grade, boons)
+	profile.cooldown_ticks = stats["cooldown"] * SimState.TICK_RATE
 	profile.area = attack["area"]
 	profile.wave = attack["delivery"] == "wave"
 	if profile.wave:
@@ -116,9 +116,8 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 
 
 ## Range in cells before the runes.
-static func reach(content: Content, type: String, grade: int, boons: Boons, on_raft: bool) -> float:
-	var bonus: float = content.rules["raft_reach"] if on_raft else 0.0
-	return content.towers[type]["grades"][grade - 1]["range"] * boons.reach * (1.0 + bonus)
+static func reach(content: Content, type: String, grade: int, boons: Boons) -> float:
+	return content.towers[type]["grades"][grade - 1]["range"] * boons.reach
 
 
 static func layer_mask(layers: Array) -> int:
@@ -191,9 +190,7 @@ func _add_runes(content: Content, rune_list: Array[String]) -> void:
 			"seek":
 				seeks = true
 				seek_range = level["range"]
-				attack_range *= 1.0 + level["reach"]
-				if wave:
-					area = attack_range
+				cooldown_ticks /= 1.0 + level["haste"]
 	bindrunes = bindrunes_of(content, rune_list)
 	for id: String in bindrunes:
 		var data: Dictionary = content.bindrunes[id]

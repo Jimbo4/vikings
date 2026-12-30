@@ -11,7 +11,8 @@ var full_refund := false
 var elite_gold: int = 0
 ## Multiplies the range of the towers.
 var reach: float = 1.0
-var clan := false
+## Coins off every upgrade.
+var upgrade_discount: int = 0
 ## More slowdown from the stare of the idols, more jumps of the bolts of the totems.
 var gaze: float = 0.0
 var sparks: int = 0
@@ -50,7 +51,7 @@ func _add(content: Content, loadout: Loadout, node: Dictionary, grade: int) -> v
 		"reach":
 			reach += node["share"] * grade
 		"clan":
-			clan = true
+			upgrade_discount += node["discount"]
 		"offer":
 			offer_extra += node["amount"]
 		"reroll":

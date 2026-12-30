@@ -37,7 +37,7 @@
   },
   "raidho": {
     "effect": "seek",
-    "levels": [{ "range": 2.5, "reach": 0.3 }, { "range": 4.5, "reach": 0.5 }]
+    "levels": [{ "range": 2.5, "haste": 0.25 }, { "range": 4.5, "haste": 0.45 }]
   },
   "uruz": {
     "effect": "might",
