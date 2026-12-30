@@ -10,9 +10,11 @@
 
 **Fatto:** gruppo S online (26.12.30-5031f8f) con i valori di D-044, controllato sul sito con tocchi simulati.
 
-**In corso:** gruppo G (D-043). Tavole finali di ART approvate da GM (7b92029: `sheet_g_field`, `sheet_g_towers`, `sheet_g_enemies`), via all'esportazione unica. Poi DEV integra e QA fa il giro unico.
+**Fatto:** gruppo G (grafica a tre quarti, D-043) e ondate una alla volta (D-045) online (26.12.30-5d1e8be), controllati da GM dall'avvio vero e sul sito.
 
-**Prossimo passo:** alla consegna di DEV, prova di GM dall'avvio vero; con il rapporto di QA, pubblicazione, controllo del sito, avviso all'utente. Raccogliere i pareri dell'utente sul gruppo S.
+**In corso:** QA misura Yggdrasil con le regole nuove (`qa/reports/m2-group-g.md`). DEV divide `actors_view.gd`. ART è fermo; i 9 suoni nuovi (a0f3722) sono su main ma non ancora online e aspettano l'ascolto dell'utente (`art/build/sounds_new.wav`).
+
+**Prossimo passo:** raccogliere i pareri dell'utente su gioco, grafica e suoni; decidere sul rapporto di QA; poi scrivere il gruppo C (livello 3, Kraken, Arpione) in `docs/m2.md`. Per ART, facoltativi: Mastro d'ascia con una lama sola, Occhio del falegname meno simile a una croce. Vincolo di QA: il simbolo Stormo non si fa mai girare.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
