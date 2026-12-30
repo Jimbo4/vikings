@@ -35,7 +35,11 @@
 - Forma di medio approvata (D-054). Bot pronto ai boss: vita propria (`hp_factor` del guardiano), separata da quella dei nemici comuni dello stesso tipo. Il danno parziale valeva già. In `balance.py`, `mono_` e `no_rafts` si giudicano a difficile.
 
 ## In corso
-Niente. Il giro del gruppo U parte quando DEV avvisa, dopo il passo 3.
+Giro del gruppo U, da rimisurare con i tre cuori di D-055. Trovato finora, con 2 cuori al massimo:
+- Medio: contro i boss volanti chi estrae le Aquile non spezza tacche, chi ha l'Arciere li abbatte. Le navi pesano su tutti allo stesso modo. Forma migliore: duelli con navi alle ondate 12, 14 e 17, finale alla 20, ondate comuni 14-20 più dolci (inesperto 83-100%, 3,9-4,3 vichinghi, una tacca nei primi due duelli nel 54-58% delle partite).
+- Kraken: ogni tentacolo tagliato gli toglie l'8% della vita massima, quindi `hp_factor` conta poco. Buoni 15 a facile, circa 40 a difficile.
+- Zattere a difficile: nel livello 1 gli stretti rendono (`detour` 61%, `no_rafts` 36%); nel 2 no (47% e 53%), le lastre si ricomprano 8 volte.
+- Il bot dava alle Aquile metà del loro valore: corretto (`SWOOP`).
 
 ## Prossimo passo
 - [ ] Gruppo U, un giro solo (`docs/m2.md`), circa 40 partite per caso su semi nuovi: `example` a medio (75-90%, 2-4 vichinghi), il Kraken nel livello 3 a ogni difficoltà, `mixed`, `no_rafts` e `no_fusions` a difficile. Le tacche salvano vichinghi: a medio ne resteranno più di 3,9-4,4, e la leva è la vita dei boss.

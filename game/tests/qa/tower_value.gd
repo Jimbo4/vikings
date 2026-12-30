@@ -8,6 +8,9 @@ const UPGRADE := "upgrade"
 ## Enemies hit on average by one square cell of blast, and accuracy of lobbed shots.
 const CROWD := 0.9
 const LOB_REFERENCE_SPEED := 1.0
+## What a dive is worth over its plain damage. Measured on whole matches at hard: with 1 the bot
+## almost ignores the peaks and loses with them, with 2 they win as much as the archers.
+const SWOOP := 2.0
 ## Part of a piercing shot that flies over the way, and not over the land beside it.
 const LINE_SHARE := 0.5
 ## Extra strength given by each rune.
@@ -411,6 +414,8 @@ func _damage(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -
 		hit *= 1.0 + CROWD * _reach(entry)
 	elif attack["delivery"] == "pierce":
 		hit *= 1.0 + CROWD * attack["area"] * _reach(entry) * LINE_SHARE
+	elif attack["delivery"] == "swoop":
+		hit *= SWOOP
 	if not attack["seeks"]:
 		hit *= 1.0 - threat["dodge"]
 	return hit * seconds / grade["cooldown"] * _trust(entry)

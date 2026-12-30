@@ -55,7 +55,7 @@ func test_serpents_stay_whole_and_accounts_match() -> void:
 				"seed %d: %d gold for %d dead serpents" % [match_seed, paid, 2 - escaped])
 	var seen: Array[int] = tolls.keys()
 	seen.sort()
-	equal(seen, [1, 2] as Array[int], "vikings taken by a serpent, short or long (D-034)")
+	equal(seen, [1, 2, 3] as Array[int], "vikings taken by a serpent, short or long (D-034)")
 	check(leaked >= 10 and killed >= 10, "the test must see both ends: %d leaked, %d killed" % [leaked, killed])
 
 
