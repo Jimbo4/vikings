@@ -1,4 +1,4 @@
-# Node: large clan. One more tower of a kind.
+# Node: large clan. Upgrades cost less.
 size = [21, 21]
 pivot = [10, 10]
 [parts.head]
@@ -26,17 +26,25 @@ grid = """
 3333333322
 3333333322
 """
-[parts.p]
+[parts.arrow]
 grid = """
-..yy..
-..yy..
+..jj..
+.jjjj.
+jjjjjj
+jjjjjj
+..jj..
+..jj..
+..jj..
+"""
+[parts.coin]
+grid = """
+.yyyy.
 yyyyyy
-yyyyyy
-..yy..
-..yy..
+jjjjjj
+.jjjj.
 """
 [animations.idle]
 fps = 6
 frames = [
-  [["head", 3, 11], ["horns", 1, 4], ["helmet", 2, 7], ["p", 14, 12]],
+  [["head", 2, 11], ["horns", 1, 4], ["helmet", 1, 7], ["arrow", 14, 2], ["coin", 14, 13]],
 ]

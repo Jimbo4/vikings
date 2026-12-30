@@ -31,3 +31,13 @@ def rgba(key: str) -> tuple[int, int, int, int]:
 def groups() -> dict[str, list[str]]:
     raw = tomllib.loads((ART / "palette.toml").read_text())
     return {name: list(group) for name, group in raw.items()}
+
+
+@cache
+def runes() -> dict[str, dict[str, str]]:
+    """The colour of each rune and of its sign, as palette keys: see runes.toml."""
+    return tomllib.loads((ART / "runes.toml").read_text())
+
+
+def code(key: str) -> str:
+    return "#" + "".join(f"{v:02x}" for v in rgba(key)[:3])

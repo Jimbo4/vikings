@@ -1,5 +1,5 @@
 """Small generated interface pieces that share one construction."""
-from .. import sprite
+from .. import palette, sprite
 from ..canvas import Canvas
 from ..palette import CLEAR, INK, SHADOW
 
@@ -8,8 +8,9 @@ def _single(c: Canvas):
     return [c], {"idle": {"from": 0, "count": 1, "fps": 0, "loop": False}}
 
 
-def rune(glyph: str, colour: str, ink: str = "6", size: int = 11, outline: bool = True):
+def rune(glyph: str, rune: str, size: int = 11, outline: bool = True):
     """Rune stone, 13x13 with the outline: one flat colour and the sign."""
+    colour, ink = palette.runes()[rune].values()
     c, last = Canvas(size, size), size - 1
     for y in range(size):
         for x in range(size):
@@ -24,8 +25,9 @@ def rune(glyph: str, colour: str, ink: str = "6", size: int = 11, outline: bool 
     return _single(c.outlined() if outline else c)
 
 
-def rune_large(strokes: list[list[list[float]]], colour: str, ink: str = "6", size: int = 27, pen: int = 4):
+def rune_large(strokes: list[list[list[float]]], rune: str, size: int = 27, pen: int = 4):
     """The same signs drawn for a 29x29 stone: broad strokes, not an enlarged sprite."""
+    colour, ink = palette.runes()[rune].values()
     c, last = Canvas(size, size), size - 1
     for y in range(size):
         for x in range(size):

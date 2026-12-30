@@ -1,8 +1,7 @@
 generator = "icons.rune"
 pivot = [6, 6]
 [params]
-colour = "L"
-ink = "6"
+rune = "laguz"
 glyph = """
 ##...
 ####.

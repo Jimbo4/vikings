@@ -5,8 +5,7 @@ outline = ""
 [params]
 size = 9
 outline = false
-colour = "B"
-ink = "6"
+rune = "berkano"
 glyph = """
 ###.
 #..#

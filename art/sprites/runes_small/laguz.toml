@@ -5,8 +5,7 @@ outline = ""
 [params]
 size = 9
 outline = false
-colour = "L"
-ink = "6"
+rune = "laguz"
 glyph = """
 #..
 ##.

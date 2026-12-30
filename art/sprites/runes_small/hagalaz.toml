@@ -5,8 +5,7 @@ outline = ""
 [params]
 size = 9
 outline = false
-colour = "2"
-ink = "6"
+rune = "hagalaz"
 glyph = """
 #...#
 #...#

@@ -5,8 +5,7 @@ outline = ""
 [params]
 size = 9
 outline = false
-colour = "d"
-ink = "6"
+rune = "isa"
 glyph = """
 #
 #

@@ -2,8 +2,7 @@
 generator = "icons.rune"
 pivot = [6, 6]
 [params]
-colour = "6"
-ink = "L"
+rune = "ansuz"
 glyph = """
 ###...
 ##.##.

@@ -2,7 +2,6 @@
 generator = "icons.rune_large"
 pivot = [14, 14]
 [params]
-colour = "B"
-ink = "6"
+rune = "berkano"
 pen = 3
 strokes = [[[9, 4], [9, 24]], [[9, 4], [19, 9], [10, 14]], [[9, 14], [19, 19], [10, 24]]]

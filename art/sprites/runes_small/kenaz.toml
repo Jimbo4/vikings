@@ -5,8 +5,7 @@ outline = ""
 [params]
 size = 9
 outline = false
-colour = "r"
-ink = "6"
+rune = "kenaz"
 glyph = """
 ...#
 ..#.

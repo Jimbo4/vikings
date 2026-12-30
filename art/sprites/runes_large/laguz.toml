@@ -2,6 +2,5 @@
 generator = "icons.rune_large"
 pivot = [14, 14]
 [params]
-colour = "L"
-ink = "6"
+rune = "laguz"
 strokes = [[[11, 5], [11, 23]], [[11, 5], [19, 12]]]

@@ -1,8 +1,7 @@
 generator = "icons.rune"
 pivot = [6, 6]
 [params]
-colour = "B"
-ink = "6"
+rune = "berkano"
 glyph = """
 ####..
 ##.##.

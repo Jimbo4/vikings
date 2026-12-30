@@ -53,7 +53,7 @@ def cmd_build(a) -> int:
                 for one in s.exports:
                     png = export.write(one, where)
                     made += [png, png.with_suffix(".json")]
-        return made + (export.fonts(where) if fonts else [])
+        return made + (export.fonts(where) if fonts else []) + ([] if a.ids else export.runes(where))
 
     if not a.verify:
         write(root)

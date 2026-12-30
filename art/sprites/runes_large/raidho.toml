@@ -2,7 +2,6 @@
 generator = "icons.rune_large"
 pivot = [14, 14]
 [params]
-colour = "q"
-ink = "n"
+rune = "raidho"
 pen = 3
 strokes = [[[9, 24], [9, 5], [18, 9], [9, 15], [19, 24]]]

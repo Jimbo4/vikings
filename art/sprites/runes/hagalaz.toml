@@ -1,8 +1,7 @@
 generator = "icons.rune"
 pivot = [6, 6]
 [params]
-colour = "2"
-ink = "6"
+rune = "hagalaz"
 glyph = """
 ##...##
 ##...##

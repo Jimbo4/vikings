@@ -57,6 +57,11 @@ class SourceTest(unittest.TestCase):
         self.assertGreater(len(shots), 5)
         self.assertEqual(len({(tuple(s.size), tuple(s.pivot)) for s in shots}), 1)
 
+    def test_every_rune_has_its_own_colour(self):
+        runes = palette.runes()
+        self.assertEqual(set(runes), {p.stem for p in sprite.all_paths() if p.parent.name == "runes"})
+        self.assertEqual(len({spec["colour"] for spec in runes.values()}), len(runes))
+
     def test_guardians_can_carry_any_tower(self):
         guardians = [s for s in self.sprites if s.size_class == "guardian"]
         self.assertEqual(len({s.id for s in guardians}), 4)

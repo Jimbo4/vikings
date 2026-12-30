@@ -1,19 +1,19 @@
-# Ansuz + Thurisaz: the clouds open and one bolt comes from far away. Never two bolts (D-006).
+# Ansuz + Thurisaz: a large cloud and one short bolt on the sea, on one side. The bolt never crosses the medal and is never in its middle; never two bolts (D-006).
 extends = "_base"
 [parts.art]
 outline = ""
 grid = """
-.............
-6666...yyy666
-66666.yyy6666
-66666yyy66666
-6666yyyyyy666
-fff...yyy.fff
-ff...yyy...ff
-....yyy......
-....yy.......
-...yy........
+....6666.....
+..6666666666.
+.666666666666
+6666666666666
+fffffffffffff
+.fffffffffff.
+.......yyy...
+......yyyy...
+......yyyyy..
+........yy...
+MMMMM..yy.MMM
 MMMMMMMMMMMMM
-MMMMMMMMMMMMM
-MMMMMMMMMMMMM
+.MMMMMMMMMMM.
 """

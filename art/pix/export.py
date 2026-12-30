@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import font
+from . import font, palette
 from .sprite import Sprite
 
 
@@ -44,6 +44,13 @@ def squares(s: Sprite, root: Path) -> list[Path]:
         (big if big.width == side else big.resize((side, side), Image.BOX)).save(path, optimize=True)
         out.append(path)
     return out
+
+
+def runes(root: Path) -> list[Path]:
+    """The colours of the runes, for tints and auras."""
+    path = root / "runes.json"
+    path.write_text(json.dumps({rune: palette.code(spec["colour"]) for rune, spec in palette.runes().items()}, indent=2) + "\n")
+    return [path]
 
 
 def fonts(root: Path) -> list[Path]:
