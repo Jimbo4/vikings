@@ -3,9 +3,9 @@ extends Node2D
 ## Draws towers, enemies, shots, cell states and short effects from the state of
 ## the simulation. It never changes it.
 
-const SHOT_BODIES: Dictionary = {"spearman": "arrow", "archer": "arrow", "catapult": "boulder", "brazier": "ember", "sacred_oak": "leaf", "shard": "shard"}
-const LAYERS_UNDER: Array[String] = ["laguz", "kenaz", "isa", "thurisaz"]
-const LAYERS_OVER: Array[String] = ["hagalaz"]
+const SHOT_BODIES: Dictionary = {"spearman": "spear", "archer": "arrow", "catapult": "boulder", "brazier": "ember", "sacred_oak": "leaf", "shard": "shard"}
+const LAYERS_UNDER: Array[String] = ["laguz", "raidho", "kenaz", "isa", "thurisaz"]
+const LAYERS_OVER: Array[String] = ["hagalaz", "uruz"]
 const LOOP: Array[String] = ["loop"]
 const IDLE: Array[String] = ["idle"]
 const STATUSES: Array[String] = ["burning", "chilled", "frozen", "wet", "bleeding", "slowed"]
@@ -18,6 +18,8 @@ const FLUTTERING: Array[String] = ["sacred_oak"]
 const FAN_ANGLE := deg_to_rad(22.0)
 const FAN_START := 34.0
 const EAGLE_HEIGHT := 30.0
+## Who flies is drawn this far above its shadow, which is where the simulation has it.
+const FLYER_LIFT := 36.0
 const BAR_WIDTH := 18.0
 const GUARDIAN_BAR_WIDTH := 40.0
 ## Colour multiplier of an enemy that has just been hit.
@@ -30,8 +32,13 @@ const TOWER_DROP := Vector2(0.0, 5.0)
 const RUNES_Y := 4.0
 const RUNE_STEP := 10.0
 const ELUSIVE_SWAY := 6.0
-const UNDER_WATER := Color(0.08, 0.14, 0.26, 0.6)
-const BUBBLES := 3
+## Space between a health bar and the head under it, and between the rune of an elite and the bar.
+const BAR_GAP := 6.0
+const RUNE_GAP := 14.0
+## Middle of the drawing of a status, above its foot.
+const STATUS_RISE := 9.0
+## Enemies drawn at least this wide wear the large sign of an elite.
+const LARGE_FROM := 60.0
 
 ## The tower of this cell is still in the air: see DraggedPiece.
 var falling_cell := SimGrid.NO_CELL
@@ -97,10 +104,24 @@ func show_event(event: Dictionary) -> void:
 		for enemy: Enemy in simulation.state.enemies:
 			if tower != null and enemy.id == event["target"]:
 				_facing_left[tower.id] = enemy.pos.x < tower.pos.x
-	effects.add_for_event(event, clock, simulation)
+	var seen: Dictionary = _raised(event)
+	effects.add_for_event(seen, clock, simulation)
 	feel.show_event(event, simulation)
 	if event["type"] == "damage":
-		numbers.add(event, clock)
+		numbers.add(seen, clock)
+
+
+## The same event with its places on the body of who flies, not on its shadow.
+func _raised(event: Dictionary) -> Dictionary:
+	var result: Dictionary = event.duplicate()
+	for key: String in ["pos", "from", "to"]:
+		if not event.get(key) is Vector2:
+			continue
+		for enemy: Enemy in _seen + simulation.state.enemies:
+			if enemy.layer == Enemy.LAYER_FLYING and enemy.pos.is_equal_approx(event[key]):
+				result[key] = event[key] - Vector2(0.0, FLYER_LIFT / BattleLayout.CELL)
+				break
+	return result
 
 
 func _tower(id: int) -> Tower:
@@ -207,38 +228,39 @@ static func draw_tower(canvas: CanvasItem, type: String, grade: int, pos: Vector
 
 func _draw_enemy(enemy: Enemy) -> void:
 	var pos: Vector2 = _place_of(enemy)
-	if enemy.elite != "":
-		# Until ART draws the signs of the elites.
-		draw_set_transform(pos + Vector2(0.0, 4.0), 0.0, Vector2(1.0, 0.6))
-		draw_arc(Vector2.ZERO, 15.0 + sin(clock * 4.0), 0.0, TAU, 24, Palette.GOLD, 2.0)
-		draw_set_transform(Vector2.ZERO)
 	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
 	if sheet == null:
 		draw_circle(pos, 9.0 * enemy.size, Palette.RED)
 		return
-	var animation: String = "side"
-	if enemy.heading.y != 0:
-		animation = "down" if enemy.heading.y > 0 else "up"
 	var seconds: float = 0.0 if enemy.frozen_ticks > 0 else clock
-	var frame: int = sheet.frame_at(sheet.pick([animation]), seconds, enemy.id)
+	var frame: int = sheet.frame_at(sheet.pick([_way(enemy)]), seconds, enemy.id)
 	var tint: Color = LIT if feel.is_lit(enemy.id) else Color.WHITE
 	sheet.draw(self, frame, pos, enemy.heading.x < 0, 0.0, tint)
 	if not sheet.mounts.is_empty():
 		_draw_cargo(enemy, sheet, frame, pos, tint)
+	if enemy.elite != "":
+		_draw_elite_sign(enemy, sheet, seconds, pos)
 	_draw_statuses(enemy, pos)
 
 
-## A dark shape with some bubbles, below everything that floats.
-func _draw_under_water(enemy: Enemy) -> void:
-	var pos: Vector2 = _place_of(enemy) + Vector2(0.0, 3.0)
-	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
+## Name of the animation of its heading.
+static func _way(enemy: Enemy) -> String:
+	return "side" if enemy.heading.y == 0 else ("down" if enemy.heading.y > 0 else "up")
+
+
+## What an elite does is seen around it.
+func _draw_elite_sign(enemy: Enemy, body: SpriteSheet, seconds: float, pos: Vector2) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("effects/elite_" + enemy.elite)
 	if sheet != null:
-		var animation: String = "side" if enemy.heading.y == 0 else ("down" if enemy.heading.y > 0 else "up")
-		sheet.draw(self, sheet.frame_at(sheet.pick([animation]), clock, enemy.id), pos, enemy.heading.x < 0, 0.0, UNDER_WATER)
-	for i: int in BUBBLES:
-		var age: float = fmod(clock * 0.9 + float(i) / BUBBLES + enemy.id * 0.37, 1.0)
-		var side: float = (i - (BUBBLES - 1) / 2.0) * 6.0
-		draw_circle(pos + Vector2(side, 2.0 - age * 12.0).round(), 1.0 + age, Color(Palette.FOAM, 0.9 - age * 0.6))
+		var size: String = "large" if body.frame_size.x >= LARGE_FROM else "small"
+		sheet.draw(self, sheet.frame_at(sheet.pick([size]), seconds, enemy.id), pos)
+
+
+## Only a dark shape, below everything that floats.
+func _draw_under_water(enemy: Enemy) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("effects/sunk")
+	if sheet != null:
+		sheet.draw(self, sheet.frame_at(sheet.pick(LOOP), clock, enemy.id), _place_of(enemy), enemy.heading.x < 0)
 
 
 ## A guardian is drawn in two halves with the tower that it brings between them.
@@ -273,12 +295,27 @@ func _place_of(enemy: Enemy) -> Vector2:
 
 ## The rune that it carries, over its head.
 func _draw_elite_rune(enemy: Enemy) -> void:
+	SpriteSheet.find("runes/" + enemy.elite).draw(self, 0, _head_of(enemy) - Vector2(0.0, RUNE_GAP))
+
+
+## Top of the picture of an enemy, tower on board included.
+func _head_of(enemy: Enemy) -> Vector2:
 	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
-	var height: float = sheet.pivot.y if sheet != null else 12.0
-	SpriteSheet.find("runes/" + enemy.elite).draw(self, 0, _place_of(enemy) - Vector2(0.0, height + 11.0))
+	var height: float = 12.0
+	if enemy.under:
+		height = 10.0
+	elif sheet != null:
+		height = sheet.height(sheet.pick([_way(enemy)]))
+		var cargo: SpriteSheet = SpriteSheet.find("carried/" + enemy.unlocks) if enemy.unlocks != "" else null
+		if cargo != null and not sheet.mounts.is_empty():
+			var frame: int = sheet.frame_at(sheet.pick([_way(enemy)]), 0.0)
+			height = maxf(height, cargo.height("idle") - sheet.mounts[frame].y)
+	return _place_of(enemy) - Vector2(0.0, height)
 
 
 func _draw_statuses(enemy: Enemy, pos: Vector2) -> void:
+	if enemy.layer == Enemy.LAYER_FLYING:
+		pos -= Vector2(0.0, FLYER_LIFT - STATUS_RISE)
 	for status: String in STATUSES:
 		var by_nature: bool = status == "frozen" and enemy.crust > 0 or status == "burning" and enemy.is_raging()
 		if not enemy.has_status(status) and not by_nature:
@@ -286,20 +323,15 @@ func _draw_statuses(enemy: Enemy, pos: Vector2) -> void:
 		var overlay: SpriteSheet = SpriteSheet.find("effects/status_" + status)
 		if overlay != null:
 			overlay.draw(self, overlay.frame_at(overlay.pick(LOOP), clock, enemy.id), pos)
-		elif status == "slowed":
-			# Until ART draws it: a ring that closes on the enemy.
-			draw_arc(pos, 13.0 - fmod(clock * 8.0, 4.0), 0.0, TAU, 20, Palette.GOLD, 1.0)
 
 
 func _draw_health(enemy: Enemy) -> void:
-	var sheet: SpriteSheet = SpriteSheet.find(_enemy_sprite(enemy))
-	var height: float = sheet.pivot.y if sheet != null else 12.0
 	var width: float = BAR_WIDTH + (6.0 if enemy.armor > 0.0 else 0.0)
 	if enemy.unlocks != "":
 		width = GUARDIAN_BAR_WIDTH
 	if enemy.part in [Serpent.BODY, Serpent.TAIL]:
 		width = BAR_WIDTH * 0.6
-	var corner: Vector2 = (_place_of(enemy) - Vector2(width / 2.0, height + 3.0)).round()
+	var corner: Vector2 = (_head_of(enemy) - Vector2(width / 2.0, BAR_GAP)).round()
 	draw_rect(Rect2(corner, Vector2(width, 4.0)), Palette.INK)
 	draw_rect(Rect2(corner + Vector2.ONE, Vector2(maxf(1.0, roundf((width - 2.0) * enemy.hp / enemy.max_hp)), 2.0)),
 			Palette.GREEN_LIGHT if enemy.hp > enemy.max_hp * 0.35 else Palette.RED_LIGHT)
@@ -308,13 +340,13 @@ func _draw_health(enemy: Enemy) -> void:
 func _draw_eagle(tower: Tower, eagle: Eagle) -> void:
 	var before: Vector2 = _previous.get(eagle.id, eagle.pos)
 	var ground: Vector2 = layout.to_canvas(before.lerp(eagle.pos, _blend))
-	_draw_flying_eagle(ground, eagle.altitude, eagle.pos.x < before.x, "circle", tower.profile, tower.id)
+	_draw_flying_eagle(ground, eagle.altitude * EAGLE_HEIGHT, eagle.pos.x < before.x, "circle", tower.profile, tower.id)
 
 
 ## Eagles never turn: they face left or right (art/STYLE.md).
-func _draw_flying_eagle(ground: Vector2, altitude: float, flip: bool, animation: String, profile: ShotProfile, offset: int) -> void:
+func _draw_flying_eagle(ground: Vector2, height: float, flip: bool, animation: String, profile: ShotProfile, offset: int) -> void:
 	_draw_shadow(ground)
-	var pos: Vector2 = ground - Vector2(0.0, altitude * EAGLE_HEIGHT)
+	var pos: Vector2 = ground - Vector2(0.0, height)
 	var angle: float = PI if flip else 0.0
 	_draw_rune_layers(LAYERS_UNDER, profile, pos, angle, offset)
 	var sheet: SpriteSheet = SpriteSheet.find("projectiles/eagle")
@@ -368,14 +400,17 @@ func _draw_shot(shot: Projectile) -> void:
 		if in_fan:
 			var path: Array[Vector2] = _fan_path(shot, progress, 0.0)
 			drawn = path[0]
-			direction = path[1]
+			direction = path[1] / BattleLayout.CELL
 		else:
 			var bend: int = shot.id % 3 - 1 if FLUTTERING.has(shot.kind) else shot.fan
 			drawn += side * sin(progress * PI) * bend * FAN_WIDTH
 			direction += side * cos(progress * PI) * bend * 0.8
+		var lift: float = FLYER_LIFT if shot.target != null and shot.target.layer == Enemy.LAYER_FLYING else 0.0
 		if shot.profile.swoop and shot.generation == 1:
-			_draw_flying_eagle(drawn, 1.0 - progress, direction.x < 0.0, "dive", shot.profile, shot.id)
+			_draw_flying_eagle(drawn, lerpf(EAGLE_HEIGHT, lift, progress), direction.x < 0.0, "dive", shot.profile, shot.id)
 			return
+		drawn.y -= lift * progress
+		direction.y -= lift / BattleLayout.CELL
 	else:
 		var progress: float = clampf(1.0 - (shot.ticks_left + 1.0 - _blend) / shot.ticks_total, 0.0, 1.0)
 		var height: float = LOB_HEIGHT if shot.generation == 1 else 8.0

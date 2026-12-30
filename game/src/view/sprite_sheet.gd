@@ -21,19 +21,13 @@ var _image: Image
 ## Place of each frame in the texture.
 var _regions: Array[Rect2] = []
 var _visible: Dictionary[int, Rect2] = {}
+var _heights: Dictionary[String, float] = {}
 
 
 ## For example find("towers/spearman"). Null when ART has not delivered it yet.
 static func find(path: String) -> SpriteSheet:
 	if not _cache.has(path):
 		_cache[path] = _load(path)
-		var other: String = StandIns.path_for(path, StandIns.SPRITES)
-		if _cache[path] == null and other != "":
-			_cache[path] = _load(other)
-			if _cache[path] != null and StandIns.has_own_colours(path):
-				_cache[path] = _cache[path]._repainted(StandIns.recolour.bind(path))
-		if _cache[path] == null and StandIns.picture(path) != null:
-			_cache[path] = _from_image(StandIns.picture(path))
 	return _cache[path]
 
 
@@ -75,17 +69,6 @@ static func _load(path: String) -> SpriteSheet:
 	if sheet._regions.is_empty():
 		push_error("%s.png cannot be read" % path)
 		return null
-	return sheet
-
-
-static func _from_image(image: Image) -> SpriteSheet:
-	var sheet := SpriteSheet.new()
-	sheet.texture = ImageTexture.create_from_image(image)
-	sheet._image = image
-	sheet.frame_size = image.get_size()
-	sheet.pivot = (sheet.frame_size / 2.0).floor()
-	sheet.animations = {"idle": {"from": 0, "count": 1, "fps": 0, "loop": false}}
-	sheet._regions.append(Rect2(Vector2.ZERO, sheet.frame_size))
 	return sheet
 
 
@@ -144,6 +127,18 @@ func visible_region(frame: int) -> Rect2:
 		var used: Rect2i = _image.get_region(Rect2i(region(frame))).get_used_rect()
 		_visible[frame] = Rect2(used) if used.has_area() else Rect2(Vector2.ZERO, frame_size)
 	return _visible[frame]
+
+
+## How far the picture rises over the pivot in any frame of an animation: what stands
+## above it does not jump at every step.
+func height(animation: String) -> float:
+	if not _heights.has(animation):
+		var data: Dictionary = animations[animation]
+		var top: float = frame_size.y
+		for i: int in int(data["count"]):
+			top = minf(top, visible_region(int(data["from"]) + i).position.y)
+		_heights[animation] = pivot.y - top
+	return _heights[animation]
 
 
 ## Draws a frame with its pivot on `pos`, mirrored or turned around the pivot.

@@ -50,3 +50,52 @@ func test_guardians_carry_the_tower_of_the_hand() -> void:
 				var right: Vector2 = ActorsView.mount_of(back, frame, false)
 				equal(ActorsView.mount_of(back, frame, true), Vector2(-right.x, right.y), id + ": mirrored")
 				check(Rect2(-back.pivot, back.frame_size).has_point(right), "%s: mount %s out of the frame" % [id, right])
+
+
+## There are no stand-ins any more: whatever is in the data must have its own drawing.
+func test_everything_in_the_data_is_drawn() -> void:
+	var content: Content = Content.load_default()
+	var wanted: Array[String] = ["effects/sunk", "effects/rune_drop", "effects/rune_trail", "tiles/meadow"]
+	for id: String in content.towers:
+		wanted.append("towers/" + id)
+	for id: String in ActorsView.SHOT_BODIES.values():
+		wanted.append("projectiles/" + id)
+	for id: String in ActorsView.STATUSES:
+		wanted.append("effects/status_" + id)
+	for id: String in content.runes:
+		wanted.append_array(["runes/" + id, "runes_small/" + id, "runes_large/" + id, "effects/elite_" + id])
+	for id: String in content.bindrunes:
+		wanted.append("bindrunes/" + id)
+	for id: String in content.enemies:
+		var parts: Array = ["_head", "_body", "_tail"] if not content.enemies[id]["segments"].is_empty() else [""]
+		if content.enemies[id]["kin"] != "" and SpriteSheet.find("enemies/" + id) == null:
+			parts = ["_back", "_front"]
+		for part: String in parts:
+			wanted.append("enemies/" + id + part)
+			var sheet: SpriteSheet = SpriteSheet.find("enemies/" + id + part)
+			check(sheet == null or sheet.animations.has_all(["side", "down", "up"]), id + ": every direction")
+	for path: String in wanted:
+		check(SpriteSheet.find(path) != null, path)
+
+
+func test_hits_are_seen_on_the_body_of_who_flies() -> void:
+	var simulation: Simulation = Simulation.new(content_with(), TEST_LEVEL, 1)
+	var view := ActorsView.new()
+	view.show_match(simulation)
+	var raven: Enemy = Laboratory.add_enemy(simulation, "hel_raven", Vector2(3.5, 4.5))
+	var skiff: Enemy = Laboratory.add_enemy(simulation, "skiff", Vector2(5.5, 4.5))
+	var lift := Vector2(0.0, ActorsView.FLYER_LIFT / BattleLayout.CELL)
+	var event: Dictionary = {"type": "lightning", "from": skiff.pos, "to": raven.pos}
+	var seen: Dictionary = view._raised(event)
+	equal([seen["from"], seen["to"]], [skiff.pos, raven.pos - lift], "only the raven is in the air")
+	equal(event["to"], raven.pos, "the event stays as it was")
+	view.free()
+
+
+func test_only_boats_sink() -> void:
+	var simulation: Simulation = Simulation.new(content_with(), TEST_LEVEL, 1)
+	var cases: Dictionary = {"skiff": "sink", "draugr": "splash", "sea_serpent": "splash", "hel_raven": "feathers"}
+	for type: String in cases:
+		var effects := EffectQueue.new()
+		effects.add_for_event({"type": "enemy_killed", "enemy_type": type, "pos": Vector2.ONE}, 0.0, simulation)
+		check(effects._items[0]["sheet"] == SpriteSheet.find("effects/" + cases[type]), type)

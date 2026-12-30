@@ -1,20 +1,15 @@
 # Avanzamento: DEV
 
-**Fatto:** M1 e M2 gruppi A, B e R, online (bf7aeb3).
+**Fatto:** M1 e M2 gruppi A, B, R e S, online.
 
-**In corso:** M2, gruppo S (`docs/m2.md`, regole in `docs/vision.md` e D-042), un commit con push per passo, solo i test della parte toccata:
-- [x] 1) solo il Lanciere, 5 monete, torri dei Guardiani estratte dal seme; via la mano
-- [x] 2) 20 ondate, volanti dalla 4, immersioni dalla 8, élite a caso con garanzia
-- [x] 3) rotte casuali, mappe nuove, zattere dopo la prima torre
-- [x] 4) via il conto alla rovescia, ritmo al 75%; QA avvisato
-- [x] 5) spiegazione al tocco, nomi, ciurma sparsa, storia, rubini a un numero; GM avvisato
-- [x] 6a) pannello unico in basso (`panel`, `panel_pause`, `panel_tower`)
-- [x] 6b) livelli a rettangoli (`level_cards*`), via la carta nautica
-- [x] 6c) Yggdrasil che si scopre (`tree_1`-`3`), `TREE_SEASON` alzato, via la riassegnazione
-- [x] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
-- [x] 7) prova finale unica: avvio vero e browser
+**In corso:** M2, gruppo G (`docs/m2.md`, D-043, grafica in 9e69ade), un commit con push per passo; la simulazione non cambia:
+- [x] 1) via `stand_ins.gd`, segni delle élite, runa che cade, lancia, strati di Raidho e Uruz, sagoma immersa
+- [x] 2) terreno, montagne, torri a bordo, barre della vita, ordine di disegno
+- [ ] 3) numero di versione leggibile sul menù
+- [ ] 4) tutte le schermate a 270x480 e 270x585, pannello ed Edda compresi
+- [ ] 5) serie completa, avvio vero, browser, 60 fps; poi avvisare GM (t6) e QA (t7)
 
-**Prossimo passo:** gruppo S finito, con i valori di D-044 applicati; GM pubblica. Aspettare il gruppo G. ART ha consegnato le nove torri di tre quarti (2095319): quando GM lo chiede, collegarle e svuotare `src/view/stand_ins.gd`.
+**Prossimo passo:** guardare con `tools/shoot.gd` élite, Guardiani e nemici in ogni direzione.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
@@ -23,7 +18,8 @@
 - Un dito manda due pressioni (mouse simulato e tocco vero): ciò che si chiude con un tocco va chiuso al rilascio, altrimenti la seconda arriva a quello che c'è sotto (era successo con la storia).
 - `tests/qa/real_launch.gd` va adeguato da QA a schede dei livelli e storia; provato con una copia adattata fuori dal repository.
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
-- Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna torri e nemici (prospettiva ancora da scegliere). Arciere e Totem cambiano un colore, per non sembrare Lanciere e Quercia.
+- Lanciere, Arciere, Idolo, Totem e Draugr usano suoni di altri: `SHARED` in `src/audio/sound_bank.gd`. Un suono con il loro nome ha la precedenza.
+- Montagne: sporgono di 14 px sulla casella dietro, quindi prati e zattere si disegnano dopo (`TerrainView._draw_land`): una casella libera non è mai coperta.
 - Livelli: `LevelsScreen` (scorrimento) e `LevelCard` (una scheda, con le viste vere della partita ferme all'inizio). Un livello di `voyage.json` senza dati ha una mappa finta e "In arrivo".
 - Pannello: `BattleLayout` (misure di ART a 480 e 585, in mezzo si interpola), `Hud` prima riga, `HomePanel` le altre due, `PausePanel` in pausa. Un tocco su chi arriva spiega l'ondata; lì sta anche il cambio di runa di Ripensamento. "Ricomincia" chiede conferma al primo tocco.
 - Spiegazione al tocco: `Battle.explained` e `src/ui/info_panel.gd`; numeri delle rune in `rune.<id>.numbers`, riempiti dai dati per una e due copie. Il gioco non si ferma.
@@ -31,7 +27,7 @@
 - Posti e pose della ciurma: `CREW` in `src/view/shore_view.gd`, dalle scene `intro` e `intro_compact` di ART.
 - Runa di Eredità: si sceglie nel pannello di Yggdrasil dopo l'acquisto, ogni tocco passa alla successiva.
 - Edda perduta: `EddaScreen` (libro, pagina che gira, scorrimento), `EddaIndex`, `EddaPage`, `EddaScene` (una vera partita di laboratorio), `Seen` (voci viste, nel salvataggio). I testi restano in `encyclopedia.csv`: le parti tra graffe si riempiono dai dati con `RealTime.fill`, le righe `.short` sostituiscono la descrizione `.desc`. Una fusione già scoperta non riapre la finestra nelle partite seguenti.
-- Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni provvisori: anello d'oro e runa sopra la testa.
+- Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni: `effects/elite_<runa>` (grande da 60 px di riquadro in su) e runa sopra la barra della vita.
 - Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.
 - Yggdrasil: `after` in `yggdrasil.json` dice chi scopre un nodo (`WorldTree.is_known`), i posti sono in `TreeScreen.PLACES` a 585 e si avvicinano sugli schermi bassi. Un nodo con effetto `coming` (Arpione) resta nascosto.

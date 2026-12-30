@@ -7,7 +7,7 @@ extends Node2D
 const STEPS_PER_SECOND := 3.0
 const CORNERS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]
 const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
-const LAND: Dictionary = {"X": "tiles/scree", "R": "tiles/skerry", "V": "tiles/shore"}
+const LAND: Array[String] = ["X", "R", "V"]
 
 var layout: BattleLayout:
 	set(value):
@@ -77,17 +77,38 @@ func _draw() -> void:
 	_draw_tiles(self, "tiles/coast", "step_%d" % posmod(_step, 4), _coast)
 
 
+## Mountains rise over the cell behind them: grass and rafts come after them, so that no
+## free cell is ever covered.
 func _draw_land() -> void:
 	if grid == null or layout == null:
 		return
-	for symbol: String in LAND:
-		_draw_tiles(_land, LAND[symbol], "mask", _dual_tiles(func(cell: Vector2i) -> bool: return _symbol(cell) == symbol))
-	_draw_rafts()
+	# The rock goes on under the grass: no water between them.
+	_draw_ground("tiles/scree", ["X", "R"])
+	_draw_ground("tiles/shore", ["V"])
 	for mountain: Mountains in _mountains:
 		var sheet: SpriteSheet = SpriteSheet.find(mountain.sprite())
 		if sheet != null:
 			var variants: Dictionary = sheet.animations[sheet.pick(["variant"])]
 			sheet.draw(_land, int(variants["from"]) + mountain.variant % int(variants["count"]), layout.to_canvas(mountain.center))
+	_draw_ground("tiles/skerry", ["R"])
+	_draw_meadows()
+	_draw_rafts()
+
+
+func _draw_ground(sprite: String, symbols: Array[String]) -> void:
+	_draw_tiles(_land, sprite, "mask", _dual_tiles(func(cell: Vector2i) -> bool: return symbols.has(_symbol(cell))))
+
+
+## Few cells of grass have a tuft or two stones, always the same ones.
+func _draw_meadows() -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("tiles/meadow")
+	if sheet == null:
+		return
+	for y: int in grid.height:
+		for x: int in grid.width:
+			var kind: int = (37 * x + 71 * y + 13 * x * y) % 19
+			if map[y][x] == "R" and kind < int(sheet.animations["variant"]["count"]):
+				sheet.draw(_land, kind, layout.to_canvas(Vector2(x, y) + Vector2.ONE * 0.5))
 
 
 func _draw_water() -> void:

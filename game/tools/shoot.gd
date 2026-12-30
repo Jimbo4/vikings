@@ -20,7 +20,8 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
   unlock:1       Every tower of the match can be built.
   runes:A,B      Put runes in the player's hand.
   do:JSON        Send a command, for example {"type":"build","tower":"archer","cell":[4,2]}.
-  enemy:T,X,Y    Put an enemy of type T at a point given in cells.
+  enemy:T,X,Y,R  Put an enemy of type T at a point given in cells. R, if there
+                 is one, is the rune of an elite or the tower that a guardian brings.
   bot:S          Let the example bot play up to S seconds.
   window:S       Let it play until a window opens, or up to S seconds.
   press:MARK     Touch the button with that icon or text.
@@ -102,7 +103,11 @@ func _do(action: String, value: String) -> void:
 		"runes":
 			_battle.simulation.state.runes.assign(value.split(","))
 		"enemy":
-			Laboratory.add_enemy(_battle.simulation, value.get_slice(",", 0), Vector2(numbers[1], numbers[2]))
+			var enemy: Enemy = Laboratory.add_enemy(_battle.simulation, value.get_slice(",", 0), Vector2(numbers[1], numbers[2]))
+			var extra: String = value.get_slice(",", 3) if value.get_slice_count(",") > 3 else ""
+			if _battle.simulation.state.content.runes.has(extra):
+				SimElites.crown(_battle.simulation.state, enemy, extra)
+			enemy.unlocks = extra if _battle.simulation.state.content.towers.has(extra) else ""
 		"press":
 			_player.tap_button(value)
 		"marks":

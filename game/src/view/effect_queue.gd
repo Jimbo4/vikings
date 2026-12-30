@@ -108,8 +108,10 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 		"crust_hit":
 			add("frost_burst" if event["left"] == 0 else "hit", event["pos"], clock, event["left"] > 0)
 		"enemy_killed":
-			var flying: bool = simulation.state.content.enemies[event["enemy_type"]]["layer"] == "flying"
-			add("feathers" if flying else "sink", event["pos"], clock)
+			var data: Dictionary = simulation.state.content.enemies[event["enemy_type"]]
+			# Only boats sink: who swims leaves a splash.
+			var swims: bool = not data["dive"].is_empty() or not data["segments"].is_empty()
+			add("feathers" if data["layer"] == "flying" else ("splash" if swims else "sink"), event["pos"], clock)
 		"tower_built":
 			add("dust", SimGrid.center(event["cell"]), clock)
 		"tower_upgraded":
