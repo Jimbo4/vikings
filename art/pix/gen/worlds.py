@@ -104,7 +104,7 @@ def bank(top: str, rim: str, front: str, tones: str, height: int = 13, beside: s
                         continue
                     near = distance(mask, x + .5, y + .5, variant=variant) > -3 - _notch(x + y, variant, 5, 1)
                     c.set(x, y, rim if near or not inside(x, y + height + 2) else top)
-        if glow and mask in (3, 7, 11):
+        if glow and mask == 3:  # only where the front is as wide as the tile: at a corner it would fall on dry land
             _lava_fall(c, inside, height, 9 + 6 * variant)
         if beside:
             BESIDE[beside](c, mask, variant)

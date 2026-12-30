@@ -144,7 +144,6 @@ grid = """
 .....qqqqq..............
 .....qqqq...............
 ....qqqqq...............
-....qqqqq...............
 ...qqqqq................
 ..qqqqqq................
 ..qqqqqq................
@@ -163,7 +162,6 @@ ppqqqqqqqqqqqqqqqqqqppp.
 ...pppppppppppppppppp...
 .....ppppppppppppppp....
 .......pppppppppppp.....
-........................
 ........................
 """
 [parts.horn_4]
@@ -254,67 +252,67 @@ swap = { M = "V" }
 fps = 2
 base = [["shadow", 3, 35], ["foot_front", 4, 22], ["foot_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn", 4, 6], ["bell", 13, 15]],
-  [["horn", 4, 7], ["bell", 13, 16]],
+  [["horn", 4, 8], ["bell", 13, 16]],
+  [["horn", 4, 9], ["bell", 13, 17]],
 ]
 [animations.attack_1]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["foot_front", 4, 22], ["foot_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn", 4, 6], ["bell_big", 12, 14]],
-  [["horn", 4, 5], ["bell_big", 12, 13]],
-  [["horn", 4, 6], ["bell_big", 12, 14]],
-  [["horn", 4, 6], ["bell", 13, 15]],
+  [["horn", 4, 8], ["bell_big", 12, 16]],
+  [["horn", 4, 7], ["bell_big", 12, 15]],
+  [["horn", 4, 8], ["bell_big", 12, 16]],
+  [["horn", 4, 8], ["bell", 13, 16]],
 ]
 [animations.idle_2]
 fps = 2
 base = [["shadow", 3, 35], ["foot_2_front", 4, 22], ["foot_2_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn", 4, 6], ["band", 7, 12], ["bell_2", 13, 15]],
-  [["horn", 4, 7], ["band", 7, 13], ["bell_2", 13, 16]],
+  [["horn", 4, 8], ["band", 7, 14], ["bell_2", 13, 16]],
+  [["horn", 4, 9], ["band", 7, 15], ["bell_2", 13, 17]],
 ]
 [animations.attack_2]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["foot_2_front", 4, 22], ["foot_2_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn", 4, 6], ["band", 7, 12], ["bell_big_2", 12, 14]],
-  [["horn", 4, 5], ["band", 7, 11], ["bell_big_2", 12, 13]],
-  [["horn", 4, 6], ["band", 7, 12], ["bell_big_2", 12, 14]],
-  [["horn", 4, 6], ["band", 7, 12], ["bell_2", 13, 15]],
+  [["horn", 4, 8], ["band", 7, 14], ["bell_big_2", 12, 16]],
+  [["horn", 4, 7], ["band", 7, 13], ["bell_big_2", 12, 15]],
+  [["horn", 4, 8], ["band", 7, 14], ["bell_big_2", 12, 16]],
+  [["horn", 4, 8], ["band", 7, 14], ["bell_2", 13, 16]],
 ]
 [animations.idle_3]
 fps = 2
 base = [["shadow", 3, 35], ["foot_3_front", 4, 22], ["foot_3_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn", 4, 6], ["band_3", 7, 12], ["bell_3", 13, 15]],
-  [["horn", 4, 7], ["band_3", 7, 13], ["bell_3", 13, 16]],
+  [["horn", 4, 8], ["band_3", 7, 14], ["bell_3", 13, 16]],
+  [["horn", 4, 9], ["band_3", 7, 15], ["bell_3", 13, 17]],
 ]
 [animations.attack_3]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["foot_3_front", 4, 22], ["foot_3_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn", 4, 6], ["band_3", 7, 12], ["bell_big_3", 12, 14]],
-  [["horn", 4, 5], ["band_3", 7, 11], ["bell_big_3", 12, 13]],
-  [["horn", 4, 6], ["band_3", 7, 12], ["bell_big_3", 12, 14]],
-  [["horn", 4, 6], ["band_3", 7, 12], ["bell_3", 13, 15]],
+  [["horn", 4, 8], ["band_3", 7, 14], ["bell_big_3", 12, 16]],
+  [["horn", 4, 7], ["band_3", 7, 13], ["bell_big_3", 12, 15]],
+  [["horn", 4, 8], ["band_3", 7, 14], ["bell_big_3", 12, 16]],
+  [["horn", 4, 8], ["band_3", 7, 14], ["bell_3", 13, 16]],
 ]
 [animations.idle_4]
 fps = 2
 base = [["shadow", 3, 35], ["foot_4_front", 4, 22], ["foot_4_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn_4", 4, 6], ["band_4", 7, 12], ["bell_4", 13, 15]],
-  [["horn_4", 4, 7], ["band_4", 7, 13], ["bell_4", 13, 16]],
+  [["horn_4", 4, 8], ["band_4", 7, 14], ["bell_4", 13, 16]],
+  [["horn_4", 4, 9], ["band_4", 7, 15], ["bell_4", 13, 17]],
 ]
 [animations.attack_4]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["foot_4_front", 4, 22], ["foot_4_top", 4, 22], ["post", 14, 24]]
 frames = [
-  [["horn_4", 4, 6], ["band_4", 7, 12], ["bell_big_4", 12, 14]],
-  [["horn_4", 4, 5], ["band_4", 7, 11], ["bell_big_4", 12, 13]],
-  [["horn_4", 4, 6], ["band_4", 7, 12], ["bell_big_4", 12, 14]],
-  [["horn_4", 4, 6], ["band_4", 7, 12], ["bell_4", 13, 15]],
+  [["horn_4", 4, 8], ["band_4", 7, 14], ["bell_big_4", 12, 16]],
+  [["horn_4", 4, 7], ["band_4", 7, 13], ["bell_big_4", 12, 15]],
+  [["horn_4", 4, 8], ["band_4", 7, 14], ["bell_big_4", 12, 16]],
+  [["horn_4", 4, 8], ["band_4", 7, 14], ["bell_4", 13, 16]],
 ]

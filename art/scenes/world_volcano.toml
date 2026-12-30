@@ -1,5 +1,4 @@
 # Level 3 in its own world (D-048): cells of 32 px, shown at 3/4 of the scale of the interface.
-next = true
 world = "volcano"
 phase = 1
 unit = 32

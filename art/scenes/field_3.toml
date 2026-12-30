@@ -182,7 +182,7 @@ frame = 1
 sprite = "status_slowed"
 cell = [8.2, 8.7]
 [[effect]]
-sprite = "boulder"
+sprite = "projectiles/boulder"
 cell = [6.7, 13.9]
 [[effect]]
 sprite = "layer_uruz"

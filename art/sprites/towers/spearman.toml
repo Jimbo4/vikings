@@ -38,7 +38,6 @@ oooooooooooooooooooooooo
 oooooooooooooooooooooooo
 oooooooooooooooooooooooo
 oooooooooooooooooooooooo
-oooooooooooooooooooooooo
 .oooooooooooooooooooooo.
 ..oooooooooooooooooooo..
 """
@@ -46,7 +45,6 @@ oooooooooooooooooooooooo
 grid = """
 ..pppppppppppppppppppp..
 .pppppppppppppppppppppp.
-pppppppppppppppppppppppp
 pppppppppppppppppppppppp
 pppppppppppppppppppppppp
 pppppppppppppppppppppppp
@@ -88,7 +86,6 @@ grid = """
 222222222222222222222222
 222222222222222222222222
 222222222222222222222222
-222222222222222222222222
 .2222222222222222222222.
 ..22222222222222222222..
 """
@@ -96,7 +93,6 @@ grid = """
 grid = """
 ..pppppppppppppppppppp..
 .pppppppppppppppppppppp.
-pppppppppppppppppppppppp
 pppppppppppppppppppppppp
 pppppppppppppppppppppppp
 pppppppppppppppppppppppp
@@ -138,7 +134,6 @@ grid = """
 222222222222222222222222
 222222222222222222222222
 222222222222222222222222
-222222222222222222222222
 .2222222222222222222222.
 ..22222222222222222222..
 """
@@ -148,7 +143,6 @@ grid = """
 .jjjjjjjjjjjjjjjjjjjjjj.
 jjjj3333333333333333jjjj
 jjj333333333333333333jjj
-jj33333333333333333333jj
 jj33333333333333333333jj
 jj33333333333333333333jj
 jj33333333333333333333jj
@@ -255,65 +249,65 @@ oo....
 """
 [animations.idle_1]
 fps = 2
-base = [["shadow", 3, 35], ["base_front", 5, 18], ["base_top", 5, 18]]
+base = [["shadow", 3, 35], ["base_front", 5, 19], ["base_top", 5, 19]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 8], ["tip", 22, 3]],
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11], ["pole", 24, 10], ["tip", 22, 5]],
 ]
 [animations.attack_1]
 fps = 10
 loop = false
-base = [["shadow", 3, 35], ["base_front", 5, 18], ["base_top", 5, 18]]
+base = [["shadow", 3, 35], ["base_front", 5, 19], ["base_top", 5, 19]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 17], ["tip", 22, 12]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 6], ["tip", 22, 1]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 18], ["tip", 22, 13]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 7], ["tip", 22, 2]],
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 3, 35], ["base_2_front", 5, 18], ["base_2_top", 5, 18], ["flag", 7, 7]]
+base = [["shadow", 3, 35], ["base_2_front", 5, 19], ["base_2_top", 5, 19], ["flag", 7, 8]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 8], ["tip", 22, 3]],
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11], ["pole", 24, 10], ["tip", 22, 5]],
 ]
 [animations.attack_2]
 fps = 10
 loop = false
-base = [["shadow", 3, 35], ["base_2_front", 5, 18], ["base_2_top", 5, 18], ["flag", 7, 7]]
+base = [["shadow", 3, 35], ["base_2_front", 5, 19], ["base_2_top", 5, 19], ["flag", 7, 8]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 17], ["tip", 22, 12]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 6], ["tip", 22, 1]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 18], ["tip", 22, 13]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 7], ["tip", 22, 2]],
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 3, 35], ["base_3_front", 5, 18], ["base_3_top", 5, 18], ["flag_3", 7, 7]]
+base = [["shadow", 3, 35], ["base_3_front", 5, 19], ["base_3_top", 5, 19], ["flag_3", 7, 8]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 8], ["tip", 22, 3]],
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 9], ["tip", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11], ["pole", 24, 10], ["tip", 22, 5]],
 ]
 [animations.attack_3]
 fps = 10
 loop = false
-base = [["shadow", 3, 35], ["base_3_front", 5, 18], ["base_3_top", 5, 18], ["flag_3", 7, 7]]
+base = [["shadow", 3, 35], ["base_3_front", 5, 19], ["base_3_top", 5, 19], ["flag_3", 7, 8]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 17], ["tip", 22, 12]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet", 12, 9], ["pole", 24, 6], ["tip", 22, 1]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet", 12, 11]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 18], ["tip", 22, 13]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet", 12, 10], ["pole", 24, 7], ["tip", 22, 2]],
 ]
 [animations.idle_4]
 fps = 2
-base = [["shadow", 3, 35], ["base_4_front", 5, 18], ["base_4_top", 5, 18], ["flag_4", 7, 7]]
+base = [["shadow", 3, 35], ["base_4_front", 5, 19], ["base_4_top", 5, 19], ["flag_4", 7, 8]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_4", 12, 9], ["pole", 24, 8], ["tip_4", 22, 3]],
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10], ["pole", 24, 9], ["tip_4", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10], ["pole", 24, 9], ["tip_4", 22, 4]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet_4", 12, 11], ["pole", 24, 10], ["tip_4", 22, 5]],
 ]
 [animations.attack_4]
 fps = 10
 loop = false
-base = [["shadow", 3, 35], ["base_4_front", 5, 18], ["base_4_top", 5, 18], ["flag_4", 7, 7]]
+base = [["shadow", 3, 35], ["base_4_front", 5, 19], ["base_4_top", 5, 19], ["flag_4", 7, 8]]
 frames = [
-  [["legs", 14, 25], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_4", 12, 9], ["pole", 24, 17], ["tip_4", 22, 12]],
-  [["legs", 14, 25], ["body", 13, 20], ["head", 13, 13], ["horns", 11, 7], ["helmet_4", 12, 9], ["pole", 24, 6], ["tip_4", 22, 1]],
+  [["legs", 14, 26], ["body", 13, 22], ["head", 13, 15], ["horns", 11, 9], ["helmet_4", 12, 11]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10], ["pole", 24, 18], ["tip_4", 22, 13]],
+  [["legs", 14, 26], ["body", 13, 21], ["head", 13, 14], ["horns", 11, 8], ["helmet_4", 12, 10], ["pole", 24, 7], ["tip_4", 22, 2]],
 ]

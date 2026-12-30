@@ -26,7 +26,6 @@ grid = """
 .....2222222221111111.....
 .....2222222221111111.....
 .....2222222221111111.....
-.....2222222221111111.....
 ...22222222211111111111...
 ...22222222211111111111...
 ...22222222211111111111...
@@ -34,8 +33,6 @@ grid = """
 ...22222222211111111111...
 ...22222222211111111111...
 ...22222222211111111111...
-...22222222211111111111...
-22222222222222222111111111
 22222222222222222111111111
 22222222222222222111111111
 22222222222222222111111111
@@ -197,57 +194,57 @@ oo....
 """
 [animations.idle_1]
 fps = 0
-base = [["shadow", 3, 35], ["rock", 4, 13]]
+base = [["shadow", 3, 35], ["rock", 4, 16]]
 frames = [
-  [["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_front", 5, 7], ["nest_top", 5, 7], ["egg", 11, 11], ["egg", 17, 12]],
+  [["twig", 3, 12], ["twig", 27, 11, "flip"], ["twig", 3, 19], ["twig", 27, 18, "flip"], ["nest_front", 5, 10], ["nest_top", 5, 10], ["egg", 11, 14], ["egg", 17, 15]],
 ]
 [animations.attack_1]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["rock", 4, 13]]
+base = [["shadow", 3, 35], ["rock", 4, 16]]
 frames = [
-  [["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_front", 5, 8], ["nest_top", 5, 8], ["egg", 11, 12], ["egg", 17, 13]],
-  [["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_front", 5, 7], ["nest_top", 5, 7], ["egg", 11, 11], ["egg", 17, 12]],
+  [["twig", 3, 13], ["twig", 27, 12, "flip"], ["twig", 3, 20], ["twig", 27, 19, "flip"], ["nest_front", 5, 11], ["nest_top", 5, 11], ["egg", 11, 15], ["egg", 17, 16]],
+  [["twig", 3, 12], ["twig", 27, 11, "flip"], ["twig", 3, 19], ["twig", 27, 18, "flip"], ["nest_front", 5, 10], ["nest_top", 5, 10], ["egg", 11, 14], ["egg", 17, 15]],
 ]
 [animations.idle_2]
 fps = 0
-base = [["shadow", 3, 35], ["rock", 4, 13]]
+base = [["shadow", 3, 35], ["rock", 4, 16]]
 frames = [
-  [["flag", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_front", 5, 7], ["nest_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+  [["flag", 25, 4], ["twig", 3, 12], ["twig", 27, 11, "flip"], ["twig", 3, 19], ["twig", 27, 18, "flip"], ["nest_front", 5, 10], ["nest_top", 5, 10], ["egg", 14, 12], ["egg", 11, 14], ["egg", 17, 15]],
 ]
 [animations.attack_2]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["rock", 4, 13]]
+base = [["shadow", 3, 35], ["rock", 4, 16]]
 frames = [
-  [["flag", 25, 1], ["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_front", 5, 8], ["nest_top", 5, 8], ["egg", 14, 10], ["egg", 11, 12], ["egg", 17, 13]],
-  [["flag", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_front", 5, 7], ["nest_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+  [["flag", 25, 4], ["twig", 3, 13], ["twig", 27, 12, "flip"], ["twig", 3, 20], ["twig", 27, 19, "flip"], ["nest_front", 5, 11], ["nest_top", 5, 11], ["egg", 14, 13], ["egg", 11, 15], ["egg", 17, 16]],
+  [["flag", 25, 4], ["twig", 3, 12], ["twig", 27, 11, "flip"], ["twig", 3, 19], ["twig", 27, 18, "flip"], ["nest_front", 5, 10], ["nest_top", 5, 10], ["egg", 14, 12], ["egg", 11, 14], ["egg", 17, 15]],
 ]
 [animations.idle_3]
 fps = 0
-base = [["shadow", 3, 35], ["rock", 4, 13]]
+base = [["shadow", 3, 35], ["rock", 4, 16]]
 frames = [
-  [["flag_3", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_3_front", 5, 7], ["nest_3_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+  [["flag_3", 25, 4], ["twig", 3, 12], ["twig", 27, 11, "flip"], ["twig", 3, 19], ["twig", 27, 18, "flip"], ["nest_3_front", 5, 10], ["nest_3_top", 5, 10], ["egg", 14, 12], ["egg", 11, 14], ["egg", 17, 15]],
 ]
 [animations.attack_3]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["rock", 4, 13]]
+base = [["shadow", 3, 35], ["rock", 4, 16]]
 frames = [
-  [["flag_3", 25, 1], ["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_3_front", 5, 8], ["nest_3_top", 5, 8], ["egg", 14, 10], ["egg", 11, 12], ["egg", 17, 13]],
-  [["flag_3", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_3_front", 5, 7], ["nest_3_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+  [["flag_3", 25, 4], ["twig", 3, 13], ["twig", 27, 12, "flip"], ["twig", 3, 20], ["twig", 27, 19, "flip"], ["nest_3_front", 5, 11], ["nest_3_top", 5, 11], ["egg", 14, 13], ["egg", 11, 15], ["egg", 17, 16]],
+  [["flag_3", 25, 4], ["twig", 3, 12], ["twig", 27, 11, "flip"], ["twig", 3, 19], ["twig", 27, 18, "flip"], ["nest_3_front", 5, 10], ["nest_3_top", 5, 10], ["egg", 14, 12], ["egg", 11, 14], ["egg", 17, 15]],
 ]
 [animations.idle_4]
 fps = 0
-base = [["shadow", 3, 35], ["rock", 4, 13]]
+base = [["shadow", 3, 35], ["rock", 4, 16]]
 frames = [
-  [["flag_4", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_4_front", 5, 7], ["nest_4_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+  [["flag_4", 25, 4], ["twig", 3, 12], ["twig", 27, 11, "flip"], ["twig", 3, 19], ["twig", 27, 18, "flip"], ["nest_4_front", 5, 10], ["nest_4_top", 5, 10], ["egg", 14, 12], ["egg", 11, 14], ["egg", 17, 15]],
 ]
 [animations.attack_4]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["rock", 4, 13]]
+base = [["shadow", 3, 35], ["rock", 4, 16]]
 frames = [
-  [["flag_4", 25, 1], ["twig", 3, 10], ["twig", 27, 9, "flip"], ["twig", 3, 17], ["twig", 27, 16, "flip"], ["nest_4_front", 5, 8], ["nest_4_top", 5, 8], ["egg", 14, 10], ["egg", 11, 12], ["egg", 17, 13]],
-  [["flag_4", 25, 1], ["twig", 3, 9], ["twig", 27, 8, "flip"], ["twig", 3, 16], ["twig", 27, 15, "flip"], ["nest_4_front", 5, 7], ["nest_4_top", 5, 7], ["egg", 14, 9], ["egg", 11, 11], ["egg", 17, 12]],
+  [["flag_4", 25, 4], ["twig", 3, 13], ["twig", 27, 12, "flip"], ["twig", 3, 20], ["twig", 27, 19, "flip"], ["nest_4_front", 5, 11], ["nest_4_top", 5, 11], ["egg", 14, 13], ["egg", 11, 15], ["egg", 17, 16]],
+  [["flag_4", 25, 4], ["twig", 3, 12], ["twig", 27, 11, "flip"], ["twig", 3, 19], ["twig", 27, 18, "flip"], ["nest_4_front", 5, 10], ["nest_4_top", 5, 10], ["egg", 14, 12], ["egg", 11, 14], ["egg", 17, 15]],
 ]

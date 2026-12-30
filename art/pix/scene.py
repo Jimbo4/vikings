@@ -116,7 +116,7 @@ class Scene:
     def shot(self, spec: dict) -> None:
         """A shot from its body and runes: the reference for how the game must stack them."""
         runes, angle, seed = spec.get("runes", []), spec.get("angle", 0), spec.get("seed", 0)
-        layers = [spec["shot"] if name == "body" else f"layer_{name}"
+        layers = ["projectiles/" + (spec["shot"] if name == "body" else f"layer_{name}")
                   for name in SHOT_ORDER if name == "body" or name in runes]
         x, y = spec["at"]
         for turn in (-FAN, 0, FAN) if "berkano" in runes else (0,):

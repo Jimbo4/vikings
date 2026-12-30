@@ -69,10 +69,6 @@ BBBBBBBBBBBBBBBBBBBBBBBBBB
 BBBBBBBBBBBBBBBBBBBBBBBBBB
 BBBBBBBBBBBBBBBBBBBBBBBBBB
 BBBBBBBBBBBBBBBBBBBBBBBBBB
-BBBBBBBBBBBBBBBBBBBBBBBBBB
-BBBBBBBBBBBBBBBBBBBBBBBBBB
-BBBBBBBBBBBBBBBBBBBBBBBBBB
-BBBBBBBBBBBBBBBBBBBBBBBBBB
 .BBBBBBBBBBBBBBBBBBBBBBBB.
 ..BBBBBBBBBBBBBBBBBBBBBB..
 ......BBBBBBBBBBBBBB......
@@ -152,47 +148,47 @@ frames = [
 fps = 2
 base = [["shadow", 3, 35], ["trunk", 11, 28], ["eye", 14, 31], ["eye", 18, 31], ["mouth", 15, 34], ["ribbon", 12, 36]]
 frames = [
-  [["crown_2", 4, 5], ["acorn", 7, 23], ["acorn", 23, 22]],
-  [["crown_2", 4, 6], ["acorn", 7, 24], ["acorn", 23, 23]],
+  [["crown_2", 4, 9], ["acorn", 7, 23], ["acorn", 23, 22]],
+  [["crown_2", 4, 10], ["acorn", 7, 24], ["acorn", 23, 23]],
 ]
 [animations.attack_2]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["trunk", 11, 28], ["eye", 14, 31], ["eye", 18, 31], ["mouth", 15, 34], ["ribbon", 12, 36]]
 frames = [
-  [["crown_2", 4, 6], ["acorn", 7, 24], ["acorn", 23, 23], ["leaf", 2, 4], ["leaf", 28, 8, "flip"]],
-  [["crown_2", 4, 5], ["acorn", 7, 23], ["acorn", 23, 22], ["leaf", 1, 1], ["leaf", 30, 3, "flip"]],
-  [["crown_2", 4, 5], ["acorn", 7, 23], ["acorn", 23, 22]],
+  [["crown_2", 4, 10], ["acorn", 7, 24], ["acorn", 23, 23], ["leaf", 2, 4], ["leaf", 28, 8, "flip"]],
+  [["crown_2", 4, 9], ["acorn", 7, 23], ["acorn", 23, 22], ["leaf", 1, 1], ["leaf", 30, 3, "flip"]],
+  [["crown_2", 4, 9], ["acorn", 7, 23], ["acorn", 23, 22]],
 ]
 [animations.idle_3]
 fps = 2
 base = [["shadow", 3, 35], ["trunk", 11, 28], ["eye", 14, 31], ["eye", 18, 31], ["mouth", 15, 34], ["ribbon_3", 12, 36]]
 frames = [
-  [["crown_3", 4, 5], ["acorn", 7, 23], ["acorn", 23, 22]],
-  [["crown_3", 4, 6], ["acorn", 7, 24], ["acorn", 23, 23]],
+  [["crown_3", 4, 9], ["acorn", 7, 23], ["acorn", 23, 22]],
+  [["crown_3", 4, 10], ["acorn", 7, 24], ["acorn", 23, 23]],
 ]
 [animations.attack_3]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["trunk", 11, 28], ["eye", 14, 31], ["eye", 18, 31], ["mouth", 15, 34], ["ribbon_3", 12, 36]]
 frames = [
-  [["crown_3", 4, 6], ["acorn", 7, 24], ["acorn", 23, 23], ["leaf_3", 2, 4], ["leaf_3", 28, 8, "flip"]],
-  [["crown_3", 4, 5], ["acorn", 7, 23], ["acorn", 23, 22], ["leaf_3", 1, 1], ["leaf_3", 30, 3, "flip"]],
-  [["crown_3", 4, 5], ["acorn", 7, 23], ["acorn", 23, 22]],
+  [["crown_3", 4, 10], ["acorn", 7, 24], ["acorn", 23, 23], ["leaf_3", 2, 4], ["leaf_3", 28, 8, "flip"]],
+  [["crown_3", 4, 9], ["acorn", 7, 23], ["acorn", 23, 22], ["leaf_3", 1, 1], ["leaf_3", 30, 3, "flip"]],
+  [["crown_3", 4, 9], ["acorn", 7, 23], ["acorn", 23, 22]],
 ]
 [animations.idle_4]
 fps = 2
 base = [["shadow", 3, 35], ["trunk", 11, 28], ["eye", 14, 31], ["eye", 18, 31], ["mouth", 15, 34], ["ribbon_4", 12, 36]]
 frames = [
-  [["crown_4", 4, 5], ["acorn_4", 7, 23], ["acorn_4", 23, 22]],
-  [["crown_4", 4, 6], ["acorn_4", 7, 24], ["acorn_4", 23, 23]],
+  [["crown_4", 4, 9], ["acorn_4", 7, 23], ["acorn_4", 23, 22]],
+  [["crown_4", 4, 10], ["acorn_4", 7, 24], ["acorn_4", 23, 23]],
 ]
 [animations.attack_4]
 fps = 10
 loop = false
 base = [["shadow", 3, 35], ["trunk", 11, 28], ["eye", 14, 31], ["eye", 18, 31], ["mouth", 15, 34], ["ribbon_4", 12, 36]]
 frames = [
-  [["crown_4", 4, 6], ["acorn_4", 7, 24], ["acorn_4", 23, 23], ["leaf_4", 2, 4], ["leaf_4", 28, 8, "flip"]],
-  [["crown_4", 4, 5], ["acorn_4", 7, 23], ["acorn_4", 23, 22], ["leaf_4", 1, 1], ["leaf_4", 30, 3, "flip"]],
-  [["crown_4", 4, 5], ["acorn_4", 7, 23], ["acorn_4", 23, 22]],
+  [["crown_4", 4, 10], ["acorn_4", 7, 24], ["acorn_4", 23, 23], ["leaf_4", 2, 4], ["leaf_4", 28, 8, "flip"]],
+  [["crown_4", 4, 9], ["acorn_4", 7, 23], ["acorn_4", 23, 22], ["leaf_4", 1, 1], ["leaf_4", 30, 3, "flip"]],
+  [["crown_4", 4, 9], ["acorn_4", 7, 23], ["acorn_4", 23, 22]],
 ]

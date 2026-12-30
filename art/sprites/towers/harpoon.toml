@@ -35,9 +35,6 @@ oooooooooooooooooooooooo
 oooooooooooooooooooooooo
 oooooooooooooooooooooooo
 oooooooooooooooooooooooo
-oooooooooooooooooooooooo
-oooooooooooooooooooooooo
-oooooooooooooooooooooooo
 .oooooooooooooooooooooo.
 ..oooooooooooooooooooo..
 """
@@ -52,11 +49,8 @@ pppppppppppppppppppppppp
 pppppppppppppppppppppppp
 pppppppppppppppppppppppp
 pppppppppppppppppppppppp
-pppppppppppppppppppppppp
-pppppppppppppppppppppppp
 .pppppppppppppppppppppp.
 ..pppppppppppppppppppp..
-........................
 ........................
 ........................
 ........................
@@ -70,9 +64,6 @@ pppppppppppppppppppppppp
 grid = """
 ..22222222222222222222..
 .2222222222222222222222.
-222222222222222222222222
-222222222222222222222222
-222222222222222222222222
 222222222222222222222222
 222222222222222222222222
 222222222222222222222222
@@ -102,11 +93,8 @@ grid = """
 333333333333333333333333
 333333333333333333333333
 333333333333333333333333
-333333333333333333333333
-333333333333333333333333
 .3333333333333333333333.
 ..33333333333333333333..
-........................
 ........................
 ........................
 ........................
@@ -135,9 +123,6 @@ grid = """
 222222222222222222222222
 222222222222222222222222
 222222222222222222222222
-222222222222222222222222
-222222222222222222222222
-222222222222222222222222
 .2222222222222222222222.
 ..22222222222222222222..
 """
@@ -151,13 +136,10 @@ jj33333333333333333333jj
 jj33333333333333333333jj
 jj33333333333333333333jj
 jj33333333333333333333jj
-jj33333333333333333333jj
 jjj333333333333333333jjj
 jjjj3333333333333333jjjj
 .jjjjjjjjjjjjjjjjjjjjjj.
 ..jjjjjjjjjjjjjjjjjjjj..
-........................
-........................
 ........................
 ........................
 ........................
@@ -333,61 +315,61 @@ like = "bow"
 swap = { n = "V" }
 [animations.idle_1]
 fps = 2
-base = [["shadow", 3, 35], ["base_front", 5, 19], ["base_top", 5, 19], ["coil", 3, 33]]
+base = [["shadow", 3, 35], ["base_front", 5, 22], ["base_top", 5, 22], ["coil", 3, 33]]
 frames = [
-  [["stock", 5, 19], ["string", 13, 11], ["bow", 13, 8], ["shaft", 4, 20], ["barb", 25, 17]],
+  [["stock", 5, 22], ["string", 13, 14], ["bow", 13, 11], ["shaft", 4, 23], ["barb", 25, 20]],
 ]
 [animations.attack_1]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["base_front", 5, 19], ["base_top", 5, 19], ["coil", 3, 33]]
+base = [["shadow", 3, 35], ["base_front", 5, 22], ["base_top", 5, 22], ["coil", 3, 33]]
 frames = [
-  [["stock", 3, 19], ["string_2", 11, 11], ["bow", 11, 8], ["rope", 14, 20]],
-  [["stock", 4, 19], ["string_2", 12, 11], ["bow", 12, 8], ["rope", 15, 20]],
-  [["stock", 5, 19], ["string", 13, 11], ["bow", 13, 8], ["shaft", 2, 20], ["barb", 21, 17]],
+  [["stock", 3, 22], ["string_2", 11, 14], ["bow", 11, 11], ["rope", 14, 23]],
+  [["stock", 4, 22], ["string_2", 12, 14], ["bow", 12, 11], ["rope", 15, 23]],
+  [["stock", 5, 22], ["string", 13, 14], ["bow", 13, 11], ["shaft", 2, 23], ["barb", 21, 20]],
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 3, 35], ["base_2_front", 5, 19], ["base_2_top", 5, 19], ["flag", 4, 4], ["coil", 3, 33]]
+base = [["shadow", 3, 35], ["base_2_front", 5, 22], ["base_2_top", 5, 22], ["flag", 4, 7], ["coil", 3, 33]]
 frames = [
-  [["stock", 5, 19], ["string", 13, 11], ["bow_2", 13, 8], ["shaft", 4, 20], ["barb", 25, 17]],
+  [["stock", 5, 22], ["string", 13, 14], ["bow_2", 13, 11], ["shaft", 4, 23], ["barb", 25, 20]],
 ]
 [animations.attack_2]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["base_2_front", 5, 19], ["base_2_top", 5, 19], ["flag", 4, 4], ["coil", 3, 33]]
+base = [["shadow", 3, 35], ["base_2_front", 5, 22], ["base_2_top", 5, 22], ["flag", 4, 7], ["coil", 3, 33]]
 frames = [
-  [["stock", 3, 19], ["string_2", 11, 11], ["bow_2", 11, 8], ["rope", 14, 20]],
-  [["stock", 4, 19], ["string_2", 12, 11], ["bow_2", 12, 8], ["rope", 15, 20]],
-  [["stock", 5, 19], ["string", 13, 11], ["bow_2", 13, 8], ["shaft", 2, 20], ["barb", 21, 17]],
+  [["stock", 3, 22], ["string_2", 11, 14], ["bow_2", 11, 11], ["rope", 14, 23]],
+  [["stock", 4, 22], ["string_2", 12, 14], ["bow_2", 12, 11], ["rope", 15, 23]],
+  [["stock", 5, 22], ["string", 13, 14], ["bow_2", 13, 11], ["shaft", 2, 23], ["barb", 21, 20]],
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 3, 35], ["base_3_front", 5, 19], ["base_3_top", 5, 19], ["flag_3", 4, 4], ["coil", 3, 33]]
+base = [["shadow", 3, 35], ["base_3_front", 5, 22], ["base_3_top", 5, 22], ["flag_3", 4, 7], ["coil", 3, 33]]
 frames = [
-  [["stock", 5, 19], ["string", 13, 11], ["bow_3", 13, 8], ["shaft", 4, 20], ["barb", 25, 17]],
+  [["stock", 5, 22], ["string", 13, 14], ["bow_3", 13, 11], ["shaft", 4, 23], ["barb", 25, 20]],
 ]
 [animations.attack_3]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["base_3_front", 5, 19], ["base_3_top", 5, 19], ["flag_3", 4, 4], ["coil", 3, 33]]
+base = [["shadow", 3, 35], ["base_3_front", 5, 22], ["base_3_top", 5, 22], ["flag_3", 4, 7], ["coil", 3, 33]]
 frames = [
-  [["stock", 3, 19], ["string_2", 11, 11], ["bow_3", 11, 8], ["rope", 14, 20]],
-  [["stock", 4, 19], ["string_2", 12, 11], ["bow_3", 12, 8], ["rope", 15, 20]],
-  [["stock", 5, 19], ["string", 13, 11], ["bow_3", 13, 8], ["shaft", 2, 20], ["barb", 21, 17]],
+  [["stock", 3, 22], ["string_2", 11, 14], ["bow_3", 11, 11], ["rope", 14, 23]],
+  [["stock", 4, 22], ["string_2", 12, 14], ["bow_3", 12, 11], ["rope", 15, 23]],
+  [["stock", 5, 22], ["string", 13, 14], ["bow_3", 13, 11], ["shaft", 2, 23], ["barb", 21, 20]],
 ]
 [animations.idle_4]
 fps = 2
-base = [["shadow", 3, 35], ["base_4_front", 5, 19], ["base_4_top", 5, 19], ["flag_4", 4, 4], ["coil", 3, 33]]
+base = [["shadow", 3, 35], ["base_4_front", 5, 22], ["base_4_top", 5, 22], ["flag_4", 4, 7], ["coil", 3, 33]]
 frames = [
-  [["stock", 5, 19], ["string", 13, 11], ["bow_4", 13, 8], ["shaft", 4, 20], ["barb_4", 25, 17]],
+  [["stock", 5, 22], ["string", 13, 14], ["bow_4", 13, 11], ["shaft", 4, 23], ["barb_4", 25, 20]],
 ]
 [animations.attack_4]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["base_4_front", 5, 19], ["base_4_top", 5, 19], ["flag_4", 4, 4], ["coil", 3, 33]]
+base = [["shadow", 3, 35], ["base_4_front", 5, 22], ["base_4_top", 5, 22], ["flag_4", 4, 7], ["coil", 3, 33]]
 frames = [
-  [["stock", 3, 19], ["string_2", 11, 11], ["bow_4", 11, 8], ["rope", 14, 20]],
-  [["stock", 4, 19], ["string_2", 12, 11], ["bow_4", 12, 8], ["rope", 15, 20]],
-  [["stock", 5, 19], ["string", 13, 11], ["bow_4", 13, 8], ["shaft", 2, 20], ["barb_4", 21, 17]],
+  [["stock", 3, 22], ["string_2", 11, 14], ["bow_4", 11, 11], ["rope", 14, 23]],
+  [["stock", 4, 22], ["string_2", 12, 14], ["bow_4", 12, 11], ["rope", 15, 23]],
+  [["stock", 5, 22], ["string", 13, 14], ["bow_4", 13, 11], ["shaft", 2, 23], ["barb_4", 21, 20]],
 ]

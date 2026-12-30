@@ -1,0 +1,46 @@
+{
+  "frame": [
+    68,
+    90
+  ],
+  "pivot": [
+    34,
+    58
+  ],
+  "animations": {
+    "tall": {
+      "from": 0,
+      "count": 4,
+      "fps": 0,
+      "loop": false
+    },
+    "low": {
+      "from": 4,
+      "count": 4,
+      "fps": 0,
+      "loop": false
+    }
+  },
+  "mounts": [
+    [
+      34,
+      13
+    ],
+    [
+      34,
+      13
+    ],
+    [
+      34,
+      13
+    ],
+    [
+      34,
+      13
+    ],
+    null,
+    null,
+    null,
+    null
+  ]
+}

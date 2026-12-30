@@ -1,0 +1,54 @@
+{
+  "frame": [
+    32,
+    32
+  ],
+  "pivot": [
+    16,
+    16
+  ],
+  "animations": {
+    "whole": {
+      "from": 0,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "crack": {
+      "from": 16,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "melt_0": {
+      "from": 32,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "melt_1": {
+      "from": 48,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "melt_2": {
+      "from": 64,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "melt_3": {
+      "from": 80,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    },
+    "trace": {
+      "from": 96,
+      "count": 16,
+      "fps": 0,
+      "loop": false
+    }
+  }
+}

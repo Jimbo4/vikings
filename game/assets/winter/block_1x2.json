@@ -1,0 +1,24 @@
+{
+  "frame": [
+    36,
+    90
+  ],
+  "pivot": [
+    18,
+    58
+  ],
+  "animations": {
+    "tall": {
+      "from": 0,
+      "count": 4,
+      "fps": 0,
+      "loop": false
+    },
+    "low": {
+      "from": 4,
+      "count": 4,
+      "fps": 0,
+      "loop": false
+    }
+  }
+}

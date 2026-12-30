@@ -27,10 +27,6 @@ grid = """
 .oooooooooooooooooooo.
 oooooooooooooooooooooo
 oooooooooooooooooooooo
-oooooooooooooooooooooo
-oooooooooooooooooooooo
-oooooooooooooooooooooo
-oooooooooooooooooooooo
 2oooooooooooooooooooo2
 22oooooooooooooooooo22
 o222oooooooooooooo222o
@@ -57,14 +53,10 @@ grid = """
 pppppppppppppppppppppp
 pppppppppppppppppppppp
 pppppppppppppppppppppp
-pppppppppppppppppppppp
 .pppppppppppppppppppp.
 ..pppppppppppppppppp..
 ....pppppppppppppp....
 .......pppppppp.......
-......................
-......................
-......................
 ......................
 ......................
 ......................
@@ -97,10 +89,6 @@ grid = """
 2222222222222222222222
 2222222222222222222222
 2222222222222222222222
-2222222222222222222222
-2222222222222222222222
-2222222222222222222222
-2222222222222222222222
 .22222222222222222222.
 ..222222222222222222..
 ....22222222222222....
@@ -115,14 +103,10 @@ grid = """
 3333333333333333333333
 3333333333333333333333
 3333333333333333333333
-3333333333333333333333
 .33333333333333333333.
 ..333333333333333333..
 ....33333333333333....
 .......33333333.......
-......................
-......................
-......................
 ......................
 ......................
 ......................
@@ -155,10 +139,6 @@ grid = """
 2222222222222222222222
 2222222222222222222222
 2222222222222222222222
-2222222222222222222222
-2222222222222222222222
-2222222222222222222222
-2222222222222222222222
 .22222222222222222222.
 ..222222222222222222..
 ....22222222222222....
@@ -172,15 +152,11 @@ grid = """
 .jjjjj3333333333jjjjj.
 jjjj33333333333333jjjj
 jjj3333333333333333jjj
-jjj3333333333333333jjj
 jjjj33333333333333jjjj
 .jjjjj3333333333jjjjj.
 ..jjjjjjj3333jjjjjjj..
 ....jjjjjjjjjjjjjj....
 .......jjjjjjjj.......
-......................
-......................
-......................
 ......................
 ......................
 ......................
@@ -287,73 +263,73 @@ oo....
 """
 [animations.idle_1]
 fps = 2
-base = [["shadow", 3, 35], ["base_front", 6, 13], ["base_top", 6, 13]]
+base = [["shadow", 3, 35], ["base_front", 6, 17], ["base_top", 6, 17]]
 over = []
 frames = [
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11]],
-  [["legs", 14, 20], ["body", 13, 16], ["head", 13, 9], ["hood", 11, 6], ["bow", 22, 12]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 22, 15]],
+  [["legs", 14, 24], ["body", 13, 20], ["head", 13, 13], ["hood", 11, 10], ["bow", 22, 16]],
 ]
 [animations.attack_1]
 fps = 10
 loop = false
-base = [["shadow", 3, 35], ["base_front", 6, 13], ["base_top", 6, 13]]
+base = [["shadow", 3, 35], ["base_front", 6, 17], ["base_top", 6, 17]]
 over = []
 frames = [
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 24, 11]],
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 21, 11], ["arrow", 20, 15]],
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11], ["arrow", 21, 15]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 24, 15]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 21, 15], ["arrow", 20, 19]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 22, 15], ["arrow", 21, 19]],
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 3, 35], ["base_2_front", 6, 13], ["base_2_top", 6, 13], ["flag", 7, 1]]
-over = [["merlon", 7, 20], ["merlon", 15, 23], ["merlon", 23, 20]]
+base = [["shadow", 3, 35], ["base_2_front", 6, 17], ["base_2_top", 6, 17], ["flag", 7, 5]]
+over = [["merlon", 7, 24], ["merlon", 15, 27], ["merlon", 23, 24]]
 frames = [
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11]],
-  [["legs", 14, 20], ["body", 13, 16], ["head", 13, 9], ["hood", 11, 6], ["bow", 22, 12]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 22, 15]],
+  [["legs", 14, 24], ["body", 13, 20], ["head", 13, 13], ["hood", 11, 10], ["bow", 22, 16]],
 ]
 [animations.attack_2]
 fps = 10
 loop = false
-base = [["shadow", 3, 35], ["base_2_front", 6, 13], ["base_2_top", 6, 13], ["flag", 7, 1]]
-over = [["merlon", 7, 20], ["merlon", 15, 23], ["merlon", 23, 20]]
+base = [["shadow", 3, 35], ["base_2_front", 6, 17], ["base_2_top", 6, 17], ["flag", 7, 5]]
+over = [["merlon", 7, 24], ["merlon", 15, 27], ["merlon", 23, 24]]
 frames = [
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 24, 11]],
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 21, 11], ["arrow", 20, 15]],
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11], ["arrow", 21, 15]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 24, 15]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 21, 15], ["arrow", 20, 19]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 22, 15], ["arrow", 21, 19]],
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 3, 35], ["base_3_front", 6, 13], ["base_3_top", 6, 13], ["flag_3", 7, 1]]
-over = [["merlon_3", 7, 20], ["merlon_3", 15, 23], ["merlon_3", 23, 20]]
+base = [["shadow", 3, 35], ["base_3_front", 6, 17], ["base_3_top", 6, 17], ["flag_3", 7, 5]]
+over = [["merlon_3", 7, 24], ["merlon_3", 15, 27], ["merlon_3", 23, 24]]
 frames = [
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11]],
-  [["legs", 14, 20], ["body", 13, 16], ["head", 13, 9], ["hood", 11, 6], ["bow", 22, 12]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 22, 15]],
+  [["legs", 14, 24], ["body", 13, 20], ["head", 13, 13], ["hood", 11, 10], ["bow", 22, 16]],
 ]
 [animations.attack_3]
 fps = 10
 loop = false
-base = [["shadow", 3, 35], ["base_3_front", 6, 13], ["base_3_top", 6, 13], ["flag_3", 7, 1]]
-over = [["merlon_3", 7, 20], ["merlon_3", 15, 23], ["merlon_3", 23, 20]]
+base = [["shadow", 3, 35], ["base_3_front", 6, 17], ["base_3_top", 6, 17], ["flag_3", 7, 5]]
+over = [["merlon_3", 7, 24], ["merlon_3", 15, 27], ["merlon_3", 23, 24]]
 frames = [
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 24, 11]],
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 21, 11], ["arrow", 20, 15]],
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11], ["arrow", 21, 15]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 24, 15]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 21, 15], ["arrow", 20, 19]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 22, 15], ["arrow", 21, 19]],
 ]
 [animations.idle_4]
 fps = 2
-base = [["shadow", 3, 35], ["base_4_front", 6, 13], ["base_4_top", 6, 13], ["flag_4", 7, 1]]
-over = [["merlon_4", 7, 20], ["merlon_4", 15, 23], ["merlon_4", 23, 20]]
+base = [["shadow", 3, 35], ["base_4_front", 6, 17], ["base_4_top", 6, 17], ["flag_4", 7, 5]]
+over = [["merlon_4", 7, 24], ["merlon_4", 15, 27], ["merlon_4", 23, 24]]
 frames = [
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11]],
-  [["legs", 14, 20], ["body", 13, 16], ["head", 13, 9], ["hood", 11, 6], ["bow", 22, 12]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 22, 15]],
+  [["legs", 14, 24], ["body", 13, 20], ["head", 13, 13], ["hood", 11, 10], ["bow", 22, 16]],
 ]
 [animations.attack_4]
 fps = 10
 loop = false
-base = [["shadow", 3, 35], ["base_4_front", 6, 13], ["base_4_top", 6, 13], ["flag_4", 7, 1]]
-over = [["merlon_4", 7, 20], ["merlon_4", 15, 23], ["merlon_4", 23, 20]]
+base = [["shadow", 3, 35], ["base_4_front", 6, 17], ["base_4_top", 6, 17], ["flag_4", 7, 5]]
+over = [["merlon_4", 7, 24], ["merlon_4", 15, 27], ["merlon_4", 23, 24]]
 frames = [
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 24, 11]],
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 21, 11], ["arrow", 20, 15]],
-  [["legs", 14, 20], ["body", 13, 15], ["head", 13, 8], ["hood", 11, 5], ["bow", 22, 11], ["arrow", 21, 15]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 24, 15]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 21, 15], ["arrow", 20, 19]],
+  [["legs", 14, 24], ["body", 13, 19], ["head", 13, 12], ["hood", 11, 9], ["bow", 22, 15], ["arrow", 21, 19]],
 ]

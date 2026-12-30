@@ -6,193 +6,178 @@ body = ["wing", "wing_up", "wing_low", "back", "back_side", "head", "head_up", "
 [parts.shadow]
 outline = ""
 grid = """
-.......~~~~~~~~~~~~.......
-...~~~~~~~~~~~~~~~~~~~~...
-.~~~~~~~~~~~~~~~~~~~~~~~~.
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-.~~~~~~~~~~~~~~~~~~~~~~~~.
-...~~~~~~~~~~~~~~~~~~~~...
-.......~~~~~~~~~~~~.......
+.....~~~~~~~~~~.....
+..~~~~~~~~~~~~~~~~..
+.~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~.
+..~~~~~~~~~~~~~~~~..
+.....~~~~~~~~~~.....
 """
 [parts.wing]
 grid = """
-..............V
-............VVV
-..........VVVVV
-........VVVVVVV
-......VVVVVVVVV
-...VVVVVVVVVVVV
-.VVVVVVVVVVVVVV
-VVVVVVVVVVVVVVV
-VVVVVVVVVVVVVVV
-VVVVVUUUUUUUUUU
-.UUUU.UUUU.UUUU
-.UUUU.UUUU.UU..
-.UUUU.UUUU.UU..
+........V
+.......VV
+......VVV
+.....VVVV
+....VVVVV
+..VVVVVVV
+.VVVVVVVV
+VVVVVVVVV
+VVVUUUUUU
+.UU.UU.UU
+.UU.UU.U.
+.UU.UU.U.
 """
 [parts.wing_up]
 grid = """
-...........V
-..........VV
-.........VVV
-........VVVV
-.......VVVVV
-......VVVVVV
-.....VVVVVVV
-....VVVVVVVV
-...VVVUUUUUU
-.UUUUU.UUUUU
-.UUUUU.UUU..
-.UUUUU.UUU..
+........V
+........V
+.......VV
+......VVV
+.....VVVV
+....VVVVV
+...VVVVVV
+...VVVVVV
+..VVUUUUU
+.UUU.UUUU
+.UUU.UUU.
 """
 [parts.wing_low]
 grid = """
-............V
-.......VVVVVV
-..VVVVVVVVVVV
-VVVVVVVVVVVVV
-VVVVVVVVVVVVV
-VVVVVVVVVVVVV
-VVVVVVVVVVVVV
-VVVVVVVVVVVUU
-.UUUU.UUU.UUU
-.UUUU.UUU.U..
-.UUUU.UUU.U..
+........V
+.....VVVV
+..VVVVVVV
+VVVVVVVVV
+VVVVVVVVV
+VVVVVVVVV
+VVVVVVVVV
+VVVVVVVVV
+.UU.UU.V.
+.UU.UU...
+.UU.UU...
 """
 [parts.back]
 grid = """
-....VVVV....
-...VVVVVV...
-..VVVVVVVV..
-.VVVVVVVVVV.
-.VVVVVVVVVV.
-VVVVVVVVVVVV
-VVVVVVVVVVVV
-VVVVVVVVVVVV
-VVVVVVVVVVVV
-VVVVVVVVVVVV
-VVVVVVVVVVVV
-VVVVVVVVVVVV
-.VVVVVVVVVV.
-.VVVVVVVVVV.
-..VVVVVVVV..
-...VVVVVV...
-....VVVV....
+....VV....
+...VVVV...
+..VVVVVV..
+.VVVVVVVV.
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+VVVVVVVVVV
+.VVVVVVVV.
+..VVVVVV..
+...VVVV...
+....VV....
 """
 [parts.back_side]
 grid = """
-......VVVVVVVV......
-...VVVVVVVVVVVVVV...
-..VVVVVVVVVVVVVVVV..
-.VVVVVVVVVVVVVVVVVV.
-UVVVVVVVVVVVVVVVVVVU
-UUVVVVVVVVVVVVVVVVUU
-UUUVVVVVVVVVVVVVVUUU
-.UUUUUVVVVVVVVUUUUU.
-..UUUUUUUUUUUUUUUU..
-...UUUUUUUUUUUUUU...
-......UUUUUUUU......
+....VVVVVV....
+..VVVVVVVVVV..
+.VVVVVVVVVVVV.
+UVVVVVVVVVVVVU
+UUVVVVVVVVVVUU
+UUUVVVVVVVVUUU
+.UUUVVVVVVUUU.
+..UUUUUUUUUU..
+...UUUUUUUU...
+....UUUUUU....
 """
 [parts.tail]
 grid = """
-UUUUUUUU
-UUUUUUUU
-UUUUUUUU
-UUUUUUUU
-UUUUUUUU
-.UUUUUU.
-..UUUU..
+UUUUUU
+UUUUUU
+UUUUUU
+UUUUUU
+.UUUU.
+..UU..
 """
 [parts.tail_side]
 grid = """
-UUUUU....
-UUUUUUUUU
-UUUUUUUUU
-UUUUUUUUU
-UUUUUUUUU
-UUUUUUUUU
-UUUUU....
+UUUU...
+UUUUUUU
+UUUUUUU
+UUUUUUU
+UUUUUUU
+UUUUUUU
+UUUU...
 """
 [parts.far]
 grid = """
-UUUVVV.......
-.UUUVV.......
-.UUUVVVVV....
-..UUVVVVV....
-..UUUVVVVV...
-...UUVVVVV...
-...UUUVVVVV..
-....UUVVVVV..
-....UUUVVVVV.
-.....UUVVVVV.
-.....UUUVVVVV
-......UUVVVVV
+UUVVV.....
+.UUVV.....
+.UUVVV....
+.UUUVVV...
+..UUVVV...
+..UUUVVV..
+...UUVVV..
+...UUUVVV.
+....UUVVV.
+.....UVVVV
 """
 [parts.far_up]
 grid = """
-UUUVVV.......
-.UUUVV.......
-..UUVVVVV....
-..UUUVVVVV...
-...UUUVVVV...
-....UUVVVVV..
-....UUUVVVVV.
-.....UUVVVVV.
-.....UUUVVVVV
+UUUVVV....
+.UUUVV....
+..UUVVV...
+..UUUVVV..
+...UUUVV..
+....UUVVV.
+.....UVVV.
+.....UUVVV
 """
 [parts.far_low]
 grid = """
-UUUVVV.......
-.UUUVV.......
-..UUVVVVV....
-..UUUVVVVV...
-...UUVVVVV...
-...UUUVVVVV..
-....UUVVVVV..
-....UUUVVVVV.
-.....UUVVVVV.
-.....UUUVVVVV
+UUVVV.....
+.UUVV.....
+.UUVVVV...
+..UUVVV...
+..UUUVVV..
+...UUVVV..
+...UUUVVV.
+....UUVVV.
+....UUVVVV
 """
 [parts.near]
 grid = """
-......UUVVVVV
-.....UUUVVVVV
-.....UUVVVVV.
-....UUUVVVVV.
-....UUVVVVV..
-...UUUVVVVV..
-...UUVVVVV...
-..UUUVVVVV...
-..UUVVVVV....
-.UUUVVVVV....
-.UUUVV.......
-UUUVVV.......
+.....UVVVV
+....UUVVVV
+...UUVVVV.
+...UUVVVV.
+..UUUVVVV.
+..UUVVVV..
+.UUUVVVV..
+.UUVVVV...
+.UUVV.....
+UUVVV.....
 """
 [parts.near_up]
 grid = """
-.....UUUVVVVV
-.....UUVVVVV.
-....UUUVVVVV.
-....UUVVVVV..
-...UUUVVVV...
-..UUUVVVVV...
-..UUVVVVV....
-.UUUVV.......
-UUUVVV.......
+.....UUVVV
+....UUVVV.
+....UUVVV.
+...UUUVV..
+..UUUVVV..
+..UUVVV...
+.UUUVV....
+UUUVVV....
 """
 [parts.near_low]
 grid = """
-.....UUUVVVVV
-.....UUVVVVV.
-....UUUVVVVV.
-....UUVVVVV..
-...UUUVVVVV..
-...UUVVVVV...
-..UUUVVVVV...
-..UUVVVVV....
-.UUUVV.......
-UUUVVV.......
+.....UUVVV
+....UUVVV.
+....UUVVV.
+...UUUVVV.
+...UUVVV..
+..UUUVVV..
+..UUVVV...
+.UUUVV....
+UUUVVV....
 """
 [parts.head]
 grid = """
@@ -238,24 +223,24 @@ jjj..
 [animations.down]
 fps = 8
 frames = [
-  [["shadow", 10, 50], ["tail", 19, 6], ["wing_up", 7, 9], ["wing_up", 27, 9, "flip"], ["back", 17, 9], ["head", 19, 21], ["beak", 21, 27]],
-  [["shadow", 10, 50], ["tail", 19, 5], ["wing", 4, 8], ["wing", 27, 8, "flip"], ["back", 17, 8], ["head", 19, 20], ["beak", 21, 26]],
-  [["shadow", 10, 50], ["tail", 19, 4], ["wing_low", 6, 10], ["wing_low", 27, 10, "flip"], ["back", 17, 7], ["head", 19, 19], ["beak", 21, 25]],
-  [["shadow", 10, 50], ["tail", 19, 5], ["wing", 4, 8], ["wing", 27, 8, "flip"], ["back", 17, 8], ["head", 19, 20], ["beak", 21, 26]],
+  [["shadow", 13, 50], ["tail", 20, 7], ["wing_up", 11, 9], ["wing_up", 26, 9, "flip"], ["back", 18, 10], ["head", 19, 21], ["beak", 21, 27]],
+  [["shadow", 13, 50], ["tail", 20, 6], ["wing", 11, 8], ["wing", 26, 8, "flip"], ["back", 18, 9], ["head", 19, 20], ["beak", 21, 26]],
+  [["shadow", 13, 50], ["tail", 20, 5], ["wing_low", 11, 10], ["wing_low", 26, 10, "flip"], ["back", 18, 8], ["head", 19, 19], ["beak", 21, 25]],
+  [["shadow", 13, 50], ["tail", 20, 6], ["wing", 11, 8], ["wing", 26, 8, "flip"], ["back", 18, 9], ["head", 19, 20], ["beak", 21, 26]],
 ]
 [animations.up]
 fps = 8
 frames = [
-  [["shadow", 10, 50], ["beak", 21, 4], ["head_up", 19, 6], ["wing_up", 7, 11], ["wing_up", 27, 11, "flip"], ["back", 17, 10], ["tail", 19, 25]],
-  [["shadow", 10, 50], ["beak", 21, 3], ["head_up", 19, 5], ["wing", 4, 10], ["wing", 27, 10, "flip"], ["back", 17, 9], ["tail", 19, 24]],
-  [["shadow", 10, 50], ["beak", 21, 2], ["head_up", 19, 4], ["wing_low", 6, 12], ["wing_low", 27, 12, "flip"], ["back", 17, 8], ["tail", 19, 23]],
-  [["shadow", 10, 50], ["beak", 21, 3], ["head_up", 19, 5], ["wing", 4, 10], ["wing", 27, 10, "flip"], ["back", 17, 9], ["tail", 19, 24]],
+  [["shadow", 13, 50], ["beak", 21, 5], ["head_up", 19, 7], ["wing_up", 11, 11], ["wing_up", 26, 11, "flip"], ["back", 18, 11], ["tail", 20, 25]],
+  [["shadow", 13, 50], ["beak", 21, 4], ["head_up", 19, 6], ["wing", 11, 10], ["wing", 26, 10, "flip"], ["back", 18, 10], ["tail", 20, 24]],
+  [["shadow", 13, 50], ["beak", 21, 3], ["head_up", 19, 5], ["wing_low", 11, 12], ["wing_low", 26, 12, "flip"], ["back", 18, 9], ["tail", 20, 23]],
+  [["shadow", 13, 50], ["beak", 21, 4], ["head_up", 19, 6], ["wing", 11, 10], ["wing", 26, 10, "flip"], ["back", 18, 10], ["tail", 20, 24]],
 ]
 [animations.side]
 fps = 8
 frames = [
-  [["shadow", 10, 50], ["far_up", 14, 11], ["tail_side", 6, 19], ["back_side", 12, 17], ["head_side", 27, 15], ["beak_side", 35, 18], ["near_up", 14, 23]],
-  [["shadow", 10, 50], ["far", 14, 7], ["tail_side", 6, 18], ["back_side", 12, 16], ["head_side", 27, 14], ["beak_side", 35, 17], ["near", 14, 22]],
-  [["shadow", 10, 50], ["far_low", 14, 8], ["tail_side", 6, 17], ["back_side", 12, 15], ["head_side", 27, 13], ["beak_side", 35, 16], ["near_low", 14, 22]],
-  [["shadow", 10, 50], ["far", 14, 7], ["tail_side", 6, 18], ["back_side", 12, 16], ["head_side", 27, 14], ["beak_side", 35, 17], ["near", 14, 22]],
+  [["shadow", 13, 50], ["far_up", 17, 13], ["tail_side", 10, 19], ["back_side", 14, 18], ["head_side", 24, 15], ["beak_side", 31, 18], ["near_up", 17, 23]],
+  [["shadow", 13, 50], ["far", 17, 9], ["tail_side", 10, 18], ["back_side", 14, 17], ["head_side", 24, 14], ["beak_side", 31, 17], ["near", 17, 23]],
+  [["shadow", 13, 50], ["far_low", 17, 9], ["tail_side", 10, 17], ["back_side", 14, 16], ["head_side", 24, 13], ["beak_side", 31, 16], ["near_low", 17, 23]],
+  [["shadow", 13, 50], ["far", 17, 9], ["tail_side", 10, 18], ["back_side", 14, 17], ["head_side", 24, 14], ["beak_side", 31, 17], ["near", 17, 23]],
 ]

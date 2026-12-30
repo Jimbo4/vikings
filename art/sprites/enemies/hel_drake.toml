@@ -6,232 +6,203 @@ body = ["wing_up", "wing_mid", "wing_low", "back", "back_side", "tail", "tail_up
 [parts.shadow]
 outline = ""
 grid = """
-...........~~~~~~~~~~~~~~~~...........
-.....~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....
-...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
-.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
-...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...
-.....~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....
-...........~~~~~~~~~~~~~~~~...........
+........~~~~~~~~~~~~~~........
+...~~~~~~~~~~~~~~~~~~~~~~~~...
+..~~~~~~~~~~~~~~~~~~~~~~~~~~..
+.~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+..~~~~~~~~~~~~~~~~~~~~~~~~~~..
+...~~~~~~~~~~~~~~~~~~~~~~~~...
+........~~~~~~~~~~~~~~........
 """
 [parts.wing_up]
 grid = """
-..................r
-.................rr
-................rrr
-..............rrrrr
-.............rrrrrr
-............rrrrrrr
-..........rrrrrrrrr
-.........rrrrrrrrrr
-........rrrrrrrrrrr
-......rrrrrrrrrrrrr
-.....rrrrrrrrrrrrrr
-....rrrrrrrrrrrrrrr
-..rrrrrrrrrrrrrrrrr
-.xxxxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxxx
-.xxxxx..xxxx..xxxxx
-...xx....xx....xxxx
-.................xx
+...........i
+..........ii
+.........iii
+........iiri
+........irri
+......iiirri
+......iirrri
+.....iirrrri
+....iirrrrri
+...iirrrrrri
+..iirrrrrrri
+.iirrrrrrrri
+.xxxxxxxxxxx
+xxxxxxxxxxxx
+.xxx.xxx.xxx
+..x...x...xx
+...........x
 """
 [parts.wing_mid]
 grid = """
-.......................r
-.....................rrr
-..................rrrrrr
-................rrrrrrrr
-.............rrrrrrrrrrr
-...........rrrrrrrrrrrrr
-........rrrrrrrrrrrrrrrr
-......rrrrrrrrrrrrrrrrrr
-...rrrrrrrrrrrrrrrrrrrrr
-.rrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrr
-xxxxxxxxxxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxxxxxxxx
-.xxxxxxx.xxxxxxx.xxxxxxx
-..xxxxx...xxxxx...xxxxxx
-...xxx.....xxx.....xxxxx
-....x.......x.......x.xx
+............i
+...........ii
+.........iiii
+........iiiri
+.......iirrri
+......iirrrri
+....iiirrrrri
+...iiirrrrrri
+..iirrrrrrrri
+.iirrrrrrrrri
+iirrrrrrrrrri
+xxxxxxxxxxxxx
+xxxxxxxxxxxxx
+.xxxxxxxxxxxx
+.xx..xxx.xxxx
+..x...x...xxx
+......x...x.x
 """
 [parts.wing_low]
 grid = """
-....................r
-..............rrrrrrr
-.......rrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrr
-xxxxxxxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxxxxx
-.xxxxxx.xxxxxx.xxxxxx
-..xxxx...xxxx...xxxxx
-...xx.....xx.....xxxx
-...................xx
+............i
+.........iiii
+....iiiiiiiii
+iiiiiiiiirrri
+iiiirrrrrrrri
+irrrrrrrrrrri
+irrrrrrrrrrri
+irrrrrrrrrrri
+irrrrrrrrrrri
+irrrrrrrrrrri
+xxxxxxxxxxxxx
+.xxxxxxxxxxxx
+.xx..xxx..xxx
+..x...x....xx
+............x
 """
 [parts.back]
 grid = """
-......rrrrr......
-....rrrrrrrrr....
-...rrrrrrrrrrr...
-..rrrrrrrrrrrrr..
-..rrrrrrrrrrrrr..
-.rrrrrrrrrrrrrrr.
-.rrrrrrrrrrrrrrr.
-.rrrrrrrrrrrrrrr.
-rrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrr
-.rrrrrrrrrrrrrrr.
-.rrrrrrrrrrrrrrr.
-.rrrrrrrrrrrrrrr.
-..rrrrrrrrrrrrr..
-..rrrrrrrrrrrrr..
-...rrrrrrrrrrr...
-....rrrrrrrrr....
-......rrrrr......
+.....iiii.....
+....iiiiii....
+...iirrrrii...
+..iirrrrrrii..
+.iirrrrrrrrii.
+.irrrrrrrrrri.
+.irrrrrrrrrri.
+iirrrrrrrrrrii
+irrrrrrrrrrrri
+irrrrrrrrrrrri
+irrrrrrrrrrrri
+irrrrrrrrrrrri
+irrrrrrrrrrrri
+irrrrrrrrrrrri
+.rrrrrrrrrrrr.
+.rrrrrrrrrrrr.
+.rrrrrrrrrrrr.
+..rrrrrrrrrr..
+...rrrrrrrr...
+....rrrrrr....
+.....rrrr.....
 """
 [parts.back_side]
 grid = """
-........rrrrrrrrrrrr........
-.....rrrrrrrrrrrrrrrrrr.....
-...rrrrrrrrrrrrrrrrrrrrrr...
-..rrrrrrrrrrrrrrrrrrrrrrrr..
-.rrrrrrrrrrrrrrrrrrrrrrrrrr.
-rrrrrrrrrrrrrrrrrrrrrrrrrrrr
-rrrrrrrrrrrrrrrrrrrrrrrrrrrr
-xrrrrrrrrrrrrrrrrrrrrrrrrrrx
-xxrrrrrrrrrrrrrrrrrrrrrrrrxx
-xxxrrrrrrrrrrrrrrrrrrrrrrxxx
-.xxxxrrrrrrrrrrrrrrrrrrxxxx.
-..xxxxxxrrrrrrrrrrrrxxxxxx..
-...xxxxxxxxxxxxxxxxxxxxxx...
-.....xxxxxxxxxxxxxxxxxx.....
-........xxxxxxxxxxxx........
+.....iiiiiiiiii.....
+....iiiiiiiiiiii....
+..iiirrrrrrrrrriii..
+.iiirrrrrrrrrrrriii.
+iirrrrrrrrrrrrrrrrii
+xrrrrrrrrrrrrrrrrrrx
+xxrrrrrrrrrrrrrrrrxx
+xxxrrrrrrrrrrrrrrxxx
+.xxxrrrrrrrrrrrrxxx.
+..xxxrrrrrrrrrrxxx..
+...xxxxxxxxxxxxxx...
+....xxxxxxxxxxxx....
+.....xxxxxxxxxx.....
 """
 [parts.far_up]
 grid = """
-xxxxrrrr..........
-.xxxxrrr..........
-..xxxrrrrrrr......
-..xxxxrrrrrrr.....
-...xxxxrrrrrr.....
-....xxxrrrrrrr....
-....xxxxrrrrrrr...
-.....xxxxrrrrrr...
-......xxxrrrrrrr..
-......xxxxrrrrrrr.
-.......xxxrrrrrrr.
-.......xxxxrrrrrrr
+xxxiiii.......
+.xxxiii.......
+.xxxxriiii....
+..xxxxriii....
+...xxxrrrii...
+...xxxxrrrii..
+....xxxxrrri..
+.....xxxrrrii.
+......xxrrrri.
+......xxxrrrii
 """
 [parts.near_up]
 grid = """
-.......xxxxrrrrrrr
-.......xxxrrrrrrr.
-......xxxxrrrrrrr.
-......xxxrrrrrrr..
-.....xxxxrrrrrr...
-....xxxxrrrrrrr...
-....xxxrrrrrrr....
-...xxxxrrrrrr.....
-..xxxxrrrrrrr.....
-..xxxrrrrrrr......
-.xxxxrrr..........
-xxxxrrrr..........
+......xxxrrrrr
+.....xxxrrrrr.
+.....xxxrrrrr.
+....xxxxrrrr..
+...xxxxrrrrr..
+...xxxrrrrr...
+..xxxxrrrrr...
+..xxxrrrrrr...
+..xxrrrrrr....
+xxxrrrr.......
 """
 [parts.far_mid]
 grid = """
-xxxxrrrr..........
-.xxxxrrr..........
-.xxxxrrrrrrr......
-..xxxrrrrrrr......
-..xxxxrrrrrrr.....
-...xxxrrrrrrr.....
-...xxxxrrrrrrr....
-....xxxrrrrrrr....
-....xxxxrrrrrr....
-.....xxxrrrrrrr...
-.....xxxxrrrrrr...
-.....xxxxrrrrrrr..
-......xxxrrrrrrr..
-......xxxxrrrrrrr.
-.......xxxrrrrrrr.
-.......xxxxrrrrrrr
-........xxxrrrrrrr
+xxxiiii.......
+.xxxiii.......
+.xxxrriii.....
+.xxxxrriii....
+..xxxrrrri....
+..xxxxrrrii...
+...xxxrrrri...
+...xxxxrrri...
+....xxxxrri...
+....xxxxrrii..
+.....xxxrrri..
+.....xxxxrrii.
+......xxxrrri.
+.......xxrrrii
 """
 [parts.near_mid]
 grid = """
-........xxxrrrrrrr
-.......xxxxrrrrrrr
-.......xxxrrrrrrr.
-......xxxxrrrrrrr.
-......xxxrrrrrrr..
-.....xxxxrrrrrrr..
-.....xxxxrrrrrr...
-.....xxxrrrrrrr...
-....xxxxrrrrrr....
-....xxxrrrrrrr....
-...xxxxrrrrrrr....
-...xxxrrrrrrr.....
-..xxxxrrrrrrr.....
-..xxxrrrrrrr......
-.xxxxrrrrrrr......
-.xxxxrrr..........
-xxxxrrrr..........
+.......xxrrrrr
+......xxxrrrrr
+.....xxxrrrrr.
+.....xxxrrrrr.
+....xxxxrrrrr.
+....xxxxrrrr..
+....xxxrrrrr..
+...xxxrrrrr...
+..xxxxrrrrr...
+..xxxrrrrr....
+.xxxxrrrrr....
+.xxxrrrrr.....
+.xxxrrr.......
+xxxrrrr.......
 """
 [parts.far_low]
 grid = """
-xxxxrrrr..........
-.xxxxrrr..........
-..xxxrrrrrrr......
-..xxxxrrrrrrr.....
-...xxxrrrrrrr.....
-...xxxxrrrrrrr....
-....xxxrrrrrrr....
-....xxxxrrrrrrr...
-.....xxxrrrrrrr...
-.....xxxxrrrrrrr..
-......xxxrrrrrrr..
-......xxxxrrrrrrr.
-.......xxxxrrrrrr.
-........xxxrrrrrrr
+xxxiiii.......
+.xxxiii.......
+.xxxrriiii....
+..xxxrriii....
+..xxxxrrrii...
+...xxxrrrri...
+...xxxxrrrii..
+....xxxrrrri..
+.....xxrrrri..
+.....xxxrrrii.
+......xxxrrri.
+.......xxrrrii
 """
 [parts.near_low]
 grid = """
-........xxxrrrrrrr
-.......xxxxrrrrrr.
-......xxxxrrrrrrr.
-......xxxrrrrrrr..
-.....xxxxrrrrrrr..
-.....xxxrrrrrrr...
-....xxxxrrrrrrr...
-....xxxrrrrrrr....
-...xxxxrrrrrrr....
-...xxxrrrrrrr.....
-..xxxxrrrrrrr.....
-..xxxrrrrrrr......
-.xxxxrrr..........
-xxxxrrrr..........
+.......xxrrrrr
+......xxxrrrr.
+.....xxxrrrrr.
+....xxxrrrrr..
+....xxxrrrrr..
+...xxxxrrrrr..
+...xxxrrrrr...
+..xxxxrrrrr...
+..xxxrrrrr....
+..xxrrrrrr....
+.xxxrrr.......
+xxxrrrr.......
 """
 [parts.face]
 grid = """
@@ -313,15 +284,11 @@ grid = """
 ..rrrr..
 ..rrrr..
 ..rrrr..
-..rrrr..
-..rrrr..
 .rrrrrr.
 .rrrrrr.
 .rrrrrr.
 .rrrrrr.
 .rrrrrr.
-.rrrrrr.
-rrrrrrrr
 rrrrrrrr
 rrrrrrrr
 """
@@ -329,8 +296,6 @@ rrrrrrrr
 grid = """
 xxxxxxxx
 xxxxxxxx
-xxxxxxxx
-.xxxxxx.
 .xxxxxx.
 .xxxxxx.
 .xxxxxx.
@@ -340,42 +305,40 @@ xxxxxxxx
 ..xxxx..
 ..xxxx..
 ..xxxx..
-..xxxx..
-...xx...
 ...xx...
 """
 [parts.tail_side]
 grid = """
-..............xxxx
-........xxxxxxxxxx
-..xxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxx
-..xxxxxxxxxxxxxxxx
-........xxxxxxxxxx
-..............xxxx
+........xx
+.....xxxxx
+..xxxxxxxx
+xxxxxxxxxx
+xxxxxxxxxx
+..xxxxxxxx
+.....xxxxx
+........xx
 """
 [animations.side]
 fps = 6
 frames = [
-  [["shadow", 14, 65], ["far_up", 22, 20], ["tail_side", 5, 31], ["back_side", 19, 28], ["head_side", 40, 28], ["horn_side", 36, 25], ["eye", 46, 30], ["nose", 53, 33], ["near_up", 22, 37]],
-  [["shadow", 14, 65], ["far_mid", 22, 14], ["tail_side", 5, 30], ["back_side", 19, 27], ["head_side", 40, 27], ["horn_side", 36, 24], ["eye", 46, 29], ["nose", 53, 32], ["near_mid", 22, 36]],
-  [["shadow", 14, 65], ["far_low", 22, 16], ["tail_side", 5, 29], ["back_side", 19, 26], ["head_side", 40, 26], ["horn_side", 36, 23], ["eye", 46, 28], ["nose", 53, 31], ["near_low", 22, 35]],
-  [["shadow", 14, 65], ["far_mid", 22, 14], ["tail_side", 5, 30], ["back_side", 19, 27], ["head_side", 40, 27], ["horn_side", 36, 24], ["eye", 46, 29], ["nose", 53, 32], ["near_mid", 22, 36]],
+  [["shadow", 18, 65], ["far_up", 25, 22], ["tail_side", 17, 31], ["back_side", 22, 29], ["head_side", 34, 28], ["horn_side", 30, 25], ["eye", 40, 30], ["nose", 47, 33], ["near_up", 25, 37]],
+  [["shadow", 18, 65], ["far_mid", 25, 17], ["tail_side", 17, 30], ["back_side", 22, 28], ["head_side", 34, 27], ["horn_side", 30, 24], ["eye", 40, 29], ["nose", 47, 32], ["near_mid", 25, 36]],
+  [["shadow", 18, 65], ["far_low", 25, 18], ["tail_side", 17, 29], ["back_side", 22, 27], ["head_side", 34, 26], ["horn_side", 30, 23], ["eye", 40, 28], ["nose", 47, 31], ["near_low", 25, 35]],
+  [["shadow", 18, 65], ["far_mid", 25, 17], ["tail_side", 17, 30], ["back_side", 22, 28], ["head_side", 34, 27], ["horn_side", 30, 24], ["eye", 40, 29], ["nose", 47, 32], ["near_mid", 25, 36]],
 ]
 [animations.down]
 fps = 6
 frames = [
-  [["shadow", 14, 65], ["tail", 29, 11], ["wing_up", 11, 22], ["wing_up", 36, 22, "flip"], ["back", 25, 23], ["horn", 22, 38], ["horn", 38, 38, "flip"], ["face", 26, 42], ["eye", 27, 46], ["eye", 36, 46, "flip"], ["nose", 30, 51], ["nose", 34, 51]],
-  [["shadow", 14, 65], ["tail", 29, 10], ["wing_mid", 6, 24], ["wing_mid", 36, 24, "flip"], ["back", 25, 22], ["horn", 22, 37], ["horn", 38, 37, "flip"], ["face", 26, 41], ["eye", 27, 45], ["eye", 36, 45, "flip"], ["nose", 30, 50], ["nose", 34, 50]],
-  [["shadow", 14, 65], ["tail", 29, 9], ["wing_low", 9, 26], ["wing_low", 36, 26, "flip"], ["back", 25, 21], ["horn", 22, 36], ["horn", 38, 36, "flip"], ["face", 26, 40], ["eye", 27, 44], ["eye", 36, 44, "flip"], ["nose", 30, 49], ["nose", 34, 49]],
-  [["shadow", 14, 65], ["tail", 29, 10], ["wing_mid", 6, 24], ["wing_mid", 36, 24, "flip"], ["back", 25, 22], ["horn", 22, 37], ["horn", 38, 37, "flip"], ["face", 26, 41], ["eye", 27, 45], ["eye", 36, 45, "flip"], ["nose", 30, 50], ["nose", 34, 50]],
+  [["shadow", 18, 65], ["tail", 29, 15], ["wing_up", 17, 23], ["wing_up", 37, 23, "flip"], ["back", 26, 25], ["horn", 22, 37], ["horn", 38, 37, "flip"], ["face", 26, 41], ["eye", 27, 45], ["eye", 36, 45, "flip"], ["nose", 30, 50], ["nose", 34, 50]],
+  [["shadow", 18, 65], ["tail", 29, 14], ["wing_mid", 16, 24], ["wing_mid", 37, 24, "flip"], ["back", 26, 24], ["horn", 22, 36], ["horn", 38, 36, "flip"], ["face", 26, 40], ["eye", 27, 44], ["eye", 36, 44, "flip"], ["nose", 30, 49], ["nose", 34, 49]],
+  [["shadow", 18, 65], ["tail", 29, 13], ["wing_low", 16, 26], ["wing_low", 37, 26, "flip"], ["back", 26, 23], ["horn", 22, 35], ["horn", 38, 35, "flip"], ["face", 26, 39], ["eye", 27, 43], ["eye", 36, 43, "flip"], ["nose", 30, 48], ["nose", 34, 48]],
+  [["shadow", 18, 65], ["tail", 29, 14], ["wing_mid", 16, 24], ["wing_mid", 37, 24, "flip"], ["back", 26, 24], ["horn", 22, 36], ["horn", 38, 36, "flip"], ["face", 26, 40], ["eye", 27, 44], ["eye", 36, 44, "flip"], ["nose", 30, 49], ["nose", 34, 49]],
 ]
 [animations.up]
 fps = 6
 frames = [
-  [["shadow", 14, 65], ["head_up", 26, 16], ["horn", 22, 21], ["horn", 38, 21, "flip"], ["wing_up", 11, 22], ["wing_up", 36, 22, "flip"], ["back", 25, 23], ["tail_up", 29, 43]],
-  [["shadow", 14, 65], ["head_up", 26, 15], ["horn", 22, 20], ["horn", 38, 20, "flip"], ["wing_mid", 6, 24], ["wing_mid", 36, 24, "flip"], ["back", 25, 22], ["tail_up", 29, 42]],
-  [["shadow", 14, 65], ["head_up", 26, 14], ["horn", 22, 19], ["horn", 38, 19, "flip"], ["wing_low", 9, 26], ["wing_low", 36, 26, "flip"], ["back", 25, 21], ["tail_up", 29, 41]],
-  [["shadow", 14, 65], ["head_up", 26, 15], ["horn", 22, 20], ["horn", 38, 20, "flip"], ["wing_mid", 6, 24], ["wing_mid", 36, 24, "flip"], ["back", 25, 22], ["tail_up", 29, 42]],
+  [["shadow", 18, 65], ["head_up", 26, 18], ["horn", 22, 23], ["horn", 38, 23, "flip"], ["wing_up", 17, 23], ["wing_up", 37, 23, "flip"], ["back", 26, 25], ["tail_up", 29, 41]],
+  [["shadow", 18, 65], ["head_up", 26, 17], ["horn", 22, 22], ["horn", 38, 22, "flip"], ["wing_mid", 16, 24], ["wing_mid", 37, 24, "flip"], ["back", 26, 24], ["tail_up", 29, 40]],
+  [["shadow", 18, 65], ["head_up", 26, 16], ["horn", 22, 21], ["horn", 38, 21, "flip"], ["wing_low", 16, 26], ["wing_low", 37, 26, "flip"], ["back", 26, 23], ["tail_up", 29, 39]],
+  [["shadow", 18, 65], ["head_up", 26, 17], ["horn", 22, 22], ["horn", 38, 22, "flip"], ["wing_mid", 16, 24], ["wing_mid", 37, 24, "flip"], ["back", 26, 24], ["tail_up", 29, 40]],
 ]

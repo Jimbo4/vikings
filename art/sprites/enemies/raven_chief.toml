@@ -447,24 +447,24 @@ outline = ""
 [animations.side]
 fps = 7
 frames = [
-  [["shadow", 23, 89], ["far_up", 33, 26], ["tail_side", 14, 45], ["back_side", 25, 39], ["cargo", 33, 26], ["beak_side", 78, 48], ["head_side", 64, 43], ["crown", 67, 40], ["eye", 73, 47], ["near_up", 33, 58]],
-  [["shadow", 23, 89], ["far_mid", 33, 18], ["tail_side", 14, 44], ["back_side", 25, 38], ["cargo", 33, 25], ["beak_side", 78, 47], ["head_side", 64, 42], ["crown", 67, 39], ["eye", 73, 46], ["near_mid", 33, 57]],
-  [["shadow", 23, 89], ["far_low", 33, 21], ["tail_side", 14, 43], ["back_side", 25, 37], ["cargo", 33, 24], ["beak_side", 78, 46], ["head_side", 64, 41], ["crown", 67, 38], ["eye", 73, 45], ["near_low", 33, 56]],
-  [["shadow", 23, 89], ["far_mid", 33, 18], ["tail_side", 14, 44], ["back_side", 25, 38], ["cargo", 33, 25], ["beak_side", 78, 47], ["head_side", 64, 42], ["crown", 67, 39], ["eye", 73, 46], ["near_mid", 33, 57]],
+  [["shadow", 23, 89], ["far_up", 33, 26], ["tail_side", 14, 45], ["back_side", 25, 39], ["cargo", 33, 29], ["beak_side", 78, 48], ["head_side", 64, 43], ["crown", 67, 40], ["eye", 73, 47], ["near_up", 33, 58]],
+  [["shadow", 23, 89], ["far_mid", 33, 18], ["tail_side", 14, 44], ["back_side", 25, 38], ["cargo", 33, 28], ["beak_side", 78, 47], ["head_side", 64, 42], ["crown", 67, 39], ["eye", 73, 46], ["near_mid", 33, 57]],
+  [["shadow", 23, 89], ["far_low", 33, 21], ["tail_side", 14, 43], ["back_side", 25, 37], ["cargo", 33, 27], ["beak_side", 78, 46], ["head_side", 64, 41], ["crown", 67, 38], ["eye", 73, 45], ["near_low", 33, 56]],
+  [["shadow", 23, 89], ["far_mid", 33, 18], ["tail_side", 14, 44], ["back_side", 25, 38], ["cargo", 33, 28], ["beak_side", 78, 47], ["head_side", 64, 42], ["crown", 67, 39], ["eye", 73, 46], ["near_mid", 33, 57]],
 ]
 [animations.down]
 fps = 7
 frames = [
-  [["shadow", 23, 89], ["tail", 40, 25], ["wing_up", 11, 34], ["wing_up", 59, 34, "flip"], ["back", 32, 35], ["cargo", 33, 26], ["face", 40, 62], ["crown", 44, 59], ["eye", 41, 66], ["eye", 51, 66, "flip"], ["beak", 45, 70]],
-  [["shadow", 23, 89], ["tail", 40, 24], ["wing_mid", 5, 36], ["wing_mid", 59, 36, "flip"], ["back", 32, 34], ["cargo", 33, 25], ["face", 40, 61], ["crown", 44, 58], ["eye", 41, 65], ["eye", 51, 65, "flip"], ["beak", 45, 69]],
-  [["shadow", 23, 89], ["tail", 40, 23], ["wing_low", 9, 38], ["wing_low", 59, 38, "flip"], ["back", 32, 33], ["cargo", 33, 24], ["face", 40, 60], ["crown", 44, 57], ["eye", 41, 64], ["eye", 51, 64, "flip"], ["beak", 45, 68]],
-  [["shadow", 23, 89], ["tail", 40, 24], ["wing_mid", 5, 36], ["wing_mid", 59, 36, "flip"], ["back", 32, 34], ["cargo", 33, 25], ["face", 40, 61], ["crown", 44, 58], ["eye", 41, 65], ["eye", 51, 65, "flip"], ["beak", 45, 69]],
+  [["shadow", 23, 89], ["tail", 40, 25], ["wing_up", 11, 34], ["wing_up", 59, 34, "flip"], ["back", 32, 35], ["cargo", 33, 29], ["face", 40, 62], ["crown", 44, 59], ["eye", 41, 66], ["eye", 51, 66, "flip"], ["beak", 45, 70]],
+  [["shadow", 23, 89], ["tail", 40, 24], ["wing_mid", 5, 36], ["wing_mid", 59, 36, "flip"], ["back", 32, 34], ["cargo", 33, 28], ["face", 40, 61], ["crown", 44, 58], ["eye", 41, 65], ["eye", 51, 65, "flip"], ["beak", 45, 69]],
+  [["shadow", 23, 89], ["tail", 40, 23], ["wing_low", 9, 38], ["wing_low", 59, 38, "flip"], ["back", 32, 33], ["cargo", 33, 27], ["face", 40, 60], ["crown", 44, 57], ["eye", 41, 64], ["eye", 51, 64, "flip"], ["beak", 45, 68]],
+  [["shadow", 23, 89], ["tail", 40, 24], ["wing_mid", 5, 36], ["wing_mid", 59, 36, "flip"], ["back", 32, 34], ["cargo", 33, 28], ["face", 40, 61], ["crown", 44, 58], ["eye", 41, 65], ["eye", 51, 65, "flip"], ["beak", 45, 69]],
 ]
 [animations.up]
 fps = 7
 frames = [
-  [["shadow", 23, 89], ["head_up", 40, 28], ["crown", 44, 27], ["wing_up", 11, 34], ["wing_up", 59, 34, "flip"], ["back", 32, 35], ["tail_up", 40, 63], ["cargo", 33, 26]],
-  [["shadow", 23, 89], ["head_up", 40, 27], ["crown", 44, 26], ["wing_mid", 5, 36], ["wing_mid", 59, 36, "flip"], ["back", 32, 34], ["tail_up", 40, 62], ["cargo", 33, 25]],
-  [["shadow", 23, 89], ["head_up", 40, 26], ["crown", 44, 25], ["wing_low", 9, 38], ["wing_low", 59, 38, "flip"], ["back", 32, 33], ["tail_up", 40, 61], ["cargo", 33, 24]],
-  [["shadow", 23, 89], ["head_up", 40, 27], ["crown", 44, 26], ["wing_mid", 5, 36], ["wing_mid", 59, 36, "flip"], ["back", 32, 34], ["tail_up", 40, 62], ["cargo", 33, 25]],
+  [["shadow", 23, 89], ["head_up", 40, 28], ["crown", 44, 27], ["wing_up", 11, 34], ["wing_up", 59, 34, "flip"], ["back", 32, 35], ["tail_up", 40, 63], ["cargo", 33, 29]],
+  [["shadow", 23, 89], ["head_up", 40, 27], ["crown", 44, 26], ["wing_mid", 5, 36], ["wing_mid", 59, 36, "flip"], ["back", 32, 34], ["tail_up", 40, 62], ["cargo", 33, 28]],
+  [["shadow", 23, 89], ["head_up", 40, 26], ["crown", 44, 25], ["wing_low", 9, 38], ["wing_low", 59, 38, "flip"], ["back", 32, 33], ["tail_up", 40, 61], ["cargo", 33, 27]],
+  [["shadow", 23, 89], ["head_up", 40, 27], ["crown", 44, 26], ["wing_mid", 5, 36], ["wing_mid", 59, 36, "flip"], ["back", 32, 34], ["tail_up", 40, 62], ["cargo", 33, 28]],
 ]

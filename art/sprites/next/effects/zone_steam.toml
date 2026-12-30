@@ -1,7 +1,0 @@
-# Zone steam, one per cell.
-generator = "effects.cloud"
-pivot = [19, 19]
-[params]
-ramp = "63"
-puffs = [[9, 19, 5.5], [17, 11, 7], [28, 15, 6.5], [18, 23, 6.5], [30, 24, 4.5]]
-size = 38

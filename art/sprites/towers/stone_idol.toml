@@ -159,10 +159,6 @@ grid = """
 222222222222222222
 222222222222222222
 222222222222222222
-222222222222222222
-222222222222222222
-222222222222222222
-222222222222222222
 .2222222222222222.
 ..22222222222222..
 """
@@ -173,12 +169,8 @@ grid = """
 333333333333333333
 333333333333333333
 333333333333333333
-333333333333333333
 .3333333333333333.
 ..33333333333333..
-..................
-..................
-..................
 ..................
 ..................
 ..................
@@ -267,81 +259,81 @@ like = "band"
 swap = { M = "V", L = "U" }
 [animations.idle_1]
 fps = 2
-base = [["shadow", 3, 35], ["foot_front", 5, 22], ["foot_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5]]
-over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+base = [["shadow", 3, 35], ["foot_front", 5, 22], ["foot_top", 5, 22], ["ear", 6, 20], ["ear", 26, 20], ["head_front", 8, 9], ["head_top", 8, 9]]
+over = [["brow", 9, 16], ["nose", 15, 19], ["mouth", 13, 28]]
 frames = [
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19]],
 ]
 [animations.attack_1]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["foot_front", 5, 22], ["foot_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5]]
-over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+base = [["shadow", 3, 35], ["foot_front", 5, 22], ["foot_top", 5, 22], ["ear", 6, 20], ["ear", 26, 20], ["head_front", 8, 9], ["head_top", 8, 9]]
+over = [["brow", 9, 16], ["nose", 15, 19], ["mouth", 13, 28]]
 frames = [
-  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye_wide", 10, 19], ["eye_wide", 20, 19]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye_wide", 10, 19], ["eye_wide", 20, 19]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
 ]
 [animations.idle_2]
 fps = 2
-base = [["shadow", 3, 35], ["foot_2_front", 5, 22], ["foot_2_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band", 8, 8]]
-over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+base = [["shadow", 3, 35], ["foot_2_front", 5, 22], ["foot_2_top", 5, 22], ["ear", 6, 20], ["ear", 26, 20], ["head_front", 8, 9], ["head_top", 8, 9], ["band", 8, 12]]
+over = [["brow", 9, 16], ["nose", 15, 19], ["mouth", 13, 28]]
 frames = [
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19]],
 ]
 [animations.attack_2]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["foot_2_front", 5, 22], ["foot_2_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band", 8, 8]]
-over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+base = [["shadow", 3, 35], ["foot_2_front", 5, 22], ["foot_2_top", 5, 22], ["ear", 6, 20], ["ear", 26, 20], ["head_front", 8, 9], ["head_top", 8, 9], ["band", 8, 12]]
+over = [["brow", 9, 16], ["nose", 15, 19], ["mouth", 13, 28]]
 frames = [
-  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye_wide", 10, 19], ["eye_wide", 20, 19]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye_wide", 10, 19], ["eye_wide", 20, 19]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
 ]
 [animations.idle_3]
 fps = 2
-base = [["shadow", 3, 35], ["foot_3_front", 5, 22], ["foot_3_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_3", 8, 8]]
-over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+base = [["shadow", 3, 35], ["foot_3_front", 5, 22], ["foot_3_top", 5, 22], ["ear", 6, 20], ["ear", 26, 20], ["head_front", 8, 9], ["head_top", 8, 9], ["band_3", 8, 12]]
+over = [["brow", 9, 16], ["nose", 15, 19], ["mouth", 13, 28]]
 frames = [
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19]],
 ]
 [animations.attack_3]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["foot_3_front", 5, 22], ["foot_3_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_3", 8, 8]]
-over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+base = [["shadow", 3, 35], ["foot_3_front", 5, 22], ["foot_3_top", 5, 22], ["ear", 6, 20], ["ear", 26, 20], ["head_front", 8, 9], ["head_top", 8, 9], ["band_3", 8, 12]]
+over = [["brow", 9, 16], ["nose", 15, 19], ["mouth", 13, 28]]
 frames = [
-  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye_wide", 10, 19], ["eye_wide", 20, 19]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye_wide", 10, 19], ["eye_wide", 20, 19]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
 ]
 [animations.idle_4]
 fps = 2
-base = [["shadow", 3, 35], ["foot_4_front", 5, 22], ["foot_4_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_4", 8, 8]]
-over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+base = [["shadow", 3, 35], ["foot_4_front", 5, 22], ["foot_4_top", 5, 22], ["ear", 6, 20], ["ear", 26, 20], ["head_front", 8, 9], ["head_top", 8, 9], ["band_4", 8, 12]]
+over = [["brow", 9, 16], ["nose", 15, 19], ["mouth", 13, 28]]
 frames = [
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
-  [["socket", 9, 16], ["socket", 19, 16]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
+  [["socket", 9, 19], ["socket", 19, 19]],
 ]
 [animations.attack_4]
 fps = 8
 loop = false
-base = [["shadow", 3, 35], ["foot_4_front", 5, 22], ["foot_4_top", 5, 22], ["ear", 6, 17], ["ear", 26, 17], ["head_front", 8, 5], ["head_top", 8, 5], ["band_4", 8, 8]]
-over = [["brow", 9, 13], ["nose", 15, 16], ["mouth", 13, 26]]
+base = [["shadow", 3, 35], ["foot_4_front", 5, 22], ["foot_4_top", 5, 22], ["ear", 6, 20], ["ear", 26, 20], ["head_front", 8, 9], ["head_top", 8, 9], ["band_4", 8, 12]]
+over = [["brow", 9, 16], ["nose", 15, 19], ["mouth", 13, 28]]
 frames = [
-  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye_wide", 10, 16], ["eye_wide", 20, 16]],
-  [["socket", 9, 16], ["socket", 19, 16], ["eye", 10, 17], ["eye", 20, 17]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye_wide", 10, 19], ["eye_wide", 20, 19]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye_wide", 10, 19], ["eye_wide", 20, 19]],
+  [["socket", 9, 19], ["socket", 19, 19], ["eye", 10, 20], ["eye", 20, 20]],
 ]
