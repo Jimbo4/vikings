@@ -8,19 +8,16 @@
 - [x] 3) élite e rune che cadono; Raidho, Uruz e le nuove bindrune
 - [x] 4) immersione: Draugr, Serpente, élite di Laguz
 - [x] 5) mappe e ondate dei due livelli, menù, Enciclopedia, nodi cambiati; QA (t7) avvisata
-- [ ] 6) grafica di ART, una sola prova finale: avvio vero e browser, con la lista qui sotto
+- [x] 6a) valori di D-040, prova finale con la grafica provvisoria: avvio vero e browser
+- [ ] 6b) grafica di ART
 
-**Prossimo passo:** valori e regole di D-040 fatti. Resta l'unica prova finale con la grafica provvisoria (D-039): serie completa verde con `tests/qa`, avvio vero, browser 390x844 con schermate, lista qui sotto; poi hash, esito e cartella a GM, che pubblica.
+**Prossimo passo:** la prova finale con la grafica provvisoria è fatta (7e7dbdb): pubblica GM. Poi, quando ART consegna gli asset, svuotare `src/view/stand_ins.gd` e i simboli di `src/ui/layer_marks.gd`, e guardare di nuovo tutte le schermate.
 
-**Da provare nel passo 6:**
-- Avvio vero (`tests/qa/real_launch.gd`, da solo, `--max-fps 60`) con le regole nuove.
-- Browser a 390x844: mai provato con il gruppo B.
-- Mai visti a schermo: lastre incrinate e cambio del ghiaccio, Braciere che scioglie, cura dello sciamano, esplosione della nave incendiaria, runa cambiata con Ripensamento, zattera tolta, schermi larghi (tablet) per albero e mano, Guardiani con la torre scelta a bordo (anche girati a sinistra). Suoni nuovi mai ascoltati.
-- Bilanciamento di nodi, Quercia, Corno, Laguz e livello 2: valori miei, da misurare da QA.
+**Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).
-- Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna. Le quote sono disegnate da `src/ui/layer_marks.gd` finché mancano `ui/layer_air`, `ui/layer_water`, `ui/layer_deep`.
+- Grafica e suoni mancanti usano quelli di altre torri: `src/view/stand_ins.gd`, da svuotare quando ART consegna. Arciere e Totem cambiano un colore, per non sembrare Lanciere e Quercia. Le quote sono disegnate da `src/ui/layer_marks.gd` finché mancano `ui/layer_air`, `ui/layer_water`, `ui/layer_deep`.
 - Runa di Eredità: si sceglie nel pannello di Yggdrasil dopo l'acquisto, ogni tocco passa alla successiva.
 - Enciclopedia: `EncyclopediaScreen` (pagine), `EntryScreen` (voce), `EntryScene` (una vera partita di laboratorio sopra il testo), `Seen` (voci viste, nel salvataggio). Una fusione già scoperta non riapre la finestra nelle partite seguenti. `.short` in `encyclopedia.csv` sostituisce lì la descrizione `.desc`, che in battaglia deve bastare da sola.
 - Élite: `data/elites.json` e `src/sim/sim_elites.gd`. È l'ultimo nemico del primo gruppo che può portarla, o quello indicato da `elite` nell'ondata; mai un serpente. Segni provvisori: anello d'oro e runa sopra la testa.
