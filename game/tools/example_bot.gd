@@ -15,7 +15,6 @@ const RAFT_GAIN := 1.0
 var _order: Array = ["spearman", "archer", "eagle_peak", "spearman", "archer", "eagle_peak", "stone_idol", "catapult", "storm_totem", "brazier"]
 var _main: String = "spearman"
 var _use_rafts := true
-var _built: int = 0
 ## Waves already started at the last purchase of a raft: one for each pause.
 var _raft_wave: int = -1
 
@@ -30,7 +29,7 @@ func act(simulation: Simulation) -> void:
 	while not simulation.state.offers.is_empty():
 		simulation.apply({"type": "choose_rune", "choice": 0})
 	_inscribe(simulation)
-	if _use_rafts and _built >= RAFTS_AFTER and not simulation.state.has_enemies() and _raft_wave != simulation.state.waves_started:
+	if _use_rafts and simulation.state.towers.size() >= RAFTS_AFTER and not simulation.state.has_enemies() and _raft_wave != simulation.state.waves_started:
 		_raft_wave = simulation.state.waves_started
 		_buy_raft(simulation)
 	while _build_next(simulation) or _upgrade_one(simulation):
@@ -83,22 +82,24 @@ func _build_next(simulation: Simulation) -> bool:
 	if type == "" or simulation.state.gold < simulation.build_cost(type):
 		return false
 	var cell: Vector2i = _best_cell(simulation, type)
-	if simulation.apply({"type": "build", "tower": type, "cell": cell}) != "":
-		return false
-	_built += 1
-	return true
+	return simulation.apply({"type": "build", "tower": type, "cell": cell}) == ""
 
 
-## The next of the order that is unlocked; the first tower of the level while none of
-## the order is. Empty when there is nothing to build.
+## The first of the order that is unlocked and still missing, so that a tower which comes
+## late is bought as soon as it can be; the first tower of the level while none of the
+## order is unlocked. Empty when there is nothing to build.
 func _next_type(simulation: Simulation) -> String:
 	if simulation.state.towers.size() >= 10:
 		return ""
-	var candidates: Array = range(_order.size()).map(func(i: int) -> String: return _order[(_built + i) % _order.size()])
-	candidates = candidates.filter(func(type: String) -> bool: return simulation.state.unlocked.has(type))
-	if candidates.is_empty():
-		candidates = [simulation.state.unlocked[0]]
-	return candidates[0]
+	var order: Array = _order.filter(func(type: String) -> bool: return simulation.state.unlocked.has(type))
+	if order.is_empty():
+		return simulation.state.unlocked[0]
+	var owned: Array = simulation.state.towers.map(func(tower: Tower) -> String: return tower.type)
+	var next: int = 0
+	while owned.has(order[next % order.size()]):
+		owned.erase(order[next % order.size()])
+		next += 1
+	return order[next % order.size()]
 
 
 func _best_cell(simulation: Simulation, type: String) -> Vector2i:

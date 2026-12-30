@@ -77,8 +77,12 @@ func _run() -> int:
 		return _fail("--seeds must look like 1-100")
 	_first_seed = int(seeds[0])
 	_results.resize(int(seeds[-1]) - _first_seed + 1)
-	var group: int = WorkerThreadPool.add_group_task(_play, _results.size())
-	WorkerThreadPool.wait_for_group_task_completion(group)
+	# GDScript prepares some operations the first time that they run, and threads that get
+	# there together crash Godot 4.8: the first match runs alone.
+	_play(0)
+	if _results.size() > 1:
+		var group: int = WorkerThreadPool.add_group_task(func(i: int) -> void: _play(i + 1), _results.size() - 1)
+		WorkerThreadPool.wait_for_group_task_completion(group)
 	return _write()
 
 
