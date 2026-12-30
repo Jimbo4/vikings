@@ -6,9 +6,11 @@
 
 **Fatto:** M2 gruppo A online (26.12.29-e65d6c1), con i pareri dell'utente su trascinamento (D-032) e salto dei vichinghi (D-034). Sito controllato da GM in Chrome con tocchi simulati.
 
-**In corso:** M2, gruppo R (`docs/m2.md`, D-038), nato dal parere dell'utente del 30/12/2026. Il gruppo B è programmato ed esce insieme a R. Online resta e65d6c1.
+**Fatto:** gruppi B e R online con la grafica provvisoria (26.12.30-bf7aeb3), controllati da GM dall'avvio vero e sul sito. GM ha corretto il pulsante dell'ondata, che era quasi invisibile (`UiKit.lower_top` leggeva il tema di Godot).
 
-**Prossimo passo:** mostrare all'utente la schermata di ART con la nuova prospettiva e dare il via; poi giro unico di QA, prova breve di GM, `gh workflow run pages.yml --ref main`, avviso all'utente.
+**In corso:** misura breve di QA sui valori di D-040 (zattere, Raidho, Uruz).
+
+**Prossimo passo:** parere dell'utente sulla prospettiva (`uv run pix scene view45`), poi ART punto 3 del gruppo R: tutti gli asset. Raccogliere i pareri sul gioco nuovo. Da sistemare: numero di versione poco leggibile sul menù.
 
 **Da sapere:**
 - Le proposte di valori C1 e C2 di QA sono superate da D-026.
