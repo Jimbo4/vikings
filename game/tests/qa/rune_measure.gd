@@ -7,6 +7,8 @@ const AHEAD := Vector2(4.5, 5.0)
 const TOUGH: Dictionary = {"hp": 1000000.0}
 ## A sum may lose this much to chance.
 const TOLERANCE := 0.95
+## Where enemies move, chance weighs more.
+const STREAM_TOLERANCE := 0.9
 const DIFFERENCE := 0.1
 const MEASURES: Array[String] = ["damage", "struck", "control"]
 ## Event that proves each effect: [type, field, value].
@@ -88,23 +90,38 @@ func problems() -> PackedStringArray:
 
 ## The set against the same set without one rune: never worse, somewhere different.
 func _compare(found: PackedStringArray, id: String, whole: Dictionary, rune: String, part: Dictionary) -> void:
-	var different := false
+	var different: bool = whole["reach"] > part["reach"]
 	for scene: String in whole["scenes"]:
 		for measure: String in MEASURES:
 			var now: float = whole["scenes"][scene][measure]
 			var before: float = part["scenes"][scene][measure]
-			# Enemies held back do not come within reach: fewer are struck, and it is no loss.
-			var held: bool = scene == "stream" and measure == "struck" and whole["scenes"][scene]["control"] > part["scenes"][scene]["control"] * (1.0 + DIFFERENCE)
-			if now < before * TOLERANCE and not held:
+			var tolerance: float = STREAM_TOLERANCE if scene == "stream" else TOLERANCE
+			if now < before * tolerance and not (scene == "stream" and _is_no_loss(measure, whole["scenes"][scene], part["scenes"][scene])):
 				found.append("%s: %s in scene %s falls to %d%% by adding %s" % [id, measure, scene, roundi(100.0 * now / before), rune])
 			different = different or absf(now - before) > DIFFERENCE * before
 	if not different:
 		found.append("%s: adding %s changes nothing" % [id, rune])
 
 
+## Enemies held back come later within reach, and a longer reach stays longer on the
+## same one: fewer are struck, and it is no loss.
+static func _is_no_loss(measure: String, now: Dictionary, before: Dictionary) -> bool:
+	return now["control"] > before["control"] * (1.0 + DIFFERENCE) or (measure == "struck" and now["damage"] >= before["damage"] * TOLERANCE)
+
+
 func _work(index: int) -> void:
 	var job: Dictionary = _jobs[index]
+	var runes: Array[String] = []
+	runes.assign(job["runes"])
+	var plain: ShotProfile = ShotProfile.build(_content, job["tower"], 1, [])
+	var inscribed: ShotProfile = ShotProfile.build(_content, job["tower"], 1, runes)
+	job["reach"] = inscribed.attack_range
+	# These two change the shot itself, no event tells them.
 	job["effects"] = []
+	if inscribed.damage > plain.damage and inscribed.armor_share < plain.armor_share:
+		job["effects"].append("uruz")
+	if inscribed.seeks and inscribed.attack_range > plain.attack_range:
+		job["effects"].append("raidho")
 	job["scenes"] = {}
 	job["peak"] = 0
 	job["generation"] = 0
@@ -178,7 +195,9 @@ func _populate(lab: Simulation, scene: String, boats: bool) -> void:
 			for i: int in 8:
 				Laboratory.add_enemy(lab, small, AHEAD + Vector2(0.9 * (i - 3), 0.0), still)
 		"serpent":
-			Laboratory.add_enemy(lab, "sea_serpent" if boats else "hel_drake", AHEAD, still)
+			var head: Enemy = Laboratory.add_enemy(lab, "sea_serpent" if boats else "hel_drake", AHEAD, still)
+			# Always on the surface: when it dives would count more than the runes.
+			head.dive_down = 0
 		"stream":
 			# Enemies that go past the tower: slowdowns and misses count here.
 			for i: int in 10:

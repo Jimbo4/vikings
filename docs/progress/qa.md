@@ -20,18 +20,20 @@
 - M2 gruppo A approvato (088a6d7), difetti corretti (e65d6c1).
 - M2 gruppo B, punto 1: il bot gioca il livello 2 (valuta la rotta con entrambi i gruppi di lastre, sa che il Braciere scioglie), usa nodi, offerte di 1-3 rune e cambio d'offerta. `rune_measure.gd` prova Laguz, spinte e torri che colpiscono solo i volanti.
 - M2 gruppo R, punto 1: il tocco su Medio perso dopo la vittoria è un difetto della prova, non del gioco. Se il mouse vero si muove sulla finestra tra pressione e rilascio, Godot annulla il tocco (riprodotto sempre, anche in e65d6c1). `real_launch.gd` ora ignora il puntatore vero.
+- M2 gruppo R, punto 2: `qa/reports/m2-group-r.md`, su 6b5c9ce. Bot adeguato (rune sulla singola torre, élite, immersione, Idolo e Totem), stili `random_cells` e `detour`, nuovo `rune_worth.gd`.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Gruppo R (D-038), punto 2, solo quando DEV avvisa che i passi 1-5 sono finiti: bot aggiornato alle regole nuove (rune sulla singola torre, élite, quote, immersione, niente limite per tipo) e un giro unico: tre difficoltà, un solo tipo di torre, posizioni buone contro casuali, zattere, durata 4-6 minuti. Il gruppo B com'è ora non si misura.
+- [ ] Quando DEV applica i valori: controllo rapido di medio e difficile, livello 1, e del livello 2 a difficile (mai misurato con le regole nuove).
+- [ ] Adeguare `real_launch.gd` a Lanciere, sacca delle rune e menù nuovo, prima del passo 6 di DEV.
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
-- Il bot valuta le zattere anche come posto per una torre. La torre iniziale è sempre ammessa finché non se ne sblocca una dello stile: `mono_catapult` comincia con le Vedette.
+- Il bot valuta le zattere anche come posto per una torre. La torre iniziale è sempre ammessa finché non se ne sblocca una dello stile: `mono_catapult` comincia con i Lancieri.
 - Il bot può crollare per un cambio di apertura: un salto grande va controllato con le mosse (`--history`) prima di crederci.
-- Con pochi semi uno stile senza `main` è diviso in quattro parti, una per torre: guardarle separate.
 - Da rivedere in Q3: ombra del masso e barra della vita; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.
-- `no_rafts` può perdere per un difetto del bot, che incide le rune su una torre e poi non la costruisce: confrontare con `mixed` torre per torre, non solo il totale.
+- Dove `mixed` vince il 100% i confronti tra stili non dicono nulla: si alza `hp_factor` finché vince circa metà.
+- `test_rune_sum.gd` fallisce per un difetto vero, segnalato: Thurisaz sul Totem.

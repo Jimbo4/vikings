@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compares changes to the game data without writing them.
 
-  qa/variants.py VARIANTS.json --seeds 40 mixed main_lookout mono_lookout
+  qa/variants.py VARIANTS.json --seeds 40 example mixed mono_spearman
   qa/variants.py VARIANTS.json --seeds 60 --rafts
 
 VARIANTS.json: {"ravens 14": {"enemies.hel_raven.hp": 14}, ...}. The data as they are come first.
@@ -35,7 +35,7 @@ def outcome(matches):
 
 
 def compare_styles(variants, names, seeds):
-    results = play_jobs({(variant, name): (balance.with_mains(balance.STYLES[name]), settings)
+    results = play_jobs({(variant, name): ([balance.STYLES[name]], settings)
                          for variant, settings in variants.items() for name in names}, seeds)
     rows = [[variant] + [outcome(results[variant, name]) for name in names] for variant in variants]
     print("Wins and mean vikings left, defeats included")
@@ -50,7 +50,7 @@ def compare_rafts(variants, seeds):
     for variant, settings in variants.items():
         for build, used in builds.items():
             for case, (rafts, extra) in RAFT_CASES.items():
-                styles = [{"weights": {t: 1 for t in used}, "main": main, "rafts": rafts} for main in used]
+                styles = [{"weights": {t: 1 for t in used}, "rafts": rafts}]
                 jobs[variant, build, case] = (styles, settings + extra)
     results = play_jobs(jobs, seeds)
     rows = []

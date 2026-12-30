@@ -9,7 +9,6 @@ const LIMIT := 5 * 60 * SimState.TICK_RATE
 func test_serpents_stay_whole_and_accounts_match() -> void:
 	var content: Content = content_with({
 		"levels.test.gold": 1000,
-		"levels.test.rune_offers_after_waves": [],
 		"levels.test.waves": [{"bonus": 7, "groups": [{"enemy": "sea_serpent", "count": 2, "interval": 3.0}]}],
 	})
 	var leaked: int = 0
@@ -22,7 +21,7 @@ func test_serpents_stay_whole_and_accounts_match() -> void:
 		_place_rafts(game, rng)
 		var gold: int = game.state.gold
 		game.apply({"type": "start_wave"})
-		var profile: ShotProfile = ShotProfile.build(content, "lookout", 1, [])
+		var profile: ShotProfile = ShotProfile.build(content, "spearman", 1, [])
 		# Serpents not hurt enough reach the shore: both ends are needed.
 		var fury: float = rng.randf_range(0.0, 0.12)
 		while not game.is_over() and game.state.tick < LIMIT:

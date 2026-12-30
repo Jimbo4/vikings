@@ -4,7 +4,7 @@ extends SceneTree
 
 const HELP := """Usage: godot --headless --path game --script res://tests/qa/rune_lab.gd -- [options]
 
-  --max=N          Largest set of runes, 1 to 6 (default 6: tower plus menhir).
+  --max=N          Largest set of runes, 1 to 3 (default 3: one for each grade).
   --set=PATH=JSON  Change one value of the data, repeatable, as in play.gd.
   --out=FILE       Also write one JSON line for each tower and set.
 
@@ -19,7 +19,7 @@ func _initialize() -> void:
 
 
 func _run() -> int:
-	var largest: int = 6
+	var largest: int = 3
 	var out: String = ""
 	var errors: PackedStringArray = []
 	var raw: Dictionary = Content.read_raw(Content.DATA_DIR, errors)

@@ -8,8 +8,12 @@ const UPGRADE := "upgrade"
 ## Enemies hit on average by one square cell of blast, and accuracy of lobbed shots.
 const CROWD := 0.9
 const LOB_REFERENCE_SPEED := 1.0
-## Extra strength given by each rune in effect.
+## Extra strength given by each rune.
 const RUNE_BONUS := 0.45
+## Chance that a jump of lightning finds somebody.
+const JUMP_FINDS := 0.5
+## Share of the enemies in range that a stare holds back: it follows one at a time.
+const STARE_SHARE := 0.6
 ## Rafts are too many to try them all: a quick look keeps the most promising.
 const QUICK_REACH := 2.8
 const RAFTS_TRIED := 12
@@ -19,6 +23,7 @@ var _content: Content
 ## Factor of each tower type: 0 forbids it, 1 trusts the estimate, "*"
 ## stands for the types not named. Empty allows all.
 var _weights: Dictionary
+var _use_runes: bool
 ## Cells of the current route, then of the routes that the purchases are judged on:
 ## where ice comes and goes there is one for each group of floes (`_ways` of them).
 var _present: Array[Vector2] = []
@@ -31,8 +36,9 @@ var _exposure: Dictionary[Array, float] = {}
 var _opening: String = ""
 
 
-func _init(simulation: Simulation, weights: Dictionary) -> void:
+func _init(simulation: Simulation, weights: Dictionary, use_runes: bool = true) -> void:
 	_simulation = simulation
+	_use_runes = use_runes
 	_content = simulation.state.content
 	_weights = weights
 	refresh()
@@ -103,7 +109,7 @@ func best_raft(rafts: Array[Dictionary], can_build: bool) -> Dictionary:
 		var ratio: float = (_score(towers, threats) - before) / maxi(raft["cost"], 1)
 		for type: String in _content.towers:
 			var cost: int = raft["cost"] + _simulation.build_cost(type)
-			if not can_build or cost > _simulation.state.gold or _weight(type) <= 0.0 or not _is_allowed(type):
+			if not can_build or cost > _simulation.state.gold or _weight(type) <= 0.0 or _is_locked(type):
 				continue
 			for cell: Vector2i in raft["cells"]:
 				var more: Array[Dictionary] = towers.duplicate()
@@ -141,7 +147,12 @@ static func _cells_near(cell: Vector2i, route: Array[Vector2]) -> int:
 
 
 func _new_tower(type: String, cell: Vector2i) -> Dictionary:
-	return {"type": type, "cell": cell, "grade": 1, "runes": _simulation.state.inscriptions[type]}
+	return {"type": type, "cell": cell, "grade": 1, "runes": _waiting_rune()}
+
+
+## 1 when a rune in the bag waits for a free slot.
+func _waiting_rune() -> int:
+	return 1 if _use_runes and not _simulation.state.runes.is_empty() else 0
 
 
 ## The purchase with the best gain for its price, among those that cost at most
@@ -160,35 +171,52 @@ func best_purchase(budget: int, max_towers: int) -> Dictionary:
 		var better: Array[Dictionary] = towers.duplicate()
 		better[i] = towers[i].duplicate()
 		better[i]["grade"] = tower.grade + 1
+		# A rune that waits in the bag goes in the new slot.
+		better[i]["runes"] += _waiting_rune()
 		best = _better(best, {"type": UPGRADE, "cell": tower.cell}, cost, _score(better, threats) - before)
 	if towers.size() >= max_towers:
 		return best
+	var sums: Array[Dictionary] = _sums(towers, threats)
 	for type: String in _content.towers:
 		var cost: int = _simulation.build_cost(type)
-		if cost > budget or _weight(type) <= 0.0 or not _is_allowed(type):
+		if cost > budget or _weight(type) <= 0.0 or _is_locked(type):
 			continue
+		var melts: bool = _ways > 1 and _content.towers[type]["melts_ice"]
+		var helps: bool = _helps_others(type)
 		for cell: Vector2i in _free_cells():
-			var more: Array[Dictionary] = towers.duplicate()
-			more.append(_new_tower(type, cell))
-			var melts: bool = _ways > 1 and _content.towers[type]["melts_ice"]
-			if melts:
-				_route = _routes_with([], SimGrid.center(cell), _reach(_content.towers[type]["grades"][0]))
-				_exposure.clear()
-			best = _better(best, {"type": BUILD, "tower": type, "cell": cell}, cost, _score(more, threats) - before)
-			if melts:
-				_route = present
-				_exposure.clear()
+			var tower: Dictionary = _new_tower(type, cell)
+			var gain: float
+			if melts or helps:
+				if melts:
+					_route = _routes_with([], SimGrid.center(cell), _reach(_content.towers[type]["grades"][0]))
+					_exposure.clear()
+				gain = _score(towers + ([tower] as Array[Dictionary]), threats) - before
+				if melts:
+					_route = present
+					_exposure.clear()
+			else:
+				gain = _total(_sums([tower], threats, towers, sums), threats) - before
+			best = _better(best, {"type": BUILD, "tower": type, "cell": cell}, cost, gain)
 	return best
 
 
-## Estimated strength of each tower type in the current defence.
-func strength_by_type() -> Dictionary:
-	var result: Dictionary = {}
+## Estimated strength of a tower in the current defence, by its id.
+func strengths() -> Dictionary[int, float]:
+	var result: Dictionary[int, float] = {}
 	var towers: Array[Dictionary] = _current_towers()
+	var threats: Array[Dictionary] = _threats()
 	for entry: Dictionary in towers:
-		for threat: Dictionary in _threats():
-			SimStats.add(result, entry["type"], (_damage(entry, towers, threat) + _burn(entry, towers, threat)) * threat["weight"])
+		var strength: float = 0.0
+		for threat: Dictionary in threats:
+			strength += (_damage(entry, towers, threat) + _burn(entry, threat)) * threat["weight"] / threat["hp"]
+		result[entry["tower"].id] = strength
 	return result
+
+
+## True for a tower whose presence makes the others hit for longer.
+func _helps_others(type: String) -> bool:
+	var grade: Dictionary = _content.towers[type]["grades"][0]
+	return grade["push"] > 0.0 or grade["slow"] > 0.0
 
 
 func _better(best: Dictionary, command: Dictionary, cost: int, gain: float) -> Dictionary:
@@ -202,11 +230,6 @@ func _is_locked(type: String) -> bool:
 	return not _simulation.state.unlocked.has(type)
 
 
-## Unlocked and below the limit of its type (D-030).
-func _is_allowed(type: String) -> bool:
-	return not _is_locked(type) and _simulation.tower_count(type) < _simulation.tower_limit(type)
-
-
 func _weight(type: String) -> float:
 	return 1.0 if type == _opening else _base_weight(type)
 
@@ -218,7 +241,7 @@ func _base_weight(type: String) -> float:
 func _current_towers() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for tower: Tower in _simulation.state.towers:
-		result.append({"tower": tower, "type": tower.type, "cell": tower.cell, "grade": tower.grade, "runes": tower.runes})
+		result.append({"tower": tower, "type": tower.type, "cell": tower.cell, "grade": tower.grade, "runes": tower.runes.size()})
 	return result
 
 
@@ -232,7 +255,8 @@ func _free_cells() -> Array[Vector2i]:
 	return result
 
 
-## One entry per enemy type of the next two waves, or of the last one.
+## One entry per enemy type of the next two waves, or of the last one, and one for the
+## elite of the next wave, that the game announces.
 func _threats() -> Array[Dictionary]:
 	var waves: Array = _simulation.state.level["waves"]
 	var first: int = clampi(_simulation.state.waves_started, 0, waves.size() - 1)
@@ -241,13 +265,29 @@ func _threats() -> Array[Dictionary]:
 		var guardian: Dictionary = waves[index]["guardian"]
 		for group: Dictionary in waves[index]["groups"] + ([] if guardian.is_empty() else [guardian.merged({"count": 1})]):
 			var data: Dictionary = _content.enemies[group["enemy"]]
-			var entry: Dictionary = found.get(group["enemy"], {"data": data, "hp": 0.0, "weight": 0.0})
+			var entry: Dictionary = found.get(group["enemy"], {"data": data, "hp": 0.0, "weight": 0.0, "dodge": 0.0})
 			entry["hp"] = maxf(entry["hp"], _health(data) * waves[index]["hp_factor"])
 			entry["weight"] += float(group["count"]) * data["vikings"]
 			found[group["enemy"]] = entry
 	var result: Array[Dictionary] = []
 	result.assign(found.values())
+	var rune: String = _simulation.next_rune()
+	var group: int = SimElites.group_of(_content, waves[first], rune) if rune != "" else -1
+	if group >= 0:
+		result.append(_elite(_content.enemies[waves[first]["groups"][group]["enemy"]], _content.elites[rune], waves[first]["hp_factor"]))
 	return result
+
+
+func _elite(data: Dictionary, elite: Dictionary, hp_factor: float) -> Dictionary:
+	var changed: Dictionary = data.duplicate()
+	changed["armor"] += elite["armor"]
+	changed["speed"] *= elite["speed_factor"]
+	if not elite["dive"].is_empty() and data["layer"] == "floating":
+		changed["dive"] = elite["dive"]
+	return {
+		"data": changed, "hp": data["hp"] * hp_factor * elite["hp_factor"], "weight": float(data["vikings"]) * elite["copies"],
+		"dodge": elite["dodge"],
+	}
 
 
 ## Damage needed to stop one enemy. A serpent falls with its head, which the body
@@ -262,71 +302,86 @@ static func _health(data: Dictionary) -> float:
 ## Concave in the damage, so that covering a weak side is worth more than
 ## adding to a strong one.
 func _score(towers: Array[Dictionary], threats: Array[Dictionary]) -> float:
-	var total: float = 0.0
-	for threat: Dictionary in threats:
-		var damage: float = 0.0
+	return _total(_sums(towers, threats), threats)
+
+
+## What `added` do to each threat, over what the `others` already do.
+func _sums(added: Array[Dictionary], threats: Array[Dictionary], others: Array[Dictionary] = [], before: Array[Dictionary] = []) -> Array[Dictionary]:
+	var towers: Array[Dictionary] = others + added
+	var result: Array[Dictionary] = []
+	for i: int in threats.size():
 		# Flames on the same enemy do not add up: at most the strongest burns all the way.
-		var burning: float = 0.0
-		var burning_limit: float = 0.0
-		for entry: Dictionary in towers:
-			damage += _damage(entry, towers, threat)
-			burning += _burn(entry, towers, threat)
-			burning_limit = maxf(burning_limit, _burn_limit(entry, towers, threat))
-		damage += minf(burning, burning_limit)
-		total += threat["weight"] * log(1.0 + 3.0 * damage / threat["hp"])
+		var sum: Dictionary = {"damage": 0.0, "burning": 0.0, "limit": 0.0} if before.is_empty() else before[i].duplicate()
+		for entry: Dictionary in added:
+			sum["damage"] += _damage(entry, towers, threats[i])
+			var burning: float = _burn(entry, threats[i])
+			if burning > 0.0:
+				sum["burning"] += burning
+				sum["limit"] = maxf(sum["limit"], _burn_limit(entry, threats[i]))
+		result.append(sum)
+	return result
+
+
+static func _total(sums: Array[Dictionary], threats: Array[Dictionary]) -> float:
+	var total: float = 0.0
+	for i: int in threats.size():
+		var damage: float = sums[i]["damage"] + minf(sums[i]["burning"], sums[i]["limit"])
+		total += threats[i]["weight"] * log(1.0 + 3.0 * damage / threats[i]["hp"])
 	return total
+
+
+## Share of the time that an enemy spends where the tower can hit it.
+static func _in_sight(attack: Dictionary, enemy: Dictionary) -> float:
+	if attack.is_empty() or not attack["targets"].has(enemy["layer"]):
+		return 0.0
+	var dive: Dictionary = enemy["dive"]
+	return 1.0 if dive.is_empty() or attack["targets"].has("submerged") else dive["up"] / (dive["up"] + dive["down"])
 
 
 ## Damage of the shots of one tower on one enemy of a type along its whole way.
 func _damage(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -> float:
-	var tower: Dictionary = _content.towers[entry["type"]]
-	var attack: Dictionary = tower["attack"]
+	var attack: Dictionary = _content.towers[entry["type"]]["attack"]
 	var enemy: Dictionary = threat["data"]
-	if attack.is_empty() or not attack["targets"].has(enemy["layer"]):
+	var in_sight: float = _in_sight(attack, enemy)
+	if in_sight <= 0.0:
 		return 0.0
-	var grade: Dictionary = tower["grades"][entry["grade"] - 1]
+	var grade: Dictionary = _content.towers[entry["type"]]["grades"][entry["grade"] - 1]
 	var tiles: float = _tiles_in_range(entry["cell"], _reach(grade), enemy["layer"])
 	if tiles <= 0.0:
 		return 0.0
-	var seconds: float = (tiles + _tiles_again(entry, towers, enemy)) / enemy["speed"]
+	var seconds: float = (tiles + _tiles_again(entry, towers, enemy)) / enemy["speed"] * in_sight
 	var hit: float = maxf(grade["damage"] - enemy["armor"], _content.rules["min_damage"])
 	if attack["bleed_ratio"] > 0.0:
 		var stacked: float = minf(attack["bleed_duration"], grade["cooldown"] * _content.statuses["bleeding"]["max_stacks"])
 		hit *= 1.0 + attack["bleed_ratio"] * stacked
+	for jump: int in grade["jumps"]:
+		hit += grade["damage"] * pow(attack["jump_factor"] * JUMP_FINDS, jump + 1)
 	if attack["delivery"] == "lob":
 		hit *= (1.0 + CROWD * attack["area"]) * minf(1.0, LOB_REFERENCE_SPEED / (enemy["speed"] * attack["flight_time"] + 0.4))
 	elif attack["delivery"] == "wave":
 		hit *= 1.0 + CROWD * _reach(grade)
-	return hit * seconds / grade["cooldown"] * _trust(entry, towers)
+	if not attack["seeks"]:
+		hit *= 1.0 - threat["dodge"]
+	return hit * seconds / grade["cooldown"] * _trust(entry)
 
 
 ## Same, for the flames that the tower leaves.
-func _burn(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -> float:
+func _burn(entry: Dictionary, threat: Dictionary) -> float:
 	var tower: Dictionary = _content.towers[entry["type"]]
 	var grade: Dictionary = tower["grades"][entry["grade"] - 1]
 	if grade["burn_dps"] <= 0.0 or not tower["attack"]["targets"].has(threat["data"]["layer"]):
 		return 0.0
 	var seconds: float = _tiles_in_range(entry["cell"], _reach(grade), threat["data"]["layer"]) / threat["data"]["speed"]
-	return 0.0 if seconds <= 0.0 else grade["burn_dps"] * (seconds + tower["attack"]["burn_duration"]) * _trust(entry, towers)
+	return 0.0 if seconds <= 0.0 else grade["burn_dps"] * (seconds + tower["attack"]["burn_duration"]) * _trust(entry)
 
 
-func _burn_limit(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -> float:
+func _burn_limit(entry: Dictionary, threat: Dictionary) -> float:
 	var dps: float = _content.towers[entry["type"]]["grades"][entry["grade"] - 1]["burn_dps"]
-	return dps * _route.size() / _ways / threat["data"]["speed"] * _trust(entry, towers)
+	return dps * _route.size() / _ways / threat["data"]["speed"] * _trust(entry)
 
 
-func _trust(entry: Dictionary, towers: Array[Dictionary]) -> float:
-	return (1.0 + RUNE_BONUS * _runes_in_effect(entry, towers)) * _weight(entry["type"])
-
-
-func _runes_in_effect(entry: Dictionary, towers: Array[Dictionary]) -> int:
-	var received: int = 0
-	for other: Dictionary in towers:
-		var sent: int = _content.towers[other["type"]]["grades"][other["grade"] - 1]["runes_transmitted"]
-		var gap: Vector2i = (other["cell"] - entry["cell"]).abs()
-		if sent > 0 and maxi(gap.x, gap.y) == 1:
-			received = maxi(received, mini(sent, other["runes"].size()))
-	return entry["runes"].size() + received
+func _trust(entry: Dictionary) -> float:
+	return (1.0 + RUNE_BONUS * entry["runes"]) * _weight(entry["type"])
 
 
 func _tiles_in_range(cell: Vector2i, reach: float, layer: String) -> float:
@@ -343,19 +398,34 @@ func _reach(grade: Dictionary) -> float:
 	return grade["range"] * _simulation.state.boons.reach
 
 
-## Tiles in range of a tower that an enemy sails twice, because others push it back.
+## Tiles more in range of a tower, because others push the enemy back or slow it.
 func _tiles_again(entry: Dictionary, towers: Array[Dictionary], enemy: Dictionary) -> float:
-	if not enemy["segments"].is_empty():
-		return 0.0
 	var again: float = 0.0
+	var slow: float = 0.0
 	var fading: float = _content.rules["push"]["repeat_factor"]
 	var reach: float = _reach(_content.towers[entry["type"]]["grades"][entry["grade"] - 1])
 	for other: Dictionary in towers:
-		var tower: Dictionary = _content.towers[other["type"]]
-		if tower["attack"].is_empty() or not tower["attack"]["targets"].has(enemy["layer"]):
+		var grade: Dictionary = _content.towers[other["type"]]["grades"][other["grade"] - 1]
+		if grade["push"] <= 0.0 and grade["slow"] <= 0.0:
 			continue
-		var grade: Dictionary = tower["grades"][other["grade"] - 1]
-		if grade["push"] > 0.0 and Vector2(other["cell"]).distance_to(entry["cell"]) <= reach:
-			var pushes: float = _tiles_in_range(other["cell"], _reach(grade), enemy["layer"]) / enemy["speed"] / grade["cooldown"]
+		var in_sight: float = _in_sight(_content.towers[other["type"]]["attack"], enemy)
+		var gap: float = Vector2(other["cell"]).distance_to(entry["cell"])
+		if in_sight <= 0.0 or gap > reach:
+			continue
+		var tiles: float = _tiles_in_range(other["cell"], _reach(grade), enemy["layer"])
+		if grade["slow"] > 0.0:
+			# The stares do not add up, and count where the two ranges meet.
+			var shared: float = tiles * clampf(1.5 - gap / reach, 0.0, 1.0)
+			slow = maxf(slow, shared * STARE_SHARE * in_sight * (1.0 / (1.0 - grade["slow"]) - 1.0))
+		if grade["push"] > 0.0 and enemy["segments"].is_empty():
+			var pushes: float = tiles / enemy["speed"] / grade["cooldown"]
 			again += grade["push"] / enemy["size"] * (1.0 - pow(fading, pushes)) / (1.0 - fading)
-	return again
+	return again + slow
+
+
+## A free cell from which a tower of this type sees some of the way, at random.
+func any_cell(type: String, rng: RandomNumberGenerator) -> Vector2i:
+	var reach: float = _reach(_content.towers[type]["grades"][0])
+	var layer: String = "floating" if _content.towers[type]["attack"]["targets"].has("floating") else "flying"
+	var cells: Array[Vector2i] = _free_cells().filter(func(cell: Vector2i) -> bool: return _tiles_in_range(cell, reach, layer) > 0.0)
+	return cells[rng.randi_range(0, cells.size() - 1)] if not cells.is_empty() else SimGrid.NO_CELL

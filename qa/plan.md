@@ -35,13 +35,14 @@ Un comando che non risponde qui è di gravità bloccante, anche se tutti i test 
 
 | Comando | Cosa fa |
 |---|---|
-| `game/tests/run.sh qa` | Test di QA: partite ripetibili, oro, offerte di rune, regola della somma fino a 2 rune |
+| `game/tests/run.sh qa` | Test di QA: partite ripetibili, oro, rune delle ondate, regola della somma fino a 2 rune |
 | `qa/balance.py` | Gioca gli stili e confronta le soglie qui sotto. Gli stili `mono_`, `no_` e `main_` nascono dai dati, uno per torre; gli altri sono in `game/tests/qa/styles.json` |
 | `qa/balance.py --set PERCORSO=VALORE` | Prova una modifica dei dati senza toccare i file |
 | `qa/variants.py VARIANTI.json stile ...` | Confronta più modifiche dei dati fra loro. Con `--rafts` misura quanto valgono le zattere a parità di torri e posizioni (D-022) |
 | `qa/balance.py --search 120` | Cerca strategie più forti; le giudica su semi mai visti durante la ricerca |
 | `qa/balance.py --pairs` | Ogni coppia di rune su ogni torre |
-| `game/tests/qa/rune_lab.gd` | Tutti gli insiemi fino a 6 rune, in laboratorio |
+| `game/tests/qa/rune_lab.gd` | Tutti gli insiemi fino a 3 rune, uno per grado, in laboratorio |
+| `game/tests/qa/rune_worth.gd` | Quanto sposta le vittorie ogni runa e ogni élite da sola (G-17, G-18). Va usato dove `mixed` vince circa metà delle partite |
 | `game/tests/qa/tower_lab.gd` | Forza di ogni torre contro ogni classe di nemici, a parità di oro (G-23) |
 
 Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia mentre si misura. `balance.py --difficulty easy|medium|hard` gioca una difficoltà e ne controlla i traguardi; senza, il livello com'è vale come medio. Con `--level fjord_02` gioca il livello 2, con `--loadout all` l'albero intero (controlla le soglie "Completo" di G-20), con `--loadout JSON` solo alcuni nodi.
@@ -54,9 +55,9 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 | `example` | Vince chi è inesperto? È il bot di esempio di DEV |
 | `mono_<torre>` | Basta un solo tipo di torre? |
 | `mixed` | Una difesa varia è competitiva? |
-| `menhir_hub` | Il Menhir è obbligatorio? |
+| `random_cells` | Quanto conta dove si costruisce? Stesse scelte di `mixed`, caselle a caso tra quelle che vedono la rotta (G-01) |
 | `no_<torre>` | Ogni torre è utile ma non obbligatoria? |
-| `no_rafts` / `maze` | Quanto valgono le zattere? Allungare sempre il percorso conviene troppo, o mai? |
+| `no_rafts` / `maze` / `detour` | Quanto valgono le zattere? Allungare sempre il percorso, o deviarlo prima di costruire, conviene troppo, o mai? |
 | `rush` / `patient` | Chiamare subito le ondate è sempre meglio, o mai? |
 | `no_runes` | Le rune contano davvero? |
 | `oak` / `horn` | Quercia sacra e Corno di guerra reggono una build? Vogliono `--loadout` |
@@ -82,7 +83,7 @@ Livello 1, difficoltà media, albero vuoto (D-015).
 | Ogni runa (G-17) | almeno una build che la usa vince almeno il 60% | Runa inutile |
 | `rush` contro `patient` | differenza sotto 20 punti | Scelta finta |
 | `mixed` contro `no_rafts` (G-29) | almeno 20 punti in più | Zattere inutili |
-| Torri su zattere nelle vittorie (G-29) | almeno un terzo | Troppa roccia, o zattere poco utili |
+| `mixed` contro `random_cells` (G-01) | almeno 30 punti in più | La posizione non conta |
 | Reazioni di M1 (elenco sotto) | tutte presenti in almeno il 20% delle partite `mixed` | Il mare non reagisce |
 | Durata a velocità x1, pause escluse (G-27) | 4-6 minuti in almeno l'80% dei casi | Ritmo sbagliato |
 
@@ -102,21 +103,20 @@ Le soglie sulle strategie dominanti valgono in ogni casella. Ogni nodo si prova 
 
 ## Regola della somma (G-05)
 
-Rune di M1: `kenaz`, `isa`, `thurisaz`, `hagalaz`, `berkano`. Si prova ogni insieme in laboratorio, su ogni torre che attacca, con gli stessi semi e tre bersagli: un nemico solo, un gruppo fitto, una fila.
+Si prova ogni insieme in laboratorio, su ogni torre che attacca, con gli stessi semi e tre bersagli: un nemico solo, un gruppo fitto, una fila.
 
 | Insieme | Quanti | Dove |
 |---|---|---|
-| 1 runa | 5 | verifica rapida |
-| 2 rune, comprese le doppie | 15 | verifica rapida |
-| 3 rune, massimo 2 copie uguali | 30 | verifica completa |
-| Torre più Menhir, da 4 a 6 rune, massimo 2 copie uguali | 141 | verifica completa |
+| 1 runa | 8 | verifica rapida |
+| 2 rune, comprese le doppie | 36 | verifica rapida |
+| 3 rune, massimo 2 copie uguali | 112 | verifica completa |
 
 Una fusione è valida se (per tre o più rune il confronto è con le fusioni più piccole che contiene):
 
 1. **Entrambi gli effetti ci sono.** Gli eventi della coppia contengono quelli di ciascuna runa. Esempio: `kenaz`+`berkano` produce tre colpi per lancio, e **ognuno** incendia.
 2. **Si distingue.** In almeno un bersaglio cambia di almeno il 10% danno totale, bersagli colpiti, tempo di controllo o area rispetto a ciascuna runa singola.
 3. **Non è mai peggiore.** Per ogni misura e ogni bersaglio, la coppia vale almeno il 95% della migliore delle due singole. Il 5% copre solo la casualità.
-4. **L'ordine non conta.** Stesse rune in incavi diversi, o ricevute dal Menhir, danno lo stesso effetto.
+4. **L'ordine non conta.** Stesse rune in incavi diversi danno lo stesso effetto.
 5. **Ha senso per una persona.** Nella prova di gioco si mostrano le due descrizioni e si chiede cosa succederà. Se la previsione non coincide con la fusione, il problema è della fusione o del testo, non del giocatore.
 
 Bindrune da verificare anche per il tocco in più: `muspell_fan`, `surtr_rain`, `skadi_hail`, `loyly`, `aurora`. Le altre 5 coppie non hanno un nome, ma rispettano le stesse regole.
@@ -144,18 +144,18 @@ Da M2: vapore che fa emergere i sommersi, onda che sposta le fiamme.
 | G-03 | 2.000 posizionamenti casuali; acquisto con oro appena sufficiente e appena insufficiente; mano dopo ogni acquisto | Nessun percorso valido, rifiuto senza spiegazione o che costa oro, tre forme uguali in mano |
 | G-04 | Costruisci, migliora, vendi in ogni stato, compresi pausa e oro insufficiente | Oro negativo, duplicato o speso senza effetto |
 | G-05 | Vedi "Regola della somma" | Una delle cinque condizioni non è rispettata |
-| G-06 | Menhir di grado 1, 2 e 3, agli angoli, ai bordi, sulle zattere; due vicini alla stessa torre o tra loro; vendita | Rune diverse da una per grado, fuori dalle 8 caselle, somma tra due Menhir, effetto che resta dopo la vendita |
+| G-06 | Idolo e Totem su ogni nemico: rallentamento, salti, runa che si somma | Un nemico colpito senza effetto visibile, una runa che non cambia nulla |
 | G-07 | Vedi "Reazioni di M1" | Una reazione errata, o che non avviene mai in partita |
 | G-08 | Combinazioni peggiori con 80 nemici ravvicinati che non muoiono | Oltre 300 colpi, una quarta generazione, un nemico colpito due volte dallo stesso effetto nella stessa generazione di una catena (D-020), colpi ancora attivi 10 s dopo l'ultimo attacco, passo sempre più lento |
 | G-09 | Stesso seme e stesse mosse a x1, x2 e con pause; ondata anticipata subito e all'ultimo istante | Risultato diverso, premio oltre il 15% o non proporzionale all'attesa, terza ondata in campo |
 | G-10 | Fuga di ogni tipo di nemico (i valori sono in `enemies.json`; per il Serpente dipende dai pezzi rimasti), anche con un solo vichingo rimasto; vittoria e sconfitta nello stesso passo | Vichinghi sulla riva diversi dal conteggio, numero negativo, due schermate insieme |
 | G-11 | Prima e seconda scoperta di ogni bindrune | Annuncio assente o ripetuto |
 | G-17 | Vedi "Soglie di bilanciamento" | Una soglia non è rispettata |
-| G-18 | Offerte su 1.000 semi, per ogni prima runa scelta | Meno di due rune diverse, o seconda offerta senza una bindrune con la prima |
+| G-18 | Rune delle ondate su 1.000 semi; ogni élite per tutta la partita (`rune_worth.gd`) | Stessa runa due volte di fila, prime tre non diverse, un'élite che sposta le vittorie di oltre 25 punti |
 | G-19 | Posa con un nemico in campo, in pausa e nell'istante in cui ne entra uno; due zattere che si toccano per lo spigolo | Posa accettata, o barca che passa in diagonale |
 | G-21 | Fughe ripetute dello stesso vichingo, più fughe insieme, l'ultimo rimasto | Fumetto assente, ripetuto prima del tempo, fuori schermo o che ferma il gioco |
 | G-22 | Posa di zattere e torri, schermate comprese | Percorso mostrato, o un segnale che lo rivela |
-| G-23 | Stili `mono_<torre>`; quinta torre dello stesso tipo, anche dopo una vendita; resa di ogni torre contro ogni classe a parità di oro | Vittorie dal 30% in su, limite superato, una classe in cui la Vedetta rende più di tutte |
+| G-23 | Stili `mono_<torre>` (partono dai Lancieri finché la torre non si sblocca); resa di ogni torre contro ogni classe a parità di oro | Vittorie dal 30% in su con un solo tipo, una classe in cui nessuna torre supera le due di base |
 | G-24 | Serpente su curve strette, zattera posata prima dell'ondata, morte di ogni pezzo in ogni ordine, due serpenti insieme, gelo su un solo pezzo | Pezzi staccati o sulla roccia, pezzo vivo dopo la morte della testa, ondata che non finisce, vichinghi persi diversi da quelli dei pezzi rimasti |
 | G-25 | Laboratorio con ogni torre e runa; `pix scene shots` | Una runa che non cambia nulla, o che non si vede |
 | U-01 | Schermate a 1080x1920, 1080x2340, 1080x2520, 1170x2532, 750x1334, 1640x2360 e 2048x2732 | Comandi tagliati, coperti dal notch o non raggiungibili |

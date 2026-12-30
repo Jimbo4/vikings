@@ -7,7 +7,7 @@ const FILE := "user://test_save_chaos.json"
 const LIMIT := 15 * 60 * SimState.TICK_RATE
 const CLOSINGS := 4
 const ALTERED := 200
-const JUNK: Array = [null, true, -1, 0, 3, 1.5, 1.0e300, "", "lookout", "build", [], {}, [1, 2], {"type": "sell"}, [[9, 99], -4]]
+const JUNK: Array = [null, true, -1, 0, 3, 1.5, 1.0e300, "", "spearman", "build", [], {}, [1, 2], {"type": "sell"}, [[9, 99], -4]]
 
 
 ## Every closing restores the match from the file; the moves that follow lead to the

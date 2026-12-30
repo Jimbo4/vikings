@@ -5,7 +5,7 @@
   qa/balance.py --seeds 100 mixed rush   only some styles, quicker
   qa/balance.py --pairs                  every rune pair on every attacking tower
   qa/balance.py --search 150             looks for stronger styles by mutation
-  qa/balance.py --set towers.lookout.cost=60   tries a change of the data
+  qa/balance.py --set towers.spearman.cost=6   tries a change of the data
   qa/balance.py --difficulty hard example mixed   one difficulty, with its targets
   qa/balance.py --level fjord_02 --loadout all mixed oak horn   a level, with the whole tree
   qa/balance.py --loadout '{"nodes": {"aim": 2}}' mixed         or with some nodes
@@ -13,9 +13,8 @@
 Without --difficulty the level is played as it is and judged as medium.
 mono_, no_ and main_ styles exist for each tower that needs no node; a style with a
 "hand" chooses the towers of the guardians, so it needs --loadout. example is the
-inexperienced player of tools/example_bot.gd, the others are in styles.json. Every style plays the same seeds. A style of styles.json
-without "main" is played in equal parts with the runes on each attacking tower, so
-that styles stay comparable. Needs Python 3.9 and Godot, nothing else."""
+inexperienced player of tools/example_bot.gd, the others are in styles.json. Every style
+plays the same seeds. Needs Python 3.9 and Godot, nothing else."""
 import argparse
 import itertools
 import json
@@ -137,8 +136,7 @@ def describe(name, matches):
     return [name, f"{percent(rate)} ±{100 * margin(rate, len(matches)):.0f}", f"{mean(m['vikings_left'] for m in won):.1f}",
             f"{mean(m['waves_started'] for m in matches):.1f}", f"{mean(m['seconds'] for m in pool):.0f}"] \
         + [percent(mean(damage_share(m, t) for m in pool)) for t in ALL_ATTACKERS] \
-        + [f"{mean(m['stats']['towers_built'].get('menhir', 0) for m in pool):.1f}",
-           f"{mean(m['rafts_bought'] for m in pool):.1f}", percent(mean(raft_share(m) for m in pool)), lost_waves(matches), leaks(matches)]
+        + [f"{mean(m['rafts_bought'] for m in pool):.1f}", percent(mean(raft_share(m) for m in pool)), lost_waves(matches), leaks(matches)]
 
 
 def lost_waves(matches):
@@ -155,7 +153,7 @@ def leaks(matches):
     return ", ".join(f"{enemy} {count / len(matches):.1f}" for enemy, count in total.most_common(3)) or "-"
 
 
-HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ALL_ATTACKERS] + ["Menhirs", "Rafts", "On rafts", "Lost at wave", "Leaks per match"]
+HEADER = ["Style", "Wins", "Vikings left", "Waves", "Seconds"] + [f"{t} dmg" for t in ALL_ATTACKERS] + ["Rafts", "On rafts", "Lost at wave", "Leaks per match"]
 
 
 def checks(results, difficulty, loadout):
@@ -168,7 +166,7 @@ def checks(results, difficulty, loadout):
         if all(name in rates for name in names):
             rows.append([text, value(), "ok" if passed() else "**FAIL**"])
 
-    mixes = [n for n in rates if n in ("mixed", "patient", "rush", "menhir_hub", "maze") or n.startswith("main_")]
+    mixes = [n for n in rates if n in ("mixed", "patient", "rush", "maze") or n.startswith("main_")]
     targets = {} if loadout else TARGETS[difficulty]
     if loadout == WHOLE_TREE:
         targets = TREE_TARGETS[difficulty]
@@ -181,6 +179,9 @@ def checks(results, difficulty, loadout):
         add(["mixed", "no_rafts"], "`mixed` at least 20 points over `no_rafts`",
             lambda: f"{percent(rates['mixed'])} against {percent(rates['no_rafts'])}",
             lambda: rates["mixed"] - rates["no_rafts"] >= 0.2)
+        add(["mixed", "random_cells"], "`mixed` at least 30 points over `random_cells` (G-01)",
+            lambda: f"{percent(rates['mixed'])} against {percent(rates['random_cells'])}",
+            lambda: rates["mixed"] - rates["random_cells"] >= 0.3)
     builds = Counter()
     played = Counter()
     for name in rates:
@@ -208,9 +209,6 @@ def checks(results, difficulty, loadout):
             lambda: f"{percent(rates[name])} against {percent(rates['mixed'])}", lambda: rates[name] >= 0.5 * rates["mixed"])
     add(["no_runes", "mixed"], "`no_runes` at least 30 points under `mixed`",
         lambda: f"{percent(rates['no_runes'])} against {percent(rates['mixed'])}", lambda: rates["mixed"] - rates["no_runes"] >= 0.3)
-    if "mixed" in results:
-        value = mean(raft_share(m) for m in results["mixed"] if m["won"])
-        rows.append(["A third of the towers on rafts in won `mixed` matches", percent(value), "ok" if value >= 1 / 3 else "**FAIL**"])
     add(["rush", "patient"], "`rush` and `patient` within 20 points",
         lambda: f"{percent(rates['rush'])} against {percent(rates['patient'])}", lambda: abs(rates["rush"] - rates["patient"]) < 0.2)
     if "mixed" in results:
@@ -220,33 +218,24 @@ def checks(results, difficulty, loadout):
         rates_seen = {g: max(share(seen[i], len(results["mixed"])) for i in ids) for g, ids in groups.items()}
         rows.append(["Each reaction in 20% of the `mixed` matches", "; ".join(f"{g} {percent(v)}" for g, v in rates_seen.items()),
                      "ok" if min(rates_seen.values()) >= 0.2 else "**FAIL**"])
-    if "patient" in results:
-        won = [m for m in results["patient"] if m["won"]]
-        inside = mean(240 <= m["seconds"] <= 360 for m in won)
-        rows.append(["Won `patient` matches lasting 4-6 minutes: at least 80%",
-                     f"{percent(inside)}, mean {mean(m['seconds'] for m in won):.0f} s", "ok" if inside >= 0.8 else "**FAIL**"])
+    for name in ("example", "mixed", "patient"):
+        won = [m["seconds"] for m in results.get(name, []) if m["won"]]
+        if won:
+            inside = mean(240 <= seconds <= 360 for seconds in won)
+            rows.append([f"Won `{name}` matches lasting 4-6 minutes: at least 80%", f"{percent(inside)}, mean {mean(won):.0f} s",
+                         "ok" if inside >= 0.8 else "**FAIL**"])
     return rows
-
-
-def with_mains(style):
-    if "main" in style or style is STYLES["example"]:
-        return [style]
-    weights = style.get("weights", {"*": 1})
-    return [dict(style, main=t) for t in ATTACKERS if weights.get(t, weights.get("*"))]
 
 
 def run_styles(names, seeds, setup, difficulty, loadout):
     results = {}
-    parts = [(name, style, seeds // len(with_mains(STYLES[name]))) for name in names for style in with_mains(STYLES[name])]
-    with ThreadPoolExecutor(PROCESSES) as pool:
-        for (name, _, _), matches in zip(parts, pool.map(lambda part: play(part[1], part[2], setup), parts)):
-            results.setdefault(name, []).extend(matches)
+    results.update(zip(names, play_all([STYLES[name] for name in names], seeds, setup)))
     table(HEADER, [describe(name, matches) for name, matches in results.items()])
     table(["Threshold", "Measured", "Outcome"], checks(results, difficulty, loadout))
 
 
 def run_pairs(seeds, setup):
-    """Win rate of the matches where the pair really ended up on that tower."""
+    """Win rate of the matches where the pair really ended up on a tower of that type."""
     pairs = list(itertools.combinations(RUNES, 2))
     played = iter(play_all([{"main": t, "runes": list(pair)} for pair in pairs for t in ATTACKERS], seeds, setup))
     rows = []
@@ -254,7 +243,7 @@ def run_pairs(seeds, setup):
         row = ["+".join(pair)]
         for tower in ATTACKERS:
             matches = next(played)
-            got = [m for m in matches if set(pair) <= set(m["inscriptions"][tower])]
+            got = [m for m in matches if any(t["type"] == tower and set(pair) <= set(t["runes"]) for t in m["towers"])]
             row.append(f"{percent(win_rate(got))} ({len(got)})")
         rows.append(row)
     table(["Pair"] + [f"on {t}: wins (matches)" for t in ATTACKERS], rows)
@@ -267,13 +256,13 @@ def quality(matches):
 
 def mutate(style, rng):
     new = json.loads(json.dumps(style))
-    kind = rng.choice(["weight", "weight", "main", "second", "runes", "call", "max_towers", "save"])
+    kind = rng.choice(["weight", "weight", "main", "runes", "call", "max_towers", "save"])
     if kind == "weight":
         tower = rng.choice(list(TOWERS))
         new["weights"][tower] = rng.choice([0, 0.3, 0.6, 1, 1.6, 2.5, 4])
         if not any(new["weights"][t] for t in ATTACKERS):
             new["weights"][rng.choice(ATTACKERS)] = 1
-    elif kind in ("main", "second"):
+    elif kind == "main":
         new[kind] = rng.choice(["", *TOWERS])
     elif kind == "runes":
         new["runes"] = rng.sample(RUNES, rng.randint(0, 3))

@@ -6,14 +6,15 @@ extends Bot
 ##               value of the types not named, 0 without it; empty trusts all.
 ##               The tower of the start is built anyway until one of these is
 ##               unlocked
-##   main        type that gets the runes; "" picks the strongest one each time
-##   second      type that gets the runes when `main` is full
-##   runes       runes to prefer, best first
-##   use_runes   false ignores the offers
+##   main        type whose towers get the runes first; "" the strongest tower
+##   runes       runes that go together on the same tower
+##   use_runes   false leaves them in the bag
+##   cells       "best", or "random": any place that sees some of the way
 ##   rafts       "best" (buys the raft that, alone or with a tower on it, is
 ##               worth more for its price than any other purchase), "maze"
-##               (longest route first, once before each wave), "random" (one
-##               before each wave) or "none"
+##               (longest route first, once before each wave), "detour" (before
+##               each wave the one that adds most steps for its price, from two
+##               a coin, then as "best"), "random" (one before each wave) or "none"
 ##   call        "patient" (waits for the timer), "ready" (as soon as the sea is
 ##               clear) or "rush" (as soon as the rules allow)
 ##   max_towers  stops building at this number and only upgrades
@@ -24,7 +25,7 @@ extends Bot
 const TowerValue := preload("res://tests/qa/tower_value.gd")
 const DEFAULTS: Dictionary = {
 	"weights": {},
-	"main": "", "second": "", "runes": [], "use_runes": true, "rafts": "best", "call": "ready",
+	"main": "", "runes": [], "use_runes": true, "cells": "best", "rafts": "best", "call": "ready",
 	"max_towers": 14, "save": 1.3, "random": false,
 }
 
@@ -44,7 +45,7 @@ func start(simulation: Simulation) -> void:
 	_style = DEFAULTS.merged(arguments, true)
 	if _style["random"]:
 		return
-	_value = TowerValue.new(simulation, _style["weights"])
+	_value = TowerValue.new(simulation, _style["weights"], _style["use_runes"])
 
 
 func act(simulation: Simulation) -> void:
@@ -57,7 +58,7 @@ func act(simulation: Simulation) -> void:
 	if not simulation.state.has_enemies() and _raft_wave != simulation.state.waves_started:
 		_raft_wave = simulation.state.waves_started
 		_gold_seen = -1
-		if _style["rafts"] in ["maze", "random"]:
+		if _style["rafts"] in ["maze", "detour", "random"]:
 			_buy_first_raft(simulation)
 	if simulation.state.gold != _gold_seen:
 		_spend(simulation)
@@ -70,13 +71,19 @@ func _spend(simulation: Simulation) -> void:
 	while true:
 		var gold: int = simulation.state.gold
 		var wish: Dictionary = _value.best_purchase(int(gold * _style["save"]), _style["max_towers"])
-		if _style["rafts"] == "best" and not simulation.state.has_enemies():
+		if _style["rafts"] in ["best", "detour"] and not simulation.state.has_enemies():
 			var can_build: bool = simulation.state.towers.size() < _style["max_towers"]
 			var raft: Dictionary = _value.best_raft(_affordable_rafts(simulation), can_build)
 			if raft.get("ratio", 0.0) > wish.get("ratio", 0.0) and _buy_raft(simulation, raft):
 				continue
-		if wish.is_empty() or wish["cost"] > gold or simulation.apply(wish["command"]) != "":
+		if wish.is_empty() or wish["cost"] > gold:
 			return
+		if _style["cells"] == "random" and wish["command"].has("tower"):
+			wish["command"]["cell"] = _value.any_cell(wish["command"]["tower"], rng)
+		if simulation.apply(wish["command"]) != "":
+			return
+		if _style["use_runes"]:
+			_inscribe(simulation)
 
 
 func _call_wave(simulation: Simulation) -> void:
@@ -99,6 +106,10 @@ func _buy_first_raft(simulation: Simulation) -> void:
 			longest = maxi(longest, option["route"].size())
 		options = options.filter(func(option: Dictionary) -> bool:
 			return option["route"].size() == longest and longest > _value.route_length())
+	elif _style["rafts"] == "detour":
+		var steps: Callable = func(option: Dictionary) -> float: return float(option["route"].size() - _value.route_length()) / maxi(option["cost"], 1)
+		var most: float = options.reduce(func(most: float, option: Dictionary) -> float: return maxf(most, steps.call(option)), 0.0)
+		options = options.filter(func(option: Dictionary) -> bool: return most >= 2.0 and steps.call(option) == most)
 	if not options.is_empty():
 		_buy_raft(simulation, options[rng.randi_range(0, options.size() - 1)])
 
@@ -134,57 +145,43 @@ func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
 
 func _take_runes(simulation: Simulation) -> void:
 	while not simulation.state.offers.is_empty():
-		var types: Array[String] = _rune_types(simulation)
 		var offer: Array = simulation.state.offers[0]
-		var scores: Array = offer.map(func(rune: String) -> float: return _rune_score(simulation, rune, types[0]))
-		# Nothing that makes a bindrune: worth another try, when a node allows it.
-		if scores.max() < 1.0 and simulation.apply({"type": "reroll"}) == "":
+		var scores: Array = offer.map(func(rune: String) -> float: return _best_place(simulation, rune).get("score", 0.0))
+		simulation.apply({"type": "choose_rune", "choice": scores.find(scores.max())})
+	_inscribe(simulation)
+
+
+## Every rune in the bag goes where it is worth the most, if there is a free slot.
+func _inscribe(simulation: Simulation) -> void:
+	for rune: String in simulation.state.runes.duplicate():
+		var place: Dictionary = _best_place(simulation, rune)
+		if not place.is_empty() and simulation.apply({"type": "inscribe", "rune": rune, "cell": place["cell"]}) == "":
+			_gold_seen = -1
+
+
+## The tower for a rune: {"cell", "score"}, or empty when every slot is taken.
+func _best_place(simulation: Simulation, rune: String) -> Dictionary:
+	var strengths: Dictionary[int, float] = _value.strengths()
+	var best: Dictionary = {}
+	for tower: Tower in simulation.state.towers:
+		if tower.runes.size() >= tower.grade or tower.runes.count(rune) >= simulation.state.content.runes[rune]["levels"].size():
 			continue
-		var choice: int = scores.find(scores.max())
-		simulation.apply({"type": "choose_rune", "choice": choice})
-		for type: String in types:
-			if _inscribe(simulation, offer[choice], type):
-				break
-		_gold_seen = -1
+		var score: float = strengths[tower.id] * _fitness(simulation, tower, rune) + 0.001
+		if tower.type == _style["main"]:
+			score += 1000.0
+		if best.is_empty() or score > best["score"]:
+			best = {"cell": tower.cell, "score": score}
+	return best
 
 
-## Types to inscribe, in order of preference.
-func _rune_types(simulation: Simulation) -> Array[String]:
-	var strength: Dictionary = _value.strength_by_type()
-	var types: Array[String] = []
-	types.assign(simulation.state.hand)
-	types.sort_custom(func(a: String, b: String) -> bool:
-		return strength.get(a, 0.0) > strength.get(b, 0.0) if strength.get(a, 0.0) != strength.get(b, 0.0) else a < b)
-	for favourite: String in [_style["second"], _style["main"]]:
-		if types.has(favourite):
-			types.erase(favourite)
-			types.push_front(favourite)
-	return types
-
-
-## Wished runes first, then those that make a named bindrune, then new ones.
-func _rune_score(simulation: Simulation, rune: String, type: String) -> float:
-	var wishes: Array = _style["runes"]
-	if wishes.has(rune) and not simulation.state.inscriptions[type].has(rune):
-		return 10.0 + wishes.size() - wishes.find(rune)
-	var after: Array[String] = []
-	after.assign(simulation.state.inscriptions[type])
-	var before: int = ShotProfile.bindrunes_of(simulation.state.content, after).size()
-	var is_new: float = 0.0 if after.has(rune) else 0.5
-	after.append(rune)
-	return ShotProfile.bindrunes_of(simulation.state.content, after).size() - before + is_new
-
-
-func _inscribe(simulation: Simulation, rune: String, type: String) -> bool:
-	if simulation.state.content.rules["rune_target"] == "type":
-		return simulation.apply({"type": "inscribe", "rune": rune, "tower": type}) == ""
-	# Runes on single towers (D-003): the best graded tower of the type.
-	var towers: Array[Tower] = simulation.state.towers.filter(func(tower: Tower) -> bool: return tower.type == type)
-	towers.sort_custom(func(a: Tower, b: Tower) -> bool: return a.grade > b.grade if a.grade != b.grade else a.id < b.id)
-	for tower: Tower in towers:
-		if simulation.apply({"type": "inscribe", "rune": rune, "cell": tower.cell}) == "":
-			return true
-	return false
+## A named bindrune is worth more, following a target that the tower already follows less.
+func _fitness(simulation: Simulation, tower: Tower, rune: String) -> float:
+	var fitness: float = 1.0 + 0.4 * simulation.fusions(tower, rune).size()
+	if _style["runes"].has(rune) and tower.runes.any(func(other: String) -> bool: return other != rune and _style["runes"].has(other)):
+		fitness += 10.0
+	if simulation.state.content.runes[rune]["effect"] == "seek" and simulation.state.content.towers[tower.type]["attack"]["seeks"]:
+		fitness *= 0.5
+	return fitness
 
 
 ## A beginner who touches everything: a random kind of move, then a random move
@@ -192,7 +189,7 @@ func _inscribe(simulation: Simulation, rune: String, type: String) -> bool:
 func _act_randomly(simulation: Simulation) -> void:
 	var by_kind: Dictionary = {}
 	for move: Dictionary in simulation.legal_moves():
-		if move["type"] not in ["sell", "undo", "remove_raft"]:
+		if move["type"] not in ["sell", "undo", "remove_raft", "take_rune"]:
 			by_kind.get_or_add(move["type"], []).append(move)
 	if by_kind.is_empty():
 		return
