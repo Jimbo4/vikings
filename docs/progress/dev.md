@@ -1,17 +1,14 @@
 # Avanzamento: DEV
 
-**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf).
+**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online. M2 gruppi C e T1 online (c594dcf). T2 finita e provata, su main, da pubblicare.
 
-**In corso:** M2, T2 (`docs/m2.md`, "T2: DEV"; regole di disegno in `docs/progress/art.md`, "Per DEV, da T2").
-- [x] a) terreni dei tre mondi, blocchi delle scogliere, lastre nuove
-- [x] b) `FIELD_CELL` 32, nitidezza a 3/4, rune ai piedi delle torri in `SignsView`
-- [x] c) riva, aria, Edda e menu in primavera
-- [x] d) disegni di ART su main (dbcd13c, cbe6bd6); ART cancella `assets/tiles`
-- [ ] e) prova finale unica: avvio vero nei tre livelli, velocità sul web a macchina libera; poi il commit a GM (t6)
+**In corso:** niente.
 
-**Prossimo passo:** punto e.
+**Prossimo passo:** la pubblicazione di T2 la lancia GM; poi il compito che assegna.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
+
+**Velocità di T2:** sul Mac 80 nemici 20,3 ms a fotogramma contro 23,1 della versione precedente, misurate una dopo l'altra con altri processi attivi. Nel browser, campo pieno con il Kraken e processore rallentato 4 volte: 60 fps; rallentato 10 volte: 37, come prima. Con la macchina carica i valori oscillano del doppio: confrontare sempre le due versioni alternate.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
