@@ -15,6 +15,8 @@ func _init() -> void:
 	horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Otherwise its height depends on the width it had before.
+	clip_text = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_stylebox_override("normal", UiKit.plane(Palette.INK_SOFT))
 

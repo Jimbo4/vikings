@@ -16,6 +16,8 @@ var animations: Dictionary
 ## Where a carried tower stands, from the pivot, for each frame. Only on guardians.
 var mounts: Array[Vector2] = []
 
+## The same pixels of the texture, on this side.
+var _image: Image
 ## Place of each frame in the texture.
 var _regions: Array[Rect2] = []
 var _visible: Dictionary[int, Rect2] = {}
@@ -28,6 +30,8 @@ static func find(path: String) -> SpriteSheet:
 		var other: String = StandIns.path_for(path, StandIns.SPRITES)
 		if _cache[path] == null and other != "":
 			_cache[path] = _load(other)
+			if _cache[path] != null and StandIns.has_own_colours(path):
+				_cache[path] = _cache[path]._repainted(StandIns.recolour.bind(path))
 		if _cache[path] == null and StandIns.picture(path) != null:
 			_cache[path] = _from_image(StandIns.picture(path))
 	return _cache[path]
@@ -61,6 +65,7 @@ static func _load(path: String) -> SpriteSheet:
 		_atlas = SpriteAtlas.build()
 	var sheet := SpriteSheet.new()
 	sheet.texture = _atlas.texture
+	sheet._image = _atlas.image
 	sheet.frame_size = Vector2(data["frame"][0], data["frame"][1])
 	sheet.pivot = Vector2(data["pivot"][0], data["pivot"][1])
 	sheet.animations = data["animations"]
@@ -76,6 +81,7 @@ static func _load(path: String) -> SpriteSheet:
 static func _from_image(image: Image) -> SpriteSheet:
 	var sheet := SpriteSheet.new()
 	sheet.texture = ImageTexture.create_from_image(image)
+	sheet._image = image
 	sheet.frame_size = image.get_size()
 	sheet.pivot = (sheet.frame_size / 2.0).floor()
 	sheet.animations = {"idle": {"from": 0, "count": 1, "fps": 0, "loop": false}}
@@ -84,16 +90,23 @@ static func _from_image(image: Image) -> SpriteSheet:
 
 
 func _to_grey() -> SpriteSheet:
+	return _repainted(func(image: Image) -> void: image.adjust_bcs(1.0, 1.0, 0.0))
+
+
+## A copy in a strip of its own, changed by `paint`.
+func _repainted(paint: Callable) -> SpriteSheet:
 	var frame := Vector2i(frame_size)
 	var image := Image.create_empty(frame.x * _regions.size(), frame.y, false, Image.FORMAT_RGBA8)
 	var sheet := SpriteSheet.new()
 	for i: int in _regions.size():
-		var part: Image = _atlas.image.get_region(Rect2i(_regions[i]))
+		var part: Image = _image.get_region(Rect2i(_regions[i]))
 		part.convert(Image.FORMAT_RGBA8)
 		image.blit_rect(part, Rect2i(Vector2i.ZERO, frame), Vector2i(frame.x * i, 0))
 		sheet._regions.append(Rect2(Vector2(frame.x * i, 0.0), frame_size))
-	image.adjust_bcs(1.0, 1.0, 0.0)
+	paint.call(image)
 	sheet.texture = ImageTexture.create_from_image(image)
+	sheet._image = image
+	sheet.mounts = mounts
 	sheet.frame_size = frame_size
 	sheet.pivot = pivot
 	sheet.animations = animations
@@ -128,7 +141,7 @@ func region(frame: int) -> Rect2:
 ## The part of a frame that is not transparent, from the corner of the frame.
 func visible_region(frame: int) -> Rect2:
 	if not _visible.has(frame):
-		var used: Rect2i = _atlas.image.get_region(Rect2i(region(frame))).get_used_rect()
+		var used: Rect2i = _image.get_region(Rect2i(region(frame))).get_used_rect()
 		_visible[frame] = Rect2(used) if used.has_area() else Rect2(Vector2.ZERO, frame_size)
 	return _visible[frame]
 

@@ -485,3 +485,12 @@ func test_next_rune_can_be_changed_with_its_node() -> void:
 	_battle.advance(0.0)
 	check(not _player.tap_button("retry"), "only once")
 	_close()
+
+
+## It was born without a width and wrapped at every letter.
+func test_first_notice_is_as_large_as_its_text() -> void:
+	_open()
+	_battle.notify(tr("error.not_enough_gold"))
+	_battle.advance(0.1)
+	check(_battle._panels.notice.size.y < 3.0 * UiKit.FONT_SIZE, "height %s" % _battle._panels.notice.size)
+	_close()
