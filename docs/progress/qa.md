@@ -24,6 +24,7 @@
 - Misura breve sui valori di D-040 fatta: stesso rapporto, ultima sezione.
 - M2 gruppo S, giro unico: `qa/reports/m2-group-s.md`, su 1e2797f e dde94d0. Il bot valuta ogni rotta e ogni linea di volo per conto suo, `balance.py` confronta le torri estratte e usa un inesperto che si difende dai volanti. `real_launch.gd` adeguato a schede, storia ed élite a sorpresa.
 - M2 gruppo G: `qa/reports/m2-group-g.md`. Simboli e riconoscibilità approvati, Yggdrasil misurato con le regole nuove. Il bot gioca una ondata alla volta (D-045), tolto lo stile `rush`.
+- M2 gruppo C, grafica: `qa/reports/m2-group-c.md`. Tre icone approvate; il tentacolo resta coperto dalla torre davanti, segnalato ad ART e DEV.
 
 ## In corso
 Niente.
