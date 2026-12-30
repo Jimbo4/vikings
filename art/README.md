@@ -34,12 +34,12 @@ uv run snd build --verify
 Un file di `sounds/` è un gruppo, ogni tabella è un suono:
 
 ```toml
-[hit_lookout]
+[hit_spearman]
 about = "Blade into wood"             # a cosa serve e come deve sembrare
 kind = "often"                        # famiglia di _kinds.toml: volume, durata, pause
-variants = 3                          # hit_lookout_1.wav, _2, _3
+variants = 3                          # hit_spearman_1.wav, _2, _3
 jitter = 2                            # quanto cambia l'altezza tra le varianti, in semitoni
-[[hit_lookout.layer]]                   # gli strati si sommano
+[[hit_spearman.layer]]                   # gli strati si sommano
 wave = "sine"                         # sine, triangle, square, noise
 freq = [620, 300]                     # Hz o note ("A4"); due valori = scivola dal primo al secondo
 fm = [1.4, 1.2]                       # rapporto e quantità: legno, vetro, metallo

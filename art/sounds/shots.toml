@@ -159,39 +159,6 @@ freq = [330, 150]
 volume = 0.4
 decay = 0.2
 
-[fire_lookout]
-about = "An axe leaves the hand: a short, airy whoosh"
-kind = "often"
-variants = 3
-jitter = 1.5
-[[fire_lookout.layer]]
-wave = "noise"
-low = [900, 2200]
-high = 300
-attack = 0.02
-decay = 0.09
-[[fire_lookout.layer]]
-wave = "triangle"
-freq = [330, 520]
-volume = 0.18
-decay = 0.07
-
-[hit_lookout]
-about = "Blade into wood: a dry little tock"
-kind = "often"
-variants = 3
-jitter = 2
-[[hit_lookout.layer]]
-wave = "sine"
-freq = [620, 300]
-fm = [1.4, 1.2]
-decay = 0.09
-[[hit_lookout.layer]]
-wave = "noise"
-low = 1800
-volume = 0.35
-decay = 0.025
-
 [fire_catapult]
 about = "Rope and arm: a creak, then a rubbery twang"
 kind = "often"

@@ -316,24 +316,6 @@
     "gap": 0.06,
     "voices": 3
   },
-  "fire_lookout": {
-    "files": [
-      "fire_lookout_1.wav",
-      "fire_lookout_2.wav",
-      "fire_lookout_3.wav"
-    ],
-    "gap": 0.06,
-    "voices": 3
-  },
-  "hit_lookout": {
-    "files": [
-      "hit_lookout_1.wav",
-      "hit_lookout_2.wav",
-      "hit_lookout_3.wav"
-    ],
-    "gap": 0.06,
-    "voices": 3
-  },
   "fire_catapult": {
     "files": [
       "fire_catapult_1.wav",
