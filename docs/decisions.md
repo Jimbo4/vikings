@@ -313,3 +313,8 @@ Rapporto di QA in `qa/reports/m2-group-s.md` (416da8f). **Proposta accettata per
 - **Direttamente nel gioco, senza pagine speciali:** grafica, suoni e regole nuove si pubblicano dentro il gioco quando GM li ha provati. Niente tavole o file da aprire.
 - Dove ci sono alternative sceglie GM, si pubblica la scelta e si corregge con il parere.
 - Pubblica solo GM (D-028).
+
+## D-047: valori dopo il gruppo G, e via al terzo livello
+Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:** Quercia sacra 6/11/18 con portata 3,4/3,8/4,2; `hp_factor` di medio nel livello 2 a 0,82. La soglia "senza rune sotto il 50%" si misura a difficile.
+- **Accettato:** con l'albero completo l'esperto vince sempre a difficile. L'albero intero costa quasi tutti i rubini del gioco: a quel punto è un premio. Una persona vince meno del bot.
+- Si prosegue con il gruppo C mentre l'utente è via; i suoi pareri hanno comunque la precedenza.

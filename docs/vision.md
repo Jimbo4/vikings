@@ -93,7 +93,7 @@ Il punto di partenza sono le torri di Viking Defense, reinterpretate con nomi, a
 | **Braciere** | `brazier` | galleggianti | Portata corta, lascia acqua in fiamme, scioglie il ghiaccio | Greek Fire | estratta |
 | **Quercia sacra** | `sacred_oak` | volanti | Tante foglie leggere che inseguono bersagli diversi | Sacred Oak | Yggdrasil, poi estratta; risponde ai **volanti** |
 | **Corno di guerra** | `war_horn` | galleggianti, sommersi | Onda sonora che colpisce e respinge **tutti** nel raggio | Bastion | Yggdrasil, poi estratta; risponde ai **sommersi** |
-| **Arpione** | `harpoon` | galleggianti, sommersi | Trafigge in linea retta e trascina indietro | nostra | Yggdrasil, gruppo C |
+| **Arpione** | `harpoon` | galleggianti, sommersi | Trafigge in linea retta e trascina indietro | nostra | Yggdrasil, poi estratta; risponde ai **sommersi** |
 
 Il Menhir è eliminato: una torre che non attacca non piace. Le torri comprate in Yggdrasil si aggiungono al sorteggio. Non si sceglie più prima di partire quali affidare ai Guardiani.
 
@@ -226,7 +226,7 @@ I nemici si dividono in **classi**: grandezza e modo di muoversi dicono subito c
 | Piccoli | **Draugr nuotatore** | si immerge | Sai colpire sott'acqua, o aspettare che riemerga? | 1 | livello 1 |
 | Grandi | Barca dello sciamano | galleggiante | Sai chi eliminare prima? Cura i vicini | 2 | M2 |
 | Grandi | Nave incendiaria | galleggiante | Sai fermarla lontano dalle zattere? | 2 | M2 |
-| **Boss** | Kraken in ferie | sommerso | Afferra le zattere e chiude passaggi | 5 | M2 |
+| **Boss** | Kraken in ferie | si immerge | Sai liberare le torri che spegne con i tentacoli? Dettagli in `docs/m2.md`, gruppo C | 5 | livello 3 |
 
 ### Chi si immerge
 
