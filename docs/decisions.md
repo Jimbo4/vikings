@@ -393,3 +393,4 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - Il criterio per ogni boss: la sua trovata usa **ciò che il giocatore posa in quel livello**, e si vince capendola, non solo con più danno.
 - **Lupo mannaro:** la posa annuncia l'onda; gelo e stordimento la annullano. **Balena:** lo spruzzo avvisa prima che riemerga. **Fenice:** premio raro, mai un danno.
 - **Misure:** lupo e balena al massimo 44 px di larghezza, eccezione ad A-08 per i nemici da 3 cuori: devono sembrare grandi, ma l'utente ha chiesto respiro. I boss restano liberi.
+- **Il Tricheco rompe la lastra al primo urto** (30/12/2026): con due urti, su 74 misurati da DEV, non se ne rompeva nessuna. Una lastra vale quindi uno stordimento, come una zattera vuota vale una sosta del Castoro. Isa la salva. QA controlla che convenga ancora posarle.
