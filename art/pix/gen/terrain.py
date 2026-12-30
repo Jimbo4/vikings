@@ -173,6 +173,19 @@ def coast(steps: int = 4, inset: float = 1):
     return frames, animations
 
 
+def deep(inset: float = 1):
+    """Deep water: the open sea seen through a flat shadow."""
+    frames = []
+    for mask in range(16):
+        c = Canvas(TILE, TILE)
+        for y in range(TILE):
+            for x in range(TILE):
+                if _distance(mask, x + .5, y + .5, inset) < 0:
+                    c.set(x, y, "~")
+        frames.append(c)
+    return frames, {"mask": {"from": 0, "count": 16, "fps": 0, "loop": False}}
+
+
 CRESTS = [(8, 10, 10), (46, 30, 14), (20, 54, 12)]  # x, y, length; the pattern wraps around
 
 

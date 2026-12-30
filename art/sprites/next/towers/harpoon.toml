@@ -1,0 +1,352 @@
+# A crossbow for whales on a square bastion, with its rope. Grades: 1 wood, 2 stone and a flag, 3 gold.
+size = [34, 46]
+pivot = [17, 39]
+size_class = "small"
+body = ["base_front", "base_top", "base_2_front", "base_2_top", "base_3_front", "base_3_top", "bow", "bow_2", "bow_3", "stock"]
+[parts.shadow]
+outline = ""
+grid = """
+........~~~~~~~~~~~~........
+....~~~~~~~~~~~~~~~~~~~~....
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.~~~~~~~~~~~~~~~~~~~~~~~~~~.
+....~~~~~~~~~~~~~~~~~~~~....
+........~~~~~~~~~~~~........
+"""
+[parts.base_front]
+grid = """
+..oooooooooooooooooooo..
+.oooooooooooooooooooooo.
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+oooooooooooooooooooooooo
+.oooooooooooooooooooooo.
+..oooooooooooooooooooo..
+"""
+[parts.base_top]
+grid = """
+..pppppppppppppppppppp..
+.pppppppppppppppppppppp.
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+pppppppppppppppppppppppp
+.pppppppppppppppppppppp.
+..pppppppppppppppppppp..
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.base_2_front]
+grid = """
+..22222222222222222222..
+.2222222222222222222222.
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+.2222222222222222222222.
+..22222222222222222222..
+"""
+[parts.base_2_top]
+grid = """
+..33333333333333333333..
+.3333333333333333333333.
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+333333333333333333333333
+.3333333333333333333333.
+..33333333333333333333..
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.base_3_front]
+grid = """
+..22222222222222222222..
+.2222222222222222222222.
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+222222222222222222222222
+.2222222222222222222222.
+..22222222222222222222..
+"""
+[parts.base_3_top]
+grid = """
+..jjjjjjjjjjjjjjjjjjjj..
+.jjjjjjjjjjjjjjjjjjjjjj.
+jjjj3333333333333333jjjj
+jjj333333333333333333jjj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jj33333333333333333333jj
+jjj333333333333333333jjj
+jjjj3333333333333333jjjj
+.jjjjjjjjjjjjjjjjjjjjjj.
+..jjjjjjjjjjjjjjjjjjjj..
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+........................
+"""
+[parts.flag]
+grid = """
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+ooMMMM
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+oo....
+"""
+[parts.flag_3]
+like = "flag"
+swap = { M = "j" }
+[parts.bow]
+grid = """
+nnnn........
+..nnn.......
+...nnn......
+....nnn.....
+.....nnn....
+......nnn...
+......nnnn..
+.......nnn..
+.......nnnn.
+........nnn.
+........nnnn
+........nnnn
+........nnnn
+........nnnn
+........nnnn
+........nnnn
+........nnn.
+.......nnnn.
+.......nnn..
+......nnnn..
+......nnn...
+.....nnn....
+....nnn.....
+...nnn......
+..nnn.......
+nnnn........
+"""
+[parts.bow_2]
+like = "bow"
+swap = { n = "M" }
+[parts.bow_3]
+like = "bow"
+swap = { n = "j" }
+[parts.stock]
+grid = """
+nnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnn
+"""
+[parts.shaft]
+grid = """
+pppppppppppppppppppppp
+pppppppppppppppppppppp
+"""
+[parts.barb]
+grid = """
+333....
+33333..
+.333333
+.333333
+.333333
+33333..
+333....
+"""
+[parts.barb_3]
+like = "barb"
+swap = { 3 = "j" }
+[parts.string]
+grid = """
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+66
+"""
+[parts.string_2]
+grid = """
+66..
+66..
+66..
+66..
+.66.
+.66.
+.66.
+..66
+..66
+.66.
+.66.
+.66.
+66..
+66..
+66..
+66..
+"""
+[parts.coil]
+grid = """
+...qqqqqq...
+..qqqqqqqq..
+.qqqqqqqqqq.
+qqqqppppqqqq
+qqqppppppqqq
+qqqqppppqqqq
+.qqqqqqqqqq.
+..qqqqqqqq..
+...qqqqqq...
+"""
+[parts.rope]
+grid = """
+qqqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqq
+"""
+[animations.idle_1]
+fps = 2
+base = [["shadow", 3, 35], ["base_front", 5, 19], ["base_top", 5, 19], ["coil", 3, 33]]
+frames = [
+  [["stock", 5, 19], ["string", 13, 11], ["bow", 13, 8], ["shaft", 4, 20], ["barb", 25, 17]],
+]
+[animations.attack_1]
+fps = 8
+loop = false
+base = [["shadow", 3, 35], ["base_front", 5, 19], ["base_top", 5, 19], ["coil", 3, 33]]
+frames = [
+  [["stock", 3, 19], ["string_2", 11, 11], ["bow", 11, 8], ["rope", 14, 20]],
+  [["stock", 4, 19], ["string_2", 12, 11], ["bow", 12, 8], ["rope", 15, 20]],
+  [["stock", 5, 19], ["string", 13, 11], ["bow", 13, 8], ["shaft", 2, 20], ["barb", 21, 17]],
+]
+[animations.idle_2]
+fps = 2
+base = [["shadow", 3, 35], ["base_2_front", 5, 19], ["base_2_top", 5, 19], ["flag", 4, 4], ["coil", 3, 33]]
+frames = [
+  [["stock", 5, 19], ["string", 13, 11], ["bow_2", 13, 8], ["shaft", 4, 20], ["barb", 25, 17]],
+]
+[animations.attack_2]
+fps = 8
+loop = false
+base = [["shadow", 3, 35], ["base_2_front", 5, 19], ["base_2_top", 5, 19], ["flag", 4, 4], ["coil", 3, 33]]
+frames = [
+  [["stock", 3, 19], ["string_2", 11, 11], ["bow_2", 11, 8], ["rope", 14, 20]],
+  [["stock", 4, 19], ["string_2", 12, 11], ["bow_2", 12, 8], ["rope", 15, 20]],
+  [["stock", 5, 19], ["string", 13, 11], ["bow_2", 13, 8], ["shaft", 2, 20], ["barb", 21, 17]],
+]
+[animations.idle_3]
+fps = 2
+base = [["shadow", 3, 35], ["base_3_front", 5, 19], ["base_3_top", 5, 19], ["flag_3", 4, 4], ["coil", 3, 33]]
+frames = [
+  [["stock", 5, 19], ["string", 13, 11], ["bow_3", 13, 8], ["shaft", 4, 20], ["barb_3", 25, 17]],
+]
+[animations.attack_3]
+fps = 8
+loop = false
+base = [["shadow", 3, 35], ["base_3_front", 5, 19], ["base_3_top", 5, 19], ["flag_3", 4, 4], ["coil", 3, 33]]
+frames = [
+  [["stock", 3, 19], ["string_2", 11, 11], ["bow_3", 11, 8], ["rope", 14, 20]],
+  [["stock", 4, 19], ["string_2", 12, 11], ["bow_3", 12, 8], ["rope", 15, 20]],
+  [["stock", 5, 19], ["string", 13, 11], ["bow_3", 13, 8], ["shaft", 2, 20], ["barb_3", 21, 17]],
+]

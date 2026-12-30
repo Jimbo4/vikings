@@ -1,0 +1,127 @@
+# Level 3, wave 20: the Kraken on the surface, a tower on land and one on a raft in its arms (group C).
+next = true
+fjord = [
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXXX.E.XXXX",
+  "XXX.....XXX",
+  "X.........X",
+  "X..XX.XX..X",
+  "X..XR.RX..X",
+  "R...R.R...R",
+  "RR..PPP..RR",
+  "R..PPPPP..R",
+  "R..PPPPP..R",
+  "RR..PPP..RR",
+  "RRR..R..RRR",
+  "RR..RRR..RR",
+  "R...RRR...R",
+  "XRR.....RRX",
+  "XXXR.S.RXXX",
+]
+size = [270, 454]
+origin = [3, -18]
+rafts = [[[8, 11]]]
+effect = []
+ui = []
+[anchors]
+panel = [0, 454]
+[[object]]
+sprite = "kraken"
+cell = [5, 3.75]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "archer"
+cell = [1, 8]
+animation = "idle_2"
+offset = [0, 5]
+multiply = [0.68, 0.64, 0.74]
+[[object]]
+sprite = "tentacle"
+cell = [1, 8]
+animation = "land"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "catapult"
+cell = [8, 11]
+animation = "idle_1"
+offset = [0, 5]
+multiply = [0.68, 0.64, 0.74]
+[[object]]
+sprite = "tentacle"
+cell = [8, 11]
+animation = "water"
+frame = 2
+offset = [0, 5]
+[[object]]
+sprite = "harpoon"
+cell = [4, 13]
+animation = "idle_1"
+offset = [0, 5]
+[[object]]
+sprite = "harpoon"
+cell = [6, 13]
+animation = "idle_3"
+offset = [0, 5]
+[[object]]
+sprite = "harpoon"
+cell = [9, 8]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
+sprite = "spearman"
+cell = [0, 14]
+animation = "idle_2"
+offset = [0, 5]
+[[object]]
+sprite = "viking_03"
+animation = "idle"
+frame = 0
+at = [22, 414]
+[[object]]
+sprite = "viking_05"
+animation = "sit"
+frame = 1
+at = [45, 427]
+[[object]]
+sprite = "viking_09"
+animation = "idle"
+frame = 2
+at = [64, 410]
+[[object]]
+sprite = "viking_07"
+animation = "sit_back"
+frame = 3
+at = [97, 438]
+[[object]]
+sprite = "viking_08"
+animation = "idle"
+frame = 0
+at = [124, 420]
+[[object]]
+sprite = "viking_01"
+animation = "idle"
+frame = 1
+at = [147, 413]
+[[object]]
+sprite = "viking_04"
+animation = "sit"
+frame = 2
+at = [168, 444]
+[[object]]
+sprite = "viking_02"
+animation = "back"
+frame = 3
+at = [196, 411]
+[[object]]
+sprite = "viking_06"
+animation = "idle"
+frame = 0
+at = [221, 426]
+[[object]]
+sprite = "viking_10"
+animation = "idle"
+frame = 1
+at = [247, 415]

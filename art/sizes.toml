@@ -13,6 +13,8 @@ flyer = [18, 46, 12, 34]      # raven: as wide as a skiff, wings open
 large_flyer = [26, 64, 16, 48] # drake: twice a raven
 segment = [16, 32, 13, 34]     # one piece of the serpent, about a cell
 guardian = [44, 94, 36, 84]    # large golden enemy with a tower on board
+boss = [60, 100, 50, 90]       # the Kraken
+arm = [50, 64, 36, 54]         # an arm of the Kraken around a tower
 
 [parts]
 # Shared people: whoever they are and wherever they stand, these never change size.

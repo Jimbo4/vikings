@@ -103,6 +103,8 @@ class Scene:
             flat = Image.new("RGBA", img.size, palette.rgba(tint))
             flat.putalpha(img.getchannel("A"))
             img = flat
+        if tint := spec.get("multiply"):  # a tower that is switched off, as the game draws it
+            img = Image.merge("RGBA", [b.point(lambda v, k=k: round(v * k)) for b, k in zip(img.split(), (*tint, 1))])
         if spec.get("dim"):
             img.putalpha(img.getchannel("A").point(lambda a: int(a * DIM)))
         self.paste(img, x + dx - px, y + dy - s.pivot[1])
@@ -125,7 +127,9 @@ class Scene:
             for x in range(0, self.img.width, water.w):
                 self.draw(water, x, y)
         rows = range(self.first - 1, self.first + len(self.rows) + 1)
-        solid = lambda c, r: self.cell(c, r) not in ".AB" or (c, r) in self.rafts
+        solid = lambda c, r: self.cell(c, r) not in ".ABP" or (c, r) in self.rafts
+        if any("P" in row for row in self.rows):
+            self.dual("deep", "mask", rows, lambda c, r: self.cell(c, r) == "P")
         self.dual("coast", f"step_{self.step % 4}", rows, solid)
         for key, name in LAND.items():
             keys = "CR" if key == "C" else key  # no water between rock and grass
