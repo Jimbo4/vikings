@@ -75,9 +75,9 @@
     "answers": ["flying"],
     "attack": { "targets": ["flying"], "delivery": "guided", "speed": 5.5, "seeks": true, "spreads": true },
     "grades": [
-      { "cost": 0, "damage": 5, "range": 2.8, "cooldown": 0.4 },
-      { "cost": 7, "damage": 9, "range": 3.1, "cooldown": 0.35 },
-      { "cost": 12, "damage": 15, "range": 3.4, "cooldown": 0.3 }
+      { "cost": 0, "damage": 6, "range": 3.4, "cooldown": 0.4 },
+      { "cost": 7, "damage": 11, "range": 3.8, "cooldown": 0.35 },
+      { "cost": 12, "damage": 18, "range": 4.2, "cooldown": 0.3 }
     ]
   },
   "war_horn": {

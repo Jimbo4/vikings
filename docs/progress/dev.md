@@ -1,10 +1,15 @@
 # Avanzamento: DEV
 
-**Fatto:** M1 e M2 gruppi A, B, R e S, online. Gruppo G (grafica a tre quarti, D-043) e D-045 (una ondata alla volta) su main, provati: serie completa, avvio vero a tre misure, browser a 60 fps.
+**Fatto:** M1 e M2 gruppi A, B, R, S e G, D-045, online.
 
-**In corso:** niente.
+**In corso:** M2, gruppo C (`docs/m2.md`, D-047), un commit con push per passo, segnaposto dove manca la grafica. Tentacoli e acque profonde sono campi dei dati, non casi speciali:
+- [x] 0) valori di D-047; avvisare GM (t6) e QA (t7)
+- [ ] 1) acque profonde, livello 3 con le tre difficoltà, sblocco
+- [ ] 2) Arpione e il suo nodo
+- [ ] 3) Kraken, tentacoli, anteprime, Edda; avvisare GM e QA
+- [ ] 4) grafica e suoni di ART, prova finale unica (aspettare la tavola approvata)
 
-**Prossimo passo:** aspettare GM.
+**Prossimo passo:** il primo senza spunta.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 

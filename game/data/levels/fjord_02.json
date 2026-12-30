@@ -213,7 +213,7 @@
   ],
   "difficulties": {
     "easy": { "hp_factor": 0.45, "thin_groups_from": 3 },
-    "medium": { "hp_factor": 0.75 },
+    "medium": { "hp_factor": 0.82 },
     "hard": {
       "hp_factor": 1.7,
       "raft_extra_cost": 1,
