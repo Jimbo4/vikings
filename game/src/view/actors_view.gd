@@ -111,11 +111,13 @@ func _draw() -> void:
 			_enemies.draw_under_water(enemy)
 	var standing: Array = []
 	standing.append_array(s.towers)
-	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING and not enemy.under and enemy.holds == null))
+	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING and enemy.holds == null and (not enemy.under or EnemyPainter.is_banner_afloat(enemy))))
 	standing.sort_custom(func(a: RefCounted, b: RefCounted) -> bool: return a.pos.y < b.pos.y if a.pos.y != b.pos.y else a.id < b.id)
 	for actor: RefCounted in standing:
 		if actor is Tower:
 			_draw_tower(actor)
+		elif actor.under:
+			_enemies.draw_afloat(actor)
 		else:
 			_enemies.draw(actor)
 	# Above every tower: the one in front would hide which one is wrapped.

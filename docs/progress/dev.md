@@ -14,9 +14,9 @@
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
 2. [x] Re Castoro: campo `gnaws`, `SimActs.shortest_way` (zattere vuote come acqua, sempre la strada più breve: così si sa dove passa), `TerrainView.show_gnawed`. Guardato nel livello 1.
 3. [x] Gran Tricheco: campo `charge` (`aim`, `slide`, `stun` in `SimActs`), `SimIce.strike` (l'urto rompe subito la lastra, salvo runa di gelo). Guardato nel livello 2; stelle `effects/stars_big` quando è stordito.
-4. [x] Ondate: Castoro (livello 1) e Tricheco (livello 2) boss finali a ogni difficoltà, lupo dall'ondata 13 nei livelli 2 e 3, balena dall'11 nel livello 3 e una nel finale del 2, Balena di Hel nel duello 17 del livello 3 a medio. Fenice in circa metà delle partite, ondate 8-18, mai con un boss: piuma nell'anteprima, spiegazione al tocco, precedenza di mira. Edda, annunci, `effects/stars` sulle torri spente. Valori di partenza miei, da misurare: Castoro 15/35/20, Tricheco 16/42/24 (facile/medio/difficile), Balena 40.
+4. [x] Ondate: Castoro (livello 1) e Tricheco (livello 2) boss finali a ogni difficoltà, lupo dall'ondata 13 nei livelli 2 e 3, balena dall'11 nel livello 3 e una nel finale del 2, Mamma Balena nel duello 17 del livello 3 a medio. Fenice in circa metà delle partite, ondate 8-18, mai con un boss: piuma nell'anteprima, spiegazione al tocco, precedenza di mira. Edda, annunci, `effects/stars` sulle torri spente. Valori di partenza miei, da misurare: Castoro 15/35/20, Tricheco 16/42/24 (facile/medio/difficile), Balena 40.
 5. [ ] Valori di QA approvati da GM e prova finale unica.
-6. [ ] Prima dell'uscita di V, se arrivano: quattro brani in ciclo di ART (menu, preparazione, battaglia, boss), passaggio morbido e a tempo, volume separato dagli effetti nelle opzioni (U-10).
+6. [x] Musica (U-10): `MusicPlayer`, quattro brani, volumi separati nella pausa; il pulsante del menù spegne o riaccende tutto. Provata nel browser registrando l'uscita e confrontandola con i brani: cambi entro 13 ms dalla posizione giusta, giro senza stacco, silenzio con la pagina nascosta e ripresa dallo stesso punto.
 
 **Prossimo passo:** aspettare la misura di QA sul passo 4 di V. Il gruppo W (albero nuovo, Ragnarok, Piccolo kraken: grafica pronta, note di ART in `docs/progress/art.md` punto 8) parte solo dopo l'uscita di V. I pareri dell'utente passano avanti.
 
@@ -29,6 +29,7 @@
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
+- Prove audio in Chrome su questo Mac: il servizio audio è bloccato e il contesto resta `suspended`; serve `--disable-audio-output`, che usa un'uscita finta.
 - Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
 - Colore delle rune: `RuneColours` legge `assets/runes.json` (tinta e aura delle élite, luce della runa che cade). Niente shader: `SpriteSheet.find_shape` dà la sagoma bianca e `find_filling` la stessa senza inchiostro per il velo (idea di ART): 14 disegni, solo per le élite (`EnemyPainter._draw_body`). Costo con 80 nemici da misurare nella prova finale.
 - Fulmine: `SimLightning`, un salto ogni 2 passi, quindi il danno arriva quando si vede il lampo.

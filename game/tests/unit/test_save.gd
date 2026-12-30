@@ -44,7 +44,8 @@ func test_everything_survives() -> void:
 	_clean()
 	var save: SaveGame = SaveGame.open(FILE)
 	check(not save.was_damaged and save.settings.is_on("sound") and save.progress.rubies == 0, "a new player")
-	save.settings.toggle("sound")
+	for i: int in Settings.LOUDEST:
+		save.settings.toggle("sound")
 	save.finish_match(_finished(true))
 	save.keep_match(_match_in_progress())
 	check(not FileAccess.file_exists(FILE + ".tmp"), "no draft is left")
@@ -83,8 +84,22 @@ func test_wrong_values_go_back_to_their_default() -> void:
 		equal(Progress.from_data(data).to_data(), {"rubies": 0, "levels": {}}, "progress from %s" % [data])
 	var progress: Progress = Progress.from_data({"rubies": 7.0, "levels": {"fjord_01": {"easy": ["won", "won", "god", 3], "epic": ["won"]}}})
 	equal(progress.to_data(), {"rubies": 7, "levels": {"fjord_01": {"easy": ["won"]}}}, "only what is known")
-	for data: Variant in [null, [], {"sound": 3, "other": true}]:
+	for data: Variant in [null, [], {"sound": 4, "music": 1.5, "shake": 1, "other": true}, {"sound": NAN, "music": -1}]:
 		equal(Settings.from_data(data).values, Settings.DEFAULTS, "settings from %s" % [data])
+
+
+## U-10: two volumes, a step down at each touch; the old switch still counts.
+func test_volumes_are_separate() -> void:
+	var settings := Settings.new()
+	var steps: Array = range(5).map(func(_i: int) -> int:
+		settings.toggle("music")
+		return settings.values["music"])
+	equal([steps, settings.values["sound"]], [[2, 1, 0, 3, 2], 3], "down, silent, loud again")
+	settings.toggle_all_sound()
+	check(not settings.hears_anything(), "silence for both")
+	settings.toggle_all_sound()
+	equal([settings.values["music"], settings.values["sound"]], [3, 3], "and back")
+	equal(Settings.from_data({"sound": false}).values, {"music": 3, "sound": 0, "shake": true}, "saved before the music")
 
 
 ## G-12: the losses stay, the runes on offer are the same.

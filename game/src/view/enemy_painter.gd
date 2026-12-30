@@ -109,6 +109,17 @@ func draw_under_water(enemy: Enemy) -> void:
 	_draw_body(enemy, sprite, sheet.frame_at(sheet.pick([way]), motion.clock, enemy.id), _place_of(enemy))
 
 
+## The tip of its banner, for a boss that dives with one: it shows where it is, among all
+## that floats.
+func draw_afloat(enemy: Enemy) -> void:
+	var banner: SpriteSheet = _cargo_of(enemy)
+	banner.draw(canvas, banner.frame_at("afloat", motion.clock), _place_of(enemy).round(), enemy.heading.x < 0)
+
+
+static func is_banner_afloat(enemy: Enemy) -> bool:
+	return enemy.under and enemy.notches > 0 and SpriteSheet.find("enemies/%s_back" % enemy.type) != null
+
+
 ## The tower that it brings, or the banner of a boss.
 static func _cargo_of(enemy: Enemy) -> SpriteSheet:
 	if enemy.notches > 0:
@@ -156,6 +167,8 @@ func head_of(enemy: Enemy) -> Vector2:
 	if enemy.under:
 		var own: SpriteSheet = SpriteSheet.find("enemies/%s_under" % enemy.type)
 		height = own.height(own.pick([_way(enemy)])) if own != null else 10.0
+		if is_banner_afloat(enemy):
+			height = maxf(height, _cargo_of(enemy).height("afloat"))
 	elif sheet != null:
 		height = sheet.height(sheet.pick([_way(enemy)]))
 		var cargo: SpriteSheet = _cargo_of(enemy)

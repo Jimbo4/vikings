@@ -110,8 +110,8 @@ enemy.fire_ship.desc,Loaded with fire up to the brim.,Carica di fuoco fino all'o
 enemy.werewolf.name,Werewolf,Lupo mannaro
 enemy.werewolf.desc,"Swims little, trains a lot. His pose leaves the towers speechless.",Nuota poco e si allena molto. La sua posa lascia le torri senza parole.
 enemy.whale.name,Whale,Balena
-enemy.whale.boss,Whale of Hel,Balena di Hel
-enemy.whale.coming,The Whale of Hel! Strike when it comes up to breathe.,La Balena di Hel! Colpitela quando riemerge.
+enemy.whale.boss,Mama Whale,Mamma Balena
+enemy.whale.coming,Mama Whale! Strike when she comes up to breathe.,Mamma Balena! Colpitela quando riemerge.
 enemy.whale.desc,A long time below. Its spout tells you where it comes up.,Sta sotto a lungo. Lo spruzzo dice dove torna su.
 enemy.phoenix.name,Phoenix,Fenice
 enemy.phoenix.desc,"Just passing by. Its tail brings back a fallen viking.",È solo di passaggio. La sua coda riporta un vichingo caduto.
@@ -194,7 +194,8 @@ ui.notches,Every notch you break saves a viking.,Ogni tacca spezzata salva un vi
 ui.wave,Wave {wave},Ondata {wave}
 ui.pause,Pause,Pausa
 ui.resume,Resume,Riprendi
-ui.sound,Sound,Suono
+ui.music,Music,Musica
+ui.sound,Effects,Effetti
 ui.shake,Screen shake,Scosse dello schermo
 ui.yes,Yes,Sì
 ui.no,No,No

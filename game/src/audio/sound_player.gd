@@ -12,6 +12,8 @@ var enabled := true:
 		enabled = value
 		if not enabled:
 			stop_all()
+## Added to every sound.
+var volume_db: float = 0.0
 
 var _rng := RandomNumberGenerator.new()
 var _now: float = 0.0
@@ -61,6 +63,7 @@ func play(id: String, pitch: float = 1.0) -> String:
 	ends.append(_now + stream.get_length() / pitch)
 	player.stream = stream
 	player.pitch_scale = pitch
+	player.volume_db = volume_db
 	if player.is_inside_tree():
 		player.play()
 	return file

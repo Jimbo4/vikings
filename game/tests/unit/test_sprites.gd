@@ -56,7 +56,7 @@ func test_guardians_carry_the_tower_of_the_hand() -> void:
 
 ## D-057: only the ship that comes as a boss is drawn in halves, around its banner.
 func test_boss_ships_carry_the_banner() -> void:
-	for id: String in ["fire_ship", "shield_ship", "flagship"]:
+	for id: String in ["fire_ship", "shield_ship", "flagship", "whale"]:
 		var ship := Enemy.new()
 		ship.type = id
 		ship.vikings = 2
@@ -70,6 +70,13 @@ func test_boss_ships_carry_the_banner() -> void:
 			continue
 		equal([front.pivot, front.frame_size, front.animations], [back.pivot, back.frame_size, back.animations], id + ": the halves match")
 		equal(back.mounts.size(), back._regions.size(), id + ": a mount for each frame")
+	var whale := Enemy.new()
+	whale.type = "whale"
+	whale.vikings = 3
+	whale.under = true
+	check(not EnemyPainter.is_banner_afloat(whale), "a common whale only leaves a shadow")
+	whale.become_boss()
+	check(EnemyPainter.is_banner_afloat(whale), "the banner tells where the boss is")
 
 
 ## There are no stand-ins any more: whatever is in the data must have its own drawing.

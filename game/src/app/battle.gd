@@ -17,6 +17,7 @@ var simulation: Simulation
 var save := SaveGame.new()
 var voices: VikingVoices
 var sounds := SoundPlayer.new(SoundBank.load_default())
+var music := MusicPlayer.new()
 var layout: BattleLayout
 var placement: Placement
 ## What the player sees in hand, also while it falls or goes back.
@@ -67,6 +68,7 @@ func _init() -> void:
 	add_child(_veil)
 	add_child(dragged)
 	add_child(sounds)
+	add_child(music)
 	add_child(_touches)
 
 
@@ -188,6 +190,9 @@ func _process(delta: float) -> void:
 func advance(delta: float) -> void:
 	real_clock += delta
 	sounds.advance(real_clock)
+	music.wanted = _track()
+	music.is_ducked = paused and _cover == null
+	music.advance(delta)
 	_field.actors.feel.advance(real_clock)
 	if _field.actors.feel.is_holding():
 		delta = 0.0
@@ -222,6 +227,15 @@ func advance(delta: float) -> void:
 	if _cover != null:
 		_cover.advance(real_clock)
 	_panels.refresh(real_clock)
+
+
+## The boss has its own as long as its bar is there.
+func _track() -> String:
+	if _cover != null:
+		return "menu"
+	if _panels.boss.boss != null:
+		return "boss"
+	return "battle" if simulation.state.phase in [SimState.PHASE_SPAWNING, SimState.PHASE_CLEARING] else "preparation"
 
 
 ## Time of the battle: it stops with the game and runs with its speed.
@@ -335,6 +349,15 @@ func toggle_speed() -> void:
 
 func toggle_setting(key: String) -> void:
 	save.settings.toggle(key)
+	_settings_changed()
+
+
+func toggle_all_sound() -> void:
+	save.settings.toggle_all_sound()
+	_settings_changed()
+
+
+func _settings_changed() -> void:
 	save.write()
 	_apply_settings()
 	sounds.play("ui_tap")
@@ -342,6 +365,8 @@ func toggle_setting(key: String) -> void:
 
 func _apply_settings() -> void:
 	sounds.enabled = save.settings.is_on("sound")
+	sounds.volume_db = Settings.LOUDNESS[save.settings.values["sound"]]
+	music.level = save.settings.values["music"]
 	_field.actors.feel.enabled = save.settings.is_on("shake")
 
 

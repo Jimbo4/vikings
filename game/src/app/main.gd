@@ -6,6 +6,8 @@ var battle := Battle.new()
 
 var _content: Content
 var _save: SaveGame
+## Kept, or the page would call nobody.
+var _on_page_seen: JavaScriptObject
 
 @onready var _status: Label = $Status
 
@@ -24,21 +26,49 @@ func _ready() -> void:
 	battle.save = _save
 	battle.left.connect(_leave_battle)
 	add_child(battle)
+	_listen_to_the_page()
 	# The fjord waits behind the title.
 	battle.start(_content, _content.voyage[0], randi())
 	_open_title(tr("ui.damaged_save") if _save.was_damaged else "")
 
 
 func _open_title(note: String = "") -> void:
-	var title := TitleScreen.new(not _save.match_data.is_empty(), _save.tree.available(_content), _save.settings.is_on("sound"), note)
+	var title := TitleScreen.new(not _save.match_data.is_empty(), _save.tree.available(_content), _save.settings.hears_anything(), note)
 	title.levels_pressed.connect(_open_levels)
 	title.continue_pressed.connect(_continue_match)
 	title.tree_pressed.connect(_open_tree)
 	title.edda_pressed.connect(_open_edda)
 	title.sound_pressed.connect(func() -> void:
-		battle.toggle_setting("sound")
-		title.show_sound(_save.settings.is_on("sound")))
+		battle.toggle_all_sound()
+		title.show_sound(_save.settings.hears_anything()))
 	battle.cover(title)
+
+
+## Browsers let music start only after a finger or a key has been released, and keep it
+## going behind a page that nobody sees, where no frame is drawn: the page itself has to
+## tell.
+func _listen_to_the_page() -> void:
+	battle.music.is_allowed = not OS.has_feature("web")
+	if not OS.has_feature("web"):
+		return
+	_on_page_seen = JavaScriptBridge.create_callback(func(_event: Array) -> void: _show_or_hide())
+	JavaScriptBridge.get_interface("document").addEventListener("visibilitychange", _on_page_seen)
+
+
+func _show_or_hide() -> void:
+	battle.music.is_away = JavaScriptBridge.get_interface("document").hidden
+
+
+func _input(event: InputEvent) -> void:
+	if (event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventKey) and not event.is_pressed():
+		battle.music.is_allowed = true
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		battle.music.is_away = true
+	elif what in [NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN]:
+		battle.music.is_away = false
 
 
 func _open_levels() -> void:
