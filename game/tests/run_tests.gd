@@ -8,6 +8,8 @@ const HELP := """Usage: godot --headless --path game --script res://tests/run_te
   --list        Print the test files and exit.
 
 `game/tests/run.sh` runs all the files in parallel."""
+## Language of every test, whatever the computer speaks: here and on GitHub alike.
+const LOCALE := "it"
 const FOLDERS: Array[String] = ["res://tests/unit", "res://tests/qa"]
 
 
@@ -70,6 +72,7 @@ func _run() -> int:
 
 func _run_one(script: GDScript, path: String, method: String) -> bool:
 	_catcher.messages.clear()
+	TranslationServer.set_locale(LOCALE)
 	var test: TestCase = script.new()
 	test.call(method)
 	test.failures.append_array(_catcher.messages)

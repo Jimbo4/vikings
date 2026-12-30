@@ -1,6 +1,10 @@
 extends TestCase
 
 
+func test_the_language_does_not_depend_on_the_computer() -> void:
+	equal(TranslationServer.get_locale(), "it", "set by run_tests.gd")
+
+
 func test_shipped_content_is_valid() -> void:
 	equal(Content.load_default().errors, PackedStringArray(), "errors")
 
