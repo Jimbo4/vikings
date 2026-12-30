@@ -5,5 +5,8 @@
   "no_rafts": {"rafts": "none"},
   "maze": {"rafts": "maze"},
   "detour": {"rafts": "detour"},
-  "no_runes": {"use_runes": false, "main": ""}
+  "no_runes": {"use_runes": false, "main": ""},
+  "no_fusions": {"fusions": "avoid"},
+  "no_upgrades": {"upgrades": false, "max_towers": 30},
+  "few_towers": {"max_towers": 5}
 }

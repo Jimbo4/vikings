@@ -45,11 +45,13 @@ STYLES = {**json.loads((GAME / "tests/qa/styles.json").read_text()),
           "example": {"towers": BEGINNER}}
 BOT = "res://tests/qa/style_bot.gd"
 EXAMPLE_BOT = "res://tools/example_bot.gd"
-# Lowest and highest win rate of each style without Yggdrasil (docs/m2.md).
-TARGETS = {"easy": {"example": (0.8, 1.0), "mixed": (0.95, 1.0)},
-           "medium": {"example": (0.25, 0.5), "mixed": (0.8, 1.0)},
-           "hard": {"example": (0.0, 0.05), "mixed": (0.4, 0.6)}}
-# The same with the whole tree (G-20, qa/plan.md).
+# Lowest and highest win rate of each style without Yggdrasil (G-20, D-048).
+TARGETS = {"easy": {"example": (0.95, 1.0)},
+           "medium": {"example": (0.75, 0.9)},
+           "hard": {"example": (0.0, 0.05), "mixed": (0.4, 0.6), "no_fusions": (0.0, 0.1)}}
+# Vikings left on average in the matches that `example` wins, without Yggdrasil.
+VIKINGS = {"easy": (6, 12), "medium": (2, 4)}
+# Win rates with the whole tree (qa/plan.md).
 TREE_TARGETS = {"easy": {"random": (0.0, 0.5)}, "medium": {"random": (0.0, 0.5)},
                 "hard": {"mixed": (0.8, 1.0), "no_runes": (0.0, 0.5)}}
 # Matches of one process do not fill all the cores: a few processes together do.
@@ -168,6 +170,11 @@ def checks(results, difficulty, loadout):
     for name, (low, high) in targets.items():
         add([name], f"`{name}` at {difficulty}: wins from {percent(low)} to {percent(high)}",
             lambda: percent(rates[name]), lambda: low <= rates[name] <= high)
+    if difficulty in VIKINGS and not loadout and any(m["won"] for m in results.get("example", [])):
+        low, high = VIKINGS[difficulty]
+        left = mean(m["vikings_left"] for m in results["example"] if m["won"])
+        rows.append([f"`example` at {difficulty}: from {low} to {high} vikings left when it wins", f"{left:.1f}",
+                     "ok" if low <= left <= high else "**FAIL**"])
     if difficulty == "medium" and not loadout:
         for name in [n for n in rates if n.startswith("mono_")]:
             add([name], f"`{name}` wins less than 30%", lambda: percent(rates[name]), lambda: rates[name] < 0.3)
@@ -206,7 +213,7 @@ def checks(results, difficulty, loadout):
         lambda: f"{percent(rates['no_runes'])} against {percent(rates['mixed'])}", lambda: rates["mixed"] - rates["no_runes"] >= 0.3)
     if "mixed" in results:
         seen = Counter(r for m in results["mixed"] for r in m["stats"]["reactions"])
-        groups = {"lightning on water": ["conduct"], "wet + cold": ["flash_freeze", "sea_freeze"], "frozen + heavy": ["shatter"],
+        groups = {"wet + cold": ["flash_freeze", "sea_freeze"], "frozen + heavy": ["shatter"],
                   "fire + cold": ["steam_quench", "steam_melt", "sea_quench", "sea_melt"], "fire on water": ["sea_fire"]}
         rates_seen = {g: max(share(seen[i], len(results["mixed"])) for i in ids) for g, ids in groups.items()}
         rows.append(["Each reaction in 20% of the `mixed` matches", "; ".join(f"{g} {percent(v)}" for g, v in rates_seen.items()),

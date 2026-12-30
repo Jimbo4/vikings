@@ -46,6 +46,16 @@ func test_the_second_level_with_the_whole_tree() -> void:
 	equal(again.state_hash(), played.state_hash(), "replay")
 
 
+## D-048: who plays without bindrunes never makes one, who only builds never upgrades.
+func test_styles_keep_their_promise() -> void:
+	var plain: Simulation = _play({"fusions": "avoid"}, 3)
+	check(plain.state.towers.any(func(tower: Tower) -> bool: return not tower.runes.is_empty()), "runes without bindrunes")
+	equal(plain.state.known_bindrunes, [] as Array[String], "bindrunes of who avoids them")
+	check(not _play({}, 3).state.known_bindrunes.is_empty(), "who looks for bindrunes finds one")
+	var builder: Simulation = _play({"upgrades": false}, 3)
+	check(builder.state.towers.all(func(tower: Tower) -> bool: return tower.grade == 1), "no upgrades")
+
+
 ## G-04: gold is never negative and is always accounted for.
 func test_gold_adds_up() -> void:
 	for style: Dictionary in STYLES:

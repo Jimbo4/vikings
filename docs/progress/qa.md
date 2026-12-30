@@ -25,12 +25,17 @@
 - M2 gruppo S, giro unico: `qa/reports/m2-group-s.md`, su 1e2797f e dde94d0. Il bot valuta ogni rotta e ogni linea di volo per conto suo, `balance.py` confronta le torri estratte e usa un inesperto che si difende dai volanti. `real_launch.gd` adeguato a schede, storia ed élite a sorpresa.
 - M2 gruppo G: `qa/reports/m2-group-g.md`. Simboli e riconoscibilità approvati, Yggdrasil misurato con le regole nuove. Il bot gioca una ondata alla volta (D-045), tolto lo stile `rush`.
 - M2 gruppo C, grafica: `qa/reports/m2-group-c.md`. Tre icone approvate; il tentacolo resta coperto dalla torre davanti, segnalato ad ART e DEV.
+- M2 gruppo C, misure interrotte da D-048: il livello 3 a medio si perdeva per la mappa, non per il Kraken (inesperto 5%; con la mappa del livello 2, 38%). L'Arpione sembrava debole nel sorteggio (-18 punti su 66 partite), da rimisurare con le regole nuove.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Proposta del gruppo G accettata (D-047), soglia `no_runes` già spostata a difficile. Aspettare l'avviso di DEV a fine passo 3 del gruppo C (`docs/m2.md`: livello 3, Kraken, Arpione), poi giro unico.
+- [ ] Gruppo T (D-048): bot e traguardi pronti. Aspettare l'avviso di DEV a fine passo 3, che comprende la mappa nuova del livello 3 (passo 7). Poi, prima di misurare:
+  - `_slots` in `style_bot.gd`: togliere il ripiego sul grado, quando `rune_slots` è nei dati;
+  - quanto vale Ansuz per il bot: di più sulle torri che, con il doppio della portata, coprono più rotta;
+  - `real_launch.gd`: potenziamenti e incavi della scheda nuova.
+- [ ] Giro unico sui tre livelli, vichinghi rimasti compresi, e una sola proposta di valori (elenco in `docs/m2.md`, gruppo T).
 - [ ] Prima di chiudere una milestone: 400 partite per stile sui valori finali.
 
 ## Da sapere

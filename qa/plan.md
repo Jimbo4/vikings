@@ -59,6 +59,8 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 | `no_<torre>` | Ogni torre è utile ma non obbligatoria? |
 | `no_rafts` / `maze` / `detour` | Quanto valgono le zattere? Allungare sempre il percorso, o deviarlo prima di costruire, conviene troppo, o mai? |
 | `no_runes` | Le rune contano davvero? |
+| `no_fusions` | Contano le fusioni? Stesse scelte di `mixed`, che le cerca apposta, ma non ne completa mai una (D-048) |
+| `no_upgrades` / `few_towers` | Costruire e potenziare convengono entrambi? Solo torri nuove, oppure 5 torri e poi solo potenziamenti |
 | `--pairs` | Ognuna delle 10 coppie di M1 ha almeno una build che vince? |
 | `--search` | Parte dalla partita migliore, la modifica e tiene ciò che migliora: cerca le strategie rotte che non abbiamo previsto |
 
@@ -88,13 +90,21 @@ Livello 1, difficoltà media, albero vuoto (D-015).
 
 ### Difficoltà e Yggdrasil (G-20, da M2)
 
-Bot sulle 9 combinazioni di livello e difficoltà, con albero vuoto, a metà e completo. Con l'albero vuoto valgono i traguardi di `docs/m2.md`, che `balance.py` controlla su `example` (inesperto) e `mixed` (esperto); "quasi sempre" vale almeno il 95%, "quasi mai" al massimo il 5%. Le altre soglie sono iniziali, da confermare con GM, su `mixed`:
+Bot sulle 9 combinazioni di livello e difficoltà. Con l'albero vuoto valgono i traguardi di D-048, che `balance.py` controlla su `example` (inesperto), `mixed` (esperto) e `no_fusions` (esperto senza fusioni); "quasi mai" vale al massimo il 5%. I vichinghi rimasti sono la media delle partite vinte.
 
-| Difficoltà | Vuoto, `example` | Vuoto, `mixed` | A metà | Completo |
+| Difficoltà | `example` | Vichinghi rimasti a `example` | `mixed` | `no_fusions` |
 |---|---|---|---|---|
-| Facile | almeno 80% | almeno 95% | non misurata | `random` sotto il 50% |
-| Medio | 25-50% | almeno 80% | almeno 90% | `random` sotto il 50% |
-| Difficile | al massimo 5% | 40-60% | 60-90% | almeno 80% (D-047), `no_runes` sotto il 50% |
+| Facile | almeno 95% | almeno 6 | | |
+| Medio | 75-90% | 2-4 | | |
+| Difficile | al massimo 5% | | 40-60% | meno del 10% |
+
+Con l'albero le soglie sono quelle di prima di D-048, da riconfermare con GM dopo il giro del gruppo T:
+
+| Difficoltà | A metà, `mixed` | Completo |
+|---|---|---|
+| Facile | non misurata | `random` sotto il 50% |
+| Medio | almeno 90% | `random` sotto il 50% |
+| Difficile | 60-90% | `mixed` almeno 80% (D-047), `no_runes` sotto il 50% |
 
 Il bot costruisce senza esitare e vince più di una persona: le percentuali vanno lette così.
 
@@ -126,7 +136,7 @@ Ognuna si prova in laboratorio da **ogni** fonte e poi si conta nelle partite no
 
 | Reazione | Prova | Fallisce se |
 |---|---|---|
-| Fulmine sull'acqua | `thurisaz` su un galleggiante con altri vicini; ripetuta su un volante | La scarica non si propaga, oppure parte dall'acqua colpendo solo un volante |
+| Catena del fulmine (D-048) | `thurisaz` su un nemico con altri vicini e lontani, della stessa quota e di altre | Colpisce insieme due nemici lontani tra loro, cambia quota o torna su chi ha già colpito |
 | Bagnato + gelo | `isa` su nemico bagnato e su casella bagnata; poi attendo lo scioglimento | Nessun congelamento immediato, chi segue non rallenta, l'acqua sciolta non bagna |
 | Congelato + colpo pesante | Catapulta su un nemico congelato con vicini | Nessuna ferita ai vicini, o reazione con un colpo leggero |
 | Fuoco + gelo | Le due rune sulla stessa torre, poi su torri diverse, in entrambi gli ordini | Niente vapore, o uno dei due stati sparisce |
