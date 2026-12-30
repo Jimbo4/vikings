@@ -103,7 +103,7 @@ I codici di errore sono in `SimCommands.ERRORS`, con il testo per il giocatore i
 
 ### Stato
 
-`simulation.state` si legge e non si modifica. Campi principali: `hand` (torri di questa partita), `loadout`, `boons`, `rerolls`, `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id), `rafts_bought`, `unlocked` (torri acquistabili), `runes` (nella sacca), `planned_runes` (una per ondata), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
+`simulation.state` si legge e non si modifica. Campi principali: `hand` (torri di questa partita), `loadout`, `boons`, `rerolls`, `tick`, `phase` (`ready`, `spawning`, `clearing`, `intermission`, `won`, `lost`), `gold`, `vikings` (id rimasti), `waves_started`, `intermission_ticks`, `enemies`, `towers`, `tower_at`, `projectiles`, `zones`, `rafts` (forme in mano, per id; almeno una non supera `raft_small_cells` quadretti), `rafts_bought`, `unlocked` (torri acquistabili), `runes` (nella sacca), `planned_runes` (una per ondata), `offers`, `known_bindrunes`, `grid`, `stats`. I campi di nemici, torri, colpi e zone sono commentati in `enemy.gd`, `tower.gd`, `projectile.gd` e `zone.gd`.
 
 Le posizioni sono in caselle: il centro di `[4, 0]` è `(4.5, 0.5)`.
 

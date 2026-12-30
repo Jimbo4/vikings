@@ -3,6 +3,7 @@
   "copy_cost_growth": 0.25,
   "raft_hand": 3,
   "raft_same_max": 2,
+  "raft_small_cells": 2,
   "raft_cell_cost": 1,
   "raft_reach": 0.25,
   "pace": 0.75,

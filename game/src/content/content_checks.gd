@@ -142,6 +142,8 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 		kinds[raft] = true
 	if not kinds.is_empty() and kinds.size() * content.rules["raft_same_max"] < content.rules["raft_hand"]:
 		errors.append("%s.rafts: too few shapes to fill a hand of %d" % [path, content.rules["raft_hand"]])
+	if not kinds.is_empty() and not level["rafts"].any(func(raft: String) -> bool: return SimCommands.is_small_raft(content, raft)):
+		errors.append("%s.rafts: at least one of %d cells or less is needed" % [path, content.rules["raft_small_cells"]])
 	errors.append_array(SimGrid.map_errors(level["map"], path + ".map"))
 
 

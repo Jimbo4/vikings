@@ -119,6 +119,27 @@ func test_corner_contact_closes_the_passage() -> void:
 	check(not grid.has_route(1, grid.with_raft(wall)), "a boat moved diagonally")
 
 
+## Whatever the seed, also after every purchase and with a longer hand.
+func test_a_small_raft_is_always_in_hand() -> void:
+	var content: Content = content_with()
+	var shapes: Dictionary = {}
+	for match_seed: int in 500:
+		for nodes: Dictionary in [{}, {"carpenters_eye": 1}]:
+			var simulation := Simulation.new(content, TEST_LEVEL, match_seed, {"loadout": Loadout.from_data({"nodes": nodes})})
+			var s: SimState = simulation.state
+			for turn: int in 12:
+				var small: int = s.rafts.filter(func(type: String) -> bool: return content.rafts[type]["cells"].size() <= 2).size()
+				if small == 0 or s.rafts.size() != 3 + nodes.size():
+					check(false, "seed %d, turn %d: %s" % [match_seed, turn, s.rafts])
+				for type: String in s.rafts:
+					shapes[type] = true
+				# The small one goes first: the worst case.
+				var bought: int = s.rafts.find_custom(func(type: String) -> bool: return content.rafts[type]["cells"].size() <= 2) if turn % 2 == 0 else turn % s.rafts.size()
+				s.rafts.remove_at(bought)
+				SimCommands.fill_raft_hand(s, bought)
+	equal(shapes.size(), content.rafts.size(), "every shape still comes")
+
+
 func test_rafts_need_an_empty_field() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	var raft: Dictionary = {"type": "place_raft", "raft": 0, "cell": [4, 4], "rotation": 0}

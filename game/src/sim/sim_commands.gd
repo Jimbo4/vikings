@@ -217,11 +217,18 @@ static func raft_cost(s: SimState, raft: int) -> int:
 	return s.content.rafts[s.rafts[raft]]["cells"].size() * s.content.rules["raft_cell_cost"] + s.level["raft_extra_cost"]
 
 
-## Draws the missing shapes; new ones go to `position`, or to the end.
+static func is_small_raft(content: Content, type: String) -> bool:
+	return content.rafts.has(type) and content.rafts[type]["cells"].size() <= content.rules["raft_small_cells"]
+
+
+## Draws the missing shapes; new ones go to `position`, or to the end. The last one is
+## small when no other is.
 static func fill_raft_hand(s: SimState, position: int = -1) -> void:
-	while s.rafts.size() < s.content.rules["raft_hand"] + s.boons.raft_hand:
+	var full: int = s.content.rules["raft_hand"] + s.boons.raft_hand
+	while s.rafts.size() < full:
+		var needs_small: bool = s.rafts.size() == full - 1 and not s.rafts.any(func(type: String) -> bool: return is_small_raft(s.content, type))
 		var pool: Array = s.level["rafts"].filter(func(type: String) -> bool:
-			return s.rafts.count(type) < s.content.rules["raft_same_max"])
+			return s.rafts.count(type) < s.content.rules["raft_same_max"] and (not needs_small or is_small_raft(s.content, type)))
 		if pool.is_empty():
 			return
 		var type: String = pool[s.raft_rng.randi_range(0, pool.size() - 1)]

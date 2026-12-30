@@ -50,6 +50,8 @@ static func _rules() -> Dictionary:
 		"copy_cost_growth": S.num(0.0, 1.0),
 		"raft_hand": S.integer(0, 5),
 		"raft_same_max": S.integer(1, 5),
+		# One raft of the hand is never larger than this: there is always a cheap one.
+		"raft_small_cells": S.integer(1, 16),
 		"raft_cell_cost": S.integer(),
 		# Share of range that a tower gains on a raft.
 		"raft_reach": S.num(0.0, 2.0),

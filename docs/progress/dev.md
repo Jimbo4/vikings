@@ -14,11 +14,12 @@
 - [x] 6d) Edda perduta (`edda_*`), via l'Enciclopedia; poi dire ad ART quali asset non servono più
 - [x] 7) prova finale unica: avvio vero e browser
 
-**Prossimo passo:** aspettare GM: esito del gruppo S, valori di QA, prospettiva scelta dall'utente (poi svuotare `src/view/stand_ins.gd`).
+**Prossimo passo:** gruppo S approvato da GM. Applicare i valori che QA proporrà e GM approverà; poi, con la prospettiva scelta dall'utente, svuotare `src/view/stand_ins.gd`.
 
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
+- Mano delle zattere: almeno una non supera `raft_small_cells` quadretti (`rules.json`); l'ultima pescata è piccola se le altre non lo sono.
 - Un dito manda due pressioni (mouse simulato e tocco vero): ciò che si chiude con un tocco va chiuso al rilascio, altrimenti la seconda arriva a quello che c'è sotto (era successo con la storia).
 - `tests/qa/real_launch.gd` va adeguato da QA a schede dei livelli e storia; provato con una copia adattata fuori dal repository.
 - Prove con finestra e tocchi veri: serve `root.mouse_passthrough = true`, altrimenti il mouse vero annulla il tocco simulato (era questo il tocco perso su "Medio", trovato da QA).

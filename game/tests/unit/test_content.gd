@@ -19,6 +19,7 @@ func test_bad_data_gives_a_clear_message() -> void:
 		"rules.max_generations": "three",
 		"levels.test.waves.0.groups.0.enemy": "submarine",
 		"levels.test.rafts": ["titanic"],
+		"rules.raft_small_cells": 0,
 		"rules.rubies.easy": {"won": 3},
 		"levels.fjord_01.towers": ["spearman", "sacred_oak"],
 		"levels.fjord_01.waves.2.guardian.enemy": "submarine",
