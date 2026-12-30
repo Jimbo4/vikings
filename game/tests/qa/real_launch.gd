@@ -1,6 +1,6 @@
 extends SceneTree
 ## D-023: starts the game from its main scene and plays a whole match with touch
-## events that go through the input system. It opens a window for about 30 s.
+## events that go through the input system. It opens a window for about a minute.
 ##
 ##   godot --path game --max-fps 60 --resolution 432x936 --script res://tests/qa/real_launch.gd -- [PREFIX]
 ##
@@ -11,6 +11,7 @@ extends SceneTree
 
 const CALM_SECONDS := 0.6
 const SAVE := "user://real_launch.json"
+const LEVEL := "fjord_01"
 
 var _battle: Battle
 var _prefix: String = ""
@@ -49,8 +50,8 @@ func _run() -> void:
 			await _touch(levels.get_global_rect().get_center())
 			await _calm()
 			await _look("map")
-			await _press("level_easy")
-			await _calm()
+			await _choose_level(Difficulty.EASY)
+			_check(await _hear_story() > 0, "the story opens the level")
 			_check(_battle.is_playable() and _battle.simulation.state.difficulty == Difficulty.EASY, "the map starts the easy level")
 		await _look("start")
 		await _build_and_buy()
@@ -60,6 +61,34 @@ func _run() -> void:
 	print("%d failures" % _failures)
 	DirAccess.remove_absolute(SAVE)
 	quit(1 if _failures > 0 else 0)
+
+
+## A level shows its difficulties when its card is touched.
+func _choose_level(difficulty: String) -> void:
+	var card: Button = null
+	for button: Button in _buttons():
+		if button.name == "card_" + LEVEL:
+			card = button
+	_check(card != null, "the card of the level is on screen")
+	if card == null:
+		return
+	await _touch(card.get_global_rect().get_center())
+	await _calm()
+	await _look("difficulties")
+	await _press("level_" + difficulty)
+	await _calm()
+
+
+## Touches until the crew has said everything. Returns the number of sentences.
+func _hear_story() -> int:
+	var said: int = 0
+	while _battle._panels.story.visible and said < 10:
+		if said == 0:
+			await _look("story")
+		await _touch(_battle.size / 2.0)
+		await _calm()
+		said += 1
+	return said
 
 
 ## A page of the menu, and back to the title (G-31).
@@ -147,7 +176,8 @@ func _play_waves() -> void:
 	_check(state.is_over(), "the match ends")
 	_check(_inscribed == 3 and _replaced == 1, "runes dragged: %d in a free slot, %d in place of another" % [_inscribed, _replaced])
 	var found: int = state.runes.size() + _inscribed + _replaced
-	_check(found == state.waves_started, "%d runes found in %d waves" % [found, state.waves_started])
+	var planned: int = state.planned_runes.slice(0, state.waves_started).filter(func(rune: String) -> bool: return rune != "").size()
+	_check(found == planned, "%d runes found, %d elites in %d waves" % [found, planned, state.waves_started])
 
 
 ## Every free place gets a tower and every tower its best grade, to see all the waves.
@@ -172,6 +202,7 @@ func _use_runes() -> void:
 		if tower.runes.has(rune):
 			continue
 		var before: Array = tower.runes.duplicate()
+		var bag: int = state.runes.size()
 		await _drag("runes/" + rune, tower.pos, "rune%d" % (_inscribed + 1))
 		if before.size() < tower.grade:
 			_inscribed += 1
@@ -181,7 +212,7 @@ func _use_runes() -> void:
 			await _look("replace")
 			await _press("runes_large/" + before[0])
 			_replaced += 1
-			_check(tower.runes[0] == rune and not state.runes.has(before[0]), "rune replaced: %s" % [tower.runes])
+			_check(tower.runes[0] == rune and state.runes.size() == bag - 1, "rune replaced: %s, in the bag %s" % [tower.runes, state.runes])
 		_battle.cancel()
 		await _frames(3)
 
@@ -199,8 +230,8 @@ func _finish() -> void:
 	await _touch(leave.get_global_rect().get_center())
 	await _calm()
 	await _look("map_after")
-	await _press("level_medium" if won else "level_easy")
-	await _frames(5)
+	await _choose_level(Difficulty.MEDIUM if won else Difficulty.EASY)
+	await _hear_story()
 	_check(_battle.is_playable() and _battle.simulation.state.waves_started == 0, "new match from the map")
 
 
@@ -213,7 +244,8 @@ func _check(condition: bool, message: String) -> void:
 func _look(step: String) -> void:
 	for button: Button in _buttons():
 		var rect: Rect2 = button.get_global_rect()
-		if not Rect2(Vector2.ZERO, _battle.size).grow(0.5).encloses(rect):
+		# The cards of the levels at the sides are cut on purpose.
+		if not button.name.begins_with("card_") and not Rect2(Vector2.ZERO, _battle.size).grow(0.5).encloses(rect):
 			_check(false, "%s: button out of the screen at %s" % [step, rect])
 		if minf(rect.size.x, rect.size.y) < UiKit.TOUCH:
 			_check(false, "%s: button too small, %s" % [step, rect])
