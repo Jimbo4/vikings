@@ -139,18 +139,17 @@ error.bad_arguments,Incomplete or invalid command.,Comando incompleto o non vali
 error.match_over,The battle is over.,La battaglia è finita.
 error.outside_grid,That is outside the fjord.,È fuori dal fiordo.
 error.unknown_tower,Unknown tower.,Torre sconosciuta.
-error.not_buildable,You can only build on skerries and rafts.,Si costruisce solo su scogli e zattere.
+error.not_buildable,"You can only build on land, rafts and ice slabs.","Si costruisce solo su terra, zattere e lastre."
 error.occupied,There is already a tower here.,Qui c'è già una torre.
 error.not_enough_gold,Not enough gold.,Oro insufficiente.
 error.no_tower,There is no tower here.,Qui non c'è nessuna torre.
 error.max_grade,This tower is already at the highest grade.,Questa torre è già al grado massimo.
 error.unknown_raft,Unknown raft.,Zattera sconosciuta.
-error.raft_not_on_water,Rafts need open water.,Le zattere vanno posate su acqua libera.
+error.raft_not_on_water,Open water is needed here.,Qui serve acqua libera.
 error.raft_reserved_cell,The entrance and the landing must stay free.,L'ingresso e l'approdo devono restare liberi.
 error.enemies_on_field,Rafts can be placed only when there are no enemies.,Le zattere si posano solo quando non ci sono nemici.
-error.raft_before_tower,"First a tower, then the rafts.","Prima una torre, poi le zattere."
-error.raft_on_deep,The water is too deep here for a raft.,Qui l'acqua è troppo profonda per una zattera.
-error.raft_on_floe,The ice comes back here. No rafts.,Qui torna il ghiaccio: niente zattere.
+error.raft_before_tower,Place a tower first.,Prima posa una torre.
+error.raft_on_deep,The water is too deep here.,Qui l'acqua è troppo profonda.
 error.raft_blocks_path,Boats would have no way through. They must be able to reach the shore.,Le barche non avrebbero più un passaggio: devono poter raggiungere la riva.
 error.rune_not_owned,You do not have this rune.,Non hai questa runa.
 error.no_free_slot,The three slots are taken.,I tre incavi sono pieni.
@@ -159,10 +158,10 @@ error.no_offer,There is no rune to choose.,Non c'è nessuna runa da scegliere.
 error.wave_not_ready,The next wave cannot be called yet.,Non si può ancora chiamare la prossima ondata.
 error.nothing_to_undo,There is nothing to undo.,Non c'è niente da annullare.
 error.no_reroll,The rune cannot be changed any more.,Non puoi più cambiare la runa.
-error.no_raft,There is no raft here.,Qui non c'è nessuna zattera.
-error.raft_fixed,Rafts cannot be removed without Njörðr's Beard.,Senza la Barba di Njörðr le zattere non si tolgono.
+error.no_raft,There is nothing to remove here.,Qui non c'è niente da togliere.
+error.raft_fixed,It cannot be removed without Njörðr's Beard.,Senza la Barba di Njörðr non si toglie.
 error.rune_stays,The runes stay where they are for now.,Per ora le rune restano dove sono.
-error.raft_in_use,There is a tower on this raft. Sell it first.,Su questa zattera c'è una torre. Prima vendila.
+error.raft_in_use,There is a tower on it. Sell it first.,Qui sopra c'è una torre. Prima vendila.
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
 ui.guardian_brings,"It comes from wave {wave}, on board of the guardian: {guardian}.","Arriva dall'ondata {wave}, a bordo del Guardiano: {guardian}."
@@ -181,12 +180,15 @@ ui.decimal,.,","
 ui.answers_flying,It hits those who fly.,Colpisce chi vola.
 ui.answers_submerged,It hits those who dive.,Colpisce chi si immerge.
 ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
-ui.ice_cracking,The ice is cracking. After this wave it changes.,Il ghiaccio scricchiola: dopo questa ondata cambia.
+ui.ice_cracking,The ice is cracking: it melts after this wave.,Il ghiaccio scricchiola: a fine ondata si scioglie.
 ui.raft_hint,"Drag it onto the water, a touch turns it. Towers fit on it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
 ui.yggdrasil,Yggdrasil,Yggdrasil
 ui.at_once,At once,Subito
 ui.raft,Raft,Zattera
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
+ui.slab,Ice slab,Lastra
+ui.slab_hint,Holds towers and blocks boats. Melts after {waves} waves.,Regge le torri e blocca le barche. Si scioglie dopo {waves} ondate.
+ui.waves_left,Waves left: {waves},Ondate rimaste: {waves}
 ui.remove,Remove,Togli
 ui.sell,Sell,Vendi
 ui.choose_rune,Choose a rune,Scegli una runa

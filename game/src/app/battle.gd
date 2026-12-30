@@ -11,7 +11,7 @@ const MAX_STEPS := 6
 ## Time to see the last beam, or the party, before the result.
 const END_DELAY := 1.6
 ## Events after which the match is saved: closing the game undoes no loss.
-const KEPT_AFTER: Array[String] = ["wave_started", "enemy_leaked", "rune_offered", "rune_chosen", "rune_found"]
+const KEPT_AFTER: Array[String] = ["wave_started", "enemy_leaked", "rune_offered", "rune_chosen", "rune_found", "ice_melted"]
 
 var simulation: Simulation
 var save := SaveGame.new()
@@ -22,7 +22,7 @@ var placement: Placement
 ## What the player sees in hand, also while it falls or goes back.
 var dragged := DraggedPiece.new()
 var selected: Tower
-## Cell of the raft being looked at, only when it could be removed.
+## Cell of the raft being looked at: see `has_news`.
 var selected_raft := SimGrid.NO_CELL
 ## Card of the panel that the player wants to know about.
 var explained: Placement
@@ -208,7 +208,7 @@ func advance(delta: float) -> void:
 	dragged.advance(real_clock)
 	_field.actors.falling_cell = dragged.falling_cell()
 	_field.planning.selected = selected
-	_field.planning.raft_cells = simulation.state.grid.cells_of_raft(selected_raft) if selected_raft != SimGrid.NO_CELL else ([] as Array[Vector2i])
+	_field.planning.raft_cells = simulation.state.grid.raft_cells(simulation.state.grid.raft_at(selected_raft)) if selected_raft != SimGrid.NO_CELL else ([] as Array[Vector2i])
 	_field.advance(_clock, real_clock, _pending)
 	_panels.shouts.advance(real_clock)
 	_field.shore.talking = _panels.shouts.talking if _panels.story.narrator == "" else _panels.story.narrator
@@ -238,7 +238,7 @@ func _keep_match() -> void:
 
 
 func _handle_events() -> void:
-	if selected_raft != SimGrid.NO_CELL and simulation.check({"type": "remove_raft", "cell": selected_raft}) != "":
+	if selected_raft != SimGrid.NO_CELL and not has_news(selected_raft):
 		selected_raft = SimGrid.NO_CELL
 	var must_keep := false
 	for event: Dictionary in simulation.take_events():
@@ -267,6 +267,11 @@ func _show_event(event: Dictionary) -> void:
 		"placement_undone":
 			if event["raft"]:
 				_field.terrain.refresh()
+		"tower_recovered":
+			var from: Vector2 = layout.to_canvas(event["pos"])
+			_panels.flight.launch_coins(event["gold"], from, real_clock)
+			for rune: String in event["runes"]:
+				_panels.flight.launch(rune, from, real_clock)
 		"ice_cracking":
 			notify(tr("ui.ice_cracking"))
 		"guardian_coming":
@@ -359,7 +364,8 @@ func hold_rune(id: String) -> void:
 func touch_card(piece: Placement) -> void:
 	if piece.is_raft():
 		raft_turns[piece.raft] = (piece.rotation + 1) % 4
-		notify(tr("ui.raft_hint"))
+		var waves: int = simulation.state.level["raft_waves"]
+		notify(tr("ui.slab_hint").format({"waves": waves}) if waves > 0 else tr("ui.raft_hint"))
 		sounds.play("ui_rotate")
 	else:
 		explained = piece
@@ -447,6 +453,11 @@ func reroll() -> void:
 func sell_selected() -> void:
 	if play({"type": "sell", "cell": selected.cell}):
 		cancel()
+
+
+## A raft worth a look: it can be removed, or it melts.
+func has_news(cell: Vector2i) -> bool:
+	return simulation.raft_waves_left(cell) > 0 or simulation.check({"type": "remove_raft", "cell": cell}) == ""
 
 
 func remove_raft() -> void:

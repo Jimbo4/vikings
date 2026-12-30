@@ -25,8 +25,6 @@ var boons := Boons.new()
 var rng := RandomNumberGenerator.new()
 var grid: SimGrid
 var enemy_sizes: Array[int]
-## Group of floes that is solid now: see SimIce.
-var ice_group: int = 1
 
 var tick: int = 0
 var phase: String = PHASE_READY
@@ -67,6 +65,8 @@ var rafts: Array[String] = []
 var rafts_bought: int = 0
 ## Price paid for each raft, by its number.
 var raft_costs: Array[int] = []
+## Number of each slab of ice -> waves that it still lasts: see SimIce.
+var slabs: Dictionary[int, int] = {}
 ## Draws the shapes: combat never changes what is on sale.
 var raft_rng := RandomNumberGenerator.new()
 ## The bag: runes held and not yet inscribed.

@@ -8,8 +8,8 @@
 - [x] 3) fulmine a catena, via `conduct`
 - [x] 5) via l'armatura (D-049), testi pronti in `docs/m2.md`
 - [x] 8) mappa del livello 3: rotta media 24,3 passi, 51 caselle di terra, 8 affacciate sul bacino
-- [ ] 11) lastre di ghiaccio del giocatore nel livello 2 (D-051, passo 10 di `m2.md`); poi avvisare QA (t7)
-- [ ] 9) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
+- [x] 11) lastre di ghiaccio del giocatore nel livello 2 (D-051, passo 10 di `m2.md`); poi avvisare QA (t7)
+- [ ] 9, dopo 7) élite tinte del colore della runa al posto degli archi (D-050), attenti al costo sul web con 80 nemici
 - [ ] 4) scheda della torre posata e freccia (`ui/upgrade`, `ui/slot_empty` di ART)
 - [ ] 6) scelta del livello
 - [ ] 7) Yggdrasil: prima si guarda, poi si compra; poi scrivere a GM (t6)

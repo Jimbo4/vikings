@@ -8,19 +8,19 @@
     "XXX.....XXX",
     "XR.......RX",
     "R...XXX...X",
-    "RAAARRR...R",
+    "R...RRR...R",
     "R..RRRRR..R",
     "RR..RRR..RR",
     "RR.......RX",
     "RRR....RRRR",
     "RR.....RRRR",
     "R...RR....R",
-    "R..RRRBBBRR",
+    "R..RRR...RR",
     "XR......RRX",
     "XXXR.S.RXXX"
   ],
   "rafts": ["single", "duo", "trio", "bend", "square", "hook", "tee", "zigzag"],
-  "ice_turns_after_waves": [5, 8, 10, 12, 14, 16, 18],
+  "raft_waves": 4,
   "waves": [
     {
       "bonus": 3,

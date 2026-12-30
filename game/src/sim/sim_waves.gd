@@ -51,7 +51,7 @@ static func start_next(s: SimState) -> void:
 	s.waves_started += 1
 	s.phase = SimState.PHASE_SPAWNING
 	s.emit("wave_started", {"wave": s.waves_started})
-	if SimIce.is_cracking(s):
+	if s.slabs.keys().any(func(raft: int) -> bool: return SimIce.is_cracking(s, raft)):
 		s.emit("ice_cracking")
 
 
@@ -144,7 +144,7 @@ static func check_progress(s: SimState) -> void:
 		_finish(s, SimState.PHASE_WON)
 	else:
 		s.phase = SimState.PHASE_INTERMISSION
-		SimIce.turn(s)
+		SimIce.wave_over(s)
 
 
 static func _finish(s: SimState, phase: String) -> void:

@@ -90,6 +90,9 @@ func _draw() -> void:
 	var sheet: SpriteSheet = SpriteSheet.find("tiles/raft")
 	draw_set_transform((point - layout.to_canvas(piece.middle())).round())
 	for cell: Vector2i in piece.shape:
+		if piece.simulation.state.level["raft_waves"] > 0:
+			IceView.draw_cell(self, layout, cell)
+			continue
 		TerrainView.draw_raft_cell(self, layout, sheet, cell, func(other: Vector2i) -> bool: return piece.shape.has(other))
 	draw_set_transform(Vector2.ZERO)
 	if not _is_flying:

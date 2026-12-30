@@ -144,12 +144,17 @@ func cell_states(cell: Vector2i) -> PackedStringArray:
 
 ## Routes that single cell boats can choose now, the shortest first, as lists of cells.
 func routes() -> Array[Array]:
-	return state.grid.compute_routes(1, state.grid.raft, state.grid.ice)
+	return state.grid.compute_routes(1, state.grid.raft)
 
 
 ## Price of a raft in the hand.
 func raft_cost(raft: int) -> int:
 	return SimCommands.raft_cost(state, raft)
+
+
+## Waves that the slab of ice over this cell still lasts, 0 where there is none.
+func raft_waves_left(cell: Vector2i) -> int:
+	return state.slabs.get(state.grid.raft_at(cell), 0)
 
 
 ## Preview for dragging a raft: {"error", "cells", "blocked", "routes"}. `blocked`
@@ -162,7 +167,7 @@ func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
 		cells = SimCommands.raft_cells(state, raft, cell, rotation)
 	var after: Array[Array] = []
 	if error == "":
-		after = state.grid.compute_routes(1, state.grid.with_raft(cells), state.grid.ice)
+		after = state.grid.compute_routes(1, state.grid.with_raft(cells))
 	var blocked: Array[Vector2i] = cells.filter(func(covered: Vector2i) -> bool:
 		return error == "raft_blocks_path" or SimCommands.raft_cell_error(state, covered) != "")
 	return {"error": error, "cells": cells, "blocked": blocked, "routes": after}
@@ -278,8 +283,8 @@ func state_hash() -> int:
 		parts.append(s.rune_taken_at)
 	if not s.farewells.is_empty() or s.rerolls > 0:
 		parts.append([s.farewells, s.rerolls])
-	if s.grid.has_floes():
-		parts.append([s.grid.ice, s.ice_group])
+	if not s.slabs.is_empty():
+		parts.append(s.slabs)
 	return hash(parts)
 
 

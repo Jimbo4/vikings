@@ -124,7 +124,7 @@ Ogni evento ha `type` e `tick`.
 | `frozen_burst` | `pos` |
 | `zone_added`, `zone_removed` | `zone`, `kind`, `cell` |
 | `tower_built`, `tower_upgraded`, `tower_sold` | dati della mossa |
-| `raft_placed` | `raft` (id della forma), `cells`, `gold` |
+| `raft_placed` | `raft` (id della forma), `cells`, `gold`, `melts` (è una lastra) |
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
 | `heal` | `enemy` (chi cura), `healed`, `places` |
 | `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
@@ -136,7 +136,8 @@ Ogni evento ha `type` e `tick`.
 | `rune_found` | `rune`, `pos`: entra nella sacca |
 | `pushed` | `enemy`, `pos`, `way` (verso), `by_water` (true con Laguz) |
 | `raft_removed` | `cells`, `gold` |
-| `ice_cracking`, `ice_melted`, `ice_formed` | le ultime due `cells` |
+| `ice_cracking`, `ice_melted` | la seconda `cells` |
+| `tower_recovered` | `tower`, `tower_type`, `pos`, `gold`, `runes`: la lastra sotto si è sciolta |
 | `guardian_coming` | `enemy_type`, `tower_type` (vuoto per un boss) |
 | `tower_unlocked` | `tower_type`, `pos` |
 | `tower_wrapped`, `tower_freed` | `enemy`, `tower`, `pos`; la liberazione aggiunge `enemy_type` e `side` (da che lato usciva, zero sulla terra) |
@@ -192,7 +193,7 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 
 **Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera) e `final_waves` (sostituisce altrettante ondate alla fine). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
-Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `A` e `B` lastre di ghiaccio, `P` acque profonde.
+Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `P` acque profonde.
 
 **Acque profonde:** si attraversano come le altre, ma le zattere non ci si posano (`raft_on_deep`). Chi ha `dive`, nei dati del nemico o dell'élite, lì resta sempre sotto, anche con il vapore, e riemerge appena ne esce (`SimDiving`).
 
@@ -202,4 +203,4 @@ Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` s
 
 **Yggdrasil:** i nodi sono in `data/yggdrasil.json`: ramo, prezzo di ogni grado ed effetto (tipi in `ContentSpecs._node`). Torri e rune nominate da un nodo non sono disponibili dall'inizio. `WorldTree` compra e riassegna, `Loadout` è ciò che la partita riceve (`nodes`, `clan`, `first_rune`, `hand`) e `Boons` gli effetti pronti per le regole. La partita in corso conserva la propria copia. Per le prove: `play.gd --loadout=all` oppure un oggetto JSON.
 
-**Ghiaccio:** i due gruppi di lastre si alternano, all'inizio è solido `A`. Cambiano alla fine delle ondate elencate in `ice_turns_after_waves`, quando il campo è vuoto; durante quelle ondate sono incrinate (`ice_cracking`). Le torri con `melts_ice` tengono sciolte le lastre nel loro raggio; se se ne vanno a ondata in corso, il ghiaccio torna solo a campo vuoto. Sulle lastre non si posano zattere, nemmeno quando sono acqua, e deve esistere un passaggio con ciascun gruppo solido (`SimIce`).
+**Lastre di ghiaccio (D-051):** in un livello con `raft_waves` le zattere sono lastre e durano quel numero di ondate (`state.slabs`, `simulation.raft_waves_left(cell)`). Si sciolgono a fine ondata, a campo vuoto (`SimIce`); chi ci sta sopra torna per intero in oro e rune (`tower_recovered`). Finché sopra c'è una torre con una runa di gelo, il conto è fermo.

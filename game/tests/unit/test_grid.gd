@@ -181,26 +181,24 @@ func test_every_passage_is_used() -> void:
 	for id: String in content.levels:
 		var simulation := Simulation.new(content, id, 1)
 		var grid: SimGrid = simulation.state.grid
-		for group: int in ([1, 2] if grid.has_floes() else [1]):
-			grid.set_ice(grid.whole_ice(group))
-			var routes: Array[Array] = simulation.routes()
-			check(routes.size() >= 2 and routes[-1].size() - 1 <= 1.5 * (routes[0].size() - 1), "%s: lengths %s" % [id, routes.map(func(route: Array) -> int: return route.size())])
-			var used: Dictionary[Vector2i, int] = {}
-			for i: int in 400:
-				var boat: Enemy = SimWaves.create_enemy(simulation.state, "skiff")
-				var luck: RandomNumberGenerator = SimWaves._luck(simulation.state, i, "groups")
-				SimWaves._choose_way(simulation.state, boat, [luck.randf(), luck.randf()])
-				for cell: Vector2i in SimGrid.route(boat.way, boat.cell):
-					used[cell] = used.get(cell, 0) + 1
-			# In a row with land in the middle, each stretch of water that leads somewhere.
-			for y: int in grid.height:
-				var sides: Array[int] = [0]
-				for x: int in grid.width:
-					if not grid.is_open_water(SimGrid.index(Vector2i(x, y))):
-						sides.append(0)
-					sides[-1] = maxi(sides[-1], used.get(Vector2i(x, y), 0))
-				for count: int in sides:
-					check(count == 0 or count >= 100, "%s, row %d: %s boats of 400" % [id, y, sides])
+		var routes: Array[Array] = simulation.routes()
+		check(routes.size() >= 2 and routes[-1].size() - 1 <= 1.5 * (routes[0].size() - 1), "%s: lengths %s" % [id, routes.map(func(route: Array) -> int: return route.size())])
+		var used: Dictionary[Vector2i, int] = {}
+		for i: int in 400:
+			var boat: Enemy = SimWaves.create_enemy(simulation.state, "skiff")
+			var luck: RandomNumberGenerator = SimWaves._luck(simulation.state, i, "groups")
+			SimWaves._choose_way(simulation.state, boat, [luck.randf(), luck.randf()])
+			for cell: Vector2i in SimGrid.route(boat.way, boat.cell):
+				used[cell] = used.get(cell, 0) + 1
+		# In a row with land in the middle, each stretch of water that leads somewhere.
+		for y: int in grid.height:
+			var sides: Array[int] = [0]
+			for x: int in grid.width:
+				if not grid.is_open_water(SimGrid.index(Vector2i(x, y))):
+					sides.append(0)
+				sides[-1] = maxi(sides[-1], used.get(Vector2i(x, y), 0))
+			for count: int in sides:
+				check(count == 0 or count >= 100, "%s, row %d: %s boats of 400" % [id, y, sides])
 
 
 func test_routes_change_with_the_seed_and_with_the_rafts() -> void:

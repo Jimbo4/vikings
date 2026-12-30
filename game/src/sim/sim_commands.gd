@@ -23,7 +23,7 @@ const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
-	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_floe", "raft_on_deep",
+	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_deep",
 	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
 	"rune_stays", "raft_before_tower",
 ]
@@ -110,7 +110,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			var tower: Tower = s.tower_at[command["cell"]]
 			var refund: int = sell_value(s, tower)
 			s.gold += refund
-			_remove_tower(s, tower)
+			remove_tower(s, tower)
 			s.emit("tower_sold", {"tower": tower.id, "gold": refund})
 		"place_raft":
 			var cells: Array[Vector2i] = raft_cells(s, command["raft"], command["cell"], command["rotation"])
@@ -119,11 +119,13 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.stats.gold_spent += cost
 			s.last_placement = {"raft": command["raft"], "cells": cells, "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost}
 			s.grid.place_raft(s.rafts_bought, cells)
+			if s.level["raft_waves"] > 0:
+				s.slabs[s.rafts_bought] = s.level["raft_waves"]
 			s.rafts_bought += 1
 			s.raft_costs.append(cost)
 			s.rafts.remove_at(command["raft"])
 			fill_raft_hand(s, command["raft"])
-			s.emit("raft_placed", {"raft": command["raft"], "cells": cells, "gold": cost})
+			s.emit("raft_placed", {"raft": command["raft"], "cells": cells, "gold": cost, "melts": s.level["raft_waves"] > 0})
 		"inscribe":
 			SimRunes.inscribe(s, command)
 		"take_rune":
@@ -140,7 +142,9 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			SimRunes.reroll(s)
 		"remove_raft":
 			var refund: int = raft_refund(s, command["cell"])
-			var cells: Array[Vector2i] = s.grid.cells_of_raft(command["cell"])
+			var number: int = s.grid.raft_at(command["cell"])
+			var cells: Array[Vector2i] = s.grid.raft_cells(number)
+			s.slabs.erase(number)
 			s.grid.remove_raft(cells)
 			s.gold += refund
 			s.last_placement = {}
@@ -148,7 +152,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 
 
 ## Its runes go back to the bag.
-static func _remove_tower(s: SimState, tower: Tower) -> void:
+static func remove_tower(s: SimState, tower: Tower) -> void:
 	s.runes.append_array(tower.runes)
 	s.towers.erase(tower)
 	s.tower_at.erase(tower.cell)
@@ -165,11 +169,12 @@ static func _undo(s: SimState) -> void:
 		var tower: Tower = s.towers.filter(func(other: Tower) -> bool: return other.id == last["tower"])[0]
 		gold = tower.invested
 		SimStats.add(s.stats.towers_built, tower.type, -1)
-		_remove_tower(s, tower)
+		remove_tower(s, tower)
 	else:
 		gold = last["gold"]
 		s.grid.remove_raft(last["cells"])
 		s.rafts_bought -= 1
+		s.slabs.erase(s.rafts_bought)
 		s.raft_costs.pop_back()
 		s.rafts.assign(last["hand"])
 		s.raft_rng.state = last["rng"]
@@ -237,7 +242,6 @@ static func refresh_profiles(s: SimState) -> void:
 	for tower: Tower in s.towers:
 		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons)
 		SimRunes.discover(s, tower.runes, tower.type)
-	SimIce.refresh(s)
 
 
 static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
@@ -258,8 +262,6 @@ static func raft_cell_error(s: SimState, cell: Vector2i) -> String:
 		return "outside_grid"
 	if s.grid.entries.has(cell) or s.grid.shore.has(cell):
 		return "raft_reserved_cell"
-	if s.grid.is_floe(cell):
-		return "raft_on_floe"
 	if s.grid.is_deep(SimGrid.index(cell)):
 		return "raft_on_deep"
 	return "" if s.grid.is_open_water(SimGrid.index(cell)) else "raft_not_on_water"
@@ -285,17 +287,17 @@ static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int)
 
 
 static func raft_refund(s: SimState, cell: Vector2i) -> int:
-	return floori(s.raft_costs[s.grid.raft[SimGrid.index(cell)]] * s.boons.raft_refund)
+	return floori(s.raft_costs[s.grid.raft_at(cell)] * s.boons.raft_refund)
 
 
 static func _check_remove_raft(s: SimState, cell: Vector2i) -> String:
 	if s.boons.raft_refund <= 0.0:
 		return "raft_fixed"
-	if not s.grid.inside(cell) or s.grid.raft[SimGrid.index(cell)] < 0:
+	if s.grid.raft_at(cell) < 0:
 		return "no_raft"
 	if s.has_enemies():
 		return "enemies_on_field"
-	return "raft_in_use" if s.grid.cells_of_raft(cell).any(func(covered: Vector2i) -> bool: return s.tower_at.has(covered)) else ""
+	return "raft_in_use" if s.grid.raft_cells(s.grid.raft_at(cell)).any(func(covered: Vector2i) -> bool: return s.tower_at.has(covered)) else ""
 
 
 static func _build(s: SimState, type: String, cell: Vector2i) -> void:

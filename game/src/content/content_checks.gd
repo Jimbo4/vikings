@@ -154,9 +154,6 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 
 ## What changes with the difficulty.
 static func _check_waves(content: Content, level: Dictionary, path: String, errors: PackedStringArray) -> void:
-	for wave: int in level["ice_turns_after_waves"]:
-		if wave >= level["waves"].size():
-			errors.append("%s.ice_turns_after_waves: nothing comes after wave %d" % [path, wave])
 	for i: int in level["waves"].size():
 		for group: Dictionary in level["waves"][i]["groups"]:
 			_reference(content.enemies, group["enemy"], "%s.waves[%d]" % [path, i], "enemy", errors)

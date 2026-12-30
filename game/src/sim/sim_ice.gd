@@ -1,51 +1,38 @@
 class_name SimIce
 extends RefCounted
-## Ice floes (D-033). They come in two groups that take turns: while one is solid the
-## other is water. They change between two waves, never with enemies around, except
-## that a tower which melts ice opens the cells in its range at once: this can only
-## add ways through.
+## Ice slabs (D-051): the rafts of a level with "raft_waves". Each one melts after that
+## many waves, with nobody left on the field, so it can only open ways.
 
 
-## End of a wave, with nobody left on the field.
-static func turn(s: SimState) -> void:
-	s.ice_group = _group_after(s, s.waves_started)
-	refresh(s)
+## End of a wave.
+static func wave_over(s: SimState) -> void:
+	for raft: int in s.slabs.keys():
+		if is_held(s, raft):
+			continue
+		s.slabs[raft] -= 1
+		if s.slabs[raft] == 0:
+			_melt(s, raft)
 
 
-## The solid floes will melt at the end of this wave.
-static func is_cracking(s: SimState) -> bool:
-	return s.grid.has_floes() and _group_after(s, s.waves_started) != s.ice_group
+## A tower with a rune of cold keeps its slab frozen: the count stops.
+static func is_held(s: SimState, raft: int) -> bool:
+	return s.towers.any(func(tower: Tower) -> bool: return tower.profile.chill > 0 and s.grid.raft_at(tower.cell) == raft)
 
 
-## To call when towers change. Water freezes again only when there are no enemies.
-static func refresh(s: SimState) -> void:
-	if not s.grid.has_floes():
-		return
-	var wanted: PackedByteArray = s.grid.whole_ice(s.ice_group)
-	var formed: Array[Vector2i] = []
-	var melted: Array[Vector2i] = []
-	for cell: Vector2i in s.grid.floes:
-		var i: int = SimGrid.index(cell)
-		if wanted[i] == 1 and _is_warm(s, cell):
-			wanted[i] = 0
-		if wanted[i] > s.grid.ice[i] and s.has_enemies():
-			wanted[i] = 0
-		if wanted[i] > s.grid.ice[i]:
-			formed.append(cell)
-		elif wanted[i] < s.grid.ice[i]:
-			melted.append(cell)
-	s.grid.set_ice(wanted)
-	if not melted.is_empty():
-		s.emit("ice_melted", {"cells": melted})
-	if not formed.is_empty():
-		s.emit("ice_formed", {"cells": formed})
+## It will melt at the end of the next wave, or of this one.
+static func is_cracking(s: SimState, raft: int) -> bool:
+	return s.slabs.get(raft, 0) == 1 and not is_held(s, raft)
 
 
-static func _group_after(s: SimState, wave: int) -> int:
-	return 1 + s.level["ice_turns_after_waves"].filter(func(turning: int) -> bool: return turning <= wave).size() % 2
-
-
-static func _is_warm(s: SimState, cell: Vector2i) -> bool:
-	return s.towers.any(func(tower: Tower) -> bool:
-		var data: Dictionary = s.content.towers[tower.type]
-		return data["melts_ice"] and tower.pos.distance_to(SimGrid.center(cell)) <= tower.profile.attack_range)
+## Whoever stood on it is never lost: all the gold and the runes come back.
+static func _melt(s: SimState, raft: int) -> void:
+	for tower: Tower in s.towers.duplicate():
+		if s.grid.raft_at(tower.cell) != raft:
+			continue
+		s.gold += tower.invested
+		SimCommands.remove_tower(s, tower)
+		s.emit("tower_recovered", {"tower": tower.id, "tower_type": tower.type, "pos": tower.pos, "gold": tower.invested, "runes": tower.runes.duplicate()})
+	var cells: Array[Vector2i] = s.grid.raft_cells(raft)
+	s.slabs.erase(raft)
+	s.grid.remove_raft(cells)
+	s.emit("ice_melted", {"cells": cells})

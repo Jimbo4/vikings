@@ -92,7 +92,7 @@ func _build_next(simulation: Simulation) -> bool:
 ## The next of the order that is unlocked; the first tower of the level while none of
 ## the order is. Empty when there is nothing to build.
 func _next_type(simulation: Simulation) -> String:
-	if _built >= 10:
+	if simulation.state.towers.size() >= 10:
 		return ""
 	var candidates: Array = range(_order.size()).map(func(i: int) -> String: return _order[(_built + i) % _order.size()])
 	candidates = candidates.filter(func(type: String) -> bool: return simulation.state.unlocked.has(type))
@@ -123,7 +123,7 @@ func _best_cell(simulation: Simulation, type: String) -> Vector2i:
 
 
 func _upgrade_one(simulation: Simulation) -> bool:
-	if _built < 5 and _next_type(simulation) != "":
+	if simulation.state.towers.size() < 5 and _next_type(simulation) != "":
 		return false
 	for tower: Tower in simulation.state.towers:
 		if simulation.apply({"type": "upgrade", "cell": tower.cell}) == "":

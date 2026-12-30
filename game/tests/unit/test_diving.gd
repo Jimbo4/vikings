@@ -122,7 +122,7 @@ func test_boats_and_fliers_ignore_the_deep() -> void:
 func test_no_raft_on_the_deep() -> void:
 	var simulation := Simulation.new(Content.load_default(), "fjord_03", 1)
 	simulation.state.gold = 100
-	simulation.apply({"type": "build", "tower": "spearman", "cell": [5, 10]})
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [5, 12]})
 	simulation.state.rafts.assign(["single", "duo", "trio"])
 	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [5, 7], "rotation": 0}), "raft_on_deep", "in the middle")
 	equal(simulation.check({"type": "place_raft", "raft": 1, "cell": [2, 7], "rotation": 0}), "raft_on_deep", "half of it")

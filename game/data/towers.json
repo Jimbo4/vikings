@@ -55,7 +55,6 @@
   "brazier": {
     "cost": 6,
     "attack": { "targets": ["floating"], "delivery": "lob", "flight_time": 0.35, "area": 0.8, "burn_duration": 2.0 },
-    "melts_ice": true,
     "grades": [
       { "cost": 0, "damage": 7, "range": 2.0, "cooldown": 1.3, "burn_dps": 8 },
       { "cost": 7, "damage": 13, "range": 2.2, "cooldown": 1.2, "burn_dps": 15 },

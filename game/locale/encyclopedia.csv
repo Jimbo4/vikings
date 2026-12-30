@@ -21,7 +21,6 @@ tower.storm_totem.good.02,Best against groups,Dà il meglio contro i gruppi
 tower.storm_totem.bad.01,Wasted on a lonely enemy,Sprecato contro un nemico solo
 tower.brazier.short,Throws embers that burn the boats.,Lancia braci che bruciano le barche.
 tower.brazier.good.01,"Burns for {burn_duration} s, water included","Brucia per {burn_duration} s, anche l'acqua"
-tower.brazier.good.02,Melts the ice nearby,Scioglie il ghiaccio vicino
 tower.brazier.bad.01,Very short range,Portata molto corta
 tower.eagle_peak.short,Its eagle dives on an enemy and makes it bleed.,La sua aquila piomba su un nemico e lo fa sanguinare.
 tower.eagle_peak.good.01,Wound: {bleed_ratio} of the hit a second for {bleed_duration} s,Ferita: {bleed_ratio} del colpo al secondo per {bleed_duration} s

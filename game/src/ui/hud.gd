@@ -10,6 +10,8 @@ const FORECAST := Rect2(187, TOUCH_TOP, 83, UiKit.TOUCH)
 ## Centres of the portraits, by how many there are.
 const PORTRAIT_PLACES: Dictionary = {1: [244.0], 2: [212.0, 244.0], 3: [198.0, 226.0, 254.0]}
 
+const GOLD := Vector2(48, 11)
+
 var _battle: Battle
 var _vikings: Label
 var _gold: Label
@@ -25,7 +27,7 @@ func setup(battle: Battle) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	Icon.create(self, Vector2(13, 10), "viking")
 	_vikings = UiKit.title(self, Vector2(23, 7))
-	Icon.create(self, Vector2(48, 11), "coin")
+	Icon.create(self, GOLD, "coin")
 	_gold = UiKit.title(self, Vector2(55, 7))
 	Icon.create(self, Vector2(78, 10), "wave")
 	_wave = UiKit.title(self, Vector2(88, 7))
@@ -118,3 +120,8 @@ static func portrait(enemy: String) -> Control:
 	corner.x += floorf((shown.size.x - window.size.x) / 2.0)
 	Icon.create(window, -corner, sprite, "down")
 	return window
+
+
+## Where the coins go, on the canvas.
+func gold_place() -> Vector2:
+	return position + GOLD

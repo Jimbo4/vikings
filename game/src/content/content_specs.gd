@@ -107,8 +107,6 @@ static func _tower() -> Dictionary:
 	return S.object({"cost": S.integer(1), "attack": attack, "grades": S.list(grade, 4, 4)}, {
 		# Altitudes against which it is enough: a guardian can ask for one of them.
 		"answers": [S.list(S.text(LAYERS), 0, 3), []],
-		# Ice floes in its range stay water: see SimIce.
-		"melts_ice": [S.flag(), false],
 	})
 
 
@@ -278,7 +276,8 @@ static func _level() -> Dictionary:
 		"waves": S.list(wave, 1, 20),
 	}, {
 		"difficulties": _difficulties(wave),
-		"ice_turns_after_waves": [S.list(S.integer(1, 100)), []],
+		# Waves that a raft lasts, 0 for ever: with any it is a slab of ice, see SimIce.
+		"raft_waves": [S.integer(0, 20), 0],
 	})
 
 

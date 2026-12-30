@@ -101,7 +101,7 @@ func _press(pos: Vector2) -> void:
 	if _battle.simulation.state.tower_at.has(cell):
 		_battle.selected = _battle.simulation.state.tower_at[cell]
 		_battle.sounds.play("ui_open")
-	elif _battle.simulation.check({"type": "remove_raft", "cell": cell}) == "":
+	elif _battle.has_news(cell):
 		_battle.selected_raft = cell
 		_battle.sounds.play("ui_open")
 	elif was_open:

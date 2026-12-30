@@ -60,7 +60,7 @@ func test_events_have_their_sound() -> void:
 		"status_frozen": {"type": "status_applied", "status": "frozen"},
 		"zone_burning": {"type": "zone_added", "kind": "burning"},
 		"shatter": {"type": "frozen_burst"},
-		"raft_placed": {"type": "raft_placed"},
+		"raft_placed": {"type": "raft_placed", "melts": false},
 	}
 	var bank: SoundBank = SoundBank.load_default()
 	for id: String in expected:

@@ -29,6 +29,7 @@ func show_match(simulation: Simulation) -> void:
 	shore.show_match(simulation)
 	ice.show_match(simulation)
 	planning.simulation = simulation
+	terrain.has_slabs = simulation.state.level["raft_waves"] > 0
 	terrain.show_level(simulation.state.grid, simulation.state.level["map"])
 
 

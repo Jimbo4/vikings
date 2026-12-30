@@ -12,12 +12,9 @@ const NO_CELL := Vector2i(-1, -1)
 
 enum Terrain { WATER, ROCK, CLIFF }
 
-const LEGEND: Dictionary = {".": Terrain.WATER, "E": Terrain.WATER, "S": Terrain.WATER, "R": Terrain.ROCK, "X": Terrain.CLIFF,
-		"A": Terrain.WATER, "B": Terrain.WATER, "P": Terrain.WATER}
+const LEGEND: Dictionary = {".": Terrain.WATER, "E": Terrain.WATER, "S": Terrain.WATER, "R": Terrain.ROCK, "X": Terrain.CLIFF, "P": Terrain.WATER}
 ## Deep water: no raft holds there, and who can dive stays under. See SimDiving.
 const DEEP := "P"
-## Symbols of the ice floes and their group: see SimIce.
-const FLOES: Dictionary = {"A": 1, "B": 2}
 ## Order used to break ties between routes of equal length.
 const DIRECTIONS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP]
 
@@ -26,15 +23,10 @@ var height: int
 var terrain: PackedByteArray
 ## Raft index covering each cell, or -1.
 var raft: PackedInt32Array
-## Cells where ice comes and goes, and 1 for each cell that is solid ice now.
-var floes: Array[Vector2i] = []
-var ice: PackedByteArray
 var entries: Array[Vector2i] = []
 var shore: Array[Vector2i] = []
 
 var _deep: PackedByteArray
-## Group of each floe, 0 for the other cells.
-var _groups: PackedByteArray
 var _fields: Dictionary[int, PackedInt32Array] = {}
 ## Size -> ways of the enemies of that size, as the steps left from each cell.
 var _ways: Dictionary[int, Array] = {}
@@ -47,7 +39,6 @@ func _init(map: Array) -> void:
 	terrain.fill(Terrain.CLIFF)
 	raft.resize(CELLS)
 	raft.fill(-1)
-	_groups.resize(CELLS)
 	_deep.resize(CELLS)
 	for y: int in height:
 		for x: int in width:
@@ -59,10 +50,6 @@ func _init(map: Array) -> void:
 				shore.append(Vector2i(x, y))
 			elif symbol == DEEP:
 				_deep[y * ROW + x] = 1
-			elif FLOES.has(symbol):
-				floes.append(Vector2i(x, y))
-				_groups[y * ROW + x] = FLOES[symbol]
-	ice = whole_ice(1)
 
 
 static func map_errors(map: Array, path: String) -> PackedStringArray:
@@ -118,33 +105,11 @@ static func index_at(pos: Vector2) -> int:
 
 
 func is_open_water(cell_index: int) -> bool:
-	return terrain[cell_index] == Terrain.WATER and raft[cell_index] < 0 and ice[cell_index] == 0
-
-
-func has_floes() -> bool:
-	return not floes.is_empty()
-
-
-func is_floe(cell: Vector2i) -> bool:
-	return _groups[index(cell)] > 0
+	return terrain[cell_index] == Terrain.WATER and raft[cell_index] < 0
 
 
 func is_deep(cell_index: int) -> bool:
 	return cell_index >= 0 and _deep[cell_index] == 1
-
-
-## Every floe of a group, solid.
-func whole_ice(group: int) -> PackedByteArray:
-	var layer: PackedByteArray = []
-	layer.resize(CELLS)
-	for cell: Vector2i in floes:
-		layer[index(cell)] = int(_groups[index(cell)] == group)
-	return layer
-
-
-func set_ice(layer: PackedByteArray) -> void:
-	ice = layer
-	_forget()
 
 
 func is_buildable(cell: Vector2i) -> bool:
@@ -156,6 +121,11 @@ func is_buildable(cell: Vector2i) -> bool:
 
 func has_raft(cell: Vector2i) -> bool:
 	return raft[index(cell)] >= 0
+
+
+## Number of the raft over this cell, or -1.
+func raft_at(cell: Vector2i) -> int:
+	return raft[index(cell)] if inside(cell) else -1
 
 
 func place_raft(raft_index: int, cells: Array[Vector2i]) -> void:
@@ -170,11 +140,11 @@ func remove_raft(cells: Array[Vector2i]) -> void:
 	_forget()
 
 
-## Every cell of the raft that covers this one.
-func cells_of_raft(cell: Vector2i) -> Array[Vector2i]:
+## Every cell of the raft with this number.
+func raft_cells(number: int) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
 	for i: int in CELLS:
-		if raft[i] >= 0 and raft[i] == raft[index(cell)]:
+		if raft[i] == number and number >= 0:
 			cells.append(cell_of(i))
 	return cells
 
@@ -187,15 +157,15 @@ func with_raft(cells: Array[Vector2i]) -> PackedInt32Array:
 	return layer
 
 
-## Steps to the shore from every cell for the current rafts and ice.
+## Steps to the shore from every cell for the current rafts.
 func field(size: int) -> PackedInt32Array:
 	if not _fields.has(size):
-		_fields[size] = compute_field(size, raft, ice)
+		_fields[size] = compute_field(size, raft)
 	return _fields[size]
 
 
-func compute_field(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByteArray) -> PackedInt32Array:
-	var open: PackedByteArray = _open_cells(size, raft_layer, ice_layer)
+func compute_field(size: int, raft_layer: PackedInt32Array) -> PackedInt32Array:
+	var open: PackedByteArray = _open_cells(size, raft_layer)
 	var distance: PackedInt32Array = []
 	distance.resize(CELLS)
 	distance.fill(UNREACHABLE)
@@ -219,11 +189,11 @@ func compute_field(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByt
 ## like a `field` where only its cells can be reached.
 func ways(size: int) -> Array:
 	if not _ways.has(size):
-		_ways[size] = compute_routes(size, raft, ice).map(SimRoutes.steps_of)
+		_ways[size] = compute_routes(size, raft).map(SimRoutes.steps_of)
 	return _ways[size]
 
 
-## The ways that never pass between two sides of land, rafts or ice only one cell apart.
+## The ways that never pass between two sides of land or rafts only one cell apart.
 func wide_ways(size: int) -> Array:
 	return ways(size).filter(func(way: PackedInt32Array) -> bool:
 		return range(CELLS).all(func(i: int) -> bool: return way[i] < 0 or not _is_narrow(cell_of(i))))
@@ -238,9 +208,9 @@ func _is_shut(cell: Vector2i) -> bool:
 	return cell.y >= 0 and cell.y < height and not (inside(cell) and is_open_water(index(cell)))
 
 
-## The same ways as lists of cells, with other rafts and ice.
-func compute_routes(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByteArray) -> Array[Array]:
-	var open: PackedByteArray = _open_cells(size, raft_layer, ice_layer)
+## The same ways as lists of cells, with other rafts.
+func compute_routes(size: int, raft_layer: PackedInt32Array) -> Array[Array]:
+	var open: PackedByteArray = _open_cells(size, raft_layer)
 	var routes: Array[Array] = []
 	for entry: Vector2i in entries:
 		if open[index(entry)] == 1:
@@ -290,16 +260,9 @@ static func route(distance: PackedInt32Array, start: Vector2i) -> Array[Vector2i
 	return cells
 
 
-## Boats need a way whatever group of floes is solid. Single cell enemies must be able
-## to use every entry, larger ones at least one.
+## Single cell enemies must be able to use every entry, larger ones at least one.
 func has_route(size: int, raft_layer: PackedInt32Array) -> bool:
-	if not has_floes():
-		return _has_route_with(size, raft_layer, ice)
-	return FLOES.values().all(func(group: int) -> bool: return _has_route_with(size, raft_layer, whole_ice(group)))
-
-
-func _has_route_with(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByteArray) -> bool:
-	var distance: PackedInt32Array = compute_field(size, raft_layer, ice_layer)
+	var distance: PackedInt32Array = compute_field(size, raft_layer)
 	var open_count: int = 0
 	for entry: Vector2i in entries:
 		if distance[index(entry)] >= 0:
@@ -328,7 +291,7 @@ static func _is_stored(cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.x < ROW and cell.y < MAX_HEIGHT
 
 
-func _open_cells(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByteArray) -> PackedByteArray:
+func _open_cells(size: int, raft_layer: PackedInt32Array) -> PackedByteArray:
 	var open: PackedByteArray = []
 	open.resize(CELLS)
 	for y: int in height - size + 1:
@@ -337,7 +300,7 @@ func _open_cells(size: int, raft_layer: PackedInt32Array, ice_layer: PackedByteA
 			for dy: int in size:
 				for dx: int in size:
 					var i: int = (y + dy) * ROW + x + dx
-					if terrain[i] != Terrain.WATER or raft_layer[i] >= 0 or ice_layer[i] == 1:
+					if terrain[i] != Terrain.WATER or raft_layer[i] >= 0:
 						free = 0
 			open[y * ROW + x] = free
 	return open

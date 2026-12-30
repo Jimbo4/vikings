@@ -1,7 +1,8 @@
 class_name RuneFlight
 extends Control
 ## Runes left by the elites: each rises from a column of light where the elite fell, then
-## flies to the bag of the player and leaves a trail.
+## flies to the bag of the player and leaves a trail. The gold of a tower that comes back
+## from the melted ice flies to the counter, a coin after the other.
 
 ## The light comes first, alone.
 const LIGHT_SECONDS := 0.16
@@ -12,10 +13,16 @@ const RISE := 34.0
 const ARC := 30.0
 ## Seconds between two sparks of the trail.
 const TRAIL_GAP := 0.06
+const COINS_MAX := 10
+const COIN_GAP := 0.05
+const COIN_SECONDS := 0.6
 
 ## {rune, from, start}, on the canvas and in real time.
 var _items: Array[Dictionary] = []
+## {from, start}, the same way.
+var _coins: Array[Dictionary] = []
 var _to: Vector2
+var _gold: Vector2
 var _now: float = 0.0
 
 
@@ -27,16 +34,27 @@ func launch(rune: String, from: Vector2, now: float) -> void:
 	_items.append({"rune": rune, "from": from, "start": now})
 
 
-func advance(to: Vector2, now: float) -> void:
-	if _items.is_empty():
+func launch_coins(gold: int, from: Vector2, now: float) -> void:
+	for i: int in mini(gold, COINS_MAX):
+		_coins.append({"from": from, "start": now + i * COIN_GAP})
+
+
+func advance(to: Vector2, gold: Vector2, now: float) -> void:
+	if _items.is_empty() and _coins.is_empty():
 		return
 	_to = to
+	_gold = gold
 	_now = now
 	_items = _items.filter(func(item: Dictionary) -> bool: return now - item["start"] < RISE_SECONDS + FLY_SECONDS)
+	_coins = _coins.filter(func(coin: Dictionary) -> bool: return now - coin["start"] < COIN_SECONDS)
 	queue_redraw()
 
 
 func _draw() -> void:
+	for coin: Dictionary in _coins:
+		var progress: float = ease(clampf((_now - coin["start"]) / COIN_SECONDS, 0.0, 1.0), 1.6)
+		var at: Vector2 = coin["from"].lerp(_gold, progress) - Vector2(0.0, sin(progress * PI) * ARC)
+		SpriteSheet.find("ui/coin").draw(self, 0, at.round())
 	for item: Dictionary in _items:
 		var seconds: float = _now - item["start"]
 		_draw_once("effects/rune_drop", item["from"], seconds)

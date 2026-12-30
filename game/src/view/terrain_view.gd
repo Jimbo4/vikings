@@ -19,6 +19,8 @@ var map: Array
 var shore_rows: int = 3
 ## Symbol of everything below the map.
 var below: String = "V"
+## Slabs of ice are drawn by IceView.
+var has_slabs := false
 
 var _step: int = -1
 var _mountains: Array[Mountains] = []
@@ -65,7 +67,7 @@ func _symbol(cell: Vector2i) -> String:
 
 
 func _raft(cell: Vector2i) -> int:
-	return grid.raft[SimGrid.index(cell)] if grid.inside(cell) else -1
+	return grid.raft_at(cell) if not has_slabs else -1
 
 
 func _is_solid(cell: Vector2i) -> bool:
