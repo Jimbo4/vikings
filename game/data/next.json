@@ -1,4 +1,6 @@
 {
+  "rules.rubies.medium.won": 8,
+  "rules.rubies.hard.won": 14,
   "towers.ragnarok.coming": false,
   "towers.little_kraken.coming": false,
   "yggdrasil": {

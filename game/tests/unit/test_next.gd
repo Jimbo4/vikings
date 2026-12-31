@@ -135,3 +135,44 @@ func _check_scroll(player: ScreenPlayer, screen: YggdrasilScreen, size: Vector2i
 
 func _closed(screen: YggdrasilScreen) -> int:
 	return screen._nodes.get_children().filter(func(child: Node) -> bool: return child is Icon and child.animation == "closed").size()
+
+
+func _won(tail: Dictionary = {}) -> Progress:
+	var data: Dictionary = {"rubies": 11.0, "levels": {"fjord_01": {"easy": ["won"], "medium": ["won"]}, "fjord_02": {"easy": ["defeat"]}}}
+	return Progress.from_data(data.merged(tail))
+
+
+func test_who_has_already_won_receives_the_difference_once() -> void:
+	var next: Content = _content()
+	var progress: Progress = _won()
+	equal([progress.settle(Content.load_default()), progress.rubies], [0, 11], "nothing while the prizes are the same")
+	equal([progress.settle(next), progress.rubies], [1, 12], "one more for medium")
+	equal(progress.settle(next), 0, "not twice")
+	var again: Progress = Progress.from_data(JSON.parse_string(JSON.stringify(progress.to_data())))
+	equal([again.settle(next), again.rubies], [0, 12], "nor after closing the game")
+	equal([again.settle(Content.load_default()), again.settle(next)], [0, 0], "nor going back to an older version")
+
+
+func test_new_victories_are_paid_in_full_and_leave_nothing_to_settle() -> void:
+	var next: Content = _content()
+	var progress := Progress.new()
+	for level: String in ["fjord_01", "fjord_02", "fjord_03"]:
+		for difficulty: String in Difficulty.ALL:
+			var simulation := Simulation.new(next, level, 1, {"difficulty": difficulty})
+			simulation.state.phase = SimState.PHASE_WON
+			progress.finish(simulation)
+	equal([progress.rubies, progress.settle(next)], [78, 0], "enough for the whole tree")
+
+
+func test_wrong_prizes_in_the_file() -> void:
+	var next: Content = _content()
+	for paid: Variant in [null, 3, [], {"fjord_01": 5}, {"fjord_01": {"medium": "x", "easy": INF}}]:
+		equal(_won({"paid": paid}).settle(next), 1, "as if it were not there: %s" % [paid])
+	equal(_won({"paid": {"fjord_01": {"easy": -1000000, "medium": 1e300}}}).settle(next), 4, "never more than the prize")
+
+
+func test_the_note_fits() -> void:
+	for language: String in ["it", "en"]:
+		TranslationServer.set_locale(language)
+		check(UiKit.text_width(tr("ui.prizes_raised").format({"rubies": 12})) <= BattleLayout.WIDTH - 12.0, language)
+	TranslationServer.set_locale("it")

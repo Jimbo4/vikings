@@ -222,6 +222,7 @@ ui.raft_hint,"Drag it onto the water, a touch turns it. Towers fit on it and the
 ui.yggdrasil,Yggdrasil,Yggdrasil
 ui.touch_a_node,Touch a point to see what it does,Tocca un punto per vedere cosa fa
 ui.buy,Buy,Compra
+ui.prizes_raised,Victories pay more now: +{rubies} rubies for you,Le vittorie ora valgono di più: +{rubies} rubini
 ui.at_once,At once,Subito
 ui.raft,Raft,Zattera
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."

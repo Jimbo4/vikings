@@ -22,14 +22,18 @@ func _ready() -> void:
 		return
 	_status.hide()
 	_save = SaveGame.open()
+	var raise: int = _save.progress.settle(_content)
 	_save.tree.repair(_content)
+	if raise > 0:
+		_save.write()
 	battle.save = _save
 	battle.left.connect(_leave_battle)
 	add_child(battle)
 	_listen_to_the_page()
 	# The fjord waits behind the title.
 	battle.start(_content, _content.voyage[0], randi())
-	_open_title(tr("ui.damaged_save") if _save.was_damaged else "")
+	var note: String = tr("ui.damaged_save") if _save.was_damaged else ""
+	_open_title(tr("ui.prizes_raised").format({"rubies": raise}) if raise > 0 else note)
 
 
 func _open_title(note: String = "") -> void:

@@ -11,10 +11,15 @@ const MARKS: Array[String] = [WON, DEFEAT]
 const AGAIN := "again"
 
 const MAX_RUBIES := 1000000
+const MAX_PRIZE := 100
+## What the first victories paid before the file remembered it.
+const OLD_PRIZES: Dictionary[String, int] = {Difficulty.EASY: 4, Difficulty.MEDIUM: 7, Difficulty.HARD: 11}
 
 var rubies: int = 0
 ## Level id -> difficulty -> marks.
 var _marks: Dictionary = {}
+## Level id -> difficulty -> rubies received for the first victory.
+var _paid: Dictionary = {}
 
 
 ## Unknown or wrong values are left out: the file is not trusted.
@@ -36,11 +41,21 @@ static func from_data(data: Variant) -> Progress:
 			for mark: String in MARKS:
 				if marks is Array and marks.has(mark):
 					progress._add(level, difficulty, mark)
+			if progress.has(level, difficulty, WON):
+				progress._remember_prize(level, difficulty, _read_prize(data.get("paid"), level, difficulty))
 	return progress
 
 
+static func _read_prize(paid: Variant, level: String, difficulty: String) -> int:
+	if paid is Dictionary and paid.get(level) is Dictionary:
+		var prize: Variant = paid[level].get(difficulty)
+		if (prize is float or prize is int) and is_finite(prize):
+			return clampi(int(prize), 0, MAX_PRIZE)
+	return OLD_PRIZES[difficulty]
+
+
 func to_data() -> Dictionary:
-	return {"rubies": rubies, "levels": _marks}
+	return {"rubies": rubies, "levels": _marks, "paid": _paid}
 
 
 func has(level: String, difficulty: String, mark: String) -> bool:
@@ -67,6 +82,21 @@ func suggested(content: Content, level: String) -> String:
 	return ""
 
 
+## When first victories are worth more than before, who already has them receives the
+## difference, only once. Returns the rubies received.
+func settle(content: Content) -> int:
+	var total: int = 0
+	for level: String in content.levels:
+		for difficulty: String in Difficulty.ALL:
+			if has(level, difficulty, WON):
+				var prize: int = content.rules["rubies"][difficulty][WON]
+				var missing: int = maxi(prize - _paid[level][difficulty], 0)
+				total += missing
+				_remember_prize(level, difficulty, _paid[level][difficulty] + missing)
+	rubies = mini(rubies + total, MAX_RUBIES)
+	return total
+
+
 ## Records a finished match and pays for it. Returns the awards, in the order to show
 ## them: {"reason", "rubies"}.
 func finish(simulation: Simulation) -> Array[Dictionary]:
@@ -75,12 +105,18 @@ func finish(simulation: Simulation) -> Array[Dictionary]:
 	var awards: Array[Dictionary] = []
 	if simulation.is_won():
 		var is_first: bool = _add(s.level_id, s.difficulty, WON)
+		if is_first:
+			_remember_prize(s.level_id, s.difficulty, prizes[s.difficulty][WON])
 		awards.append({"reason": WON if is_first else AGAIN, "rubies": prizes[s.difficulty][WON if is_first else AGAIN]})
 	elif s.waves_started > prizes["defeat_after_wave"] and _add(s.level_id, s.difficulty, DEFEAT):
 		awards.append({"reason": DEFEAT, "rubies": prizes["defeat"]})
 	for award: Dictionary in awards:
 		rubies = mini(rubies + award["rubies"], MAX_RUBIES)
 	return awards
+
+
+func _remember_prize(level: String, difficulty: String, prize: int) -> void:
+	_paid.get_or_add(level, {})[difficulty] = prize
 
 
 ## False when the mark was already there.

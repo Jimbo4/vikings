@@ -81,9 +81,9 @@ func test_damaged_files_never_block() -> void:
 
 func test_wrong_values_go_back_to_their_default() -> void:
 	for data: Variant in [null, 3, [], {"rubies": -5}, {"rubies": "many", "levels": []}, {"rubies": NAN}, {"levels": {"a/b": {}, "fjord_01": 3}}]:
-		equal(Progress.from_data(data).to_data(), {"rubies": 0, "levels": {}}, "progress from %s" % [data])
+		equal(Progress.from_data(data).to_data(), {"rubies": 0, "levels": {}, "paid": {}}, "progress from %s" % [data])
 	var progress: Progress = Progress.from_data({"rubies": 7.0, "levels": {"fjord_01": {"easy": ["won", "won", "god", 3], "epic": ["won"]}}})
-	equal(progress.to_data(), {"rubies": 7, "levels": {"fjord_01": {"easy": ["won"]}}}, "only what is known")
+	equal(progress.to_data(), {"rubies": 7, "levels": {"fjord_01": {"easy": ["won"]}}, "paid": {"fjord_01": {"easy": 4}}}, "only what is known")
 	for data: Variant in [null, [], {"sound": 4, "music": 1.5, "shake": 1, "other": true}, {"sound": NAN, "music": -1}]:
 		equal(Settings.from_data(data).values, Settings.DEFAULTS, "settings from %s" % [data])
 

@@ -30,9 +30,9 @@
 2. [x] Schermata dell'albero (`YggdrasilScreen`, `TreeBranches`, `TreePanel`), **nascosta fino a dopo l'uscita di X**: i dati nuovi sono in `data/next.json` e valgono solo con `--next` (gioco, `play.gd`, `shoot.gd`; `Content.has_next`). Test in `tests/unit/test_next.gd`. Il nodo del danno (`damage`) c'è già.
    **Per accenderla:** riportare `next.json` nei file veri e cancellarlo con `Content.has_next`, cancellare `tree_screen.gd`, aggiornare i test dell'albero, dire nella pagina di Ansuz che accorcia la carica di Ragnarok, chiamare "Scosse e lampi" la voce `ui.shake` (spenta attenua il bianco).
    Scelta mia: `hard_hitting` ha un grado solo, 3 rubini, +10% di danno. Con due gradi da 3, come i puntini nella scena di ART, l'albero costerebbe 79 e i rubini sono 78.
-3. [ ] Rubini 4/8/14, differenza a chi ha già vinto; poi avviso a QA.
+3. [x] Rubini 4/8/14 in `next.json` e differenza a chi ha già vinto: `Progress` ricorda quanto ha pagato ogni prima vittoria (`paid`, senza il campo valgono 4/7/11) e `settle` versa solo ciò che manca, con un avviso nel menù. Provato con un salvataggio fatto dal codice di Castoro (6f1b7c9): 27 rubini diventano 31, una volta sola, e i 7 nodi restano. Manca l'avviso a QA per il giro di W, dopo X.
 
-**Prossimo passo:** valori di X quando GM li approva, poi il passo 3 di W, sempre dentro `next.json`: i premi stanno in `rules.rubies`, le prime vittorie già segnate in `Progress`. Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
+**Prossimo passo:** valori di X quando GM li approva; dopo l'uscita di X, accendere l'albero (gruppo W, passo 2). Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

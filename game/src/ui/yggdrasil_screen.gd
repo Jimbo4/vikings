@@ -46,7 +46,8 @@ var _held_from: float
 ## How much of the tree is above the window, and where it is going.
 var _scroll: float = -1.0
 var _target: float
-var _arrows: Array[Control] = []
+## Up and down, seen only when the tree goes on there.
+var _arrows: Array[Icon] = []
 var _now: float = -1.0
 var _bought_at: float
 
@@ -129,12 +130,11 @@ func _build() -> void:
 	Icon.create(_head, Vector2(_layout.left + 255.0, _layout.hud_top + 10.0), "ruby")
 	_panel.open(_layout, node, _answer)
 	UiKit.place(_window, Rect2(0.0, _band(), size.x, _panel.top - _band()))
-	for turn: float in [PI / 2.0, -PI / 2.0]:
-		# A plane of its own: a node may be right below.
-		var at := Vector2(_layout.left + 256.0, _band() + 9.0 if turn > 0.0 else _panel.top - 9.0)
-		var plane: Panel = UiKit.panel(_head, Rect2(at - Vector2(10, 8), Vector2(20, 16)), Palette.INK)
-		Icon.create(plane, Vector2(10, 8), "back").rotation = turn
-		_arrows.append(plane)
+	# One in the title band and one on the panel: over the tree they would cover its nodes.
+	_arrows.append(Icon.create(_head, Vector2(_layout.left + 200.0, _layout.hud_top + 10.0), "back"))
+	_arrows.append(Icon.create(_panel, Vector2(_layout.left + 256.0, _panel.top + 9.0), "back"))
+	_arrows[0].rotation = PI / 2.0
+	_arrows[1].rotation = -PI / 2.0
 	if _scroll < 0.0:
 		_scroll = roundf(_most() * START)
 		_target = _scroll

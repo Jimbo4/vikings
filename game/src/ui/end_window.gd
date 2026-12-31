@@ -105,8 +105,13 @@ func _show_prizes() -> void:
 		return
 	const GAP := 14.0
 	var width: float = -GAP
+	var count: int = 0
 	for award: Dictionary in _battle.awards:
-		width += 20.0 + award["rubies"] * RUBY_STEP + GAP
+		width += 20.0 + GAP
+		count += award["rubies"]
+	# The largest prizes are closer together.
+	var step: float = minf(RUBY_STEP, floorf((BattleLayout.WIDTH - 12.0 - width) / maxi(count, 1)))
+	width += count * step
 	var x: float = floorf((BattleLayout.WIDTH - width) / 2.0)
 	for award: Dictionary in _battle.awards:
 		Icon.create(page, Vector2(x + 6.0, PRIZES_Y), REASONS[award["reason"]])
@@ -115,7 +120,7 @@ func _show_prizes() -> void:
 			var ruby: Icon = Icon.create(page, Vector2(x, PRIZES_Y), "ruby_large", "shine")
 			ruby.hide()
 			_rubies.append(ruby)
-			x += RUBY_STEP
+			x += step
 		x += GAP - 7.0
 
 
