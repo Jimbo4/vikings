@@ -6,6 +6,8 @@ extends SceneTree
 ##
 ## With PREFIX it saves PREFIX_<step>.png. Useful sizes: 432x936, 450x800, 768x1024.
 ## Without --max-fps a covered window runs too fast and touches get lost.
+## While the display sleeps a window never draws: --headless plays the same match, without
+## pictures and so without PREFIX.
 ## Gold is set by hand, to reach every panel.
 ## The progress goes to a file of its own, never to the one of the player.
 
@@ -211,13 +213,16 @@ func _play_waves() -> void:
 	_check(found == planned, "%d runes found, %d elites in %d waves" % [found, planned, state.waves_started])
 
 
-## Every free place gets a tower and every tower its best grade, to see all the waves.
+## Every free place gets a tower and every tower its best grade, to see all the waves. Half
+## of the places wait for the second type, because spears do not reach who flies.
 func _fortify() -> void:
 	var state: SimState = _battle.simulation.state
 	state.gold = 5000
 	for y: int in state.grid.height:
 		for x: int in state.grid.width:
 			var cell := Vector2i(x, y)
+			if state.unlocked.size() == 1 and (x + y) % 2 == 1:
+				continue
 			_battle.simulation.apply({"type": "build", "tower": state.unlocked[(x + y) % state.unlocked.size()], "cell": cell})
 			while _battle.simulation.apply({"type": "upgrade", "cell": cell}) == "":
 				pass
@@ -310,7 +315,7 @@ func _find(mark: String) -> Button:
 	for button: Button in _buttons():
 		if button is TowerColumn and button.type == mark:
 			return button
-		if button.get_children().any(func(child: Node) -> bool: return child is Icon and child.symbol == mark):
+		if button.find_children("*", "", true, false).any(func(child: Node) -> bool: return child is Icon and child.symbol == mark):
 			return button
 	return null
 
