@@ -7,7 +7,7 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-Online: **26.12.31 Elefante Rosa** (cfe4aea). Storia in `versions.md`.
+Online: **26.12.31 Koala Blu** (178601d). Storia in `versions.md`.
 
 ## 1. In corso
 | N. | Attività | Chi | Stato |
@@ -42,14 +42,13 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 ## 2. Già previste
 | N. | Attività | Stato |
 |---|---|---|
-| D2 | Accessibilità (gruppo AD in `m2.md`): testo grande e segni per il daltonismo su main, escono come "Koala Blu" (U-04, 05) | in uscita, DEV e GM |
 | D4 | Codice delle scoperte dell'Edda da scambiare con gli amici | da fare |
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
 | D9 | "Senza fusioni" a difficile sotto il 10% nei livelli 2 e 3 | con D6 |
 | D10 | Audio e gioco su Safari per iPhone: finora provato solo Chrome | serve l'utente |
 | D6 | 400 partite per stile sui valori finali, prima di chiudere M2; guardare le zattere nel livello 1 a difficile (+9, ondate 14-15) | da fare |
-| D7 | Riordino di fine milestone: codice, asset e file troppo grandi | da fare |
+| D7 | Riordino di fine milestone: codice, asset e file troppo grandi, senza cambiare il gioco | in corso, DEV, ART e QA |
 | E1 | Pubblicità a fine livello, acquisto da 2,99 €, consensi e privacy (B-01...B-08) | M3 |
 | E2 | Xcode, SDK Android, account Apple, Google e AdMob, verifica "trader" | M3, serve l'utente |
 | E3 | Ricerca del nome nei registri dei marchi | prima di M3 |

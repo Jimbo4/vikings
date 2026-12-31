@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** online la versione **26.12.31 Talpa** (dbf12b3), controllata sul sito, con il tutorial. Gruppo AD, accessibilità: la posa con due tocchi è su main ed esce da sola come **Elefante Rosa** (nomi con animale e colore, D-075).
+**In corso:** online la versione **26.12.31 Koala Blu** (178601d), controllata sul sito. Tutorial e accessibilità chiusi. Riordino D7: ognuno nelle proprie cartelle, senza cambiare il gioco. Su main anche le gocce di sangue col contorno bianco (386aa4a), da pubblicare con la prossima.
 
-**Prossimo passo:** candidato di DEV per Elefante Rosa, prova di GM a soli tocchi, pubblicazione con `-f name="Elefante Rosa"`; poi la tavola di ART per testo grande e daltonismo. Aspetto dall'utente: se "+1 alla volta" riguardava i potenziamenti, a che ondata perde a difficile e con quanti talenti, parere sui boss, premio in più per chi ripete medio e difficile. Se un agente non dà notizie per più di mezz'ora, guardare il suo schermo.
+**Prossimo passo:** chiuso il riordino, lastre del livello 2 (D8), poi le 400 partite per stile (D6, D9) sui valori fermi. Aspetto dall'utente: se "+1 alla volta" riguardava i potenziamenti, a che ondata perde a difficile e con quanti talenti, parere sui boss, premio in più per chi ripete medio e difficile, due tocchi o trascinamento. Se un agente non dà notizie per più di mezz'ora, guardare il suo schermo.
 
 **Lista completa di ciò che resta da fare: `docs/backlog.md`.** Dopo il gruppo U vengono V (nemici e boss finali) e W (Yggdrasil e torri nuove), poi D.
 

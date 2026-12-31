@@ -21,3 +21,4 @@ Registro di ciò che è uscito su https://jimbo4.github.io/vikings/ (D-059). Lo 
 | **26.12.31 Riccio** | 8271b3f | Tutorial giocato nella prima partita, che suggerisce e non obbliga |
 | **26.12.31 Talpa** | dbf12b3 | Tutorial: mano intera sugli schermi bassi, icona propria nella pausa |
 | **26.12.31 Elefante Rosa** | cfe4aea | Posa con due tocchi; corretto il bazar che cambiava con una zattera in mano |
+| **26.12.31 Koala Blu** | 178601d | Testo grande dalla pausa, segni che non dipendono dal colore, colpi forti con il punto esclamativo |
