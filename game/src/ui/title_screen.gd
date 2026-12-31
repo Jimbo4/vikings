@@ -120,9 +120,8 @@ func _add_rubies(button: Button, at: Vector2, rubies: int) -> void:
 
 ## On a dark plane, to be read over the mountains. A touch opens the news. A build that has
 ## no name is the one that comes first in the news.
-func _add_version() -> void:
+func _add_version(text: String = _version()) -> void:
 	var news: Array[Dictionary] = NewsWindow.read()
-	var text: String = _version()
 	if text == "" and not news.is_empty():
 		text = news[0]["version"]
 	if text == "":

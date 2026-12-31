@@ -34,6 +34,23 @@ func test_every_version_has_a_name_and_news() -> void:
 				check(UiKit.SKALD.has_char(letter.unicode_at(0)), "%s: no picture for %s" % [names[i], letter])
 
 
+## The date comes before the name (D-075). This also stops the publication of a name too long.
+func test_the_date_and_the_name_fit_beside_the_sound() -> void:
+	var names: Array = NewsWindow.read().map(func(entry: Dictionary) -> String: return entry["version"])
+	for size: Vector2i in SIZES:
+		_open(size)
+		var title: TitleScreen = _player.battle._cover
+		var sound: Rect2 = title._sound.get_parent().get_global_rect()
+		for name: String in names + ["Ippopotamo Turchese"]:
+			title._corner.get_node("version").free()
+			title._add_version("26.12.31 " + name)
+			var plate: Rect2 = title._corner.get_node("version").get_global_rect()
+			check(plate.end.x <= sound.position.x, "%s: %s ends at %.0f, the sound starts at %.0f" % [size, name, plate.end.x, sound.position.x])
+		_screen.free()
+	for name: String in names + ["Ippopotamo Turchese"]:
+		check(UiKit.text_width(name.to_upper(), UiKit.SAGA) <= NewsWindow.WIDTH - 2.0 * NewsWindow.MARGIN, name + " in the news")
+
+
 func test_the_news_open_and_close() -> void:
 	for size: Vector2i in SIZES:
 		_open(size)

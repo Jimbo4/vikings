@@ -1,11 +1,11 @@
 # Publishes the web version for friends to try. Manual only (D-028): start it
-# from the Actions page, or with: gh workflow run pages.yml -f animal=Castoro
+# from the Actions page, or with: gh workflow run pages.yml -f name="Elefante Rosa"
 name: Publish test build
 on:
   workflow_dispatch:
     inputs:
-      animal:
-        description: Name of this version, an animal never used before (2 to 14 letters, no accents)
+      name:
+        description: Name of this version, an animal never used before and a colour (2 to 14 letters each, no accents)
         required: true
         type: string
 
@@ -22,13 +22,14 @@ jobs:
     permissions:
       contents: read
     env:
-      ANIMAL: ${{ inputs.animal }}
+      VERSION_NAME: ${{ inputs.name }}
     steps:
       - name: Check the name
         run: |
           LC_ALL=C
-          if [[ ! "$ANIMAL" =~ ^[A-Za-z]{2,14}$ ]]; then
-            echo "::error::The animal must have 2 to 14 letters, without accents or spaces."
+          pattern='^[A-Za-z]{2,14} [A-Za-z]{2,14}$'
+          if [[ ! "$VERSION_NAME" =~ $pattern ]]; then
+            echo "::error::The name must be an animal and a colour, 2 to 14 letters each, without accents, with a space between them."
             exit 1
           fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,8 +38,8 @@ jobs:
       - name: Check the news
         run: |
           first="$(jq -r '.[0].version' game/changelog.json)"
-          if [[ "$first" != "$ANIMAL" ]]; then
-            echo "::error::game/changelog.json must start with $ANIMAL, it starts with $first."
+          if [[ "$first" != "$VERSION_NAME" ]]; then
+            echo "::error::game/changelog.json must start with $VERSION_NAME, it starts with $first."
             exit 1
           fi
       - uses: ./.github/actions/godot
@@ -54,7 +55,7 @@ jobs:
         run: game/tests/run.sh
       - name: Build
         run: |
-          printf '{ "version": "%s" }\n' "$(TZ=Europe/Rome date +%y.%m.%d) $ANIMAL" > game/build_info.json
+          printf '{ "version": "%s" }\n' "$(TZ=Europe/Rome date +%y.%m.%d) $VERSION_NAME" > game/build_info.json
           game/tools/web.sh build "$RUNNER_TEMP/site"
           test -s "$RUNNER_TEMP/site/index.pck"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
