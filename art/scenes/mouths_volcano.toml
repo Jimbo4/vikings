@@ -1,0 +1,127 @@
+# Two mouths are open, the third is closed by cooling lava; the werewolf shows the cub how it is done (D-061).
+next = true
+world = "volcano"
+phase = 1
+fjord = [
+  "XXXX...XXXX",
+  "XXXX...XXXX",
+  "XXXX.E.XXXX",
+  "XXXX...XXXX",
+  "XRRXR.RXRRX",
+  "E..RR.RR..X",
+  "XR.RR.RR..E",
+  "R..RR.RR..R",
+  "R.RRPPPRR.R",
+  "R.RPPPPPR.R",
+  "R.RRPPPRR.R",
+  "R..RRPRR..R",
+  "RR.......RR",
+  "R...RRR...R",
+  "R.RRRRRRR.R",
+  "R....R....R",
+  "XXR..S..RXX",
+]
+size = [270, 454]
+origin = [3, -18]
+[[object]]
+sprite = "volcano/gate"
+cell = [9.75, 6]
+animation = "closed"
+frame = 0
+[[object]]
+sprite = "effects/mouth_mark"
+cell = [5, 2]
+animation = "down"
+frame = 2
+z = 99
+[[object]]
+sprite = "effects/mouth_mark"
+cell = [0, 5]
+animation = "side"
+frame = 2
+z = 99
+[[object]]
+sprite = "towers/spearman"
+cell = [4, 6]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/archer"
+cell = [6, 5]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/catapult"
+cell = [1, 9]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/stone_idol"
+cell = [6, 13]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "enemies/werewolf"
+cell = [5, 5.4]
+animation = "pose"
+frame = 5
+[[object]]
+sprite = "enemies/wolf_cub"
+cell = [5, 3.9]
+animation = "pose"
+frame = 2
+[[object]]
+sprite = "enemies/wolf_cub"
+cell = [8, 5.6]
+animation = "up"
+frame = 0
+[[object]]
+sprite = "viking_03"
+animation = "idle"
+frame = 0
+at = [22, 414]
+[[object]]
+sprite = "viking_05"
+animation = "idle"
+frame = 0
+at = [45, 427]
+[[object]]
+sprite = "viking_09"
+animation = "idle"
+frame = 0
+at = [64, 410]
+[[object]]
+sprite = "viking_08"
+animation = "idle"
+frame = 0
+at = [124, 420]
+[[object]]
+sprite = "viking_01"
+animation = "idle"
+frame = 0
+at = [147, 413]
+[[object]]
+sprite = "viking_02"
+animation = "idle"
+frame = 0
+at = [196, 411]
+[[object]]
+sprite = "viking_06"
+animation = "idle"
+frame = 0
+at = [221, 426]
+[[object]]
+sprite = "viking_10"
+animation = "idle"
+frame = 0
+at = [247, 415]
+[[ui]]
+sprite = "wave"
+at = [240, 153]
+[[ui]]
+text = "9"
+at = [250, 149]

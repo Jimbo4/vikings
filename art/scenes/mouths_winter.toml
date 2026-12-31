@@ -1,0 +1,128 @@
+# The side mouth opens: both are in use. Below, the wolf cub howls and two towers go off (D-061).
+next = true
+world = "winter"
+phase = 0
+float = "slab"
+fjord = [
+  "X...XXXXXXX",
+  "X...XXXXXXX",
+  "X.E.XXXXXXX",
+  "X...XXXXXXX",
+  "XR...XXXXXX",
+  "R..R.RXXXXX",
+  "R.RR.RXXRRR",
+  "R.R..RXX..E",
+  "R...RRXX.RR",
+  "RR.RRRXR..R",
+  "R..RRRRRR.R",
+  "R.R...RR..R",
+  "R.RRR....RR",
+  "R.....RR..R",
+  "RRRR.RRRR.R",
+  "XXR.......X",
+  "XXXR.S.RXXX",
+]
+size = [270, 454]
+origin = [3, -18]
+[[object]]
+sprite = "winter/gate"
+cell = [9.75, 7]
+animation = "open"
+frame = 4
+[[object]]
+sprite = "effects/mouth_mark"
+cell = [2, 2]
+animation = "down"
+frame = 2
+z = 99
+[[object]]
+sprite = "effects/mouth_mark"
+cell = [9.9, 7]
+animation = "side"
+frame = 2
+z = 99
+flip = true
+[[object]]
+sprite = "towers/archer"
+cell = [2, 6]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/spearman"
+cell = [5, 10]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/stone_idol"
+cell = [4, 10]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/spearman"
+cell = [8, 8]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "enemies/wolf_cub"
+cell = [4, 11]
+animation = "pose"
+frame = 4
+[[object]]
+sprite = "effects/howl_wave"
+cell = [4, 11]
+animation = "play"
+frame = 5
+[[object]]
+sprite = "enemies/wolf_cub"
+cell = [2, 4]
+animation = "down"
+frame = 0
+[[object]]
+sprite = "enemies/wolf_cub"
+cell = [2, 13]
+animation = "side"
+frame = 0
+[[object]]
+sprite = "viking_03"
+animation = "idle"
+frame = 0
+at = [22, 414]
+[[object]]
+sprite = "viking_05"
+animation = "idle"
+frame = 0
+at = [45, 427]
+[[object]]
+sprite = "viking_09"
+animation = "idle"
+frame = 0
+at = [64, 410]
+[[object]]
+sprite = "viking_08"
+animation = "idle"
+frame = 0
+at = [124, 420]
+[[object]]
+sprite = "viking_01"
+animation = "idle"
+frame = 0
+at = [147, 413]
+[[object]]
+sprite = "viking_02"
+animation = "idle"
+frame = 0
+at = [196, 411]
+[[object]]
+sprite = "viking_06"
+animation = "idle"
+frame = 0
+at = [221, 426]
+[[object]]
+sprite = "viking_10"
+animation = "idle"
+frame = 0
+at = [247, 415]

@@ -1,0 +1,23 @@
+# Over a mouth that the next wave will use (D-061): the banner of the ships and an arrow that pushes towards the fjord.
+# Pivot: centre of the cell. `down` for a mouth at the top, `side` for one on the left; the game mirrors it for the right.
+size = [44, 60]
+pivot = [22, 30]
+[lint]
+detail = "teeth"
+[parts.flag]
+shapes = [["poly", "r", 11,6, 33,6, 33,24, 22,29, 11,24], ["on_box", "x", 28,5,6,26]]
+[parts.skull]
+outline = ""
+shapes = [["box", "6", 17,10,10,7], ["box", "6", 19,17,6,3], ["box", "K", 18,12,3,3], ["box", "K", 23,12,3,3], ["box", "K", 21,18,2,2]]
+[parts.arrow]
+shapes = [["poly", "y", 11,34, 33,34, 22,46]]
+[parts.arrow_side]
+shapes = [["poly", "y", 36,7, 36,27, 44,17]]
+[animations.down]
+fps = 6
+base = [["flag", 0, 0], ["skull", 0, 0]]
+frames = [[["arrow", 0, 0]], [["arrow", 0, 2]], [["arrow", 0, 4]], [["arrow", 0, 5]], [["arrow", 0, 4]], [["arrow", 0, 2]]]
+[animations.side]
+fps = 6
+base = [["flag", -6, 10], ["skull", -6, 10]]
+frames = [[["arrow_side", -5, 10]], [["arrow_side", -4, 10]], [["arrow_side", -3, 10]], [["arrow_side", -2, 10]], [["arrow_side", -3, 10]], [["arrow_side", -4, 10]]]

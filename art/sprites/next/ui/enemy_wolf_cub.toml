@@ -1,0 +1,50 @@
+# In the strip of the next wave, at field size. His eyes look over glasses that are wider than his head.
+size = [24, 17]
+pivot = [12, 8]
+[lint]
+detail = "reflections on the glasses"
+[parts.ear]
+grid = """
+2...
+22..
+2a2.
+2aa2
+"""
+[parts.fur]
+grid = """
+...222222222222...
+.2222222222222222.
+.2222222222222222.
+222222222222222222
+222222222222222222
+222222222222222222
+.2222222222222222.
+..22222222222222..
+"""
+[parts.eye]
+outline = ""
+grid = """
+6666
+66KK
+66KK
+"""
+[parts.shades]
+outline = ""
+grid = """
+KKKKKKKKKKKKKKKKKKKKKK
+KKiiKKKKK....KKiiKKKKK
+KKKiixxKK....KKKiixxKK
+.KKKKKKK......KKKKKKK.
+"""
+[parts.muzzle]
+grid = """
+.3KKKK3.
+33KKKK33
+33333333
+.333333.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["ear", 3, 1], ["ear", 17, 1, "flip"], ["fur", 3, 4], ["eye", 7, 5], ["eye", 13, 5], ["shades", 1, 8], ["muzzle", 8, 11]],
+]

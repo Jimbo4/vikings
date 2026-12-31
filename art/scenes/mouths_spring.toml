@@ -1,0 +1,106 @@
+# Before a wave: the second mouth is still closed, the sign is on the first (D-061).
+next = true
+world = "spring"
+phase = 0
+fjord = [
+  "X...XXXXX.X",
+  "X...XXXXX.X",
+  "X.E.XXXXXEX",
+  "X...XXXXX.X",
+  "XR...XXXX.X",
+  "R..R.XXX..R",
+  "R.RR.XXX.RR",
+  "R.R..RXX..R",
+  "R...RRXXR.R",
+  "RR.RRRXX..R",
+  "R..RRR.R.RR",
+  "R.R.......R",
+  "R.RR.RRRR.R",
+  "R....R....R",
+  "RRRR...RRRR",
+  "XRR..R..RRX",
+  "XXXR.S.RXXX",
+]
+size = [270, 454]
+origin = [3, -18]
+[[object]]
+sprite = "spring/gate"
+cell = [9, 2.5]
+animation = "closed"
+frame = 0
+[[object]]
+sprite = "effects/mouth_mark"
+cell = [2, 2]
+animation = "down"
+frame = 2
+z = 99
+[[object]]
+sprite = "towers/spearman"
+cell = [3, 7]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/archer"
+cell = [2, 6]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/stone_idol"
+cell = [7, 10]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "towers/spearman"
+cell = [9, 5]
+animation = "idle_1"
+frame = 0
+offset = [0, 5]
+[[object]]
+sprite = "viking_03"
+animation = "idle"
+frame = 0
+at = [22, 414]
+[[object]]
+sprite = "viking_05"
+animation = "idle"
+frame = 0
+at = [45, 427]
+[[object]]
+sprite = "viking_09"
+animation = "idle"
+frame = 0
+at = [64, 410]
+[[object]]
+sprite = "viking_08"
+animation = "idle"
+frame = 0
+at = [124, 420]
+[[object]]
+sprite = "viking_01"
+animation = "idle"
+frame = 0
+at = [147, 413]
+[[object]]
+sprite = "viking_02"
+animation = "idle"
+frame = 0
+at = [196, 411]
+[[object]]
+sprite = "viking_06"
+animation = "idle"
+frame = 0
+at = [221, 426]
+[[object]]
+sprite = "viking_10"
+animation = "idle"
+frame = 0
+at = [247, 415]
+[[ui]]
+sprite = "wave"
+at = [225, 68]
+[[ui]]
+text = "5"
+at = [235, 64]
