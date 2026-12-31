@@ -335,14 +335,6 @@ text = "YGGDRASIL"
 at = [135, 36]
 align = "centre"
 [[ui]]
-sprite = "back"
-at = [256, 58]
-angle = 90
-[[ui]]
-sprite = "back"
-at = [256, 354]
-angle = -90
-[[ui]]
 anchor = "panel"
 sprite = "tree/ratatoskr"
 animation = "talk"
@@ -355,6 +347,14 @@ rect = [0, 0, 270, 160]
 anchor = "panel"
 sprite = "tree/paws"
 at = [31, 2]
+[[ui]]
+sprite = "back"
+at = [200, 39]
+angle = 90
+[[ui]]
+sprite = "back"
+at = [256, 373]
+angle = -90
 [[ui]]
 anchor = "panel"
 text = "ARPIONE"
@@ -378,12 +378,19 @@ plane = "j"
 rect = [4, 53, 262, 35]
 [[ui]]
 anchor = "panel"
+text = "COMPRA"
+at = [131, 68]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
 text = "3"
-at = [133, 68]
+at = [155, 68]
 align = "right"
 colour = "K"
 outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby"
-at = [143, 72]
+at = [165, 72]

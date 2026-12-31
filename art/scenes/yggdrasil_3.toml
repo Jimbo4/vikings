@@ -287,12 +287,6 @@ colour = "6"
 sprite = "ui/ruby"
 at = [209, 158]
 [[ui]]
-plane = "2"
-rect = [196, 116, 6, 6]
-[[ui]]
-plane = "2"
-rect = [204, 116, 6, 6]
-[[ui]]
 sprite = "tree/leaves"
 at = [247, 136]
 [[ui]]
@@ -478,12 +472,19 @@ plane = "j"
 rect = [4, 53, 262, 35]
 [[ui]]
 anchor = "panel"
+text = "COMPRA"
+at = [131, 68]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
 text = "8"
-at = [133, 68]
+at = [155, 68]
 align = "right"
 colour = "K"
 outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby"
-at = [143, 72]
+at = [165, 72]

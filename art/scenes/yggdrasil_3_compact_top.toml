@@ -279,12 +279,6 @@ colour = "6"
 sprite = "ui/ruby"
 at = [209, 158]
 [[ui]]
-plane = "2"
-rect = [196, 116, 6, 6]
-[[ui]]
-plane = "2"
-rect = [204, 116, 6, 6]
-[[ui]]
 sprite = "tree/leaves"
 at = [247, 136]
 [[ui]]
@@ -371,15 +365,15 @@ sprite = "tree/node_ragnarok"
 at = [135, 446]
 [[ui]]
 plane = "K"
-rect = [124, 461, 24, 12]
+rect = [153, 440, 24, 12]
 [[ui]]
 text = "8"
-at = [133, 464]
+at = [162, 443]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [141, 468]
+at = [170, 447]
 [[ui]]
 sprite = "tree/node"
 at = [225, 335]
@@ -443,10 +437,6 @@ text = "YGGDRASIL"
 at = [135, 36]
 align = "centre"
 [[ui]]
-sprite = "back"
-at = [256, 354]
-angle = -90
-[[ui]]
 anchor = "panel"
 sprite = "tree/ratatoskr"
 animation = "talk"
@@ -459,6 +449,10 @@ rect = [0, 0, 270, 160]
 anchor = "panel"
 sprite = "tree/paws"
 at = [31, 2]
+[[ui]]
+sprite = "back"
+at = [256, 373]
+angle = -90
 [[ui]]
 anchor = "panel"
 text = "OCCHIO DI ODINO"
@@ -482,12 +476,19 @@ plane = "j"
 rect = [4, 53, 262, 35]
 [[ui]]
 anchor = "panel"
+text = "COMPRA"
+at = [131, 68]
+align = "right"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
 text = "4"
-at = [133, 68]
+at = [155, 68]
 align = "right"
 colour = "K"
 outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby"
-at = [143, 72]
+at = [165, 72]

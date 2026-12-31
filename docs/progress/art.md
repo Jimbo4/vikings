@@ -121,3 +121,4 @@
     - [x] Scene `mouths_*` sulle mappe definitive; giro nel gioco (270x585 e 270x480, tre mondi): mappe, blocchi, apertura, segno e bandierina a posto. Chiesto a DEV: il segno compaia dopo l'apertura (0,8 s), ora copre il blocco che si rompe.
     - [x] Ululato alla sconfitta (D-062): `effects/wolf_cub_last` (animazione `last`, 2,1 s, ululato da 0,6 a 1,2 s: l'onda parte a 1 s), onda `howl_wave` da 64 px. Parti condivise in `sprites/_wolf_cub.toml`.
     - [x] Ululato e segno guardati nel gioco nei tre mondi (14e50fe): a posto. Tolta `pose` da `enemies/wolf_cub`.
+12. [x] **Giro sulla schermata dell'albero** (27b75de, `--next`), 270x585 e 270x480, primo acquisto fotogramma per fotogramma: fedele alle scene, ombre dei nodi chiusi sempre visibili. Chiesto a DEV: frecce fuori dai nodi, niente segni degli ingressi dietro il logo. Scene `yggdrasil_*` allineate alle sue scelte (Compra, danno a un grado, prezzo di Ragnarok a destra).
