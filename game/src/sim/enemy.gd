@@ -97,8 +97,10 @@ var act: String = ""
 var act_ticks: int
 var act_since: int
 var act_wait: int
-## Has already put out the towers around, once at least.
-var has_flexed := false
+var has_posed := false
+## Way that it had in front when it came in, in tiles; 0 for who does not sail nor fly to
+## the shore.
+var trip: float
 ## Tiles still to drift back, ticks before another push and pushes received.
 var push_left: float
 var push_rest: int

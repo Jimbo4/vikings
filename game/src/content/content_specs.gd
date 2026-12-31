@@ -56,6 +56,8 @@ static func _rules() -> Dictionary:
 		"raft_same_max": S.integer(1, 5),
 		# One raft of the hand is never larger than this: there is always a cheap one.
 		"raft_small_cells": S.integer(1, 16),
+		# A tower that has been out of action cannot be put out again for this long.
+		"awake_seconds": S.num(0.0, 60.0),
 		"raft_cell_cost": S.integer(),
 		# Seconds of a match in a real second at normal speed. Every other value is in
 		# seconds of the match.
@@ -137,11 +139,11 @@ static func _enemy() -> Dictionary:
 		"heal": [S.object({"share": S.num(0.0, 1.0), "range": S.num(0.1, 12.0), "interval": _seconds()}), {}],
 		"dive": [_dive(), {}],
 		"blast": [S.object({"range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
-		# See SimActs. "duration" is how long the towers around stay off. "wave" is what is
-		# seen, and names the sound too.
-		"flex": [S.object({"interval": _seconds(), "pose": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}, {
-			"once": [S.flag(), false], "wave": [S.text(["flex_wave", "howl_wave"]), "flex_wave"],
-		}), {}],
+		# See SimActs. "first" is the wait before the first pose, "duration" how long the
+		# towers around stay off.
+		"flex": [S.object({"first": _seconds(), "interval": _seconds(), "pose": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
+		# The last one, of who is brought down: see SimAbilities.
+		"howl": [S.object({"pose": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
 		# Seconds to eat an empty raft on its way, 0 for who goes around.
 		"gnaws": [S.num(0.0, 60.0), 0.0],
 		# "interval" is the least time between the end of a run and the next one, "speed" is
@@ -292,6 +294,8 @@ static func _level() -> Dictionary:
 		"interval": _seconds(),
 	}, {
 		"delay": [S.num(0.0, 120.0), 0.0],
+		# Behind the group before it, from the same entry: the delay counts from its last one.
+		"follows": [S.flag(), false],
 	})
 	var wave: Dictionary = S.object({"bonus": S.integer(), "groups": S.list(group, 1, 20)}, {
 		"hp_factor": [S.num(0.1, 100.0), 1.0],

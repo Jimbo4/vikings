@@ -125,10 +125,12 @@ bindrune.flock.numbers,Each shot: +{damage_factor} damage over Berkano,Ogni colp
 bindrune.odin_spear.numbers,+{per_cell} damage for each cell of distance,+{per_cell} di danno per ogni casella di distanza
 bindrune.open_sky.numbers,Jumps reach {range_factor} times as far,I salti arrivano {range_factor} volte più lontano
 bindrune.long_wave.numbers,Sweeps whoever is within {radius} cells behind,Travolge chi è dietro entro {radius} caselle
-enemy.wolf_cub.good.01,"Once only it howls: {pose} s later the towers within {range} cells go out for {duration} s","Ulula una volta sola: {pose} s dopo spegne per {duration} s le torri entro {range} caselle"
-enemy.wolf_cub.bad.01,Ice or a push during the howl spoil it,Gelo e spinte durante l'ululato lo rovinano
-enemy.werewolf.good.01,"Every {interval} s it poses: {pose} s later the towers within {range} cells go out for {duration} s","Ogni {interval} s si mette in posa: {pose} s dopo spegne per {duration} s le torri entro {range} caselle"
+enemy.wolf_cub.good.01,"When it is defeated it howls: {pose} s later the towers within {range} cells go out for {duration} s","Quando viene sconfitto ulula: {pose} s dopo spegne per {duration} s le torri entro {range} caselle"
+enemy.wolf_cub.bad.01,"Defeated while frozen, it does not howl","Se è congelato quando cade, non ulula"
+enemy.wolf_cub.bad.02,"Towers that defeat it from farther away stay lit","Le torri che lo sconfiggono da più lontano restano accese"
+enemy.werewolf.good.01,"After {first} s, then every {interval} s, it poses: {pose} s later the towers within {range} cells go out for {duration} s","Dopo {first} s, poi ogni {interval} s, si mette in posa: {pose} s dopo spegne per {duration} s le torri entro {range} caselle"
 enemy.werewolf.bad.01,Ice or a push during the pose spoil it,Gelo e spinte durante la posa la rovinano
+enemy.werewolf.bad.02,A tower just back on stays on for {awake_seconds} s,Una torre appena riaccesa resta accesa per {awake_seconds} s
 enemy.whale.good.01,"Below for {down} seconds, above for {up}","Sotto per {down} secondi, sopra per {up}"
 enemy.whale.bad.01,A spout warns you {spout} s before it comes up,Uno spruzzo avvisa {spout} s prima che riemerga
 enemy.whale.bad.02,"As a boss, every notch you break saves a viking","Da boss, ogni tacca spezzata salva un vichingo"

@@ -51,6 +51,8 @@ var towers: Array[Tower] = []
 var tower_at: Dictionary[Vector2i, Tower] = {}
 ## Leaps that will hurt who is around: {tick, pos, vikings}. See Boons.farewell.
 var farewells: Array[Dictionary] = []
+## Last howls that are about to be heard: {"tick", "enemy", "enemy_type", "pos"}.
+var howls: Array[Dictionary] = []
 ## What the "undo" command takes back: {"tower": id} or {"raft": position, "cells",
 ## "hand", "rng", "gold"}. Empty when it is too late.
 var last_placement: Dictionary = {}

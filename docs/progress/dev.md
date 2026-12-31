@@ -13,8 +13,9 @@
 **In corso, gruppo X** (`docs/m2.md`, D-061), prima dei passi 2 e 3 di W.
 1. [x] Ingressi che si aprono: `SimEntries`, `entry_waves`, avviso, `Gate` (cancello, bandierina con l'ondata) e segno degli ingressi in uso. Regole nel README di `game/`.
 2. [x] Tre mappe nuove, cercate con un programma partendo dalle bozze di ART: due approdi a riva ai lati, nessun punto da cui una torre di raggio 2,5 copra le strade di due ingressi, uno stretto utile per livello. I percorsi sono più corti di prima (15-18 passi il più breve, erano 18-20): QA misuri se serve compensare.
-3. [x] Lupetto e lupo nelle ondate, al posto di barchette e navi scudo uno a uno, così vita e monete totali cambiano poco. Valori di partenza miei: Lupetto 40 di vita, velocità 1,3, ulula dopo almeno 1,5 s in acqua.
-4. [ ] Misura di QA, valori approvati, avvio vero.
+3. [x] Lupetto e lupo nelle ondate, al posto di barchette e navi scudo uno a uno, così vita e monete totali cambiano poco. Valori di partenza miei: Lupetto 40 di vita, velocità 1,3.
+4. [x] D-062: il Lupetto ulula quando viene sconfitto (campo `howl`, `SimState.howls`), torri riaccese al sicuro per 3 s (`Tower.can_go_out`), lupo con `first` e in coda alle barche davanti a lui (campo `follows` dei gruppi: stesso ingresso, attesa contata dall'ultima), morti per terzo di percorso in `stats.kills_by_third` di `play.gd`, galleggianti e volanti separati.
+5. [ ] Misura di QA, valori approvati, avvio vero.
 
 **Online (26.12.31 Castoro): gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.

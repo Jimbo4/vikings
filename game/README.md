@@ -113,7 +113,7 @@ Ogni evento ha `type` e `tick`.
 | Evento | Campi |
 |---|---|
 | `wave_started`, `wave_cleared` | `wave`, `gold` |
-| `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; l'arrivo aggiunge `elite` (la runa che porta, o vuoto); la morte aggiunge `part`, `gold`, `source`, `tower_type` |
+| `enemy_spawned`, `enemy_killed` | `enemy`, `enemy_type`, `pos`; l'arrivo aggiunge `elite` (la runa che porta, o vuoto); la morte aggiunge `part`, `gold`, `source`, `tower_type`, `howls` (sta per ululare) |
 | `enemy_leaked` | `enemy`, `enemy_type`, `pos`, `vikings` (id partiti), `left` |
 | `shot_fired` | `tower`, `projectiles` (più di uno con Berkano), `target` |
 | `impact` | `projectile`, `kind`, `generation`, `pos`, `hits` |
@@ -127,9 +127,9 @@ Ogni evento ha `type` e `tick`.
 | `raft_placed` | `raft` (id della forma), `cells`, `gold`, `melts` (è una lastra) |
 | `placement_undone` | `raft` (vero se era una zattera), `gold` |
 | `heal` | `enemy` (chi cura), `healed`, `places` |
-| `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
+| `blast`, `howl` | `enemy`, `pos`, `range`, `towers` (torri spente) |
 | `spout` | `enemy`, `pos`: sta per riemergere |
-| `posed`, `pose_broken` | `enemy`, `pos`; se la posa riesce, `flex` con gli stessi campi di `blast` e `wave`, l'effetto da mostrare |
+| `posed`, `pose_broken` | `enemy`, `pos`; se la posa riesce, `flex` con gli stessi campi di `blast` |
 | `entry_opened` | `entry`, `pos`: un ingresso si apre per la prossima ondata |
 | `gnawing`, `raft_eaten` | `enemy`, `pos`, `cells` della zattera |
 | `aiming`, `sliding`, `crashed` | `enemy`, `pos`; l'urto aggiunge `slab` (vero contro una lastra) |
@@ -179,11 +179,11 @@ lab.step(200)
 - **Sanguinamento:** si somma fino a `max_stacks` ferite piene. Lo apre solo la picchiata, non schegge e salti.
 - **Serpente:** con `segments` un nemico è fatto di pezzi, ognuno un `Enemy` in `state.enemies` con `part` (`head`, `body`, `tail`) e `serpent` in comune. I pezzi seguono la scia della testa; la velocità è la media di quella che gli stati lasciano a ciascuno, più `haste` per ogni pezzo perso. L'arrivo della testa conta per tutto il serpente.
 - **Guardiani:** il campo `guardian` di un'ondata. Arriva quando il resto dell'ondata è finito; la torre in `unlocks` si sblocca quando muore o tocca riva. `kin` è il nemico comune di cui riprende il suono.
-- **Capacità dei nemici** (`SimAbilities`): `heal` cura i vicini di una parte della loro vita massima, mai chi cura; `blast` scatta quando la nave affonda e ferma le torri nel raggio (`tower.disabled_ticks`), non quando tocca riva.
+- **Capacità dei nemici** (`SimAbilities`): `heal` cura i vicini di una parte della loro vita massima, mai chi cura; `blast` scatta quando la nave affonda e ferma le torri nel raggio (`tower.disabled_ticks`), non quando tocca riva. `howl` è l'ultimo ululato di chi viene sconfitto (D-062): dopo `pose` secondi ferma le torri entro `range` da dove è caduto, salvo che fosse congelato o stordito. Una torre che si riaccende, anche liberata da un tentacolo, non si può spegnere di nuovo per `awake_seconds` (`rules.json`, `Tower.awake_ticks`), da nessuno; chi è già spento non lo resta più a lungo.
 - **Boss:** un `guardian` con `"boss": true` arriva come gli altri ma non porta torri e non entra nel sorteggio. La sua vita è divisa in tacche, una per ogni vichingo che porterebbe via (`Enemy.notches`, quelle intere in `vikings`): ogni tacca spezzata ne salva uno, e nessuna cura la ripara. `hp_factor` nel guardiano moltiplica la vita, oltre a quello dell'ondata. L'annuncio è `enemy.<id>.coming`.
 - **Tentacoli** (`SimTentacles`): un nemico con `grips` sta fermo accanto a una torre e la spegne (`tower.held_by`, `Tower.is_off()`) finché non è tagliato. Sceglie la più vicina, prima quelle su zattera, e solo se una torre libera può colpirlo: non si resta mai senza nulla da fare. Le torri mirano prima a lui. Se la torre è venduta se ne va. Può arrivare con un'ondata, come anteprima (se nessuna torre è adatta non arriva), o da un nemico con `limbs`: uno ogni `interval` secondi, al massimo `most` insieme, e ognuno che è tagliato gli costa `toll` della vita massima. Se chi li ha messi fuori muore o arriva a riva, spariscono.
 - **Gesti dei nemici** (`SimActs`): uno alla volta, in `Enemy.act`; il disegno usa l'animazione con lo stesso nome (`pose`, `gnaw`, `aim`, `slide`, `stun`), se c'è con la direzione (`gnaw_down`).
-  - `flex`: dopo `interval` secondi, quando una torre è entro `range`, si mette in posa e alla fine spegne quelle vicine per `duration`. Gelo e spinte annullano la posa. Con `once` lo fa una volta sola (il Lupetto); `wave` dice quale onda si vede e si sente.
+  - `flex`: dopo `first` secondi la prima volta e `interval` le altre, quando una torre è entro `range`, si mette in posa e alla fine spegne quelle vicine per `duration`. Gelo e spinte annullano la posa.
   - `gnaws`: fa la strada più breve come se le zattere senza torri fossero acqua; davanti a una si ferma quei secondi e la mangia. Se nel frattempo ci si costruisce una torre, cerca un'altra strada.
   - `charge`: prende la mira e scivola dritto fino alla prima sponda o lastra, poi resta stordito. Parte solo se la corsa è di almeno due caselle e lo porta più vicino alla riva, quindi non va mai avanti e indietro per sempre. L'urto rompe subito la lastra e la sua torre va sott'acqua (`SimIce.strike`, evento `ice_melted`). Una runa di gelo la salva.
 - **Visitatore** (`SimVisitor`): `visitor` nel livello dice chi, con che probabilità e tra quali ondate; l'ondata dipende solo dal seme (`state.visitor_wave`) e non è mai quella di un boss. L'anteprima la annuncia con una piuma (`Hud.coming`, campo `visitor`) e chi colpisce i volanti mira prima al visitatore, appena è sopra la mappa (`SimCombat.pick_target`). Chi ha `crosses` vola da un lato all'altro e se ne va. `gift` è ciò che lascia se abbattuto: un vichingo caduto torna, o `gold` monete se la ciurma è completa.
@@ -215,7 +215,7 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `P` acque profonde.
 
-**Ingressi e approdi (D-061, `SimEntries`):** una mappa può avere più `E`, sulla prima riga o sui lati, contate riga per riga da sinistra; `entry_waves` dice da quale ondata si apre ciascuna (vuoto = tutte subito). I gruppi di barche si dividono a turno tra gli ingressi aperti, in un ordine deciso dal seme che comincia da quello appena aperto; un guardiano ne ha uno suo, largo se il nemico è `wide`. `SimEntries.next_in_use` è ciò che il giocatore vede prima dell'ondata. Ogni ingresso deve sempre avere una strada, anche se è chiuso. Più `S` vicine sono un solo approdo; approdi separati hanno percorsi propri. Nessuna casella deve permettere a una torre di raggio 2,5 di coprire tutte le strade di due ingressi: lo controlla `test_no_spot_covers_every_way`, e `tools/straits.gd` misura percorsi e stretti.
+**Ingressi e approdi (D-061, `SimEntries`):** una mappa può avere più `E`, sulla prima riga o sui lati, contate riga per riga da sinistra; `entry_waves` dice da quale ondata si apre ciascuna (vuoto = tutte subito). I gruppi di barche si dividono a turno tra gli ingressi aperti, in un ordine deciso dal seme che comincia da quello appena aperto; un gruppo con `follows` entra dietro alle barche del gruppo prima, dallo stesso ingresso, e il suo `delay` conta dall'ultima di loro; un guardiano ne ha uno suo, largo se il nemico è `wide`. `SimEntries.next_in_use` è ciò che il giocatore vede prima dell'ondata. Ogni ingresso deve sempre avere una strada, anche se è chiuso. Più `S` vicine sono un solo approdo; approdi separati hanno percorsi propri. Nessuna casella deve permettere a una torre di raggio 2,5 di coprire tutte le strade di due ingressi: lo controlla `test_no_spot_covers_every_way`, e `tools/straits.gd` misura percorsi e stretti.
 
 **Acque profonde:** si attraversano come le altre, ma le zattere non ci si posano (`raft_on_deep`). Chi ha `dive`, nei dati del nemico o dell'élite, lì resta sempre sotto, anche con il vapore, e riemerge appena ne esce (`SimDiving`).
 

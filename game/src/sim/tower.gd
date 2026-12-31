@@ -19,8 +19,10 @@ var cooldown: float
 var charge: float
 ## Enemy of the last shot, for the towers that look for a different one.
 var last_target: int = -1
-## Out of action after the blast of a fire ship.
+## Out of action after the blast of a fire ship, a pose or a howl.
 var disabled_ticks: int
+## Back in action just now: nobody can put it out again.
+var awake_ticks: int
 ## Id of the tentacle around it, 0 for none.
 var held_by: int
 ## Under water, where its slab of ice has melted: see SimIce.
@@ -34,3 +36,8 @@ var eagles: Array[Eagle] = []
 ## Neither shoots nor reloads.
 func is_off() -> bool:
 	return disabled_ticks > 0 or held_by > 0 or sunk
+
+
+## Whether somebody can put it out now: never twice in a row.
+func can_go_out() -> bool:
+	return not is_off() and awake_ticks == 0

@@ -108,3 +108,29 @@ func test_the_edda_has_no_gates() -> void:
 	equal(Gate.all_of(s).size(), 3, "in a match")
 	s.phase = SimState.PHASE_LAB
 	equal(Gate.all_of(s).size(), 0, "in a picture")
+
+
+## D-062: the wolves come behind the boats of their wave, on the same way.
+func test_wolves_follow_the_boats_before_them() -> void:
+	for number: int in [1, 2, 3]:
+		var s: SimState = Simulation.new(Content.load_default(), "fjord_0%d" % number, 7).state
+		var wolves: int = 0
+		for i: int in s.level["waves"].size():
+			var groups: Array = s.level["waves"][i]["groups"]
+			var entries: Array[int] = SimEntries.of_groups(s, i)
+			for j: int in groups.size():
+				if groups[j]["enemy"] == "werewolf":
+					wolves += 1
+					check(groups[j]["follows"], "level %d, wave %d: behind" % [number, i + 1])
+					equal(entries[j], entries[j - 1], "level %d, wave %d: same way" % [number, i + 1])
+		check(wolves > 0, "level %d has wolves" % number)
+
+
+func test_kills_are_counted_by_third_of_the_way() -> void:
+	var s: SimState = _match(1).state
+	for part: float in [0.1, 0.5, 0.9]:
+		var boat: Enemy = SimWaves.create_enemy(s, "skiff")
+		boat.trip = 10.0
+		boat.remaining = 10.0 * (1.0 - part)
+		s.stats.count_kill(boat)
+	equal(s.stats.kills_by_third["floating"], [1, 1, 1], "one for each")

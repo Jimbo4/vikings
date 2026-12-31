@@ -123,6 +123,7 @@ static func _hatch(s: SimState, from: Enemy, type: String, index: int) -> void:
 	small.heading = from.heading
 	small.way = from.way
 	small.landing = from.landing
+	small.trip = from.trip
 	small.push_left = index * SPLIT_GAP
 	s.hatching.append(small)
 
@@ -132,10 +133,10 @@ static func _strike(s: SimState, enemy: Enemy, data: Dictionary) -> bool:
 	var best: Tower = null
 	for tower: Tower in s.towers:
 		var distance: float = tower.pos.distance_to(enemy.pos)
-		if not tower.sunk and distance <= data["range"] and (best == null or distance < best.pos.distance_to(enemy.pos)):
+		if tower.can_go_out() and distance <= data["range"] and (best == null or distance < best.pos.distance_to(enemy.pos)):
 			best = tower
 	if best == null:
 		return false
-	best.disabled_ticks = maxi(best.disabled_ticks, SimState.ticks(data["duration"]))
+	best.disabled_ticks = SimState.ticks(data["duration"])
 	s.emit("tower_struck", {"enemy": enemy.id, "tower": best.id, "from": enemy.pos, "to": best.pos})
 	return true

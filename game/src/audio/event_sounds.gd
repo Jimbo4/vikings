@@ -15,6 +15,9 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			return ""
 		"impact":
 			return "hit_" + event["kind"] if event["hits"] > 0 or _lands_loudly(event["kind"], simulation) else ""
+		"enemy_killed" when event.get("howls", false):
+			# Its voice comes with the wave.
+			return ""
 		"enemy_killed":
 			var is_piece: bool = event["part"] in [Serpent.BODY, Serpent.TAIL]
 			var kin: String = simulation.state.content.enemies[event["enemy_type"]]["kin"]
@@ -46,8 +49,6 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			return "shatter" if event["left"] == 0 else "hit_shard"
 		"frozen_burst":
 			return "shatter"
-		"flex":
-			return event["wave"].trim_suffix("_wave")
 		"ice_cracking", "ice_melted":
 			return "ice_crack"
 		"raft_placed" when event["melts"]:

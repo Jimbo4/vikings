@@ -5,6 +5,7 @@
   "raft_same_max": 2,
   "raft_small_cells": 2,
   "raft_cell_cost": 1,
+  "awake_seconds": 3.0,
   "pace": 0.75,
   "elites": { "first_wave": 2, "chance": 0.35, "longest_gap": 2 },
   "elite_gold": 2,

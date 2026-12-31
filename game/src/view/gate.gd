@@ -40,6 +40,10 @@ func draw(canvas: CanvasItem, layout: BattleLayout, s: SimState, clock: float) -
 	sheet.draw(canvas, frame, place(layout, s))
 
 
+func still_stands_on(cell: Vector2i, s: SimState, clock: float) -> bool:
+	return s.grid.entries[entry] == cell and clock - opened_at < SpriteSheet.find(s.level["world"] + "/gate").duration("open")
+
+
 func place(layout: BattleLayout, s: SimState) -> Vector2:
 	return in_sight(layout, pos) + Vector2(s.grid.way_in(s.grid.entries[entry]).x * SIDE_SHIFT, 0.0)
 

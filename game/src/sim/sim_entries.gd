@@ -19,7 +19,8 @@ static func open_for(grid: SimGrid, level: Dictionary, wave: int, size: int) -> 
 
 
 ## Entry of each group of a wave, NONE for who flies. The groups are dealt to the open
-## entries one at a time, starting from the one that has just opened.
+## entries one at a time, starting from the one that has just opened; who "follows" has the
+## one of the boats before it.
 static func of_groups(s: SimState, wave: int) -> Array[int]:
 	var order: Array[int] = _order(s, wave)
 	var result: Array[int] = []
@@ -28,6 +29,12 @@ static func of_groups(s: SimState, wave: int) -> Array[int]:
 		if enemy["layer"] == "flying":
 			result.append(NONE)
 			continue
+		if group["follows"]:
+			# Checked with the content: somebody is before it, but it may fly.
+			var before: int = result.rfind_custom(func(entry: int) -> bool: return entry != NONE)
+			if before >= 0:
+				result.append(result[before])
+				continue
 		var fits: Array[int] = s.grid.entries_for(enemy["size"])
 		var turn: int = order.find_custom(func(entry: int) -> bool: return fits.has(entry))
 		result.append(order.pop_at(turn))

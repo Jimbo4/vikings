@@ -30,16 +30,19 @@ static func start_next(s: SimState) -> void:
 	var rune: String = s.planned_runes[wave_index]
 	var elite_group: int = SimElites.group_of(s.content, s.level["waves"][wave_index], rune) if rune != "" else -1
 	var entries: Array[int] = SimEntries.of_groups(s, wave_index)
+	var last_tick: int = s.tick
 	for number: int in s.level["waves"][wave_index]["groups"].size():
 		var group: Dictionary = s.level["waves"][wave_index]["groups"][number]
 		var spawns: Array[Dictionary] = []
+		var start: int = last_tick if group["follows"] else s.tick
 		for i: int in group["count"]:
 			spawns.append({
-				"tick": s.tick + 1 + roundi((group["delay"] + i * group["interval"]) * SimState.TICK_RATE),
+				"tick": start + 1 + roundi((group["delay"] + i * group["interval"]) * SimState.TICK_RATE),
 				"enemy": group["enemy"],
 				"wave": wave_index,
 				"entry": entries[number],
 			})
+		last_tick = spawns[-1]["tick"]
 		if number == elite_group:
 			SimElites.enlist(s, spawns, rune)
 		for spawn: Dictionary in spawns:
@@ -223,6 +226,7 @@ static func enter(s: SimState, enemy: Enemy) -> void:
 			if enemy.pos.distance_to(SimGrid.center(cell)) < enemy.pos.distance_to(enemy.landing):
 				enemy.landing = SimGrid.center(cell)
 	SimMovement.update_remaining(enemy)
+	enemy.trip = enemy.remaining if not s.content.enemies[enemy.type]["crosses"] else 0.0
 	if enemy.serpent != null:
 		enemy.serpent.start_wake()
 	s.enemies.append_array(pieces_of(enemy))

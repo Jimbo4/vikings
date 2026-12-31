@@ -157,10 +157,13 @@ func _draw() -> void:
 	_draw_entries()
 
 
-## A skull and an arrow towards the fjord, swinging also while the game is paused.
+## A skull and an arrow towards the fjord, swinging also while the game is paused. Not
+## before the gate has finished breaking.
 func _draw_entries() -> void:
 	var mark: SpriteSheet = SpriteSheet.find("effects/mouth_mark")
 	for cell: Vector2i in entries:
+		if gates.any(func(gate: Gate) -> bool: return gate.still_stands_on(cell, motion.simulation.state, motion.clock)):
+			continue
 		var inward: Vector2i = motion.simulation.state.grid.way_in(cell)
 		var frame: int = mark.frame_at("down" if inward.y > 0 else "side", signs.real_clock)
 		mark.draw(self, frame, Gate.in_sight(layout, SimGrid.center(cell)), inward == Vector2i.LEFT)

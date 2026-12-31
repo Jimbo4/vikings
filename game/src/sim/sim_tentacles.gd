@@ -58,6 +58,7 @@ static func rise(s: SimState, tentacle: Enemy, from: Vector2, reach: float) -> b
 static func gone(s: SimState, enemy: Enemy) -> void:
 	if enemy.holds != null:
 		enemy.holds.held_by = 0
+		SimAbilities.wake(s, enemy.holds)
 		s.emit("tower_freed", {"enemy": enemy.id, "enemy_type": enemy.type, "tower": enemy.holds.id, "pos": enemy.holds.pos, "side": enemy.heading})
 	for limb: Enemy in _limbs_of(s, enemy):
 		SimWaves.enemy_gone(s, limb)
@@ -95,7 +96,7 @@ static func _choose(s: SimState, from: Vector2, reach: float) -> Tower:
 		# Rafts first, then the distance.
 		var place := Vector2(int(not s.grid.has_raft(tower.cell)), tower.pos.distance_to(from))
 		# They leave their little cousin alone.
-		if tower.held_by == 0 and not tower.sunk and not s.content.towers[tower.type]["in_water"] and place.y <= reach and (best == null or place < best_place) and _can_be_cut(s, tower):
+		if tower.held_by == 0 and tower.awake_ticks == 0 and not tower.sunk and not s.content.towers[tower.type]["in_water"] and place.y <= reach and (best == null or place < best_place) and _can_be_cut(s, tower):
 			best = tower
 			best_place = place
 	return best

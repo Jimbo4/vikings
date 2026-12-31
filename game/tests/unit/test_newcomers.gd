@@ -15,10 +15,10 @@ func test_the_pose_warns_and_then_towers_go_out() -> void:
 	var scene: Array = _wolf()
 	var lab: Simulation = scene[0]
 	var far: Tower = Laboratory.add_tower(lab, "spearman", Vector2i(4, 9))
-	lab.step(159)
+	lab.step(59)
 	equal(scene[2].act, "", "not yet")
 	lab.step()
-	equal(scene[2].act, SimActs.POSE, "eight seconds")
+	equal(scene[2].act, SimActs.POSE, "three seconds")
 	lab.step(29)
 	equal(scene[1].disabled_ticks, 0, "time to react")
 	lab.step()
@@ -27,13 +27,17 @@ func test_the_pose_warns_and_then_towers_go_out() -> void:
 	lab.step(80)
 	equal(scene[1].disabled_ticks, 0, "it starts again")
 	equal(lab.state.towers.size(), 2, "nothing is destroyed")
+	lab.step(79)
+	equal(scene[2].act, "", "a longer wait")
+	lab.step()
+	equal(scene[2].act, SimActs.POSE, "eight seconds after the first")
 
 
 func test_ice_and_pushes_spoil_the_pose() -> void:
 	for how: String in ["ice", "push"]:
 		var scene: Array = _wolf()
 		var lab: Simulation = scene[0]
-		lab.step(170)
+		lab.step(70)
 		equal(scene[2].act, SimActs.POSE, "posing")
 		if how == "ice":
 			SimEffects.freeze(lab.state, scene[2])
@@ -61,19 +65,64 @@ func test_it_stands_still_and_only_for_a_tower() -> void:
 	check(wolf.pos.y > where.y, "then it goes on")
 
 
-## D-061: the cub does the same, once, closer and for less.
-func test_the_cub_howls_only_once() -> void:
+## The cub, about to fall at the first hit, and two towers: one close, one far.
+func _cub() -> Array:
 	var lab: Simulation = Laboratory.create(content_with(), 1)
 	var near: Tower = Laboratory.add_tower(lab, "spearman", BESIDE)
 	var far: Tower = Laboratory.add_tower(lab, "spearman", Vector2i(4, 8))
-	var cub: Enemy = Laboratory.add_enemy(lab, "wolf_cub", Vector2(4.5, 5.5), {"speed": 0.0, "hp": 100000.0})
-	lab.step(30)
-	equal([cub.act, near.disabled_ticks], [SimActs.POSE, 0], "a second of warning")
-	lab.step(20)
-	equal([near.disabled_ticks, far.disabled_ticks], [50, 0], "two seconds and a half, only who is close")
-	lab.step(400)
+	return [lab, near, Laboratory.add_enemy(lab, "wolf_cub", Vector2(4.5, 5.5), {"speed": 0.0, "hp": 1.0}), far]
+
+
+func _strike(scene: Array) -> void:
+	SimEffects.deal_damage(scene[0].state, scene[2], 10.0, "direct", ShotProfile.new())
+
+
+## D-062: its last howl reaches who is close to where it falls, a second later.
+func test_the_cub_howls_when_it_falls() -> void:
+	var scene: Array = _cub()
+	var lab: Simulation = scene[0]
+	_strike(scene)
+	check(not scene[2].alive, "down")
+	lab.step(19)
+	equal(scene[1].disabled_ticks, 0, "a second of warning")
+	lab.step(2)
+	check(scene[1].disabled_ticks >= 58, "three seconds")
+	equal(scene[3].disabled_ticks, 0, "only who is close")
+	lab.step(100)
 	var events: Array[Dictionary] = lab.take_events()
-	equal([count_events(events, "flex", {"wave": "howl_wave"}), count_events(events, "posed")], [1, 1], "never again")
+	equal([count_events(events, "howl"), count_events(events, "enemy_killed", {"howls": true})], [1, 1], "once")
+
+
+func test_a_frozen_cub_does_not_howl() -> void:
+	var scene: Array = _cub()
+	SimEffects.freeze(scene[0].state, scene[2])
+	_strike(scene)
+	scene[0].step(60)
+	equal([scene[2].alive, count_events(scene[0].take_events(), "howl"), scene[1].disabled_ticks], [false, 0, 0], "quiet")
+
+
+func test_the_cub_that_arrives_does_not_howl() -> void:
+	var lab: Simulation = Laboratory.create(content_with(), 1)
+	Laboratory.add_enemy(lab, "wolf_cub", Vector2(4.5, 10.5))
+	lab.step(100)
+	var events: Array[Dictionary] = lab.take_events()
+	equal([count_events(events, "enemy_leaked"), count_events(events, "howl")], [1, 0], "ashore")
+
+
+## D-062: nobody puts out a tower twice in a row.
+func test_a_tower_that_is_back_stays_on_for_a_while() -> void:
+	var lab: Simulation = _cub()[0]
+	var tower: Tower = lab.state.towers[0]
+	var put_out := func() -> int: return SimAbilities.switch_off(lab.state, tower.pos, 0.5, 1.0).size()
+	equal(put_out.call(), 1, "out")
+	lab.step(10)
+	equal([put_out.call(), tower.disabled_ticks], [0, 10], "not for longer")
+	lab.step(10)
+	equal([tower.is_off(), put_out.call()], [false, 0], "just back")
+	lab.step(59)
+	equal(put_out.call(), 0, "still safe")
+	lab.step()
+	equal(put_out.call(), 1, "three seconds later")
 
 
 func test_the_spout_comes_a_second_before_the_whale() -> void:

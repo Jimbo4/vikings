@@ -4,7 +4,7 @@ extends RefCounted
 ## "pace" in the rules). Every number shown to the player goes through here, at normal
 ## speed.
 
-const SECONDS: Array[String] = ["cooldown", "duration", "burn_duration", "bleed_duration", "slow_duration", "interval", "up", "down", "spout", "pose", "aim", "stun", "gnaws"]
+const SECONDS: Array[String] = ["cooldown", "duration", "burn_duration", "bleed_duration", "slow_duration", "interval", "up", "down", "spout", "pose", "aim", "stun", "gnaws", "first", "awake_seconds"]
 const EACH_SECOND: Array[String] = ["speed", "dps", "burn_dps", "damage_ratio", "bleed_ratio"]
 ## Shares of the damage of a hit, or of another value.
 const SHARES: Array[String] = ["damage_ratio", "bleed_ratio", "damage_factor", "slow", "reach", "haste", "charge", "share", "toll", "per_cell"]

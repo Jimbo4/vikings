@@ -186,6 +186,8 @@ static func _check_waves(content: Content, level: Dictionary, path: String, erro
 	for i: int in level["waves"].size():
 		for group: Dictionary in level["waves"][i]["groups"]:
 			_reference(content.enemies, group["enemy"], "%s.waves[%d]" % [path, i], "enemy", errors)
+		if level["waves"][i]["groups"][0]["follows"]:
+			errors.append("%s.waves[%d].groups[0]: there is no group before it" % [path, i])
 	_check_unlocks(content, level, path, errors)
 	if not errors.is_empty():
 		return

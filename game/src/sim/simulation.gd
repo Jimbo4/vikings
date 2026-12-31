@@ -289,8 +289,8 @@ func state_hash() -> int:
 		if enemy.act != "" or enemy.act_wait > 0:
 			parts.append([enemy.id, enemy.act, enemy.act_ticks, enemy.act_wait])
 	for tower: Tower in s.towers:
-		if tower.disabled_ticks > 0:
-			parts.append([tower.id, tower.disabled_ticks])
+		if tower.disabled_ticks > 0 or tower.awake_ticks > 0:
+			parts.append([tower.id, tower.disabled_ticks, tower.awake_ticks])
 	for enemy: Enemy in s.enemies:
 		if enemy.holds != null or enemy.limb_ticks > 0:
 			parts.append([enemy.id, enemy.holds.id if enemy.holds != null else 0, enemy.limb_ticks])
@@ -298,6 +298,8 @@ func state_hash() -> int:
 		parts.append(s.rune_taken_at)
 	if not s.farewells.is_empty() or s.rerolls > 0:
 		parts.append([s.farewells, s.rerolls])
+	if not s.howls.is_empty():
+		parts.append(s.howls)
 	if not s.slabs.is_empty():
 		parts.append([s.slabs, s.grid.melted])
 	return hash(parts)
@@ -318,8 +320,8 @@ static func replay(content: Content, level_id: String, match_seed: int, moves: A
 ## again.
 func _is_quiet() -> bool:
 	return state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION] and state.projectiles.is_empty() and state.bolts.is_empty() and state.zones.is_empty() \
-			and state.farewells.is_empty() and state.towers.all(func(tower: Tower) -> bool:
-				return tower.cooldown <= 0.0 and tower.disabled_ticks == 0 and tower.eagles.all(func(eagle: Eagle) -> bool: return eagle.is_at_rest()))
+			and state.farewells.is_empty() and state.howls.is_empty() and state.towers.all(func(tower: Tower) -> bool:
+				return tower.cooldown <= 0.0 and tower.disabled_ticks == 0 and tower.awake_ticks == 0 and tower.eagles.all(func(eagle: Eagle) -> bool: return eagle.is_at_rest()))
 
 
 func _check(command: Dictionary, normalized: Dictionary) -> String:

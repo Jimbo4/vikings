@@ -11,6 +11,8 @@ var damage_by_source: Dictionary = {}
 var damage_by_rune: Dictionary = {}
 var kills_by_tower: Dictionary = {}
 var leaks_by_enemy: Dictionary = {}
+## Who fell in the first, second and last third of its way; a serpent counts for its head.
+var kills_by_third: Dictionary[String, Array] = {"floating": [0, 0, 0], "flying": [0, 0, 0]}
 var reactions: Dictionary = {}
 var peak_projectiles: int
 var highest_generation: int
@@ -27,6 +29,12 @@ var bosses: Array[Dictionary] = []
 
 static func add(table: Dictionary, key: String, amount: Variant) -> void:
 	table[key] = table.get(key, 0) + amount
+
+
+func count_kill(enemy: Enemy) -> void:
+	if enemy.trip > 0.0 and enemy.part in ["", Serpent.HEAD]:
+		var kind: String = "flying" if enemy.layer == Enemy.LAYER_FLYING else "floating"
+		kills_by_third[kind][clampi(floori((1.0 - enemy.remaining / enemy.trip) * 3.0), 0, 2)] += 1
 
 
 func count_damage(amount: float, source: String, profile: ShotProfile, generation: int) -> void:
@@ -47,6 +55,7 @@ func to_dictionary() -> Dictionary:
 		"damage_by_rune": damage_by_rune.duplicate(),
 		"kills_by_tower": kills_by_tower.duplicate(),
 		"leaks_by_enemy": leaks_by_enemy.duplicate(),
+		"kills_by_third": kills_by_third.duplicate(true),
 		"reactions": reactions.duplicate(),
 		"peak_projectiles": peak_projectiles,
 		"highest_generation": highest_generation,

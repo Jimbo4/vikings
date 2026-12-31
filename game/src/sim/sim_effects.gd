@@ -37,7 +37,7 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 		return
 	SimStats.add(s.stats.kills_by_tower, profile.tower, 1)
 	var frozen: bool = was_frozen or enemy.frozen_ticks > 0
-	_kill(s, enemy, source, profile)
+	_kill(s, enemy, source, profile, frozen)
 	if enemy.serpent != null:
 		_lose_piece(s, enemy, source, profile)
 	if chain != null and profile.specials.has("overkill"):
@@ -46,13 +46,17 @@ static func deal_damage(s: SimState, enemy: Enemy, amount: float, source: String
 		SimCombat.frozen_burst(s, profile, enemy, chain, generation)
 
 
-static func _kill(s: SimState, enemy: Enemy, source: String, profile: ShotProfile) -> void:
+static func _kill(s: SimState, enemy: Enemy, source: String, profile: ShotProfile, frozen: bool = false) -> void:
+	var howls: bool = SimAbilities.will_howl(s, enemy, frozen)
+	s.stats.count_kill(enemy)
 	s.gold += enemy.gold
 	s.stats.gold_earned += enemy.gold
 	s.emit("enemy_killed", {
 		"enemy": enemy.id, "enemy_type": enemy.type, "part": enemy.part, "pos": enemy.pos, "gold": enemy.gold,
-		"source": source, "tower_type": profile.tower,
+		"source": source, "tower_type": profile.tower, "howls": howls,
 	})
+	if howls:
+		SimAbilities.start_howl(s, enemy)
 	SimAbilities.sunk(s, enemy)
 	SimVisitor.fallen(s, enemy)
 	SimWaves.enemy_gone(s, enemy)

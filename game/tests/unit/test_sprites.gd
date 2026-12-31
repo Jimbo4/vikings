@@ -141,11 +141,14 @@ func test_hits_are_seen_on_the_body_of_who_flies() -> void:
 
 func test_only_boats_sink() -> void:
 	var simulation: Simulation = Simulation.new(content_with(), TEST_LEVEL, 1)
-	var cases: Dictionary = {"skiff": "sink", "eel": "splash", "sea_serpent": "splash", "hel_raven": "feathers"}
+	var cases: Dictionary = {"skiff": "sink", "eel": "splash", "sea_serpent": "splash", "hel_raven": "feathers", "wolf_cub": "splash"}
 	for type: String in cases:
 		var effects := EffectQueue.new()
 		effects.add_for_event({"type": "enemy_killed", "enemy_type": type, "pos": Vector2.ONE}, 0.0, simulation)
 		check(effects._items[0]["sheet"] == SpriteSheet.find("effects/" + cases[type]), type)
+	var last := EffectQueue.new()
+	last.add_for_event({"type": "enemy_killed", "enemy_type": "wolf_cub", "pos": Vector2.ONE, "howls": true}, 0.0, simulation)
+	check(last._items.size() == 1 and last._items[0]["sheet"] == SpriteSheet.find("effects/wolf_cub_last"), "the last howl")
 
 
 ## D-050: an elite takes the colour of its rune, from the only list of them.

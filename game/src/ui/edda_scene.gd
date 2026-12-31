@@ -83,7 +83,7 @@ func _init(content: Content, kind: String, id: String, area: Vector2) -> void:
 			_entries = [PAIR[0]]
 		"enemy":
 			_cast = [id]
-			if not content.enemies[id]["flex"].is_empty():
+			if not content.enemies[id]["flex"].is_empty() or not content.enemies[id]["howl"].is_empty():
 				Laboratory.add_tower(_simulation, "spearman", BESIDE)
 			# Just above the window, so that it is not empty for long.
 			_entries = [Vector2i(5, maxi(floori(-_layout.field.y / _layout.cell) - 2, 0))]
