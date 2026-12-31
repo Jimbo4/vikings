@@ -1,5 +1,12 @@
 [
   {
+    "version": "Riccio",
+    "notes": [
+      "Tutorial nella prima partita: una mano mostra torre, ondata, zattera, runa e fusione. Suggerisce e non blocca nulla.",
+      "Chi ha già finito una partita non lo vede: si riapre dalla pausa, con Rivedi il tutorial."
+    ]
+  },
+  {
     "version": "Gufo",
     "notes": [
       "Fine livello: riepilogo dei rubini per vichinghi, ondate, monete e prima vittoria.",
