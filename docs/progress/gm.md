@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** online dal 31/12/2026 la versione **26.12.31 Procione** (e64c984, gruppo X), controllata sul sito. Gruppi W (albero, Ragnarok, piccolo kraken) e Y (bazar, pozioni) completi su main dietro `--next`; QA li misura insieme. Primo parziale: torri più varie, ma a difficile si vince di più.
+**In corso:** online dal 31/12/2026 la versione **26.12.31 Scoiattolo** (f3ba54b, gruppi W e Y), controllata sul sito. Tutte le richieste dell'utente sono online. DEV corregge Raidho con Laguz sul piccolo kraken.
 
-**Prossimo passo:** valori di W e Y, togliere `--next`, serie su x86 con il workflow "Test", prova di GM a medio sui tre livelli, pubblicazione con un animale nuovo (`versions.md`). Se Godot resta fermo all'avvio sul Mac è il servizio audio bloccato: `--audio-driver Dummy`.
+**Prossimo passo:** pareri dell'utente, che hanno la precedenza; altrimenti gruppo D di `backlog.md`, dal tutorial (D1). Se un agente non dà notizie per più di mezz'ora, guardare il suo schermo: il 31/12 QA è rimasta ferma cinque ore su un'attesa sbagliata.
 
 **Lista completa di ciò che resta da fare: `docs/backlog.md`.** Dopo il gruppo U vengono V (nemici e boss finali) e W (Yggdrasil e torri nuove), poi D.
 
