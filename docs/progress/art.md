@@ -141,11 +141,11 @@
     - [x] Tavola approvata da GM, due frasi cambiate; `hand` e `hint_corner` esportati, misure mandate a DEV.
     - [x] Cinque momenti guardati nel gioco (bbafa53) a 270x480 e 270x585, dito e mouse: a posto. Nuova `ui/hand_small` per "Rivedi il tutorial" nella pausa (il libro è già l'Edda perduta); scene `panel_pause*` con la riga nuova.
     - [x] Riguardate nel gioco le due correzioni di DEV (90a6526): mano intera sulla carta della torre a 270x480, `hand_small` nella pausa. Gruppo AC finito per ART.
-17. [ ] **Gruppo AD, accessibilità (fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
+17. [x] **Gruppo AD, accessibilità (fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
     - [x] Comando `pix sight`: una scena o una schermata come la vedono i tre tipi di daltonismo.
     - [x] Tavola mandata a GM: `art/build/sheet_ad_1..4.png` (carta scelta, testo grande, daltonismo, inverno e vulcano). Le misure del testo grande sono in `STYLE.md`.
     - [x] Approvata tutta. Esportati per primi `card_chosen`, `turn`, `tower_mark`, che escono con Elefante Rosa.
     - [x] `skald_large` esportato, misure a DEV (`STYLE.md`).
     - [x] Elefante Rosa partita: esportati `cell_no` con croce bianca, `status_bleeding` con riflesso, `zone_boiling_steam` con fiammelle, e le icone `large_on`, `large_off`. Escono con Koala Blu.
     - [x] Carta scelta, freccia, angoli e avvisi guardati nel gioco (331175e): giusti. `tower_mark` stretto a 32 px, perché tra torri affiancate gli angoli si incrociavano.
-    - [ ] **Prossimo passo:** guardare nel gioco le tre correzioni e il testo grande a 270x480 in italiano e inglese, quando DEV l'ha messo.
+    - [x] Guardati nel gioco: le tre correzioni (ec359eb), il danno forte e il testo grande (f222722), a 270x480 in italiano e inglese e a 270x585 in italiano. A posto; non visto il pulsante "Togli" della lastra. Gruppo AD finito per ART.
