@@ -20,7 +20,7 @@ Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
 | X4 | Giro unico su mappe, Lupetto e lupo, con gli stili "ingresso" e "confluenza". Prima cosa: nel livello 2 a medio il 76% dei galleggianti muore ancora nel primo terzo (6 partite), oltre la soglia del 50% | QA | in corso |
 | X5 | Giro a schermo su mappe, ingressi e ululato | ART | fatto (2db80ef) |
 | X6 | Il segno dell'ingresso deve comparire dopo la rottura del blocco (0,8 s) | DEV | pronta |
-| X8 | Nel menù iniziale, dietro il logo, nascondere il segno del teschio e la bandierina con il numero. **Prima dell'uscita** | DEV | in corso |
+| X8 | Nel menù iniziale, dietro il logo, nascondere il segno del teschio e la bandierina con il numero. **Prima dell'uscita** | DEV | pronta (a28c0e8) |
 | X7 | Prova e pubblicazione con un animale nuovo | GM | da fare |
 
 ## 1 bis. Gruppo Y: il bazar, feedback dell'utente del 31/12/2026
@@ -40,7 +40,7 @@ Piano in fondo a `m2.md`, scelte in D-063. Esce subito dopo il gruppo X, insieme
 Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.
 
 ### Gruppo W: Yggdrasil e torri nuove
-Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati. Passo 1 (le due torri) su main e nascosto (684c99a); Il bianco copre tutto lo schermo (b850bf3). Passo 2 (l'albero) su main, nascosto dietro `--next` (27b75de); 'Colpi duri' +10% danni, un grado, 3 rubini. Giro a schermo di ART fatto; a 270x480 le frecce vanno spostate, coprono nodi e prezzi (DEV). In corso il passo 3: rubini 4/8/14 e differenza a chi ha già vinto. Poi il giro di QA.
+Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati. Passo 1 (le due torri) su main e nascosto (684c99a); Il bianco copre tutto lo schermo (b850bf3). Passo 2 (l'albero) su main, nascosto dietro `--next` (27b75de); 'Colpi duri' +10% danni, un grado, 3 rubini. Giro a schermo di ART fatto. Passo 3 fatto (079017f): rubini 4/8/14 e differenza a chi ha già vinto, versata una volta sola. **Codice completo**, nascosto; manca il giro di QA, insieme al gruppo Y.
 
 **W1. L'albero.** "la forma dei talenti di yggdrasil deve essere più come un albero: il primo talento è al centro, e tutti gli altri sono oscurati. Poi quando compro il primo una linea lunga va verso l'alto e una linea lunga va verso il basso (metaforicamente tronco dell'albero astratto) e entrambe si diramano in tre. Sotto i tre rami avranno come potenziamenti nuove torri da sbloccare, all'inizio ce ne sono 3 fra cui scegliere che poi si diramano sotto. Sopra la chioma è divisa in 3 sezioni di cui all'inizio si può scegliere una ciascuna: in alto a sinistra potenziamenti legati ai soldi, in alto al centro sblocca rune e potenziamenti relativi alle rune, in alto a destra potenziamenti generici delle torri (più range, più danno) e varie ed eventuali"
 - Radici: torri. Chioma: soldi, rune, torri in generale. I 20 nodi di oggi si ridistribuiscono; manca un nodo per il danno. I rubini già spesi non si perdono. Stato: da fare.
