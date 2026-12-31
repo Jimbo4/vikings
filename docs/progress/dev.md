@@ -42,11 +42,23 @@
 
 **In corso, gruppo AA** (`docs/m2.md`, D-067).
 1. [x] Bradipo: ogni boss al 75% della vita che aveva in Procione (e64c984) e 20% più lento. Castoro, Tricheco e Kraken hanno `speed` più bassa in `enemies.json`; i nemici comuni promossi a boss usano `speed_factor` nel guardiano. Invariati: scivolata del Tricheco, tempi di mira e tentacoli, vita degli altri nemici. Aspetta il controllo di QA, esce insieme alle spinte.
-2. [ ] Battaglia libera: `SimCommands._check_raft` e `water_error` rifiutano con nemici in campo; le barche seguono `Enemy.way` e vanno rimesse in rotta.
-3. [ ] Riepilogo dei rubini e prezzi dell'albero (dopo la tavola di ART).
-4. [ ] Albero che si trascina e si ingrandisce (dopo la tavola di ART).
+2. [ ] Battaglia libera: scritta e provata in una copia, entra su `main` dopo l'uscita di Bradipo (`SimTraffic`: non sopra una barca, nessuna barca senza strada, chi trova chiuso cambia rotta).
+3. [ ] Riepilogo dei rubini. Scene di ART `art/scenes/end_win.toml`, `end_loss.toml` e `_compact`, tavola `art/build/sheet_aa.png`. Misure in px da 270:
+   - Fascia `k` a 102 px sotto il bordo alto del campo, alta 56 + 18 per riga. Titolo a +9 (scala 2), fiamme e nome del livello a +33, senza punteggio.
+   - Riga i a y = 54 + 18i: icona x 48 (y+3); numero `saga` x 62 ("10/10", "34"); "1 ogni 5" `skald` colore 3, x 118; "+2" `saga` a destra a x 214; `ui/ruby` x 224 (y+4). Icone `viking`, `wave`, `coin`, `won`. "Prima vittoria" solo se c'è, `skald` x 62, senza regola. Voce a zero: riga spenta con "+0".
+   - Totale nel pannello al posto dei rubini di oggi: scala 2 colore `j`, a destra a x 139, y 15; `ui/ruby_large` `shine` in 152,22.
+   - Prima riga a 0,4 s, poi una ogni 0,4 s; il totale e i rubini in alto salgono a ogni riga. Un tocco fuori dai pulsanti mostra tutto; i pulsanti rispondono da subito.
+   - Suoni: a ogni riga `ruby`, intonazione 1,12 elevato al numero della riga, niente per le voci a zero; 0,3 s dopo l'ultima `rubies_total`, se il totale non è zero. Saltando: solo `rubies_total`.
+   - Regole dei rubini e prezzi dei nodi in D-067.
+4. [ ] Vista dell'albero:
+   - Scala da 0,75 a 2: con due dita libera attorno alle dita, poi al multiplo di 0,25 più vicino. Pulsanti 0,75 - 1 - 1,5 - 2 attorno al centro, in 0,2 s. Anche con la rotella (D-067).
+   - Vista intera: 1 se la finestra è alta almeno 405 px, se no 0,75, albero al centro; si apre così. Scegliere un nodo sposta l'albero quanto basta, senza cambiare scala.
+   - Trascinamento sempre, in ogni direzione: per asse fino a max(0, (albero*scala - finestra)/2) + 48 px di schermo; oltre segue il dito a un terzo e poi torna. Trascinare non compra e non seleziona.
+   - Tre pulsanti sopra l'albero, 28x28, x 174, 206, 238, bordo basso 6 px sopra il pannello: `ui/zoom_out`, `zoom_in`, `zoom_whole`. Spenti a 0,75, a 2 e a vista intera centrata. Il tocco non passa ai nodi sotto.
+   - Via le due frecce. Area di tocco dei nodi mai sotto 33 px di schermo. Le stelle del fondo restano ferme.
+   - Quando si vede, scrivere ad ART.
 
-**Prossimo passo:** passo 2, partendo da come si calcola `Enemy.way` in `SimRoutes`.
+**Prossimo passo:** passo 3; quando GM ha pubblicato Bradipo (8f687a9), portare su `main` il passo 2.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
