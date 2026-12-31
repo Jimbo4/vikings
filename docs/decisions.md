@@ -423,3 +423,10 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - Nel livello 1 a difficile le zattere valgono solo +9 punti: accettato, si rivede con le 400 partite di fine milestone (D6), guardando le ondate 14-15.
 - A medio i livelli 2 e 3 durano 15,5 e 16 minuti, sopra l'obiettivo: accettato in attesa del parere dell'utente.
 - **Ragnarok:** il bianco copre tutto lo schermo, pannello compreso, perché l'utente ha chiesto "lo schermo tutto bianco". Almeno 12 secondi veri tra due bianchi. Chi spegne le scosse dello schermo attenua anche il bianco.
+
+## D-061: più ingressi e nemici che stordiscono, contro le torri ammassate all'inizio
+**Data:** 31/12/2026. Feedback dell'utente (testo in `backlog.md`, gruppo X). Precede il gruppo W. Oggi i tre livelli hanno un solo ingresso, in alto al centro, e l'unico nemico che spegne le torri è il lupo, nei livelli 2 e 3 dall'ondata 13: conviene mettere tutto lì.
+- **Più ingressi:** due nei livelli 1 e 2, tre nel livello 3, così lontani che un solo gruppo di torri non ne copra due. Il primo è aperto da subito, gli altri si aprono durante la partita con un annuncio. Prima di ogni ondata si vede **da quali ingressi** arriverà; il percorso resta nascosto.
+- **Stordimento presto e in ogni livello:** un nemico piccolo dalle prime ondate, il **Lupetto**, che spegne poche torri per poco tempo; il lupo mannaro anche nel livello 1 e prima negli altri. Colpiscono di più chi ammassa.
+- Non si vieta la tattica e non si toglie forza alle torri: deve restare possibile, ma non la migliore. Obiettivo: "tutto all'ingresso" vince meno delle torri distribuite, a medio e a difficile.
+- Lo stordimento si annuncia sempre e si può prevenire (gelo, stordimento, abbatterlo prima): mai tutte le torri spente insieme senza rimedio.

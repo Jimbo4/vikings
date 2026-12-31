@@ -28,8 +28,8 @@ Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, a
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
 | X1 | Misurare la tattica "tutto all'ingresso": zattera e torri ammassate all'inizio del percorso, contro torri distribuite | QA | in corso |
-| X2 | Più nemici che stordiscono le torri | GM, DEV | da fare, dopo X1 |
-| X3 | Mappe con più ingressi | GM, ART, DEV | da fare |
+| X2 | Più nemici che stordiscono le torri: Lupetto dalle prime ondate, lupo in tutti i livelli | ART, DEV | in corso |
+| X3 | Mappe con più ingressi (piano in fondo a `m2.md`, D-061) | DEV, ART | in corso |
 
 ## 2. Richieste dell'utente del 30/12/2026
 Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.
