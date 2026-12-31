@@ -465,3 +465,8 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Priorità dei traguardi a difficile:** 45-55% con circa 25 rubini; albero pieno sotto l'80%; albero vuoto anche solo 10-20%.
 - **Nodi approvati:** Mira un grado, +5% portata, 3 rubini; Colpi duri +6%; Fondamenta sconto 1; Preda ricca 1 moneta; Clan numeroso 3 monete in meno sull'ultimo potenziamento; Eredità alla fine dell'ondata 5. Albero 75 rubini. Chi aveva due gradi di Mira riceve la differenza.
 - **Vita a difficile:** `hp_factor` 2.9 / 2.95 / 2.45. Con circa 25 rubini l'esperto vince il 50 / 52 / 52% (40 partite per caso), con 4-5 vichinghi. Il grosso lo fa la vita: la forza generica pesa anche in piccola dose.
+
+## D-066: la prima mossa è libera; le spinte non si perdono
+**Data:** 31/12/2026.
+- **Prima mossa:** feedback dell'utente, "togli il fatto che devo per forza comprare una torre come prima cosa". Zattere e lastre si comprano anche senza torri: sostituisce la regola di prima. Chi resta senza monete per una torre può annullare la posa, e l'ondata si può sempre avviare.
+- **Spinte:** oggi un colpo che arriva nella pausa di 1 secondo tra due spinte non spinge, quindi una torre più veloce può spingere meno (contro G-05). La spinta arrivata durante la pausa ora aspetta e parte appena finisce, al massimo una al secondo. QA rimisura Laguz.

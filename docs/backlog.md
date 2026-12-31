@@ -12,7 +12,8 @@ Online: **26.12.31 Scoiattolo** (f3ba54b). Storia in `versions.md`. Tutte le ric
 ## 1. In corso
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| Z1 | Piccolo kraken: il secondo Raidho insieme a Laguz dà +15% danni ma toglie il 27% della spinta; contro G-05 | DEV | in corso |
+| Z0 | Feedback dell'utente del 31/12/2026: "togli il fatto che devo per forza comprare una torre come prima cosa, posso comprare" (messaggio troncato; GM lo legge come "qualsiasi cosa per prima"). Zattere e lastre anche senza torri; esce da sola come "Lontra" | DEV, GM | in corso |
+| Z1 | Spinte: più Raidho insieme a Laguz tolgono spinta (20 casi su 9 torri), contro G-05. Approvato (D-066): la spinta arrivata nella pausa aspetta. Poi QA rimisura Laguz | DEV, QA | da fare, dopo Z0 |
 | Z2 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
 ## 2. Già previste
