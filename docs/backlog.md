@@ -36,7 +36,9 @@ Piano in fondo a `m2.md`, scelte in D-063. Esce subito dopo il gruppo X, insieme
 | Y3 | Ogni torre costa 1 moneta in più per ogni torre dello stesso tipo in campo | DEV | pronta dietro `--next` (73a9a48) |
 | Y4 | Pozioni da trascinare su una torre. Tavola di ART approvata (`sheet_y`), in esportazione | ART, DEV | pronta dietro `--next` (73a9a48) |
 | Y6 | Giro unico di QA su W e Y; il bot deve saper comprare e usare le pozioni | QA | da fare, dopo X |
-| Y7 | Giro a schermo; prova e pubblicazione con un animale nuovo | ART, GM | da fare |
+| Y7 | Giro a schermo | ART | fatto (33b1514) |
+| Y8 | Ritocchi alla bevuta: la freccia del potenziamento copre la bottiglia; la runa in bottiglia sparisce mentre si inclina | DEV | in corso |
+| Y9 | Prova e pubblicazione con un animale nuovo | GM | da fare |
 | Y5 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
 ## 2. Richieste dell'utente del 30/12/2026
