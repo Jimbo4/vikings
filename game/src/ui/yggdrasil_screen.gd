@@ -11,8 +11,8 @@ const WHOLE := Vector2(BattleLayout.WIDTH, 418.0)
 ## A lower window shows all of the tree only when it is smaller.
 const TALL_ENOUGH := 405.0
 const SMALL := 0.75
-## Free space kept around a node that has just been touched, at scale 1.
-const MARGIN := 24.0
+## Free space kept around a node that has just been touched, at scale 1: the yellow ring.
+const MARGIN := 21.0
 ## What a finger can touch, still large enough when the tree is small.
 const NODE := Vector2(44, 44)
 ## The buttons over the tree, their step and how far they are from the panel.

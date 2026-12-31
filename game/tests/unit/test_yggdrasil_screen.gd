@@ -99,6 +99,7 @@ func test_the_tree_on_screen() -> void:
 		player.play(GROWTH)
 		check(player.tap_button("tree/node_ragnarok"), "%s: what comes after it" % size)
 		player.play(1.0)
+		check(screen._zoom_buttons[2].disabled, "%s: the whole tree does not move, %s" % [size, screen._view.offset])
 		var half: float = 21.0 * screen._view.scale
 		var ring := Rect2(screen._view.to_screen(TreeBranches.place_of("ragnarok")) - Vector2.ONE * half, Vector2.ONE * half * 2.0)
 		check(screen._window.get_global_rect().grow(1.0).encloses(ring), "%s: the chosen one is in sight, %s" % [size, ring])

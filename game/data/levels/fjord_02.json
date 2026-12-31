@@ -241,8 +241,19 @@
       ]
     },
     "hard": {
-      "hp_factor": 2.0,
+      "hp_factor": 1.9,
       "final_waves": [
+        {
+          "bonus": 3,
+          "hp_factor": 0.7,
+          "groups": [
+            { "enemy": "skiff", "count": 1, "interval": 1.8 },
+            { "enemy": "wolf_cub", "count": 1, "interval": 1, "delay": 2 },
+            { "enemy": "fire_ship", "count": 1, "interval": 1, "delay": 3 },
+            { "enemy": "hel_raven", "count": 3, "interval": 1.2, "delay": 6 }
+          ],
+          "guardian": { "enemy": "raven_chief" }
+        },
         {
           "bonus": 3,
           "hp_factor": 1.3,
@@ -300,7 +311,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 2.3,
+          "hp_factor": 1.9,
           "groups": [
             { "enemy": "skiff", "count": 1, "interval": 1.5 },
             { "enemy": "wolf_cub", "count": 1, "interval": 1, "delay": 2 },
