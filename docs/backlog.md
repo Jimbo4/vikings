@@ -17,7 +17,7 @@ Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
 | X1 | Misurare la tattica "tutto all'ingresso": zattera e torri ammassate all'inizio del percorso, contro torri distribuite | QA | fatto: l'utente ha ragione (`qa/reports/m2-entrance.md`) |
 | X2 | Più nemici che stordiscono le torri: Lupetto dalle prime ondate, lupo in tutti i livelli. Con l'ultimo ululato (D-062) | DEV | pronta (14e50fe) |
 | X3 | Mappe con più ingressi (piano in fondo a `m2.md`, D-061) | DEV, ART | pronta (b09305c) |
-| X4 | Mappe 1 e 2 con rive non edificabili vicino agli ingressi: rimedio trovato da QA e approvato | DEV, ART | in corso |
+| X4 | Mappe 1 e 2 con rive non edificabili vicino agli ingressi: rimedio trovato da QA e approvato | DEV, ART | pronta (2dfb59e), ART aggiunge varianti di pini e montagne |
 | X9 | Valori sulle mappe corrette e rapporto | QA | in corso |
 | X5 | Giro a schermo su mappe, ingressi e ululato | ART | fatto (2db80ef) |
 | X6 | Il segno dell'ingresso deve comparire dopo la rottura del blocco (0,8 s) | DEV | pronta |
@@ -34,7 +34,7 @@ Piano in fondo a `m2.md`, scelte in D-063. Esce subito dopo il gruppo X, insieme
 | Y1 | Zattere: prezzi 2 / 3 / 4 (e 5 per quattro quadretti), quelle da 1 più frequenti | DEV | da fare |
 | Y2 | I tre posti cambiano a ogni round; ciò che si compra lascia il posto vuoto fino al round dopo | DEV | da fare |
 | Y3 | Ogni torre costa 1 moneta in più per ogni torre dello stesso tipo in campo | DEV | da fare |
-| Y4 | Pozioni da trascinare su una torre | ART, DEV | da fare |
+| Y4 | Pozioni da trascinare su una torre. Tavola di ART approvata (`sheet_y`), in esportazione | ART, DEV | in corso |
 | Y5 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
 ## 2. Richieste dell'utente del 30/12/2026
