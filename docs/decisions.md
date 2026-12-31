@@ -510,3 +510,7 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 
 ## D-074: ondata 11 più leggera a difficile
 **Data:** 31/12/2026. Era il punto in cui si perdeva di più (circa 4 sconfitte su 10). Vita dell'ondata 11 a difficile: livello 1 da 1.0 a **0.7**, livello 3 da 0.7 a **0.5**, livello 2 resta 0.7. Con i circa 74 rubini del primo arrivo l'inesperto vince il 38 / 33 / 31% (80 partite nei livelli 1 e 3, solo 12 nel 2); con soli 24 rubini il 25% nel livello 1.
+
+## D-075: versioni con animale e colore
+**Data:** 31/12/2026. Parole dell'utente: "Le prossima versioni chiamale animale + colore, come ad esempio "Elefante Rosa"".
+- Dalla versione dopo Talpa il nome è data, animale e colore. Precisa D-059: l'animale resta sempre nuovo, il colore si può ripetere. La prossima è **Elefante Rosa**.

@@ -4,7 +4,7 @@ Tower defense roguelike in pixel art per iOS e Android. Difendi il fiordo fonden
 
 ## ▶ [Gioca nel browser](https://jimbo4.github.io/vikings/)
 
-Funziona da telefono e da computer, senza installare niente. È un prototipo: se trovi un problema, indica il nome della versione, scritto in alto a sinistra nel titolo: una data e un animale. Le novità di ognuna sono in [docs/versions.md](docs/versions.md).
+Funziona da telefono e da computer, senza installare niente. È un prototipo: se trovi un problema, indica il nome della versione, scritto in alto a sinistra nel titolo: una data, un animale e un colore. Le novità di ognuna sono in [docs/versions.md](docs/versions.md).
 
 **Stato:** M1, prototipo. `vikings` è il nome del progetto.
 
@@ -35,10 +35,10 @@ godot --path game
 
 Il piano in corso è in [docs/m2.md](docs/m2.md), le attività aperte in [docs/backlog.md](docs/backlog.md).
 
-Per pubblicare una nuova versione di prova, dopo averla provata (decisioni D-028 e D-059), con un animale mai usato prima:
+Per pubblicare una nuova versione di prova, dopo averla provata (decisioni D-028 e D-059), con un animale mai usato prima e un colore:
 
 ```sh
-gh workflow run pages.yml --ref main -f animal=Castoro
+gh workflow run pages.yml --ref main -f animal="Elefante Rosa"
 ```
 
 Chi contribuisce, persona o agente, parte da [AGENTS.md](AGENTS.md).
