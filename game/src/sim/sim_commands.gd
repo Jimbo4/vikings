@@ -20,6 +20,9 @@ const FIELDS: Dictionary = {
 	"pour": {"cell": "cell"},
 }
 
+## Larger than any place, slot or turn in a command.
+const MAX_NUMBER := 1000000
+
 const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
@@ -317,5 +320,7 @@ static func _pay(s: SimState, tower: Tower, cost: int) -> void:
 	tower.invested += cost
 
 
+## Within limits too: beyond them a number does not fit in a cell, and one too large for
+## an int turns into a different one on each processor.
 static func _is_whole(value: Variant) -> bool:
-	return value is int or (value is float and is_finite(value) and value == floorf(value))
+	return (value is int or value is float) and value >= -MAX_NUMBER and value <= MAX_NUMBER and value == floorf(value)

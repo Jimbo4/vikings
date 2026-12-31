@@ -29,7 +29,7 @@ static func from_data(data: Variant) -> Progress:
 		return progress
 	var saved_rubies: Variant = data.get("rubies")
 	if (saved_rubies is float or saved_rubies is int) and is_finite(saved_rubies):
-		progress.rubies = clampi(int(saved_rubies), 0, MAX_RUBIES)
+		progress.rubies = _within(saved_rubies, MAX_RUBIES)
 	var levels: Variant = data.get("levels")
 	if not levels is Dictionary:
 		return progress
@@ -50,8 +50,14 @@ static func _read_prize(paid: Variant, level: String, difficulty: String) -> int
 	if paid is Dictionary and paid.get(level) is Dictionary:
 		var prize: Variant = paid[level].get(difficulty)
 		if (prize is float or prize is int) and is_finite(prize):
-			return clampi(int(prize), 0, MAX_PRIZE)
+			return _within(prize, MAX_PRIZE)
 	return OLD_PRIZES[difficulty]
+
+
+## The limit comes before the conversion: a number too large for an int becomes the
+## largest one on ARM and the smallest one on x86.
+static func _within(value: float, maximum: int) -> int:
+	return int(clampf(value, 0.0, maximum))
 
 
 func to_data() -> Dictionary:

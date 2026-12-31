@@ -82,6 +82,13 @@ func test_damaged_files_never_block() -> void:
 func test_wrong_values_go_back_to_their_default() -> void:
 	for data: Variant in [null, 3, [], {"rubies": -5}, {"rubies": "many", "levels": []}, {"rubies": NAN}, {"levels": {"a/b": {}, "fjord_01": 3}}]:
 		equal(Progress.from_data(data).to_data(), {"rubies": 0, "levels": {}, "paid": {}}, "progress from %s" % [data])
+	for huge: float in [1e300, 1e19, 9223372036854775808.0]:
+		var rich: Progress = Progress.from_data({"rubies": huge, "levels": {"fjord_01": {"easy": ["won"]}}, "paid": {"fjord_01": {"easy": huge}}})
+		equal(rich.to_data(), {"rubies": Progress.MAX_RUBIES, "levels": {"fjord_01": {"easy": ["won"]}}, "paid": {"fjord_01": {"easy": Progress.MAX_PRIZE}}}, "at most the limit from %s" % huge)
+		equal(Progress.from_data({"rubies": -huge}).rubies, 0, "never below zero from %s" % -huge)
+	for number: Variant in [1e300, -1e300, 4294967296.0, 4294967296, INF, NAN, 0.5, "0"]:
+		equal(SimCommands.normalize({"type": "build", "tower": "spearman", "cell": [number, 0]}), {}, "no cell at %s" % number)
+		equal(SimCommands.normalize({"type": "place_raft", "raft": 0, "cell": [0, 0], "rotation": number}), {}, "no turn of %s" % number)
 	var progress: Progress = Progress.from_data({"rubies": 7.0, "levels": {"fjord_01": {"easy": ["won", "won", "god", 3], "epic": ["won"]}}})
 	equal(progress.to_data(), {"rubies": 7, "levels": {"fjord_01": {"easy": ["won"]}}, "paid": {"fjord_01": {"easy": 4}}}, "only what is known")
 	for data: Variant in [null, [], {"sound": 4, "music": 1.5, "shake": 1, "other": true}, {"sound": NAN, "music": -1}]:
