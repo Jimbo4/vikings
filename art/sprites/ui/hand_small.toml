@@ -1,0 +1,24 @@
+# See the tutorial again, in the pause: its hand, as small and white as the other icons of the list.
+size = [13, 15]
+pivot = [6, 7]
+[parts.p]
+grid = """
+...66......
+...66......
+...66......
+...66666...
+...6666666.
+66.66666666
+66666666666
+.6666666666
+.6666666666
+..66666666.
+...........
+..66666666.
+..66666666.
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["p", 1, 1]],
+]

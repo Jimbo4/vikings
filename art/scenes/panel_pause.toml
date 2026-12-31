@@ -23,7 +23,7 @@ size = [270, 585]
 origin = [3, -18]
 rafts = [[[5, 10], [6, 10]]]
 [anchors]
-panel = [0, 352]
+panel = [0, 320]
 [[object]]
 sprite = "spearman"
 cell = [7, 7]
@@ -128,7 +128,7 @@ offset = [0, 9]
 [[ui]]
 anchor = "panel"
 plane = "k"
-rect = [0, 0, 270, 240]
+rect = [0, 0, 270, 280]
 [[ui]]
 anchor = "panel"
 text = "PAUSA"
@@ -160,15 +160,15 @@ text = "Musica"
 font = "skald"
 at = [36, 80]
 [[ui]]
-line = [231, 438, 234, 438]
+line = [231, 406, 234, 406]
 thick = 4
 colour = "y"
 [[ui]]
-line = [242, 436, 242, 436]
+line = [242, 404, 242, 404]
 thick = 7
 colour = "y"
 [[ui]]
-line = [252, 433, 252, 436]
+line = [252, 401, 252, 404]
 thick = 7
 colour = "1"
 [[ui]]
@@ -181,15 +181,15 @@ text = "Effetti"
 font = "skald"
 at = [36, 113]
 [[ui]]
-line = [231, 471, 234, 471]
+line = [231, 439, 234, 439]
 thick = 4
 colour = "y"
 [[ui]]
-line = [242, 469, 242, 469]
+line = [242, 437, 242, 437]
 thick = 7
 colour = "y"
 [[ui]]
-line = [252, 466, 252, 469]
+line = [252, 434, 252, 437]
 thick = 7
 colour = "y"
 [[ui]]
@@ -198,7 +198,7 @@ sprite = "shake_off"
 at = [20, 149]
 [[ui]]
 anchor = "panel"
-text = "Scosse dello schermo"
+text = "Scosse e lampi"
 font = "skald"
 at = [36, 146]
 [[ui]]
@@ -210,27 +210,36 @@ align = "right"
 colour = "3"
 [[ui]]
 anchor = "panel"
+sprite = "hand_small"
+at = [20, 183]
+[[ui]]
+anchor = "panel"
+text = "Rivedi il tutorial"
+font = "skald"
+at = [36, 179]
+[[ui]]
+anchor = "panel"
 plane = "1"
-rect = [4, 167, 129, 34]
+rect = [4, 200, 129, 34]
 [[ui]]
 anchor = "panel"
 sprite = "retry"
-at = [24, 184]
+at = [24, 217]
 [[ui]]
 anchor = "panel"
 text = "Ricomincia"
 font = "skald"
-at = [40, 181]
+at = [40, 214]
 [[ui]]
 anchor = "panel"
 plane = "1"
-rect = [137, 167, 129, 34]
+rect = [137, 200, 129, 34]
 [[ui]]
 anchor = "panel"
 sprite = "back"
-at = [157, 184]
+at = [157, 217]
 [[ui]]
 anchor = "panel"
 text = "Menù"
 font = "skald"
-at = [173, 181]
+at = [173, 214]

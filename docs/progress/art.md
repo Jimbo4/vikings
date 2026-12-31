@@ -139,4 +139,5 @@
     - [x] Bozze in `sprites/next/ui`: `hand` (`point`, `press`, `hold`; perno sulla punta del dito) e `hint_corner` (un angolo d'oro che respira, da girare di 90 gradi; solo gli angoli esterni della forma).
     - [x] Regole: il pezzo sta una casella sopra il dito, come nel gioco, quindi la mano non copre mai la casella; la mano passa dietro la vignetta di Ketil; la vignetta parte da x 36 se c'è "Annulla".
     - [x] Tavola approvata da GM, due frasi cambiate; `hand` e `hint_corner` esportati, misure mandate a DEV.
-    - [ ] **Prossimo passo:** quando DEV l'ha collegato, guardare i cinque momenti nel gioco a 270x480 e 270x585.
+    - [x] Cinque momenti guardati nel gioco (bbafa53) a 270x480 e 270x585, dito e mouse: a posto. Nuova `ui/hand_small` per "Rivedi il tutorial" nella pausa (il libro è già l'Edda perduta); scene `panel_pause*` con la riga nuova.
+    - [ ] Chiesto a DEV: a 270x480 la mano sulla carta della torre va 16 px più su, ora è tagliata; `hand_small` al posto del libro. Poi riguardare le due cose.
