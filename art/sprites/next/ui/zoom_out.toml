@@ -1,0 +1,8 @@
+# Farther from the tree.
+size = [12, 12]
+pivot = [6, 6]
+[parts.p]
+shapes = [["box", "6", 2,5,8,2]]
+[animations.idle]
+fps = 6
+frames = [[["p", 0, 0]]]

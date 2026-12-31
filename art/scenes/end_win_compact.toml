@@ -1,0 +1,209 @@
+# End of a level: whoever is left cheers, the reasons for the rubies come one by one and the total goes up.
+extends = ["_match"]
+size = [270, 480]
+origin = [3, -28]
+[anchors]
+hud = [0, 0]
+panel = [0, 386]
+[[object]]
+sprite = "viking_02"
+animation = "cheer"
+frame = 0
+at = [42, 353]
+[[object]]
+sprite = "viking_08"
+animation = "cheer"
+frame = 1
+at = [91, 353]
+[[object]]
+sprite = "viking_01"
+animation = "cheer"
+frame = 2
+at = [140, 353]
+[[object]]
+sprite = "viking_10"
+animation = "cheer"
+frame = 3
+at = [189, 353]
+[[object]]
+sprite = "viking_04"
+animation = "cheer"
+frame = 4
+at = [238, 353]
+[[object]]
+sprite = "viking_07"
+animation = "cheer"
+frame = 5
+at = [18, 373]
+[[object]]
+sprite = "viking_03"
+animation = "cheer"
+frame = 6
+at = [67, 373]
+[[object]]
+sprite = "viking_05"
+animation = "cheer"
+frame = 7
+at = [116, 373]
+[[object]]
+sprite = "viking_09"
+animation = "cheer"
+frame = 8
+at = [165, 373]
+[[object]]
+sprite = "viking_06"
+animation = "cheer"
+frame = 9
+at = [214, 373]
+[[ui]]
+anchor = "hud"
+plane = "k"
+rect = [0, -60, 270, 80]
+[[ui]]
+anchor = "hud"
+text = "37"
+at = [246, 6]
+align = "right"
+[[ui]]
+anchor = "hud"
+sprite = "ui/ruby"
+at = [255, 10]
+[[ui]]
+plane = "k"
+rect = [-6, 122, 282, 128]
+[[ui]]
+text = "VITTORIA!"
+scale = 2
+colour = "j"
+align = "centre"
+at = [135, 131]
+[[ui]]
+sprite = "ui/level_easy"
+at = [94, 159]
+[[ui]]
+text = "Fiordo di casa"
+font = "skald"
+at = [106, 155]
+[[ui]]
+sprite = "ui/viking"
+at = [48, 179]
+[[ui]]
+text = "10/10"
+at = [62, 176]
+colour = "6"
+[[ui]]
+text = "1 ogni 5"
+font = "skald"
+at = [118, 176]
+colour = "3"
+[[ui]]
+text = "+2"
+at = [214, 176]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 180]
+[[ui]]
+sprite = "ui/wave"
+at = [48, 197]
+[[ui]]
+text = "20/20"
+at = [62, 194]
+colour = "6"
+[[ui]]
+text = "1 ogni 5"
+font = "skald"
+at = [118, 194]
+colour = "3"
+[[ui]]
+text = "+4"
+at = [214, 194]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 198]
+[[ui]]
+sprite = "ui/coin"
+at = [48, 215]
+[[ui]]
+text = "34"
+at = [62, 212]
+colour = "6"
+[[ui]]
+text = "1 ogni 10"
+font = "skald"
+at = [118, 212]
+colour = "3"
+[[ui]]
+text = "+3"
+at = [214, 212]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 216]
+[[ui]]
+sprite = "ui/won"
+at = [48, 233]
+[[ui]]
+text = "Prima vittoria"
+font = "skald"
+at = [62, 230]
+[[ui]]
+text = "+4"
+at = [214, 230]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 234]
+[[ui]]
+anchor = "panel"
+plane = "k"
+rect = [0, 0, 270, 160]
+[[ui]]
+anchor = "panel"
+text = "+13"
+scale = 2
+colour = "j"
+at = [139, 15]
+align = "right"
+[[ui]]
+anchor = "panel"
+sprite = "ui/ruby_large"
+animation = "shine"
+frame = 1
+at = [152, 22]
+[[ui]]
+anchor = "panel"
+plane = "1"
+rect = [4, 44, 100, 36]
+[[ui]]
+anchor = "panel"
+text = "Riprova"
+font = "skald"
+at = [66, 59]
+align = "centre"
+[[ui]]
+anchor = "panel"
+plane = "j"
+rect = [108, 44, 158, 36]
+[[ui]]
+anchor = "panel"
+text = "Avanti"
+font = "skald"
+at = [194, 59]
+align = "centre"
+colour = "K"
+outline = ""
+[[ui]]
+anchor = "panel"
+sprite = "ui/retry"
+at = [32, 62]
+[[ui]]
+anchor = "panel"
+sprite = "ui/play"
+at = [160, 62]
+tint = "K"

@@ -1,4 +1,4 @@
-# The fjord has fallen: an empty shore, one ruby for having passed wave 5, retry in gold.
+# The fjord has fallen: an empty shore, but waves and coins still give rubies; retry in gold.
 extends = ["_match"]
 size = [270, 585]
 origin = [3, 42]
@@ -11,7 +11,7 @@ plane = "k"
 rect = [0, -60, 270, 80]
 [[ui]]
 anchor = "hud"
-text = "20"
+text = "23"
 at = [246, 6]
 align = "right"
 [[ui]]
@@ -20,39 +20,99 @@ sprite = "ui/ruby"
 at = [255, 10]
 [[ui]]
 plane = "k"
-rect = [-6, 176, 282, 74]
+rect = [-6, 164, 282, 110]
 [[ui]]
 text = "FIORDO CADUTO"
 scale = 2
 colour = "6"
 align = "centre"
-at = [135, 190]
+at = [135, 173]
 [[ui]]
 sprite = "ui/level_medium"
-at = [60, 229]
+at = [94, 201]
 [[ui]]
 text = "Fiordo di casa"
 font = "skald"
-at = [76, 225]
+at = [112, 197]
+[[ui]]
+sprite = "ui/viking"
+at = [48, 221]
+dim = true
+[[ui]]
+text = "0/10"
+at = [62, 218]
+colour = "2"
+[[ui]]
+text = "1 ogni 5"
+font = "skald"
+at = [118, 218]
+colour = "2"
+[[ui]]
+text = "+0"
+at = [214, 218]
+align = "right"
+colour = "2"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 222]
+dim = true
 [[ui]]
 sprite = "ui/wave"
-at = [178, 228]
+at = [48, 239]
 [[ui]]
-text = "7/10"
-at = [189, 225]
+text = "12/20"
+at = [62, 236]
+colour = "6"
+[[ui]]
+text = "1 ogni 5"
+font = "skald"
+at = [118, 236]
+colour = "3"
+[[ui]]
+text = "+2"
+at = [214, 236]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 240]
+[[ui]]
+sprite = "ui/coin"
+at = [48, 257]
+[[ui]]
+text = "14"
+at = [62, 254]
+colour = "6"
+[[ui]]
+text = "1 ogni 10"
+font = "skald"
+at = [118, 254]
+colour = "3"
+[[ui]]
+text = "+1"
+at = [214, 254]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 258]
 [[ui]]
 anchor = "panel"
 plane = "k"
 rect = [0, 0, 270, 160]
 [[ui]]
 anchor = "panel"
-sprite = "ui/wave"
-at = [124, 21]
+text = "+3"
+scale = 2
+colour = "j"
+at = [139, 15]
+align = "right"
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby_large"
-animation = "idle"
-at = [146, 22]
+animation = "shine"
+frame = 1
+at = [152, 22]
 [[ui]]
 anchor = "panel"
 plane = "1"

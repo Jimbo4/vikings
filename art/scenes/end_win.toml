@@ -1,4 +1,4 @@
-# End of a level: the vikings left on the shore cheer, the rubies land one by one, each beside its reason.
+# End of a level: whoever is left cheers, the reasons for the rubies come one by one and the total goes up.
 extends = ["_match"]
 size = [270, 585]
 origin = [3, 42]
@@ -61,7 +61,7 @@ plane = "k"
 rect = [0, -60, 270, 80]
 [[ui]]
 anchor = "hud"
-text = "24"
+text = "37"
 at = [246, 6]
 align = "right"
 [[ui]]
@@ -70,55 +70,112 @@ sprite = "ui/ruby"
 at = [255, 10]
 [[ui]]
 plane = "k"
-rect = [-6, 176, 282, 74]
+rect = [-6, 164, 282, 128]
 [[ui]]
 text = "VITTORIA!"
 scale = 2
 colour = "j"
 align = "centre"
-at = [135, 190]
+at = [135, 173]
 [[ui]]
 sprite = "ui/level_easy"
-at = [66, 229]
+at = [94, 201]
 [[ui]]
 text = "Fiordo di casa"
 font = "skald"
-at = [80, 225]
+at = [106, 197]
 [[ui]]
 sprite = "ui/viking"
-at = [176, 228]
+at = [48, 221]
 [[ui]]
 text = "10/10"
-at = [187, 225]
+at = [62, 218]
+colour = "6"
+[[ui]]
+text = "1 ogni 5"
+font = "skald"
+at = [118, 218]
+colour = "3"
+[[ui]]
+text = "+2"
+at = [214, 218]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 222]
+[[ui]]
+sprite = "ui/wave"
+at = [48, 239]
+[[ui]]
+text = "20/20"
+at = [62, 236]
+colour = "6"
+[[ui]]
+text = "1 ogni 5"
+font = "skald"
+at = [118, 236]
+colour = "3"
+[[ui]]
+text = "+4"
+at = [214, 236]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 240]
+[[ui]]
+sprite = "ui/coin"
+at = [48, 257]
+[[ui]]
+text = "34"
+at = [62, 254]
+colour = "6"
+[[ui]]
+text = "1 ogni 10"
+font = "skald"
+at = [118, 254]
+colour = "3"
+[[ui]]
+text = "+3"
+at = [214, 254]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 258]
+[[ui]]
+sprite = "ui/won"
+at = [48, 275]
+[[ui]]
+text = "Prima vittoria"
+font = "skald"
+at = [62, 272]
+[[ui]]
+text = "+4"
+at = [214, 272]
+align = "right"
+colour = "6"
+[[ui]]
+sprite = "ui/ruby"
+at = [224, 276]
 [[ui]]
 anchor = "panel"
 plane = "k"
 rect = [0, 0, 270, 160]
 [[ui]]
 anchor = "panel"
-sprite = "ui/won"
-at = [88, 22]
-[[ui]]
-anchor = "panel"
-sprite = "ui/ruby_large"
-animation = "idle"
-at = [108, 22]
-[[ui]]
-anchor = "panel"
-sprite = "ui/ruby_large"
-animation = "idle"
-at = [126, 22]
-[[ui]]
-anchor = "panel"
-sprite = "ui/ruby_large"
-animation = "idle"
-at = [144, 22]
+text = "+13"
+scale = 2
+colour = "j"
+at = [139, 15]
+align = "right"
 [[ui]]
 anchor = "panel"
 sprite = "ui/ruby_large"
 animation = "shine"
 frame = 1
-at = [162, 22]
+at = [152, 22]
 [[ui]]
 anchor = "panel"
 plane = "1"

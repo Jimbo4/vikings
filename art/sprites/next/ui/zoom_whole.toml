@@ -1,0 +1,14 @@
+# The whole tree in the window: a small tree between the corners of a frame.
+size = [18, 18]
+pivot = [9, 9]
+[parts.corner]
+shapes = [["box", "6", 1,1,5,2], ["box", "6", 1,1,2,5]]
+[parts.corner_low]
+shapes = [["box", "6", 1,15,5,2], ["box", "6", 1,12,2,5]]
+[parts.trunk]
+shapes = [["box", "o", 8,10,2,4]]
+[parts.crown]
+shapes = [["oval", "C", 9,7.5, 4.5,3.5], ["on_box", "B", 4,9,10,3]]
+[animations.idle]
+fps = 6
+frames = [[["corner", 0, 0], ["corner", 0, 0, "flip"], ["corner_low", 0, 0], ["corner_low", 0, 0, "flip"], ["trunk", 0, 0], ["crown", 0, 0]]]

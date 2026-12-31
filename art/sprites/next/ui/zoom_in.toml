@@ -1,0 +1,8 @@
+# Closer to the tree. Without colour of its own, so it can be dimmed at the end of the range.
+size = [12, 12]
+pivot = [6, 6]
+[parts.p]
+shapes = [["box", "6", 5,2,2,8], ["box", "6", 2,5,8,2]]
+[animations.idle]
+fps = 6
+frames = [[["p", 0, 0]]]

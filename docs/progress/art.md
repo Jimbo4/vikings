@@ -130,3 +130,7 @@
     - [x] Guardato nel gioco con `--next` (73a9a48) a 270x585 e 270x480: segni, cambio dei posti, prezzi. `block` dei tappi ridisegnato con onde chiare: in viola si perdeva nell'ululato.
     - [x] Bevuta riguardata dopo i ritocchi di DEV (81fc29f): niente freccia davanti alla bottiglia, la runa resta visibile. Gruppo Y finito per ART; suoni mai ascoltati.
 14. [x] **Rive non edificabili ai livelli 1 e 2** (2dfb59e), guardate nel gioco: massi e ciliegi contro prato, pini e montagne contro neve liscia, si capisce. I blocchi invernali bassi 2x1 e 1x2 si ripetevano: ora hanno quattro varianti diverse (`_winter_low`). Chiesto a DEV un fondo scuro sotto il numero dell'ondata, che sulla neve si perde.
+15. [ ] **Gruppo AA (D-067, fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
+    - [x] Riepilogo dei rubini: scene `end_win`, `end_loss` e le `_compact` a 270x480. Righe icona, numero, "1 ogni N", rubini; il totale sale sopra i pulsanti. Una riga ogni 0,4 s, un tocco le mostra tutte.
+    - [x] Yggdrasil a 0,75 (vista intera a 270x480), 1 (vista intera a 270x585) e 2; bozze `ui/zoom_out`, `zoom_in`, `zoom_whole` in `sprites/next`. Bordo: 48 px di notte oltre l'albero, poi torna indietro.
+    - [ ] **Prossimo passo:** tavola mandata a GM (`art/build/sheet_aa.png`); dopo il sì `git mv` delle tre icone fuori da `next`, esportazione, istruzioni a DEV, regole in `STYLE.md`.
