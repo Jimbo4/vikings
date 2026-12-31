@@ -42,11 +42,13 @@
 
 - X1, tattica "tutto all'ingresso": `qa/reports/m2-entrance.md`. Stili nuovi `entrance`, `entrance_first`, `spread`.
 
+- Gruppo X: `qa/reports/m2-group-x.md`, mappe 1 e 2 corrette e valori nuovi. Il bot conosce gli ingressi; stile nuovo `confluence`.
+
 ## In corso
-Gruppo X: adeguo il bot agli ingressi multipli.
+Niente. Prossimo giro: W e Y insieme.
 
 ## Prossimo passo
-- [ ] Gruppo X, dopo il passo 3 di DEV: un giro solo sulle mappe nuove, con gli stili `entrance`, `entrance_first` e "confluenza" (tutto dove i percorsi si uniscono, da scrivere) tra quelli fissi.
+- [ ] Gruppo Y (D-063) insieme a W, con `play.gd --next`: i bot devono comprare e versare pozioni (`pour` quando `state.potion` non è vuoto). In `state.rafts` un posto comprato vale `""`.
 - [ ] Gruppo W: insegnare al bot Ragnarok (`nova`, `tower.charge`) e il piccolo kraken (`in_water`) prima del giro; oggi li ignora perché non sono sbloccati. Misurare anche Laguz con due Raidho sul piccolo kraken: i colpi tornano più fitti della pausa di 1 secondo tra due spinte.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
