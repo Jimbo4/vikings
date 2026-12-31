@@ -128,7 +128,8 @@ func _build_and_buy() -> void:
 	_check(state.towers.size() == 1, "tower dragged again")
 	var move: Dictionary = _raft_move()
 	var card: String = "raft_" + state.rafts[0]
-	for i: int in move["rotation"]:
+	# The first touch on the card chooses it, the next ones turn it.
+	for i: int in move["rotation"] + 1 if move["rotation"] > 0 else 0:
 		await _press(card)
 	var middle := Vector2.ZERO
 	var cells: Array[Vector2i] = SimCommands.raft_cells(state, 0, move["cell"], move["rotation"])
@@ -138,6 +139,7 @@ func _build_and_buy() -> void:
 	var cost: int = _battle.simulation.raft_cost(0)
 	await _drag(card, middle, "raft")
 	_check(state.rafts_bought == 1 and state.gold == gold - cost, "raft dragged and paid")
+	_check(cells.all(func(cell: Vector2i) -> bool: return state.grid.has_raft(cell)), "raft turned %d times where it was meant" % move["rotation"])
 
 
 func _play_controls() -> void:

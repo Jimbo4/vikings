@@ -51,6 +51,7 @@
 Niente.
 
 ## Prossimo passo
+- [ ] Gruppo AD, a gruppo finito e quando GM avvisa: posa con due tocchi (carta, poi campo), da aggiungere a `real_launch.gd`, che oggi prova solo il trascinamento e la rotazione dalla carta.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
