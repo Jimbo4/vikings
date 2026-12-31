@@ -1,12 +1,12 @@
-# The howl of the wolf cub: towers within a cell and a half go off. The last frame is 48 px from the middle.
+# The howl of the wolf cub: towers within two cells go off (D-062). The last frame is 64 px from the middle.
 generator = "effects.sound_wave"
-pivot = [52, 52]
+pivot = [68, 68]
 [lint]
 outline = "a wave has no ink edge"
 [params]
-size = 104
-first = 12
-growth = 6
+size = 136
+first = 16
+growth = 8
 steps = 7
 arcs = 7
 fps = 18

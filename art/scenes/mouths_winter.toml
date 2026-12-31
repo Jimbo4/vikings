@@ -1,4 +1,4 @@
-# The side mouth opens: both are in use. Below, the wolf cub howls and two towers go off (D-061).
+# The side mouth opens: both are in use. Defeated, the wolf cub howls and the towers within two cells go off (D-061, D-062).
 world = "winter"
 phase = 0
 float = "slab"
@@ -6,26 +6,26 @@ fjord = [
   "X...XXXXXXX",
   "X...XXXXXXX",
   "X.E.XXXXXXX",
-  "X...XXXXXXX",
-  "XR...XXXXXX",
-  "R..R.RXXXXX",
-  "R.RR.RXXRRR",
-  "R.R..RXX..E",
-  "R...RRXX.RR",
-  "RR.RRRXR..R",
-  "R..RRRRRR.R",
-  "R.R...RR..R",
-  "R.RRR....RR",
-  "R.....RR..R",
-  "RRRR.RRRR.R",
-  "XXR.......X",
-  "XXXR.S.RXXX",
+  "XR..RRRRRRX",
+  "XR....R...R",
+  "R..R.R..R.E",
+  "R.RR.R.RR.R",
+  "R.RR.R..R.R",
+  "R..R.RR...R",
+  "R....R....R",
+  "R..R...R.RR",
+  "R.RR.RRR..R",
+  "R.RRRRRRR.R",
+  "R..RRRR...R",
+  "X....RRR.RX",
+  "X........RX",
+  "XSSRXXXRSSX",
 ]
 size = [270, 454]
 origin = [3, -18]
 [[object]]
 sprite = "winter/gate"
-cell = [9.75, 7]
+cell = [9.75, 5]
 animation = "open"
 frame = 4
 [[object]]
@@ -36,45 +36,45 @@ frame = 2
 z = 99
 [[object]]
 sprite = "effects/mouth_mark"
-cell = [9.9, 7]
+cell = [9.75, 5]
 animation = "side"
 frame = 2
 z = 99
 flip = true
 [[object]]
 sprite = "towers/archer"
-cell = [2, 6]
+cell = [3, 6]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/spearman"
-cell = [5, 10]
+cell = [5, 7]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/stone_idol"
-cell = [4, 10]
+cell = [3, 8]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/spearman"
-cell = [8, 8]
+cell = [8, 6]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
-sprite = "enemies/wolf_cub"
-cell = [4, 11]
-animation = "pose"
-frame = 4
+sprite = "effects/wolf_cub_last"
+cell = [4, 8.6]
+animation = "last"
+frame = 5
 [[object]]
 sprite = "effects/howl_wave"
-cell = [4, 11]
+cell = [4, 8.6]
 animation = "play"
-frame = 5
+frame = 6
 [[object]]
 sprite = "enemies/wolf_cub"
 cell = [2, 4]

@@ -2,29 +2,29 @@
 world = "spring"
 phase = 0
 fjord = [
-  "X...XXXXX.X",
-  "X...XXXXX.X",
-  "X.E.XXXXXEX",
-  "X...XXXXX.X",
-  "XR...XXXX.X",
-  "R..R.XXX..R",
-  "R.RR.XXX.RR",
-  "R.R..RXX..R",
-  "R...RRXXR.R",
-  "RR.RRRXX..R",
-  "R..RRR.R.RR",
-  "R.R.......R",
-  "R.RR.RRRR.R",
-  "R....R....R",
-  "RRRR...RRRR",
-  "XRR..R..RRX",
-  "XXXR.S.RXXX",
+  "X...XXXX.XX",
+  "X...XXXX.XX",
+  "X.E.XXXXEXX",
+  "X...RXXR..X",
+  "X...RXRR..X",
+  "RR.RRRR...R",
+  "R..RXR..R.R",
+  "R..RRRR...R",
+  "R...RRRR..R",
+  "R.R..R....R",
+  "R.RR...R.RR",
+  "R.RR..RR..R",
+  "R...RRRRR.R",
+  "R..RR.....R",
+  "XR....RR..X",
+  "XR..RRRR..X",
+  "XSSRXXXRSSX",
 ]
 size = [270, 454]
 origin = [3, -18]
 [[object]]
 sprite = "spring/gate"
-cell = [9, 2.5]
+cell = [8, 2.5]
 animation = "closed"
 frame = 0
 [[object]]
@@ -35,25 +35,25 @@ frame = 2
 z = 99
 [[object]]
 sprite = "towers/spearman"
-cell = [3, 7]
+cell = [3, 5]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/archer"
-cell = [2, 6]
+cell = [5, 7]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/stone_idol"
-cell = [7, 10]
+cell = [6, 11]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/spearman"
-cell = [9, 5]
+cell = [8, 6]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
@@ -99,7 +99,7 @@ frame = 0
 at = [247, 415]
 [[ui]]
 sprite = "wave"
-at = [225, 68]
+at = [201, 68]
 [[ui]]
 text = "5"
-at = [235, 64]
+at = [211, 64]

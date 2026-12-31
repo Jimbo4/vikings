@@ -1,30 +1,30 @@
-# Two mouths are open, the third is closed by cooling lava; the werewolf shows the cub how it is done (D-061).
+# Two mouths are open, the third is closed by cooling lava; the werewolf and two cubs (D-061).
 world = "volcano"
 phase = 1
 fjord = [
   "XXXX...XXXX",
   "XXXX...XXXX",
   "XXXX.E.XXXX",
-  "XXXX...XXXX",
-  "XRRXR.RXRRX",
-  "E..RR.RR..X",
-  "XR.RR.RR..E",
-  "R..RR.RR..R",
-  "R.RRPPPRR.R",
-  "R.RPPPPPR.R",
-  "R.RRPPPRR.R",
-  "R..RRPRR..R",
-  "RR.......RR",
-  "R...RRR...R",
-  "R.RRRRRRR.R",
-  "R....R....R",
-  "XXR..S..RXX",
+  "XRRX...XRXX",
+  "E..R...RX.X",
+  "R..R...X..E",
+  "R..XPPPR..R",
+  "R..RPPPR..R",
+  "R..RPPPX..R",
+  "R..RPPPR..R",
+  "RR..PPP...R",
+  "R..RXXX...R",
+  "R..RXX..XRR",
+  "R..RXXR..RR",
+  "R.RRRRRR..R",
+  "X.........X",
+  "XSSRXXXRSSX",
 ]
 size = [270, 454]
 origin = [3, -18]
 [[object]]
 sprite = "volcano/gate"
-cell = [9.75, 6]
+cell = [9.75, 5]
 animation = "closed"
 frame = 0
 [[object]]
@@ -35,31 +35,31 @@ frame = 2
 z = 99
 [[object]]
 sprite = "effects/mouth_mark"
-cell = [0, 5]
+cell = [0.25, 4]
 animation = "side"
 frame = 2
 z = 99
 [[object]]
 sprite = "towers/spearman"
-cell = [4, 6]
+cell = [3, 5]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/archer"
-cell = [6, 5]
+cell = [7, 4]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/catapult"
-cell = [1, 9]
+cell = [3, 8]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
 [[object]]
 sprite = "towers/stone_idol"
-cell = [6, 13]
+cell = [6, 14]
 animation = "idle_1"
 frame = 0
 offset = [0, 5]
@@ -71,11 +71,11 @@ frame = 5
 [[object]]
 sprite = "enemies/wolf_cub"
 cell = [5, 3.9]
-animation = "pose"
+animation = "down"
 frame = 2
 [[object]]
 sprite = "enemies/wolf_cub"
-cell = [8, 5.6]
+cell = [8, 6]
 animation = "up"
 frame = 0
 [[object]]
@@ -120,7 +120,7 @@ frame = 0
 at = [247, 415]
 [[ui]]
 sprite = "wave"
-at = [240, 153]
+at = [240, 129]
 [[ui]]
 text = "9"
-at = [250, 149]
+at = [250, 125]

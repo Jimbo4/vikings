@@ -1,0 +1,24 @@
+# The wolf cub is defeated (D-062) and leaves like a great actor: paw on the brow, the howl from frame 3, belly up, glug,
+# and the glasses float a little longer than he does.
+extends = "../_wolf_cub"
+[animations.last]
+fps = 10
+loop = false
+frames = [
+  [["foam", 0, 0], ["torso", 0, 1], ["ear", -4, 1], ["ear", 4, 1, "flip"], ["skull", -4, 1], ["shades", -4, 2], ["snout", -4, 2], ["wail", -4, 2], ["swoon", 0, 1], ["brow", 0, 1], ["heart", 0, 1], ["front", 0, 0]],
+  [["foam", 0, 0], ["torso", 0, -1], ["ear", -4, -1], ["ear", 4, -1, "flip"], ["skull", -4, -1], ["shades", -4, 0], ["snout", -4, 0], ["wail", -4, 0], ["swoon", 0, -1], ["brow", 0, -1], ["heart", 0, -1], ["front", 0, 0]],
+  [["foam", 0, 0], ["torso", 0, -1], ["ear", -4, -1], ["ear", 4, -1, "flip"], ["skull", -4, -1], ["shades", -4, 0], ["snout", -4, 0], ["wail", -4, 0], ["swoon", 0, -1], ["brow", 0, -1], ["heart", 0, -1], ["front", 0, 0]],
+  [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 2], ["howling", 0, 2], ["shades_howl", 0, 2], ["front", -2, 0]],
+  [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 0], ["howling", 0, 0], ["shades_howl", 0, 0], ["front", -2, 0], ["note", 0, 0]],
+  [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 1], ["howling", 0, 1], ["shades_howl", 0, 1], ["front", -2, 0], ["note", 0, 0]],
+  [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 0], ["howling", 0, 0], ["shades_howl", 0, 0], ["front", -2, 0], ["note", 0, 0]],
+  [["ripple", 0, 0], ["leg", 0, -3], ["leg", 9, -3], ["flat", 0, -3], ["ear_flat_back", 0, -3], ["head_flat", 0, -3], ["shades_flat", 0, -3]],
+  [["foam", 0, 0], ["leg", 0, 0, "wet"], ["leg", 9, 0, "wet"], ["flat", 0, 0, "wet"], ["ear_flat_back", 0, 0, "wet"], ["head_flat", 0, 0, "wet"], ["shades_flat", 0, 0, "wet"], ["front", 0, 0]],
+  [["foam", 0, 0], ["leg", 0, 0, "wet"], ["leg", 9, 0, "wet"], ["flat", 0, 0, "wet"], ["ear_flat_back", 0, 0, "wet"], ["head_flat", 0, 0, "wet"], ["shades_flat", 0, 0, "wet"], ["front", 0, 0]],
+  [["ripple", 0, 0], ["leg", 0, 6, "wet"], ["leg", 9, 6, "wet"], ["flat", 0, 6, "wet"], ["ear_flat_back", 0, 6, "wet"], ["head_flat", 0, 6, "wet"], ["shades_flat", 0, 6, "wet"]],
+  [["ripple", 0, 0], ["shades", 0, 13]],
+  [["ripple", 0, 0], ["shades", 0, 12]],
+  [["ripple", 0, 0], ["shades", 0, 13]],
+  [["ring", 0, 0], ["shades", 0, 17, "wet"]],
+  [["ring", 0, 0]],
+]
