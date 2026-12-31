@@ -43,7 +43,7 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 ## 2. Già previste
 | N. | Attività | Stato |
 |---|---|---|
-| D2 | Accessibilità (gruppo AD in `m2.md`): posa con due tocchi in uscita con Elefante Rosa; poi testo più grande e daltonismo (U-04, 05, 12) | in corso, DEV e ART |
+| D2 | Accessibilità (gruppo AD in `m2.md`), tavole di ART approvate (`sheet_ad_1`-`4`): posa con due tocchi in uscita con Elefante Rosa; testo grande e i quattro punti del daltonismo nella versione dopo (U-04, 05, 12) | in corso, DEV e ART |
 | D4 | Codice delle scoperte dell'Edda da scambiare con gli amici | da fare |
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
