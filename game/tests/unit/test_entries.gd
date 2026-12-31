@@ -101,3 +101,10 @@ func _sorted(cells: Array) -> Array:
 	var result: Array = cells.duplicate()
 	result.sort()
 	return result
+
+
+func test_the_edda_has_no_gates() -> void:
+	var s: SimState = _match(1).state
+	equal(Gate.all_of(s).size(), 3, "in a match")
+	s.phase = SimState.PHASE_LAB
+	equal(Gate.all_of(s).size(), 0, "in a picture")

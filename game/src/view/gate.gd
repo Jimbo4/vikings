@@ -16,9 +16,11 @@ var pos: Vector2
 var opened_at: float = INF
 
 
-## One for each entry that is still closed.
+## One for each entry that is still closed, none in the pictures of the Edda.
 static func all_of(s: SimState) -> Array[Gate]:
 	var gates: Array[Gate] = []
+	if s.phase == SimState.PHASE_LAB:
+		return gates
 	for i: int in s.grid.entries.size():
 		if not SimEntries.is_open(s, i):
 			var gate := Gate.new()
