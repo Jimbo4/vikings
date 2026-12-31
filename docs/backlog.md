@@ -7,7 +7,7 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-Online: **26.12.31 Gufo** (c49c71a). Storia in `versions.md`.
+Online: **26.12.31 Riccio** (8271b3f). Storia in `versions.md`.
 
 ## 1. In corso
 | N. | Attività | Chi | Stato |
@@ -42,8 +42,8 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 ## 2. Già previste
 | N. | Attività | Stato |
 |---|---|---|
-| D1 | Tutorial (gruppo AC): in uscita con Riccio. Restano due correzioni: mano tagliata sugli schermi bassi (270x480), manina al posto del libro in "Rivedi il tutorial" | in corso, DEV e ART |
-| D2 | Accessibilità: posa con due tocchi, testo regolabile, volumi separati, daltonismo (U-04, 05, 10, 12) | da fare |
+| D1 | Tutorial (gruppo AC): online con Riccio, correzioni in uscita con Talpa | in uscita |
+| D2 | Accessibilità: posa con due tocchi, testo più grande, daltonismo (U-04, 05, 12): gruppo AD in `m2.md` | in corso, DEV e ART |
 | D4 | Codice delle scoperte dell'Edda da scambiare con gli amici | da fare |
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
