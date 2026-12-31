@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bon80siyyvp10"
+path="res://.godot/imported/skald_large.fnt-34ba6c520e84817a93fd2cc6559ace4e.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/skald_large.fnt"
+dest_files=["res://.godot/imported/skald_large.fnt-34ba6c520e84817a93fd2cc6559ace4e.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -8,7 +8,7 @@ from .canvas import Canvas
 ABOVE = 3  # rows over the cap line, for accents on capitals
 CAPS = {"saga": 7, "skald": 7, "skald_large": 10}
 BELOW = {"saga": 2, "skald": 2, "skald_large": 3}  # rows under the baseline
-NAMES = ("saga", "skald")  # those that the game has
+NAMES = tuple(CAPS)
 ACCENTS = {"grave": ["#.", ".#"], "acute": [".#", "#."], "dots": ["#.#", "..."], "ring": [".#.", "#.#", ".#."]}
 
 

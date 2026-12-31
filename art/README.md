@@ -73,7 +73,7 @@ Un segno vale un ottavo, sei fanno una battuta: `D4` nota, `.` tieni, `-` pausa,
 | `palette.toml` | Tutti i colori, ognuno con una lettera |
 | `sprites/<categoria>/<id>.toml` | Un file per sprite; il nome è l'ID usato dal gioco |
 | `scenes/*.toml` | Schermate finte composte con gli sprite veri. `extends` unisce le parti condivise (`_*.toml`), `level` prende la mappa dal gioco. In `ui`, `line = [x0, y0, x1, y1]` è una linea di 2 px (`thick`), a punti con `step`, curva con un punto in più in mezzo che la attira; la tabella `turn` mostra una pagina che gira verso un'altra scena |
-| `fonts/*.txt` | Caratteri disegnati a griglia: `saga` (titoli e numeri), `skald` (frasi). `~ à a grave` compone una lettera accentata |
+| `fonts/*.txt` | Caratteri disegnati a griglia: `saga` (titoli e numeri), `skald` (frasi), `skald_large` (le stesse frasi con il testo grande). `~ à a grave` compone una lettera accentata |
 | `sizes.toml` | Classi di grandezza |
 | `export.toml` | `hold`: simboli da non esportare finché QA non li controlla |
 | `pix/` | Lo strumento; `pix/gen/` contiene terreno, rune e altri pezzi generati |

@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://muj0lhr8eewi"
+path="res://.godot/imported/skald_large_outline.fnt-f067ee80df26203befff372e4eca6337.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/skald_large_outline.fnt"
+dest_files=["res://.godot/imported/skald_large_outline.fnt-f067ee80df26203befff372e4eca6337.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -1,6 +1,6 @@
 # Crediti
 
-Tutta la grafica di Next Stop Valhalla è originale: sprite, animazioni, interfaccia, logo e i caratteri `saga` e `skald`. I sorgenti sono in `art/`, i file in `game/assets/` si rigenerano con `uv run pix build`.
+Tutta la grafica di Next Stop Valhalla è originale: sprite, animazioni, interfaccia, logo e i caratteri `saga`, `skald` e `skald_large`. I sorgenti sono in `art/`, i file in `game/assets/` si rigenerano con `uv run pix build`.
 
 Anche suoni e musica sono originali: li genera `uv run snd build` dai testi in `art/sounds/` e `art/music/`.
 
