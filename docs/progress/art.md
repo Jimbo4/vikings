@@ -127,5 +127,6 @@
     - [x] Posto vuoto ("?" e bandierina, come le torri non estratte), cambio dei tre posti, prezzo della torre che sale. Scene `bazaar`, `bazaar_empty`: usano la mappa 1 con le rive non edificabili, da riallineare quando DEV la mette su main.
     - [x] Tavola approvata da GM; bottiglie strette a 18 px: 6 px d'aria dal prezzo accanto, 4 dal proprio.
     - [x] Suoni in `sounds/potions.toml`, con i nomi degli eventi: `bazaar_changed`, `potion_poured`, `tower_unmoved`. Esportato tutto.
-    - [ ] Quando DEV l'ha collegato: guardarlo nel gioco con `--next`.
+    - [x] Guardato nel gioco con `--next` (73a9a48) a 270x585 e 270x480: segni, cambio dei posti, prezzi. `block` dei tappi ridisegnato con onde chiare: in viola si perdeva nell'ululato.
+    - [ ] Chiesto a DEV: niente freccia del potenziamento mentre la torre beve, e la runa dentro la bottiglia che si inclina. Poi riguardare la bevuta.
 14. [x] **Rive non edificabili ai livelli 1 e 2** (2dfb59e), guardate nel gioco: massi e ciliegi contro prato, pini e montagne contro neve liscia, si capisce. I blocchi invernali bassi 2x1 e 1x2 si ripetevano: ora hanno quattro varianti diverse (`_winter_low`). Chiesto a DEV un fondo scuro sotto il numero dell'ondata, che sulla neve si perde.

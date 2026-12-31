@@ -1,13 +1,17 @@
-# A tower that nobody can switch off: a big plug of wax on each side. `block`: a howl bounces off.
-size = [48, 56]
-pivot = [24, 36]
+# A tower that nobody can switch off: a big plug of wax on each side.
+# `block`: a howl bounces off, in pale waves that go back out. Not in the colour of the howl, or they get lost in it.
+size = [72, 56]
+pivot = [36, 36]
 [lint]
 detail = "plugs"
 [parts.plug]
-shapes = [["box", "q", 2,15,4,12], ["box", "q", 6,18,5,6], ["on_box", "p", 2,23,9,5]]
-[parts.note]
-outline = ""
-shapes = [["box", "V", 0,16,2,10], ["box", "b", 3,18,2,6]]
+shapes = [["box", "q", 14,15,4,12], ["box", "q", 18,18,5,6], ["on_box", "p", 14,23,9,5]]
+[parts.near]
+shapes = [["box", "6", 9,17,2,8], ["box", "6", 10,14,2,3], ["box", "6", 10,25,2,3]]
+[parts.far]
+shapes = [["box", "6", 4,16,2,10], ["box", "6", 5,12,2,4], ["box", "6", 5,26,2,4]]
+[parts.last]
+shapes = [["box", "7", 1,17,2,8]]
 [animations.idle]
 fps = 1
 frames = [[["plug", 0, 0], ["plug", 0, 0, "flip"]]]
@@ -15,8 +19,11 @@ frames = [[["plug", 0, 0], ["plug", 0, 0, "flip"]]]
 fps = 12
 loop = false
 frames = [
-  [["plug", 1, 0], ["plug", -1, 0, "flip"], ["note", 0, 0]],
-  [["plug", -1, 0], ["plug", 1, 0, "flip"], ["note", 0, 0, "flip"]],
-  [["plug", 1, 0], ["plug", -1, 0, "flip"], ["note", 0, 0]],
+  [["plug", 2, 0], ["plug", -2, 0, "flip"]],
+  [["plug", 2, 0], ["plug", -2, 0, "flip"], ["near", 0, 0], ["near", 0, 0, "flip"]],
+  [["plug", -1, 0], ["plug", 1, 0, "flip"], ["near", 0, 0], ["near", 0, 0, "flip"], ["far", 0, 0], ["far", 0, 0, "flip"]],
+  [["plug", 1, 0], ["plug", -1, 0, "flip"], ["near", 0, 0], ["near", 0, 0, "flip"], ["far", 0, 0], ["far", 0, 0, "flip"]],
+  [["plug", 0, 0], ["plug", 0, 0, "flip"], ["far", 0, 0], ["far", 0, 0, "flip"]],
+  [["plug", 0, 0], ["plug", 0, 0, "flip"], ["last", 0, 0], ["last", 0, 0, "flip"]],
   [["plug", 0, 0], ["plug", 0, 0, "flip"]],
 ]
