@@ -15,3 +15,4 @@ Registro di ciò che è uscito su https://jimbo4.github.io/vikings/ (D-059). Lo 
 | **26.12.31 Procione** | e64c984 | Tre mappe nuove con più ingressi e due approdi, Lupetto, lupo mannaro in tutti i livelli, valori ritarati |
 | **26.12.31 Scoiattolo** | f3ba54b | Bazar con posti che cambiano a ogni round e quattro pozioni, torri uguali sempre più care, Yggdrasil a forma d'albero, Ragnarok, piccolo kraken, difficile ritarato sui talenti |
 | **26.12.31 Lontra** | 4f611ae | La prima mossa è libera: zattere e lastre anche senza torri |
+| **26.12.31 Bradipo** | 0d956a2 | Boss con il 25% di vita in meno rispetto a Procione e 20% più lenti; le spinte non si perdono più |

@@ -7,12 +7,11 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-Online: **26.12.31 Lontra** (4f611ae). Storia in `versions.md`.
+Online: **26.12.31 Bradipo** (0d956a2). Storia in `versions.md`.
 
 ## 1. In corso
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| Z1 | Spinte: più Raidho insieme a Laguz tolgono spinta (20 casi su 9 torri), contro G-05. Approvato (D-066): la spinta arrivata nella pausa aspetta. Poi QA rimisura Laguz | DEV, QA | su main (fbd79a7), QA misura; esce con Bradipo |
 | Z2 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
 ## 1 bis. Feedback dell'utente su Procione, 31/12/2026
@@ -28,7 +27,6 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AA2 | Boss: vita -25% rispetto a Procione, più lenti; nemici comuni di fine partita un po' più robusti. Esce per primo, come "Bradipo" | DEV, QA | in corso |
 | AA3 | In battaglia si compra e si fa tutto, zattere comprese | DEV | da fare |
 | AA4 | Riepilogo dei rubini a fine livello e nuova economia di Yggdrasil | DEV, ART, QA | da fare; tavola di ART approvata (`sheet_aa`) |
 | AA5 | Yggdrasil: si trascina in ogni direzione e si ingrandisce | DEV, ART | da fare; tavola di ART approvata (`sheet_aa`) |
@@ -41,7 +39,8 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AB1 | Difficile: vita 2.4 / 2.4 / 2.1 (era 2.9 / 2.95 / 2.45), boss compresi (D-068). Esce per prima, come "Volpe" | DEV | in corso |
+| AB1 | Difficile: 2.4 / 2.4 / 2.1 non basta (l'inesperto con 25 rubini vince 15 / 10 / 0%); QA cerca i valori per il 20-35% (D-068). Medio: nemici comuni delle ondate 15-20 più robusti (D-069). Esce come "Volpe" | QA, DEV | in corso |
+| AB4 | Rimisurare Laguz con le spinte nuove (D-066) | QA | da fare |
 | AB2 | Popup con le novità toccando il nome della versione; testi di GM in `game/changelog.json` | DEV | in corso |
 | AB3 | Confronto tra il bot esperto e una persona: abbassare il riferimento di QA per il difficile | QA | da fare |
 

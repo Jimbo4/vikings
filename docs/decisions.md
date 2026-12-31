@@ -484,3 +484,8 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - Vita a difficile da 2.9 / 2.95 / 2.45 a **2.4 / 2.4 / 2.1**; i boss scendono insieme, ma mai sotto quelli del medio.
 - I traguardi di D-065 erano per il bot esperto, che posa e fonde meglio di una persona. Nuovo riferimento con circa 25 rubini: bot esperto 80-95%, e il **bot inesperto** deve poter vincere, circa 20-35%. Il parere dell'utente vale più di entrambi.
 - **Novità nel gioco:** un tocco sul nome della versione apre un riquadro con le novità. I testi stanno in `game/changelog.json`, li scrive GM, solo in italiano perché servono al team. La pubblicazione si ferma se l'animale non è il primo dell'elenco.
+
+## D-069: a medio si irrobustiscono i nemici comuni di fine partita
+**Data:** 31/12/2026. QA su Bradipo: a medio l'inesperto vince 100 / 100 / 90% con 11 rubini, e i nemici comuni delle ultime ondate cadono appena entrano, come diceva l'utente.
+- Vita dei nemici comuni nelle ondate 15-20 moltiplicata per 2 / 2,4 / 2,8 / 3,2 / 3,6 / 4 nei livelli 1 e 2, per 1,2 / 1,4 / 1,6 / 1,8 / 2 / 1 nel livello 3. La vita dei boss non cambia. Esito misurato: 95 / 95 / 85%, e 80 / 75 / 75% senza albero.
+- **Limite:** in ogni ondata i nemici comuni del medio hanno meno vita di quelli del difficile. Se il difficile scende, scende anche il medio.
