@@ -49,6 +49,7 @@
 Niente.
 
 ## Prossimo passo
+- [ ] Se GM approva la spinta che aspetta invece di perdersi (proposta di DEV, numeri in `docs/progress/dev.md`): rimisurare Laguz sulle torri veloci (Arciere, Quercia, Braciere, Piccolo kraken) e il difficile con 25 rubini. `rune_lab.gd` misura solo il primo grado: aggiungere gli altri, e la scelta di torre e rune, perché completo è troppo lento.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
