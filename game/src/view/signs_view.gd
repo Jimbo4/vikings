@@ -16,6 +16,8 @@ const RUNE_GAP := 14.0
 ## Flag of the waves under a closed gate, from its centre, and the number next to it.
 const OPENING := Vector2(-6.0, 28.0)
 const OPENING_NUMBER := Vector2(9.0, 4.0)
+## Room around the flag and its number, on a plane that also stands out on the snow.
+const OPENING_PLANE := Rect2(-8.0, -8.0, 14.0, 16.0)
 
 ## An arrow over the towers that the gold in hand can upgrade: the player has time to look
 ## at it. It moves also while the game is paused.
@@ -87,10 +89,15 @@ func _draw_openings() -> void:
 		if gate.opened_at < INF:
 			continue
 		var place: Vector2 = (gate.place(_actors.layout, s) * BattleLayout.FIELD_SCALE + OPENING).round()
+		var number: String = str(SimEntries.opens_at(s.level, gate.entry))
+		var plane := Rect2(place + OPENING_PLANE.position, OPENING_PLANE.size + Vector2(OPENING_NUMBER.x - 6.0 + UiKit.text_width(number, UiKit.SAGA) + 3.0, 0.0))
+		# Whole on the screen, with what stands on it.
+		place.x -= maxf(plane.end.x - BattleLayout.WIDTH, 0.0)
+		plane.position.x = place.x + OPENING_PLANE.position.x
+		draw_rect(plane, Palette.INK)
 		var wave: SpriteSheet = SpriteSheet.find("ui/wave")
 		wave.draw(self, wave.frame_at("idle", 0.0), place)
-		draw_string_outline(UiKit.SAGA, place + OPENING_NUMBER, str(SimEntries.opens_at(s.level, gate.entry)), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, 2, Palette.INK)
-		draw_string(UiKit.SAGA, place + OPENING_NUMBER, str(SimEntries.opens_at(s.level, gate.entry)), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, Palette.SNOW)
+		draw_string(UiKit.SAGA, place + OPENING_NUMBER, number, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, Palette.SNOW)
 
 
 func _draw_upgrades() -> void:
