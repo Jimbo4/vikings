@@ -50,7 +50,7 @@ TARGETS = {"easy": {"example": (0.95, 1.0)},
            "medium": {"example": (0.75, 0.9)},
            "hard": {"example": (0.0, 0.05), "mixed": (0.4, 0.6), "no_fusions": (0.0, 0.1)}}
 # Vikings left on average in the matches that `example` wins, without Yggdrasil.
-VIKINGS = {"easy": (6, 12), "medium": (2, 4)}
+VIKINGS = {"easy": (6, 12), "medium": (3, 6)}
 # Win rates with the whole tree (qa/plan.md).
 TREE_TARGETS = {"easy": {"random": (0.0, 0.5)}, "medium": {"random": (0.0, 0.5)},
                 "hard": {"mixed": (0.8, 1.0), "no_runes": (0.0, 0.5)}}
@@ -142,6 +142,12 @@ def lost_waves(matches):
     return " ".join(f"{wave}:{number}" for wave, number in sorted(count.items())) or "-"
 
 
+def first_third(matches):
+    """Share of the defeated enemies that fall in the first third of the way."""
+    thirds = [kills for m in matches for kills in m["stats"]["kills_by_third"].values()]
+    return share(sum(kills[0] for kills in thirds), sum(map(sum, thirds)))
+
+
 def leaks(matches):
     """Enemies that reached the shore, on average for each match."""
     total = Counter()
@@ -179,9 +185,14 @@ def checks(results, difficulty, loadout):
         add(["mixed", "random_cells"], "`mixed` at least 30 points over `random_cells` (G-01)",
             lambda: f"{percent(rates['mixed'])} against {percent(rates['random_cells'])}",
             lambda: rates["mixed"] - rates["random_cells"] >= 0.3)
+    if difficulty == "medium" and not loadout and "example" in results:
+        value = first_third(results["example"])
+        rows.append(["`example` at medium: at most 50% of the enemies fall in the first third of the way (D-062)", percent(value),
+                     "ok" if value <= 0.5 else "**FAIL**"])
     # At medium the expert wins almost always: only here the styles can be compared (D-054).
     if difficulty == "hard" and not loadout:
-        for name in [n for n in rates if n.startswith("mono_")]:
+        massed = [n for n in rates if n in ("entrance", "entrance_first", "confluence")]
+        for name in [n for n in rates if n.startswith("mono_")] + massed:
             chance = len(results[name]) ** -0.5
             add([name, "mixed"], f"`{name}` not better than `mixed`, beyond the {percent(chance)} of chance",
                 lambda: f"{percent(rates[name])} against {percent(rates['mixed'])}", lambda: rates[name] <= rates["mixed"] + chance)
@@ -322,6 +333,7 @@ def main():
     parser.add_argument("--difficulty", choices=TARGETS, help="passed to play.gd")
     parser.add_argument("--level", help="passed to play.gd")
     parser.add_argument("--loadout", default="{}", help="nodes of Yggdrasil as JSON, see play.gd, or \"all\"")
+    parser.add_argument("--next", action="store_true", help="with what is still to come out, passed to play.gd")
     parser.add_argument("--pairs", action="store_true")
     parser.add_argument("--search", type=int, default=0, metavar="STEPS")
     parser.add_argument("--search-seed", type=int, default=1)
@@ -332,6 +344,8 @@ def main():
     setup = [f"--set={change}" for change in options.set]
     setup += [f"--{name}={getattr(options, name)}" for name in ("level", "difficulty") if getattr(options, name)]
     loadout = WHOLE_TREE if options.loadout == "all" else json.loads(options.loadout)
+    if options.next:
+        setup.append("--next")
     if loadout:
         setup.append(f"--loadout={json.dumps(loadout)}")
     if options.pairs:

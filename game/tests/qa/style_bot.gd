@@ -25,6 +25,9 @@ extends Bot
 ##   zone_towers how many towers follow the zone, before the others go anywhere
 ##   max_towers  stops building at this number and only upgrades
 ##   upgrades    false only builds
+##   potions     trust in the potions, that last one wave while the other purchases last
+##               for all those to come; 0 never buys them
+##   drinks      the potions that it buys; empty means all
 ##   save        how much more than the gold in hand a purchase may cost before
 ##               the bot prefers a cheaper one
 ##   random      true plays random accepted moves, never taking anything back
@@ -39,10 +42,12 @@ const HOPE := 0.15
 const KEEPS_SLAB := 0.5
 ## Worth of the same rune when a werewolf comes, whose pose ends with the ice.
 const BREAKS_POSE := 0.3
+## Dearest purchase that is worth waiting for.
+const SAVES_FOR := 60
 const DEFAULTS: Dictionary = {
 	"weights": {},
 	"main": "", "runes": [], "use_runes": true, "fusions": "seek", "cells": "best", "rafts": "best", "zone": "", "zone_towers": 99,
-	"max_towers": 14, "upgrades": true, "save": 1.3, "random": false,
+	"max_towers": 14, "upgrades": true, "potions": 1.0, "drinks": [], "save": 1.3, "random": false,
 }
 
 var _style: Dictionary
@@ -92,14 +97,37 @@ func _spend(simulation: Simulation) -> void:
 			var raft: Dictionary = _value.best_raft(_affordable_rafts(simulation), can_build)
 			if raft.get("ratio", 0.0) > wish.get("ratio", 0.0) and _buy_raft(simulation, raft):
 				continue
+		var sip: Dictionary = _best_sip(simulation)
+		if sip.get("ratio", 0.0) > wish.get("ratio", 0.0) and simulation.apply(sip["command"]) == "":
+			continue
 		if wish.is_empty() or wish["cost"] > gold:
 			return
 		if _style["cells"] == "random" and wish["command"].has("tower"):
 			wish["command"]["cell"] = _value.any_cell(wish["command"]["tower"], rng)
 		if simulation.apply(wish["command"]) != "":
 			return
+		# A tower in the water moves the boats, as a raft does.
+		if simulation.state.content.towers[wish["command"].get("tower", simulation.state.unlocked[0])]["in_water"]:
+			_value.refresh()
 		if _style["use_runes"]:
 			_inscribe(simulation)
+
+
+## The potion on sale for the tower that gains most, or empty.
+func _best_sip(simulation: Simulation) -> Dictionary:
+	var potion: Dictionary = simulation.state.potion
+	if potion.is_empty() or _style["potions"] <= 0.0 or not (_style["drinks"].is_empty() or _style["drinks"].has(potion["id"])):
+		return {}
+	var sip: Dictionary = _value.best_sip(potion)
+	if not sip.is_empty():
+		# The coins may be on their way to something better, that is still too dear.
+		var goal: Dictionary = _value.best_purchase(SAVES_FOR, _style["max_towers"], _style["upgrades"])
+		var state: SimState = simulation.state
+		var waves_left: int = state.level["waves"].size() - state.waves_started + int(state.has_enemies())
+		sip["ratio"] *= _style["potions"] / maxi(waves_left, 1)
+		if sip["ratio"] <= goal.get("ratio", 0.0):
+			return {}
+	return sip
 
 
 func _call_wave(simulation: Simulation) -> void:
@@ -133,7 +161,8 @@ func _buy_raft(simulation: Simulation, raft: Dictionary) -> bool:
 
 func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
 	var state: SimState = simulation.state
-	var key: Array = [state.waves_started, state.rafts_bought, state.towers.is_empty(), state.grid.raft]
+	var key: Array = [state.waves_started, state.rafts_bought, state.towers.is_empty(), state.grid.raft,
+			state.towers.filter(func(tower: Tower) -> bool: return state.content.towers[tower.type]["in_water"]).size()]
 	if key != _rafts_key:
 		_rafts_key = key
 		_rafts.clear()

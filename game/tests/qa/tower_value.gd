@@ -16,6 +16,8 @@ const SWOOP := 2.0
 const LINE_SHARE := 0.5
 ## Extra strength given by each rune.
 const RUNE_BONUS := 0.45
+## Enemies on the way when the wave of a nova strikes them all, over the one of the estimate.
+const EVERYONE := 5.0
 ## Chance that a jump of lightning finds somebody.
 const JUMP_FINDS := 0.5
 ## Share of the enemies in range that a stare holds back: it follows one at a time.
@@ -46,6 +48,8 @@ const CONFLUENCE := "confluence"
 ## Cells as good as the best one, for that style.
 const AS_MANY := 0.9
 const PARTS := 3
+## Range of a nova, in tiles: INF would spoil the sums.
+const EVERYWHERE := 30.0
 
 var _simulation: Simulation
 var _content: Content
@@ -315,7 +319,7 @@ func best_purchase(budget: int, max_towers: int, upgrades: bool = true) -> Dicti
 		if cost > budget or _weight(type) <= 0.0 or _is_locked(type):
 			continue
 		var helps: bool = _helps_others(type)
-		for cell: Vector2i in _free_cells():
+		for cell: Vector2i in cells_for(type):
 			var tower: Dictionary = _new_tower(type, cell)
 			var gain: float
 			if helps:
@@ -323,6 +327,32 @@ func best_purchase(budget: int, max_towers: int, upgrades: bool = true) -> Dicti
 			else:
 				gain = _total(_sums([tower], on_lanes, towers, sums), on_lanes) - before
 			best = _better(best, {"type": BUILD, "tower": type, "cell": cell}, cost, gain)
+	return best
+
+
+## The tower that gains most from a potion, as `best_purchase`.
+func best_sip(potion: Dictionary) -> Dictionary:
+	var data: Dictionary = _content.potions[potion["id"]]
+	var towers: Array[Dictionary] = _current_towers()
+	var threats: Array[Dictionary] = _threats()
+	var before: float = _score(towers, threats)
+	var best: Dictionary = {}
+	for i: int in towers.size():
+		var tower: Tower = towers[i]["tower"]
+		if SimPotions.check(_simulation.state, tower.cell) != "":
+			continue
+		var better: Array[Dictionary] = towers.duplicate()
+		better[i] = towers[i].duplicate()
+		match data["effect"]:
+			"haste":
+				better[i]["boost"] = 1.0 + data["amount"]
+			"reach":
+				better[i]["stretch"] = 1.0 + data["amount"] / tower.profile.attack_range
+			"steady":
+				better[i]["steady"] = true
+			"rune":
+				better[i]["runes"] += 1 + 2 * _simulation.fusions(tower, potion["rune"]).size()
+		best = _better(best, {"type": "pour", "cell": tower.cell}, data["cost"], _score(better, threats) - before)
 	return best
 
 
@@ -379,6 +409,21 @@ func _current_towers() -> Array[Dictionary]:
 	for tower: Tower in _simulation.state.towers:
 		result.append({"tower": tower, "type": tower.type, "cell": tower.cell, "grade": tower.grade, "runes": tower.runes.size()})
 	return result
+
+
+## Where a tower of this type can stand: on the banks and on the rafts, or in the water.
+func cells_for(type: String) -> Array[Vector2i]:
+	if not _content.towers[type]["in_water"]:
+		return _free_cells()
+	if _simulation.state.has_enemies():
+		return []
+	var cells: Array[Vector2i] = _all_cells().filter(func(cell: Vector2i) -> bool:
+		return not _simulation.state.tower_at.has(cell) and _way_near(cell) and SimCommands.water_error(_simulation.state, cell) == "")
+	return cells if _zone == "" else _in_zone(cells)
+
+
+func _way_near(cell: Vector2i) -> bool:
+	return _ways.any(func(way: Dictionary) -> bool: return _count_near(way["cells"], SimGrid.center(cell), QUICK_REACH) > 0)
 
 
 func _free_cells() -> Array[Vector2i]:
@@ -587,11 +632,15 @@ func _damage(entry: Dictionary, towers: Array[Dictionary], threat: Dictionary) -
 		hit *= (1.0 + CROWD * attack["area"]) * minf(1.0, LOB_REFERENCE_SPEED / (enemy["speed"] * attack["flight_time"] + 0.4))
 	elif attack["delivery"] == "wave":
 		hit *= 1.0 + CROWD * _reach(entry)
+	elif attack["delivery"] == "slap":
+		hit *= 1.0 + CROWD * attack["area"]
+	elif attack["delivery"] == "nova":
+		hit *= 1.0 + EVERYONE
 	elif attack["delivery"] == "pierce":
 		hit *= 1.0 + CROWD * attack["area"] * _reach(entry) * LINE_SHARE
 	elif attack["delivery"] == "swoop":
 		hit *= SWOOP
-	if not enemy["flex"].is_empty():
+	if not enemy["flex"].is_empty() and not entry.get("steady", false):
 		hit *= 1.0 - _time_off(enemy["flex"]) * minf(1.0, _tiles_in_range(entry["cell"], enemy["flex"]["range"], threat) / tiles)
 	if not attack["seeks"]:
 		hit *= 1.0 - threat["dodge"]
@@ -624,7 +673,7 @@ func _burn_limit(entry: Dictionary, threat: Dictionary) -> float:
 
 
 func _trust(entry: Dictionary) -> float:
-	return (1.0 + RUNE_BONUS * entry["runes"]) * _weight(entry["type"]) * _afloat(entry["cell"])
+	return (1.0 + RUNE_BONUS * entry["runes"]) * _weight(entry["type"]) * _afloat(entry["cell"]) * entry.get("boost", 1.0)
 
 
 ## Steps of its way that an enemy makes within `reach` of a cell.
@@ -640,6 +689,8 @@ func _tiles_in_range(cell: Vector2i, reach: float, threat: Dictionary, only_shal
 
 ## A tower in place keeps what its runes add, whatever they are.
 func _reach(entry: Dictionary) -> float:
+	if _content.towers[entry["type"]]["attack"].get("delivery", "") == "nova":
+		return EVERYWHERE
 	var grades: Array = _content.towers[entry["type"]]["grades"]
 	var reach: float = grades[entry["grade"] - 1]["range"] * entry.get("stretch", 1.0)
 	var tower: Tower = entry.get("tower")
@@ -676,7 +727,7 @@ func _tiles_again(entry: Dictionary, towers: Array[Dictionary], threat: Dictiona
 ## A free cell from which a tower of this type sees some of the way, at random.
 func any_cell(type: String, rng: RandomNumberGenerator) -> Vector2i:
 	var ways: Array[Dictionary] = _ways if _content.towers[type]["attack"]["targets"].has("floating") else _flights
-	var cells: Array[Vector2i] = _free_cells().filter(func(cell: Vector2i) -> bool:
+	var cells: Array[Vector2i] = cells_for(type).filter(func(cell: Vector2i) -> bool:
 		var reach: float = _reach(_new_tower(type, cell))
 		return ways.any(func(way: Dictionary) -> bool: return _count_near(way["cells"], SimGrid.center(cell), reach) > 0))
 	return cells[rng.randi_range(0, cells.size() - 1)] if not cells.is_empty() else SimGrid.NO_CELL
