@@ -32,11 +32,14 @@ const PROOFS: Dictionary = {
 
 var results: Dictionary = {}
 var _content: Content
+## Grade of the towers that are measured.
+var _grade: int
 var _jobs: Array[Dictionary] = []
 
 
-func _init(content: Content) -> void:
+func _init(content: Content, grade: int = 1) -> void:
 	_content = content
+	_grade = grade
 
 
 static func attackers(content: Content) -> Array[String]:
@@ -65,8 +68,8 @@ static func key(tower: String, runes: Array) -> String:
 	return tower + ":" + "+".join(runes)
 
 
-func run(largest: int) -> void:
-	for tower: String in attackers(_content):
+func run(largest: int, towers: Array[String] = attackers(_content)) -> void:
+	for tower: String in towers:
 		for runes: Array in sets(_content, largest):
 			# The scene "mortal" compares a set with a longer range to the same without it.
 			var farther: bool = runes.any(func(rune: String) -> bool: return _content.runes[rune]["effect"] == "reach")
@@ -151,8 +154,8 @@ func _work(index: int) -> void:
 	var job: Dictionary = _jobs[index]
 	var runes: Array[String] = []
 	runes.assign(job["runes"])
-	var plain: ShotProfile = ShotProfile.build(_content, job["tower"], 1, [])
-	var inscribed: ShotProfile = ShotProfile.build(_content, job["tower"], 1, runes)
+	var plain: ShotProfile = ShotProfile.build(_content, job["tower"], _grade, [])
+	var inscribed: ShotProfile = ShotProfile.build(_content, job["tower"], _grade, runes)
 	job["reach"] = inscribed.attack_range
 	job["wait"] = inscribed.cooldown_ticks
 	# These change the shot itself, no event tells them.
@@ -182,7 +185,7 @@ func _work(index: int) -> void:
 
 func _measure(job: Dictionary, scene: String, speed: float) -> Dictionary:
 	var lab: Simulation = Laboratory.create(_content, 1)
-	Laboratory.add_tower(lab, job["tower"], TOWER_CELL, job["runes"])
+	Laboratory.add_tower(lab, job["tower"], TOWER_CELL, job["runes"], _grade)
 	# A tower that gathers its strength strikes at once, or its wave would come too late to
 	# show what a rune does.
 	var tower: Tower = lab.state.towers[-1]

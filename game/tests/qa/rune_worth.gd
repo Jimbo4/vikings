@@ -7,6 +7,7 @@ const HELP := """Usage: godot --headless --path game --script res://tests/qa/run
 
   --level=ID  --difficulty=NAME  --seeds=N (default 40)
   --only=runes|elites
+  --runes=ID,ID    Only these, also those that need a node (default those that need none).
   --set=PATH=JSON  Change one value of the data, repeatable, as in play.gd.
 
 Choose a difficulty where the first row wins about half of the matches: near 0 or 100%
@@ -16,7 +17,7 @@ const Together := preload("res://tests/qa/together.gd")
 const LIMIT := 20 * 60 * SimState.TICK_RATE
 
 var _content: Content
-var _options: Dictionary = {"level": "fjord_01", "difficulty": "hard", "seeds": "40", "only": ""}
+var _options: Dictionary = {"level": "fjord_01", "difficulty": "hard", "seeds": "40", "only": "", "runes": ""}
 var _jobs: Array[Dictionary] = []
 
 
@@ -41,9 +42,15 @@ func _run() -> int:
 		printerr("\n".join(_content.errors))
 		return 1
 	var cases: Array[Array] = [["as it is", ""]]
+	var runes: Array = Array(_options["runes"].split(",", false))
+	if runes.is_empty():
+		runes = Loadout.new().owned(_content, "rune")
+	if not runes.all(func(rune: String) -> bool: return _content.runes.has(rune)):
+		print(HELP)
+		return 1
 	for kind: String in ["runes", "elites"]:
 		if _options["only"] in ["", kind]:
-			for rune: String in Loadout.new().owned(_content, "rune"):
+			for rune: String in runes:
 				cases.append([kind, rune])
 	for case: Array in cases:
 		for match_seed: int in range(1, int(_options["seeds"]) + 1):
