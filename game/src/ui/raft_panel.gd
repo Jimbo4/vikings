@@ -34,7 +34,7 @@ func refresh() -> void:
 	_note.text = tr("ui.slab_hint" if left > 0 else "ui.raft_note")
 	UiKit.set_words(_note)
 	_note.size.y = UiKit.line_count(_note.text, _note.size.x) * UiKit.row()
-	_remove.position.y = maxf(REMOVE_Y, _note.get_rect().end.y + 1.0)
+	_remove.position.y = maxf(REMOVE_Y, _note.get_rect().end.y + 3.0)
 	_remove.visible = simulation.check({"type": "remove_raft", "cell": _battle.selected_raft}) == ""
 	if _remove.visible:
 		_price.text = "+%d" % simulation.raft_refund(_battle.selected_raft)

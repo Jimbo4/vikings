@@ -126,8 +126,7 @@ func _explain_mystery(guardian: Dictionary) -> void:
 	var y: float = _write(23.0, text)
 	if guardian["answers"] != "":
 		LayerMarks.create(_page, Vector2(LEFT + 5.0, y + 8.0), [guardian["answers"]])
-		UiKit.line(_page, Vector2(LEFT + 16.0, y + 4.0), tr("ui.answers_" + guardian["answers"]))
-		_end = y + 14.0
+		_write(y + (3.0 if UiKit.is_large else 4.0), tr("ui.answers_" + guardian["answers"]), 16.0, WIDTH - 16.0)
 
 
 func _refresh_wave() -> void:
