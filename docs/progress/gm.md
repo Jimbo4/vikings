@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** online dal 31/12/2026 la versione **26.12.31 Scoiattolo** (f3ba54b, gruppi W e Y), controllata sul sito. Tutte le richieste dell'utente sono online. DEV corregge Raidho con Laguz sul piccolo kraken.
+**In corso:** online la versione **26.12.31 Lontra** (4f611ae), controllata sul sito. Gruppo AA dal feedback dell'utente su Procione (D-067): prima **Bradipo** (boss al 75% della vita di Procione e più lenti, spinte), poi battaglia libera, riepilogo dei rubini, albero navigabile.
 
-**Prossimo passo:** pareri dell'utente, che hanno la precedenza; altrimenti gruppo D di `backlog.md`, dal tutorial (D1). Se un agente non dà notizie per più di mezz'ora, guardare il suo schermo: il 31/12 QA è rimasta ferma cinque ore su un'attesa sbagliata.
+**Prossimo passo:** risultato breve di QA su Bradipo, prova di GM a medio, pubblicazione; approvare la tavola di ART. Se un agente non dà notizie per più di mezz'ora, guardare il suo schermo: il 31/12 QA è rimasta ferma cinque ore su un'attesa sbagliata.
 
 **Lista completa di ciò che resta da fare: `docs/backlog.md`.** Dopo il gruppo U vengono V (nemici e boss finali) e W (Yggdrasil e torri nuove), poi D.
 

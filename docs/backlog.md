@@ -7,13 +7,12 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-Online: **26.12.31 Scoiattolo** (f3ba54b). Storia in `versions.md`. Tutte le richieste dell'utente fino al 31/12/2026 sono online.
+Online: **26.12.31 Lontra** (4f611ae). Storia in `versions.md`.
 
 ## 1. In corso
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| Z0 | Feedback dell'utente del 31/12/2026: "togli il fatto che devo per forza comprare una torre come prima cosa, posso comprare" (messaggio troncato; GM lo legge come "qualsiasi cosa per prima"). Zattere e lastre anche senza torri; esce da sola come "Lontra" | DEV, GM | in corso |
-| Z1 | Spinte: più Raidho insieme a Laguz tolgono spinta (20 casi su 9 torri), contro G-05. Approvato (D-066): la spinta arrivata nella pausa aspetta. Poi QA rimisura Laguz | DEV, QA | da fare, dopo Z0 |
+| Z1 | Spinte: più Raidho insieme a Laguz tolgono spinta (20 casi su 9 torri), contro G-05. Approvato (D-066): la spinta arrivata nella pausa aspetta. Poi QA rimisura Laguz | DEV, QA | su main (fbd79a7), QA misura; esce con Bradipo |
 | Z2 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
 ## 1 bis. Feedback dell'utente su Procione, 31/12/2026
@@ -29,7 +28,6 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AA1 | Prima mossa libera | DEV, GM | in uscita con Lontra |
 | AA2 | Boss: vita -25% rispetto a Procione, più lenti; nemici comuni di fine partita un po' più robusti. Esce per primo, come "Bradipo" | DEV, QA | in corso |
 | AA3 | In battaglia si compra e si fa tutto, zattere comprese | DEV | da fare |
 | AA4 | Riepilogo dei rubini a fine livello e nuova economia di Yggdrasil | DEV, ART, QA | da fare |
