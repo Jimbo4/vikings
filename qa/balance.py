@@ -191,7 +191,7 @@ def checks(results, difficulty, loadout):
                      "ok" if value <= 0.5 else "**FAIL**"])
     # At medium the expert wins almost always: only here the styles can be compared (D-054).
     if difficulty == "hard" and not loadout:
-        massed = [n for n in rates if n in ("entrance", "entrance_first", "confluence")]
+        massed = [n for n in rates if n in ("entrance", "entrance_first", "raft_first", "confluence")]
         for name in [n for n in rates if n.startswith("mono_")] + massed:
             chance = len(results[name]) ** -0.5
             add([name, "mixed"], f"`{name}` not better than `mixed`, beyond the {percent(chance)} of chance",

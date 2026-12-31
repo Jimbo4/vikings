@@ -5,6 +5,8 @@
   "no_rafts": {"rafts": "none"},
   "entrance": {"zone": "entrance"},
   "entrance_first": {"zone": "entrance_first", "zone_towers": 5},
+  "raft_first": {"opening": "raft", "zone": "entrance_first", "zone_towers": 5},
+  "early_rafts": {"rafts_after": 0},
   "confluence": {"zone": "confluence"},
   "spread": {"zone": "spread"},
   "maze": {"rafts": "maze"},
