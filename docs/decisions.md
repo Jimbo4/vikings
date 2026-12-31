@@ -495,3 +495,6 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - Vita a difficile **2.2 / 2.0 / 1.5**. Ondata 14 più leggera nei livelli 1 e 2; nel livello 3 più leggere la 11 e quelle dalla 14 alla 17, con un drago di Hel in meno alla 17: era lì che si perdeva di colpo.
 - Misurato con circa 25 rubini: inesperto 30 / 25 / 25% (40 partite per caso, errore di circa 14 punti), esperto 95 / 95 / 100%. L'esperto supera di poco il traguardo di D-068: si accetta, perché conta il parere dell'utente.
 - Misure fatte prima della battaglia libera, che renderà il gioco un po' più facile.
+
+## D-071: le monete delle vendite non sono risparmiate
+**Data:** 31/12/2026. Proposta di DEV, precisa D-067. Nel riepilogo di fine livello non contano le monete ricavate vendendo torri e zattere, altrimenti converrebbe vendere tutto un attimo prima della fine. Quelle monete si spendono per prime: chi vende e ricostruisce non perde nulla.

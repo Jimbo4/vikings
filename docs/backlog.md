@@ -28,8 +28,8 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
 | AA3 | In battaglia si compra e si fa tutto, zattere comprese | DEV | da fare |
-| AA4 | Riepilogo dei rubini a fine livello e nuova economia di Yggdrasil | DEV, ART, QA | da fare; tavola di ART approvata (`sheet_aa`) |
-| AA5 | Yggdrasil: si trascina in ogni direzione e si ingrandisce | DEV, ART | da fare; tavola di ART approvata (`sheet_aa`) |
+| AA4 | Riepilogo dei rubini a fine livello e nuova economia di Yggdrasil | DEV, ART, QA | su main (4db0655); QA misura i prezzi, poi esce come "Gufo" |
+| AA5 | Yggdrasil: si trascina in ogni direzione e si ingrandisce | DEV, ART | su main (4db0655); QA misura i prezzi, poi esce come "Gufo" |
 | AA6 | Prezzo delle torri +1 alla volta: è già così da Scoiattolo (in Procione era fisso). Da chiarire con l'utente se intendeva i potenziamenti | GM | da decidere |
 
 ## 1 ter. Feedback dell'utente su Lontra, 31/12/2026
