@@ -1,0 +1,17 @@
+# Large text, off: two small letters.
+size = [16, 12]
+pivot = [8, 6]
+[parts.small]
+grid = """
+.6666.
+66..66
+66..66
+666666
+66..66
+66..66
+"""
+[animations.idle]
+fps = 6
+frames = [
+  [["small", 1, 5], ["small", 9, 5]],
+]
