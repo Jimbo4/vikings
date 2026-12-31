@@ -225,7 +225,11 @@ func _draw_tower(tower: Tower) -> void:
 
 ## The sign of a potion comes when the bottle is empty.
 func shows_potion(tower: Tower) -> bool:
-	return not tower.potion.is_empty() and motion.clock - _drinking.get(tower.id, -INF) >= DRINK_SECONDS
+	return not tower.potion.is_empty() and not is_drinking(tower)
+
+
+func is_drinking(tower: Tower) -> bool:
+	return motion.clock - _drinking.get(tower.id, -INF) < DRINK_SECONDS
 
 
 ## What a tower has drunk, as long as it works.

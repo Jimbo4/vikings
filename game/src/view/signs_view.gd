@@ -109,8 +109,8 @@ func _draw_upgrades() -> void:
 	var arrow: SpriteSheet = SpriteSheet.find("ui/upgrade")
 	var simulation: Simulation = _actors.motion.simulation
 	for tower: Tower in simulation.state.towers:
-		# The stars of a tower out of action are in the same place.
-		if tower.cell != _actors.falling_cell and tower.disabled_ticks == 0 and simulation.check({"type": "upgrade", "cell": tower.cell}) == "":
+		# The stars of a tower out of action, or its bottle, are in the same place.
+		if tower.cell != _actors.falling_cell and not _actors.is_drinking(tower) and tower.disabled_ticks == 0 and simulation.check({"type": "upgrade", "cell": tower.cell}) == "":
 			var sheet: SpriteSheet = SpriteSheet.find("towers/" + tower.type)
 			var head: Vector2 = _actors.layout.to_canvas(tower.pos) + ActorsView.TOWER_DROP - Vector2(0.0, sheet.height(sheet.of_grade("idle", tower.grade)))
 			arrow.draw(self, arrow.frame_at("idle", real_clock), head * BattleLayout.FIELD_SCALE - Vector2(0.0, 1.0))

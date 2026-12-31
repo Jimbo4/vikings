@@ -141,7 +141,11 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 			var in_water: bool = simulation.state.content.towers[event["tower_type"]]["in_water"]
 			add("splash" if in_water else "dust", SimGrid.center(event["cell"]), clock)
 		"potion_poured":
-			_items.append({"sheet": SpriteSheet.find("potions/" + event["potion"]), "pos": event["pos"] - BOTTLE, "start": clock, "tint": Color.WHITE, "play": "idle", "seconds": TILT_SECONDS, "tilt": TILT})
+			var bottle: Dictionary = {"sheet": SpriteSheet.find("potions/" + event["potion"]), "pos": event["pos"] - BOTTLE, "start": clock, "tint": Color.WHITE, "play": "idle", "seconds": TILT_SECONDS, "tilt": TILT}
+			_items.append(bottle)
+			if event["rune"] != "":
+				var rune: SpriteSheet = SpriteSheet.find("runes/" + event["rune"])
+				_items.append(bottle.merged({"sheet": rune, "pos": bottle["pos"] + DraggedPiece.BOTTLED / BattleLayout.FIELD_CELL, "play": rune.pick(["idle"])}, true))
 			add("potion_drunk", event["pos"], clock + TILT_SECONDS)
 		"tower_upgraded":
 			for tower: Tower in simulation.state.towers:

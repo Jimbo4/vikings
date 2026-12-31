@@ -20,7 +20,7 @@
 **In corso, gruppo Y, il bazar** (`docs/m2.md`, D-063), tutto dietro `--next` finché X non è online; le correzioni di X hanno la precedenza.
 1. [x] Regole in `SimBazaar` e `rules.bazaar`: prezzi per quadretti, frequenze per grandezza (misurate 39,7 / 25,8 / 19,8 / 14,6%), posti che cambiano a ogni ondata finita e restano vuoti dopo l'acquisto, niente rincaro a difficile. Senza `--next` sorteggio e prezzi identici a prima.
 2. [x] Prezzo delle torri: +1 per ogni torre dello stesso tipo in campo; sul pannello sale con un salto dorato e la scheda lo spiega.
-3. [x] Pozioni: `data/potions.json`, `SimPotions`, comando `pour`, trascinamento, scheda, disegni di ART (`BazaarPlace`). Scelte: i tappi riaccendono la torre e la liberano da un tentacolo; una pozione inutile è rifiutata senza pagare (Occhio su Ragnarok, torre sott'acqua). Poi il giro di QA su W e Y insieme.
+3. [x] Pozioni: `data/potions.json`, `SimPotions`, comando `pour`, trascinamento, scheda, disegni di ART (`BazaarPlace`). Scelte: i tappi riaccendono la torre e la liberano da un tentacolo; una pozione inutile è rifiutata senza pagare (Occhio su Ragnarok, torre sott'acqua). Avvio vero con `--next` fatto (livello 1 facile, 20 ondate, tocchi dal sistema): primo nodo comprato, tutte e quattro le pozioni trascinate, anche durante l'ondata. Poi il giro di QA su W e Y insieme.
 
 **Online (26.12.31 Castoro): gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
