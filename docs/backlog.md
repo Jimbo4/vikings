@@ -24,7 +24,6 @@ Piano in fondo a `m2.md`, scelte in D-063. Esce insieme all'albero (gruppo W), c
 | Y7 | Giro a schermo | ART | fatto (33b1514) |
 | Y8 | Ritocchi alla bevuta: la freccia del potenziamento copre la bottiglia; la runa in bottiglia sparisce mentre si inclina | DEV | in corso |
 | Y9 | Prova e pubblicazione con un animale nuovo | GM | da fare |
-| Y10 | Workflow "Test" manuale su GitHub: la serie su x86 si lancia sul commit candidato prima di pubblicare | DEV | in corso |
 | Y5 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
 ## 2. Richieste dell'utente del 30/12/2026
@@ -50,7 +49,7 @@ Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati. Passo 1 (le due to
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
 | D9 | "Senza fusioni" a difficile sotto il 10% nei livelli 2 e 3 | con D6 |
-| D11 | Una partita a metà resa inutile da una versione nuova: 'Continua' porta ai livelli senza dirlo; serve una frase | da fare |
+| D11 | Una partita a metà resa inutile da una versione nuova: 'Continua' porta ai livelli senza dirlo; serve una frase | pronta (88e4279), esce con W e Y |
 | D10 | Audio e gioco su Safari per iPhone: finora provato solo Chrome | serve l'utente |
 | D6 | 400 partite per stile sui valori finali, prima di chiudere M2; guardare le zattere nel livello 1 a difficile (+9, ondate 14-15) | da fare |
 | D7 | Riordino di fine milestone: codice, asset e file troppo grandi | da fare |
