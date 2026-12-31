@@ -268,9 +268,23 @@ def _winter_low(c, w, h, n):
     elif (w, h) == (2, 2):
         peak(c, 32, foot - 4, 28, 52), (fir(c, 53, foot, 24) if n % 2 else peak(c, 15, foot, 13, 28))
     elif (w, h) == (2, 1):
-        (peak(c, 22, foot, 18, 24), fir(c, 50, foot, 22)) if n % 2 else (fir(c, 15, foot, 22), fir(c, 34, foot - 2, 18), fir(c, 52, foot, 22))
+        if n == 0:
+            fir(c, 14, foot - 1, 18), rock(c, 26, 33, 28, 12, 8, "7eg", "6"), fir(c, 56, foot, 22)
+        elif n == 1:
+            peak(c, 22, foot, 18, 24), fir(c, 50, foot, 22)
+        elif n == 2:
+            fir(c, 13, foot, 23), fir(c, 25, foot - 3, 17), peak(c, 48, foot, 14, 19)
+        else:
+            rock(c, 5, 34, 20, 10, 7, "7eg", "6"), fir(c, 36, foot, 23), fir(c, 53, foot - 3, 17)
     elif (w, h) == (1, 2):
-        peak(c, 18, foot - 8, 14, 46), fir(c, 25, foot, 20)
+        if n == 0:
+            peak(c, 18, foot - 8, 14, 46), fir(c, 25, foot, 20)
+        elif n == 1:
+            fir(c, 24, foot - 26, 21), rock(c, 5, 58, 25, 15, 11, "7eg", "6")
+        elif n == 2:
+            fir(c, 12, foot - 25, 18), peak(c, 20, foot, 14, 32)
+        else:
+            rock(c, 9, 34, 20, 11, 8, "7eg", "6"), fir(c, 13, foot - 3, 23), fir(c, 25, foot, 18)
     elif n % 3 == 0:
         fir(c, 18, foot, 22)
     elif n % 3 == 1:

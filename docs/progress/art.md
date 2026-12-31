@@ -126,4 +126,4 @@
     - [x] Quattro bottiglie `potions/<id>` (`raging_mead`, `heimdalls_eye`, `wax_earplugs`, `bottled_rune`; la runa `runes/<id>` va 3 px sotto il centro) e i segni sulla torre `effects/potion_<id>` (`idle` in ciclo; i tappi hanno anche `block`), `effects/potion_drunk`.
     - [x] Posto vuoto ("?" e bandierina, come le torri non estratte), cambio dei tre posti, prezzo della torre che sale. Scene `bazaar`, `bazaar_empty`: usano la mappa 1 con le rive non edificabili, da riallineare quando DEV la mette su main.
     - [ ] Tavola mandata a GM (`art/build/sheet_y.png`): aspettare il sì, poi suoni ed esportazione.
-14. [ ] **Rive non edificabili ai livelli 1 e 2:** quando sono su main, guardare che si capisca e che non sia un muro monotono di rocce.
+14. [x] **Rive non edificabili ai livelli 1 e 2** (2dfb59e), guardate nel gioco: massi e ciliegi contro prato, pini e montagne contro neve liscia, si capisce. I blocchi invernali bassi 2x1 e 1x2 si ripetevano: ora hanno quattro varianti diverse (`_winter_low`). Chiesto a DEV un fondo scuro sotto il numero dell'ondata, che sulla neve si perde.
