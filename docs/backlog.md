@@ -20,7 +20,7 @@ Piano in fondo a `m2.md`, scelte in D-063. Esce insieme all'albero (gruppo W), c
 | Y2 | I tre posti cambiano a ogni round; ciò che si compra lascia il posto vuoto fino al round dopo | DEV | pronta dietro `--next` (73a9a48) |
 | Y3 | Ogni torre costa 1 moneta in più per ogni torre dello stesso tipo in campo | DEV | pronta dietro `--next` (73a9a48) |
 | Y4 | Pozioni da trascinare su una torre. Tavola di ART approvata (`sheet_y`), in esportazione | ART, DEV | pronta dietro `--next` (73a9a48) |
-| Y6 | Giro unico di QA su W e Y. Economia a medio approvata; pozioni troppo deboli per il prezzo, in prova 2 / 2 / 1 / 2 monete ed effetti doppi; vita a difficile da alzare; mancano Ragnarok, piccolo kraken e albero | QA | in corso |
+| Y6 | Giro unico di QA su W e Y. Fatti: economia a medio, Ragnarok. In prova: pozioni a due ondate, piccolo kraken +35%. **Da correggere: l'albero rende banale il difficile** (D-065), QA misura i nodi uno per uno | QA | in corso |
 | Y7 | Giro a schermo | ART | fatto (33b1514) |
 | Y8 | Ritocchi alla bevuta: la freccia del potenziamento copre la bottiglia; la runa in bottiglia sparisce mentre si inclina | DEV | in corso |
 | Y9 | Prova e pubblicazione con un animale nuovo | GM | da fare |

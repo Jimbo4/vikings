@@ -454,3 +454,9 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - A medio Castoro e Tricheco hanno circa il 30% di vita in meno: con più ingressi le torri si dividono.
 - Livello 3, ondata 9: arriva un Lupetto e non il lupo, perché si apre il terzo ingresso.
 - **Boss:** la vita di un boss non scende mai salendo di difficoltà, regola fissa con un test di DEV. Per questo Castoro a facile passa da 15 a 11: a medio, con i valori nuovi, ne avrebbe avuta di meno. A difficile Castoro e Tricheco finali hanno il 23% e il 13% di vita in meno rispetto a V, perché la loro vita si moltiplica per `hp_factor`.
+
+## D-065: il difficile si misura con l'albero che il giocatore avrà davvero
+**Data:** 31/12/2026. Misura di QA sui gruppi W e Y: ad albero pieno l'esperto vince il 100% a difficile, con circa 25 rubini spesi il 95-100%. Contro la regola di `vision.md`: "l'albero intero non deve rendere banale il difficile".
+- **Traguardi a difficile, esperto:** albero vuoto 20-30%, circa 25 rubini 45-55%, albero pieno 65-75%. Prima si misurava solo ad albero vuoto (40-50%), ma chi arriva a difficile ha già speso rubini.
+- **Come:** prima si indeboliscono i nodi di forza grezza (danno, portata, sconti ripetuti), poi si alza la vita dei nemici. I nodi che aggiungono scelte (torri, rune, offerte) restano forti.
+- **Pozioni:** 2 / 2 / 1 / 2 monete e durata di due ondate, in prova. Usate al momento giusto devono valere +5-10 punti, comprate sempre no.
