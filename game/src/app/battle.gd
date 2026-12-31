@@ -226,7 +226,7 @@ func advance(delta: float) -> void:
 	_field.advance(_clock, real_clock, _pending)
 	_panels.shouts.advance(real_clock)
 	_field.shore.cheering = voices.cheering
-	_field.shore.talking = _panels.shouts.talking if _panels.story.narrator == "" else _panels.story.narrator
+	_field.shore.talking = _who_talks()
 	if real_clock - _ended_at >= END_DELAY:
 		_ended_at = INF
 		_panels.end.open_result()
@@ -235,6 +235,13 @@ func advance(delta: float) -> void:
 	if _cover != null:
 		_cover.advance(real_clock)
 	_panels.refresh(real_clock)
+
+
+## On the title, in the story of a level or during the battle.
+func _who_talks() -> String:
+	if _cover != null:
+		return _cover.speaker if _cover is TitleScreen else ""
+	return _panels.shouts.talking if _panels.story.narrator == "" else _panels.story.narrator
 
 
 ## The boss has its own as long as its bar is there.

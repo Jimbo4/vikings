@@ -36,7 +36,7 @@ func _ready() -> void:
 	_open_title(tr("ui.prizes_raised").format({"rubies": raise}) if raise > 0 else note)
 
 
-func _open_title(note: String = "") -> void:
+func _open_title(note: String = "") -> TitleScreen:
 	var title := TitleScreen.new(not _save.match_data.is_empty(), _save.tree.available(_content), _save.settings.hears_anything(), note)
 	title.levels_pressed.connect(_open_levels)
 	title.continue_pressed.connect(_continue_match)
@@ -46,6 +46,7 @@ func _open_title(note: String = "") -> void:
 		battle.toggle_all_sound()
 		title.show_sound(_save.settings.hears_anything()))
 	battle.cover(title)
+	return title
 
 
 ## Browsers let music start only after a finger or a key has been released, and keep it
@@ -117,11 +118,13 @@ func _play(level: String, difficulty: String) -> void:
 	battle.tell_story()
 
 
-## The match waits in pause, so that it does not start again by surprise.
+## The match waits in pause, so that it does not start again by surprise. After an update
+## it may not be possible to play it again: the oldest of the crew says so.
 func _continue_match() -> void:
 	var simulation: Simulation = _save.open_match(_content)
 	if simulation == null:
-		_open_levels()
+		_open_title().tell("viking_09", tr("story.match_lost"), battle.voices)
+		battle.sounds.play("ui_open")
 		return
 	battle.open_match(simulation)
 	battle.uncover()

@@ -17,6 +17,8 @@
 4. [x] D-062: il Lupetto ulula quando viene sconfitto (campo `howl`, `SimState.howls`), torri riaccese al sicuro per 3 s (`Tower.can_go_out`), lupo con `first` e in coda alle barche davanti a lui (campo `follows` dei gruppi: stesso ingresso, attesa contata dall'ultima), morti per terzo di percorso in `stats.kills_by_third` di `play.gd`, galleggianti e volanti separati.
 5. [x] Valori di QA approvati, avvio vero sui tre livelli (e64c984, esce come Procione). Il boss finale ha sempre più vita salendo di difficoltà (test). **Numeri letti da file:** prima il limite, poi `int()`; al contrario un numero enorme cambia tra ARM e x86.
 
+**Partita a metà non più giocabile dopo un aggiornamento:** sul menù lo dice Ketil (`TitleScreen.tell`, `story.match_lost`), non ancora online.
+
 **Prima di dire a GM di pubblicare:** serie su x86 con `gh workflow run test.yml --ref main`, poi `gh run watch`; controllare che `headSha` sia il commit candidato.
 
 **In corso, gruppo Y, il bazar** (`docs/m2.md`, D-063), tutto dietro `--next` finché X non è online; le correzioni di X hanno la precedenza.
@@ -39,7 +41,7 @@
    Scelta mia: `hard_hitting` ha un grado solo, 3 rubini, +10% di danno. Con due gradi da 3, come i puntini nella scena di ART, l'albero costerebbe 79 e i rubini sono 78.
 3. [x] Rubini 4/8/14 in `next.json` e differenza a chi ha già vinto: `Progress` ricorda quanto ha pagato ogni prima vittoria (`paid`, senza il campo valgono 4/7/11) e `settle` versa solo ciò che manca, con un avviso nel menù. Provato con un salvataggio fatto dal codice di Castoro (6f1b7c9): 27 rubini diventano 31, una volta sola, e i 7 nodi restano. Manca l'avviso a QA per il giro di W, dopo X.
 
-**Prossimo passo:** dopo l'uscita di X, accendere insieme albero e bazar (gruppo W, passo 2: `next.json` si riporta nei file veri; con il bazar spariscono `raft_extra_cost`, il ramo senza `changes_each_wave` e quello con `raft_weights` vuoto). Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
+**Prossimo passo:** aspettare i valori di QA per W e Y; quando GM li approva, accendere insieme albero e bazar (gruppo W, passo 2: `next.json` si riporta nei file veri; con il bazar spariscono `raft_extra_cost`, il ramo senza `changes_each_wave` e quello con `raft_weights` vuoto). Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

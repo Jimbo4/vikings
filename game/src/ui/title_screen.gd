@@ -18,6 +18,12 @@ const LOGO_CENTER := 92.0
 ## Written by the publish workflow only: tells friends which build they tried.
 const BUILD_INFO := "res://build_info.json"
 
+## Who of the crew on the shore is speaking, empty when nobody is.
+var speaker: String = ""
+
+var _speech: String = ""
+var _voices: VikingVoices
+var _bubble: SpeechBubble
 var _logo: Icon
 var _back: Panel
 var _page := Control.new()
@@ -61,6 +67,24 @@ func arrange(layout: BattleLayout) -> void:
 	_logo.position = Vector2(layout.left + BattleLayout.WIDTH / 2.0, maxf(layout.field.y, layout.top) + LOGO_CENTER).round()
 	_page.position = layout.panel.position
 	_corner.position = Vector2(layout.left, layout.hud_top)
+	_show_bubble()
+
+
+## One of the crew says something until the player leaves the title.
+func tell(viking: String, text: String, voices: VikingVoices) -> void:
+	speaker = viking
+	_speech = text
+	_voices = voices
+	_show_bubble()
+
+
+## Again when the screen changes shape.
+func _show_bubble() -> void:
+	if speaker == "":
+		return
+	if _bubble != null:
+		_bubble.queue_free()
+	_bubble = SpeechBubble.create(self, speaker, _speech, _voices.head_of(speaker), _voices.bounds(), Story.TEXT_WIDTH)
 
 
 ## With two choices the text is beside the picture, with three below it.

@@ -159,6 +159,29 @@ func test_match_left_in_pause_and_continued() -> void:
 	DirAccess.remove_absolute(FILE)
 
 
+## After an update the match left in pause may be impossible to play again.
+func test_a_match_that_cannot_go_on_is_explained() -> void:
+	for size: Vector2i in SIZES:
+		DirAccess.remove_absolute(FILE)
+		var save := SaveGame.open(FILE)
+		save.keep_match(Simulation.new(Content.load_default(), "fjord_01", 1))
+		save.match_data["hash"] = "0"
+		save.write()
+		_open(size, FILE)
+		_tap(tr("ui.continue"))
+		_player.play(0.2)
+		check(_battle._cover is TitleScreen and _player.has_text(tr("story.match_lost")), "%s: the crew says why" % size)
+		equal(_battle._field.shore.talking, "viking_09", "and somebody is speaking")
+		var bubble: SpeechBubble = _battle._cover.find_children("*", "SpeechBubble", true, false)[0]
+		check(_battle.voices.bounds().encloses(bubble.get_rect()), "%s: inside the screen, %s" % [size, bubble.get_rect()])
+		check(not _player.tap_button(tr("ui.continue")), "nothing to continue any more")
+		_tap(tr("ui.levels"))
+		_player.play(0.1)
+		check(_battle._cover is LevelsScreen and _battle._field.shore.talking == "", "then the levels as always")
+		_close()
+	DirAccess.remove_absolute(FILE)
+
+
 ## U-02: everything can be touched, on every shape of screen.
 func test_buttons_are_large_and_inside() -> void:
 	for size: Vector2i in SIZES:
