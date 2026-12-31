@@ -39,7 +39,7 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
 | AB3 | Rimisurare il difficile con la battaglia libera e la nuova economia, insieme al giro di AA | QA | da fare |
-| AB5 | Difficile, livello 2: ritocco di D-072 | DEV | su main (8785996), esce con Gufo |
+| AB5 | Difficile: ritocco del livello 2 (D-072, su main) e ondata 11 più leggera (D-074) | DEV | in corso, esce con Gufo |
 
 ## 2. Già previste
 | N. | Attività | Stato |

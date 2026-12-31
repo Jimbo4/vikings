@@ -507,3 +507,6 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Tetto:** le monete risparmiate valgono 1 rubino ogni 10, come chiesto dall'utente, ma **al massimo 3 a partita**. Senza tetto, a facile bastano 7-9 torri e poi non spendere più: 160-200 monete, cioè 16-20 rubini in più, e giocare male conviene. Chi gioca normalmente ne lascia 11-17 e non perde nulla. Il limite si legge nel riepilogo.
 - **Prezzi:** 150 rubini in tutto, confermati. Si arriva a medio con circa 31 rubini e a difficile con circa 74, metà albero. Una vittoria rende circa 10 / 14 / 19-20 rubini, bonus compreso; una sconfitta circa 2.
 - **Difficile al primo arrivo:** l'inesperto vince il 25 / 33 / 25% al primo tentativo. Si perde soprattutto all'ondata 11, che si alleggerisce.
+
+## D-074: ondata 11 più leggera a difficile
+**Data:** 31/12/2026. Era il punto in cui si perdeva di più (circa 4 sconfitte su 10). Vita dell'ondata 11 a difficile: livello 1 da 1.0 a **0.7**, livello 3 da 0.7 a **0.5**, livello 2 resta 0.7. Con i circa 74 rubini del primo arrivo l'inesperto vince il 38 / 33 / 31% (80 partite nei livelli 1 e 3, solo 12 nel 2); con soli 24 rubini il 25% nel livello 1.
