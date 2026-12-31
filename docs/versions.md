@@ -20,3 +20,4 @@ Registro di ciò che è uscito su https://jimbo4.github.io/vikings/ (D-059). Lo 
 | **26.12.31 Gufo** | c49c71a | Riepilogo dei rubini a fine livello, Yggdrasil che si trascina e si ingrandisce, nuovi prezzi dei talenti, difficile più morbido all'ondata 11 e nel livello 2 |
 | **26.12.31 Riccio** | 8271b3f | Tutorial giocato nella prima partita, che suggerisce e non obbliga |
 | **26.12.31 Talpa** | dbf12b3 | Tutorial: mano intera sugli schermi bassi, icona propria nella pausa |
+| **26.12.31 Elefante Rosa** | cfe4aea | Posa con due tocchi; corretto il bazar che cambiava con una zattera in mano |
