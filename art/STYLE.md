@@ -104,6 +104,7 @@ Un mondo per livello: `spring`, `winter`, `volcano`, con gli stessi nomi di file
 - Dove si costruisce il colore non è mai quello delle scogliere: prato, neve, cenere chiara e calda. Le rocce del vulcano restano nere.
 - Le torri devono staccare anche in grigio: il terreno dista almeno 20 punti (su 255) dal loro valore medio.
 - Ordine: `sea`, `deep`, `coast`, `cliff`, sponde, massi, detriti, zattere o lastre, segni a terra, oggetti ordinati per y, effetti, riva, interfaccia.
+- **Ingressi (D-061):** le caselle d'acqua sul bordo aprono già il fiordo fino al margine dello schermo, anche di lato. Un ingresso chiuso è un solo oggetto per mondo (`<mondo>/gate`), più largo della casella per appoggiarsi alle due rive, fatto con la materia del posto. Non deve sembrare una zattera né una roccia su cui costruire. Gli ingressi in uso hanno il teschio delle navi e una freccia verso il fiordo (`effects/mouth_mark`).
 
 ## Colpi a strati
 
