@@ -144,5 +144,7 @@
 17. [ ] **Gruppo AD, accessibilità (fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
     - [x] Comando `pix sight`: una scena o una schermata come la vedono i tre tipi di daltonismo.
     - [x] Tavola mandata a GM: `art/build/sheet_ad_1..4.png` (carta scelta, testo grande, daltonismo, inverno e vulcano). Le misure del testo grande sono in `STYLE.md`.
-    - [ ] **Prossimo passo, dopo l'approvazione:** `git mv` di `sprites/next/{ui,effects}` in `sprites/`, `skald_large` in `font.NAMES`, `pix build`, poi avvisare DEV.
-    - Bozze: `cell_no` con croce bianca, `card_chosen`, `turn`, `tower_mark`, `status_bleeding` con riflesso, `zone_boiling_steam` con fiammelle.
+    - [x] Approvata tutta. Esportati per primi `card_chosen`, `turn`, `tower_mark`, che escono con Elefante Rosa.
+    - [ ] **Prossimo passo:** testo grande e daltonismo, per la versione dopo: `git mv` di `sprites/next/{ui,effects}` in `sprites/`, `skald_large` in `font.NAMES`, `pix build`, poi misure a DEV (`STYLE.md`).
+    - [ ] Guardare nel gioco carta scelta e angoli quando DEV li ha messi.
+    - Bozze rimaste: `cell_no` con croce bianca, `status_bleeding` con riflesso, `zone_boiling_steam` con fiammelle.

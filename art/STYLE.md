@@ -148,6 +148,7 @@ Minimale (D-021). Riferimento: le scene `panel`, `panel_tower` e `panel_pause`, 
 - **Quote:** `layer_water`, `layer_air`, `layer_deep`, larghe 9 px, una ogni 11.
 - **Ratatoskr:** `tree/ratatoskr`, `talk` mentre appare il testo. Effetto in `6`, battuta in `q`.
 - **Caratteri:** `fonts/saga` per titoli e numeri (solo maiuscole: passare il testo in maiuscolo), `fonts/skald` per le frasi. Sempre a dimensione 12 o multipli interi. `_outline` ha già il contorno `ink`; la versione liscia serve sul bianco del fumetto.
+- **Carta scelta con un tocco** (U-12): `ui/card_chosen` (nove parti, margini 4) su tutta la carta, sopra il resto; `ui/turn` con il centro a 8 px dal bordo destro e a y 25, solo se il pezzo si gira. Le torri che possono ricevere runa o pozione hanno `ui/tower_mark`, sopra le torri.
 - **Testo grande** (U-05): `skald_large`, dimensione 16, maiuscole di 10 px e aste da 2 px. Vale per ogni paragrafo: vignette, avvisi, descrizioni, riepilogo. Titoli, numeri in `saga`, pulsanti, tabelle dell'Edda e righe della torre costruita restano com'erano. Misure a 270x480, provate in italiano e inglese:
   - riga di 16 px al posto di 12, stessi rientri e stesse larghezze;
   - vignetta: larghezza massima x1,25, mai oltre i bordi (con la freccia 14 px in meno);
