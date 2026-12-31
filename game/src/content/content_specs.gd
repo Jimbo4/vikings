@@ -294,12 +294,14 @@ static func _elite() -> Dictionary:
 
 ## Comes alone after the rest of its wave and brings a tower, any or one that answers
 ## an altitude: see Loadout.entrust. A boss brings nothing, and its health is divided
-## into notches: see Enemy. "hp_factor" is multiplied by the one of the wave.
+## into notches: see Enemy. "hp_factor" is multiplied by the one of the wave,
+## "speed_factor" is for who comes also as a common enemy.
 static func _guardian(required: Dictionary = {}) -> Dictionary:
 	return S.object({"enemy": S.text()}.merged(required), {
 		"answers": [S.text(LAYERS), ""],
 		"boss": [S.flag(), false],
 		"hp_factor": [S.num(0.1, 200.0), 1.0],
+		"speed_factor": [S.num(0.1, 5.0), 1.0],
 	})
 
 

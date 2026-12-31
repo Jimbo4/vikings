@@ -75,18 +75,18 @@
     "gold": 5, "vikings": 2, "freeze_threshold": 8, "kin": "hel_drake"
   },
   "king_beaver": {
-    "layer": "floating", "size": 1, "radius": 0.8, "hp": 900, "speed": 0.45,
+    "layer": "floating", "size": 1, "radius": 0.8, "hp": 900, "speed": 0.36,
     "gold": 10, "vikings": 5, "freeze_threshold": 10,
     "steady": true, "frozen_pace": 0.5, "gnaws": 4.0
   },
   "great_walrus": {
-    "layer": "floating", "size": 1, "radius": 0.8, "hp": 900, "speed": 0.45,
+    "layer": "floating", "size": 1, "radius": 0.8, "hp": 900, "speed": 0.36,
     "gold": 10, "vikings": 5, "freeze_threshold": 10,
     "steady": true, "frozen_pace": 0.5,
     "charge": { "interval": 3.0, "aim": 1.0, "speed": 6.0, "stun": 3.0 }
   },
   "kraken": {
-    "layer": "floating", "size": 1, "radius": 0.9, "hp": 1100, "speed": 0.35,
+    "layer": "floating", "size": 1, "radius": 0.9, "hp": 1100, "speed": 0.28,
     "gold": 10, "vikings": 5, "freeze_threshold": 10,
     "dive": { "up": 6.0, "down": 3.0 },
     "limbs": { "enemy": "tentacle", "interval": 8.0, "range": 4.0, "most": 3, "toll": 0.08 },

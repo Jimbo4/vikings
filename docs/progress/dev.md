@@ -40,7 +40,13 @@
 5. [x] Valori di QA approvati da GM, serie completa e avvio vero. Esce come "26.12.31 Castoro".
 6. [x] Musica (U-10): `MusicPlayer`, quattro brani, volumi separati nella pausa; il pulsante del menù spegne o riaccende tutto. Provata nel browser registrando l'uscita e confrontandola con i brani: cambi entro 13 ms dalla posizione giusta, giro senza stacco, silenzio con la pagina nascosta e ripresa dallo stesso punto.
 
-**Prossimo passo:** la misura di QA su Laguz; poi serie su x86 e commit a GM.
+**In corso, gruppo AA** (`docs/m2.md`, D-067).
+1. [x] Bradipo: ogni boss al 75% della vita che aveva in Procione (e64c984) e 20% più lento. Castoro, Tricheco e Kraken hanno `speed` più bassa in `enemies.json`; i nemici comuni promossi a boss usano `speed_factor` nel guardiano. Invariati: scivolata del Tricheco, tempi di mira e tentacoli, vita degli altri nemici. Aspetta il controllo di QA, esce insieme alle spinte.
+2. [ ] Battaglia libera: `SimCommands._check_raft` e `water_error` rifiutano con nemici in campo; le barche seguono `Enemy.way` e vanno rimesse in rotta.
+3. [ ] Riepilogo dei rubini e prezzi dell'albero (dopo la tavola di ART).
+4. [ ] Albero che si trascina e si ingrandisce (dopo la tavola di ART).
+
+**Prossimo passo:** passo 2, partendo da come si calcola `Enemy.way` in `SimRoutes`.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

@@ -113,7 +113,7 @@ static func _call_guardian(s: SimState, wave: int, guardian: Dictionary) -> void
 	s.spawn_queue.append({
 		"tick": s.tick + SimState.ticks(GUARDIAN_DELAY), "enemy": guardian["enemy"], "wave": wave, "order": 0,
 		"unlocks": guardian["unlocks"], "luck": [luck.randf(), luck.randf()],
-		"boss": guardian["boss"], "hp_factor": guardian["hp_factor"], "entry": SimEntries.of_guardian(s, wave),
+		"boss": guardian["boss"], "hp_factor": guardian["hp_factor"], "speed_factor": guardian["speed_factor"], "entry": SimEntries.of_guardian(s, wave),
 	})
 	_sort_queue(s)
 	s.emit("guardian_coming", {"enemy_type": guardian["enemy"], "tower_type": guardian["unlocks"]})
@@ -183,6 +183,7 @@ static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	for piece: Enemy in pieces_of(enemy):
 		piece.wave = spawn["wave"]
 		piece.strengthen(s.level["waves"][piece.wave]["hp_factor"] * spawn.get("hp_factor", 1.0))
+		piece.speed *= spawn.get("speed_factor", 1.0)
 	if spawn.get("boss", false):
 		enemy.become_boss()
 		s.stats.bosses.append({"enemy": enemy.type, "wave": enemy.wave + 1, "notches": enemy.notches, "broken": 0, "ashore": false})

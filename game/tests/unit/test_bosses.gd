@@ -41,6 +41,18 @@ func test_its_health_is_the_one_of_the_wave_times_its_own() -> void:
 	equal([boss.notches, boss.vikings, boss.unlocks], [2, 2, ""], "a notch for each viking, and no tower")
 
 
+## The same enemy keeps its pace when it is not a boss.
+func test_a_common_enemy_is_slower_as_a_boss() -> void:
+	var changes: Dictionary = _changes("shield_ship")
+	changes["levels.test.waves"][0]["guardian"]["speed_factor"] = 0.5
+	var simulation := Simulation.new(content_with(changes), TEST_LEVEL, 1)
+	simulation.apply({"type": "start_wave"})
+	while _boss(simulation) == null:
+		simulation.step()
+	var common: Enemy = Laboratory.add_enemy(simulation, "shield_ship", FAR)
+	check(is_equal_approx(_boss(simulation).speed, common.speed * 0.5), "%s against %s" % [_boss(simulation).speed, common.speed])
+
+
 ## Every number of whole notches, on the shore.
 func test_whole_notches_are_the_vikings_that_leave() -> void:
 	for case: Array in [["raven_chief", 2], ["kraken", 5]]:
