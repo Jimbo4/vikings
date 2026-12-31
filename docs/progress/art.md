@@ -146,6 +146,6 @@
     - [x] Tavola mandata a GM: `art/build/sheet_ad_1..4.png` (carta scelta, testo grande, daltonismo, inverno e vulcano). Le misure del testo grande sono in `STYLE.md`.
     - [x] Approvata tutta. Esportati per primi `card_chosen`, `turn`, `tower_mark`, che escono con Elefante Rosa.
     - [x] `skald_large` esportato, misure a DEV (`STYLE.md`).
-    - [ ] **Prossimo passo, solo dopo l'uscita di Elefante Rosa** (sostituiscono disegni già nel gioco): `git mv` di `sprites/next/{ui,effects}` in `sprites/`, `pix build`, poi avvisare DEV. Sono `cell_no` con croce bianca, `status_bleeding` con riflesso, `zone_boiling_steam` con fiammelle.
+    - [x] Elefante Rosa partita: esportati `cell_no` con croce bianca, `status_bleeding` con riflesso, `zone_boiling_steam` con fiammelle, e le icone `large_on`, `large_off`. Escono con Koala Blu.
     - [x] Carta scelta, freccia, angoli e avvisi guardati nel gioco (331175e): giusti. `tower_mark` stretto a 32 px, perché tra torri affiancate gli angoli si incrociavano.
-    - [ ] Guardare nel gioco il testo grande a 270x480 in italiano e inglese, quando DEV l'ha messo.
+    - [ ] **Prossimo passo:** guardare nel gioco le tre correzioni e il testo grande a 270x480 in italiano e inglese, quando DEV l'ha messo.

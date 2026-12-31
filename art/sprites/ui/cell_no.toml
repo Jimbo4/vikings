@@ -1,4 +1,5 @@
-# The dragged piece cannot land here: red frame and cross, so colour is not the only sign.
+# The dragged piece cannot land here: red frame and white cross. The red alone is lost on wood
+# for who does not see it (U-04).
 size = [32, 32]
 pivot = [16, 16]
 [parts.p]
@@ -35,21 +36,22 @@ rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 .rrrrrrrrrrrrrrrrrrrrrrrrrrrr.
 """
 [parts.cross]
+outline = "K"
 grid = """
-rrr........rrr
-rrrr......rrrr
-rrrrr....rrrrr
-.rrrrr..rrrrr.
-..rrrrrrrrrr..
-...rrrrrrrr...
-....rrrrrr....
-....rrrrrr....
-...rrrrrrrr...
-..rrrrrrrrrr..
-.rrrrr..rrrrr.
-rrrrr....rrrrr
-rrrr......rrrr
-rrr........rrr
+666........666
+6666......6666
+66666....66666
+.66666..66666.
+..6666666666..
+...66666666...
+....666666....
+....666666....
+...66666666...
+..6666666666..
+.66666..66666.
+66666....66666
+6666......6666
+666........666
 """
 [animations.idle]
 frames = [[["p", 1, 1], ["cross", 9, 9]]]

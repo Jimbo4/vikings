@@ -6,15 +6,15 @@ grid = """
 ..rr..
 ..rr..
 .rrrr.
-rrrrrr
-rrrrrr
+r66rrr
+r66rrr
 .rrrr.
 """
 [parts.small]
 grid = """
 .rr.
-rrrr
-rrrr
+66rr
+66rr
 .rr.
 """
 [parts.flat]
