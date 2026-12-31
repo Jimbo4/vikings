@@ -171,23 +171,25 @@ func test_enemies_are_of_three_classes() -> void:
 	equal(classes[3], ["shield_ship", "sea_serpent", "hel_drake", "werewolf", "whale"], "large")
 
 
-## D-056: every level ends with a boss of its own at every difficulty, with its own health.
+## D-056: every level ends with a boss of its own at every difficulty. What counts is its whole
+## health: its factor by the one of the wave, which the difficulty changes too.
 func test_every_level_has_its_final_boss() -> void:
 	var content: Content = Content.load_default()
 	var expected: Dictionary[String, String] = {"fjord_01": "king_beaver", "fjord_02": "great_walrus", "fjord_03": "kraken"}
 	for id: String in content.levels:
 		var health: Array[float] = []
 		for difficulty: String in Difficulty.ALL:
-			var guardian: Dictionary = content.level(id, difficulty)["waves"][-1]["guardian"]
+			var wave: Dictionary = content.level(id, difficulty)["waves"][-1]
+			var guardian: Dictionary = wave["guardian"]
 			check(guardian.get("boss", false) and guardian["enemy"] == expected[id], "%s %s: %s" % [id, difficulty, guardian])
-			health.append(guardian["hp_factor"])
-		check(health[0] != health[1] and health[1] != health[2] and health[0] != health[2], "%s: %s" % [id, health])
+			health.append(guardian["hp_factor"] * wave["hp_factor"])
+		check(health[0] < health[1] and health[1] < health[2], "%s: never weaker at a harder difficulty, %s" % [id, health])
 
 
 ## D-056, D-061: when the new enemies come, at every difficulty.
 func test_new_enemies_come_when_they_should() -> void:
 	var content: Content = Content.load_default()
-	var first: Dictionary[String, Array] = {"wolf_cub": [5, 5, 5], "werewolf": [11, 9, 9], "whale": [0, 20, 11]}
+	var first: Dictionary[String, Array] = {"wolf_cub": [5, 5, 5], "werewolf": [11, 9, 13], "whale": [0, 20, 11]}
 	for difficulty: String in Difficulty.ALL:
 		for enemy: String in first:
 			for i: int in content.voyage.size():

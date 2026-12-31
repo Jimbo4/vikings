@@ -228,19 +228,19 @@
   ],
   "visitor": { "enemy": "phoenix", "chance": 0.5, "first_wave": 8, "last_wave": 18 },
   "difficulties": {
-    "easy": { "hp_factor": 0.5, "thin_groups_from": 3 },
+    "easy": { "hp_factor": 0.45, "thin_groups_from": 3 },
     "medium": {
-      "hp_factor": 1.2,
+      "hp_factor": 1.0,
       "shape": "duels",
       "guardians": [
-        { "wave": 12, "enemy": "fire_ship", "boss": true, "hp_factor": 53.4 },
-        { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 66.8 },
-        { "wave": 17, "enemy": "flagship", "boss": true, "hp_factor": 81.4 },
-        { "wave": 20, "enemy": "great_walrus", "boss": true, "hp_factor": 13 }
+        { "wave": 12, "enemy": "fire_ship", "boss": true, "hp_factor": 45 },
+        { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 50 },
+        { "wave": 17, "enemy": "flagship", "boss": true, "hp_factor": 55 },
+        { "wave": 20, "enemy": "great_walrus", "boss": true, "hp_factor": 12 }
       ]
     },
     "hard": {
-      "hp_factor": 2.42,
+      "hp_factor": 2.1,
       "raft_extra_cost": 1,
       "final_waves": [
         {

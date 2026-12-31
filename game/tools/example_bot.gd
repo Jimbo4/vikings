@@ -11,6 +11,13 @@ const RAFTS_AFTER := 2
 const RAFT_GAIN := 1.0
 ## An entry counts from this many waves before it opens: its sign tells when.
 const SEES_AHEAD := 2
+const MOST_TOWERS := 10
+## Towers kept for each entry that is not seen yet.
+const FOR_EACH_ENTRY := 2
+const FIRST_TOWERS := 4
+## Towers that strike boats along each route, and cells of it that they must see.
+const FOR_EACH_ROUTE := 2
+const CELLS_SEEN := 3
 
 ## One purchase in three strikes who flies, as the game announces them. Same order as
 ## BEGINNER in qa/balance.py.
@@ -61,10 +68,40 @@ func _buy_raft(simulation: Simulation) -> void:
 
 ## The routes from the entries that are open, or about to.
 func _open_routes(simulation: Simulation, routes: Array[Array]) -> Array[Array]:
+	var open: Array[Vector2i] = _seen_entries(simulation)
+	return routes.filter(func(route: Array) -> bool: return open.has(route[0]))
+
+
+func _seen_entries(simulation: Simulation) -> Array[Vector2i]:
 	var state: SimState = simulation.state
 	var wave: int = mini(state.waves_started + SEES_AHEAD, state.level["waves"].size() - 1)
-	var open: Array = SimEntries.open_for(state.grid, state.level, wave, 1).map(func(entry: int) -> Vector2i: return state.grid.entries[entry])
-	return routes.filter(func(route: Array) -> bool: return open.has(route[0]))
+	var cells: Array[Vector2i] = []
+	cells.assign(SimEntries.open_for(state.grid, state.level, wave, 1).map(func(entry: int) -> Vector2i: return state.grid.entries[entry]))
+	return cells
+
+
+## The routes to guard with the next tower: the one with fewest towers when they are too few,
+## or all. The first towers go where they see most.
+func _routes_to_guard(simulation: Simulation) -> Array[Array]:
+	var routes: Array[Array] = _open_routes(simulation, simulation.routes())
+	if simulation.state.towers.size() < FIRST_TOWERS:
+		return routes
+	var guards: Array = routes.map(func(route: Array) -> int:
+		return simulation.state.towers.filter(func(tower: Tower) -> bool: return _strikes_boats(simulation, tower.type) and _sees(tower, route)).size())
+	var fewest: int = guards.min()
+	if fewest >= FOR_EACH_ROUTE:
+		return routes
+	var weakest: int = guards.find(fewest)
+	return routes.slice(weakest, weakest + 1)
+
+
+func _strikes_boats(simulation: Simulation, type: String) -> bool:
+	return simulation.state.content.towers[type]["attack"]["targets"].has("floating")
+
+
+## More than a corner of the route.
+func _sees(tower: Tower, route: Array) -> bool:
+	return route.filter(func(cell: Vector2i) -> bool: return tower.pos.distance_to(SimGrid.center(cell)) <= tower.profile.attack_range).size() >= CELLS_SEEN
 
 
 ## Cells of the average route that the towers can strike.
@@ -99,7 +136,8 @@ func _build_next(simulation: Simulation) -> bool:
 ## late is bought as soon as it can be; the first tower of the level while none of the
 ## order is unlocked. Empty when there is nothing to build.
 func _next_type(simulation: Simulation) -> String:
-	if simulation.state.towers.size() >= 10:
+	var unseen: int = simulation.state.grid.entries.size() - _seen_entries(simulation).size()
+	if simulation.state.towers.size() >= MOST_TOWERS - FOR_EACH_ENTRY * unseen:
 		return ""
 	var order: Array = _order.filter(func(type: String) -> bool: return simulation.state.unlocked.has(type))
 	if order.is_empty():
@@ -114,7 +152,7 @@ func _next_type(simulation: Simulation) -> String:
 
 func _best_cell(simulation: Simulation, type: String) -> Vector2i:
 	var reach: float = simulation.state.content.towers[type]["grades"][0]["range"]
-	var routes: Array[Array] = _open_routes(simulation, simulation.routes())
+	var routes: Array[Array] = _routes_to_guard(simulation)
 	var best := SimGrid.NO_CELL
 	var best_score: int = -1
 	for y: int in simulation.state.grid.height:

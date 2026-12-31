@@ -37,7 +37,7 @@
    Scelta mia: `hard_hitting` ha un grado solo, 3 rubini, +10% di danno. Con due gradi da 3, come i puntini nella scena di ART, l'albero costerebbe 79 e i rubini sono 78.
 3. [x] Rubini 4/8/14 in `next.json` e differenza a chi ha già vinto: `Progress` ricorda quanto ha pagato ogni prima vittoria (`paid`, senza il campo valgono 4/7/11) e `settle` versa solo ciò che manca, con un avviso nel menù. Provato con un salvataggio fatto dal codice di Castoro (6f1b7c9): 27 rubini diventano 31, una volta sola, e i 7 nodi restano. Manca l'avviso a QA per il giro di W, dopo X.
 
-**Prossimo passo:** valori di X quando GM li approva; dopo l'uscita di X, accendere insieme albero e bazar (gruppo W, passo 2: `next.json` si riporta nei file veri; con il bazar spariscono `raft_extra_cost`, il ramo senza `changes_each_wave` e quello con `raft_weights` vuoto). Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
+**Prossimo passo:** dopo l'uscita di X, accendere insieme albero e bazar (gruppo W, passo 2: `next.json` si riporta nei file veri; con il bazar spariscono `raft_extra_cost`, il ramo senza `changes_each_wave` e quello con `raft_weights` vuoto). Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

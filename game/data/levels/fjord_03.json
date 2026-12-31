@@ -96,7 +96,7 @@
       "hp_factor": 1.1,
       "groups": [
         { "enemy": "eel", "count": 1, "interval": 2 },
-        { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 1.5, "follows": true },
+        { "enemy": "wolf_cub", "count": 1, "interval": 1, "delay": 1.5, "follows": true },
         { "enemy": "hel_raven", "count": 3, "interval": 1.5, "delay": 5 }
       ]
     },
@@ -225,16 +225,16 @@
   "difficulties": {
     "easy": { "hp_factor": 0.5, "thin_groups_from": 3 },
     "medium": {
-      "hp_factor": 1.25,
+      "hp_factor": 0.9,
       "shape": "duels",
       "guardians": [
-        { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 71.8 },
-        { "wave": 17, "enemy": "whale", "boss": true, "hp_factor": 40 },
-        { "wave": 20, "enemy": "kraken", "boss": true, "hp_factor": 50.3 }
+        { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 55 },
+        { "wave": 17, "enemy": "whale", "boss": true, "hp_factor": 30 },
+        { "wave": 20, "enemy": "kraken", "boss": true, "hp_factor": 50 }
       ]
     },
     "hard": {
-      "hp_factor": 2.45,
+      "hp_factor": 2.0,
       "raft_extra_cost": 1,
       "final_waves": [
         {

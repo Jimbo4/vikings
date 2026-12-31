@@ -210,24 +210,24 @@
         { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 13 },
         { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 17 }
       ],
-      "guardian": { "enemy": "king_beaver", "boss": true, "hp_factor": 15 }
+      "guardian": { "enemy": "king_beaver", "boss": true, "hp_factor": 11 }
     }
   ],
   "visitor": { "enemy": "phoenix", "chance": 0.5, "first_wave": 8, "last_wave": 18 },
   "difficulties": {
     "easy": { "hp_factor": 0.5, "thin_groups_from": 3 },
     "medium": {
-      "hp_factor": 1.0,
+      "hp_factor": 0.95,
       "shape": "duels",
       "guardians": [
-        { "wave": 12, "enemy": "fire_ship", "boss": true, "hp_factor": 68.7 },
-        { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 83.3 },
-        { "wave": 17, "enemy": "flagship", "boss": true, "hp_factor": 97.7 },
-        { "wave": 20, "enemy": "king_beaver", "boss": true, "hp_factor": 20 }
+        { "wave": 12, "enemy": "fire_ship", "boss": true, "hp_factor": 45 },
+        { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 55 },
+        { "wave": 17, "enemy": "flagship", "boss": true, "hp_factor": 60 },
+        { "wave": 20, "enemy": "king_beaver", "boss": true, "hp_factor": 15 }
       ]
     },
     "hard": {
-      "hp_factor": 2.6,
+      "hp_factor": 2.0,
       "raft_extra_cost": 1,
       "final_waves": [
         {

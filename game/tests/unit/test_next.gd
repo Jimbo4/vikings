@@ -21,6 +21,19 @@ func _tree(rubies: int, nodes: Dictionary = {}) -> WorldTree:
 func test_the_game_without_it_stays_as_it_is() -> void:
 	var now: Content = Content.load_default()
 	check(not now.towers_in_play().has("ragnarok") and not now.yggdrasil.has("ragnarok"), "hidden")
+	equal(now.rules["bazaar"]["potions"]["chance"], 0.0, "no potions")
+	for difficulty: String in Difficulty.ALL:
+		equal(now.rules["rubies"][difficulty]["won"], {"easy": 4, "medium": 7, "hard": 11}[difficulty], "prizes of today, %s" % difficulty)
+		var simulation := Simulation.new(now, "fjord_01", 1, {"difficulty": difficulty})
+		simulation.state.rafts.assign(["single", "duo", "trio"])
+		var more: int = int(difficulty == Difficulty.HARD)
+		equal(range(3).map(simulation.raft_cost), [1 + more, 2 + more, 3 + more], "rafts of today, %s" % difficulty)
+		simulation.state.gold = 50
+		var cost: int = simulation.build_cost("spearman")
+		simulation.apply({"type": "build", "tower": "spearman", "cell": Placement.for_tower(simulation, "spearman").free_cells()[0]})
+		equal(simulation.build_cost("spearman"), cost, "the price does not rise")
+		SimBazaar.wave_over(simulation.state)
+		equal(simulation.state.rafts, ["single", "duo", "trio"] as Array[String], "the places wait for who buys")
 	var next: Content = _content()
 	equal(Array(next.errors), [], "valid")
 	check(next.towers_in_play().has("ragnarok") and next.node_of("tower", "little_kraken") == "little_kraken", "both towers, from their nodes")
