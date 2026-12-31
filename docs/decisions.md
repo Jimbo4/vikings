@@ -412,3 +412,8 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Piccolo kraken:** si posa sull'acqua come una zattera da una casella, con le stesse regole sul passaggio, solo tra un'ondata e l'altra. I tentacoli del Kraken non lo afferrano: è suo cugino.
 - **D-006:** rami e radici a tre punte possono ricordare la runa Algiz, usata dai nazisti dritta e rovesciata. Si esporta solo dopo il controllo di QA.
 - **La Balena boss** (livello 3 a medio, ondata 17; 30/12/2026): nome "Mamma Balena" / "Mama Whale", stendardo di Hel piantato sul dorso come un arpione dimenticato. Vale la regola di D-057: chi ha la vita da boss deve sembrarlo. Se è semplice, da immersa la punta dello stendardo resta fuori dall'acqua, come il cappello del Kraken.
+
+## D-059: versioni con il nome di un animale, pubblicate presto
+**Data:** 31/12/2026. Parole dell'utente: "ricordati quando hai delle versioni sufficientemente stabili di pubblicarle, in modo che io le possa testare. Dai un nome più semplice per un essere umano alle versioni, ad esempio mettici sempre un nome di animale diverso dopo".
+- La versione è data più animale, per esempio "26.12.31 Castoro". Niente codice del commit nel titolo: sta nel registro `docs/versions.md`.
+- Si pubblica appena `main` è stabile e provato da GM, senza aspettare i valori definitivi di QA. Completa D-028: approva sempre GM.

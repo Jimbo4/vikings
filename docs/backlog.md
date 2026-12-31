@@ -14,10 +14,13 @@ Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, a
 |---|---|---|
 | Passo 4: ondate, Edda, annunci, piuma della fenice; musica collegata | DEV | pronta |
 | Giro a schermo sui nemici nuovi | ART | fatto, nessuna correzione ai disegni |
-| Ritocchi che non bloccano: freccia sopra le stelle, spruzzo sopra la punta dello stendardo, monete a tre cifre contro la bandierina | DEV | da fare |
+| Ritocchi che non bloccano: freccia sopra le stelle, spruzzo sopra la punta dello stendardo, monete a tre cifre contro la bandierina | DEV | pronta (29c468f) |
 | Giro unico sui valori | QA | in corso |
 | Schermata di Yggdrasil di oggi: usa già i nodi nuovi da 33 px nella disposizione vecchia, controllare che nulla si tocchi | ART | fatto, si legge bene |
-| Prova e pubblicazione | GM | da fare |
+| Prima uscita con valori di partenza, versione "Castoro" | GM | in corso |
+| Seconda uscita con i valori di QA | DEV, GM | da fare |
+
+**Richiesta dell'utente del 31/12/2026 (D-059):** "ricordati quando hai delle versioni sufficientemente stabili di pubblicarle, in modo che io le possa testare. Dai un nome più semplice per un essere umano alle versioni, ad esempio mettici sempre un nome di animale diverso dopo, così mi ricordo più facilmente quella a cui ho giocato". Registro in `versions.md`. Stato: in corso (DEV, nome nel titolo).
 
 ## 2. Richieste dell'utente del 30/12/2026
 Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.

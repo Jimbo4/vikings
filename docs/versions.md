@@ -1,0 +1,11 @@
+# Versioni pubblicate
+
+Registro di ciò che è uscito su https://jimbo4.github.io/vikings/ (D-059). Lo tiene GM. La versione si legge in alto a sinistra nel titolo.
+
+- **Nome:** data e un animale mai usato prima, se possibile legato alla novità principale. È il nome che si usa con l'utente.
+- **Quando:** appena `main` è abbastanza stabile: test verdi e una prova di GM dall'avvio vero. I valori di bilanciamento possono essere provvisori, purché lo si dica.
+- **Come:** l'animale si passa alla pubblicazione, `gh workflow run pages.yml --ref main -f animal=Castoro`. Poi si controlla il sito e si aggiunge una riga qui.
+
+| Versione | Commit | Novità |
+|---|---|---|
+| 26.12.30-4b24fac (senza animale) | 4b24fac | Boss a tacche, cuori, anguilla, ali corrette, mappe con stretti |
