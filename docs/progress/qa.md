@@ -45,13 +45,12 @@
 - Gruppo X: `qa/reports/m2-group-x.md`, mappe 1 e 2 corrette e valori nuovi. Il bot conosce gli ingressi; stile nuovo `confluence`.
 - Gruppi W e Y: `qa/reports/m2-group-wy.md`. Il bot compra pozioni e conosce Ragnarok e il Piccolo kraken. `balance.py` controlla le soglie di D-062; `real_launch.gd` funziona anche con `--headless`, senza immagini.
 - Gruppo AA, punto 1: `qa/reports/m2-group-aa.md`. Boss di Bradipo, medio (D-069), difficile (D-068) e Laguz misurati; valori approvati.
+- Gruppo AA, punti 2-4: `qa/reports/m2-group-aa-economy.md`, sul candidato di Gufo. Nuovi `career.gd` (carriere intere con i rubini veri) e `juggle_bot.gd`; `balance.py --loadout arrival` con i traguardi di D-068.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Gruppo AA, punti 2-4 in un giro solo, quando GM avvisa: riepilogo dei rubini, prezzi dell'albero (quanti rubini si hanno davvero a ogni difficoltà), battaglia libera, e di nuovo il difficile, anche con i rubini che ha davvero chi ci arriva la prima volta: dire in quali ondate si perde e alleggerire quelle tra le prime 10 (GM: senza talenti, livello 1, il bot d'esempio perde alle ondate 5 e 11 con i semi 4 e 5). Prima: il bot deve comprare zattere anche con i nemici in campo (codice `enemy_in_the_way`); provare se conviene far girare le barche avanti e indietro posando e togliendo zattere.
-- [ ] Traguardi in `qa/balance.py` da aggiornare a D-068 e D-069: difficile con 25 rubini, inesperto 20-35%, esperto 80-95%.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere

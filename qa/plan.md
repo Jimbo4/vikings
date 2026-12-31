@@ -42,6 +42,8 @@ Un comando che non risponde qui è di gravità bloccante, anche se tutti i test 
 | `qa/balance.py --search 120` | Cerca strategie più forti; le giudica su semi mai visti durante la ricerca |
 | `qa/balance.py --pairs` | Ogni coppia di rune su ogni torre |
 | `game/tests/qa/rune_lab.gd` | Tutti gli insiemi fino a 3 rune, uno per grado, in laboratorio |
+| `game/tests/qa/career.gd` | Con quanti rubini si arriva davvero a ogni difficoltà, sconfitte comprese? In quali ondate si perde la prima volta? Conviene risparmiare o ripetere un livello? Usa pagamenti e prezzi del gioco |
+| `game/tests/qa/juggle_bot.gd` | Conviene posare e togliere zattere durante l'ondata per far tornare indietro le barche (D-067)? Bot per `play.gd --bot`, da confrontare con `style_bot.gd` sulle stesse partite, con Barba di Njord |
 | `game/tests/qa/rune_worth.gd` | Quanto sposta le vittorie ogni runa e ogni élite da sola (G-17, G-18). Va usato dove `mixed` vince circa metà delle partite |
 | `game/tests/qa/tower_lab.gd` | Forza di ogni torre contro ogni classe di nemici, a parità di oro (G-23) |
 

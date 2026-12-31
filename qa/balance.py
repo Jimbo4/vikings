@@ -8,6 +8,8 @@
   qa/balance.py --set towers.spearman.cost=6   tries a change of the data
   qa/balance.py --difficulty hard example mixed   one difficulty, with its targets
   qa/balance.py --level fjord_02 --loadout all mixed   a level, with the whole tree
+  qa/balance.py --difficulty hard --loadout arrival example mixed   with the nodes that a
+                                         player has the first time there (career.gd)
   qa/balance.py --loadout '{"nodes": {"aim": 2}}' mixed         or with some nodes
 
 Without --difficulty the level is played as it is and judged as medium.
@@ -35,6 +37,9 @@ RUNES = [r for r in json.loads((GAME / "data/runes.json").read_text()) if r not 
 ALL_ATTACKERS = [t for t, data in TOWERS.items() if "attack" in data]
 ATTACKERS = [t for t in ALL_ATTACKERS if t not in GIVEN]
 WHOLE_TREE = {"nodes": {id: len(node["costs"]) for id, node in NODES.items()}}
+# About the rubies earned on the way: 31 at medium, 74 at hard, with the levels won in turn.
+ARRIVAL = {"easy": {}, "medium": {"nodes": {"nest_egg": 2, "foundations": 1, "aim": 1, "hard_hitting": 1, "laguz": 1}}}
+ARRIVAL["hard"] = {"nodes": {**ARRIVAL["medium"]["nodes"], "second_thoughts": 1, "heritage": 1, "rich_prey": 1, "war_horn": 1, "harpoon": 1}}
 # What a beginner buys, in turn, among the towers unlocked: one in three strikes who flies,
 # as the game announces them. Without that, half of the draws lose to the first ravens.
 BEGINNER = ["spearman", "archer", "eagle_peak", "spearman", "archer", "eagle_peak", "stone_idol", "catapult", "storm_totem", "brazier"]
@@ -45,10 +50,13 @@ STYLES = {**json.loads((GAME / "tests/qa/styles.json").read_text()),
           "example": {"towers": BEGINNER}}
 BOT = "res://tests/qa/style_bot.gd"
 EXAMPLE_BOT = "res://tools/example_bot.gd"
-# Lowest and highest win rate of each style without Yggdrasil (G-20, D-048).
+# Lowest and highest win rate of each style without Yggdrasil (G-20, D-048). Hard is made
+# for who arrives there with half of the tree: see ARRIVAL_TARGETS.
 TARGETS = {"easy": {"example": (0.95, 1.0)},
            "medium": {"example": (0.75, 0.9)},
-           "hard": {"example": (0.0, 0.05), "mixed": (0.4, 0.6), "no_fusions": (0.0, 0.1)}}
+           "hard": {}}
+# The first time at a difficulty: a person plays like `example`, not like `mixed` (D-068).
+ARRIVAL_TARGETS = {"easy": {"example": (0.95, 1.0)}, "medium": {"example": (0.8, 1.0)}, "hard": {"example": (0.2, 0.4), "mixed": (0.8, 1.0)}}
 # Vikings left on average in the matches that `example` wins, without Yggdrasil.
 VIKINGS = {"easy": (6, 12), "medium": (3, 6)}
 # Win rates with the whole tree (qa/plan.md).
@@ -173,6 +181,8 @@ def checks(results, difficulty, loadout):
     targets = {} if loadout else TARGETS[difficulty]
     if loadout == WHOLE_TREE:
         targets = TREE_TARGETS[difficulty]
+    elif loadout == ARRIVAL[difficulty]:
+        targets = ARRIVAL_TARGETS[difficulty]
     for name, (low, high) in targets.items():
         add([name], f"`{name}` at {difficulty}: wins from {percent(low)} to {percent(high)}",
             lambda: percent(rates[name]), lambda: low <= rates[name] <= high)
@@ -332,7 +342,7 @@ def main():
     parser.add_argument("--set", action="append", default=[], metavar="PATH=JSON", help="passed to play.gd, repeatable")
     parser.add_argument("--difficulty", choices=TARGETS, help="passed to play.gd")
     parser.add_argument("--level", help="passed to play.gd")
-    parser.add_argument("--loadout", default="{}", help="nodes of Yggdrasil as JSON, see play.gd, or \"all\"")
+    parser.add_argument("--loadout", default="{}", help="nodes of Yggdrasil as JSON, see play.gd, \"all\" or \"arrival\"")
     parser.add_argument("--pairs", action="store_true")
     parser.add_argument("--search", type=int, default=0, metavar="STEPS")
     parser.add_argument("--search-seed", type=int, default=1)
@@ -342,7 +352,9 @@ def main():
         parser.error(f"unknown styles: {', '.join(unknown)}")
     setup = [f"--set={change}" for change in options.set]
     setup += [f"--{name}={getattr(options, name)}" for name in ("level", "difficulty") if getattr(options, name)]
-    loadout = WHOLE_TREE if options.loadout == "all" else json.loads(options.loadout)
+    loadout = {"all": WHOLE_TREE, "arrival": ARRIVAL[options.difficulty or "medium"]}.get(options.loadout)
+    if loadout is None:
+        loadout = json.loads(options.loadout)
     if loadout:
         setup.append(f"--loadout={json.dumps(loadout)}")
     if options.pairs:
