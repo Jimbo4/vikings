@@ -15,10 +15,10 @@ Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, a
 | Passo 4: ondate, Edda, annunci, piuma della fenice; musica collegata | DEV | pronta |
 | Giro a schermo sui nemici nuovi | ART | fatto, nessuna correzione ai disegni |
 | Ritocchi che non bloccano: freccia sopra le stelle, spruzzo sopra la punta dello stendardo, monete a tre cifre contro la bandierina | DEV | pronta (29c468f) |
-| Giro unico sui valori | QA | in corso |
+| Giro unico sui valori | QA | fatto, approvato (D-060) |
 | Schermata di Yggdrasil di oggi: usa già i nodi nuovi da 33 px nella disposizione vecchia, controllare che nulla si tocchi | ART | fatto, si legge bene |
-| Prima uscita con valori di partenza, versione "Castoro" | GM | in corso |
-| Seconda uscita con i valori di QA | DEV, GM | da fare |
+| Valori di QA e nome dell'animale nella versione | DEV | in corso |
+| Prova e pubblicazione della versione "Castoro" | GM | da fare |
 
 **Richiesta dell'utente del 31/12/2026 (D-059):** "ricordati quando hai delle versioni sufficientemente stabili di pubblicarle, in modo che io le possa testare. Dai un nome più semplice per un essere umano alle versioni, ad esempio mettici sempre un nome di animale diverso dopo, così mi ricordo più facilmente quella a cui ho giocato". Registro in `versions.md`. Stato: in corso (DEV, nome nel titolo).
 
@@ -36,7 +36,7 @@ Piano in fondo a `m2.md`.
 | V4 | "aggiungere nemico raro che è una fenice con drop coda di fenice, che fa risorgere una vita" | Volante, rara, passa e se ne va: premio se la abbatti, nessun danno se scappa. La coda riporta sulla spiaggia un vichingo caduto; con la ciurma completa dà oro | in corso |
 
 ### Gruppo W: Yggdrasil e torri nuove
-Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati, codice da fare dopo il gruppo V.
+Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati. Passo 1 (le due torri) su main e nascosto (684c99a); resta il bianco anche sul pannello (D-060). Poi i passi 2 e 3.
 
 **W1. L'albero.** "la forma dei talenti di yggdrasil deve essere più come un albero: il primo talento è al centro, e tutti gli altri sono oscurati. Poi quando compro il primo una linea lunga va verso l'alto e una linea lunga va verso il basso (metaforicamente tronco dell'albero astratto) e entrambe si diramano in tre. Sotto i tre rami avranno come potenziamenti nuove torri da sbloccare, all'inizio ce ne sono 3 fra cui scegliere che poi si diramano sotto. Sopra la chioma è divisa in 3 sezioni di cui all'inizio si può scegliere una ciascuna: in alto a sinistra potenziamenti legati ai soldi, in alto al centro sblocca rune e potenziamenti relativi alle rune, in alto a destra potenziamenti generici delle torri (più range, più danno) e varie ed eventuali"
 - Radici: torri. Chioma: soldi, rune, torri in generale. I 20 nodi di oggi si ridistribuiscono; manca un nodo per il danno. I rubini già spesi non si perdono. Stato: da fare.
@@ -57,7 +57,7 @@ Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati, codice da fare dop
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
 | D9 | "Senza fusioni" a difficile sotto il 10% nei livelli 2 e 3 | con D6 |
 | D10 | Audio e gioco su Safari per iPhone: finora provato solo Chrome | serve l'utente |
-| D6 | 400 partite per stile sui valori finali, prima di chiudere M2 | da fare |
+| D6 | 400 partite per stile sui valori finali, prima di chiudere M2; guardare le zattere nel livello 1 a difficile (+9, ondate 14-15) | da fare |
 | D7 | Riordino di fine milestone: codice, asset e file troppo grandi | da fare |
 | E1 | Pubblicità a fine livello, acquisto da 2,99 €, consensi e privacy (B-01...B-08) | M3 |
 | E2 | Xcode, SDK Android, account Apple, Google e AdMob, verifica "trader" | M3, serve l'utente |

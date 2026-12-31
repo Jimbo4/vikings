@@ -417,3 +417,9 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 **Data:** 31/12/2026. Parole dell'utente: "ricordati quando hai delle versioni sufficientemente stabili di pubblicarle, in modo che io le possa testare. Dai un nome più semplice per un essere umano alle versioni, ad esempio mettici sempre un nome di animale diverso dopo".
 - La versione è data più animale, per esempio "26.12.31 Castoro". Niente codice del commit nel titolo: sta nel registro `docs/versions.md`.
 - Si pubblica appena `main` è stabile e provato da GM, senza aspettare i valori definitivi di QA. Completa D-028: approva sempre GM.
+
+## D-060: valori del gruppo V
+**Data:** 31/12/2026. Proposta di QA (`qa/reports/m2-group-v.md`) approvata per intero: medio inesperto 80 / 85 / 92% con 4,2-4,8 vichinghi, difficile esperto 43 / 45 / 49%.
+- Nel livello 1 a difficile le zattere valgono solo +9 punti: accettato, si rivede con le 400 partite di fine milestone (D6), guardando le ondate 14-15.
+- A medio i livelli 2 e 3 durano 15,5 e 16 minuti, sopra l'obiettivo: accettato in attesa del parere dell'utente.
+- **Ragnarok:** il bianco copre tutto lo schermo, pannello compreso, perché l'utente ha chiesto "lo schermo tutto bianco". Almeno 12 secondi veri tra due bianchi. Chi spegne le scosse dello schermo attenua anche il bianco.
