@@ -51,9 +51,9 @@
 
 **Gufo** (c49c71a, in pubblicazione): AA 3 e 4, prezzi dell'albero confermati (150), monete risparmiate al massimo 3 rubini (`at_most` in `rules.json`, D-073), difficile ritoccato: livello 2 e ondata 11 (D-074).
 
-**Fatto, gruppo AC:** tutorial giocato su `main` (650f35c), con serie e tre avvii veri; non ancora pubblicato. Struttura nel README di `game/`.
+**Fatto, gruppo AC:** tutorial giocato su `main` (650f35c), con serie e tre avvii veri; approvato da GM, esce con Riccio. Struttura nel README di `game/`.
 
-**Prossimo passo:** nessun compito aperto; aspettare GM per la pubblicazione.
+**Prossimo passo:** nessun compito aperto; aspettare GM.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
