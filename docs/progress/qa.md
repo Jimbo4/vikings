@@ -41,10 +41,10 @@
 - Giro del gruppo V: `qa/reports/m2-group-v.md`, proposta unica per Castoro, Tricheco, lupo e difficile del livello 2. `rune_measure.gd` conosce le torri che caricano (Ragnarok).
 
 ## In corso
-Niente. Aspetto la decisione di GM sulla proposta del gruppo V.
+Niente. Proposta del gruppo V approvata per intero da GM; il +9 delle zattere nel livello 1 a difficile è accettato e si rivede con le 400 partite di fine milestone. Fermo fino al passo 3 del gruppo W.
 
 ## Prossimo passo
-- [ ] Gruppo W: insegnare al bot Ragnarok (`nova`, `tower.charge`) e il piccolo kraken (`in_water`) prima del giro; oggi li ignora perché non sono sbloccati.
+- [ ] Gruppo W: insegnare al bot Ragnarok (`nova`, `tower.charge`) e il piccolo kraken (`in_water`) prima del giro; oggi li ignora perché non sono sbloccati. Misurare anche Laguz con due Raidho sul piccolo kraken: i colpi tornano più fitti della pausa di 1 secondo tra due spinte.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
