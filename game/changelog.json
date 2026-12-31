@@ -1,5 +1,12 @@
 [
   {
+    "version": "Talpa",
+    "notes": [
+      "Tutorial: la mano si vede intera anche sugli schermi bassi.",
+      "Rivedi il tutorial, nella pausa, ha la sua icona."
+    ]
+  },
+  {
     "version": "Riccio",
     "notes": [
       "Tutorial nella prima partita: una mano mostra torre, ondata, zattera, runa e fusione. Suggerisce e non blocca nulla.",
