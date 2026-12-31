@@ -42,6 +42,7 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 | AB1 | Difficile: vita 2.2 / 2.0 / 1.5 e ondate più leggere dove si perdeva di colpo (D-070). Medio: nemici comuni di fine partita più robusti (D-069). Esce come "Volpe" | DEV, GM | in corso |
 | AB2 | Popup con le novità toccando il nome della versione; testi di GM in `game/changelog.json` | DEV | in corso |
 | AB3 | Rimisurare il difficile con la battaglia libera e la nuova economia, insieme al giro di AA | QA | da fare |
+| AB5 | Difficile, livello 2: ritocco di D-072 | DEV | in corso, esce con Gufo |
 
 ## 2. Già previste
 | N. | Attività | Stato |

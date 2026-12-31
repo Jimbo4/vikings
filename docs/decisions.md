@@ -498,3 +498,6 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 
 ## D-071: le monete delle vendite non sono risparmiate
 **Data:** 31/12/2026. Proposta di DEV, precisa D-067. Nel riepilogo di fine livello non contano le monete ricavate vendendo torri e zattere, altrimenti converrebbe vendere tutto un attimo prima della fine. Quelle monete si spendono per prime: chi vende e ricostruisce non perde nulla.
+
+## D-072: ritocco del difficile nel livello 2
+**Data:** 31/12/2026. Il 25% di D-070 era fortunato: su 120 partite l'inesperto con 25 rubini vince il 17%. Solo nel livello 2 a difficile: vita da 2.0 a **1.9**, più leggere le ondate 11 e 17. Esito: 30% su 80 partite. I livelli 1 e 3 restano come sono (27% e 30% su 60 partite). Esce con Gufo.
