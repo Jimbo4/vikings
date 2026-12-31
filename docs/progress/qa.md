@@ -50,11 +50,12 @@
 Niente.
 
 ## Prossimo passo
-- [ ] Gruppo AA, punti 2-4 in un giro solo, quando GM avvisa: riepilogo dei rubini, prezzi dell'albero (quanti rubini si hanno davvero a ogni difficoltà), battaglia libera, e di nuovo il difficile. Prima: il bot deve comprare zattere anche con i nemici in campo (codice `enemy_in_the_way`); provare se conviene far girare le barche avanti e indietro posando e togliendo zattere.
+- [ ] Gruppo AA, punti 2-4 in un giro solo, quando GM avvisa: riepilogo dei rubini, prezzi dell'albero (quanti rubini si hanno davvero a ogni difficoltà), battaglia libera, e di nuovo il difficile, anche con i rubini che ha davvero chi ci arriva la prima volta: dire in quali ondate si perde e alleggerire quelle tra le prime 10 (GM: senza talenti, livello 1, il bot d'esempio perde alle ondate 5 e 11 con i semi 4 e 5). Prima: il bot deve comprare zattere anche con i nemici in campo (codice `enemy_in_the_way`); provare se conviene far girare le barche avanti e indietro posando e togliendo zattere.
 - [ ] Traguardi in `qa/balance.py` da aggiornare a D-068 e D-069: difficile con 25 rubini, inesperto 20-35%, esperto 80-95%.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
+- Una scelta tra più valori sulle stesse partite è ottimista: confermarla sempre con partite nuove (livello 2 a difficile: 25% misurato, 17% vero).
 - Il bot esperto gioca molto meglio di una persona (D-068): il difficile si giudica con l'inesperto. Prima di abbassare la vita di tutto, guardare in quali ondate si perde.
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
 - Il bot valuta le zattere anche come posto per una torre. La torre iniziale è sempre ammessa finché non se ne sblocca una dello stile: `mono_catapult` comincia con i Lancieri.

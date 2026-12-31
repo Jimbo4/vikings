@@ -26,7 +26,9 @@ A 2,4 / 2,4 / 2,1 l'inesperto con 25 rubini vince 15 / 10 / 0%. Con la sola vita
 | Inesperto, 25 rubini (40 partite) | 30% | 25% | 25% |
 | Esperto, 25 rubini (20 partite) | 95% | 95% | 100%, provato a 1,6 |
 
-I nemici comuni del medio restano sotto quelli del difficile in ogni ondata, al massimo l'87%. I boss del difficile restano sopra quelli del medio.
+**Correzione dopo il commit candidato di Volpe (98adb3d).** Codice e dati danno le stesse partite della mia misura, a medio e a difficile. Con altre partite però il livello 2 scende: in tutto 17% su 120, non 25%. Livello 1: 27% su 60. Livello 3: 30% su 60. Proposta per il livello 2: `hp_factor` da 2,0 a **1,9**, ondata 11 da 1,0 a **0,7**, ondata 17 da 2,3 a **1,9**; la 14 resta a 1,2. Inesperto: **30% su 80 partite**. Il Tricheco scende a 12325, sopra i 10530 del medio; i nemici comuni del medio arrivano al 91% di quelli del difficile.
+
+Con i valori della tabella, i nemici comuni del medio restano sotto quelli del difficile in ogni ondata, al massimo l'87%. I boss del difficile restano sopra quelli del medio.
 
 ## Laguz con le spinte che aspettano (D-066)
 - Il difetto è sparito: al primo grado, su tutte le 12 torri, nessuna perde più spinta aggiungendo Raidho.
