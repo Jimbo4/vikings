@@ -489,3 +489,9 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 **Data:** 31/12/2026. QA su Bradipo: a medio l'inesperto vince 100 / 100 / 90% con 11 rubini, e i nemici comuni delle ultime ondate cadono appena entrano, come diceva l'utente.
 - Vita dei nemici comuni nelle ondate 15-20 moltiplicata per 2 / 2,4 / 2,8 / 3,2 / 3,6 / 4 nei livelli 1 e 2, per 1,2 / 1,4 / 1,6 / 1,8 / 2 / 1 nel livello 3. La vita dei boss non cambia. Esito misurato: 95 / 95 / 85%, e 80 / 75 / 75% senza albero.
 - **Limite:** in ogni ondata i nemici comuni del medio hanno meno vita di quelli del difficile. Se il difficile scende, scende anche il medio.
+
+## D-070: valori del difficile per Volpe
+**Data:** 31/12/2026. Sostituisce i valori di D-068, che non bastavano (inesperto 15 / 10 / 0%).
+- Vita a difficile **2.2 / 2.0 / 1.5**. Ondata 14 più leggera nei livelli 1 e 2; nel livello 3 più leggere la 11 e quelle dalla 14 alla 17, con un drago di Hel in meno alla 17: era lì che si perdeva di colpo.
+- Misurato con circa 25 rubini: inesperto 30 / 25 / 25% (40 partite per caso, errore di circa 14 punti), esperto 95 / 95 / 100%. L'esperto supera di poco il traguardo di D-068: si accetta, perché conta il parere dell'utente.
+- Misure fatte prima della battaglia libera, che renderà il gioco un po' più facile.

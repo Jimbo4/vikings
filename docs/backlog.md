@@ -39,10 +39,10 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AB1 | Difficile: 2.4 / 2.4 / 2.1 non basta (l'inesperto con 25 rubini vince 15 / 10 / 0%); QA cerca i valori per il 20-35% (D-068). Medio: nemici comuni delle ondate 15-20 più robusti (D-069). Esce come "Volpe" | QA, DEV | in corso |
+| AB1 | Difficile: vita 2.2 / 2.0 / 1.5 e ondate più leggere dove si perdeva di colpo (D-070). Medio: nemici comuni di fine partita più robusti (D-069). Esce come "Volpe" | DEV, GM | in corso |
 | AB4 | Rimisurare Laguz con le spinte nuove (D-066) | QA | da fare |
 | AB2 | Popup con le novità toccando il nome della versione; testi di GM in `game/changelog.json` | DEV | in corso |
-| AB3 | Confronto tra il bot esperto e una persona: abbassare il riferimento di QA per il difficile | QA | da fare |
+| AB3 | Rimisurare il difficile con la battaglia libera e la nuova economia, insieme al giro di AA | QA | da fare |
 
 ## 2. Già previste
 | N. | Attività | Stato |
