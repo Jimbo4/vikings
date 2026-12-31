@@ -1,0 +1,9 @@
+# One corner of what the tutorial suggests, in gold: it breathes. The game turns it by 90 degrees around
+# the centre of the cell and draws only the outer corners of a shape. Field, 32 px a cell.
+size = [40, 40]
+pivot = [20, 20]
+[parts.a]
+shapes = [["box", "y", 5,5,9,3], ["box", "y", 5,5,3,9]]
+[animations.idle]
+fps = 4
+frames = [[["a", 0, 0]], [["a", -1, -1]], [["a", -2, -2]], [["a", -1, -1]]]

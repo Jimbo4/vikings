@@ -1,0 +1,33 @@
+# The tutorial shows a gesture: a woollen glove that points up. The pivot is the fingertip.
+# What it drags is one cell above it, as in the game, so the hand never covers the cell.
+size = [26, 34]
+pivot = [10, 8]
+[lint]
+detail = "the lines of a touch"
+[parts.finger]
+shapes = [["poly", "6", 8,6, 9,5, 11,5, 12,6, 12,17, 8,17], ["on_box", "3", 11,8,2,10]]
+[parts.finger_down]
+shapes = [["poly", "6", 8,8, 9,7, 11,7, 12,8, 12,17, 8,17], ["on_box", "3", 11,9,2,9]]
+[parts.palm]
+shapes = [["poly", "6", 8,16, 12,13, 21,13, 21,21, 18,25, 9,25, 4,19, 3,16, 5,15], ["on_box", "3", 18,13,4,13], ["on_box", "3", 9,23,12,3]]
+[parts.fold]
+outline = ""
+shapes = [["box", "3", 12,13,1,4], ["box", "3", 16,13,1,4]]
+[parts.cuff]
+shapes = [["box", "r", 8,26,11,4], ["on_box", "x", 15,26,4,4]]
+[parts.lines]
+shapes = [["box", "y", 9,0,2,3], ["poly", "y", 2,3, 3,3, 5,5, 5,6, 4,6, 2,4], ["poly", "y", 17,3, 16,3, 14,5, 14,6, 15,6, 17,4]]
+[animations.point]
+fps = 1
+frames = [[["cuff", 0, 2], ["finger", 0, 2], ["palm", 0, 2], ["fold", 0, 2]]]
+[animations.press]
+fps = 8
+loop = false
+frames = [
+  [["cuff", 0, 2], ["finger_down", 0, 2], ["palm", 0, 2], ["fold", 0, 2]],
+  [["cuff", 0, 2], ["finger_down", 0, 2], ["palm", 0, 2], ["fold", 0, 2], ["lines", 0, 3]],
+  [["cuff", 0, 2], ["finger_down", 0, 2], ["palm", 0, 2], ["fold", 0, 2], ["lines", 0, 2]],
+]
+[animations.hold]
+fps = 1
+frames = [[["cuff", 0, 2], ["finger_down", 0, 2], ["palm", 0, 2], ["fold", 0, 2]]]

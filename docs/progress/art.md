@@ -135,3 +135,7 @@
     - [x] Yggdrasil a 0,75 (vista intera a 270x480), 1 (vista intera a 270x585) e 2; bozze `ui/zoom_out`, `zoom_in`, `zoom_whole` in `sprites/next`. Bordo: 48 px di notte oltre l'albero, poi torna indietro.
     - [x] Tavola approvata da GM: pulsante "Livelli" nella sconfitta, albero trascinabile anche a vista intera. Icone esportate; suono nuovo `rubies_total`, le righe usano `ruby` sempre più acuto.
     - [x] Guardati nel gioco (4db0655) a 270x585 e 270x480: riepilogo in vittoria, sconfitta, inglese e col tocco che salta; albero a ogni scala, trascinato, lanciato, con due dita simulate. Va bene anche il prezzo di Ragnarok a sinistra. Chiesto a DEV: scegliere Ragnarok a vista intera non deve spostare l'albero di 2 px. Scene `yggdrasil_*` allineate; tolte le `_compact`: lo schermo basso ora mostra lo stesso albero a 0,75.
+16. [ ] **Gruppo AC, tutorial giocato (fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
+    - [x] Bozze in `sprites/next/ui`: `hand` (`point`, `press`, `hold`; perno sulla punta del dito) e `hint_corner` (un angolo d'oro che respira, da girare di 90 gradi; solo gli angoli esterni della forma).
+    - [x] Regole: il pezzo sta una casella sopra il dito, come nel gioco, quindi la mano non copre mai la casella; la mano passa dietro la vignetta di Ketil; la vignetta parte da x 36 se c'è "Annulla".
+    - [ ] **Prossimo passo:** tavola mandata a GM (`art/build/sheet_ac.png`, schermate vere con i disegni sopra); dopo il sì `git mv` fuori da `next`, esportazione, misure a DEV, regola in `STYLE.md`.
