@@ -50,7 +50,8 @@ func advance(now: float) -> void:
 
 func arrange(layout: BattleLayout) -> void:
 	_layout = layout
+	UiKit.set_words(self)
 	var lines: int = UiKit.line_count(text, WIDEST)
-	var width: float = WIDEST if lines > 1 else ceilf(UiKit.text_width(text))
-	var plane := Vector2(width + 10.0, lines * UiKit.FONT_SIZE + 6.0)
+	var width: float = WIDEST if lines > 1 else ceilf(UiKit.words_width(text))
+	var plane := Vector2(width + 10.0, lines * UiKit.row() + 6.0)
 	UiKit.place(self, Rect2(layout.left + floorf((BattleLayout.WIDTH - plane.x) / 2.0), layout.shore.position.y - 12.0 - plane.y, plane.x, plane.y))

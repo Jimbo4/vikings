@@ -32,6 +32,7 @@ Steps, in order. Positions are canvas units, 270 wide on phones:
                  or "all".
   nodes:JSON     Light nodes of Yggdrasil without paying, for
                  example {"aim":2}. With --title, before starting the match.
+  large:1        Large texts (another one: normal again).
   story:1        Tell the story of the level.
   end:N          Win with N vikings left; 0 is a defeat.
   shot:FILE      Save a PNG."""
@@ -127,6 +128,8 @@ func _do(action: String, value: String) -> void:
 		"unlock":
 			_battle.simulation.state.unlocked = _battle.simulation.state.hand.duplicate()
 			_battle.open_match(_battle.simulation)
+		"large":
+			_battle.toggle_setting("large")
 		"story":
 			_battle.tell_story()
 		"end":

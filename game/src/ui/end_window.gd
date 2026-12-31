@@ -10,6 +10,7 @@ const BAND_HEIGHT := 56.0
 const ROWS_Y := 54.0
 const ROW_STEP := 18.0
 const RULE_X := 118.0
+const LARGE_RULE_X := 90.0
 ## Right end of the rubies of a row.
 const SHARE_X := 214.0
 ## Time before the first row, and between a row and the next one.
@@ -129,15 +130,20 @@ func _add_row(award: Dictionary, y: float) -> void:
 	_band.add_child(row)
 	_rows.append(row)
 	var reason: String = award["reason"]
-	var icons: Array[Icon] = [Icon.create(row, Vector2(48, y + 3.0), REASONS[reason]), Icon.create(row, Vector2(224, y + 4.0), "ruby")]
+	var icons: Array[Icon] = [Icon.create(row, Vector2(34 if UiKit.is_large else 48, y + 3.0), REASONS[reason]), Icon.create(row, Vector2(224, y + 4.0), "ruby")]
 	var texts: Array[Label] = [UiKit.title(row, Vector2(SHARE_X, y), "+%d" % award["rubies"], UiKit.RIGHT)]
+	var amount := Vector2(48 if UiKit.is_large else 62, y)
+	# The capitals of the large font are two pixels taller.
+	var raised := Vector2(0.0, 2.0 if UiKit.is_large else 0.0)
 	if reason == Progress.WON:
-		texts.append(UiKit.line(row, Vector2(62, y), tr("ui.first_victory")))
+		texts.append(UiKit.line(row, amount - raised, tr("ui.first_victory")))
+		UiKit.set_words(texts[-1])
 	else:
-		texts.append(UiKit.title(row, Vector2(62, y), "%d/%d" % [award["count"], award["of"]] if award["of"] > 0 else str(award["count"])))
+		texts.append(UiKit.title(row, amount, "%d/%d" % [award["count"], award["of"]] if award["of"] > 0 else str(award["count"])))
 		var share: Dictionary = _battle.simulation.state.content.rules["rubies"]["shares"][reason]
 		var said: String = tr("ui.one_every" if share["at_most"] == 0 else "ui.one_every_at_most").format({"count": share["one_every"], "most": share["at_most"]})
-		var rule: Label = UiKit.line(row, Vector2(RULE_X, y), said)
+		var rule: Label = UiKit.line(row, Vector2(LARGE_RULE_X if UiKit.is_large else RULE_X, y) - raised, said)
+		UiKit.set_words(rule)
 		rule.modulate = Palette.STONE_LIGHT
 		if award["rubies"] == 0:
 			rule.modulate = Palette.STONE

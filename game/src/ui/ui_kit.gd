@@ -10,11 +10,15 @@ const SAGA_PLAIN: Font = preload("res://assets/fonts/saga.fnt")
 ## Sentences. The plain version is for white backgrounds.
 const SKALD: Font = preload("res://assets/fonts/skald_outline.fnt")
 const SKALD_PLAIN: Font = preload("res://assets/fonts/skald.fnt")
+## The same sentences for who chooses large texts (U-05).
+const SKALD_LARGE: Font = preload("res://assets/fonts/skald_large_outline.fnt")
+const SKALD_LARGE_PLAIN: Font = preload("res://assets/fonts/skald_large.fnt")
 const PLANE: Texture2D = preload("res://assets/ui/plane.png")
 const PLANE_MARGIN := 3.0
 
 ## The fonts are drawn for this size or its multiples.
 const FONT_SIZE := 12
+const LARGE_SIZE := 16
 ## Rows of a line above the capitals.
 const ABOVE_CAPITALS := 3.0
 const TOUCH := 33.0
@@ -25,6 +29,10 @@ const DIM := 0.35
 const LEFT := HORIZONTAL_ALIGNMENT_LEFT
 const CENTER := HORIZONTAL_ALIGNMENT_CENTER
 const RIGHT := HORIZONTAL_ALIGNMENT_RIGHT
+
+## Sentences are larger: a choice of the player (see Settings). Titles, numbers, buttons
+## and tables stay as they are.
+static var is_large := false
 
 static var _flat: Shader
 
@@ -183,8 +191,30 @@ static func paragraph(parent: Control, rect: Rect2, text: String = "", align: Ho
 	var result: Label = line(parent, rect.position, text, align)
 	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	result.clip_text = true
+	set_words(result)
 	place(result, Rect2(rect.position - Vector2(0.0, ABOVE_CAPITALS), rect.size))
 	return result
+
+
+## Gives a label the font of the sentences, as large as the player wants it.
+static func set_words(label: Label, on_white: bool = false) -> void:
+	label.add_theme_font_override("font", words(on_white))
+	label.add_theme_font_size_override("font_size", row())
+
+
+static func words(on_white: bool = false) -> Font:
+	if is_large:
+		return SKALD_LARGE_PLAIN if on_white else SKALD_LARGE
+	return SKALD_PLAIN if on_white else SKALD
+
+
+## Height of a line of a sentence, which is also the size of its font.
+static func row() -> int:
+	return LARGE_SIZE if is_large else FONT_SIZE
+
+
+static func words_width(text: String) -> float:
+	return words().get_string_size(text, LEFT, -1, row()).x
 
 
 ## A ship that comes as a boss has a name of its own, "enemy.<id>.boss".
@@ -204,8 +234,9 @@ static func number(value: float) -> String:
 	return text.replace(".", TranslationServer.translate("ui.decimal"))
 
 
+## Lines of a paragraph.
 static func line_count(text: String, width: float) -> int:
-	return roundi(SKALD.get_multiline_string_size(text, LEFT, width, FONT_SIZE).y / SKALD.get_height(FONT_SIZE))
+	return roundi(words().get_multiline_string_size(text, LEFT, width, row()).y / words().get_height(row()))
 
 
 static func dim(control: Control, dimmed: bool) -> void:

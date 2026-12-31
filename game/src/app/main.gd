@@ -22,6 +22,7 @@ func _ready() -> void:
 		return
 	_status.hide()
 	_save = SaveGame.open()
+	UiKit.is_large = _save.settings.is_on("large")
 	var raise: int = _save.progress.settle(_content)
 	_save.tree.repair(_content)
 	if raise > 0:

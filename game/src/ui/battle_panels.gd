@@ -71,7 +71,9 @@ func refresh(now: float) -> void:
 
 ## True on the open card of the bottom panel, also where it goes over the beach.
 func covers(pos: Vector2) -> bool:
-	return pos.y >= _battle.layout.panel.position.y or tower.visible and tower.over_the_beach().has_point(pos - tower.position)
+	if pos.y >= _battle.layout.panel.position.y:
+		return true
+	return tower.visible and tower.over_the_beach().has_point(pos - tower.position) or info.visible and info.over_the_beach().has_point(pos - info.position)
 
 
 ## A window that the player has to answer or close before going on.

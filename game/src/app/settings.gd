@@ -2,7 +2,7 @@ class_name Settings
 extends RefCounted
 ## Choices of the player. SaveGame keeps them between sessions.
 
-const DEFAULTS: Dictionary = {"music": LOUDEST, "sound": LOUDEST, "shake": true}
+const DEFAULTS: Dictionary = {"music": LOUDEST, "sound": LOUDEST, "shake": true, "large": false}
 const LOUDEST := 3
 ## Decibels of each loudness; 0 is silence.
 const LOUDNESS: Array[float] = [-80.0, -18.0, -8.0, 0.0]

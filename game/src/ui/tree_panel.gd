@@ -8,7 +8,6 @@ signal rune_changed
 
 const HEIGHT := 92.0
 const TEXT := Rect2(12, 22, 246, 24)
-const LINE := 12.0
 const ACTION := Rect2(4, 53, 262, 35)
 const TALK_SECONDS := 1.6
 
@@ -43,7 +42,7 @@ func open(layout: BattleLayout, node: String, answer: String = "") -> void:
 	var said: String = answer if answer != "" or node == "" else tr("node.%s.line" % node)
 	var lines: int = UiKit.line_count(effect, TEXT.size.x)
 	var said_lines: int = UiKit.line_count(said, TEXT.size.x)
-	var rise: float = (lines + said_lines) * LINE - TEXT.size.y if node != "" else 0.0
+	var rise: float = (lines + said_lines) * UiKit.row() - TEXT.size.y if node != "" else 0.0
 	top = size.y - HEIGHT - layout.below - rise
 	_squirrel = Icon.create(self, Vector2(layout.left + 26.0, top + 13.0), "tree/ratatoskr", "talk")
 	UiKit.panel(self, Rect2(0.0, top + UiKit.PLANE_MARGIN, size.x, size.y - top), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
@@ -56,8 +55,8 @@ func open(layout: BattleLayout, node: String, answer: String = "") -> void:
 		UiKit.line(page, Vector2(135, 38), tr("ui.touch_a_node"), UiKit.CENTER)
 		return
 	UiKit.title(page, Vector2(TEXT.position.x, 8), tr("node.%s.name" % node))
-	UiKit.paragraph(page, Rect2(TEXT.position, Vector2(TEXT.size.x, lines * LINE)), effect)
-	var rest := Rect2(TEXT.position + Vector2(0.0, lines * LINE), Vector2(TEXT.size.x, said_lines * LINE))
+	UiKit.paragraph(page, Rect2(TEXT.position, Vector2(TEXT.size.x, lines * UiKit.row())), effect)
+	var rest := Rect2(TEXT.position + Vector2(0.0, lines * UiKit.row()), Vector2(TEXT.size.x, said_lines * UiKit.row()))
 	UiKit.paragraph(page, rest, said).modulate = Palette.SAND
 	var action := Rect2(ACTION.position + Vector2(0.0, rise), ACTION.size)
 	if _content.yggdrasil[node]["effect"] == "start_rune" and _tree.loadout.nodes.has(node):

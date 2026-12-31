@@ -424,6 +424,8 @@ func toggle_speed() -> void:
 func toggle_setting(key: String) -> void:
 	save.settings.toggle(key)
 	_settings_changed()
+	if key == "large":
+		_arrange()
 
 
 func toggle_all_sound() -> void:
@@ -442,6 +444,7 @@ func _apply_settings() -> void:
 	sounds.volume_db = Settings.LOUDNESS[save.settings.values["sound"]]
 	music.level = save.settings.values["music"]
 	_field.actors.feel.enabled = save.settings.is_on("shake")
+	UiKit.is_large = save.settings.is_on("large")
 
 
 ## Where the card of a piece is, on the canvas.

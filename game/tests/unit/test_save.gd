@@ -102,7 +102,7 @@ func test_volumes_are_separate() -> void:
 	check(not settings.hears_anything(), "silence for both")
 	settings.toggle_all_sound()
 	equal([settings.values["music"], settings.values["sound"]], [3, 3], "and back")
-	equal(Settings.from_data({"sound": false}).values, {"music": 3, "sound": 0, "shake": true}, "saved before the music")
+	equal(Settings.from_data({"sound": false}).values, {"music": 3, "sound": 0, "shake": true, "large": false}, "saved before the music")
 
 
 ## G-12: the losses stay, the runes on offer are the same.

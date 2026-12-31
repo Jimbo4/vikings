@@ -93,7 +93,7 @@ func _write(news: Array[Dictionary]) -> float:
 		y += UiKit.FONT_SIZE + NOTE_GAP
 		for note: Variant in news[i]["notes"]:
 			var text: String = str(note)
-			var height: float = UiKit.line_count(text, TEXT_WIDTH) * UiKit.FONT_SIZE
+			var height: float = UiKit.line_count(text, TEXT_WIDTH) * UiKit.row()
 			var dot := ColorRect.new()
 			dot.color = Palette.GOLD
 			dot.mouse_filter = Control.MOUSE_FILTER_IGNORE

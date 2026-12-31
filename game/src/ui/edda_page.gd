@@ -6,7 +6,10 @@ extends Control
 
 const LEFT := 24.0
 const WIDTH := 218.0
-const LINE := 12.0
+## Rows of the tables, and what is left under the last line for the number of the page.
+const ROW := 17.0
+const LARGE_ROW := 14.0
+const FOOT := 32.0
 const LABEL := 41.0
 const POINT := 36.0
 const VALUE_RIGHT := 238.0
@@ -51,12 +54,25 @@ func advance(now: float) -> void:
 ## Dark on the paper, without outline.
 static func ink(label: Label, colour: Color) -> Label:
 	var is_title: bool = label.get_theme_font("font") == UiKit.SAGA
-	label.add_theme_font_override("font", UiKit.SAGA_PLAIN if is_title else UiKit.SKALD_PLAIN)
+	if label.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		UiKit.set_words(label, true)
+	else:
+		label.add_theme_font_override("font", UiKit.SAGA_PLAIN if is_title else UiKit.SKALD_PLAIN)
 	label.add_theme_color_override("font_color", colour)
 	return label
 
 
 func build() -> void:
+	_build(0.0)
+	var excess: float = ceilf(bottom - _paper.end.y + FOOT)
+	if UiKit.is_large and excess > 0.0:
+		# The scene leaves its room to the words.
+		UiKit.clear(self)
+		_build(excess)
+
+
+## `lower` is how much the scene loses.
+func _build(lower: float) -> void:
 	var top: float = _paper.position.y
 	if not _seen.has(kind, id):
 		Icon.create(self, _paper.position, "page_torn")
@@ -72,7 +88,7 @@ func build() -> void:
 	var tall: float = clampf((_paper.size.y - EddaIndex.LOW) / EddaIndex.GROWTH, 0.0, 1.0)
 	_loose = roundf(LOOSE * tall)
 	_title(Vector2(LEFT, top + 15.0), tr("%s.%s.name" % [kind, id]), Palette.WINE)
-	var area := Rect2(SCENE.position + Vector2(0.0, top), SCENE.size + Vector2(0.0, roundf(SCENE_GROWTH * tall)))
+	var area := Rect2(SCENE.position + Vector2(0.0, top), SCENE.size + Vector2(0.0, roundf(SCENE_GROWTH * tall) - lower))
 	_add_scene(area)
 	var y: float = area.end.y + 11.0
 	match kind:
@@ -160,7 +176,7 @@ func _add_enemy_numbers(y: float) -> float:
 		y = _add_row(y, "hp_parts", "", [" / ".join([data["hp"], parts["body_hp"], parts["tail_hp"]].map(UiKit.number))])
 	y = _add_row(y, "speed", "", [RealTime.text(_content, "speed", data["speed"])])
 	_line(Vector2(LEFT, y + 1.0), tr("encyclopedia.hp_grows"), Palette.WOOD_DARK)
-	return y + 20.0 + _loose
+	return y + (LARGE_ROW + 2.0 if UiKit.is_large else ROW + 3.0) + _loose
 
 
 ## Values on the right, one for each grade.
@@ -174,7 +190,7 @@ func _add_row(y: float, label: String, icon: String, values: Array) -> float:
 
 
 func _next_row(y: float) -> float:
-	return y + 17.0 + _loose
+	return y + (LARGE_ROW if UiKit.is_large else ROW) + _loose
 
 
 ## Numbers of what an enemy can do, all together.
@@ -251,6 +267,6 @@ func _line(at: Vector2, text: String, colour: Color = Palette.INK) -> void:
 ## Returns where the next line goes.
 func _write(y: float, text: String, colour: Color = Palette.INK, left: float = LEFT) -> float:
 	var width: float = LEFT + WIDTH - left
-	var height: float = UiKit.line_count(text, width) * LINE
+	var height: float = UiKit.line_count(text, width) * UiKit.row()
 	ink(UiKit.paragraph(self, Rect2(left, y, width, height), text), colour)
 	return y + height

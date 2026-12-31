@@ -6,7 +6,9 @@ extends Control
 
 const LEFT := 44.0
 const WIDTH := 214.0
-const LINE := 12.0
+## Numbers of a rune, beside its letters.
+const NUMBERS_LEFT := 24.0
+const NUMBERS_WIDTH := 196.0
 const FIGURE := Vector2(21, 54)
 const NUMBERS: Dictionary = {"damage": 50.0, "cooldown": 112.0, "range": 182.0}
 
@@ -14,14 +16,20 @@ var _battle: Battle
 var _page := Control.new()
 ## What is on screen, to write it again only when it changes.
 var _shown: Array = []
+var _close: Button
+## Behind what goes over the beach, when the texts are long.
+var _plane: Panel
+## Where the last line ends.
+var _end: float
 
 
 func setup(battle: Battle) -> void:
 	_battle = battle
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_plane = UiKit.panel(self, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	add_child(_page)
-	UiKit.close_button(self, battle.close_card)
+	_close = UiKit.close_button(self, battle.close_card)
 
 
 func refresh() -> void:
@@ -30,11 +38,12 @@ func refresh() -> void:
 		_refresh_wave()
 		return
 	var cost: int = _battle.simulation.build_cost(piece.tower_type) if piece.tower_type != "" else 0
-	var shown: Array = [piece.tower_type, piece.rune, piece.potion, piece.bottled, cost]
+	var shown: Array = [piece.tower_type, piece.rune, piece.potion, piece.bottled, cost, UiKit.is_large, _battle.layout.size]
 	if shown == _shown:
 		return
 	_shown = shown
 	UiKit.clear(_page)
+	_end = 0.0
 	if piece.is_rune():
 		_explain_rune(piece.rune)
 	elif piece.is_potion():
@@ -43,6 +52,21 @@ func refresh() -> void:
 		_explain_mystery(_battle.simulation.guardian_of(piece.tower_type))
 	else:
 		_explain_tower(piece.tower_type, cost)
+	_rise()
+
+
+## The part of the card over the beach, empty when there is none.
+func over_the_beach() -> Rect2:
+	return Rect2(0.0, _page.position.y, BattleLayout.WIDTH, -_page.position.y)
+
+
+func _rise() -> void:
+	var room: float = BattleLayout.PANEL_HEIGHT + 2.0 * _battle.layout.gap
+	var top: float = minf(room - _end - 2.0, 0.0)
+	_page.position.y = top
+	_close.position.y = top
+	_plane.visible = top < 0.0
+	UiKit.place(_plane, over_the_beach().grow_side(SIDE_BOTTOM, 6.0))
 
 
 func _explain_tower(type: String, cost: int) -> void:
@@ -65,6 +89,7 @@ func _explain_tower(type: String, cost: int) -> void:
 	for value: String in NUMBERS:
 		Icon.create(_page, Vector2(NUMBERS[value], y + 3.0), value)
 		UiKit.title(_page, Vector2(NUMBERS[value] + 10.0, y), values[value])
+	_end = y + 10.0
 
 
 ## With one copy on a tower, then with two.
@@ -76,8 +101,8 @@ func _explain_rune(id: String) -> void:
 	for i: int in levels.size():
 		for copy: int in i + 1:
 			Icon.create(_page, Vector2(LEFT + 4.0 + copy * 10.0, y + 4.0), "runes_small/" + id)
-		UiKit.line(_page, Vector2(LEFT + 24.0, y), RealTime.fill(tr("rune.%s.numbers" % id), levels[i], _battle.simulation.state.content))
-		y += LINE + 3.0
+		var text: String = RealTime.fill(tr("rune.%s.numbers" % id), levels[i], _battle.simulation.state.content)
+		y = _write(y, text, NUMBERS_LEFT, NUMBERS_WIDTH) + 3.0
 
 
 func _explain_potion(piece: Placement) -> void:
@@ -102,17 +127,19 @@ func _explain_mystery(guardian: Dictionary) -> void:
 	if guardian["answers"] != "":
 		LayerMarks.create(_page, Vector2(LEFT + 5.0, y + 8.0), [guardian["answers"]])
 		UiKit.line(_page, Vector2(LEFT + 16.0, y + 4.0), tr("ui.answers_" + guardian["answers"]))
+		_end = y + 14.0
 
 
 func _refresh_wave() -> void:
 	var simulation: Simulation = _battle.simulation
 	var rune: String = simulation.next_rune()
 	var can_change: bool = simulation.check({"type": "reroll"}) == ""
-	var shown: Array = [simulation.state.waves_started, rune, can_change]
+	var shown: Array = [simulation.state.waves_started, rune, can_change, UiKit.is_large, _battle.layout.size]
 	if shown == _shown:
 		return
 	_shown = shown
 	UiKit.clear(_page)
+	_end = 0.0
 	if simulation.next_wave().is_empty():
 		_battle.cancel()
 		return
@@ -148,17 +175,20 @@ func _refresh_wave() -> void:
 		# A long row of hearts takes the next place too.
 		place += 2 if data["vikings"] > 3 and columns > 1 else 1
 	if rune == "":
+		_rise()
 		return
 	var text: String = "%s: %s" % [tr("elite.%s.name" % rune), tr("elite.%s.desc" % rune)]
 	var top: float = first + (16.0 if place <= columns else 13.0 + step)
-	UiKit.paragraph(_page, Rect2(12, top, 246, UiKit.line_count(text, 246.0) * LINE), text)
+	_write(top, text, 12.0 - LEFT, 246.0)
+	_rise()
 	if can_change:
 		var change: Button = UiKit.button(_page, Rect2(BattleLayout.WIDTH - 2.0 * UiKit.TOUCH, 0, UiKit.TOUCH, UiKit.TOUCH), _battle.reroll)
 		Icon.create(change, Vector2(16, 12), "retry")
 
 
 ## Returns where the next line goes.
-func _write(y: float, text: String) -> float:
-	var height: float = UiKit.line_count(text, WIDTH) * LINE
-	UiKit.paragraph(_page, Rect2(LEFT, y, WIDTH, height), text)
+func _write(y: float, text: String, left: float = 0.0, width: float = WIDTH) -> float:
+	var height: float = UiKit.line_count(text, width) * UiKit.row()
+	UiKit.paragraph(_page, Rect2(LEFT + left, y, width, height), text)
+	_end = y + height - UiKit.ABOVE_CAPITALS
 	return y + height

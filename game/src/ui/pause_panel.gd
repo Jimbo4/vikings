@@ -3,9 +3,9 @@ extends Panel
 ## The game is still: the panel rises over the shore and every symbol has its word.
 ## Layout from art/scenes/panel_pause.toml.
 
-const HEIGHT := 240.0
-const SWITCHES: Array[String] = ["music", "sound", "shake"]
-const BUTTONS_TOP := 200.0
+const HEIGHT := 273.0
+const SWITCHES: Array[String] = ["music", "sound", "shake", "large"]
+const BUTTONS_TOP := 233.0
 const ROW_TOP := 67.0
 ## Bars of a volume: where they end, how wide and how far apart, and how they grow.
 const BARS_RIGHT := 252.0
