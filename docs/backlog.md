@@ -7,7 +7,7 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-Online: **26.12.31 Volpe** (98adb3d). Storia in `versions.md`.
+Online: **26.12.31 Gufo** (c49c71a). Storia in `versions.md`.
 
 ## 1. In corso
 | N. | Attività | Chi | Stato |
@@ -27,8 +27,6 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AA4 | Riepilogo dei rubini a fine livello e nuova economia di Yggdrasil | DEV, ART, QA | prezzi confermati; manca il tetto di 3 rubini per le monete (D-073), poi esce come "Gufo" |
-| AA5 | Yggdrasil: si trascina in ogni direzione e si ingrandisce | DEV, ART | su main (4db0655); QA misura i prezzi, poi esce come "Gufo" |
 | AA6 | Prezzo delle torri +1 alla volta: è già così da Scoiattolo (in Procione era fisso). Da chiarire con l'utente se intendeva i potenziamenti | GM | da decidere |
 
 ## 1 ter. Feedback dell'utente su Lontra, 31/12/2026
@@ -38,13 +36,12 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AB3 | Rimisurare il difficile con la battaglia libera e la nuova economia, insieme al giro di AA | QA | da fare |
-| AB5 | Difficile: ritocco del livello 2 (D-072, su main) e ondata 11 più leggera (D-074) | DEV | in corso, esce con Gufo |
+| AB3 | Chiudere le prove sulla battaglia libera e sul tetto delle monete | QA | in corso |
 
 ## 2. Già previste
 | N. | Attività | Stato |
 |---|---|---|
-| D1 | Tutorial giocato (G-14) | da fare |
+| D1 | Tutorial giocato (G-14), che suggerisce e non obbliga: gruppo AC in `m2.md` | in corso, DEV e ART |
 | D2 | Accessibilità: posa con due tocchi, testo regolabile, volumi separati, daltonismo (U-04, 05, 10, 12) | da fare |
 | D4 | Codice delle scoperte dell'Edda da scambiare con gli amici | da fare |
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |

@@ -188,32 +188,26 @@ Nella tradizione norrena le *bindrune* fondono più rune in un solo segno. Qui s
 
 ## Rubini e Yggdrasil
 
-Yggdrasil, l'albero che nella mitologia norrena regge i nove mondi, è la schermata di crescita permanente. **Si scopre poco a poco (D-042):** all'inizio c'è un solo punto e nient'altro. Comprandolo partono delle linee verso i potenziamenti seguenti, e così via. Non è il disegno di un albero: sono punti e linee luminose, con le radici sotto, i rami di lato e la chioma sopra. Lo scoiattolo **Ratatoskr**, che nel mito porta insulti su e giù per il tronco, sbuca dal bordo del pannello, ci si appoggia e commenta.
+Yggdrasil, l'albero che nella mitologia norrena regge i nove mondi, è la schermata di crescita permanente. **Si scopre poco a poco (D-042):** all'inizio c'è un solo punto e nient'altro. Comprandolo partono delle linee verso i potenziamenti seguenti, e così via. Ha la forma di un albero (D-058), con le radici sotto e la chioma sopra; si trascina in ogni direzione e si ingrandisce (D-067). Lo scoiattolo **Ratatoskr**, che nel mito porta insulti su e giù per il tronco, sbuca dal bordo del pannello, ci si appoggia e commenta.
 
 ### Rubini
 
-| Difficoltà | Prima vittoria | Vittorie successive |
-|---|---|---|
-| Facile | 4 | 1 |
-| Medio | 7 | 1 |
-| Difficile | 11 | 2 |
+Si ricevono a fine livello, anche dopo una sconfitta, con un riepilogo riga per riga (D-067, D-073):
 
-Sulla schermata si vede **un solo numero**, quello che si guadagna vincendo adesso. Il premio per l'impresa non esiste più: era un secondo simbolo che non si capiva.
+| Voce | Rubini |
+|---|---|
+| Vichinghi rimasti | 1 ogni 5 |
+| Ondate completate | 1 ogni 5 |
+| Monete risparmiate, escluse quelle delle vendite | 1 ogni 10, al massimo 3 |
+| Prima vittoria a facile / medio / difficile | 4 / 8 / 14 |
 
-- Con tutte le prime vittorie si ottengono 66 rubini. L'albero intero ne costa 60: si completa giocando bene, senza ripetere livelli per forza.
-- Una sconfitta dopo l'ondata 10 dà 1 rubino, al massimo una volta per livello e difficoltà: chi è bloccato riceve una spinta.
+- L'albero intero costa 150 rubini. Si arriva a medio con circa 31 e a difficile con circa 74, metà albero.
 - I rubini **non si comprano** e non si ottengono guardando pubblicità.
 - Le scelte non si riassegnano (D-042). Nessuna è sbagliata, e l'albero intero si può completare.
 
-### I tre rami
+### I nodi
 
-Tre tipi di nodo: **torri** nuove, **talenti** che cambiano il modo di giocare, **potenziamenti** piccoli e permanenti. Costi e gruppi in `docs/m2.md`.
-
-| Ramo | Nodi |
-|---|---|
-| **Midgard** (torri) | Quercia sacra, Corno di guerra, Arpione; Fondamenta: la prima torre costa 2 monete in meno; Mastro d'ascia: vendere tra le ondate rimborsa tutto; Mira: +5% di portata, 2 gradi; Clan numeroso: ogni potenziamento costa 1 moneta in meno; Sguardo pesante: l'Idolo rallenta di più; Scintilla in più: la scossa del Totem raggiunge un nemico in più |
-| **Asgard** (rune) | Laguz; Occhio di Odino: quando cade una runa ne scegli una tra due; Ripensamento: una volta per livello cambi la runa dell'élite in arrivo; Eredità: inizi con una runa a scelta; Runa errante: tra le ondate sposti una runa da una torre a un'altra; Preda ricca: ogni élite dà 2 monete in più |
-| **Niflheim** (mare e vichinghi) | Occhio del falegname, Barba di Njörðr, Ultimo saluto, Acque inquiete, Tesoretto |
+Tre tipi di nodo: **torri** nuove, **talenti** che cambiano il modo di giocare, **potenziamenti** piccoli e permanenti. Nella chioma ci sono monete, rune e potenza; nelle radici le torri nuove. Costi, valori e collegamenti stanno solo in `game/data/yggdrasil.json`, così non invecchiano qui.
 
 ### Equilibrio
 
