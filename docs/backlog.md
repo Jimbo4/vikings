@@ -40,7 +40,6 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
 | AB1 | Difficile: vita 2.2 / 2.0 / 1.5 e ondate più leggere dove si perdeva di colpo (D-070). Medio: nemici comuni di fine partita più robusti (D-069). Esce come "Volpe" | DEV, GM | in corso |
-| AB4 | Rimisurare Laguz con le spinte nuove (D-066) | QA | da fare |
 | AB2 | Popup con le novità toccando il nome della versione; testi di GM in `game/changelog.json` | DEV | in corso |
 | AB3 | Rimisurare il difficile con la battaglia libera e la nuova economia, insieme al giro di AA | QA | da fare |
 
