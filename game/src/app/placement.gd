@@ -105,8 +105,6 @@ func refusal() -> String:
 		return "enemies_on_field"
 	if is_afloat() and simulation.state.has_enemies():
 		return "only_between_waves"
-	if is_raft() and simulation.state.towers.is_empty():
-		return "raft_before_tower"
 	if tower_type != "" and not simulation.state.unlocked.has(tower_type):
 		return "tower_locked"
 	return "" if simulation.state.gold >= cost() else "not_enough_gold"

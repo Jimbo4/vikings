@@ -22,7 +22,7 @@ func _close() -> void:
 	_screen.free()
 
 
-## Rafts can be bought only after the first tower.
+## A first tower, out of the way.
 func _settle() -> void:
 	Laboratory.add_tower(_battle.simulation, "spearman", Vector2i(1, 1))
 	_battle.advance(0.0)
@@ -249,6 +249,18 @@ func test_numbers_in_real_time() -> void:
 	equal(numbers, "1 5 10%", "a rune: its share of the hit is each second too")
 
 
+func test_a_raft_as_the_first_move() -> void:
+	_open()
+	var s: SimState = _battle.simulation.state
+	s.rafts.assign(["single", "duo", "bend"])
+	_battle.advance(0.0)
+	equal(ScreenPlayer._find_button(_battle, "raft_bend").modulate, Color.WHITE, "the card is lit")
+	check(_player.drag_card("raft_bend", Vector2i(4, 4)), "raft card")
+	check(s.rafts_bought == 1 and s.towers.is_empty(), "bought without towers")
+	_tap_button("play")
+	equal(s.waves_started, 1, "the wave starts")
+
+
 func test_undo_the_last_placement() -> void:
 	_open()
 	var before: int = _battle.simulation.state_hash()
@@ -316,10 +328,6 @@ func test_raft_turned_and_dragged() -> void:
 	_open()
 	_battle.simulation.state.rafts.assign(["single", "duo", "bend"])
 	_battle.advance(0.0)
-	_player.hold(_card("raft_duo"), _cell(Vector2i(5, 4)))
-	check(_battle.placement == null, "first a tower")
-	_player.press(Vector2.ZERO, false)
-	_settle()
 	_tap_button("raft_duo")
 	equal(_battle.raft_turns, {1: 1} as Dictionary[int, int], "a touch turns it")
 	_player.hold(_card("raft_duo"), _cell(Vector2i(5, 4)))

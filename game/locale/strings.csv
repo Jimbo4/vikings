@@ -180,7 +180,6 @@ error.unknown_raft,Unknown raft.,Zattera sconosciuta.
 error.raft_not_on_water,Open water is needed here.,Qui serve acqua libera.
 error.raft_reserved_cell,The entrance and the landing must stay free.,L'ingresso e l'approdo devono restare liberi.
 error.enemies_on_field,Rafts can be placed only when there are no enemies.,Le zattere si posano solo quando non ci sono nemici.
-error.raft_before_tower,Place a tower first.,Prima posa una torre.
 error.raft_on_deep,The water is too deep here.,Qui l'acqua è troppo profonda.
 error.raft_blocks_path,Boats would have no way through. They must be able to reach the shore.,Le barche non avrebbero più un passaggio: devono poter raggiungere la riva.
 error.rune_not_owned,You do not have this rune.,Non hai questa runa.

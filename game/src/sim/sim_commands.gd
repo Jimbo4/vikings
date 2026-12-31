@@ -29,7 +29,7 @@ const ERRORS: Array[String] = [
 	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
 	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_deep",
 	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
-	"rune_stays", "raft_before_tower", "only_between_waves",
+	"rune_stays", "only_between_waves",
 	"no_potion", "potion_drunk", "potion_useless",
 ]
 
@@ -271,8 +271,6 @@ static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int)
 		return "unknown_raft"
 	if s.has_enemies():
 		return "enemies_on_field"
-	if s.towers.is_empty():
-		return "raft_before_tower"
 	var cells: Array[Vector2i] = raft_cells(s, raft, origin, rotation)
 	for cell: Vector2i in cells:
 		var cell_error: String = raft_cell_error(s, cell)

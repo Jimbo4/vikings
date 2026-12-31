@@ -84,7 +84,7 @@ func test_it_always_finds_a_way_in_its_level() -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = match_seed
 		simulation.apply(simulation.legal_moves().filter(func(move: Dictionary) -> bool: return move["type"] == "build")[0])
-		check(s.towers.size() == 1, "rafts come after the first tower")
+		check(s.towers.size() == 1, "a tower to defend")
 		for i: int in 14:
 			var moves: Array[Dictionary] = simulation.legal_moves().filter(func(move: Dictionary) -> bool: return move["type"] == "place_raft")
 			if moves.is_empty():

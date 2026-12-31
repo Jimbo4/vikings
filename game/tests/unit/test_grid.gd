@@ -94,8 +94,6 @@ func test_rafts_are_bought_and_drawn_again() -> void:
 	equal(s.rafts, Simulation.new(content, TEST_LEVEL, 5).state.rafts, "same seed, same shapes")
 	s.rafts.assign(["duo", "single", "bend"])
 	equal([simulation.raft_cost(0), simulation.raft_cost(1), simulation.raft_cost(2)], [3, 2, 4], "prices")
-	equal(simulation.check({"type": "place_raft", "raft": 1, "cell": [4, 4], "rotation": 0}), "raft_before_tower", "first a tower")
-	simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
 	s.gold = 15
 	equal(simulation.apply({"type": "place_raft", "raft": 1, "cell": [4, 0], "rotation": 0}), "raft_reserved_cell", "refused")
 	equal(s.gold, 15, "gold after a refusal")
@@ -105,6 +103,28 @@ func test_rafts_are_bought_and_drawn_again() -> void:
 	equal(simulation.raft_cost(0), 3, "the next one costs the same")
 	s.gold = 1
 	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [2, 4], "rotation": 0}), "not_enough_gold", "too expensive")
+
+
+## The first move is free (D-066): who spends it all on rafts takes the last one back, and
+## can call the wave anyway.
+func test_a_raft_as_the_first_move() -> void:
+	var content: Content = Content.load_default()
+	for level: String in ["fjord_01", "fjord_02", "fjord_03"]:
+		for difficulty: String in content.levels[level]["difficulties"]:
+			var where: String = "%s %s" % [level, difficulty]
+			var simulation := Simulation.new(content, level, 3, {"difficulty": difficulty})
+			var s: SimState = simulation.state
+			var before: int = 0
+			while true:
+				var moves: Array[Dictionary] = simulation.legal_moves().filter(func(move: Dictionary) -> bool: return move["type"] == "place_raft")
+				if moves.is_empty():
+					break
+				before = s.gold
+				equal(simulation.apply(moves[0]), "", where)
+			check(s.rafts_bought > 0 and s.towers.is_empty(), where + ": rafts without a tower")
+			equal(simulation.apply({"type": "undo"}), "", where + ": taken back")
+			equal(s.gold, before, where + ": coins back")
+			equal(simulation.apply({"type": "start_wave"}), "", where + ": the wave starts")
 
 
 func test_hand_never_has_three_equal_shapes() -> void:
