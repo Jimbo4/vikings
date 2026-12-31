@@ -17,7 +17,8 @@ Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
 | X1 | Misurare la tattica "tutto all'ingresso": zattera e torri ammassate all'inizio del percorso, contro torri distribuite | QA | fatto: l'utente ha ragione (`qa/reports/m2-entrance.md`) |
 | X2 | Più nemici che stordiscono le torri: Lupetto dalle prime ondate, lupo in tutti i livelli. Con l'ultimo ululato (D-062) | DEV | pronta (14e50fe) |
 | X3 | Mappe con più ingressi (piano in fondo a `m2.md`, D-061) | DEV, ART | pronta (b09305c) |
-| X4 | Giro unico su mappe, Lupetto e lupo, con gli stili "ingresso" e "confluenza". Prima cosa: nel livello 2 a medio il 76% dei galleggianti muore ancora nel primo terzo (6 partite), oltre la soglia del 50% | QA | in corso |
+| X4 | Mappe 1 e 2 con rive non edificabili vicino agli ingressi: rimedio trovato da QA e approvato | DEV, ART | in corso |
+| X9 | Valori sulle mappe corrette e rapporto | QA | in corso |
 | X5 | Giro a schermo su mappe, ingressi e ululato | ART | fatto (2db80ef) |
 | X6 | Il segno dell'ingresso deve comparire dopo la rottura del blocco (0,8 s) | DEV | pronta |
 | X8 | Nel menù iniziale, dietro il logo, nascondere il segno del teschio e la bandierina con il numero. **Prima dell'uscita** | DEV | pronta (a28c0e8) |
