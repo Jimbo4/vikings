@@ -31,10 +31,12 @@ Piano in fondo a `m2.md`, scelte in D-063. Esce subito dopo il gruppo X, insieme
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| Y1 | Zattere: prezzi 2 / 3 / 4 (e 5 per quattro quadretti), quelle da 1 più frequenti | DEV | da fare |
-| Y2 | I tre posti cambiano a ogni round; ciò che si compra lascia il posto vuoto fino al round dopo | DEV | da fare |
-| Y3 | Ogni torre costa 1 moneta in più per ogni torre dello stesso tipo in campo | DEV | da fare |
-| Y4 | Pozioni da trascinare su una torre. Tavola di ART approvata (`sheet_y`), in esportazione | ART, DEV | in corso |
+| Y1 | Zattere: prezzi 2 / 3 / 4 (e 5 per quattro quadretti), quelle da 1 più frequenti | DEV | pronta dietro `--next` (73a9a48) |
+| Y2 | I tre posti cambiano a ogni round; ciò che si compra lascia il posto vuoto fino al round dopo | DEV | pronta dietro `--next` (73a9a48) |
+| Y3 | Ogni torre costa 1 moneta in più per ogni torre dello stesso tipo in campo | DEV | pronta dietro `--next` (73a9a48) |
+| Y4 | Pozioni da trascinare su una torre. Tavola di ART approvata (`sheet_y`), in esportazione | ART, DEV | pronta dietro `--next` (73a9a48) |
+| Y6 | Giro unico di QA su W e Y; il bot deve saper comprare e usare le pozioni | QA | da fare, dopo X |
+| Y7 | Giro a schermo; prova e pubblicazione con un animale nuovo | ART, GM | da fare |
 | Y5 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
 ## 2. Richieste dell'utente del 30/12/2026
