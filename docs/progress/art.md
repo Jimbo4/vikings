@@ -112,7 +112,7 @@
 10. [x] **Balena boss (D-057).** `whale_back` e `whale_front` con appoggio per lo stendardo; `carried/war_banner` ha `afloat`, la punta che resta fuori dall'acqua, da disegnare sul perno di chi è immerso. Icone `ui/music_on` e `music_off`; scene `panel_pause*` con Musica, Effetti e Scosse.
     - [x] Giro nel gioco sul gruppo V (31/12, solo a 270x585): nessuna correzione ai disegni. A DEV: freccia di potenziamento sopra le stelle, spruzzo sopra la punta dello stendardo, monete a tre cifre contro la bandierina. Musica mai ascoltata.
     - [ ] **Prossimo passo:** guardare l'albero, Ragnarok e il piccolo kraken nel gioco quando DEV li ha integrati.
-11. [ ] **Gruppo X (D-061, `docs/m2.md`), prima di W.** Bozze in `sprites/next`, una tavola per GM, poi esportazione.
+11. [x] **Gruppo X (D-061, `docs/m2.md`), prima di W.** Bozze in `sprites/next`, una tavola per GM, poi esportazione.
     - [x] Tre mappe proposte a DEV (scene `mouths_spring|winter|volcano`); le griglie definitive le decide DEV con `tools/straits.gd`: se cambiano, rifare le scene.
     - [x] Ingresso chiuso nei tre mondi (`<mondo>/gate`: `closed`, `open`, 0,8 s) e segno `effects/mouth_mark` (`down`, `side` da sinistra, specchiato per la destra).
     - [x] Lupetto `enemies/wolf_cub` (`down`, `side`, `up`, `pose` di 1 s), ritratto `ui/enemy_wolf_cub`, onda `effects/howl_wave` da 48 px.
@@ -120,4 +120,4 @@
     - [x] Suoni in `sounds/mouths.toml`: `entry_opened`, `howl`, `kill_wolf_cub`. Esportato tutto.
     - [x] Scene `mouths_*` sulle mappe definitive; giro nel gioco (270x585 e 270x480, tre mondi): mappe, blocchi, apertura, segno e bandierina a posto. Chiesto a DEV: il segno compaia dopo l'apertura (0,8 s), ora copre il blocco che si rompe.
     - [x] Ululato alla sconfitta (D-062): `effects/wolf_cub_last` (animazione `last`, 2,1 s, ululato da 0,6 a 1,2 s: l'onda parte a 1 s), onda `howl_wave` da 64 px. Parti condivise in `sprites/_wolf_cub.toml`.
-    - [ ] Quando DEV l'ha collegato: guardarlo nel gioco, poi togliere `pose` da `enemies/wolf_cub` se nessuno la usa più.
+    - [x] Ululato e segno guardati nel gioco nei tre mondi (14e50fe): a posto. Tolta `pose` da `enemies/wolf_cub`.

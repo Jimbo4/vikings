@@ -25,12 +25,6 @@
       "count": 4,
       "fps": 6,
       "loop": true
-    },
-    "pose": {
-      "from": 12,
-      "count": 6,
-      "fps": 6,
-      "loop": false
     }
   }
 }

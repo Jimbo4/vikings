@@ -1,8 +1,7 @@
 # Wolf cub (D-061): paddles after the big one, with borrowed sunglasses that are far too large and slip down his nose.
-# `pose`: he tries the pose of the big one, nobody is impressed, so he howls.
 extends = "../_wolf_cub"
 size_class = "small"
-body = ["torso", "skull", "nape", "profile", "ear", "ear_back", "ear_side", "trunk", "sitting", "howling", "paw"]
+body = ["torso", "skull", "nape", "profile", "ear", "ear_back", "ear_side", "trunk", "paw"]
 [animations.down]
 fps = 6
 base = [["foam", 0, 0]]
@@ -29,16 +28,4 @@ frames = [
   [["tail", 0, 1], ["trunk", 0, 1], ["ear_side", 0, 1], ["profile", 0, 1], ["snout_side", 0, 1], ["eye_side", 0, 1], ["shades_side", 0, 2], ["paw_side", 3, -2], ["front", -2, 0]],
   [["tail", 0, 0], ["trunk", 0, 0], ["ear_side", 0, 0], ["profile", 0, 0], ["snout_side", 0, 0], ["eye_side", 0, 0], ["shades_side", 0, 1], ["paw_side", 5, 0], ["front", -2, 0]],
   [["tail", 0, 1], ["trunk", 0, 1], ["ear_side", 0, 1], ["profile", 0, 1], ["snout_side", 0, 1], ["eye_side", 0, 1], ["shades_side", 0, 1], ["paw_side", 2, 1], ["front", -2, 0]],
-]
-[animations.pose]
-fps = 6
-loop = false
-base = [["foam", 0, 0]]
-frames = [
-  [["torso", 0, 1], ["paw", 0, 1], ["paw", 0, 1, "flip"], ["ear", 0, 2], ["ear", 0, 2, "flip"], ["skull", 0, 2], ["eye", 0, 2], ["eye", 8, 2], ["shades", 0, 3], ["snout", 0, 3], ["front", 0, 0]],
-  [["torso", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["shades", 0, 0], ["snout", 0, 1], ["arm", 0, 0], ["arm", 0, 0, "flip"], ["front", 0, 0]],
-  [["torso", 0, 0], ["ear", 0, 0], ["ear", 0, 0, "flip"], ["skull", 0, 0], ["eye", 0, 0], ["eye", 8, 0], ["shades", 0, 2], ["snout", 0, 1], ["arm", 0, -2], ["arm", 0, -2, "flip"], ["front", 0, 0]],
-  [["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 2], ["howling", 0, 2], ["shades_howl", 0, 2], ["front", -2, 0]],
-  [["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 1], ["howling", 0, 1], ["shades_howl", 0, 1], ["front", -2, 0], ["note", 0, 0]],
-  [["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 2], ["howling", 0, 2], ["shades_howl", 0, 2], ["front", -2, 0], ["note", 0, 0]],
 ]
