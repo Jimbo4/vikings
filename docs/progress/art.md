@@ -135,9 +135,9 @@
     - [x] Yggdrasil a 0,75 (vista intera a 270x480), 1 (vista intera a 270x585) e 2; bozze `ui/zoom_out`, `zoom_in`, `zoom_whole` in `sprites/next`. Bordo: 48 px di notte oltre l'albero, poi torna indietro.
     - [x] Tavola approvata da GM: pulsante "Livelli" nella sconfitta, albero trascinabile anche a vista intera. Icone esportate; suono nuovo `rubies_total`, le righe usano `ruby` sempre più acuto.
     - [x] Guardati nel gioco (4db0655) a 270x585 e 270x480: riepilogo in vittoria, sconfitta, inglese e col tocco che salta; albero a ogni scala, trascinato, lanciato, con due dita simulate. Va bene anche il prezzo di Ragnarok a sinistra. Chiesto a DEV: scegliere Ragnarok a vista intera non deve spostare l'albero di 2 px. Scene `yggdrasil_*` allineate; tolte le `_compact`: lo schermo basso ora mostra lo stesso albero a 0,75.
-16. [ ] **Gruppo AC, tutorial giocato (fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
+16. [x] **Gruppo AC, tutorial giocato (fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
     - [x] Bozze in `sprites/next/ui`: `hand` (`point`, `press`, `hold`; perno sulla punta del dito) e `hint_corner` (un angolo d'oro che respira, da girare di 90 gradi; solo gli angoli esterni della forma).
     - [x] Regole: il pezzo sta una casella sopra il dito, come nel gioco, quindi la mano non copre mai la casella; la mano passa dietro la vignetta di Ketil; la vignetta parte da x 36 se c'è "Annulla".
     - [x] Tavola approvata da GM, due frasi cambiate; `hand` e `hint_corner` esportati, misure mandate a DEV.
     - [x] Cinque momenti guardati nel gioco (bbafa53) a 270x480 e 270x585, dito e mouse: a posto. Nuova `ui/hand_small` per "Rivedi il tutorial" nella pausa (il libro è già l'Edda perduta); scene `panel_pause*` con la riga nuova.
-    - [ ] Chiesto a DEV: a 270x480 la mano sulla carta della torre va 16 px più su, ora è tagliata; `hand_small` al posto del libro. Poi riguardare le due cose.
+    - [x] Riguardate nel gioco le due correzioni di DEV (90a6526): mano intera sulla carta della torre a 270x480, `hand_small` nella pausa. Gruppo AC finito per ART.
