@@ -501,3 +501,9 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 
 ## D-072: ritocco del difficile nel livello 2
 **Data:** 31/12/2026. Il 25% di D-070 era fortunato: su 120 partite l'inesperto con 25 rubini vince il 17%. Solo nel livello 2 a difficile: vita da 2.0 a **1.9**, più leggere le ondate 11 e 17. Esito: 30% su 80 partite. I livelli 1 e 3 restano come sono (27% e 30% su 60 partite). Esce con Gufo.
+
+## D-073: tetto ai rubini delle monete, prezzi dell'albero
+**Data:** 31/12/2026. Giro di QA su carriere intere da zero, sconfitte comprese.
+- **Tetto:** le monete risparmiate valgono 1 rubino ogni 10, come chiesto dall'utente, ma **al massimo 3 a partita**. Senza tetto, a facile bastano 7-9 torri e poi non spendere più: 160-200 monete, cioè 16-20 rubini in più, e giocare male conviene. Chi gioca normalmente ne lascia 11-17 e non perde nulla. Il limite si legge nel riepilogo.
+- **Prezzi:** 150 rubini in tutto, confermati. Si arriva a medio con circa 31 rubini e a difficile con circa 74, metà albero. Una vittoria rende circa 10 / 14 / 19-20 rubini, bonus compreso; una sconfitta circa 2.
+- **Difficile al primo arrivo:** l'inesperto vince il 25 / 33 / 25% al primo tentativo. Si perde soprattutto all'ondata 11, che si alleggerisce.
