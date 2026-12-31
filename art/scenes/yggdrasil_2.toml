@@ -5,316 +5,316 @@ extends = ["_yggdrasil"]
 [anchors]
 panel = [0, 469]
 [[ui]]
-line = [45, 194, 23, 170, 23, 146]
+line = [45, 192, 23, 168, 23, 144]
 colour = "k"
 thick = 2
 [[ui]]
-line = [45, 194, 67, 170, 67, 146]
+line = [45, 192, 67, 168, 67, 144]
 colour = "k"
 thick = 2
 [[ui]]
-line = [23, 146, 23, 122, 23, 98]
+line = [23, 144, 23, 120, 23, 96]
 colour = "k"
 thick = 2
 [[ui]]
-line = [67, 146, 67, 122, 67, 98]
+line = [67, 144, 67, 120, 67, 96]
 colour = "k"
 thick = 2
 [[ui]]
-line = [135, 178, 113, 154, 113, 130]
+line = [135, 176, 113, 152, 113, 128]
 colour = "k"
 thick = 2
 [[ui]]
-line = [135, 178, 157, 154, 157, 130]
+line = [135, 176, 157, 152, 157, 128]
 colour = "k"
 thick = 2
 [[ui]]
-line = [113, 130, 113, 106, 113, 82]
+line = [113, 128, 113, 104, 113, 80]
 colour = "k"
 thick = 2
 [[ui]]
-line = [157, 130, 157, 106, 157, 82]
+line = [157, 128, 157, 104, 157, 80]
 colour = "k"
 thick = 2
 [[ui]]
-line = [225, 184, 203, 160, 203, 136]
+line = [225, 182, 203, 158, 203, 134]
 colour = "k"
 thick = 2
 [[ui]]
-line = [225, 184, 247, 160, 247, 136]
+line = [225, 182, 247, 158, 247, 134]
 colour = "k"
 thick = 2
 [[ui]]
-line = [203, 136, 203, 112, 203, 88]
+line = [203, 134, 203, 110, 203, 86]
 colour = "k"
 thick = 2
 [[ui]]
-line = [247, 136, 247, 112, 247, 88]
+line = [247, 134, 247, 110, 247, 86]
 colour = "k"
 thick = 2
 [[ui]]
-line = [45, 345, 23, 369, 23, 393]
+line = [45, 343, 23, 367, 23, 391]
 colour = "k"
 thick = 2
 [[ui]]
-line = [45, 345, 67, 369, 67, 393]
+line = [45, 343, 67, 367, 67, 391]
 colour = "k"
 thick = 2
 [[ui]]
-line = [135, 350, 135, 398, 135, 446]
+line = [135, 348, 135, 396, 135, 444]
 colour = "k"
 thick = 2
 [[ui]]
-line = [225, 335, 247, 359, 247, 383]
+line = [225, 333, 247, 357, 247, 381]
 colour = "k"
 thick = 2
 [[ui]]
-line = [135, 240, 81, 226, 45, 194]
+line = [135, 238, 81, 224, 45, 192]
 colour = "M"
 step = 6
 [[ui]]
-line = [135, 234, 144, 220, 135, 178]
+line = [135, 232, 144, 218, 135, 176]
 colour = "M"
 step = 6
 [[ui]]
-line = [135, 224, 189, 210, 225, 184]
+line = [135, 222, 189, 208, 225, 182]
 colour = "M"
 step = 6
 [[ui]]
-line = [135, 304, 81, 318, 45, 345]
+line = [135, 302, 81, 316, 45, 343]
 colour = "M"
 step = 6
 [[ui]]
-line = [135, 294, 126, 308, 135, 350]
+line = [135, 292, 126, 306, 135, 348]
 colour = "M"
 step = 6
 [[ui]]
-line = [135, 288, 189, 302, 225, 335]
+line = [135, 286, 189, 300, 225, 333]
 colour = "M"
 step = 6
 [[ui]]
 sprite = "tree/node"
-at = [23, 146]
+at = [23, 144]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [67, 146]
+at = [67, 144]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [23, 98]
+at = [23, 96]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [67, 98]
+at = [67, 96]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [113, 130]
+at = [113, 128]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [157, 130]
+at = [157, 128]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [113, 82]
+at = [113, 80]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [157, 82]
+at = [157, 80]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [203, 136]
+at = [203, 134]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [247, 136]
+at = [247, 134]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [203, 88]
+at = [203, 86]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [247, 88]
+at = [247, 86]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [23, 393]
+at = [23, 391]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [67, 393]
+at = [67, 391]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [135, 446]
+at = [135, 444]
 animation = "closed"
 [[ui]]
 sprite = "tree/node"
-at = [247, 383]
+at = [247, 381]
 animation = "closed"
 [[ui]]
-line = [137, 222, 137, 306]
+line = [137, 220, 137, 304]
 colour = "n"
 thick = 6
 [[ui]]
-line = [135, 222, 135, 264]
+line = [135, 220, 135, 262]
 colour = "p"
 thick = 6
 [[ui]]
-line = [135, 264, 135, 306]
+line = [135, 262, 135, 304]
 colour = "o"
 thick = 6
 [[ui]]
 sprite = "tree/node"
-at = [135, 264]
+at = [135, 262]
 animation = "owned"
 [[ui]]
 sprite = "tree/node_nest_egg"
-at = [135, 264]
+at = [135, 262]
 [[ui]]
-text = "2"
-at = [162, 261]
+text = "4"
+at = [162, 259]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [170, 265]
+at = [170, 263]
 [[ui]]
 plane = "y"
-rect = [128, 244, 6, 6]
+rect = [128, 242, 6, 6]
 [[ui]]
 plane = "2"
-rect = [136, 244, 6, 6]
+rect = [136, 242, 6, 6]
 [[ui]]
 sprite = "tree/node"
-at = [45, 194]
+at = [45, 192]
 animation = "idle"
 [[ui]]
 sprite = "tree/node_foundations"
-at = [45, 194]
+at = [45, 192]
 [[ui]]
 plane = "K"
-rect = [34, 209, 24, 12]
+rect = [34, 207, 24, 12]
 [[ui]]
-text = "2"
-at = [43, 212]
+text = "4"
+at = [43, 210]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [51, 216]
+at = [51, 214]
 [[ui]]
 sprite = "tree/node"
-at = [135, 178]
+at = [135, 176]
 animation = "idle"
 [[ui]]
 sprite = "tree/node_second_thoughts"
-at = [135, 178]
+at = [135, 176]
 [[ui]]
 plane = "K"
-rect = [124, 193, 24, 12]
+rect = [124, 191, 24, 12]
 [[ui]]
-text = "2"
-at = [133, 196]
+text = "4"
+at = [133, 194]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [141, 200]
+at = [141, 198]
 [[ui]]
 sprite = "tree/node"
-at = [225, 184]
+at = [225, 182]
 animation = "idle"
 [[ui]]
 sprite = "tree/node_aim"
-at = [225, 184]
+at = [225, 182]
 [[ui]]
 plane = "K"
-rect = [214, 199, 24, 12]
+rect = [214, 197, 24, 12]
 [[ui]]
-text = "2"
-at = [223, 202]
+text = "6"
+at = [223, 200]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [231, 206]
+at = [231, 204]
 [[ui]]
 plane = "2"
-rect = [218, 164, 6, 6]
+rect = [218, 162, 6, 6]
 [[ui]]
 plane = "2"
-rect = [226, 164, 6, 6]
+rect = [226, 162, 6, 6]
 [[ui]]
 sprite = "tree/node"
-at = [45, 345]
+at = [45, 343]
 animation = "idle"
 [[ui]]
 sprite = "tree/node_sacred_oak"
-at = [45, 345]
+at = [45, 343]
 [[ui]]
 plane = "K"
-rect = [34, 360, 24, 12]
+rect = [34, 358, 24, 12]
 [[ui]]
-text = "4"
-at = [43, 363]
+text = "8"
+at = [43, 361]
 align = "right"
 colour = "2"
 [[ui]]
 sprite = "ui/ruby"
-at = [51, 367]
+at = [51, 365]
 dim = true
 [[ui]]
 sprite = "tree/node"
-at = [135, 350]
+at = [135, 348]
 animation = "idle"
 [[ui]]
 sprite = "tree/node_war_horn"
-at = [135, 350]
+at = [135, 348]
 [[ui]]
 plane = "K"
-rect = [124, 365, 24, 12]
+rect = [124, 363, 24, 12]
 [[ui]]
-text = "4"
-at = [133, 368]
+text = "8"
+at = [133, 366]
 align = "right"
 colour = "2"
 [[ui]]
 sprite = "ui/ruby"
-at = [141, 372]
+at = [141, 370]
 dim = true
 [[ui]]
 sprite = "tree/chosen"
-at = [225, 335]
+at = [225, 333]
 [[ui]]
 sprite = "tree/node"
-at = [225, 335]
+at = [225, 333]
 animation = "idle"
 [[ui]]
 sprite = "tree/node_harpoon"
-at = [225, 335]
+at = [225, 333]
 [[ui]]
 text = "MONETE"
-at = [45, 69]
+at = [45, 67]
 align = "centre"
 colour = "3"
 [[ui]]
 text = "RUNE"
-at = [135, 53]
+at = [135, 51]
 align = "centre"
 colour = "3"
 [[ui]]
 text = "POTENZA"
-at = [225, 59]
+at = [225, 57]
 align = "centre"
 colour = "3"
 [[ui]]
 text = "TORRI NUOVE"
-at = [45, 425]
+at = [45, 423]
 align = "centre"
 colour = "3"
 [[ui]]
@@ -324,7 +324,7 @@ rect = [-6, -6, 282, 52]
 sprite = "back"
 at = [14, 39]
 [[ui]]
-text = "3"
+text = "6"
 at = [246, 36]
 align = "right"
 [[ui]]
@@ -347,6 +347,25 @@ rect = [0, 0, 270, 160]
 anchor = "panel"
 sprite = "tree/paws"
 at = [31, 2]
+[[ui]]
+plane = "1"
+rect = [174, 435, 28, 28]
+[[ui]]
+sprite = "ui/zoom_out"
+at = [188, 449]
+[[ui]]
+plane = "1"
+rect = [206, 435, 28, 28]
+[[ui]]
+sprite = "ui/zoom_in"
+at = [220, 449]
+[[ui]]
+plane = "1"
+rect = [238, 435, 28, 28]
+[[ui]]
+sprite = "ui/zoom_whole"
+at = [252, 449]
+dim = true
 [[ui]]
 anchor = "panel"
 text = "ARPIONE"
@@ -377,7 +396,7 @@ colour = "K"
 outline = ""
 [[ui]]
 anchor = "panel"
-text = "3"
+text = "6"
 at = [155, 68]
 align = "right"
 colour = "K"
