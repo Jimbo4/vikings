@@ -57,6 +57,7 @@ Per le prove lunghe si lavora su una copia di `game/` e `qa/`: il gioco cambia m
 | `mixed` | Una difesa varia è competitiva? |
 | `random_cells` | Quanto conta dove si costruisce? Stesse scelte di `mixed`, caselle a caso tra quelle che vedono la rotta (G-01) |
 | `no_<torre>` | Ogni torre è utile ma non obbligatoria? |
+| `entrance` / `entrance_first` / `spread` | Conviene ammassare tutto dove entrano i nemici, o le prime 5 torri, contro torri distribuite sui tre terzi del percorso? (D-061) |
 | `no_rafts` / `maze` / `detour` | Quanto valgono le zattere? Allungare sempre il percorso, o deviarlo prima di costruire, conviene troppo, o mai? |
 | `no_runes` | Le rune contano davvero? |
 | `no_fusions` | Contano le fusioni? Stesse scelte di `mixed`, che le cerca apposta, ma non ne completa mai una (D-048) |

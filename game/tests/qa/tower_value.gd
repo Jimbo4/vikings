@@ -36,6 +36,12 @@ const GOLD_GIFT := 0.3
 ## Rafts are too many to try them all: a quick look keeps the most promising.
 const QUICK_REACH := 2.8
 const RAFTS_TRIED := 12
+## Where a style wants its towers: massed where the enemies come in, or as many in each part
+## of the way.
+const ENTRANCE := "entrance"
+const ENTRANCE_FIRST := "entrance_first"
+const SPREAD := "spread"
+const PARTS := 3
 
 var _simulation: Simulation
 var _content: Content
@@ -43,6 +49,10 @@ var _content: Content
 ## stands for the types not named. Empty allows all.
 var _weights: Dictionary
 var _use_runes: bool
+## Zone of the style, that holds for this many towers, and the one that holds now.
+var _wished_zone: String
+var _zone_towers: int
+var _zone: String
 ## The ways that a boat can draw, each one {"cells", "share"}: the places that it crosses
 ## and how likely it is.
 var _ways: Array[Dictionary] = []
@@ -60,7 +70,9 @@ var _planned_tower: bool = false
 var _opening: String = ""
 
 
-func _init(simulation: Simulation, weights: Dictionary, use_runes: bool = true) -> void:
+func _init(simulation: Simulation, weights: Dictionary, use_runes: bool = true, zone: String = "", zone_towers: int = 0) -> void:
+	_wished_zone = zone
+	_zone_towers = zone_towers
 	_simulation = simulation
 	_use_runes = use_runes
 	_content = simulation.state.content
@@ -70,6 +82,7 @@ func _init(simulation: Simulation, weights: Dictionary, use_runes: bool = true) 
 
 ## To be called before new purchases: rafts change the ways, guardians the towers.
 func refresh() -> void:
+	_zone = _wished_zone if _simulation.state.towers.size() < _zone_towers else ""
 	var has_choice: bool = _content.towers.keys().any(func(type: String) -> bool:
 		return not _content.towers[type]["attack"].is_empty() and _base_weight(type) > 0.0 and not _is_locked(type))
 	_opening = "" if has_choice else _simulation.state.unlocked[0]
@@ -188,6 +201,10 @@ func best_raft(rafts: Array[Dictionary], can_build: bool) -> Dictionary:
 ## the average way for the price, or keep a boss under the towers.
 func _most_promising(rafts: Array[Dictionary], bosses: Array) -> Array[Dictionary]:
 	var ranked: Array[Array] = []
+	if _zone in [ENTRANCE, ENTRANCE_FIRST]:
+		var early: Array[Dictionary] = rafts.filter(func(raft: Dictionary) -> bool: return raft["cells"].all(func(cell: Vector2i) -> bool: return part_of(cell, raft["ways"]) == 0))
+		if _zone == ENTRANCE or not early.is_empty():
+			rafts = early
 	var walks: Array = bosses.map(func(data: Dictionary) -> BossWalk: return BossWalk.new(_simulation, data, _ways[0]["cells"]))
 	for i: int in rafts.size():
 		var ways: Array[Dictionary] = rafts[i]["ways"]
@@ -334,7 +351,33 @@ func _free_cells() -> Array[Vector2i]:
 			var cell := Vector2i(x, y)
 			if _simulation.state.grid.is_buildable(cell) and not _simulation.is_melted(cell) and not _simulation.state.tower_at.has(cell):
 				result.append(cell)
-	return result
+	return result if _zone == "" else _in_zone(result)
+
+
+## The cells that the style wants now.
+func _in_zone(cells: Array[Vector2i]) -> Array[Vector2i]:
+	if _zone in [ENTRANCE, ENTRANCE_FIRST]:
+		var early: Array[Vector2i] = cells.filter(func(cell: Vector2i) -> bool: return part_of(cell, _ways) == 0)
+		return early if _zone == ENTRANCE or not early.is_empty() else cells
+	var parts: Array = cells.map(func(cell: Vector2i) -> int: return part_of(cell, _ways))
+	var standing: Array = _simulation.state.towers.map(func(tower: Tower) -> int: return part_of(tower.cell, _ways))
+	var fewest: Array = range(PARTS).filter(func(part: int) -> bool: return parts.has(part))
+	fewest.sort_custom(func(a: int, b: int) -> bool: return standing.count(a) < standing.count(b))
+	return cells.filter(func(cell: Vector2i) -> bool: return part_of(cell, _ways) == fewest[0])
+
+
+## Part of the way closest to a cell, on average: 0 is where the enemies come in.
+static func part_of(cell: Vector2i, ways: Array[Dictionary]) -> int:
+	var center: Vector2 = SimGrid.center(cell)
+	var progress: float = 0.0
+	for way: Dictionary in ways:
+		var cells: PackedVector2Array = way["cells"]
+		var closest: int = 0
+		for i: int in cells.size():
+			if cells[i].distance_squared_to(center) < cells[closest].distance_squared_to(center):
+				closest = i
+		progress += way["share"] * closest / cells.size()
+	return mini(int(progress * PARTS), PARTS - 1)
 
 
 ## One entry per enemy type of the next waves, or of the last one, one for each boss and one

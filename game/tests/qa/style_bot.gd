@@ -17,6 +17,11 @@ extends Bot
 ##               (longest average way first, once before each wave), "detour" (before
 ##               each wave the one that adds most steps for its price, from two
 ##               a coin, then as "best"), "random" (one before each wave) or "none"
+##   zone        "entrance" keeps rafts and towers in the first third of the way, from a
+##               raft before the first wave on; "entrance_first" goes elsewhere when there is
+##               no room left; "spread" puts each tower in the third with
+##               the fewest; "" anywhere
+##   zone_towers how many towers follow the zone, before the others go anywhere
 ##   max_towers  stops building at this number and only upgrades
 ##   upgrades    false only builds
 ##   save        how much more than the gold in hand a purchase may cost before
@@ -35,7 +40,7 @@ const KEEPS_SLAB := 0.5
 const BREAKS_POSE := 0.3
 const DEFAULTS: Dictionary = {
 	"weights": {},
-	"main": "", "runes": [], "use_runes": true, "fusions": "seek", "cells": "best", "rafts": "best",
+	"main": "", "runes": [], "use_runes": true, "fusions": "seek", "cells": "best", "rafts": "best", "zone": "", "zone_towers": 99,
 	"max_towers": 14, "upgrades": true, "save": 1.3, "random": false,
 }
 
@@ -55,7 +60,7 @@ func start(simulation: Simulation) -> void:
 	_style = DEFAULTS.merged(arguments, true)
 	if _style["random"]:
 		return
-	_value = TowerValue.new(simulation, _style["weights"], _style["use_runes"])
+	_value = TowerValue.new(simulation, _style["weights"], _style["use_runes"], _style["zone"], _style["zone_towers"])
 
 
 func act(simulation: Simulation) -> void:
@@ -81,7 +86,7 @@ func _spend(simulation: Simulation) -> void:
 	while true:
 		var gold: int = simulation.state.gold
 		var wish: Dictionary = _value.best_purchase(int(gold * _style["save"]), _style["max_towers"], _style["upgrades"])
-		if _style["rafts"] in ["best", "detour"] and simulation.state.towers.size() >= RAFTS_AFTER and not simulation.state.has_enemies():
+		if _style["rafts"] in ["best", "detour"] and simulation.state.towers.size() >= (0 if _style["zone"].begins_with(TowerValue.ENTRANCE) else RAFTS_AFTER) and not simulation.state.has_enemies():
 			var can_build: bool = simulation.state.towers.size() < _style["max_towers"]
 			var raft: Dictionary = _value.best_raft(_affordable_rafts(simulation), can_build)
 			if raft.get("ratio", 0.0) > wish.get("ratio", 0.0) and _buy_raft(simulation, raft):

@@ -40,10 +40,13 @@
 
 - Giro del gruppo V: `qa/reports/m2-group-v.md`, proposta unica per Castoro, Tricheco, lupo e difficile del livello 2. `rune_measure.gd` conosce le torri che caricano (Ragnarok).
 
+- X1, tattica "tutto all'ingresso": `qa/reports/m2-entrance.md`. Stili nuovi `entrance`, `entrance_first`, `spread`.
+
 ## In corso
-Niente. Proposta del gruppo V approvata per intero da GM; il +9 delle zattere nel livello 1 a difficile è accettato e si rivede con le 400 partite di fine milestone. Fermo fino al passo 3 del gruppo W.
+Gruppo X: adeguo il bot agli ingressi multipli.
 
 ## Prossimo passo
+- [ ] Gruppo X, dopo il passo 3 di DEV: un giro solo sulle mappe nuove, con gli stili `entrance`, `entrance_first` e "confluenza" (tutto dove i percorsi si uniscono, da scrivere) tra quelli fissi.
 - [ ] Gruppo W: insegnare al bot Ragnarok (`nova`, `tower.charge`) e il piccolo kraken (`in_water`) prima del giro; oggi li ignora perché non sono sbloccati. Misurare anche Laguz con due Raidho sul piccolo kraken: i colpi tornano più fitti della pausa di 1 secondo tra due spinte.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
