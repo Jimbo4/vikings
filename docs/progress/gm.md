@@ -14,7 +14,7 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** online la versione **26.12.31 Gufo** (c49c71a), controllata sul sito. Avviato il gruppo AC, tutorial giocato. QA chiude battaglia libera e tetto delle monete.
+**In corso:** online la versione **26.12.31 Gufo** (c49c71a), controllata sul sito. Avviato il gruppo AC, tutorial giocato. Giro di QA su Gufo chiuso senza problemi (`qa/reports/m2-group-aa-economy.md`); QA è ferma in attesa del tutorial.
 
 **Prossimo passo:** approvare la tavola di ART per la mano; prova di GM del tutorial; pubblicarlo con un animale nuovo. Aspetto dall'utente: se "+1 alla volta" riguardava i potenziamenti, a che ondata perde a difficile e con quanti talenti, parere sui boss. Se un agente non dà notizie per più di mezz'ora, guardare il suo schermo.
 

@@ -36,7 +36,8 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AB3 | Chiudere le prove sulla battaglia libera e sul tetto delle monete | QA | in corso |
+| AB6 | Ondata 7 a difficile: la più dura per chi arriva con soli 24 rubini (5 sconfitte su 31). Si alleggerisce solo se l'utente trova duro l'inizio | GM | dopo il parere dell'utente |
+| AB7 | Ripetere un livello già vinto rende circa 6 rubini a ogni difficoltà, quindi conviene ripetere il facile. Valutare un piccolo premio in più per medio e difficile | GM | da decidere |
 
 ## 2. Già previste
 | N. | Attività | Stato |
