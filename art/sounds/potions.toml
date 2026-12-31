@@ -1,0 +1,69 @@
+# Group Y: the bazaar and its potions. Names follow the events of the game.
+
+[bazaar_changed]
+about = "Three new things on the counter: three wooden taps, one after the other, and a small coin"
+kind = "act"
+[[bazaar_changed.layer]]
+wave = "triangle"
+notes = [[330, 250], [390, 300], [460, 350]]
+fm = [1.4, 1.2]
+step = 0.08
+volume = 0.9
+decay = 0.07
+[[bazaar_changed.layer]]
+wave = "noise"
+low = 2600
+high = 500
+volume = 0.35
+decay = 0.05
+[[bazaar_changed.layer]]
+wave = "sine"
+notes = [[1320, 1320]]
+at = 0.26
+volume = 0.3
+decay = 0.14
+
+[potion_poured]
+about = "A tower empties a bottle in one go: the cork, three gulps going up and a happy burp"
+kind = "act"
+longest = 1.0
+[[potion_poured.layer]]
+wave = "sine"
+freq = [420, 900]
+volume = 0.8
+decay = 0.05
+[[potion_poured.layer]]
+wave = "sine"
+notes = [[340, 620], [390, 700], [440, 790]]
+at = 0.12
+step = 0.12
+volume = 0.9
+decay = 0.08
+[[potion_poured.layer]]
+wave = "triangle"
+freq = [360, 270]
+fm = [0.5, 2.2]
+vibrato = [22, 0.09]
+low = 2400
+at = 0.52
+volume = 0.9
+attack = 0.02
+hold = 0.06
+decay = 0.16
+
+[tower_unmoved]
+about = "A howl against two plugs of wax: two soft, dull bounces"
+kind = "act"
+[[tower_unmoved.layer]]
+wave = "triangle"
+notes = [[560, 380], [480, 330]]
+fm = [0.5, 1.2]
+low = 1900
+step = 0.09
+decay = 0.09
+[[tower_unmoved.layer]]
+wave = "noise"
+low = [2000, 800]
+high = 350
+volume = 0.5
+decay = 0.06

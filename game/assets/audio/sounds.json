@@ -397,6 +397,27 @@
     "gap": 0.08,
     "voices": 3
   },
+  "bazaar_changed": {
+    "files": [
+      "bazaar_changed.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "potion_poured": {
+    "files": [
+      "potion_poured.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "tower_unmoved": {
+    "files": [
+      "tower_unmoved.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
   "fire_spearman": {
     "files": [
       "fire_spearman_1.wav",

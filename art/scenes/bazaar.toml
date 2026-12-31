@@ -1,5 +1,4 @@
 # The bazaar (D-063): what is on sale today, and four towers that drank: mead, eye, plugs, one more rune.
-next = true
 world = "spring"
 fjord = [
   "X...XXXX.XX",
@@ -216,19 +215,19 @@ text = "4"
 at = [27, 39]
 [[ui]]
 anchor = "panel"
-sprite = "potions/raging_mead"
+sprite = "raft_single"
 at = [50, 42]
 [[ui]]
 anchor = "panel"
-text = "3"
+text = "2"
 at = [63, 39]
 [[ui]]
 anchor = "panel"
-sprite = "raft_single"
+sprite = "potions/raging_mead"
 at = [86, 42]
 [[ui]]
 anchor = "panel"
-text = "2"
+text = "3"
 at = [99, 39]
 [[ui]]
 anchor = "panel"

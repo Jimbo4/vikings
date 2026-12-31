@@ -1,0 +1,21 @@
+# Raging Mead (D-063): a fat flask of mead that boils over, with a very angry face. Pivot: centre of the slot.
+size = [26, 30]
+pivot = [13, 16]
+[lint]
+detail = "brows, eyes and drops of foam"
+[parts.neck]
+shapes = [["box", "o", 8,8,10,6], ["on_box", "p", 8,8,3,6]]
+[parts.belly]
+shapes = [["poly", "j", 10,12, 16,12, 21,18, 21,25, 18,28, 8,28, 5,25, 5,18], ["on_box", "i", 4,24,18,5]]
+[parts.foam]
+shapes = [["oval", "6", 9,7, 3.5,3], ["oval", "6", 13,5, 4,3.5], ["oval", "6", 17,7, 3.5,3], ["box", "6", 7,7,3,6], ["box", "6", 16,7,4,4]]
+[parts.face]
+outline = ""
+shapes = [["box", "6", 7,17,4,4], ["box", "6", 15,17,4,4], ["box", "K", 9,18,2,3], ["box", "K", 15,18,2,3], ["poly", "K", 6,14, 12,18, 12,19, 11,19, 6,16], ["poly", "K", 20,14, 14,18, 14,19, 15,19, 20,16], ["box", "K", 10,23,6,2]]
+[parts.bubble]
+outline = ""
+shapes = [["box", "6", 4,2,2,2]]
+[animations.idle]
+fps = 4
+base = [["neck", 0, 0], ["belly", 0, 0], ["face", 0, 0], ["foam", 0, 0]]
+frames = [[["bubble", 2, 0]], [["bubble", 2, -1]], [["bubble", 16, 0]], []]

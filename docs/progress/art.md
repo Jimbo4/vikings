@@ -125,5 +125,7 @@
 13. [ ] **Gruppo Y, il bazar (D-063, fondo di `docs/m2.md`).** Bozze in `sprites/next`, una tavola per GM, poi esportazione.
     - [x] Quattro bottiglie `potions/<id>` (`raging_mead`, `heimdalls_eye`, `wax_earplugs`, `bottled_rune`; la runa `runes/<id>` va 3 px sotto il centro) e i segni sulla torre `effects/potion_<id>` (`idle` in ciclo; i tappi hanno anche `block`), `effects/potion_drunk`.
     - [x] Posto vuoto ("?" e bandierina, come le torri non estratte), cambio dei tre posti, prezzo della torre che sale. Scene `bazaar`, `bazaar_empty`: usano la mappa 1 con le rive non edificabili, da riallineare quando DEV la mette su main.
-    - [ ] Tavola mandata a GM (`art/build/sheet_y.png`): aspettare il sì, poi suoni ed esportazione.
+    - [x] Tavola approvata da GM; bottiglie strette a 18 px: 6 px d'aria dal prezzo accanto, 4 dal proprio.
+    - [x] Suoni in `sounds/potions.toml`, con i nomi degli eventi: `bazaar_changed`, `potion_poured`, `tower_unmoved`. Esportato tutto.
+    - [ ] Quando DEV l'ha collegato: guardarlo nel gioco con `--next`.
 14. [x] **Rive non edificabili ai livelli 1 e 2** (2dfb59e), guardate nel gioco: massi e ciliegi contro prato, pini e montagne contro neve liscia, si capisce. I blocchi invernali bassi 2x1 e 1x2 si ripetevano: ora hanno quattro varianti diverse (`_winter_low`). Chiesto a DEV un fondo scuro sotto il numero dell'ondata, che sulla neve si perde.

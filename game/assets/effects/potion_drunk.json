@@ -1,0 +1,18 @@
+{
+  "frame": [
+    48,
+    56
+  ],
+  "pivot": [
+    24,
+    36
+  ],
+  "animations": {
+    "play": {
+      "from": 0,
+      "count": 5,
+      "fps": 12,
+      "loop": false
+    }
+  }
+}

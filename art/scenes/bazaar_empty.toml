@@ -1,5 +1,4 @@
 # Bought: the place stays empty until the next wave. The bottle goes to a tower, which empties it.
-next = true
 world = "spring"
 fjord = [
   "X...XXXX.XX",
@@ -201,27 +200,27 @@ text = "4"
 at = [27, 39]
 [[ui]]
 anchor = "panel"
+sprite = "raft_single"
+at = [50, 42]
+[[ui]]
+anchor = "panel"
+text = "2"
+at = [63, 39]
+[[ui]]
+anchor = "panel"
 plane = "1"
-rect = [39, 31, 18, 22]
+rect = [75, 31, 18, 22]
 [[ui]]
 anchor = "panel"
 text = "?"
-at = [48, 39]
+at = [84, 39]
 align = "centre"
 colour = "3"
 outline = ""
 [[ui]]
 anchor = "panel"
 sprite = "wave"
-at = [65, 42]
-[[ui]]
-anchor = "panel"
-sprite = "raft_single"
-at = [86, 42]
-[[ui]]
-anchor = "panel"
-text = "2"
-at = [99, 39]
+at = [101, 42]
 [[ui]]
 anchor = "panel"
 plane = "1"

@@ -8,10 +8,10 @@ shapes = [["box", "o", 10,3,6,5], ["on_box", "p", 10,3,6,2]]
 [parts.neck]
 shapes = [["box", "e", 9,8,8,4], ["on_box", "f", 9,8,3,4]]
 [parts.belly]
-shapes = [["oval", "e", 13,19, 9.5,8.5], ["on_outside", "f", 16,22, 10,9]]
+shapes = [["oval", "e", 13,19, 8.4,8.4], ["on_outside", "f", 16,22, 9.5,9]]
 [parts.white]
 outline = ""
-shapes = [["oval", "6", 13,19, 7,6.2]]
+shapes = [["oval", "6", 13,19, 6.4,6.2]]
 [parts.iris]
 outline = ""
 shapes = [["oval", "M", 13,19, 4,4], ["oval", "K", 13,19, 2.1,2.1], ["box", "6", 14,16,2,2]]
