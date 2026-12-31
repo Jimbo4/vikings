@@ -19,8 +19,9 @@ func _init(progress: Progress, new_loadout: Loadout = Loadout.new()) -> void:
 	loadout = new_loadout
 
 
-## To call once the content is known. Nodes that no longer exist, or that cannot be
-## reached, give their rubies back; a tree worth more than the rubies earned cannot be right and starts again.
+## To call once the content is known. Nodes that no longer exist give their rubies back;
+## those bought when the branches ran elsewhere stay. A tree worth more than the rubies
+## earned cannot be right and starts again.
 func repair(content: Content) -> void:
 	for id: String in loadout.nodes.keys():
 		var grade: int = loadout.grade(content, id)
@@ -28,11 +29,6 @@ func repair(content: Content) -> void:
 			loadout.nodes.erase(id)
 		else:
 			loadout.nodes[id] = grade
-	var lost: Array = [""]
-	while not lost.is_empty():
-		lost = loadout.nodes.keys().filter(func(id: String) -> bool: return not is_known(content, id))
-		for id: String in lost:
-			loadout.nodes.erase(id)
 	if available(content) < 0:
 		loadout.nodes.clear()
 
@@ -60,7 +56,7 @@ func price(content: Content, id: String) -> int:
 ## True for the nodes that the player can see.
 func is_known(content: Content, id: String) -> bool:
 	var before: String = content.yggdrasil[id]["after"]
-	return before == "" or loadout.grade(content, before) > 0
+	return before == "" or loadout.grade(content, id) > 0 or loadout.grade(content, before) > 0
 
 
 ## OK or why the next grade cannot be bought.

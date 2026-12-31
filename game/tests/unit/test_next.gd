@@ -1,0 +1,137 @@
+extends TestCase
+## What is still to come out: data/next.json and the new Yggdrasil (D-058).
+
+const SIZES: Array[Vector2i] = [Vector2i(270, 480), Vector2i(270, 585), Vector2i(360, 480)]
+const GROWTH := TreeBranches.GROW_SECONDS + TreeBranches.REVEAL_SECONDS + 0.1
+
+
+static func _content() -> Content:
+	Content.has_next = true
+	var content: Content = Content.load_default()
+	Content.has_next = false
+	return content
+
+
+func _tree(rubies: int, nodes: Dictionary = {}) -> WorldTree:
+	var progress := Progress.new()
+	progress.rubies = rubies
+	return WorldTree.new(progress, Loadout.from_data({"nodes": nodes}))
+
+
+func test_the_game_without_it_stays_as_it_is() -> void:
+	var now: Content = Content.load_default()
+	check(not now.towers_in_play().has("ragnarok") and not now.yggdrasil.has("ragnarok"), "hidden")
+	var next: Content = _content()
+	equal(Array(next.errors), [], "valid")
+	check(next.towers_in_play().has("ragnarok") and next.node_of("tower", "little_kraken") == "little_kraken", "both towers, from their nodes")
+
+
+func test_the_new_tree_costs_seventy_six_and_has_a_place_for_everybody() -> void:
+	var content: Content = _content()
+	var total: int = 0
+	for id: String in content.yggdrasil:
+		for price: int in content.yggdrasil[id]["costs"]:
+			total += price
+	equal([total, content.yggdrasil.size()], [76, 23], "rubies and nodes")
+	equal(_sorted(content.yggdrasil.keys()), _sorted(TreeBranches.PLACES.keys()), "places")
+	for a: String in TreeBranches.PLACES:
+		for b: String in TreeBranches.PLACES:
+			var apart: Vector2 = (TreeBranches.PLACES[a] - TreeBranches.PLACES[b]).abs()
+			check(a == b or maxf(apart.x, apart.y) >= YggdrasilScreen.NODE.x, "%s and %s overlap" % [a, b])
+
+
+func _sorted(ids: Array) -> Array:
+	ids.sort()
+	return ids
+
+
+## Three arms from one point would be a rune that we do not want (D-006).
+func test_branches_leave_the_trunk_at_different_heights() -> void:
+	for forks: Array[float] in [TreeBranches.FORKS_ABOVE, TreeBranches.FORKS_BELOW]:
+		for i: int in 3:
+			for j: int in i:
+				check(absf(forks[i] - forks[j]) >= 6.0, "%s" % [forks])
+	check(TreeBranches.FORKS_ABOVE != TreeBranches.FORKS_BELOW, "crown and roots do not mirror each other")
+
+
+## Bought when the branches ran elsewhere: they stay, and work.
+func test_nodes_already_bought_are_kept() -> void:
+	var content: Content = _content()
+	var old: Dictionary = {"nest_egg": 2, "laguz": 1, "carpenters_eye": 1, "wandering_rune": 1}
+	var tree: WorldTree = _tree(20, old)
+	tree.repair(content)
+	equal(tree.loadout.nodes, old as Dictionary[String, int], "all of them")
+	equal(tree.available(content), 20 - 3 - 4 - 3 - 2, "at the same price")
+	equal([tree.is_known(content, "heritage"), tree.is_known(content, "odins_eye")], [true, false], "and they reveal what comes after them")
+	check(Boons.of(content, tree.loadout).take_rune, "the effect")
+
+
+func test_hard_hits() -> void:
+	var content: Content = _content()
+	var strong: Boons = Boons.of(content, Loadout.from_data({"nodes": {"hard_hitting": 1}}))
+	for type: String in ["spearman", "brazier"]:
+		var before: ShotProfile = ShotProfile.build(content, type, 1, [] as Array[String], Boons.new())
+		var after: ShotProfile = ShotProfile.build(content, type, 1, [] as Array[String], strong)
+		check(is_equal_approx(after.damage, before.damage * 1.1) and is_equal_approx(after.burn_dps, before.burn_dps * 1.1), type)
+
+
+func test_texts_fit() -> void:
+	var content: Content = _content()
+	for language: String in ["it", "en"]:
+		TranslationServer.set_locale(language)
+		for id: String in content.yggdrasil:
+			check(tr("node.%s.name" % id) != "node.%s.name" % id, id + " has a name")
+			var effect: int = UiKit.line_count(tr("node.%s.effect" % id), TreePanel.TEXT.size.x)
+			for said: String in ["node.%s.line" % id, "ratatoskr.poor"]:
+				check(effect + UiKit.line_count(tr(said), TreePanel.TEXT.size.x) <= 3, "%s: %s with %s" % [language, id, said])
+	TranslationServer.set_locale("it")
+
+
+func test_the_tree_on_screen() -> void:
+	for size: Vector2i in SIZES:
+		var view := SubViewport.new()
+		view.size = size
+		(Engine.get_main_loop() as SceneTree).root.add_child(view)
+		Content.has_next = true
+		var player := ScreenPlayer.new(view, null, 1, "", "")
+		var tree: WorldTree = player.battle.save.tree
+		player.battle.save.progress.rubies = 9
+		check(player.tap_button(tr("ui.yggdrasil")), "the button of the title")
+		player.play(0.1)
+		var screen := player.battle._cover as YggdrasilScreen
+		check(screen != null and player.has_text(tr("ui.touch_a_node")), "%s: nothing is chosen" % size)
+		equal([_closed(screen), player.has_text(tr("tree.coins"))], [22, false], "%s: shadows, without names" % size)
+		check(player.tap_button("tree/node_nest_egg") and tree.loadout.nodes.is_empty(), "%s: a touch only explains" % size)
+		check(player.tap_button("buy"), "%s: bought" % size)
+		for i: int in 8:
+			equal(_closed(screen), 22, "%s: shadows while it grows" % size)
+			player.play(0.1)
+		player.play(GROWTH - 0.8)
+		equal([_closed(screen), player.has_text(tr("tree.coins"))], [16, true], "%s: six to choose from" % size)
+		_check_scroll(player, screen, size)
+		check(player.tap_button("tree/node_war_horn") and player.tap_button("buy"), "%s: a root" % size)
+		player.play(GROWTH)
+		check(player.tap_button("tree/node_ragnarok"), "%s: what comes after it" % size)
+		player.play(1.0)
+		var ring := Rect2(screen._branches.global_position + TreeBranches.place_of("ragnarok") - Vector2.ONE * 21.0, Vector2.ONE * 42.0)
+		check(screen._window.get_global_rect().grow(1.0).encloses(ring), "%s: the chosen one is in sight, %s" % [size, ring])
+		check(player.tap_button("buy") and player.has_text(tr("ratatoskr.poor")), "%s: too poor" % size)
+		equal(tree.loadout.nodes, {"nest_egg": 1, "war_horn": 1} as Dictionary[String, int], "%s: one at a time" % size)
+		Content.has_next = false
+		view.free()
+
+
+## A finger that slides moves the tree and chooses nothing.
+func _check_scroll(player: ScreenPlayer, screen: YggdrasilScreen, size: Vector2i) -> void:
+	var from: Vector2 = screen._branches.global_position + TreeBranches.place_of("second_thoughts")
+	var before: float = screen._scroll
+	player.drag(from, from + Vector2(0.0, 25.0))
+	player.play(0.2)
+	equal(screen.node, "", "%s: not a touch" % size)
+	equal(screen._scroll < before, screen._most() > 0.0, "%s: it moves only when something is hidden" % size)
+	screen._target = screen._most()
+	player.play(0.5)
+
+
+func _closed(screen: YggdrasilScreen) -> int:
+	return screen._nodes.get_children().filter(func(child: Node) -> bool: return child is Icon and child.animation == "closed").size()

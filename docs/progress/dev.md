@@ -27,10 +27,12 @@
 
 **In corso, gruppo W** (`docs/m2.md`, D-058; note di ART in `docs/progress/art.md` punto 8). Nulla di visibile finché V non è online.
 1. [x] Ragnarok (`nova`) e Piccolo kraken (`slap`, `in_water`), con testi, pagine dell'Edda, suoni e test. Nascosti da `"coming": true` in `towers.json`. Danni, prezzi dei gradi e Ansuz (carica 35% e 60% più svelta) sono valori di partenza miei. Il kraken colpisce ogni 1,3 s a ogni grado: più svelto, con Laguz e Raidho un colpo su due cadrebbe nel secondo di riposo dopo una spinta (trovato da QA).
-2. [ ] Schermata dell'albero. Con i nodi delle torri: togliere `coming`, aggiungere i nodi `tower` in `yggdrasil.json`, dire nella pagina di Ansuz che accorcia la carica di Ragnarok, chiamare "Scosse e lampi" la voce `ui.shake` (spenta attenua il bianco).
-3. [ ] Nodo del danno, rubini 4/8/14, differenza a chi ha già vinto; poi avviso a QA.
+2. [x] Schermata dell'albero (`YggdrasilScreen`, `TreeBranches`, `TreePanel`), **nascosta fino a dopo l'uscita di X**: i dati nuovi sono in `data/next.json` e valgono solo con `--next` (gioco, `play.gd`, `shoot.gd`; `Content.has_next`). Test in `tests/unit/test_next.gd`. Il nodo del danno (`damage`) c'è già.
+   **Per accenderla:** riportare `next.json` nei file veri e cancellarlo con `Content.has_next`, cancellare `tree_screen.gd`, aggiornare i test dell'albero, dire nella pagina di Ansuz che accorcia la carica di Ragnarok, chiamare "Scosse e lampi" la voce `ui.shake` (spenta attenua il bianco).
+   Scelta mia: `hard_hitting` ha un grado solo, 3 rubini, +10% di danno. Con due gradi da 3, come i puntini nella scena di ART, l'albero costerebbe 79 e i rubini sono 78.
+3. [ ] Rubini 4/8/14, differenza a chi ha già vinto; poi avviso a QA.
 
-**Prossimo passo:** valori di X quando GM li approva, poi il passo 2 di W. Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
+**Prossimo passo:** valori di X quando GM li approva, poi il passo 3 di W, sempre dentro `next.json`: i premi stanno in `rules.rubies`, le prime vittorie già segnate in `Progress`. Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

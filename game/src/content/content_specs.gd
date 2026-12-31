@@ -368,6 +368,7 @@ static func _node() -> Dictionary:
 		"first_tower": {"discount": S.integer(1, 10)},
 		"full_refund": {},
 		"reach": {"share": S.num(0.0, 1.0)},
+		"damage": {"share": S.num(0.0, 1.0)},
 		# Coins off every upgrade.
 		"clan": {"discount": S.integer(1, 10)},
 		"offer": amount,

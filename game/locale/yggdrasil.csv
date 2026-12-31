@@ -60,3 +60,16 @@ node.restless_waters.name,Restless Waters,Acque inquiete
 node.restless_waters.effect,Reactions on the water last longer.,Le reazioni sull'acqua durano di più.
 node.restless_waters.line,I can't swim. I just wanted to say it.,Non so nuotare. Ci tenevo a dirlo.
 ratatoskr.poor,Come back when you're richer. I'll be here. I live here.,Torna quando sei più ricco. Mi trovi qui. Ci abito.
+node.hard_hitting.name,Hard Hits,Colpi duri
+node.hard_hitting.effect,Towers deal 10% more damage.,Le torri fanno il 10% di danni in più.
+node.hard_hitting.line,I threw an acorn at a troll. Now it's a pebble.,Ho tirato una ghianda a un troll. Adesso è un sassolino.
+node.ragnarok.name,Ragnarok,Ragnarok
+node.ragnarok.effect,"A tower that charges for long, then hits everyone.","Una torre che carica a lungo, poi colpisce tutti."
+node.ragnarok.line,"When it lights up, I climb down the tree.","Quando si accende, io scendo dall'albero."
+node.little_kraken.name,Little Kraken,Piccolo kraken
+node.little_kraken.effect,Sits in the water and slaps passers-by.,Sta in acqua e schiaffeggia chi passa.
+node.little_kraken.line,He hugs everybody. I'm staying up here.,Abbraccia tutti. Io resto quassù.
+tree.coins,Coins,Monete
+tree.runes,Runes,Rune
+tree.power,Power,Potenza
+tree.new_towers,New towers,Torri nuove

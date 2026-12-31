@@ -15,6 +15,7 @@ const HELP := """Usage: godot --headless --path game --script res://tools/play.g
   --data=DIR         Alternative data folder (default res://data).
   --set=PATH=JSON    Change one value of the data, repeatable. PATH is the file
                      and the keys, for example towers.spearman.grades.0.damage=9
+  --next             With what is still to come out: see data/next.json.
   --out=FILE         Write the lines to a file instead of standard output.
   --history          Add the moves to each line, so the match can be replayed.
   --max-minutes=N    Give up on longer matches (default 20 minutes of play).
@@ -46,6 +47,8 @@ func _run() -> int:
 			print(HELP)
 			return 0
 		var parts: PackedStringArray = argument.trim_prefix("--").split("=", true, 1)
+		if argument == "--next":
+			continue
 		if argument == "--history":
 			_options["history"] = "yes"
 		elif parts[0] == "set" and parts.size() == 2:

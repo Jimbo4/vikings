@@ -85,9 +85,9 @@ func test_wrong_trees_are_repaired() -> void:
 	var content: Content = content_with()
 	var progress := Progress.new()
 	progress.rubies = 6
-	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"nest_egg": 1, "aim": 7, "harpoon": 1, "ghost": 1, "heritage": 1, "laguz": "x", 3: 1}, "first_rune": 5}))
+	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"nest_egg": 1, "aim": 7, "ghost": 1, "laguz": "x", 3: 1}, "first_rune": 5}))
 	tree.repair(content)
-	equal(tree.loadout.nodes.keys(), ["nest_egg", "aim"], "only what exists and can be reached")
+	equal(tree.loadout.nodes.keys(), ["nest_egg", "aim"], "only what exists")
 	equal([tree.available(content), tree.loadout.first_rune], [1, ""], "grades and choices")
 	progress.rubies = 3
 	tree.repair(content)

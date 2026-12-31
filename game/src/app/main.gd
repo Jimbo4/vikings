@@ -84,9 +84,14 @@ func _show_levels(level: String) -> void:
 
 
 func _open_tree() -> void:
-	var tree := TreeScreen.new(_content, _save.tree, battle.sounds, _save.write)
-	tree.closed.connect(_go_to_title)
-	battle.cover(tree)
+	if Content.has_next:
+		var yggdrasil := YggdrasilScreen.new(_content, _save.tree, battle.sounds, _save.write)
+		yggdrasil.closed.connect(_go_to_title)
+		battle.cover(yggdrasil)
+	else:
+		var tree := TreeScreen.new(_content, _save.tree, battle.sounds, _save.write)
+		tree.closed.connect(_go_to_title)
+		battle.cover(tree)
 	battle.sounds.play("ui_open")
 
 

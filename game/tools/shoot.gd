@@ -9,6 +9,7 @@ const HELP := """Usage: godot --path game --script res://tools/shoot.gd -- [opti
   --level=ID     Level (default fjord_01).
   --title=1      Start from the title screen, like the real game, as a new
                  player (default 0).
+  --next         With what is still to come out: see data/next.json.
 
 Steps, in order. Positions are canvas units, 270 wide on phones:
   tap:X,Y        Touch and release.
@@ -58,7 +59,7 @@ func _run() -> void:
 			options[pair[0]] = pair[1]
 		elif argument.contains(":"):
 			steps.append(argument)
-		else:
+		elif argument != "--next":
 			print(HELP)
 			quit(0 if argument == "--help" else 1)
 			return

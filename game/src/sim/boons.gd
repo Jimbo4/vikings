@@ -11,6 +11,8 @@ var full_refund := false
 var elite_gold: int = 0
 ## Multiplies the range of the towers.
 var reach: float = 1.0
+## Multiplies the damage of the towers, fire included.
+var damage: float = 1.0
 ## Coins off every upgrade.
 var upgrade_discount: int = 0
 ## More slowdown from the stare of the idols, more jumps of the bolts of the totems.
@@ -50,6 +52,8 @@ func _add(content: Content, loadout: Loadout, node: Dictionary, grade: int) -> v
 			full_refund = true
 		"reach":
 			reach += node["share"] * grade
+		"damage":
+			damage += node["share"] * grade
 		"clan":
 			upgrade_discount += node["discount"]
 		"offer":

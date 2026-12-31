@@ -89,7 +89,7 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 	if profile.gaze or profile.bolt:
 		profile.speed = INSTANT
 	profile.flight_ticks = SimState.ticks(attack["flight_time"])
-	profile.damage = stats["damage"]
+	profile.damage = stats["damage"] * boons.damage
 	profile.attack_range = reach(content, type, grade, boons)
 	profile.cooldown_ticks = stats["cooldown"] * SimState.TICK_RATE
 	profile.area = attack["area"]
@@ -113,7 +113,7 @@ static func build(content: Content, type: String, grade: int, rune_list: Array[S
 		profile.chain_factor = attack["jump_factor"]
 		profile.chain_range = attack["jump_range"]
 	if stats["burn_dps"] > 0.0:
-		profile.burn_dps = stats["burn_dps"]
+		profile.burn_dps = stats["burn_dps"] * boons.damage
 		profile.burn_ticks = SimState.ticks(attack["burn_duration"])
 	profile.bleed_ratio = attack["bleed_ratio"]
 	profile.bleed_ticks = SimState.ticks(attack["bleed_duration"])
