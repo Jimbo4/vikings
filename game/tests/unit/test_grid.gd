@@ -2,6 +2,7 @@ extends TestCase
 
 const Straits := preload("res://tools/straits.gd")
 
+const SPEARMAN_REACH := 2.5
 const DIAGONAL: Array[String] = [
 	"XXX.E.XXX", "X.......X", "X.......X", "X.......X", "X.......X", "X.......X",
 	"X.......X", "X.......X", "X.......X", "X.......X", "X.......X", "XXX.S.XXX",
@@ -210,7 +211,7 @@ func test_every_passage_is_used() -> void:
 
 
 func test_routes_change_with_the_seed_and_with_the_rafts() -> void:
-	var content: Content = content_with({"levels.fjord_01.map": ISLANDS})
+	var content: Content = content_with({"levels.fjord_01.map": ISLANDS, "levels.fjord_01.entry_waves": []})
 	var chosen: Array = [1, 1, 2].map(func(match_seed: int) -> Array:
 		var simulation := Simulation.new(content, "fjord_01", match_seed)
 		return range(20).map(func(wave: int) -> float: return SimWaves.luck_of(simulation.state, wave, "groups").randf()))
@@ -228,19 +229,46 @@ func test_routes_change_with_the_seed_and_with_the_rafts() -> void:
 	check(simulation.routes().size() > 2, "a raft in the middle of the water is an island too")
 
 
-## G-29: in the first two levels one small raft in the right place sends the boats a long
-## way round, in two different places at least. Both together still leave a passage.
+## G-29: in the first two levels one small raft in the right place sends the boats of an
+## entry a long way round.
 func test_small_rafts_close_straits() -> void:
 	var content: Content = Content.load_default()
 	for level: String in ["fjord_01", "fjord_02"]:
+		var found: Array[Dictionary] = Straits.straits(SimGrid.new(content.levels[level]["map"]), 0.4)
+		check(found.any(func(strait: Dictionary) -> bool: return strait["cells"].size() == 1), "%s: no strait" % level)
+
+
+## D-061: no group of towers of the first grade covers every way of two entries, not even
+## where they come together: whatever the spot, without the water around it only one entry
+## at most is cut off from the shore.
+func test_no_spot_covers_every_way() -> void:
+	var content: Content = Content.load_default()
+	for level: String in content.levels:
 		var grid := SimGrid.new(content.levels[level]["map"])
-		var before: float = Straits.mean(Straits.lengths(grid, []))
-		var found: Array[Dictionary] = Straits.straits(grid, 0.3)
-		check(not found.is_empty(), "%s: no strait" % level)
-		var both: float = 0.0
-		for strait: Dictionary in found:
-			equal(strait["cells"].size(), 1, "%s: one cell is enough" % level)
-			# Two rafts in the same strait are worth one.
-			var ways: Array = Straits.lengths(grid, found[0]["cells"] + strait["cells"])
-			both = maxf(both, Straits.mean(ways) / before - 1.0 if not ways.is_empty() else 0.0)
-		check(both >= 0.45, "%s: two straits closed add %.2f" % [level, both])
+		check(grid.entries.size() >= 2 and grid._landings(grid.shore).size() == 2, "%s: entries and landings" % level)
+		for y: int in grid.height:
+			for x: int in grid.width:
+				var spot := Vector2i(x, y)
+				if not grid.is_buildable(spot) and (grid.is_deep(SimGrid.index(spot)) or not grid.is_open_water(SimGrid.index(spot))):
+					continue
+				var covered: Array[Vector2i] = []
+				for i: int in SimGrid.CELLS:
+					if Vector2(SimGrid.cell_of(i)).distance_to(Vector2(spot)) <= SPEARMAN_REACH:
+						covered.append(SimGrid.cell_of(i))
+				var distance: PackedInt32Array = grid.compute_field(1, grid.with_raft(covered))
+				var cut: Array = grid.entries.filter(func(entry: Vector2i) -> bool: return distance[SimGrid.index(entry)] < 0)
+				check(cut.size() <= 1, "%s: from %s nobody passes unseen" % [level, spot])
+
+
+## Two landings far apart: each has ways of its own.
+func test_boats_use_every_landing() -> void:
+	var content: Content = Content.load_default()
+	for level: String in content.levels:
+		var grid := SimGrid.new(content.levels[level]["map"])
+		for entry: int in grid.entries.size():
+			var sides: Dictionary[bool, bool] = {}
+			for way: PackedInt32Array in grid.ways(1, entry):
+				for cell: Vector2i in grid.shore:
+					if way[SimGrid.index(cell)] == 0:
+						sides[cell.x > 5] = true
+			equal(sides.size(), 2, "%s, entry %d" % [level, entry])

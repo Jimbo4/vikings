@@ -221,7 +221,7 @@ func advance(delta: float) -> void:
 	_field.planning.selected = selected
 	_field.actors.signs.shows_upgrades = not simulation.is_over() and (paused or simulation.state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION])
 	_field.planning.raft_cells = simulation.state.grid.raft_cells(simulation.state.grid.raft_at(selected_raft)) if selected_raft != SimGrid.NO_CELL else ([] as Array[Vector2i])
-	_field.actors.signs.entries = SimEntries.next_in_use(simulation.state)
+	_field.actors.entries = SimEntries.next_in_use(simulation.state)
 	_field.advance(_clock, real_clock, _pending)
 	_panels.shouts.advance(real_clock)
 	_field.shore.cheering = voices.cheering

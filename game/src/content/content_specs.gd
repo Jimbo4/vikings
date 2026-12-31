@@ -137,8 +137,11 @@ static func _enemy() -> Dictionary:
 		"heal": [S.object({"share": S.num(0.0, 1.0), "range": S.num(0.1, 12.0), "interval": _seconds()}), {}],
 		"dive": [_dive(), {}],
 		"blast": [S.object({"range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
-		# See SimActs. "duration" is how long the towers around stay off.
-		"flex": [S.object({"interval": _seconds(), "pose": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}), {}],
+		# See SimActs. "duration" is how long the towers around stay off. "wave" is what is
+		# seen, and names the sound too.
+		"flex": [S.object({"interval": _seconds(), "pose": _seconds(), "range": S.num(0.1, 12.0), "duration": _seconds()}, {
+			"once": [S.flag(), false], "wave": [S.text(["flex_wave", "howl_wave"]), "flex_wave"],
+		}), {}],
 		# Seconds to eat an empty raft on its way, 0 for who goes around.
 		"gnaws": [S.num(0.0, 60.0), 0.0],
 		# "interval" is the least time between the end of a run and the next one, "speed" is

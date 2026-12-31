@@ -166,7 +166,7 @@ func test_enemies_are_of_three_classes() -> void:
 	var classes: Dictionary[int, Array] = {}
 	for id: String in content.enemies:
 		classes.get_or_add(content.enemies[id]["vikings"], []).append(id)
-	equal(classes[1], ["skiff", "eel", "hel_raven"], "small")
+	equal(classes[1], ["skiff", "eel", "hel_raven", "wolf_cub"], "small")
 	equal(classes[2], ["shaman_boat", "fire_ship", "smuggler", "flagship", "raven_chief", "elder_drake"], "medium, and guardians")
 	equal(classes[3], ["shield_ship", "sea_serpent", "hel_drake", "werewolf", "whale"], "large")
 
@@ -184,10 +184,10 @@ func test_every_level_has_its_final_boss() -> void:
 		check(health[0] != health[1] and health[1] != health[2] and health[0] != health[2], "%s: %s" % [id, health])
 
 
-## D-056: when the new enemies come, at every difficulty.
+## D-056, D-061: when the new enemies come, at every difficulty.
 func test_new_enemies_come_when_they_should() -> void:
 	var content: Content = Content.load_default()
-	var first: Dictionary[String, Array] = {"werewolf": [0, 13, 13], "whale": [0, 20, 11]}
+	var first: Dictionary[String, Array] = {"wolf_cub": [5, 5, 5], "werewolf": [11, 9, 9], "whale": [0, 20, 11]}
 	for difficulty: String in Difficulty.ALL:
 		for enemy: String in first:
 			for i: int in content.voyage.size():

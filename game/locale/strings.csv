@@ -112,6 +112,8 @@ enemy.fire_ship.name,Fire Ship,Nave incendiaria
 enemy.fire_ship.boss,The Pyre,La Pira
 enemy.fire_ship.coming,The Pyre! It puts out the towers where it sinks.,La Pira! Dove affonda spegne le torri.
 enemy.fire_ship.desc,Loaded with fire up to the brim.,Carica di fuoco fino all'orlo.
+enemy.wolf_cub.name,Wolf Cub,Lupetto
+enemy.wolf_cub.desc,"The sunglasses are his dad's. The howl is all his own.","Gli occhiali da sole sono di papà. L'ululato è tutto suo."
 enemy.werewolf.name,Werewolf,Lupo mannaro
 enemy.werewolf.desc,"Swims little, trains a lot. His pose leaves the towers speechless.",Nuota poco e si allena molto. La sua posa lascia le torri senza parole.
 enemy.whale.name,Whale,Balena

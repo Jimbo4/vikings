@@ -119,7 +119,8 @@ func test_it_always_reaches_the_shore_of_its_level() -> void:
 		s.gold = 1000
 		var rng := RandomNumberGenerator.new()
 		rng.seed = match_seed
-		simulation.apply({"type": "build", "tower": "spearman", "cell": Vector2i(1, 5)})
+		simulation.apply(simulation.legal_moves().filter(func(move: Dictionary) -> bool: return move["type"] == "build")[0])
+		check(s.towers.size() == 1, "rafts come after the first tower")
 		for i: int in match_seed:
 			var moves: Array[Dictionary] = simulation.legal_moves().filter(func(move: Dictionary) -> bool: return move["type"] == "place_raft")
 			if moves.is_empty():

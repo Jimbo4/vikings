@@ -39,6 +39,10 @@ var _shots := ShotPainter.new(self, motion)
 var signs := SignsView.new(self, _enemies)
 var _attack_times: Dictionary[int, float] = {}
 var _mirrored: Dictionary[int, bool] = {}
+## Mouths of the fjord that are closed, or opening.
+var gates: Array[Gate] = []
+## Entries that the next wave comes from.
+var entries: Array[Vector2i] = []
 ## Cell -> when the ice there melted or came back.
 var _turned: Dictionary[Vector2i, float] = {}
 
@@ -56,6 +60,8 @@ func show_match(new_simulation: Simulation) -> void:
 	_attack_times.clear()
 	_mirrored.clear()
 	_turned.clear()
+	gates = Gate.all_of(new_simulation.state)
+	entries.clear()
 	_enemies.risen.clear()
 
 
@@ -79,6 +85,10 @@ func show_event(event: Dictionary) -> void:
 	var seen: Dictionary = motion.raised(event)
 	effects.add_for_event(seen, motion.clock, motion.simulation)
 	feel.show_event(event, motion.simulation)
+	if event["type"] == "entry_opened":
+		for gate: Gate in gates:
+			if gate.entry == event["entry"]:
+				gate.opened_at = motion.clock
 	if event["type"] == "tower_wrapped":
 		_enemies.risen[event["enemy"]] = motion.clock
 	if event["type"] == "damage":
@@ -113,11 +123,14 @@ func _draw() -> void:
 			_enemies.draw_under_water(enemy)
 	var standing: Array = []
 	standing.append_array(s.towers)
+	standing.append_array(gates)
 	standing.append_array(enemies.filter(func(enemy: Enemy) -> bool: return enemy.layer != Enemy.LAYER_FLYING and enemy.holds == null and (not enemy.under or EnemyPainter.is_banner_afloat(enemy))))
 	standing.sort_custom(func(a: RefCounted, b: RefCounted) -> bool: return a.pos.y < b.pos.y if a.pos.y != b.pos.y else a.id < b.id)
 	for actor: RefCounted in standing:
 		if actor is Tower:
 			_draw_tower(actor)
+		elif actor is Gate:
+			actor.draw(self, layout, s, motion.clock)
 		elif actor.under:
 			_enemies.draw_afloat(actor)
 		else:
@@ -141,6 +154,16 @@ func _draw() -> void:
 		for shot: Projectile in s.projectiles:
 			_shots.draw(shot)
 	effects.draw(self, layout, motion.clock)
+	_draw_entries()
+
+
+## A skull and an arrow towards the fjord, swinging also while the game is paused.
+func _draw_entries() -> void:
+	var mark: SpriteSheet = SpriteSheet.find("effects/mouth_mark")
+	for cell: Vector2i in entries:
+		var inward: Vector2i = motion.simulation.state.grid.way_in(cell)
+		var frame: int = mark.frame_at("down" if inward.y > 0 else "side", signs.real_clock)
+		mark.draw(self, frame, Gate.in_sight(layout, SimGrid.center(cell)), inward == Vector2i.LEFT)
 
 
 func _draw_zone(zone: Zone) -> void:

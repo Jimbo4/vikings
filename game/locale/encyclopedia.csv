@@ -125,6 +125,8 @@ bindrune.flock.numbers,Each shot: +{damage_factor} damage over Berkano,Ogni colp
 bindrune.odin_spear.numbers,+{per_cell} damage for each cell of distance,+{per_cell} di danno per ogni casella di distanza
 bindrune.open_sky.numbers,Jumps reach {range_factor} times as far,I salti arrivano {range_factor} volte più lontano
 bindrune.long_wave.numbers,Sweeps whoever is within {radius} cells behind,Travolge chi è dietro entro {radius} caselle
+enemy.wolf_cub.good.01,"Once only it howls: {pose} s later the towers within {range} cells go out for {duration} s","Ulula una volta sola: {pose} s dopo spegne per {duration} s le torri entro {range} caselle"
+enemy.wolf_cub.bad.01,Ice or a push during the howl spoil it,Gelo e spinte durante l'ululato lo rovinano
 enemy.werewolf.good.01,"Every {interval} s it poses: {pose} s later the towers within {range} cells go out for {duration} s","Ogni {interval} s si mette in posa: {pose} s dopo spegne per {duration} s le torri entro {range} caselle"
 enemy.werewolf.bad.01,Ice or a push during the pose spoil it,Gelo e spinte durante la posa la rovinano
 enemy.whale.good.01,"Below for {down} seconds, above for {up}","Sotto per {down} secondi, sopra per {up}"

@@ -97,6 +97,8 @@ var act: String = ""
 var act_ticks: int
 var act_since: int
 var act_wait: int
+## Has already put out the towers around, once at least.
+var has_flexed := false
 ## Tiles still to drift back, ticks before another push and pushes received.
 var push_left: float
 var push_rest: int

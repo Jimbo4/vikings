@@ -13,16 +13,14 @@ const RUNE_STEP := 10.0
 ## Space between a health bar and the head under it, and between the rune of an elite and the bar.
 const BAR_GAP := 6.0
 const RUNE_GAP := 14.0
-## How far the sign of an entry goes, and how long it takes.
-const ENTRY_SWING := 5.0
-const ENTRY_SECONDS := 1.0
+## Flag of the waves under a closed gate, from its centre, and the number next to it.
+const OPENING := Vector2(-6.0, 28.0)
+const OPENING_NUMBER := Vector2(9.0, 4.0)
 
 ## An arrow over the towers that the gold in hand can upgrade: the player has time to look
 ## at it. It moves also while the game is paused.
 var shows_upgrades := false
 var real_clock: float = 0.0
-## Entries that the next wave comes from.
-var entries: Array[Vector2i] = []
 var numbers := DamageNumbers.new()
 
 var _actors: ActorsView
@@ -48,7 +46,7 @@ func _draw() -> void:
 			_draw_health(enemy)
 		if enemy.elite != "":
 			SpriteSheet.find("runes/" + enemy.elite).draw(self, 0, _head_of(enemy) - Vector2(0.0, RUNE_GAP))
-	_draw_entries()
+	_draw_openings()
 	if shows_upgrades:
 		_draw_upgrades()
 	numbers.draw(self, motion.layout, motion.clock)
@@ -79,13 +77,17 @@ func _draw_health(enemy: Enemy) -> void:
 			Palette.GREEN_LIGHT if enemy.hp > enemy.max_hp * 0.35 else Palette.RED_LIGHT)
 
 
-## The flag of the waves, swinging the way the boats will come in.
-func _draw_entries() -> void:
-	var flag: SpriteSheet = SpriteSheet.find("ui/wave")
-	var grid: SimGrid = _actors.motion.simulation.state.grid
-	for cell: Vector2i in entries:
-		var swing: float = roundf(ENTRY_SWING * absf(sin(real_clock * PI / ENTRY_SECONDS)))
-		flag.draw(self, flag.frame_at("idle", real_clock), (_actors.layout.to_canvas(SimGrid.center(cell)) * BattleLayout.FIELD_SCALE + Vector2(grid.way_in(cell)) * swing).round())
+## In which wave each closed mouth opens.
+func _draw_openings() -> void:
+	var s: SimState = _actors.motion.simulation.state
+	for gate: Gate in _actors.gates:
+		if gate.opened_at < INF:
+			continue
+		var place: Vector2 = (gate.place(_actors.layout, s) * BattleLayout.FIELD_SCALE + OPENING).round()
+		var wave: SpriteSheet = SpriteSheet.find("ui/wave")
+		wave.draw(self, wave.frame_at("idle", 0.0), place)
+		draw_string_outline(UiKit.SAGA, place + OPENING_NUMBER, str(SimEntries.opens_at(s.level, gate.entry)), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, 2, Palette.INK)
+		draw_string(UiKit.SAGA, place + OPENING_NUMBER, str(SimEntries.opens_at(s.level, gate.entry)), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, Palette.SNOW)
 
 
 func _draw_upgrades() -> void:

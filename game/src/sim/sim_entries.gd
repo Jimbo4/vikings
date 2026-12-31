@@ -35,12 +35,18 @@ static func of_groups(s: SimState, wave: int) -> Array[int]:
 	return result
 
 
-## A guardian has one of its own, NONE when it flies.
+## A guardian has one of its own, NONE when it flies. Who needs "wide" passages comes from
+## an entry that has one, if any.
 static func of_guardian(s: SimState, wave: int) -> int:
 	var enemy: Dictionary = s.content.enemies[s.level["waves"][wave]["guardian"]["enemy"]]
 	if enemy["layer"] == "flying":
 		return NONE
 	var open: Array[int] = open_for(s.grid, s.level, wave, enemy["size"])
+	if enemy["wide"]:
+		var bare := SimGrid.new(s.level["map"])
+		var wide: Array[int] = open.filter(func(entry: int) -> bool: return not bare.wide_ways(enemy["size"], entry).is_empty())
+		if not wide.is_empty():
+			open = wide
 	return open[SimWaves.luck_of(s, wave, "guardian entry").randi_range(0, open.size() - 1)]
 
 
@@ -62,7 +68,7 @@ static func next_in_use(s: SimState) -> Array[Vector2i]:
 
 ## Open now, or for the wave being prepared.
 static func is_open(s: SimState, entry: int) -> bool:
-	var is_waiting: bool = s.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION]
+	var is_waiting: bool = s.phase not in [SimState.PHASE_SPAWNING, SimState.PHASE_CLEARING]
 	return opens_at(s.level, entry) <= s.waves_started + int(is_waiting)
 
 

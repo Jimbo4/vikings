@@ -235,7 +235,9 @@ func compute_field(size: int, raft_layer: PackedInt32Array) -> PackedInt32Array:
 func ways(size: int, entry: int) -> Array:
 	var key := Vector2i(size, entry)
 	if not _ways.has(key):
-		_ways[key] = _routes_from(entries[entry], size, _open_cells(size, raft)).map(SimRoutes.steps_of)
+		var found: Dictionary[Vector2i, Array] = _find_routes(size, _open_cells(size, raft))
+		for i: int in entries.size():
+			_ways[Vector2i(size, i)] = found[entries[i]].map(SimRoutes.steps_of)
 	return _ways[key]
 
 
@@ -256,15 +258,48 @@ func _is_shut(cell: Vector2i) -> bool:
 
 ## The ways from every entry as lists of cells, with other rafts.
 func compute_routes(size: int, raft_layer: PackedInt32Array) -> Array[Array]:
-	var open: PackedByteArray = _open_cells(size, raft_layer)
+	var found: Dictionary[Vector2i, Array] = _find_routes(size, _open_cells(size, raft_layer))
 	var routes: Array[Array] = []
 	for entry: Vector2i in entries:
-		routes.append_array(_routes_from(entry, size, open))
+		routes.append_array(found[entry])
 	return routes
 
 
-func _routes_from(entry: Vector2i, size: int, open: PackedByteArray) -> Array[Array]:
-	return SimRoutes.find(open, entry, _goals(size, open)) if open[index(entry)] == 1 else ([] as Array[Array])
+## The ways from each entry. Each landing place has ways of its own, and nobody passes over
+## one to reach another.
+func _find_routes(size: int, open: PackedByteArray) -> Dictionary[Vector2i, Array]:
+	var found: Dictionary[Vector2i, Array] = {}
+	for entry: Vector2i in entries:
+		found[entry] = []
+	var landings: Array[Array] = _landings(_goals(size, open))
+	for landing: Array in landings:
+		var sea: PackedByteArray = open.duplicate()
+		for other: Array in landings:
+			if other != landing:
+				for cell: Vector2i in other:
+					sea[index(cell)] = 0
+		var starts: Array[Vector2i] = entries.filter(func(entry: Vector2i) -> bool: return sea[index(entry)] == 1)
+		for way: Array in SimRoutes.find(sea, starts, Array(landing, TYPE_VECTOR2I, "", null)):
+			found[way[0]].append(way)
+	for entry: Vector2i in entries:
+		var ways_there: Array = found[entry]
+		var order: Array = range(ways_there.size())
+		order.sort_custom(func(a: int, b: int) -> bool:
+			return ways_there[a].size() < ways_there[b].size() if ways_there[a].size() != ways_there[b].size() else a < b)
+		found[entry] = order.map(func(i: int) -> Array: return ways_there[i]).filter(func(way: Array) -> bool:
+			return way.size() - 1 <= (ways_there[order[0]].size() - 1) * SimRoutes.MAX_LENGTH)
+	return found
+
+
+## The cells of the shore, together when they touch.
+static func _landings(goals: Array[Vector2i]) -> Array[Array]:
+	var result: Array[Array] = []
+	for goal: Vector2i in goals:
+		if not result.is_empty() and result[-1].has(goal + Vector2i.LEFT):
+			result[-1].append(goal)
+		else:
+			result.append([goal])
+	return result
 
 
 ## Where boats go as they come through an entry: down from the first row, or from a side.

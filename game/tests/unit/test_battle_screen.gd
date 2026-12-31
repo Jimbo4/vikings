@@ -138,10 +138,12 @@ func test_every_card_closes_with_a_touch() -> void:
 		var s: SimState = _battle.simulation.state
 		s.gold = 1000
 		s.runes.assign(["isa"])
-		_battle.play({"type": "build", "tower": "spearman", "cell": Vector2i(5, 5)})
+		var rock: Vector2i = _spot("build")
+		_battle.play({"type": "build", "tower": "spearman", "cell": rock})
 		s.rafts.assign(["single", "single", "single"])
-		_battle.play({"type": "place_raft", "raft": 0, "cell": Vector2i(5, 1), "rotation": 0})
-		s.tower_at[Vector2i(5, 5)].runes.assign(["kenaz", "isa", "hagalaz"])
+		var sea: Vector2i = _spot("place_raft")
+		_battle.play({"type": "place_raft", "raft": 0, "cell": sea, "rotation": 0})
+		s.tower_at[rock].runes.assign(["kenaz", "isa", "hagalaz"])
 		SimCommands.refresh_profiles(s)
 		_battle.simulation.take_events()
 		_play(1.0)
@@ -149,11 +151,11 @@ func test_every_card_closes_with_a_touch() -> void:
 		var shore: Rect2 = _battle.layout.shore
 		var viking: Vector2 = _battle.voices.head_of("viking_09") + Vector2(0, 6)
 		var cards: Dictionary[String, Callable] = {
-			"tower": _tap_cell.bind(Vector2i(5, 5)), "slab": _tap_cell.bind(Vector2i(5, 1)),
+			"tower": _tap_cell.bind(rock), "slab": _tap_cell.bind(sea),
 			"tower of the shop": _tap_button.bind("towers/spearman"), "rune": _tap_button.bind("runes/isa"),
 		}
 		for card: String in cards:
-			var out: Array[Vector2] = [Vector2(panel.position.x + 135, 5), Vector2(panel.position.x + 200, shore.position.y + 1), _cell(Vector2i(5, 3)), viking]
+			var out: Array[Vector2] = [Vector2(panel.position.x + 135, 5), Vector2(panel.position.x + 200, shore.position.y + 1), _cell(_spot("place_raft")), viking]
 			for pos: Vector2 in out:
 				cards[card].call()
 				_battle.advance(0.0)
@@ -205,7 +207,7 @@ func test_touch_explains_and_drag_buys() -> void:
 		_tap_button("close")
 		check(_battle.explained == null and _battle._panels.home.visible, "back to the shop")
 	equal(_battle.simulation.state_hash(), before, "nothing changes")
-	_player.drag_card("towers/spearman", Vector2i(3, 9))
+	_player.drag_card("towers/spearman", _spot("build"))
 	check(_battle.explained == null, "no explanation after a drag")
 	equal(s.towers.size(), 1, "built")
 	_tap_button("towers/spearman")
@@ -352,7 +354,7 @@ func test_locked_tower_opens_with_a_party() -> void:
 	_play(1.0)
 	var row: Array[Node] = _battle._panels.home._prices[1].get_children()
 	check(not row.any(func(node: Node) -> bool: return node is Icon and node.symbol == "wave"), "price instead of the wave")
-	check(_player.drag_card("towers/" + type, Vector2i(3, 5)), "its card")
+	check(_player.drag_card("towers/" + type, _spot("build")), "its card")
 	equal(s.towers.size(), 1, "built")
 	_close()
 
@@ -803,4 +805,34 @@ func test_the_white_covers_the_panel_and_lets_touches_through() -> void:
 	check(not _battle.paused, "playing")
 	_tap_button("pause")
 	check(_battle.paused, "the button answers")
+	_close()
+
+
+## The middle one of the places where the player can do something, whatever the map.
+func _spot(move: String) -> Vector2i:
+	var moves: Array[Dictionary] = _battle.simulation.legal_moves().filter(func(command: Dictionary) -> bool: return command["type"] == move)
+	@warning_ignore("integer_division")
+	return moves[moves.size() / 2]["cell"]
+
+
+## D-061: what the player knows of the entries before each wave.
+func test_closed_mouths_and_those_in_use_are_shown() -> void:
+	_open()
+	_battle.start(content_with(), "fjord_03", 1)
+	_battle.advance(0.0)
+	var actors: ActorsView = _battle._field.actors
+	equal([actors.gates.size(), actors.entries], [2, [Vector2i(5, 0)] as Array[Vector2i]], "one open out of three")
+	var s: SimState = _battle.simulation.state
+	s.waves_started = 3
+	s.wave_enemies.assign([0, 0, 0])
+	s.phase = SimState.PHASE_CLEARING
+	SimWaves.check_progress(s)
+	_battle._handle_events()
+	_battle.advance(0.0)
+	equal(actors.gates.filter(func(gate: Gate) -> bool: return gate.opened_at < INF).size(), 1, "the second one breaks")
+	check(actors.entries.has(Vector2i(0, 2)), "and it is used at once")
+	check(_player.has_text(tr("ui.entry_opened")), "a notice")
+	_battle.call_wave()
+	_play(0.2)
+	check(actors.entries.is_empty(), "no signs during the wave")
 	_close()

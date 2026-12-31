@@ -2,7 +2,8 @@ class_name SimActs
 extends RefCounted
 ## What some enemies stop to do on their way, one thing at a time: `Enemy.act` says which
 ## one, for the rules and for the drawings. The werewolf strikes a pose, and at its end
-## the towers around go out ("flex"); ice or a push during the pose spoil it. The beaver
+## the towers around go out ("flex"); ice or a push during the pose spoil it. Its cub
+## howls "once", unless it is spoiled. The beaver
 ## goes the shortest way as if empty rafts were water, and eats those that it meets
 ## ("gnaws"): a raft is a bait. It never touches one with a tower. The walrus takes aim,
 ## then slides straight on until a bank or a slab stops it, stunned ("charge").
@@ -172,9 +173,10 @@ static func _flex(s: SimState, enemy: Enemy, data: Dictionary) -> void:
 		if enemy.act_ticks == 0:
 			enemy.act = ""
 			var hit: Array[int] = SimAbilities.switch_off(s, enemy.pos, data["range"], data["duration"])
-			s.emit("flex", {"enemy": enemy.id, "pos": enemy.pos, "range": data["range"], "towers": hit})
+			s.emit("flex", {"enemy": enemy.id, "pos": enemy.pos, "range": data["range"], "towers": hit, "wave": data["wave"]})
+			enemy.has_flexed = true
 		return
-	if is_upset:
+	if is_upset or (data["once"] and enemy.has_flexed):
 		return
 	enemy.act_wait += 1
 	if enemy.act_wait >= SimState.ticks(data["interval"]) and not s.grid.is_outside(enemy.pos) and not SimAbilities.towers_near(s, enemy.pos, data["range"]).is_empty():

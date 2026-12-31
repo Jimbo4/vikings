@@ -123,10 +123,10 @@ func test_boats_and_fliers_ignore_the_deep() -> void:
 func test_no_raft_on_the_deep() -> void:
 	var simulation := Simulation.new(Content.load_default(), "fjord_03", 1)
 	simulation.state.gold = 100
-	simulation.apply({"type": "build", "tower": "spearman", "cell": [5, 12]})
+	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 9]})
 	simulation.state.rafts.assign(["single", "duo", "trio"])
-	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [5, 7], "rotation": 0}), "raft_on_deep", "in the middle")
-	equal(simulation.check({"type": "place_raft", "raft": 1, "cell": [2, 7], "rotation": 0}), "raft_on_deep", "half of it")
-	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [2, 7], "rotation": 0}), "", "on the shallow water")
-	var preview: Dictionary = simulation.preview_raft(1, Vector2i(2, 7))
-	equal(preview["blocked"], [Vector2i(3, 7)] as Array[Vector2i], "only the deep cell is crossed out")
+	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [5, 6], "rotation": 0}), "raft_on_deep", "in the middle")
+	equal(simulation.check({"type": "place_raft", "raft": 1, "cell": [3, 8], "rotation": 0}), "raft_on_deep", "half of it")
+	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [3, 8], "rotation": 0}), "", "on the shallow water")
+	var preview: Dictionary = simulation.preview_raft(1, Vector2i(3, 8))
+	equal(preview["blocked"], [Vector2i(4, 8)] as Array[Vector2i], "only the deep cell is crossed out")

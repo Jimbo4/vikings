@@ -84,7 +84,7 @@ func test_the_match_chooses_the_track() -> void:
 	equal(battle._track(), "preparation", "before the wave")
 	battle.simulation.apply({"type": "start_wave"})
 	equal(battle._track(), "battle", "during the wave")
-	var boss: Enemy = Laboratory.add_enemy(battle.simulation, "shield_ship", Vector2(4.5, 4.5))
+	var boss: Enemy = Laboratory.add_enemy(battle.simulation, "shield_ship", SimGrid.center(battle.simulation.state.grid.entries[0]))
 	boss.become_boss()
 	player.play(0.1)
 	equal(battle._track(), "boss", "with its bar")

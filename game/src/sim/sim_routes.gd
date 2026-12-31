@@ -11,13 +11,13 @@ const MAX_LENGTH := 1.5
 const MAX_ISLANDS := 6
 
 
-## Cells crossed by each way from `entry` to one of the `goals`, the shortest first.
-## `open` has 1 for the cells where the enemy fits.
+## Cells crossed by each way from each of the `entries` to one of the `goals`, the shortest
+## first. `open` has 1 for the cells where the enemy fits.
 ##
 ## Every island has a gate, a line from its first row to the left bank: who crosses it
-## passes on the left. The search goes from the goals to the entry and remembers which
+## passes on the left. The search goes from the goals to the entries and remembers which
 ## gates are still to be crossed: a state is a cell and one bit for each island.
-static func find(open: PackedByteArray, entry: Vector2i, goals: Array[Vector2i]) -> Array[Array]:
+static func find(open: PackedByteArray, entries: Array[Vector2i], goals: Array[Vector2i]) -> Array[Array]:
 	var gates: PackedInt32Array = _gates(open)
 	var distance: PackedInt32Array = []
 	distance.resize(SimGrid.CELLS << MAX_ISLANDS)
@@ -27,20 +27,26 @@ static func find(open: PackedByteArray, entry: Vector2i, goals: Array[Vector2i])
 		var state: int = SimGrid.index(goal) << MAX_ISLANDS
 		distance[state] = 0
 		queue.append(state)
-	var start: int = SimGrid.index(entry)
-	var longest: int = distance.size()
+	# Entry -> the most steps that a way from there can have, known with the first one.
+	var longest: Dictionary[int, int] = {}
+	for entry: Vector2i in entries:
+		longest[SimGrid.index(entry)] = distance.size()
+	var last: int = distance.size()
 	var ways: Array[Array] = []
 	var head: int = 0
 	while head < queue.size():
 		var state: int = queue[head]
 		head += 1
 		var steps: int = distance[state]
-		if steps > longest:
+		if steps > last:
 			break
-		if state >> MAX_ISLANDS == start:
-			if ways.is_empty():
-				longest = floori(steps * MAX_LENGTH)
-			_add(ways, _walk(distance, gates, state))
+		var most: int = longest.get(state >> MAX_ISLANDS, -1)
+		if most >= 0:
+			if most == distance.size():
+				longest[state >> MAX_ISLANDS] = floori(steps * MAX_LENGTH)
+				last = longest.values().max()
+			if steps <= most:
+				_add(ways, _walk(distance, gates, state))
 			continue
 		for direction: Vector2i in SimGrid.DIRECTIONS:
 			var before: int = _step(gates, state, direction, false)

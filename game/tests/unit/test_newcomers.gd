@@ -61,6 +61,21 @@ func test_it_stands_still_and_only_for_a_tower() -> void:
 	check(wolf.pos.y > where.y, "then it goes on")
 
 
+## D-061: the cub does the same, once, closer and for less.
+func test_the_cub_howls_only_once() -> void:
+	var lab: Simulation = Laboratory.create(content_with(), 1)
+	var near: Tower = Laboratory.add_tower(lab, "spearman", BESIDE)
+	var far: Tower = Laboratory.add_tower(lab, "spearman", Vector2i(4, 8))
+	var cub: Enemy = Laboratory.add_enemy(lab, "wolf_cub", Vector2(4.5, 5.5), {"speed": 0.0, "hp": 100000.0})
+	lab.step(30)
+	equal([cub.act, near.disabled_ticks], [SimActs.POSE, 0], "a second of warning")
+	lab.step(20)
+	equal([near.disabled_ticks, far.disabled_ticks], [50, 0], "two seconds and a half, only who is close")
+	lab.step(400)
+	var events: Array[Dictionary] = lab.take_events()
+	equal([count_events(events, "flex", {"wave": "howl_wave"}), count_events(events, "posed")], [1, 1], "never again")
+
+
 func test_the_spout_comes_a_second_before_the_whale() -> void:
 	for deep: bool in [false, true]:
 		var map: Array[String] = Laboratory.OPEN_SEA.duplicate()

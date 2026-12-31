@@ -75,7 +75,7 @@ var simulation := Simulation.new(content, "fjord_01", seed, {"difficulty": "hard
 | `legal_moves()` | Tutte le mosse accettate in questo momento |
 | `step(n)` | Avanza di n passi da 1/20 di secondo. Pausa e velocità si ottengono chiamandolo di meno o di più |
 | `take_events()` | Eventi dall'ultima chiamata |
-| `routes()` | Percorso attuale, un elenco di caselle per ogni ingresso. Serve ai bot: al giocatore non si mostra (G-22) |
+| `routes()` | Percorsi possibili adesso, un elenco di caselle per ogni strada di ogni ingresso, anche di quelli ancora chiusi. Serve ai bot: al giocatore non si mostra (G-22) |
 | `preview_raft(zattera, casella, rotazione)` | `error`, `cells`, `blocked` (caselle che impediscono la posa) e nuovo percorso `routes` |
 | `cell_states(casella)` | Stati della casella: `burning`, `frozen`, `wet`, `steam`, `boiling_steam` |
 | `build_cost(tipo)`, `upgrade_cost(torre)`, `sell_value(torre)`, `raft_cost(zattera)`, `next_wave()`, `guardian_of(tipo)` | Informazioni per decidere |
@@ -129,7 +129,8 @@ Ogni evento ha `type` e `tick`.
 | `heal` | `enemy` (chi cura), `healed`, `places` |
 | `blast` | `enemy`, `pos`, `range`, `towers` (torri spente) |
 | `spout` | `enemy`, `pos`: sta per riemergere |
-| `posed`, `pose_broken` | `enemy`, `pos`; se la posa riesce, `flex` con gli stessi campi di `blast` |
+| `posed`, `pose_broken` | `enemy`, `pos`; se la posa riesce, `flex` con gli stessi campi di `blast` e `wave`, l'effetto da mostrare |
+| `entry_opened` | `entry`, `pos`: un ingresso si apre per la prossima ondata |
 | `gnawing`, `raft_eaten` | `enemy`, `pos`, `cells` della zattera |
 | `aiming`, `sliding`, `crashed` | `enemy`, `pos`; l'urto aggiunge `slab` (vero contro una lastra) |
 | `visitor_left` | `enemy`, `enemy_type`, `pos`: è passato e se n'è andato |
@@ -182,7 +183,7 @@ lab.step(200)
 - **Boss:** un `guardian` con `"boss": true` arriva come gli altri ma non porta torri e non entra nel sorteggio. La sua vita è divisa in tacche, una per ogni vichingo che porterebbe via (`Enemy.notches`, quelle intere in `vikings`): ogni tacca spezzata ne salva uno, e nessuna cura la ripara. `hp_factor` nel guardiano moltiplica la vita, oltre a quello dell'ondata. L'annuncio è `enemy.<id>.coming`.
 - **Tentacoli** (`SimTentacles`): un nemico con `grips` sta fermo accanto a una torre e la spegne (`tower.held_by`, `Tower.is_off()`) finché non è tagliato. Sceglie la più vicina, prima quelle su zattera, e solo se una torre libera può colpirlo: non si resta mai senza nulla da fare. Le torri mirano prima a lui. Se la torre è venduta se ne va. Può arrivare con un'ondata, come anteprima (se nessuna torre è adatta non arriva), o da un nemico con `limbs`: uno ogni `interval` secondi, al massimo `most` insieme, e ognuno che è tagliato gli costa `toll` della vita massima. Se chi li ha messi fuori muore o arriva a riva, spariscono.
 - **Gesti dei nemici** (`SimActs`): uno alla volta, in `Enemy.act`; il disegno usa l'animazione con lo stesso nome (`pose`, `gnaw`, `aim`, `slide`, `stun`), se c'è con la direzione (`gnaw_down`).
-  - `flex`: dopo `interval` secondi, quando una torre è entro `range`, si mette in posa e alla fine spegne quelle vicine per `duration`. Gelo e spinte annullano la posa.
+  - `flex`: dopo `interval` secondi, quando una torre è entro `range`, si mette in posa e alla fine spegne quelle vicine per `duration`. Gelo e spinte annullano la posa. Con `once` lo fa una volta sola (il Lupetto); `wave` dice quale onda si vede e si sente.
   - `gnaws`: fa la strada più breve come se le zattere senza torri fossero acqua; davanti a una si ferma quei secondi e la mangia. Se nel frattempo ci si costruisce una torre, cerca un'altra strada.
   - `charge`: prende la mira e scivola dritto fino alla prima sponda o lastra, poi resta stordito. Parte solo se la corsa è di almeno due caselle e lo porta più vicino alla riva, quindi non va mai avanti e indietro per sempre. L'urto rompe subito la lastra e la sua torre va sott'acqua (`SimIce.strike`, evento `ice_melted`). Una runa di gelo la salva.
 - **Visitatore** (`SimVisitor`): `visitor` nel livello dice chi, con che probabilità e tra quali ondate; l'ondata dipende solo dal seme (`state.visitor_wave`) e non è mai quella di un boss. L'anteprima la annuncia con una piuma (`Hud.coming`, campo `visitor`) e chi colpisce i volanti mira prima al visitatore, appena è sopra la mappa (`SimCombat.pick_target`). Chi ha `crosses` vola da un lato all'altro e se ne va. `gift` è ciò che lascia se abbattuto: un vichingo caduto torna, o `gold` monete se la ciurma è completa.
@@ -213,6 +214,8 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 **Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `raft_extra_cost` (monete in più a zattera), `final_waves` (sostituisce altrettante ondate alla fine), `shape` (la forma di `data/shapes.json`, comune a più livelli: vita di ogni ondata e gruppi più piccoli in alcune) e `guardians` (Guardiani o boss al posto di quelli della loro `wave`, da 1). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `P` acque profonde.
+
+**Ingressi e approdi (D-061, `SimEntries`):** una mappa può avere più `E`, sulla prima riga o sui lati, contate riga per riga da sinistra; `entry_waves` dice da quale ondata si apre ciascuna (vuoto = tutte subito). I gruppi di barche si dividono a turno tra gli ingressi aperti, in un ordine deciso dal seme che comincia da quello appena aperto; un guardiano ne ha uno suo, largo se il nemico è `wide`. `SimEntries.next_in_use` è ciò che il giocatore vede prima dell'ondata. Ogni ingresso deve sempre avere una strada, anche se è chiuso. Più `S` vicine sono un solo approdo; approdi separati hanno percorsi propri. Nessuna casella deve permettere a una torre di raggio 2,5 di coprire tutte le strade di due ingressi: lo controlla `test_no_spot_covers_every_way`, e `tools/straits.gd` misura percorsi e stretti.
 
 **Acque profonde:** si attraversano come le altre, ma le zattere non ci si posano (`raft_on_deep`). Chi ha `dive`, nei dati del nemico o dell'élite, lì resta sempre sotto, anche con il vapore, e riemerge appena ne esce (`SimDiving`).
 

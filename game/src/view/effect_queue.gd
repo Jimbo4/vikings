@@ -96,7 +96,7 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 		"spout":
 			add("spout", event["pos"], clock)
 		"flex":
-			add("flex_wave", event["pos"], clock)
+			add(event["wave"], event["pos"], clock)
 		"heal":
 			for place: Vector2 in event["places"]:
 				add("heal", place, clock)

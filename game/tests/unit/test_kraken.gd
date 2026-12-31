@@ -137,23 +137,30 @@ func test_pushes_do_nothing_and_ice_only_slows() -> void:
 	check(absf((kraken.pos.y - start) / free - 0.5) < 0.01, "half the way: %.3f of %.3f" % [kraken.pos.y - start, free])
 
 
-## The middle passage at the top is one cell wide: taken only when the others are closed.
+## The way on the right is two cells wide everywhere; the others are taken when a raft narrows it.
 func test_kraken_takes_the_wide_passages_while_there_are() -> void:
 	var waves: Array = [{"bonus": 0, "groups": [{"enemy": "kraken", "count": 1, "interval": 1.0}]}]
-	var middle: int = SimGrid.index(Vector2i(5, 4))
+	var right: int = SimGrid.index(Vector2i(7, 10))
 	for is_closed: bool in [false, true]:
 		var seen: Dictionary = {}
 		for match_seed: int in 20:
 			var simulation := Simulation.new(content_with({"levels.fjord_03.waves": waves, "levels.fjord_03.difficulties": {},
 					"levels.fjord_03.visitor": {"enemy": "phoenix", "chance": 0.0, "first_wave": 1, "last_wave": 1}}), "fjord_03", match_seed)
 			if is_closed:
-				simulation.state.grid.place_raft(0, [Vector2i(1, 4), Vector2i(2, 4), Vector2i(8, 4), Vector2i(9, 4)] as Array[Vector2i])
+				simulation.state.grid.place_raft(0, [Vector2i(7, 10)] as Array[Vector2i])
 			simulation.apply({"type": "start_wave"})
 			simulation.step(2)
 			var way: PackedInt32Array = simulation.state.enemies[0].way
 			check(way[SimGrid.index(simulation.state.enemies[0].cell)] > 0, "it has a way to the shore")
-			seen[way[middle] >= 0] = true
-		equal(seen.keys(), [is_closed], "through the middle, with the sides closed: %s" % is_closed)
+			seen[way[right] >= 0] = true
+		equal(seen.keys(), [not is_closed], "on the right, with a raft there: %s" % is_closed)
+
+
+## D-061: of the three mouths only the one in the middle is wide enough.
+func test_kraken_always_comes_from_the_wide_mouth() -> void:
+	for match_seed: int in 20:
+		var s: SimState = Simulation.new(content_with(), "fjord_03", match_seed).state
+		equal(s.grid.entries[SimEntries.of_guardian(s, 19)], Vector2i(5, 0), "seed %d" % match_seed)
 
 
 func _match() -> Simulation:

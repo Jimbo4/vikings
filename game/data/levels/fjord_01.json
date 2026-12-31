@@ -5,22 +5,23 @@
   "towers": ["spearman"],
   "world": "spring",
   "map": [
-    "XXXX.E.XXXX",
-    "XXXX...XXXX",
-    "XXX.....XXX",
-    "X........XX",
-    "X.XX.XXXXXX",
-    "X.RR.RRXXXX",
-    "R........RR",
-    "R.........R",
-    "RRRRRR.RR.R",
-    "XXRRR..R..R",
-    "RR.......RR",
-    "R..RR.RRRRR",
-    "R..RR.RRXXX",
-    "RR......RXX",
-    "XXXR.S.RXXX"
+    "X.E.XXXXEXX",
+    "X...RXXR..X",
+    "X...RXRR..X",
+    "RR.RRRR...R",
+    "R..RXR..R.R",
+    "R..RRRR...R",
+    "R...RRRR..R",
+    "R.R..R....R",
+    "R.RR...R.RR",
+    "R.RR..RR..R",
+    "R...RRRRR.R",
+    "R..RR.....R",
+    "XR....RR..X",
+    "XR..RRRR..X",
+    "XSSRXXXRSSX"
   ],
+  "entry_waves": [1, 5],
   "rafts": ["single", "duo", "trio", "bend", "square", "hook", "tee", "zigzag"],
   "waves": [
     {
@@ -57,7 +58,8 @@
       "bonus": 3,
       "hp_factor": 0.8,
       "groups": [
-        { "enemy": "skiff", "count": 2, "interval": 2.5 },
+        { "enemy": "skiff", "count": 1, "interval": 2.5 },
+        { "enemy": "wolf_cub", "count": 1, "interval": 1, "delay": 2 },
         { "enemy": "shield_ship", "count": 1, "interval": 1, "delay": 4 }
       ]
     },
@@ -73,7 +75,8 @@
       "bonus": 3,
       "hp_factor": 0.9,
       "groups": [
-        { "enemy": "skiff", "count": 2, "interval": 2 },
+        { "enemy": "skiff", "count": 1, "interval": 2 },
+        { "enemy": "wolf_cub", "count": 1, "interval": 1, "delay": 2 },
         { "enemy": "shield_ship", "count": 1, "interval": 1, "delay": 4 }
       ],
       "guardian": { "enemy": "flagship", "answers": "submerged" }
@@ -90,7 +93,8 @@
       "bonus": 3,
       "hp_factor": 1.1,
       "groups": [
-        { "enemy": "skiff", "count": 3, "interval": 2 },
+        { "enemy": "skiff", "count": 1, "interval": 2 },
+        { "enemy": "wolf_cub", "count": 2, "interval": 2.5, "delay": 2 },
         { "enemy": "eel", "count": 1, "interval": 1, "delay": 3 },
         { "enemy": "hel_raven", "count": 2, "interval": 1.5, "delay": 7 }
       ]
@@ -108,6 +112,7 @@
       "hp_factor": 1.0,
       "groups": [
         { "enemy": "skiff", "count": 3, "interval": 1.8 },
+        { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 3 },
         { "enemy": "hel_raven", "count": 3, "interval": 1.2, "delay": 5 }
       ],
       "guardian": { "enemy": "raven_chief" }
@@ -125,7 +130,8 @@
       "bonus": 4,
       "hp_factor": 1.5,
       "groups": [
-        { "enemy": "skiff", "count": 3, "interval": 1.8 },
+        { "enemy": "skiff", "count": 1, "interval": 1.8 },
+        { "enemy": "wolf_cub", "count": 2, "interval": 2.5, "delay": 2 },
         { "enemy": "shield_ship", "count": 2, "interval": 3.5, "delay": 2 },
         { "enemy": "hel_raven", "count": 2, "interval": 1.2, "delay": 8 }
       ]
@@ -144,7 +150,8 @@
       "hp_factor": 1.9,
       "groups": [
         { "enemy": "skiff", "count": 2, "interval": 1.8 },
-        { "enemy": "shield_ship", "count": 2, "interval": 3.5, "delay": 2 },
+        { "enemy": "shield_ship", "count": 1, "interval": 3.5, "delay": 2 },
+        { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 4 },
         { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 7 }
       ],
       "guardian": { "enemy": "elder_drake" }
@@ -162,7 +169,8 @@
       "bonus": 4,
       "hp_factor": 2.3,
       "groups": [
-        { "enemy": "skiff", "count": 3, "interval": 1.6 },
+        { "enemy": "skiff", "count": 1, "interval": 1.6 },
+        { "enemy": "wolf_cub", "count": 2, "interval": 2.5, "delay": 2 },
         { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 3 },
         { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 8 },
         { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 11 }
@@ -173,7 +181,8 @@
       "hp_factor": 2.5,
       "groups": [
         { "enemy": "eel", "count": 4, "interval": 1.8 },
-        { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 3 },
+        { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 3 },
+        { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 5 },
         { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 11 }
       ]
     },
@@ -181,7 +190,8 @@
       "bonus": 4,
       "hp_factor": 2.7,
       "groups": [
-        { "enemy": "skiff", "count": 3, "interval": 1.5 },
+        { "enemy": "skiff", "count": 1, "interval": 1.5 },
+        { "enemy": "wolf_cub", "count": 2, "interval": 2.5, "delay": 2 },
         { "enemy": "sea_serpent", "count": 2, "interval": 9, "delay": 3 },
         { "enemy": "shield_ship", "count": 2, "interval": 3.5, "delay": 6 },
         { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 14 }
@@ -191,8 +201,10 @@
       "bonus": 0,
       "hp_factor": 3.0,
       "groups": [
-        { "enemy": "skiff", "count": 3, "interval": 1.4 },
-        { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 3 },
+        { "enemy": "skiff", "count": 1, "interval": 1.4 },
+        { "enemy": "wolf_cub", "count": 2, "interval": 2.5, "delay": 2 },
+        { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 3 },
+        { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 5 },
         { "enemy": "eel", "count": 3, "interval": 1.6, "delay": 6 },
         { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 10 },
         { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 13 },
@@ -231,7 +243,8 @@
           "bonus": 4,
           "hp_factor": 1.5,
           "groups": [
-            { "enemy": "skiff", "count": 4, "interval": 1.6 },
+            { "enemy": "skiff", "count": 2, "interval": 1.6 },
+            { "enemy": "wolf_cub", "count": 2, "interval": 2.5, "delay": 2 },
             { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 2 },
             { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 8 }
           ]
@@ -250,7 +263,8 @@
           "hp_factor": 1.9,
           "groups": [
             { "enemy": "skiff", "count": 3, "interval": 1.6 },
-            { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 2 },
+            { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 2 },
+            { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 4 },
             { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 8 }
           ],
           "guardian": { "enemy": "elder_drake" }
@@ -268,7 +282,8 @@
           "bonus": 4,
           "hp_factor": 2.3,
           "groups": [
-            { "enemy": "skiff", "count": 2, "interval": 1.5 },
+            { "enemy": "skiff", "count": 1, "interval": 1.5 },
+            { "enemy": "wolf_cub", "count": 1, "interval": 1, "delay": 2 },
             { "enemy": "sea_serpent", "count": 2, "interval": 9, "delay": 2 },
             { "enemy": "hel_drake", "count": 2, "interval": 5, "delay": 7 },
             { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 14 }
@@ -280,7 +295,8 @@
           "groups": [
             { "enemy": "eel", "count": 4, "interval": 1.6 },
             { "enemy": "flagship", "count": 1, "interval": 1, "delay": 3 },
-            { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 6 },
+            { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 6 },
+            { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 5 },
             { "enemy": "hel_raven", "count": 4, "interval": 0.9, "delay": 14 }
           ]
         },
@@ -288,7 +304,8 @@
           "bonus": 4,
           "hp_factor": 2.7,
           "groups": [
-            { "enemy": "skiff", "count": 3, "interval": 1.4 },
+            { "enemy": "skiff", "count": 1, "interval": 1.4 },
+            { "enemy": "wolf_cub", "count": 2, "interval": 2.5, "delay": 2 },
             { "enemy": "sea_serpent", "count": 2, "interval": 9, "delay": 3 },
             { "enemy": "shield_ship", "count": 3, "interval": 3, "delay": 6 },
             { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 14 }
@@ -298,8 +315,10 @@
           "bonus": 0,
           "hp_factor": 3.0,
           "groups": [
-            { "enemy": "skiff", "count": 2, "interval": 1.2 },
-            { "enemy": "shield_ship", "count": 4, "interval": 2.6, "delay": 2 },
+            { "enemy": "skiff", "count": 1, "interval": 1.2 },
+            { "enemy": "wolf_cub", "count": 1, "interval": 1, "delay": 2 },
+            { "enemy": "shield_ship", "count": 3, "interval": 2.6, "delay": 2 },
+            { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 5 },
             { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 7 },
             { "enemy": "hel_drake", "count": 2, "interval": 6, "delay": 10 },
             { "enemy": "eel", "count": 3, "interval": 1.4, "delay": 13 },

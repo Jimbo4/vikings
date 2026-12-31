@@ -10,7 +10,13 @@
 6. [x] U3: `draugr` è `eel` ovunque. Il vecchio nome nei salvataggi si traduce in `Seen.RENAMED`.
 4. [x] Valori approvati (D-057), navi boss con nome, annuncio e stendardo (`EnemyPainter.sprite_of`: metà `_back` e `_front` solo per chi porta qualcosa), prova finale.
 
-**In corso, gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
+**In corso, gruppo X** (`docs/m2.md`, D-061), prima dei passi 2 e 3 di W.
+1. [x] Ingressi che si aprono: `SimEntries`, `entry_waves`, avviso, `Gate` (cancello, bandierina con l'ondata) e segno degli ingressi in uso. Regole nel README di `game/`.
+2. [x] Tre mappe nuove, cercate con un programma partendo dalle bozze di ART: due approdi a riva ai lati, nessun punto da cui una torre di raggio 2,5 copra le strade di due ingressi, uno stretto utile per livello. I percorsi sono più corti di prima (15-18 passi il più breve, erano 18-20): QA misuri se serve compensare.
+3. [x] Lupetto e lupo nelle ondate, al posto di barchette e navi scudo uno a uno, così vita e monete totali cambiano poco. Valori di partenza miei: Lupetto 40 di vita, velocità 1,3, ulula dopo almeno 1,5 s in acqua.
+4. [ ] Misura di QA, valori approvati, avvio vero.
+
+**Online (26.12.31 Castoro): gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
 2. [x] Re Castoro: campo `gnaws`, `SimActs.shortest_way` (zattere vuote come acqua, sempre la strada più breve: così si sa dove passa), `TerrainView.show_gnawed`. Guardato nel livello 1.
 3. [x] Gran Tricheco: campo `charge` (`aim`, `slide`, `stun` in `SimActs`), `SimIce.strike` (l'urto rompe subito la lastra, salvo runa di gelo). Guardato nel livello 2; stelle `effects/stars_big` quando è stordito.
@@ -23,7 +29,7 @@
 2. [ ] Schermata dell'albero. Con i nodi delle torri: togliere `coming`, aggiungere i nodi `tower` in `yggdrasil.json`, dire nella pagina di Ansuz che accorcia la carica di Ragnarok, chiamare "Scosse e lampi" la voce `ui.shake` (spenta attenua il bianco).
 3. [ ] Nodo del danno, rubini 4/8/14, differenza a chi ha già vinto; poi avviso a QA.
 
-**Prossimo passo:** i valori di V quando GM li approva (passo 5), poi il passo 2 di W. I pareri dell'utente passano avanti.
+**Prossimo passo:** valori di X quando GM li approva, poi il passo 2 di W. Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
@@ -38,7 +44,7 @@
 - Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
 - Colore delle rune: `RuneColours` legge `assets/runes.json` (tinta e aura delle élite, luce della runa che cade). Niente shader: `SpriteSheet.find_shape` dà la sagoma bianca e `find_filling` la stessa senza inchiostro per il velo (idea di ART): 14 disegni, solo per le élite (`EnemyPainter._draw_body`). Costo con 80 nemici da misurare nella prova finale.
 - Fulmine: `SimLightning`, un salto ogni 2 passi, quindi il danno arriva quando si vede il lampo.
-- Tentacoli: `SimTentacles`, campi `limbs` (chi li mette fuori) e `grips` (chi avvolge), `Tower.held_by`. Il Kraken è un Guardiano con `"boss": true`. `wide` nei dati = solo rotte senza strozzature di una casella (`SimGrid.wide_ways`): nella mappa 3 nessuna rotta ammette un corpo 2x2, agli angoli si stringono.
+- Tentacoli: `SimTentacles`, campi `limbs` (chi li mette fuori) e `grips` (chi avvolge), `Tower.held_by`. Il Kraken è un Guardiano con `"boss": true`. `wide` nei dati = solo rotte senza strozzature di una casella (`SimGrid.wide_ways`): nella mappa 3 solo la bocca al centro ne ha una, e il Kraken arriva sempre da lì.
 - Acque profonde: simbolo `P` della mappa, `SimGrid.is_deep`; regola delle immersioni in `SimDiving`, zattere in `SimCommands.raft_cell_error`.
 - Se `godot` con finestra resta fermo prima del primo fotogramma, è il servizio audio del Mac bloccato: aggiungere `--audio-driver Dummy`.
 - Una ondata alla volta: `SimWaves.can_start` accetta solo `ready` e `intermission`. Il pulsante aspetta anche l'ultimo nemico ancora visibile a riva (`Battle.can_call_wave`).
