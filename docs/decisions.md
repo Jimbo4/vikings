@@ -459,4 +459,5 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 **Data:** 31/12/2026. Misura di QA sui gruppi W e Y: ad albero pieno l'esperto vince il 100% a difficile, con circa 25 rubini spesi il 95-100%. Contro la regola di `vision.md`: "l'albero intero non deve rendere banale il difficile".
 - **Traguardi a difficile, esperto:** albero vuoto 20-30%, circa 25 rubini 45-55%, albero pieno 65-75%. Prima si misurava solo ad albero vuoto (40-50%), ma chi arriva a difficile ha già speso rubini.
 - **Come:** prima si indeboliscono i nodi di forza grezza (danno, portata, sconti ripetuti), poi si alza la vita dei nemici. I nodi che aggiungono scelte (torri, rune, offerte) restano forti.
-- **Pozioni:** 2 / 2 / 1 / 2 monete e durata di due ondate, in prova. Usate al momento giusto devono valere +5-10 punti, comprate sempre no.
+- **Pozioni, approvate:** Idromele 2, Occhio 2, Tappi 1, Runa 2 monete; durano **due ondate**, quella in arrivo o in corso e la successiva (cambia D-063). A difficile 47% di vittorie contro 42% senza; comprate a caso non aiutano.
+- **Piccolo kraken:** danni 18 / 34 / 64 / 114. **Ragnarok** e prezzi di torri e zattere invariati. Con il bazar iniziare con cinque torri all'ingresso vince il 25 / 29 / 38% contro il 42 / 46 / 54% dello stile migliore.
