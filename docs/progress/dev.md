@@ -43,22 +43,13 @@
 **In corso, gruppo AA** (`docs/m2.md`, D-067).
 1. [x] Bradipo: ogni boss al 75% della vita che aveva in Procione (e64c984) e 20% più lento. Castoro, Tricheco e Kraken hanno `speed` più bassa in `enemies.json`; i nemici comuni promossi a boss usano `speed_factor` nel guardiano. Invariati: scivolata del Tricheco, tempi di mira e tentacoli, vita degli altri nemici. Aspetta il controllo di QA, esce insieme alle spinte.
 2. [x] Battaglia libera (`SimTraffic`, regole nel README di `game/`): non sopra una barca, nessuna barca o ingresso senza strada, chi trova chiuso cambia rotta. Una zattera posata durante l'ondata non si annulla; una torre sì, finché non spara, come prima. Con la Barba di Njord le zattere vuote si tolgono anche durante l'ondata. Trascinare una zattera non calcola più le rotte (`preview_raft` con `wants_routes` falso).
-3. [ ] Riepilogo dei rubini. Scene di ART `art/scenes/end_win.toml`, `end_loss.toml` e `_compact`, tavola `art/build/sheet_aa.png`. Misure in px da 270:
-   - Fascia `k` a 102 px sotto il bordo alto del campo, alta 56 + 18 per riga. Titolo a +9 (scala 2), fiamme e nome del livello a +33, senza punteggio.
-   - Riga i a y = 54 + 18i: icona x 48 (y+3); numero `saga` x 62 ("10/10", "34"); "1 ogni 5" `skald` colore 3, x 118; "+2" `saga` a destra a x 214; `ui/ruby` x 224 (y+4). Icone `viking`, `wave`, `coin`, `won`. "Prima vittoria" solo se c'è, `skald` x 62, senza regola. Voce a zero: riga spenta con "+0".
-   - Totale nel pannello al posto dei rubini di oggi: scala 2 colore `j`, a destra a x 139, y 15; `ui/ruby_large` `shine` in 152,22.
-   - Prima riga a 0,4 s, poi una ogni 0,4 s; il totale e i rubini in alto salgono a ogni riga. Un tocco fuori dai pulsanti mostra tutto; i pulsanti rispondono da subito.
-   - Suoni: a ogni riga `ruby`, intonazione 1,12 elevato al numero della riga, niente per le voci a zero; 0,3 s dopo l'ultima `rubies_total`, se il totale non è zero. Saltando: solo `rubies_total`.
-   - Regole dei rubini e prezzi dei nodi in D-067.
-4. [ ] Vista dell'albero:
-   - Scala da 0,75 a 2: con due dita libera attorno alle dita, poi al multiplo di 0,25 più vicino. Pulsanti 0,75 - 1 - 1,5 - 2 attorno al centro, in 0,2 s. Anche con la rotella (D-067).
-   - Vista intera: 1 se la finestra è alta almeno 405 px, se no 0,75, albero al centro; si apre così. Scegliere un nodo sposta l'albero quanto basta, senza cambiare scala.
-   - Trascinamento sempre, in ogni direzione: per asse fino a max(0, (albero*scala - finestra)/2) + 48 px di schermo; oltre segue il dito a un terzo e poi torna. Trascinare non compra e non seleziona.
-   - Tre pulsanti sopra l'albero, 28x28, x 174, 206, 238, bordo basso 6 px sopra il pannello: `ui/zoom_out`, `zoom_in`, `zoom_whole`. Spenti a 0,75, a 2 e a vista intera centrata. Il tocco non passa ai nodi sotto.
-   - Via le due frecce. Area di tocco dei nodi mai sotto 33 px di schermo. Le stelle del fondo restano ferme.
-   - Quando si vede, scrivere ad ART.
+3. [x] Riepilogo dei rubini (`EndWindow`), premi in `rules.json`, prezzi dei nodi raddoppiati (150 in tutto), stagione dell'albero 5: chi aveva già un albero tiene nodi e rubini da spendere. Scelte mie: le monete di ciò che si vende non contano come risparmiate (`SimState.resold`), altrimenti si venderebbe tutto un attimo prima della fine; nella sconfitta l'ondata persa non è completata; il numero in alto è quello dei rubini da spendere, come nel menù; la carta di un livello già vinto non mostra più un premio.
+4. [x] Vista dell'albero (`PanZoom`): una o due dita, mouse, rotella, tre pulsanti. Il prezzo di Ragnarok è a sinistra: a due cifre finiva sotto il pulsante.
+   Dita vere: contano gli eventi del tocco, quelli del mouse simulato si scartano (`DEVICE_ID_EMULATION`).
 
-**Prossimo passo:** passo 3, da `Progress.settle`/`earn` e `EndWindow`.
+**Volpe** (D-068, D-069): difficile più debole, `late_hp` rende più forti i nemici comuni nelle ultime ondate del medio senza toccare i boss, novità nel titolo (`NewsWindow`, `changelog.json` di GM). I punti 3 e 4 di AA restano fuori da `main` finché Volpe non è pubblicata.
+
+**Prossimo passo:** valori definitivi del difficile da QA, commit candidato, x86, avvio vero; poi AA 3 e 4 su `main` e un giro solo di QA.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

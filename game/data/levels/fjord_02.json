@@ -241,7 +241,7 @@
       ]
     },
     "hard": {
-      "hp_factor": 2.4,
+      "hp_factor": 2.0,
       "final_waves": [
         {
           "bonus": 3,
@@ -267,7 +267,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 1.7,
+          "hp_factor": 1.2,
           "groups": [
             { "enemy": "eel", "count": 3, "interval": 1.8 },
             { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 3 },

@@ -235,8 +235,19 @@
       ]
     },
     "hard": {
-      "hp_factor": 2.1,
+      "hp_factor": 1.5,
       "final_waves": [
+        {
+          "bonus": 3,
+          "hp_factor": 0.7,
+          "groups": [
+            { "enemy": "shield_ship", "count": 1, "interval": 1 },
+            { "enemy": "whale", "count": 1, "interval": 1, "delay": 3 },
+            { "enemy": "eel", "count": 2, "interval": 2.5, "delay": 5 },
+            { "enemy": "hel_raven", "count": 2, "interval": 1.5, "delay": 9 }
+          ],
+          "guardian": { "enemy": "raven_chief" }
+        },
         {
           "bonus": 3,
           "hp_factor": 1.3,
@@ -260,7 +271,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 1.7,
+          "hp_factor": 1.0,
           "groups": [
             { "enemy": "whale", "count": 1, "interval": 1 },
             { "enemy": "werewolf", "count": 1, "interval": 1, "delay": 1.5, "follows": true },
@@ -271,7 +282,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 1.9,
+          "hp_factor": 1.4,
           "groups": [
             { "enemy": "eel", "count": 3, "interval": 1.8 },
             { "enemy": "shield_ship", "count": 2, "interval": 3, "delay": 3 },
@@ -283,7 +294,7 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 2.1,
+          "hp_factor": 1.8,
           "groups": [
             { "enemy": "eel", "count": 4, "interval": 1.6 },
             { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 4 },
@@ -293,12 +304,12 @@
         },
         {
           "bonus": 4,
-          "hp_factor": 2.3,
+          "hp_factor": 1.9,
           "groups": [
             { "enemy": "skiff", "count": 1, "interval": 1.5 },
             { "enemy": "wolf_cub", "count": 2, "interval": 2.5, "delay": 2 },
             { "enemy": "sea_serpent", "count": 1, "interval": 1, "delay": 2 },
-            { "enemy": "hel_drake", "count": 2, "interval": 5, "delay": 7 },
+            { "enemy": "hel_drake", "count": 1, "interval": 1, "delay": 7 },
             { "enemy": "hel_raven", "count": 3, "interval": 1, "delay": 15 }
           ]
         },
