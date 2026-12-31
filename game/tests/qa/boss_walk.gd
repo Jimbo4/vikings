@@ -41,13 +41,14 @@ func _init(simulation: Simulation, data: Dictionary, lane: PackedVector2Array, p
 		var walls: Array = simulation.state.towers.map(func(tower: Tower) -> int: return _grid.raft_at(tower.cell))
 		if has_tower:
 			walls.append(PLANNED)
-		_eat(walls)
+		_eat(walls, Vector2i(lane[0].floor()))
 	else:
 		_charge(simulation, lane)
 
 
-## Empty rafts are water for the beaver, but each one is a meal.
-func _eat(walls: Array) -> void:
+## Empty rafts are water for the beaver, but each one is a meal. Of its lane only the entry
+## counts.
+func _eat(walls: Array, entry: Vector2i) -> void:
 	var baits: PackedInt32Array = _layer.duplicate()
 	for i: int in SimGrid.CELLS:
 		if walls.has(_layer[i]):
@@ -55,10 +56,7 @@ func _eat(walls: Array) -> void:
 		else:
 			_layer[i] = -1
 	_steps = _grid.compute_field(1, _layer)
-	_cell = _grid.entries[0]
-	for entry: Vector2i in _grid.entries:
-		if _steps[SimGrid.index(entry)] < _steps[SimGrid.index(_cell)]:
-			_cell = entry
+	_cell = entry
 	var eaten: Array[int] = [-1]
 	while _cell != SimGrid.NO_CELL and cells.size() < LONGEST:
 		cells.append(SimGrid.center(_cell))

@@ -5,6 +5,7 @@
   "no_rafts": {"rafts": "none"},
   "entrance": {"zone": "entrance"},
   "entrance_first": {"zone": "entrance_first", "zone_towers": 5},
+  "confluence": {"zone": "confluence"},
   "spread": {"zone": "spread"},
   "maze": {"rafts": "maze"},
   "detour": {"rafts": "detour"},

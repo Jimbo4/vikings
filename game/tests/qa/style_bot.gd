@@ -20,7 +20,8 @@ extends Bot
 ##   zone        "entrance" keeps rafts and towers in the first third of the way, from a
 ##               raft before the first wave on; "entrance_first" goes elsewhere when there is
 ##               no room left; "spread" puts each tower in the third with
-##               the fewest; "" anywhere
+##               the fewest; "confluence" goes where the most ways are close; ""
+##               anywhere
 ##   zone_towers how many towers follow the zone, before the others go anywhere
 ##   max_towers  stops building at this number and only upgrades
 ##   upgrades    false only builds
@@ -147,7 +148,7 @@ func _affordable_rafts(simulation: Simulation) -> Array[Dictionary]:
 							continue
 						_rafts.append({
 							"command": {"type": "place_raft", "raft": raft, "cell": Vector2i(x, y), "rotation": rotation},
-							"cost": simulation.raft_cost(raft), "ways": TowerValue.lanes(preview["routes"]), "cells": preview["cells"],
+							"cost": simulation.raft_cost(raft), "ways": _value.ways_of(preview["routes"]), "cells": preview["cells"],
 						})
 	return _rafts.filter(func(raft: Dictionary) -> bool: return raft["cost"] <= state.gold)
 

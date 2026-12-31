@@ -41,6 +41,10 @@ const RAFTS_TRIED := 12
 const ENTRANCE := "entrance"
 const ENTRANCE_FIRST := "entrance_first"
 const SPREAD := "spread"
+## The same where the most ways can be reached from one place.
+const CONFLUENCE := "confluence"
+## Cells as good as the best one, for that style.
+const AS_MANY := 0.9
 const PARTS := 3
 
 var _simulation: Simulation
@@ -87,7 +91,7 @@ func refresh() -> void:
 		return not _content.towers[type]["attack"].is_empty() and _base_weight(type) > 0.0 and not _is_locked(type))
 	_opening = "" if has_choice else _simulation.state.unlocked[0]
 	_exposure.clear()
-	_ways = lanes(_simulation.routes())
+	_ways = ways_of(_simulation.routes())
 	var grid: SimGrid = _simulation.state.grid
 	var flights: Array[Array] = []
 	for columns: Vector2i in FLIGHTS:
@@ -115,11 +119,15 @@ func _plan(cells: Array, has_tower: bool = false) -> void:
 func _ways_of_boss(data: Dictionary) -> Array[Dictionary]:
 	if not _walks.has(data):
 		var walks: Array[Dictionary] = []
-		# The beaver has only one way.
-		for way: Dictionary in _ways.slice(0, 1) if data["gnaws"] > 0.0 else _ways:
-			walks.append({"cells": BossWalk.new(_simulation, data, way["cells"], _planned, _planned_tower).cells, "share": way["share"]})
-		if data["gnaws"] > 0.0:
-			walks[0]["share"] = 1.0
+		# The beaver has only one way from each entry.
+		var from: Dictionary[Vector2, Dictionary] = {}
+		for way: Dictionary in _ways:
+			var entry: Vector2 = way["cells"][0]
+			if data["gnaws"] > 0.0 and from.has(entry):
+				from[entry]["share"] += way["share"]
+				continue
+			from[entry] = {"cells": BossWalk.new(_simulation, data, way["cells"], _planned, _planned_tower).cells, "share": way["share"]}
+			walks.append(from[entry])
 		_walks[data] = walks
 	return _walks[data]
 
@@ -156,6 +164,32 @@ func _rent(cost: int) -> float:
 	var level: Dictionary = _simulation.state.level
 	var melted: float = float(level["raft_melted_waves"]) / level["raft_waves"] if level["raft_waves"] > 0 else 0.0
 	return maxf(cost, 1.0) * (1.0 + melted)
+
+
+## The ways of the boats of the next waves. Before a wave the game tells which entries it
+## uses, and always when the others open.
+func ways_of(routes: Array[Array]) -> Array[Dictionary]:
+	var state: SimState = _simulation.state
+	var worth: Dictionary[Vector2i, float] = {}
+	var last: int = state.level["waves"].size() - 1
+	for wave: int in range(mini(state.waves_started, last), mini(state.waves_started + WAVES_AHEAD, last + 1)):
+		var used: Array[Vector2i] = []
+		if wave == state.waves_started:
+			used = SimEntries.next_in_use(state)
+		if used.is_empty():
+			used.assign(SimEntries.open_for(state.grid, state.level, wave, 1).map(func(entry: int) -> Vector2i: return state.grid.entries[entry]))
+		for entry: Vector2i in used:
+			worth[entry] = worth.get(entry, 0.0) + 1.0 / used.size()
+	var result: Array[Dictionary] = lanes(routes.filter(func(route: Array) -> bool: return worth.has(route[0])))
+	var count: Dictionary[Vector2i, int] = {}
+	for way: Dictionary in result:
+		var entry := Vector2i(way["cells"][0].floor())
+		count[entry] = count.get(entry, 0) + 1
+	var total: float = count.keys().reduce(func(sum: float, entry: Vector2i) -> float: return sum + worth[entry], 0.0)
+	for way: Dictionary in result:
+		var entry := Vector2i(way["cells"][0].floor())
+		way["share"] = worth[entry] / total / count[entry]
+	return result
 
 
 static func lanes(routes: Array[Array]) -> Array[Dictionary]:
@@ -205,6 +239,9 @@ func _most_promising(rafts: Array[Dictionary], bosses: Array) -> Array[Dictionar
 		var early: Array[Dictionary] = rafts.filter(func(raft: Dictionary) -> bool: return raft["cells"].all(func(cell: Vector2i) -> bool: return part_of(cell, raft["ways"]) == 0))
 		if _zone == ENTRANCE or not early.is_empty():
 			rafts = early
+	elif _zone == CONFLUENCE:
+		var center: Array[Vector2i] = _in_zone(_all_cells())
+		rafts = rafts.filter(func(raft: Dictionary) -> bool: return raft["cells"].any(func(cell: Vector2i) -> bool: return center.has(cell)))
 	var walks: Array = bosses.map(func(data: Dictionary) -> BossWalk: return BossWalk.new(_simulation, data, _ways[0]["cells"]))
 	for i: int in rafts.size():
 		var ways: Array[Dictionary] = rafts[i]["ways"]
@@ -359,6 +396,15 @@ func _in_zone(cells: Array[Vector2i]) -> Array[Vector2i]:
 	if _zone in [ENTRANCE, ENTRANCE_FIRST]:
 		var early: Array[Vector2i] = cells.filter(func(cell: Vector2i) -> bool: return part_of(cell, _ways) == 0)
 		return early if _zone == ENTRANCE or not early.is_empty() else cells
+	if _zone == CONFLUENCE:
+		var every: Array[Dictionary] = lanes(_simulation.routes())
+		var seen: Array = cells.map(func(cell: Vector2i) -> float: return _share_near(cell, every))
+		var most: float = seen.reduce(func(high: float, share: float) -> float: return maxf(high, share), 0.0)
+		var center: Array[Vector2i] = []
+		for i: int in cells.size():
+			if seen[i] >= most * AS_MANY:
+				center.append(cells[i])
+		return center
 	var parts: Array = cells.map(func(cell: Vector2i) -> int: return part_of(cell, _ways))
 	var standing: Array = _simulation.state.towers.map(func(tower: Tower) -> int: return part_of(tower.cell, _ways))
 	var fewest: Array = range(PARTS).filter(func(part: int) -> bool: return parts.has(part))
@@ -366,18 +412,34 @@ func _in_zone(cells: Array[Vector2i]) -> Array[Vector2i]:
 	return cells.filter(func(cell: Vector2i) -> bool: return part_of(cell, _ways) == fewest[0])
 
 
-## Part of the way closest to a cell, on average: 0 is where the enemies come in.
+func _all_cells() -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for i: int in SimGrid.CELLS:
+		result.append(Vector2i(i % _simulation.state.grid.width, i / _simulation.state.grid.width))
+	return result
+
+
+## Share of the ways that pass close to a cell.
+static func _share_near(cell: Vector2i, ways: Array[Dictionary]) -> float:
+	return ways.reduce(func(sum: float, way: Dictionary) -> float: return sum + way["share"] * int(_count_near(way["cells"], SimGrid.center(cell), QUICK_REACH) > 0), 0.0)
+
+
+## Part of the way closest to a cell, on average among the ways that pass close to it, or
+## among all: 0 is where the enemies come in.
 static func part_of(cell: Vector2i, ways: Array[Dictionary]) -> int:
 	var center: Vector2 = SimGrid.center(cell)
 	var progress: float = 0.0
-	for way: Dictionary in ways:
+	var total: float = 0.0
+	var near: Array[Dictionary] = ways.filter(func(way: Dictionary) -> bool: return _count_near(way["cells"], center, QUICK_REACH) > 0)
+	for way: Dictionary in ways if near.is_empty() else near:
 		var cells: PackedVector2Array = way["cells"]
 		var closest: int = 0
 		for i: int in cells.size():
 			if cells[i].distance_squared_to(center) < cells[closest].distance_squared_to(center):
 				closest = i
 		progress += way["share"] * closest / cells.size()
-	return mini(int(progress * PARTS), PARTS - 1)
+		total += way["share"]
+	return mini(int(progress / total * PARTS), PARTS - 1)
 
 
 ## One entry per enemy type of the next waves, or of the last one, one for each boss and one
@@ -541,9 +603,9 @@ static func _time_off(flex: Dictionary) -> float:
 	return flex["duration"] / (flex["interval"] + flex["pose"])
 
 
-## True when somebody will strike a pose, that ice spoils.
+## True when somebody will strike a pose or howl as it falls: ice spoils both.
 func expects_pose() -> bool:
-	return _threats().any(func(threat: Dictionary) -> bool: return not threat["data"]["flex"].is_empty())
+	return _threats().any(func(threat: Dictionary) -> bool: return not threat["data"]["flex"].is_empty() or not threat["data"]["howl"].is_empty())
 
 
 ## Same, for the flames that the tower leaves.
