@@ -138,4 +138,5 @@
 16. [ ] **Gruppo AC, tutorial giocato (fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
     - [x] Bozze in `sprites/next/ui`: `hand` (`point`, `press`, `hold`; perno sulla punta del dito) e `hint_corner` (un angolo d'oro che respira, da girare di 90 gradi; solo gli angoli esterni della forma).
     - [x] Regole: il pezzo sta una casella sopra il dito, come nel gioco, quindi la mano non copre mai la casella; la mano passa dietro la vignetta di Ketil; la vignetta parte da x 36 se c'è "Annulla".
-    - [ ] **Prossimo passo:** tavola mandata a GM (`art/build/sheet_ac.png`, schermate vere con i disegni sopra); dopo il sì `git mv` fuori da `next`, esportazione, misure a DEV, regola in `STYLE.md`.
+    - [x] Tavola approvata da GM, due frasi cambiate; `hand` e `hint_corner` esportati, misure mandate a DEV.
+    - [ ] **Prossimo passo:** quando DEV l'ha collegato, guardare i cinque momenti nel gioco a 270x480 e 270x585.

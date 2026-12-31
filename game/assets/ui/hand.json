@@ -1,0 +1,30 @@
+{
+  "frame": [
+    26,
+    34
+  ],
+  "pivot": [
+    10,
+    8
+  ],
+  "animations": {
+    "point": {
+      "from": 0,
+      "count": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "press": {
+      "from": 1,
+      "count": 3,
+      "fps": 8,
+      "loop": false
+    },
+    "hold": {
+      "from": 4,
+      "count": 1,
+      "fps": 1,
+      "loop": true
+    }
+  }
+}
