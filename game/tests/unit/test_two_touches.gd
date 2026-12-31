@@ -66,6 +66,8 @@ func test_a_raft_turns_from_the_second_touch() -> void:
 	_player.play(0.3)
 	_tap_card(Placement.for_raft(_battle.simulation, 0))
 	equal([_battle.chosen.raft, _battle.raft_turns.size()], [0, 0], "chosen as it is")
+	_player.play(0.1)
+	equal(_signs(), [[true, true], [false, false], [false, false]], "a frame, and what says that it turns")
 	_tap_card(Placement.for_raft(_battle.simulation, 0))
 	equal([_battle.chosen.rotation, _battle.raft_turns[0]], [1, 1], "then turned")
 	_player.play(0.3)
@@ -79,9 +81,16 @@ func test_a_raft_turns_from_the_second_touch() -> void:
 	for place: int in [1, 2]:
 		_tap_card(Placement.for_raft(_battle.simulation, place))
 		check(_battle.chosen != null, "chosen")
+		_player.play(0.1)
+		equal(_signs()[place], [true, false], "a frame, but it does not turn")
 		_tap_card(Placement.for_raft(_battle.simulation, place))
 		check(_battle.chosen == null, "nothing to turn: the second touch gives up")
 	_close()
+
+
+## Frame and turn of each place of the bazaar.
+func _signs() -> Array:
+	return _battle._panels.home._places.map(func(place: BazaarPlace) -> Array: return [place._frame.visible, place._turn.visible])
 
 
 ## Everything that is not a place for the piece costs nothing.

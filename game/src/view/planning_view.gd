@@ -18,9 +18,16 @@ var raft_cells: Array[Vector2i] = []
 ## Where a touch would put the chosen piece.
 var open_cells: Array[Vector2i] = []
 
+## In front of the towers, which cover their cells: those that can take a rune or a potion.
+var over := Node2D.new()
+
 ## Range drawn for the tower in hand, 0 while there is none.
 var _reach: float = 0.0
 var _last: float = 0.0
+
+
+func _init() -> void:
+	over.draw.connect(_draw_towers_to_choose)
 
 
 ## `seconds` is real time: the hints also move while the game is paused.
@@ -28,6 +35,7 @@ func advance(seconds: float) -> void:
 	_follow_reach(seconds - _last)
 	_last = seconds
 	queue_redraw()
+	over.queue_redraw()
 
 
 func _draw() -> void:
@@ -40,11 +48,9 @@ func _draw() -> void:
 		_draw_mark(cell, "cell_mark", Palette.GOLD)
 	if placement == null:
 		for cell: Vector2i in open_cells:
-			_draw_mark(cell, "cell_mark")
-		return
-	if placement.is_rune() or placement.is_potion():
-		_draw_towers_to_choose()
-	elif not placement.is_raft():
+			if not simulation.state.tower_at.has(cell):
+				_draw_mark(cell, "cell_mark")
+	elif placement.tower_type != "":
 		_draw_tower()
 
 
@@ -76,20 +82,29 @@ func _draw_dot(pos: Vector2, colour: Color) -> void:
 	draw_rect(Rect2(corner, Vector2(2.0, 2.0)), colour)
 
 
-func _draw_mark(cell: Vector2i, symbol: String, colour: Color = Color.WHITE) -> void:
-	SpriteSheet.find("ui/" + symbol).draw(self, 0, layout.to_canvas(SimGrid.center(cell)), false, 0.0, colour)
+func _draw_mark(cell: Vector2i, symbol: String, colour: Color = Color.WHITE, canvas: Node2D = self) -> void:
+	SpriteSheet.find("ui/" + symbol).draw(canvas, 0, layout.to_canvas(SimGrid.center(cell)), false, 0.0, colour)
 
 
 ## Every tower that can take the rune, also in place of another one.
 func _draw_towers_to_choose() -> void:
+	if simulation == null:
+		return
+	if placement == null:
+		for cell: Vector2i in open_cells:
+			if simulation.state.tower_at.has(cell):
+				_draw_mark(cell, "tower_mark", Color.WHITE, over)
+		return
+	if not placement.is_rune() and not placement.is_potion():
+		return
 	for tower: Tower in simulation.state.towers:
 		var error: String = simulation.check(placement.command_at(tower.cell))
 		# A rune can take the place of another.
 		var is_open: bool = error in ["", "no_free_slot"]
 		if tower.cell == placement.cell:
-			_draw_mark(tower.cell, "cell_ok" if is_open else "cell_no")
+			_draw_mark(tower.cell, "cell_ok" if is_open else "cell_no", Color.WHITE, over)
 		elif is_open:
-			_draw_mark(tower.cell, "cell_mark")
+			_draw_mark(tower.cell, "tower_mark", Color.WHITE, over)
 
 
 func _draw_tower() -> void:

@@ -14,7 +14,7 @@ var shore := ShoreView.new()
 
 ## Drawn again only when something there changes: the sea moves a few times per second.
 var _ground := PixelLayer.new([terrain, ice], true)
-var _life := PixelLayer.new([planning, actors, air], false)
+var _life := PixelLayer.new([planning, actors, planning.over, air], false)
 
 
 func _init() -> void:

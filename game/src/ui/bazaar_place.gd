@@ -7,6 +7,7 @@ const MIDDLE := Vector2(14, 16)
 const PRICE_Y := 13.0
 const EMPTY := Rect2(5, 5, 18, 22)
 const NEXT_WAVE := 15.0
+const TURN := Vector2(-8, 25)
 ## What was there goes up and fades, then the new one comes from below.
 const LEAVE_SECONDS := 0.14
 const LEAVE_HEIGHT := 5.0
@@ -21,8 +22,9 @@ var _piece: Icon
 var _bottled: Icon
 var _price: Label
 var _empty := Control.new()
-## Under the card chosen with a touch.
-var _line: Panel
+## Around the card chosen with a touch, and what says that another touch turns it.
+var _frame: Panel
+var _turn: Icon
 var _changed_at: float = -INF
 
 
@@ -48,8 +50,13 @@ func _build() -> void:
 	Icon.create(_empty, MIDDLE + Vector2(NEXT_WAVE, 0.0), "wave")
 	_piece = Icon.create(_sight, MIDDLE, "")
 	_bottled = Icon.create(_sight, MIDDLE + DraggedPiece.BOTTLED, "")
-	_line = UiKit.panel(self, Rect2(2, size.y - 4.0, size.x - 6.0, 2), Palette.SPARKS)
 	_price = UiKit.title(_sight, Vector2(size.x - 9.0, PRICE_Y))
+	_frame = Panel.new()
+	_frame.add_theme_stylebox_override("panel", UiKit.nine_patch("card_chosen"))
+	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_frame)
+	UiKit.place(_frame, Rect2(Vector2.ZERO, size))
+	_turn = Icon.create(self, Vector2(size.x, 0.0) + TURN, "turn")
 
 
 ## Something new comes, `delay` seconds from now.
@@ -63,7 +70,8 @@ func centre() -> Vector2:
 
 
 func refresh() -> void:
-	_line.visible = _battle.chosen != null and _battle.chosen.raft == _index
+	_frame.visible = _battle.chosen != null and _battle.chosen.raft == _index
+	_turn.visible = _frame.visible and _battle.chosen.can_turn()
 	var age: float = _battle.real_clock - _changed_at
 	if age < LEAVE_SECONDS:
 		# Still what was there before.

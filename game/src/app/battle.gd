@@ -494,7 +494,7 @@ func touch_card(piece: Placement) -> void:
 		explained = null if piece.is_raft() else piece
 		sounds.play("ui_open")
 		if piece.is_raft():
-			notify(tr("ui.slab_hint" if simulation.state.level["raft_waves"] > 0 else "ui.raft_hint"))
+			notify(_raft_hint(piece))
 		elif piece.refusal() == "":
 			notify(tr("ui.touch_a_cell" if piece.tower_type != "" else "ui.touch_a_tower"))
 	elif piece.can_turn():
@@ -503,6 +503,13 @@ func touch_card(piece: Placement) -> void:
 		sounds.play("ui_rotate")
 	else:
 		close_card()
+
+
+func _raft_hint(piece: Placement) -> String:
+	var turns: bool = piece.can_turn()
+	if simulation.state.level["raft_waves"] > 0:
+		return tr("ui.slab_hint") + (" " + tr("ui.turn_hint") if turns else "")
+	return tr("ui.raft_hint" if turns else "ui.touch_the_water")
 
 
 func explain_wave() -> void:
