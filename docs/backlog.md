@@ -15,10 +15,12 @@ Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
 | X1 | Misurare la tattica "tutto all'ingresso": zattera e torri ammassate all'inizio del percorso, contro torri distribuite | QA | fatto: l'utente ha ragione (`qa/reports/m2-entrance.md`) |
-| X2 | Più nemici che stordiscono le torri: Lupetto dalle prime ondate, lupo in tutti i livelli. Su main (b09305c); manca l'ultimo ululato (D-062) | DEV | in corso |
+| X2 | Più nemici che stordiscono le torri: Lupetto dalle prime ondate, lupo in tutti i livelli. Con l'ultimo ululato (D-062) | DEV | pronta (14e50fe) |
 | X3 | Mappe con più ingressi (piano in fondo a `m2.md`, D-061) | DEV, ART | pronta (b09305c) |
-| X4 | Giro unico su mappe, Lupetto e lupo, con gli stili "ingresso" e "confluenza" | QA | da fare, dopo X2 |
-| X5 | Giro a schermo; prova e pubblicazione | ART, GM | da fare |
+| X4 | Giro unico su mappe, Lupetto e lupo, con gli stili "ingresso" e "confluenza". Prima cosa: nel livello 2 a medio il 76% dei galleggianti muore ancora nel primo terzo (6 partite), oltre la soglia del 50% | QA | in corso |
+| X5 | Giro a schermo: mappe fatte, manca l'ululato nel gioco | ART | in corso |
+| X6 | Il segno dell'ingresso deve comparire dopo la rottura del blocco (0,8 s) | DEV | da fare |
+| X7 | Prova e pubblicazione con un animale nuovo | GM | da fare |
 
 ## 2. Richieste dell'utente del 30/12/2026
 Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.
