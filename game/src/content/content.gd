@@ -3,13 +3,9 @@ extends RefCounted
 ## Validated, read-only game content. Load it once and share it between matches.
 
 const DATA_DIR := "res://data"
-## What is still to come out, as path -> value (see `set_raw`): only for who asks for it.
-const NEXT_FILE := "next"
 const FILES: Array[String] = [
 	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "elites", "potions", "rafts", "vikings", "voyage", "yggdrasil", "shapes",
 ]
-
-static var has_next: bool = OS.get_cmdline_user_args().has("--next")
 
 var rules: Dictionary
 var towers: Dictionary
@@ -75,11 +71,6 @@ static func read_raw(dir: String, read_errors: PackedStringArray) -> Dictionary:
 	for file: String in names:
 		if file.get_extension() == "json":
 			raw["levels"][file.get_basename()] = _read_json("%s/levels/%s" % [dir, file], read_errors)
-	if has_next:
-		var changes: Variant = _read_json("%s/%s.json" % [dir, NEXT_FILE], read_errors)
-		for path: String in changes if changes is Dictionary else {}:
-			if not set_raw(raw, path, changes[path]):
-				read_errors.append("%s.json: nothing at %s" % [NEXT_FILE, path])
 	return raw
 
 
@@ -135,13 +126,6 @@ func level(id: String, difficulty: String) -> Dictionary:
 ## Node that gives a "tower" or a "rune"; empty when it is there from the start.
 func node_of(kind: String, id: String) -> String:
 	return _givers[kind].get(id, "")
-
-
-## The towers without those that are still to come.
-func towers_in_play() -> Array[String]:
-	var result: Array[String] = []
-	result.assign(towers.keys().filter(func(id: String) -> bool: return not towers[id]["coming"]))
-	return result
 
 
 ## Every enemy that some match can meet. The others are still to come: no wave has them.

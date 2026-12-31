@@ -75,6 +75,14 @@ func buy(content: Content, id: String) -> bool:
 	return true
 
 
+## From season 3 to 4 aim goes from two grades of 2 rubies to one of 3. Who has both gets
+## the difference back, because `repair` leaves one; who has only the first does not pay
+## the ruby more, which could make the tree worth more than the rubies earned.
+func renew() -> void:
+	if loadout.nodes.get("aim", 0) == 1:
+		_progress.rubies = mini(_progress.rubies + 1, Progress.MAX_RUBIES)
+
+
 ## Every ruby comes back: only for files from before the nodes changed.
 func reset() -> void:
 	loadout.nodes.clear()

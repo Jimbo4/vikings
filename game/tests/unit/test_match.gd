@@ -33,13 +33,13 @@ func test_build_upgrade_sell() -> void:
 
 
 ## D-048.
-func test_the_price_never_changes() -> void:
+func test_the_price_grows_with_the_towers_of_the_same_type() -> void:
 	var simulation: Simulation = _rich()
 	var costs: Array[int] = []
 	for cell: Vector2i in [Vector2i(1, 1), Vector2i(7, 1), Vector2i(3, 2)]:
 		costs.append(simulation.build_cost("spearman"))
 		simulation.apply({"type": "build", "tower": "spearman", "cell": cell})
-	equal(costs, [4, 4, 4] as Array[int], "costs")
+	equal(costs, [4, 5, 6] as Array[int], "costs")
 	equal(simulation.build_cost("catapult"), 7, "another type")
 
 

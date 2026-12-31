@@ -93,16 +93,16 @@ func test_rafts_are_bought_and_drawn_again() -> void:
 	var s: SimState = simulation.state
 	equal(s.rafts, Simulation.new(content, TEST_LEVEL, 5).state.rafts, "same seed, same shapes")
 	s.rafts.assign(["duo", "single", "bend"])
-	equal([simulation.raft_cost(0), simulation.raft_cost(1), simulation.raft_cost(2)], [2, 1, 3], "prices")
+	equal([simulation.raft_cost(0), simulation.raft_cost(1), simulation.raft_cost(2)], [3, 2, 4], "prices")
 	equal(simulation.check({"type": "place_raft", "raft": 1, "cell": [4, 4], "rotation": 0}), "raft_before_tower", "first a tower")
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
 	s.gold = 15
 	equal(simulation.apply({"type": "place_raft", "raft": 1, "cell": [4, 0], "rotation": 0}), "raft_reserved_cell", "refused")
 	equal(s.gold, 15, "gold after a refusal")
 	equal(simulation.apply({"type": "place_raft", "raft": 1, "cell": [4, 4], "rotation": 0}), "", "bought")
-	equal(s.gold, 14, "gold after the purchase")
-	equal([s.rafts.size(), s.rafts[0], s.rafts[2]], [3, "duo", "bend"], "only the bought shape changes")
-	equal(simulation.raft_cost(0), 2, "the next one costs the same")
+	equal(s.gold, 13, "gold after the purchase")
+	equal(s.rafts, ["duo", "", "bend"] as Array[String], "only the bought shape goes")
+	equal(simulation.raft_cost(0), 3, "the next one costs the same")
 	s.gold = 1
 	equal(simulation.check({"type": "place_raft", "raft": 0, "cell": [2, 4], "rotation": 0}), "not_enough_gold", "too expensive")
 
@@ -111,10 +111,9 @@ func test_hand_never_has_three_equal_shapes() -> void:
 	var content: Content = content_with({"levels.test.rafts": ["single", "duo"]})
 	for match_seed: int in 50:
 		var simulation := Simulation.new(content, TEST_LEVEL, match_seed)
-		simulation.state.gold = 100000
-		simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
-		for cell: Array in [[4, 4], [2, 4], [6, 4], [4, 9]]:
-			simulation.apply({"type": "place_raft", "raft": 0, "cell": cell, "rotation": 0})
+		for wave: int in 4:
+			simulation.state.rafts.clear()
+			SimBazaar.fill(simulation.state)
 			equal(simulation.state.rafts.size(), 3, "hand")
 			check(simulation.state.rafts.count("single") in [1, 2], "hand %s" % [simulation.state.rafts])
 
@@ -145,7 +144,7 @@ func test_a_small_raft_is_always_in_hand() -> void:
 				# The small one goes first: the worst case.
 				var bought: int = s.rafts.find_custom(func(type: String) -> bool: return content.rafts[type]["cells"].size() <= 2) if turn % 2 == 0 else turn % s.rafts.size()
 				s.rafts.remove_at(bought)
-				SimBazaar.fill(s, bought)
+				SimBazaar.fill(s)
 	equal(shapes.size(), content.rafts.size(), "every shape still comes")
 
 

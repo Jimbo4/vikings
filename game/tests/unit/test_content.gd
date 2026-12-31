@@ -107,11 +107,10 @@ func test_every_text_exists_in_both_languages() -> void:
 func test_difficulties_change_only_what_they_say() -> void:
 	var level: Dictionary = content_with().levels[TEST_LEVEL].duplicate(true)
 	level.erase("difficulties")
-	level["raft_extra_cost"] = 0
 	equal(content_with().level(TEST_LEVEL, Difficulty.EASY), level, "without changes")
 	var final_wave: Dictionary = {"bonus": 0, "groups": [{"enemy": "hel_drake", "count": 2, "interval": 1.0}]}
 	var content: Content = content_with({"levels.test.difficulties": {
-		"easy": {"gold": 20, "hp_factor": 0.5, "thin_groups_from": 3}, "hard": {"raft_extra_cost": 1, "final_waves": [final_wave]},
+		"easy": {"gold": 20, "hp_factor": 0.5, "thin_groups_from": 3}, "hard": {"final_waves": [final_wave]},
 	}})
 	equal(content.errors, PackedStringArray(), "errors")
 	var easy: Dictionary = content.level(TEST_LEVEL, Difficulty.EASY)

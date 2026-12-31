@@ -21,12 +21,12 @@ func test_every_purchase_reveals_the_next_ones() -> void:
 	equal(tree.refusal(content, "foundations"), WorldTree.HIDDEN, "not revealed")
 	check(not tree.buy(content, "foundations"), "so it cannot be bought")
 	check(tree.buy(content, "nest_egg"), "the first grade")
-	equal(_known(tree, content).size(), 11, "ten more")
+	equal(_known(tree, content).size(), 7, "six more")
 	check(tree.buy(content, "nest_egg"), "the second grade")
 	equal([tree.available(content), tree.price(content, "nest_egg")], [2, -1], "one ruby, then two")
 	equal(tree.refusal(content, "nest_egg"), WorldTree.COMPLETE, "no third grade")
-	equal(tree.refusal(content, "laguz"), WorldTree.POOR, "too expensive")
-	check(not tree.buy(content, "laguz") and tree.available(content) == 2, "a refusal costs nothing")
+	equal(tree.refusal(content, "war_horn"), WorldTree.POOR, "too expensive")
+	check(not tree.buy(content, "war_horn") and tree.available(content) == 2, "a refusal costs nothing")
 
 
 func test_every_node_can_be_reached() -> void:
@@ -45,15 +45,6 @@ func _known(tree: WorldTree, content: Content) -> Array:
 	return content.yggdrasil.keys().filter(func(id: String) -> bool: return tree.is_known(content, id))
 
 
-func test_whole_tree_costs_sixty() -> void:
-	var content: Content = Content.load_default()
-	var total: int = 0
-	for id: String in content.yggdrasil:
-		for price: int in content.yggdrasil[id]["costs"]:
-			total += price
-	equal(total, 60, "rubies")
-
-
 func test_tree_is_saved_and_old_files_still_open() -> void:
 	DirAccess.remove_absolute(FILE)
 	var content: Content = content_with()
@@ -65,7 +56,7 @@ func test_tree_is_saved_and_old_files_still_open() -> void:
 	save.keep_match(_simulation({"nodes": {"aim": 1, "nest_egg": 2}}))
 	var again: SaveGame = SaveGame.open(FILE)
 	again.tree.repair(content)
-	equal([again.tree.available(content), again.tree.loadout.first_rune], [7, "isa"], "tree")
+	equal([again.tree.available(content), again.tree.loadout.first_rune], [6, "isa"], "tree")
 	equal(again.open_match(content).state.gold, 17, "the match keeps its own nodes")
 	var outer: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 	var data: Dictionary = JSON.parse_string(outer["data"])
@@ -88,7 +79,7 @@ func test_wrong_trees_are_repaired() -> void:
 	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"nest_egg": 1, "aim": 7, "ghost": 1, "laguz": "x", 3: 1}, "first_rune": 5}))
 	tree.repair(content)
 	equal(tree.loadout.nodes.keys(), ["nest_egg", "aim"], "only what exists")
-	equal([tree.available(content), tree.loadout.first_rune], [1, ""], "grades and choices")
+	equal([tree.available(content), tree.loadout.first_rune], [2, ""], "grades and choices")
 	progress.rubies = 3
 	tree.repair(content)
 	equal(tree.available(content), 3, "worth more than the rubies earned: it starts again")
@@ -97,11 +88,11 @@ func test_wrong_trees_are_repaired() -> void:
 func test_coins_first_tower_and_refund() -> void:
 	equal(_with("nest_egg", 2).state.gold, 17, "nest egg")
 	var simulation: Simulation = _with("foundations")
-	equal(simulation.build_cost("spearman"), 2, "first tower")
+	equal(simulation.build_cost("spearman"), 3, "first tower")
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
-	equal(simulation.build_cost("spearman"), 4, "second tower")
+	equal(simulation.build_cost("spearman"), 5, "second tower")
 	simulation.apply({"type": "undo"})
-	equal([simulation.build_cost("spearman"), simulation.state.gold], [2, 15], "taken back")
+	equal([simulation.build_cost("spearman"), simulation.state.gold], [3, 15], "taken back")
 	simulation = _with("master_axeman")
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
 	equal(simulation.sell_value(simulation.state.towers[0]), 4, "everything between waves")
@@ -110,10 +101,14 @@ func test_coins_first_tower_and_refund() -> void:
 
 
 func test_reach_and_clan() -> void:
-	var simulation: Simulation = _simulation({"nodes": {"aim": 2, "big_clan": 1}, "clan": "catapult"})
+	var simulation: Simulation = _simulation({"nodes": {"aim": 1, "big_clan": 1}})
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
-	check(is_equal_approx(simulation.state.towers[0].profile.attack_range, 2.75), "ten percent farther")
-	equal([simulation.build_cost("spearman"), simulation.upgrade_cost(simulation.state.towers[0])], [4, 5], "one coin off the upgrade only")
+	check(is_equal_approx(simulation.state.towers[0].profile.attack_range, 2.5 * 1.05), "five percent farther")
+	var grades: Array = simulation.state.content.towers["spearman"]["grades"]
+	var tower: Tower = simulation.state.towers[0]
+	for grade: int in range(1, grades.size()):
+		tower.grade = grade
+		equal(simulation.upgrade_cost(tower), int(grades[grade]["cost"]) - (3 if grade == grades.size() - 1 else 0), "from grade %d: only the last one costs less" % grade)
 
 
 func test_runes_of_the_elites() -> void:
@@ -135,9 +130,13 @@ func test_runes_of_the_elites() -> void:
 	equal(wise.apply({"type": "choose_rune", "choice": 1}), "", "chosen")
 	equal(wise.state.runes, [offer[1]] as Array[String], "the bag")
 	var heir: Simulation = _simulation({"nodes": {"heritage": 1}, "first_rune": "isa"})
-	equal(heir.state.runes, ["isa"] as Array[String], "the chosen rune")
-	heir.apply({"type": "build", "tower": "spearman", "cell": [3, 3]})
-	equal(heir.apply({"type": "inscribe", "rune": "isa", "cell": [3, 3]}), "", "inscribed before the first wave")
+	check(heir.state.runes.is_empty(), "nothing at the start")
+	for wave: int in [4, 5, 6]:
+		heir.take_events()
+		heir.state.waves_started = wave
+		SimRunes.wave_over(heir.state)
+		equal(heir.state.runes, (["isa"] if wave >= 5 else []) as Array[String], "after wave %d" % wave)
+		equal(count_events(heir.take_events(), "rune_found", {"rune": "isa"}), int(wave == 5), "news of wave %d" % wave)
 
 
 func test_rafts() -> void:
@@ -152,8 +151,8 @@ func test_rafts() -> void:
 	equal(simulation.check({"type": "remove_raft", "cell": [4, 4]}), "raft_in_use", "a tower on it")
 	simulation.apply({"type": "sell", "cell": [3, 4]})
 	var gold: int = simulation.state.gold
-	equal([simulation.raft_refund(Vector2i(4, 4)), simulation.apply({"type": "remove_raft", "cell": [4, 4]})], [1, ""], "half of three")
-	equal(simulation.state.gold, gold + 1, "gold")
+	equal([simulation.raft_refund(Vector2i(4, 4)), simulation.apply({"type": "remove_raft", "cell": [4, 4]})], [2, ""], "half of four")
+	equal(simulation.state.gold, gold + 2, "gold")
 	check(simulation.state.grid.is_open_water(SimGrid.index(Vector2i(3, 4))), "water again")
 
 
@@ -177,17 +176,44 @@ func test_farewell_and_restless_waters() -> void:
 func test_rubies_come_back_when_the_nodes_change() -> void:
 	DirAccess.remove_absolute(FILE)
 	var content: Content = content_with()
+	var save: SaveGame = _from_season(2, 10, {"nest_egg": 1, "aim": 1})
+	equal([save.tree.available(content), save.tree.loadout.nodes.size()], [10, 0], "all of them")
+	DirAccess.remove_absolute(FILE)
+
+
+## Aim cost 2 and 2 rubies, now 3 in one grade: nobody pays more or loses a node, and the
+## difference comes back once.
+func test_aim_of_the_season_before() -> void:
+	var content: Content = Content.load_default()
+	var cases: Dictionary = {
+		{"nest_egg": 1, "aim": 2}: [5, 0, 1], {"nest_egg": 1, "aim": 1}: [3, 0, 0], {"nest_egg": 1, "aim": 1, "laguz": 1}: [9, 2, 2], {"nest_egg": 2}: [3, 0, 0],
+	}
+	for nodes: Dictionary in cases:
+		var rubies: int = cases[nodes][0]
+		var save: SaveGame = _from_season(3, rubies, nodes)
+		for opening: int in 3:
+			save.tree.repair(content)
+			check(save.tree.loadout.nodes.has_all(nodes.keys()) and save.tree.loadout.nodes.size() == nodes.size(), "%s: every node, opening %d" % [nodes, opening])
+			equal(save.tree.available(content), cases[nodes][2], "%s: rubies left, they were %d, opening %d" % [nodes, cases[nodes][1], opening])
+			save.write()
+			save = SaveGame.open(FILE)
+	DirAccess.remove_absolute(FILE)
+
+
+## A file written by a version of the game with another tree.
+func _from_season(season: int, rubies: int, nodes: Dictionary) -> SaveGame:
+	DirAccess.remove_absolute(FILE)
 	var save: SaveGame = SaveGame.open(FILE)
-	save.progress.rubies = 10
-	save.tree.buy(content, "nest_egg")
-	save.tree.buy(content, "aim")
+	save.progress.rubies = rubies
+	save.tree.loadout.nodes.assign(nodes)
 	save.write()
-	var text: String = JSON.parse_string(FileAccess.get_file_as_string(FILE))["data"].replace('"tree_season":3', '"tree_season":2')
+	var before: String = JSON.parse_string(FileAccess.get_file_as_string(FILE))["data"]
+	var text: String = before.replace('"tree_season":%d' % SaveGame.TREE_SEASON, '"tree_season":%d' % season)
+	check(text != before, "the example changes the season")
 	var output := FileAccess.open(FILE, FileAccess.WRITE)
 	output.store_string(JSON.stringify({"version": 1, "checksum": text.sha256_text(), "data": text}))
 	output.close()
-	equal(SaveGame.open(FILE).tree.available(content), 10, "all of them")
-	DirAccess.remove_absolute(FILE)
+	return SaveGame.open(FILE)
 
 
 func test_idol_totem_and_rich_prey() -> void:
@@ -204,7 +230,7 @@ func test_idol_totem_and_rich_prey() -> void:
 		SimElites.gone(simulation.state, enemy)
 		return [idol.profile.slow, totem.profile.chain_jumps, simulation.state.gold - gold])
 	check(values[1][0] > values[0][0], "slower: %s" % [values])
-	equal([values[1][1] - values[0][1], values[1][2] - values[0][2]], [1, 2], "a jump and two coins")
+	equal([values[1][1] - values[0][1], values[1][2] - values[0][2]], [1, 1], "a jump and a coin")
 
 
 func test_a_rune_goes_back_between_waves() -> void:

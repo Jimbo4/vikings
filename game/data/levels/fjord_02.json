@@ -240,8 +240,7 @@
       ]
     },
     "hard": {
-      "hp_factor": 2.1,
-      "raft_extra_cost": 1,
+      "hp_factor": 2.95,
       "final_waves": [
         {
           "bonus": 3,

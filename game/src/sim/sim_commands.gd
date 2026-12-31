@@ -198,7 +198,9 @@ static func _undo(s: SimState) -> void:
 
 
 static func upgrade_cost(s: SimState, tower: Tower) -> int:
-	return maxi(s.content.towers[tower.type]["grades"][tower.grade]["cost"] - s.boons.upgrade_discount, 1)
+	var grades: Array = s.content.towers[tower.type]["grades"]
+	var is_last: bool = tower.grade == grades.size() - 1
+	return maxi(grades[tower.grade]["cost"] - (s.boons.last_upgrade if is_last else 0), 1)
 
 
 static func sell_value(s: SimState, tower: Tower) -> int:

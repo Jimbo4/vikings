@@ -1,15 +1,8 @@
 extends TestCase
-## What is still to come out: data/next.json and the new Yggdrasil (D-058).
+## The screen of Yggdrasil, its nodes and what changes for who already plays (D-058, D-065).
 
 const SIZES: Array[Vector2i] = [Vector2i(270, 480), Vector2i(270, 585), Vector2i(360, 480)]
 const GROWTH := TreeBranches.GROW_SECONDS + TreeBranches.REVEAL_SECONDS + 0.1
-
-
-static func _content() -> Content:
-	Content.has_next = true
-	var content: Content = Content.load_default()
-	Content.has_next = false
-	return content
 
 
 func _tree(rubies: int, nodes: Dictionary = {}) -> WorldTree:
@@ -18,34 +11,13 @@ func _tree(rubies: int, nodes: Dictionary = {}) -> WorldTree:
 	return WorldTree.new(progress, Loadout.from_data({"nodes": nodes}))
 
 
-func test_the_game_without_it_stays_as_it_is() -> void:
-	var now: Content = Content.load_default()
-	check(not now.towers_in_play().has("ragnarok") and not now.yggdrasil.has("ragnarok"), "hidden")
-	equal(now.rules["bazaar"]["potions"]["chance"], 0.0, "no potions")
-	for difficulty: String in Difficulty.ALL:
-		equal(now.rules["rubies"][difficulty]["won"], {"easy": 4, "medium": 7, "hard": 11}[difficulty], "prizes of today, %s" % difficulty)
-		var simulation := Simulation.new(now, "fjord_01", 1, {"difficulty": difficulty})
-		simulation.state.rafts.assign(["single", "duo", "trio"])
-		var more: int = int(difficulty == Difficulty.HARD)
-		equal(range(3).map(simulation.raft_cost), [1 + more, 2 + more, 3 + more], "rafts of today, %s" % difficulty)
-		simulation.state.gold = 50
-		var cost: int = simulation.build_cost("spearman")
-		simulation.apply({"type": "build", "tower": "spearman", "cell": Placement.for_tower(simulation, "spearman").free_cells()[0]})
-		equal(simulation.build_cost("spearman"), cost, "the price does not rise")
-		SimBazaar.wave_over(simulation.state)
-		equal(simulation.state.rafts, ["single", "duo", "trio"] as Array[String], "the places wait for who buys")
-	var next: Content = _content()
-	equal(Array(next.errors), [], "valid")
-	check(next.towers_in_play().has("ragnarok") and next.node_of("tower", "little_kraken") == "little_kraken", "both towers, from their nodes")
-
-
-func test_the_new_tree_costs_seventy_six_and_has_a_place_for_everybody() -> void:
-	var content: Content = _content()
+func test_the_tree_costs_seventy_five_and_has_a_place_for_everybody() -> void:
+	var content: Content = Content.load_default()
 	var total: int = 0
 	for id: String in content.yggdrasil:
 		for price: int in content.yggdrasil[id]["costs"]:
 			total += price
-	equal([total, content.yggdrasil.size()], [76, 23], "rubies and nodes")
+	equal([total, content.yggdrasil.size()], [75, 23], "rubies and nodes")
 	equal(_sorted(content.yggdrasil.keys()), _sorted(TreeBranches.PLACES.keys()), "places")
 	for a: String in TreeBranches.PLACES:
 		for b: String in TreeBranches.PLACES:
@@ -69,7 +41,7 @@ func test_branches_leave_the_trunk_at_different_heights() -> void:
 
 ## Bought when the branches ran elsewhere: they stay, and work.
 func test_nodes_already_bought_are_kept() -> void:
-	var content: Content = _content()
+	var content: Content = Content.load_default()
 	var old: Dictionary = {"nest_egg": 2, "laguz": 1, "carpenters_eye": 1, "wandering_rune": 1}
 	var tree: WorldTree = _tree(20, old)
 	tree.repair(content)
@@ -80,16 +52,16 @@ func test_nodes_already_bought_are_kept() -> void:
 
 
 func test_hard_hits() -> void:
-	var content: Content = _content()
+	var content: Content = Content.load_default()
 	var strong: Boons = Boons.of(content, Loadout.from_data({"nodes": {"hard_hitting": 1}}))
 	for type: String in ["spearman", "brazier"]:
 		var before: ShotProfile = ShotProfile.build(content, type, 1, [] as Array[String], Boons.new())
 		var after: ShotProfile = ShotProfile.build(content, type, 1, [] as Array[String], strong)
-		check(is_equal_approx(after.damage, before.damage * 1.1) and is_equal_approx(after.burn_dps, before.burn_dps * 1.1), type)
+		check(is_equal_approx(after.damage, before.damage * 1.06) and is_equal_approx(after.burn_dps, before.burn_dps * 1.06), type)
 
 
 func test_texts_fit() -> void:
-	var content: Content = _content()
+	var content: Content = Content.load_default()
 	for language: String in ["it", "en"]:
 		TranslationServer.set_locale(language)
 		for id: String in content.yggdrasil:
@@ -105,7 +77,6 @@ func test_the_tree_on_screen() -> void:
 		var view := SubViewport.new()
 		view.size = size
 		(Engine.get_main_loop() as SceneTree).root.add_child(view)
-		Content.has_next = true
 		var player := ScreenPlayer.new(view, null, 1, "", "")
 		var tree: WorldTree = player.battle.save.tree
 		player.battle.save.progress.rubies = 9
@@ -122,6 +93,8 @@ func test_the_tree_on_screen() -> void:
 		player.play(GROWTH - 0.8)
 		equal([_closed(screen), player.has_text(tr("tree.coins"))], [16, true], "%s: six to choose from" % size)
 		_check_scroll(player, screen, size)
+		for button: Button in screen.find_children("*", "Button", true, false):
+			check(not button.is_visible_in_tree() or minf(button.size.x, button.size.y) >= UiKit.TOUCH, "%s: small %s" % [size, button.get_rect()])
 		check(player.tap_button("tree/node_war_horn") and player.tap_button("buy"), "%s: a root" % size)
 		player.play(GROWTH)
 		check(player.tap_button("tree/node_ragnarok"), "%s: what comes after it" % size)
@@ -130,7 +103,6 @@ func test_the_tree_on_screen() -> void:
 		check(screen._window.get_global_rect().grow(1.0).encloses(ring), "%s: the chosen one is in sight, %s" % [size, ring])
 		check(player.tap_button("buy") and player.has_text(tr("ratatoskr.poor")), "%s: too poor" % size)
 		equal(tree.loadout.nodes, {"nest_egg": 1, "war_horn": 1} as Dictionary[String, int], "%s: one at a time" % size)
-		Content.has_next = false
 		view.free()
 
 
@@ -162,18 +134,18 @@ func _won(tail: Dictionary = {}) -> Progress:
 
 
 func test_who_has_already_won_receives_the_difference_once() -> void:
-	var next: Content = _content()
+	var next: Content = Content.load_default()
 	var progress: Progress = _won()
-	equal([progress.settle(Content.load_default()), progress.rubies], [0, 11], "nothing while the prizes are the same")
 	equal([progress.settle(next), progress.rubies], [1, 12], "one more for medium")
 	equal(progress.settle(next), 0, "not twice")
 	var again: Progress = Progress.from_data(JSON.parse_string(JSON.stringify(progress.to_data())))
 	equal([again.settle(next), again.rubies], [0, 12], "nor after closing the game")
-	equal([again.settle(Content.load_default()), again.settle(next)], [0, 0], "nor going back to an older version")
+	var older: Content = content_with({"rules.rubies.medium.won": 7})
+	equal([again.settle(older), again.settle(next)], [0, 0], "nor going back to an older version")
 
 
 func test_new_victories_are_paid_in_full_and_leave_nothing_to_settle() -> void:
-	var next: Content = _content()
+	var next: Content = Content.load_default()
 	var progress := Progress.new()
 	for level: String in ["fjord_01", "fjord_02", "fjord_03"]:
 		for difficulty: String in Difficulty.ALL:
@@ -184,10 +156,43 @@ func test_new_victories_are_paid_in_full_and_leave_nothing_to_settle() -> void:
 
 
 func test_wrong_prizes_in_the_file() -> void:
-	var next: Content = _content()
+	var next: Content = Content.load_default()
 	for paid: Variant in [null, 3, [], {"fjord_01": 5}, {"fjord_01": {"medium": "x", "easy": INF}}]:
 		equal(_won({"paid": paid}).settle(next), 1, "as if it were not there: %s" % [paid])
 	equal(_won({"paid": {"fjord_01": {"easy": -1000000, "medium": 1e300}}}).settle(next), 4, "never more than the prize")
+
+
+## The numbers are written in the texts too.
+func test_texts_say_what_the_nodes_do() -> void:
+	var content: Content = Content.load_default()
+	var tree: Dictionary = content.yggdrasil
+	var said: Dictionary = {
+		"aim": "%d%%" % roundi(tree["aim"]["share"] * 100.0), "hard_hitting": "%d%%" % roundi(tree["hard_hitting"]["share"] * 100.0),
+		"foundations": str(tree["foundations"]["discount"]), "rich_prey": str(tree["rich_prey"]["amount"]),
+		"big_clan": str(tree["big_clan"]["discount"]), "heritage": str(tree["heritage"]["wave"]),
+	}
+	for language: String in ["it", "en"]:
+		TranslationServer.set_locale(language)
+		for id: String in said:
+			check(tr("node.%s.effect" % id).contains(said[id]), "%s: %s of %s" % [language, said[id], id])
+	TranslationServer.set_locale("it")
+
+
+func test_the_rune_of_heritage_is_chosen_on_the_tree() -> void:
+	var view := SubViewport.new()
+	view.size = SIZES[1]
+	(Engine.get_main_loop() as SceneTree).root.add_child(view)
+	var player := ScreenPlayer.new(view, null, 1, "", "")
+	var tree: WorldTree = player.battle.save.tree
+	player.battle.save.progress.rubies = 11
+	for id: String in ["nest_egg", "second_thoughts", "laguz", "heritage"]:
+		check(tree.buy(Content.load_default(), id), id)
+	player.tap_button(tr("ui.yggdrasil"))
+	player.play(0.5)
+	check(player.tap_button("tree/node_heritage") and player.tap_button(tr("rune.kenaz.name")), "the button with the rune")
+	equal(tree.loadout.first_rune, "isa", "the next one")
+	check(player.tap_button("back") and player.battle._cover is TitleScreen, "back to the title")
+	view.free()
 
 
 func test_the_note_fits() -> void:

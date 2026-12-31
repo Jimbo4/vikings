@@ -42,7 +42,7 @@ func grade(content: Content, id: String) -> int:
 ## Ids of the towers or of the runes that can be used, in content order.
 func owned(content: Content, kind: String) -> Array[String]:
 	var ids: Array[String] = []
-	var all: Array = content.towers_in_play() if kind == "tower" else content.runes.keys()
+	var all: Array = content.towers.keys() if kind == "tower" else content.runes.keys()
 	for id: String in all:
 		var node: String = content.node_of(kind, id)
 		if node == "" or grade(content, node) > 0:

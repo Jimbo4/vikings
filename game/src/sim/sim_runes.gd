@@ -52,6 +52,13 @@ static func fall(s: SimState, wave: int, pos: Vector2) -> void:
 	s.emit("rune_offered", {"runes": offer.duplicate(), "pos": pos})
 
 
+## The rune of the node "start_rune" comes from the shore.
+static func wave_over(s: SimState) -> void:
+	if s.boons.first_rune != "" and s.waves_started == s.boons.first_rune_wave:
+		s.runes.append(s.boons.first_rune)
+		s.emit("rune_found", {"rune": s.boons.first_rune, "pos": SimGrid.center(s.grid.shore[s.grid.shore.size() / 2])})
+
+
 static func check_reroll(s: SimState) -> String:
 	return "" if s.rerolls > 0 and s.waves_started < s.planned_runes.size() and s.planned_runes[s.waves_started] != "" and s.rune_pool.size() > 1 else "no_reroll"
 

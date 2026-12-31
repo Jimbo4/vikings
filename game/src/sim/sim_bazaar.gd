@@ -8,8 +8,6 @@ const EMPTY := ""
 
 ## Every place changes when a wave is over, bought or not.
 static func wave_over(s: SimState) -> void:
-	if not s.content.rules["bazaar"]["changes_each_wave"]:
-		return
 	SimPotions.wave_over(s)
 	SimPotions.offer(s)
 	s.rafts.clear()
@@ -22,16 +20,11 @@ static func wave_over(s: SimState) -> void:
 
 ## Takes the shape away from its place, which stays empty until the next change.
 static func take_raft(s: SimState, place: int) -> void:
-	if s.content.rules["bazaar"]["changes_each_wave"]:
-		s.rafts[place] = EMPTY
-	else:
-		s.rafts.remove_at(place)
-		fill(s, place)
+	s.rafts[place] = EMPTY
 
 
-## Draws the missing shapes; new ones go to `position`, or to the end. The last one is
-## small when no other is.
-static func fill(s: SimState, position: int = -1) -> void:
+## Draws the missing shapes. The last one is small when no other is.
+static func fill(s: SimState) -> void:
 	var full: int = s.content.rules["raft_hand"] + s.boons.raft_hand - int(not s.potion.is_empty())
 	while s.rafts.size() < full:
 		var needs_small: bool = s.rafts.size() == full - 1 and not s.rafts.any(func(type: String) -> bool: return is_small(s.content, type))
@@ -39,7 +32,7 @@ static func fill(s: SimState, position: int = -1) -> void:
 			return s.rafts.count(type) < s.content.rules["raft_same_max"] and (not needs_small or is_small(s.content, type)))
 		if pool.is_empty():
 			return
-		s.rafts.insert(position if position >= 0 else s.rafts.size(), _draw(s, pool))
+		s.rafts.append(_draw(s, pool))
 
 
 static func size_of(content: Content, type: String) -> int:
@@ -50,11 +43,11 @@ static func is_small(content: Content, type: String) -> bool:
 	return content.rafts.has(type) and size_of(content, type) <= content.rules["raft_small_cells"]
 
 
-## Price of the raft in a place, plus what the difficulty adds to each raft.
+## Price of the raft in a place.
 static func raft_cost(s: SimState, place: int) -> int:
 	if s.rafts[place] == EMPTY:
 		return 0
-	return s.content.rules["bazaar"]["raft_prices"][size_of(s.content, s.rafts[place]) - 1] + s.level["raft_extra_cost"]
+	return s.content.rules["bazaar"]["raft_prices"][size_of(s.content, s.rafts[place]) - 1]
 
 
 ## More for each tower of the same type in the field, less for the first tower with its node.
@@ -68,8 +61,6 @@ static func build_cost(s: SimState, type: String) -> int:
 ## First how large, with the weights of the rules, then which shape of that size.
 static func _draw(s: SimState, pool: Array) -> String:
 	var weights: Array = s.content.rules["bazaar"]["raft_weights"]
-	if weights.is_empty():
-		return pool[s.raft_rng.randi_range(0, pool.size() - 1)]
 	var total: float = 0.0
 	var sizes: Array = range(1, weights.size() + 1).filter(func(cells: int) -> bool:
 		return pool.any(func(type: String) -> bool: return size_of(s.content, type) == cells))

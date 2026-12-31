@@ -255,6 +255,7 @@ func test_undo_the_last_placement() -> void:
 	_settle()
 	check(not _player.tap_button("undo"), "nothing to undo yet")
 	_battle.simulation.state.rafts.assign(["single", "duo", "bend"])
+	_battle.advance(0.0)
 	before = _battle.simulation.state_hash()
 	check(_player.drag_card("raft_bend", Vector2i(4, 4)), "raft card")
 	equal(_battle.simulation.state.rafts_bought, 1, "raft bought")
@@ -326,7 +327,7 @@ func test_raft_turned_and_dragged() -> void:
 	equal(_battle.placement.cells[0].x, _battle.placement.cells[1].x, "upright")
 	_player.press(_cell(Vector2i(5, 4)), false)
 	equal(_battle.simulation.state.rafts_bought, 1, "rafts bought")
-	equal(_battle.simulation.state.gold, 13, "gold")
+	equal(_battle.simulation.state.gold, 12, "gold")
 	equal(_battle.raft_turns.size(), 0, "the next one starts straight")
 	_close()
 
@@ -656,6 +657,7 @@ func test_empty_raft_is_removed_with_its_node() -> void:
 	_battle.start(content_with(), "fjord_01", 1)
 	var s: SimState = _battle.simulation.state
 	_settle()
+	s.rafts[0] = "single"
 	for index: int in s.grid.width * s.grid.height:
 		@warning_ignore("integer_division")
 		var place := Vector2i(index % s.grid.width, index / s.grid.width)

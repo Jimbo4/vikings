@@ -4,15 +4,15 @@
   "raft_hand": 3,
   "raft_same_max": 2,
   "raft_small_cells": 2,
-  "bazaar": { "changes_each_wave": false, "raft_prices": [1, 2, 3, 4], "raft_weights": [], "same_type_price": 0, "potions": { "first_wave": 3, "chance": 0.0 } },
+  "bazaar": { "raft_prices": [2, 3, 4, 5], "raft_weights": [40, 25, 20, 15], "same_type_price": 1, "potions": { "first_wave": 3, "chance": 0.5 } },
   "awake_seconds": 3.0,
   "pace": 0.75,
   "elites": { "first_wave": 2, "chance": 0.35, "longest_gap": 2 },
   "elite_gold": 2,
   "rubies": {
     "easy": { "won": 4, "again": 1 },
-    "medium": { "won": 7, "again": 1 },
-    "hard": { "won": 11, "again": 2 },
+    "medium": { "won": 8, "again": 1 },
+    "hard": { "won": 14, "again": 2 },
     "defeat": 1,
     "defeat_after_wave": 10
   },

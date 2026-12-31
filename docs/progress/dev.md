@@ -21,11 +21,12 @@
 
 **Prima di dire a GM di pubblicare:** serie su x86 con `gh workflow run test.yml --ref main`, poi `gh run watch`; controllare che `headSha` sia il commit candidato.
 
-**In corso, gruppo Y, il bazar** (`docs/m2.md`, D-063), tutto dietro `--next` finché X non è online; le correzioni di X hanno la precedenza.
-1. [x] Regole in `SimBazaar` e `rules.bazaar`: prezzi per quadretti, frequenze per grandezza (misurate 39,7 / 25,8 / 19,8 / 14,6%), posti che cambiano a ogni ondata finita e restano vuoti dopo l'acquisto, niente rincaro a difficile. Senza `--next` sorteggio e prezzi identici a prima.
-2. [x] Prezzo delle torri: +1 per ogni torre dello stesso tipo in campo; sul pannello sale con un salto dorato e la scheda lo spiega.
-3. [x] Pozioni: `data/potions.json`, `SimPotions`, comando `pour`, trascinamento, scheda, disegni di ART (`BazaarPlace`). Scelte: i tappi riaccendono la torre e la liberano da un tentacolo; una pozione inutile è rifiutata senza pagare (Occhio su Ragnarok, torre sott'acqua). Avvio vero con `--next` fatto (livello 1 facile, 20 ondate, tocchi dal sistema): primo nodo comprato, tutte e quattro le pozioni trascinate, anche durante l'ondata. 
-4. [ ] Valori di QA per W e Y. Inseriti: pozioni per due ondate e prezzi 2/2/1/2, danni del Piccolo kraken 18/34/64/114. Mancano i nodi dell'albero e la vita a difficile; poi un avvio vero con `--next`.
+**Gruppi W e Y accesi insieme** (D-058, D-063, D-065; esce come Scoiattolo). `next.json`, `--next`, `TreeScreen`, `coming` e `raft_extra_cost` non esistono più.
+1. [x] Bazar: `SimBazaar`, prezzo delle torri che sale, pozioni (`SimPotions`, `BazaarPlace`). Una pozione inutile è rifiutata senza pagare; i tappi riaccendono la torre e la liberano da un tentacolo.
+2. [x] Albero: `YggdrasilScreen`, `TreeBranches`, `TreePanel`; Ragnarok (`nova`) e Piccolo kraken (`slap`, `in_water`).
+3. [x] Nodi: Clan solo sull'ultimo potenziamento (`Boons.last_upgrade`), Eredità a fine ondata 5 (`SimRunes.wave_over`, campo `wave`).
+4. [x] Salvataggi di Procione: stagione dell'albero 4. Chi aveva due gradi di Mira riceve 1 rubino; chi ne aveva uno non paga la differenza, altrimenti `repair` avrebbe azzerato l'albero a chi non aveva rubini liberi. Provato con salvataggi scritti dal codice e64c984.
+5. [ ] Serie tutta verde (manca `test_style_bot.gd`, di QA: il bot che evita le fusioni compra una runa in bottiglia che si fonde), serie su x86, avvio vero sul commit finale.
 
 **Online (26.12.31 Castoro): gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
@@ -35,14 +36,7 @@
 5. [x] Valori di QA approvati da GM, serie completa e avvio vero. Esce come "26.12.31 Castoro".
 6. [x] Musica (U-10): `MusicPlayer`, quattro brani, volumi separati nella pausa; il pulsante del menù spegne o riaccende tutto. Provata nel browser registrando l'uscita e confrontandola con i brani: cambi entro 13 ms dalla posizione giusta, giro senza stacco, silenzio con la pagina nascosta e ripresa dallo stesso punto.
 
-**In corso, gruppo W** (`docs/m2.md`, D-058; note di ART in `docs/progress/art.md` punto 8). Nulla di visibile finché V non è online.
-1. [x] Ragnarok (`nova`) e Piccolo kraken (`slap`, `in_water`), con testi, pagine dell'Edda, suoni e test. Nascosti da `"coming": true` in `towers.json`. Danni, prezzi dei gradi e Ansuz (carica 35% e 60% più svelta) sono valori di partenza miei. Il kraken colpisce ogni 1,3 s a ogni grado: più svelto, con Laguz e Raidho un colpo su due cadrebbe nel secondo di riposo dopo una spinta (trovato da QA).
-2. [x] Schermata dell'albero (`YggdrasilScreen`, `TreeBranches`, `TreePanel`), **nascosta fino a dopo l'uscita di X**: i dati nuovi sono in `data/next.json` e valgono solo con `--next` (gioco, `play.gd`, `shoot.gd`; `Content.has_next`). Test in `tests/unit/test_next.gd`. Il nodo del danno (`damage`) c'è già.
-   **Per accenderla:** riportare `next.json` nei file veri e cancellarlo con `Content.has_next`, cancellare `tree_screen.gd`, aggiornare i test dell'albero, dire nella pagina di Ansuz che accorcia la carica di Ragnarok, chiamare "Scosse e lampi" la voce `ui.shake` (spenta attenua il bianco).
-   Scelta mia: `hard_hitting` ha un grado solo, 3 rubini, +10% di danno. Con due gradi da 3, come i puntini nella scena di ART, l'albero costerebbe 79 e i rubini sono 78.
-3. [x] Rubini 4/8/14 in `next.json` e differenza a chi ha già vinto: `Progress` ricorda quanto ha pagato ogni prima vittoria (`paid`, senza il campo valgono 4/7/11) e `settle` versa solo ciò che manca, con un avviso nel menù. Provato con un salvataggio fatto dal codice di Castoro (6f1b7c9): 27 rubini diventano 31, una volta sola, e i 7 nodi restano. Manca l'avviso a QA per il giro di W, dopo X.
-
-**Prossimo passo:** aspettare i valori di QA per W e Y; quando GM li approva, accendere insieme albero e bazar (gruppo W, passo 2: `next.json` si riporta nei file veri; con il bazar spariscono `raft_extra_cost`, il ramo senza `changes_each_wave` e quello con `raft_weights` vuoto). Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
+**Prossimo passo:** quando QA consegna `style_bot.gd`, serie, `gh workflow run test.yml --ref main`, avvio vero, poi il commit a GM.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
@@ -80,7 +74,7 @@
 - Immersione: campo `dive` di nemici ed élite, `src/sim/sim_diving.gd`. Fulmini e schegge delle rune rispettano l'acqua; un colpo già partito arriva comunque; il fuoco addosso continua anche sotto.
 - Runa errante: una volta per pausa una runa torna dalla torre alla sacca (tocco sulle rune nel pannello della torre), poi si trascina dove si vuole.
 - Yggdrasil: `after` in `yggdrasil.json` dice chi scopre un nodo (`WorldTree.is_known`), i posti sono in `TreeScreen.PLACES` a 585 e si avvicinano sugli schermi bassi.
-- `TREE_SEASON` in `src/app/save_game.gd`: alzarlo restituisce una volta tutti i rubini spesi.
+- `TREE_SEASON` in `src/app/save_game.gd`: si alza quando cambiano prezzi o gradi dei nodi; `WorldTree.renew` converte gli alberi della stagione prima, i più vecchi riavono tutti i rubini.
 - Difficoltà e durata: misure in `qa/reports/m2-group-r.md`, valori decisi in D-040.
 - Torri di un livello: `towers` (da subito); quelle dei Guardiani le estrae `Loadout.entrust` dal seme, tra tutte le possedute. `guardian.answers` nel livello e `answers` nella torre dicono a quale quota rispondono; `ContentChecks` rifiuta volanti e immersioni prima della risposta (`SimWaves.threat_from`).
 - Rotte: `src/sim/sim_routes.gd` trova i modi diversi di passare intorno a ogni isola (zattere e lastre comprese, al massimo 6 isole), `SimGrid.ways` li tiene pronti, `SimWaves._choose_way` li sorteggia. Un nemico tiene la sua rotta (`enemy.way`) fino in fondo. `Simulation.routes()` le dà tutte, la più breve per prima.

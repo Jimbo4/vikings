@@ -210,62 +210,6 @@ func _check_buttons(step: String) -> void:
 		check(minf(rect.size.x, rect.size.y) >= UiKit.TOUCH, "%s at %s: small %s" % [step, _screen.size, rect])
 
 
-## Rubies and nodes, without playing for them.
-func _grow(rubies: int, nodes: Array[String]) -> WorldTree:
-	_battle.save.progress.rubies = rubies
-	for id: String in nodes:
-		check(_battle.save.tree.buy(Content.load_default(), id), "cannot buy " + id)
-	return _battle.save.tree
-
-
-func test_yggdrasil_grows_from_one_point() -> void:
-	for size: Vector2i in SIZES:
-		_open(size)
-		var tree: WorldTree = _grow(14, [])
-		_tap(tr("ui.yggdrasil"))
-		check(_battle._cover is TreeScreen, "the tree")
-		check(not _player.tap_button("tree/node_laguz"), "only one point")
-		check(_player.has_text(tr("ui.touch_a_node")) and not _player.tap_button("buy"), "nothing is chosen")
-		_tap("tree/node_nest_egg")
-		_tap("tree/node_nest_egg")
-		check(_player.has_text(tr("node.nest_egg.effect")) and tree.loadout.nodes.is_empty(), "touches only explain")
-		_tap("buy")
-		check(tree.loadout.nodes.has("nest_egg") and _player.has_text(tr("ui.touch_a_node")), "bought, and nothing is chosen again")
-		check(not _player.tap_button("buy"), "no second purchase in the same place")
-		check(not _player.tap_button("tree/node_laguz"), "the lines are still running")
-		_player.play(TreeScreen.REVEAL_SECONDS + 0.1)
-		check(not _player.tap_button("tree/node_harpoon"), "after the war horn")
-		_check_buttons("tree")
-		for id: String in ["laguz", "heritage"]:
-			_tap("tree/node_" + id)
-			_check_buttons("tree")
-			_tap("buy")
-			_player.play(TreeScreen.REVEAL_SECONDS + 0.1)
-		equal(tree.loadout.nodes, {"nest_egg": 1, "laguz": 1, "heritage": 1} as Dictionary[String, int], "one at a time")
-		_tap("tree/node_heritage")
-		_tap(tr("rune.kenaz.name"))
-		equal(tree.loadout.first_rune, "isa", "the next rune")
-		_tap("tree/node_war_horn")
-		_tap("buy")
-		_tap("tree/node_sacred_oak")
-		_tap("buy")
-		check(_player.has_text(tr("ratatoskr.poor")) and not tree.loadout.nodes.has("sacred_oak"), "too poor")
-		_tap("back")
-		check(_battle._cover is TitleScreen, "back to the title")
-		_close()
-
-
-func test_texts_of_the_tree_fit() -> void:
-	var content: Content = Content.load_default()
-	for language: String in ["it", "en"]:
-		TranslationServer.set_locale(language)
-		for id: String in content.yggdrasil:
-			var effect: int = UiKit.line_count(tr("node.%s.effect" % id), TreeScreen.TEXT.size.x)
-			for said: String in ["node.%s.line" % id, "ratatoskr.poor"]:
-				check(effect + UiKit.line_count(tr(said), TreeScreen.TEXT.size.x) <= 3, "%s: %s with %s" % [language, id, said])
-	TranslationServer.set_locale("it")
-
-
 func test_next_difficulty_starts_right_after_a_victory() -> void:
 	_open()
 	_tap(tr("ui.levels"))

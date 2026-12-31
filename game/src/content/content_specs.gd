@@ -67,12 +67,10 @@ static func _rules() -> Dictionary:
 		# A tower that has been out of action cannot be put out again for this long.
 		"awake_seconds": S.num(0.0, 60.0),
 		"bazaar": S.object({
-			# Bought or not, the places change when a wave is over; otherwise only the one bought does.
-			"changes_each_wave": S.flag(),
 			# For a raft of one cell, of two and so on.
 			"raft_prices": S.list(S.integer(), 1, 16),
-			# How often each size comes; none for every shape alike.
-			"raft_weights": S.list(S.num(0.0, 100.0), 0, 16),
+			# How often each size comes.
+			"raft_weights": S.list(S.num(0.0, 100.0), 1, 16),
 			# More coins for each tower of the same type in the field.
 			"same_type_price": S.integer(0, 20),
 			# In the last place, at most one for each wave.
@@ -136,7 +134,6 @@ static func _tower() -> Dictionary:
 		# It stands in the water, and shuts its cell like a raft.
 		"in_water": [S.flag(), false],
 		# Finished but not in the game yet: no match, page or count has it.
-		"coming": [S.flag(), false],
 	})
 
 
@@ -364,7 +361,6 @@ static func _difficulties(wave: Dictionary) -> Array:
 		"gold": [S.integer(), Difficulty.SAME["gold"]],
 		"hp_factor": [S.num(0.1, 10.0), Difficulty.SAME["hp_factor"]],
 		"thin_groups_from": [S.integer(2, 200), Difficulty.SAME["thin_groups_from"]],
-		"raft_extra_cost": [S.integer(), Difficulty.SAME["raft_extra_cost"]],
 		"final_waves": [S.list(wave, 0, 20), Difficulty.SAME["final_waves"]],
 		"shape": [S.text(), Difficulty.SAME["shape"]],
 		"guardians": [S.list(_guardian({"wave": S.integer(1, 20)}), 0, 20), Difficulty.SAME["guardians"]],
@@ -388,11 +384,12 @@ static func _node() -> Dictionary:
 		"full_refund": {},
 		"reach": {"share": S.num(0.0, 1.0)},
 		"damage": {"share": S.num(0.0, 1.0)},
-		# Coins off every upgrade.
+		# Coins off the last upgrade of every tower.
 		"clan": {"discount": S.integer(1, 10)},
 		"offer": amount,
 		"reroll": amount,
-		"start_rune": {},
+		# When this wave is over.
+		"start_rune": {"wave": S.integer(1, 100)},
 		"take_rune": {},
 		"elite_gold": amount,
 		"gaze": {"slow": S.num(0.0, 0.5)},

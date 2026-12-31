@@ -1,15 +1,11 @@
 extends TestCase
-## D-063, with the values still to come: prices, sizes and the places that change after each wave.
+## D-063: prices, sizes and the places that change after each wave.
 
 const TOWER := Vector2i(1, 1)
 
 
-static func _next() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string("res://data/next.json"))["rules.bazaar"]
-
-
 func _match(match_seed: int = 1, changes: Dictionary = {}) -> Simulation:
-	var content: Content = content_with({"rules.bazaar": _next()}.merged(changes))
+	var content: Content = content_with(changes)
 	equal(Array(content.errors), [], "content")
 	var simulation := Simulation.new(content, TEST_LEVEL, match_seed)
 	simulation.state.gold = 100
@@ -29,9 +25,7 @@ func _end_wave(simulation: Simulation) -> void:
 
 
 func test_prices_by_size_at_every_difficulty() -> void:
-	Content.has_next = true
 	var content: Content = Content.load_default()
-	Content.has_next = false
 	for difficulty: String in Difficulty.ALL:
 		var simulation := Simulation.new(content, "fjord_01", 1, {"difficulty": difficulty})
 		simulation.state.rafts.assign(["single", "duo", "trio", "square"])
@@ -241,7 +235,6 @@ func test_a_potion_that_would_do_nothing_is_not_sold() -> void:
 
 ## Dragged from its place onto a tower, also during a wave; elsewhere it goes back.
 func test_a_potion_on_screen() -> void:
-	Content.has_next = true
 	for size: Vector2i in [Vector2i(270, 480), Vector2i(270, 585)]:
 		var view := SubViewport.new()
 		view.size = size
@@ -276,4 +269,3 @@ func test_a_potion_on_screen() -> void:
 			seen.append(battle._field.actors.potion_tint(s.towers[0]).a)
 		check(seen.min() >= 0.5 and seen.min() < 0.8 and seen.count(1.0) >= 9, "%s: it fades and comes back in the last wave, %s" % [size, seen])
 		view.free()
-	Content.has_next = false

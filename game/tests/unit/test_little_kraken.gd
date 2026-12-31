@@ -90,13 +90,3 @@ func test_tentacles_and_beavers_leave_it_alone() -> void:
 	check(SimTentacles.rise(lab.state, tentacle, Vector2(4.5, 4.5), INF) and tentacle.holds.type == "spearman", "somebody else")
 	var beaver: Enemy = Laboratory.add_enemy(lab, "king_beaver", Vector2(4.5, 2.5), {"hp": 1.0e6})
 	equal(SimActs.shortest_way(lab.state, beaver)[SimGrid.index(Vector2i(4, 6))], SimGrid.UNREACHABLE, "not to be eaten")
-
-
-## Until their turn comes: no draw, no page, no count.
-func test_what_is_to_come_is_nowhere() -> void:
-	var content: Content = content_with()
-	for type: String in content.towers:
-		if not content.towers[type]["coming"]:
-			continue
-		check(not content.towers_in_play().has(type) and not Loadout.new().owned(content, "tower").has(type), type)
-		check(not EddaScreen.entries(content).has(["tower", type]), type + ": no page")

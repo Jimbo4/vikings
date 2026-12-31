@@ -39,8 +39,6 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 			s.hand.append(wave["guardian"]["unlocks"])
 	s.rune_pool = s.loadout.owned(content, "rune")
 	s.rerolls = s.boons.rerolls
-	if s.boons.first_rune != "":
-		s.runes.append(s.boons.first_rune)
 	s.raft_rng.seed = hash([match_seed, "rafts"])
 	SimBazaar.fill(s)
 	SimRunes.plan(s)

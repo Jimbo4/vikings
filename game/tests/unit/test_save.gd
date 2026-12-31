@@ -150,7 +150,7 @@ func test_rubies_are_paid_once() -> void:
 	equal(_reasons(progress.finish(_finished(true, 10))), ["again"], "then only the small prize, however good")
 	equal(progress.rubies, 1 + 4 + 1, "rubies at easy")
 	equal(_reasons(progress.finish(_finished(true, 10, 20, Difficulty.HARD))), ["won"], "every difficulty has its own")
-	equal(progress.rubies, 6 + 11, "rubies at hard")
+	equal(progress.rubies, 6 + 14, "rubies at hard")
 
 
 func test_difficulties_and_levels_open_in_order() -> void:

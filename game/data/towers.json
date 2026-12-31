@@ -111,7 +111,6 @@
   },
   "ragnarok": {
     "cost": 18,
-    "coming": true,
     "attack": { "targets": ["floating", "submerged", "flying"], "delivery": "nova", "flight_time": 0.6 },
     "grades": [
       { "cost": 0, "damage": 120, "cooldown": 18.75 },
@@ -122,7 +121,6 @@
   },
   "little_kraken": {
     "cost": 6,
-    "coming": true,
     "in_water": true,
     "answers": ["submerged"],
     "attack": { "targets": ["floating", "submerged"], "delivery": "slap", "flight_time": 0.1, "area": 0.8 },

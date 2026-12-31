@@ -13,8 +13,8 @@ var elite_gold: int = 0
 var reach: float = 1.0
 ## Multiplies the damage of the towers, fire included.
 var damage: float = 1.0
-## Coins off every upgrade.
-var upgrade_discount: int = 0
+## Coins off the last upgrade of every tower.
+var last_upgrade: int = 0
 ## More slowdown from the stare of the idols, more jumps of the bolts of the totems.
 var gaze: float = 0.0
 var sparks: int = 0
@@ -23,8 +23,9 @@ var take_rune := false
 ## Runes on offer beyond two, and how many times the offer can be changed.
 var offer_extra: int = 0
 var rerolls: int = 0
-## Rune to inscribe before the first wave.
+## Rune chosen by the player, and the wave after which it comes.
 var first_rune: String = ""
+var first_rune_wave: int = 0
 var raft_hand: int = 0
 ## Share of its price that a raft gives back; 0 when it cannot be removed.
 var raft_refund: float = 0.0
@@ -55,7 +56,7 @@ func _add(content: Content, loadout: Loadout, node: Dictionary, grade: int) -> v
 		"damage":
 			damage += node["share"] * grade
 		"clan":
-			upgrade_discount += node["discount"]
+			last_upgrade += node["discount"]
 		"offer":
 			offer_extra += node["amount"]
 		"reroll":
@@ -70,6 +71,7 @@ func _add(content: Content, loadout: Loadout, node: Dictionary, grade: int) -> v
 			sparks += node["amount"]
 		"start_rune":
 			first_rune = loadout.rune_choice(content)
+			first_rune_wave = node["wave"]
 		"raft_hand":
 			raft_hand += node["amount"]
 		"raft_refund":

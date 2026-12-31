@@ -14,14 +14,13 @@ const ALL: Array[String] = [EASY, MEDIUM, HARD]
 ## for none; "final_waves" replaces as many waves at the end of the level; "shape" is the
 ## one of shapes.json that gives its health to every wave, empty to keep it; "guardians"
 ## take the place of those of their "wave", from 1.
-const SAME: Dictionary = {"gold": -1, "hp_factor": 1.0, "thin_groups_from": 0, "raft_extra_cost": 0, "final_waves": [], "shape": "", "guardians": []}
+const SAME: Dictionary = {"gold": -1, "hp_factor": 1.0, "thin_groups_from": 0, "final_waves": [], "shape": "", "guardians": []}
 
 
 static func apply(level: Dictionary, difficulty: String, shapes: Dictionary) -> Dictionary:
 	var changes: Dictionary = level["difficulties"][difficulty]
 	var result: Dictionary = level.duplicate(true)
 	result.erase("difficulties")
-	result["raft_extra_cost"] = changes["raft_extra_cost"]
 	if changes["gold"] >= 0:
 		result["gold"] = changes["gold"]
 	var waves: Array = result["waves"]

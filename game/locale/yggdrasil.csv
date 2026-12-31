@@ -15,16 +15,16 @@ node.harpoon.name,Harpoon,Arpione
 node.harpoon.effect,Pierces in a line and drags enemies back.,Trafigge in linea retta e trascina indietro.
 node.harpoon.line,For those who hate goodbyes.,Per chi non sopporta gli addii.
 node.foundations.name,Foundations,Fondamenta
-node.foundations.effect,The first tower of every level costs 2 coins less.,La prima torre di ogni livello costa 2 monete in meno.
+node.foundations.effect,The first tower of every level costs 1 coin less.,La prima torre di ogni livello costa 1 moneta in meno.
 node.foundations.line,The first acorn is always on the house.,La prima ghianda la offre la casa.
 node.master_axeman.name,Master Axeman,Mastro d'ascia
 node.master_axeman.effect,Selling between waves gives everything back.,Vendere tra un'ondata e l'altra rimborsa tutto.
 node.master_axeman.line,Changing your mind is an art. I'm a master.,Cambiare idea è un'arte. Io sono un maestro.
 node.aim.name,Aim,Mira
-node.aim.effect,Towers reach 5% farther per grade.,Le torri arrivano il 5% più lontano per grado.
+node.aim.effect,Towers reach 5% farther.,Le torri arrivano il 5% più lontano.
 node.aim.line,I hit an eagle with a nut from here. Twice.,Da qui ho colpito un'aquila con una noce. Due volte.
 node.big_clan.name,Big Clan,Clan numeroso
-node.big_clan.effect,Every upgrade costs 1 coin less.,Ogni potenziamento costa 1 moneta in meno.
+node.big_clan.effect,The last upgrade of every tower costs 3 coins less.,L'ultimo potenziamento di ogni torre costa 3 monete in meno.
 node.big_clan.line,I have 43 cousins. Ask me about dinner.,Ho 43 cugini. Chiedimi delle cene.
 node.laguz.name,Laguz,Laguz
 node.laguz.effect,Elites can also carry the water rune.,Gli élite possono portare anche la runa dell'acqua.
@@ -33,7 +33,7 @@ node.wandering_rune.name,Wandering Rune,Runa errante
 node.wandering_rune.effect,"Between waves, one rune can go back from a tower into the bag.","Tra un'ondata e l'altra, una runa può tornare da una torre alla sacca."
 node.wandering_rune.line,I run up and down all day. Nobody made me a rune.,Corro su e giù tutto il giorno. A me nessuna runa.
 node.rich_prey.name,Rich Prey,Preda ricca
-node.rich_prey.effect,Every elite leaves 2 more coins.,Ogni élite lascia 2 monete in più.
+node.rich_prey.effect,Every elite leaves 1 more coin.,Ogni élite lascia 1 moneta in più.
 node.rich_prey.line,The bigger they are the more pockets they have.,"Più sono grossi, più tasche hanno."
 node.odins_eye.name,Odin's Eye,Occhio di Odino
 node.odins_eye.effect,When a rune falls you choose one of two.,Quando cade una runa ne scegli una tra due.
@@ -42,7 +42,7 @@ node.second_thoughts.name,Second Thoughts,Ripensamento
 node.second_thoughts.effect,Once per level you change the rune of the next elite.,Una volta per livello cambi la runa del prossimo élite.
 node.second_thoughts.line,"No, wait. Yes. No. Yes, buy it.","No, aspetta. Sì. No. Sì, compralo."
 node.heritage.name,Heritage,Eredità
-node.heritage.effect,Start every level with a rune of your choice.,Inizi ogni livello con una runa a tua scelta.
+node.heritage.effect,After wave 5 you receive a rune of your choice.,Dopo l'ondata 5 ricevi una runa a tua scelta.
 node.heritage.line,My grandfather left me a grudge. You get a rune.,Mio nonno mi ha lasciato un rancore. A te una runa.
 node.nest_egg.name,Nest Egg,Tesoretto
 node.nest_egg.effect,Start with 1 more coin per grade.,Inizi con 1 moneta in più per grado.
@@ -61,7 +61,7 @@ node.restless_waters.effect,Reactions on the water last longer.,Le reazioni sull
 node.restless_waters.line,I can't swim. I just wanted to say it.,Non so nuotare. Ci tenevo a dirlo.
 ratatoskr.poor,Come back when you're richer. I'll be here. I live here.,Torna quando sei più ricco. Mi trovi qui. Ci abito.
 node.hard_hitting.name,Hard Hits,Colpi duri
-node.hard_hitting.effect,Towers deal 10% more damage.,Le torri fanno il 10% di danni in più.
+node.hard_hitting.effect,Towers deal 6% more damage.,Le torri fanno il 6% di danni in più.
 node.hard_hitting.line,I threw an acorn at a troll. Now it's a pebble.,Ho tirato una ghianda a un troll. Adesso è un sassolino.
 node.ragnarok.name,Ragnarok,Ragnarok
 node.ragnarok.effect,"A tower that charges for long, then hits everyone.","Una torre che carica a lungo, poi colpisce tutti."
