@@ -55,6 +55,9 @@ func _explain_tower(type: String, cost: int) -> void:
 	var marks: float = LEFT + UiKit.text_width(title.to_upper(), UiKit.SAGA) + 10.0
 	LayerMarks.create(_page, Vector2(marks + (layers.size() - 1) * LayerMarks.STEP / 2.0, 12), layers)
 	var y: float = _write(24.0, tr("tower.%s.desc" % type)) + 6.0
+	var more: int = s.content.rules["bazaar"]["same_type_price"]
+	if more > 0:
+		y = _write(y, tr("ui.same_type_price").format({"more": more})) + 6.0
 	var profile: ShotProfile = ShotProfile.build(s.content, type, 1, [] as Array[String], s.boons)
 	var values: Dictionary = {"damage": UiKit.number(roundf(profile.damage)), "cooldown": RealTime.text(s.content, "cooldown", data["grades"][0]["cooldown"]), "range": RealTime.reach(profile.attack_range)}
 	for value: String in NUMBERS:

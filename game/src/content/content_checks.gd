@@ -160,8 +160,12 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 		kinds[raft] = true
 	if not kinds.is_empty() and kinds.size() * content.rules["raft_same_max"] < content.rules["raft_hand"]:
 		errors.append("%s.rafts: too few shapes to fill a hand of %d" % [path, content.rules["raft_hand"]])
-	if not kinds.is_empty() and not level["rafts"].any(func(raft: String) -> bool: return SimCommands.is_small_raft(content, raft)):
+	if not kinds.is_empty() and not level["rafts"].any(func(raft: String) -> bool: return SimBazaar.is_small(content, raft)):
 		errors.append("%s.rafts: at least one of %d cells or less is needed" % [path, content.rules["raft_small_cells"]])
+	for raft: String in kinds:
+		var weights: Array = content.rules["bazaar"]["raft_weights"]
+		if content.rafts.has(raft) and (SimBazaar.size_of(content, raft) > content.rules["bazaar"]["raft_prices"].size() or (not weights.is_empty() and SimBazaar.size_of(content, raft) > weights.size())):
+			errors.append("%s.rafts: \"%s\" has no price or no weight for its size" % [path, raft])
 	var visitor: Dictionary = level["visitor"]
 	if not visitor.is_empty():
 		_reference(content.enemies, visitor["enemy"], path + ".visitor", "enemy", errors)

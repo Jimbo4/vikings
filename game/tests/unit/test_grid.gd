@@ -145,7 +145,7 @@ func test_a_small_raft_is_always_in_hand() -> void:
 				# The small one goes first: the worst case.
 				var bought: int = s.rafts.find_custom(func(type: String) -> bool: return content.rafts[type]["cells"].size() <= 2) if turn % 2 == 0 else turn % s.rafts.size()
 				s.rafts.remove_at(bought)
-				SimCommands.fill_raft_hand(s, bought)
+				SimBazaar.fill(s, bought)
 	equal(shapes.size(), content.rafts.size(), "every shape still comes")
 
 

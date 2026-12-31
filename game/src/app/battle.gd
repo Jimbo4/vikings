@@ -296,6 +296,9 @@ func _show_event(event: Dictionary) -> void:
 		"placement_undone":
 			if event["raft"]:
 				_field.terrain.refresh()
+		"bazaar_changed":
+			raft_turns.clear()
+			_panels.home.change_places()
 		"ice_cracking":
 			notify(tr("ui.ice_cracking"))
 		"entry_opened":

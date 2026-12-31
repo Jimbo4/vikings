@@ -155,6 +155,7 @@ static func check_progress(s: SimState) -> void:
 	else:
 		s.phase = SimState.PHASE_INTERMISSION
 		SimIce.wave_over(s)
+		SimBazaar.wave_over(s)
 		SimEntries.announce(s)
 
 

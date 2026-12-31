@@ -42,7 +42,7 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 	if s.boons.first_rune != "":
 		s.runes.append(s.boons.first_rune)
 	s.raft_rng.seed = hash([match_seed, "rafts"])
-	SimCommands.fill_raft_hand(s)
+	SimBazaar.fill(s)
 	SimRunes.plan(s)
 	SimVisitor.plan(s)
 	state = s
@@ -153,7 +153,7 @@ func routes() -> Array[Array]:
 
 ## Price of a raft in the hand.
 func raft_cost(raft: int) -> int:
-	return SimCommands.raft_cost(state, raft)
+	return SimBazaar.raft_cost(state, raft)
 
 
 ## Waves before the slab of ice over this cell melts, or forms again; 0 where there is none.
@@ -172,7 +172,7 @@ func is_melted(cell: Vector2i) -> bool:
 func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
 	var error: String = check({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
 	var cells: Array[Vector2i] = []
-	if raft >= 0 and raft < state.rafts.size():
+	if raft >= 0 and raft < state.rafts.size() and state.rafts[raft] != SimBazaar.EMPTY:
 		cells = SimCommands.raft_cells(state, raft, cell, rotation)
 	var after: Array[Array] = []
 	if error == "":
@@ -188,7 +188,7 @@ func raft_refund(cell: Vector2i) -> int:
 
 
 func build_cost(tower_type: String) -> int:
-	return SimCommands.build_cost(state, tower_type)
+	return SimBazaar.build_cost(state, tower_type)
 
 
 ## Price of the next grade, or -1 at the top grade.

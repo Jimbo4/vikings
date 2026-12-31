@@ -17,6 +17,11 @@
 4. [x] D-062: il Lupetto ulula quando viene sconfitto (campo `howl`, `SimState.howls`), torri riaccese al sicuro per 3 s (`Tower.can_go_out`), lupo con `first` e in coda alle barche davanti a lui (campo `follows` dei gruppi: stesso ingresso, attesa contata dall'ultima), morti per terzo di percorso in `stats.kills_by_third` di `play.gd`, galleggianti e volanti separati.
 5. [ ] Misura di QA, valori approvati, avvio vero.
 
+**In corso, gruppo Y, il bazar** (`docs/m2.md`, D-063), tutto dietro `--next` finché X non è online; le correzioni di X hanno la precedenza.
+1. [x] Regole in `SimBazaar` e `rules.bazaar`: prezzi per quadretti, frequenze per grandezza (misurate 39,7 / 25,8 / 19,8 / 14,6%), posti che cambiano a ogni ondata finita e restano vuoti dopo l'acquisto, niente rincaro a difficile. Senza `--next` sorteggio e prezzi identici a prima.
+2. [x] Prezzo delle torri: +1 per ogni torre dello stesso tipo in campo; sul pannello sale con un salto dorato e la scheda lo spiega. Manca il posto vuoto di ART ("?" e bandierina).
+3. [ ] Pozioni: dati, regole, trascinamento, poi disegni di ART; avviso a QA per il giro di W e Y insieme.
+
 **Online (26.12.31 Castoro): gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
 2. [x] Re Castoro: campo `gnaws`, `SimActs.shortest_way` (zattere vuote come acqua, sempre la strada più breve: così si sa dove passa), `TerrainView.show_gnawed`. Guardato nel livello 1.

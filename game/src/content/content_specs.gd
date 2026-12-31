@@ -58,7 +58,16 @@ static func _rules() -> Dictionary:
 		"raft_small_cells": S.integer(1, 16),
 		# A tower that has been out of action cannot be put out again for this long.
 		"awake_seconds": S.num(0.0, 60.0),
-		"raft_cell_cost": S.integer(),
+		"bazaar": S.object({
+			# Bought or not, the places change when a wave is over; otherwise only the one bought does.
+			"changes_each_wave": S.flag(),
+			# For a raft of one cell, of two and so on.
+			"raft_prices": S.list(S.integer(), 1, 16),
+			# How often each size comes; none for every shape alike.
+			"raft_weights": S.list(S.num(0.0, 100.0), 0, 16),
+			# More coins for each tower of the same type in the field.
+			"same_type_price": S.integer(0, 20),
+		}),
 		# Seconds of a match in a real second at normal speed. Every other value is in
 		# seconds of the match.
 		"pace": S.num(0.1, 2.0),

@@ -224,6 +224,7 @@ ui.touch_a_node,Touch a point to see what it does,Tocca un punto per vedere cosa
 ui.buy,Buy,Compra
 ui.prizes_raised,Victories pay more now: +{rubies} rubies for you,Le vittorie ora valgono di più: +{rubies} rubini
 ui.at_once,At once,Subito
+ui.same_type_price,"Costs {more} more for each one already in the field.","Costa {more} in più per ognuna già in campo."
 ui.raft,Raft,Zattera
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
 ui.slab,Ice slab,Lastra

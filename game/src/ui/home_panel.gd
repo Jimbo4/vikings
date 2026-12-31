@@ -7,7 +7,15 @@ extends Control
 const SHOP_TOP := 20.0
 const TOWERS := Rect2(0, 53, BattleLayout.WIDTH, BattleLayout.PANEL_HEIGHT - 53.0)
 ## Width of a raft card, narrower with a fourth raft.
+const RAFT_Y := 16.0
 const RAFT_WIDTHS: Dictionary = {3: 36.0, 4: 32.0}
+## New shapes come down into their places one after the other.
+const CHANGE_SECONDS := 0.18
+const CHANGE_STEP := 0.09
+const CHANGE_DROP := 10.0
+## A price that has gone up jumps, in gold.
+const RISE_SECONDS := 0.45
+const RISE_HEIGHT := 5.0
 const WAVE := Rect2(211, 0, 56, UiKit.TOUCH)
 
 var _battle: Battle
@@ -23,6 +31,9 @@ var _prices: Array[Control] = []
 var _parties: Dictionary[String, float] = {}
 ## What each price row shows, to rebuild it only when it changes.
 var _shown: Array = []
+## Real time of the last change of the places, and of the last rise of each price.
+var _changed_at: float = -INF
+var _risen_at: Dictionary[int, float] = {}
 var _bag := RuneBag.new()
 
 
@@ -48,7 +59,7 @@ func setup(battle: Battle) -> void:
 	for i: int in s.rafts.size():
 		var raft: Button = UiKit.button(_shop, Rect2(i * raft_width, 0, raft_width, UiKit.TOUCH), Callable())
 		raft.button_down.connect(battle.hold_raft.bind(i))
-		Icon.create(raft, Vector2(14, 16), "")
+		Icon.create(raft, Vector2(14, RAFT_Y), "")
 		UiKit.title(raft, Vector2(raft_width - 9.0, 13))
 		_rafts.append(raft)
 	var bag_left: float = s.rafts.size() * raft_width + 2.0
@@ -78,11 +89,18 @@ func refresh() -> void:
 	_bag.refresh()
 	for i: int in _rafts.size():
 		var cost: int = simulation.raft_cost(i)
+		var age: float = _battle.real_clock - _changed_at - i * CHANGE_STEP
+		var is_there: bool = s.rafts[i] != SimBazaar.EMPTY and age >= 0.0
+		_rafts[i].disabled = not is_there
+		_rafts[i].get_child(1).visible = is_there
+		_rafts[i].get_child(0).visible = is_there and not _battle.dragged.is_from_card("", i)
+		if not is_there:
+			continue
+		_rafts[i].get_child(0).position.y = RAFT_Y - roundf(CHANGE_DROP * (1.0 - minf(age / CHANGE_SECONDS, 1.0)))
 		_rafts[i].get_child(0).symbol = ("slab_" if s.level["raft_waves"] > 0 else "raft_") + s.rafts[i]
 		_rafts[i].get_child(1).text = str(cost)
 		_rafts[i].get_child(0).rotation_degrees = 90.0 * _battle.raft_turns.get(i, 0)
 		UiKit.dim(_rafts[i], s.has_enemies() or s.towers.is_empty() or s.gold < cost)
-		_rafts[i].get_child(0).visible = not _battle.dragged.is_from_card("", i)
 	for i: int in _towers.size():
 		var type: String = _towers[i].type
 		var cost: int = simulation.build_cost(type)
@@ -90,12 +108,27 @@ func refresh() -> void:
 			continue
 		var shown: Array = ["price", cost]
 		if _shown[i] != shown:
+			if _shown[i] is Array and _shown[i][0] == "price" and cost > _shown[i][1]:
+				_risen_at[i] = _battle.real_clock
 			_shown[i] = shown
 			_towers[i].show_price(_prices[i], cost, s.content.towers[type]["attack"]["targets"])
+		_show_rise(i)
 		var must_wait: bool = s.content.towers[type]["in_water"] and s.has_enemies()
 		UiKit.dim(_towers[i], s.gold < cost or must_wait)
 		_towers[i].show_figure(not _battle.dragged.is_from_card(type, -1))
 	_refresh_wave()
+
+
+## All the places of the shop have something new.
+func change_places() -> void:
+	_changed_at = _battle.real_clock
+
+
+func _show_rise(index: int) -> void:
+	var progress: float = (_battle.real_clock - _risen_at.get(index, -INF)) / RISE_SECONDS
+	var is_rising: bool = progress < 1.0
+	_prices[index].position.y = -roundf(RISE_HEIGHT * sin(PI * progress)) if is_rising else 0.0
+	_prices[index].modulate = Palette.GOLD if is_rising else Color.WHITE
 
 
 ## Where the card of a piece is, for the piece that goes back to it.

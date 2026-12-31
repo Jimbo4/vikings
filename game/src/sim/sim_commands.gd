@@ -114,7 +114,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.emit("tower_sold", {"tower": tower.id, "gold": refund})
 		"place_raft":
 			var cells: Array[Vector2i] = raft_cells(s, command["raft"], command["cell"], command["rotation"])
-			var cost: int = raft_cost(s, command["raft"])
+			var cost: int = SimBazaar.raft_cost(s, command["raft"])
 			s.gold -= cost
 			s.stats.gold_spent += cost
 			s.last_placement = {"raft": command["raft"], "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost}
@@ -123,8 +123,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 				s.slabs[s.rafts_bought] = s.level["raft_waves"]
 			s.rafts_bought += 1
 			s.raft_costs.append(cost)
-			s.rafts.remove_at(command["raft"])
-			fill_raft_hand(s, command["raft"])
+			SimBazaar.take_raft(s, command["raft"])
 			s.emit("raft_placed", {"raft": command["raft"], "cells": cells, "gold": cost, "melts": s.level["raft_waves"] > 0})
 		"inscribe":
 			SimRunes.inscribe(s, command)
@@ -186,13 +185,6 @@ static func _undo(s: SimState) -> void:
 	s.emit("placement_undone", {"raft": last.has("raft"), "gold": gold})
 
 
-## The same for every copy (D-048), less for the first tower with its node.
-static func build_cost(s: SimState, type: String) -> int:
-	var cost: int = s.content.towers[type]["cost"]
-	var is_first: bool = s.stats.towers_built.values().all(func(count: int) -> bool: return count == 0)
-	return maxi(cost - s.boons.first_tower, 1) if is_first else cost
-
-
 static func upgrade_cost(s: SimState, tower: Tower) -> int:
 	return maxi(s.content.towers[tower.type]["grades"][tower.grade]["cost"] - s.boons.upgrade_discount, 1)
 
@@ -201,30 +193,6 @@ static func sell_value(s: SimState, tower: Tower) -> int:
 	if s.boons.full_refund and not s.has_enemies():
 		return tower.invested
 	return floori(tower.invested * s.content.rules["sell_refund"])
-
-
-## Price of a raft in the hand: the same for every cell, always, plus what the
-## difficulty adds to each raft.
-static func raft_cost(s: SimState, raft: int) -> int:
-	return s.content.rafts[s.rafts[raft]]["cells"].size() * s.content.rules["raft_cell_cost"] + s.level["raft_extra_cost"]
-
-
-static func is_small_raft(content: Content, type: String) -> bool:
-	return content.rafts.has(type) and content.rafts[type]["cells"].size() <= content.rules["raft_small_cells"]
-
-
-## Draws the missing shapes; new ones go to `position`, or to the end. The last one is
-## small when no other is.
-static func fill_raft_hand(s: SimState, position: int = -1) -> void:
-	var full: int = s.content.rules["raft_hand"] + s.boons.raft_hand
-	while s.rafts.size() < full:
-		var needs_small: bool = s.rafts.size() == full - 1 and not s.rafts.any(func(type: String) -> bool: return is_small_raft(s.content, type))
-		var pool: Array = s.level["rafts"].filter(func(type: String) -> bool:
-			return s.rafts.count(type) < s.content.rules["raft_same_max"] and (not needs_small or is_small_raft(s.content, type)))
-		if pool.is_empty():
-			return
-		var type: String = pool[s.raft_rng.randi_range(0, pool.size() - 1)]
-		s.rafts.insert(position if position >= 0 else s.rafts.size(), type)
 
 
 ## Cells covered by a raft whose first cell stays on `origin`; rotation counts
@@ -256,7 +224,7 @@ static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
 	var error: String = water_error(s, cell) if s.content.towers[type]["in_water"] else ("" if s.grid.is_buildable(cell) else "not_buildable")
 	if error != "":
 		return error
-	return "" if s.gold >= build_cost(s, type) else "not_enough_gold"
+	return "" if s.gold >= SimBazaar.build_cost(s, type) else "not_enough_gold"
 
 
 ## Why a tower that stands in the water cannot take this cell: it follows the rules of a raft.
@@ -285,7 +253,7 @@ static func raft_cell_error(s: SimState, cell: Vector2i) -> String:
 
 
 static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int) -> String:
-	if raft < 0 or raft >= s.rafts.size():
+	if raft < 0 or raft >= s.rafts.size() or s.rafts[raft] == SimBazaar.EMPTY:
 		return "unknown_raft"
 	if s.has_enemies():
 		return "enemies_on_field"
@@ -299,7 +267,7 @@ static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int)
 	var error: String = _way_error(s, cells)
 	if error != "":
 		return error
-	return "" if s.gold >= raft_cost(s, raft) else "not_enough_gold"
+	return "" if s.gold >= SimBazaar.raft_cost(s, raft) else "not_enough_gold"
 
 
 static func raft_refund(s: SimState, cell: Vector2i) -> int:
@@ -317,7 +285,7 @@ static func _check_remove_raft(s: SimState, cell: Vector2i) -> String:
 
 
 static func _build(s: SimState, type: String, cell: Vector2i) -> void:
-	var cost: int = build_cost(s, type)
+	var cost: int = SimBazaar.build_cost(s, type)
 	var tower := Tower.new()
 	tower.id = s.new_id()
 	tower.type = type

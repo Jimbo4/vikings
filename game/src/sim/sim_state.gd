@@ -66,7 +66,7 @@ var zones_at: Dictionary[int, Array] = {}
 var zone_slow: Dictionary[int, PackedFloat32Array] = {}
 var zones_changed := true
 
-## Shapes on sale; the one bought is replaced by another drawn at random.
+## Shapes on sale, by place: see SimBazaar.
 var rafts: Array[String] = []
 var rafts_bought: int = 0
 ## Price paid for each raft, by its number.
