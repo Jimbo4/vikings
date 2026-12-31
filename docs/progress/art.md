@@ -119,5 +119,5 @@
     - [x] Tavola approvata da GM senza correzioni; sì alla bandierina `ui/wave` con il numero dell'ondata sotto l'ingresso chiuso (la mette DEV).
     - [x] Suoni in `sounds/mouths.toml`: `entry_opened`, `howl`, `kill_wolf_cub`. Esportato tutto.
     - [x] Scene `mouths_*` sulle mappe definitive; giro nel gioco (270x585 e 270x480, tre mondi): mappe, blocchi, apertura, segno e bandierina a posto. Chiesto a DEV: il segno compaia dopo l'apertura (0,8 s), ora copre il blocco che si rompe.
-    - [x] Ululato alla sconfitta (D-062): `effects/wolf_cub_last` (animazione `last`, 1,6 s, ululato dal fotogramma 3), onda `howl_wave` da 64 px. Parti condivise in `sprites/_wolf_cub.toml`.
+    - [x] Ululato alla sconfitta (D-062): `effects/wolf_cub_last` (animazione `last`, 2,1 s, ululato da 0,6 a 1,2 s: l'onda parte a 1 s), onda `howl_wave` da 64 px. Parti condivise in `sprites/_wolf_cub.toml`.
     - [ ] Quando DEV l'ha collegato: guardarlo nel gioco, poi togliere `pose` da `enemies/wolf_cub` se nessuno la usa più.

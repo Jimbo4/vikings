@@ -10,7 +10,7 @@
   "animations": {
     "last": {
       "from": 0,
-      "count": 16,
+      "count": 21,
       "fps": 10,
       "loop": false
     }

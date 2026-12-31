@@ -69,7 +69,7 @@ offset = [0, 5]
 sprite = "effects/wolf_cub_last"
 cell = [4, 8.6]
 animation = "last"
-frame = 5
+frame = 10
 [[object]]
 sprite = "effects/howl_wave"
 cell = [4, 8.6]

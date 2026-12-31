@@ -1,4 +1,4 @@
-# The wolf cub is defeated (D-062) and leaves like a great actor: paw on the brow, the howl from frame 3, belly up, glug,
+# The wolf cub is defeated (D-062) and leaves like a great actor: paw on the brow, the howl from frame 6 (the wave comes after 1 second), belly up, glug,
 # and the glasses float a little longer than he does.
 extends = "../_wolf_cub"
 [animations.last]
@@ -8,7 +8,12 @@ frames = [
   [["foam", 0, 0], ["torso", 0, 1], ["ear", -4, 1], ["ear", 4, 1, "flip"], ["skull", -4, 1], ["shades", -4, 2], ["snout", -4, 2], ["wail", -4, 2], ["swoon", 0, 1], ["brow", 0, 1], ["heart", 0, 1], ["front", 0, 0]],
   [["foam", 0, 0], ["torso", 0, -1], ["ear", -4, -1], ["ear", 4, -1, "flip"], ["skull", -4, -1], ["shades", -4, 0], ["snout", -4, 0], ["wail", -4, 0], ["swoon", 0, -1], ["brow", 0, -1], ["heart", 0, -1], ["front", 0, 0]],
   [["foam", 0, 0], ["torso", 0, -1], ["ear", -4, -1], ["ear", 4, -1, "flip"], ["skull", -4, -1], ["shades", -4, 0], ["snout", -4, 0], ["wail", -4, 0], ["swoon", 0, -1], ["brow", 0, -1], ["heart", 0, -1], ["front", 0, 0]],
+  [["foam", 0, 0], ["torso", 0, 0], ["ear", -4, 0], ["ear", 4, 0, "flip"], ["skull", -4, 0], ["shades", -4, 1], ["snout", -4, 1], ["wail", -4, 1], ["swoon", 0, 0], ["brow", 0, 0], ["heart", 0, 0], ["front", 0, 0]],
+  [["foam", 0, 0], ["torso", 0, 0], ["ear", -4, 0], ["ear", 4, 0, "flip"], ["skull", -4, 0], ["shades", -4, 1], ["snout", -4, 1], ["wail", -4, 1], ["swoon", 0, 0], ["brow", 0, 0], ["heart", 0, 0], ["front", 0, 0]],
+  [["foam", 0, 0], ["torso", 0, -1], ["ear", -4, -1], ["ear", 4, -1, "flip"], ["skull", -4, -1], ["shades", -4, 0], ["snout", -4, 0], ["wail", -4, 0], ["swoon", 0, -1], ["brow", 0, -1], ["heart", 0, -1], ["front", 0, 0]],
   [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 2], ["howling", 0, 2], ["shades_howl", 0, 2], ["front", -2, 0]],
+  [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 0], ["howling", 0, 0], ["shades_howl", 0, 0], ["front", -2, 0], ["note", 0, 0]],
+  [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 1], ["howling", 0, 1], ["shades_howl", 0, 1], ["front", -2, 0], ["note", 0, 0]],
   [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 0], ["howling", 0, 0], ["shades_howl", 0, 0], ["front", -2, 0], ["note", 0, 0]],
   [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 1], ["howling", 0, 1], ["shades_howl", 0, 1], ["front", -2, 0], ["note", 0, 0]],
   [["foam", 0, 0], ["tail", 1, 3], ["sitting", 0, 0], ["ear_flat", 0, 0], ["howling", 0, 0], ["shades_howl", 0, 0], ["front", -2, 0], ["note", 0, 0]],
