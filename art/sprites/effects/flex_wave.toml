@@ -1,15 +1,15 @@
-# The muscles of the werewolf shake the air: towers within 2 cells go off. The last frame is 64 px from the middle.
+# The muscles of the werewolf shake the air: towers within 3 cells go off. The last frame is 96 px from the middle.
 generator = "effects.sound_wave"
-pivot = [68, 68]
+pivot = [100, 100]
 [lint]
 outline = "a wave has no ink edge"
 [params]
-size = 136
+size = 200
 first = 16
-growth = 8
-steps = 7
+growth = 10
+steps = 9
 arcs = 7
-fps = 18
+fps = 22
 key = "V"
 echo = "b"
 thick = 6

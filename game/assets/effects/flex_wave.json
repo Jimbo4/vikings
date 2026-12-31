@@ -1,17 +1,17 @@
 {
   "frame": [
-    136,
-    136
+    200,
+    200
   ],
   "pivot": [
-    68,
-    68
+    100,
+    100
   ],
   "animations": {
     "play": {
       "from": 0,
-      "count": 7,
-      "fps": 18,
+      "count": 9,
+      "fps": 22,
       "loop": false
     }
   }
