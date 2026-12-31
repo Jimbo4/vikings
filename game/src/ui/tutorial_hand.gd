@@ -18,6 +18,8 @@ const RELEASED := 0.8
 const TAP_LOOP := 1.6
 ## Tip of the finger from the middle of a card, and from the middle of a button.
 const ON_CARD := Vector2(0, 4)
+## The towers are in the last row: lower, the hand would leave a short screen.
+const ON_TOWER_CARD := Vector2(0, -14)
 const ON_BUTTON := Vector2(13, 11)
 ## Part of the way after which the piece is over the finger.
 const RISE := 0.25
@@ -101,9 +103,15 @@ func _is_dragging() -> bool:
 ## holds the piece from below, a mouse from its middle.
 func _finger(time: float) -> Vector2:
 	var tutorial: Tutorial = _battle.tutorial
-	return (_battle.place_of(tutorial.piece) + ON_CARD).lerp(_battle.layout.to_canvas(tutorial.target) - _offset(), _way(time))
+	return (_battle.place_of(tutorial.piece) + _grip()).lerp(_battle.layout.to_canvas(tutorial.target) - _offset(), _way(time))
 
 
+## Tip of the finger from the middle of the card, where the piece starts.
+func _grip() -> Vector2:
+	return ON_TOWER_CARD if _battle.tutorial.piece.tower_type != "" else ON_CARD
+
+
+## The piece from the finger at the end.
 func _offset() -> Vector2:
 	return FieldTouches.finger_offset(_battle.tutorial.piece) if DisplayServer.is_touchscreen_available() else -ON_CARD
 
@@ -123,7 +131,7 @@ func _move_piece() -> void:
 		return
 	var piece: Placement = _battle.tutorial.piece
 	var rise: float = minf(_way(time) / RISE, 1.0)
-	piece.held_at = (_finger(time) + (-ON_CARD).lerp(_offset(), rise) - _battle.layout.field) / BattleLayout.CELL
+	piece.held_at = (_finger(time) + (-_grip()).lerp(_offset(), rise) - _battle.layout.field) / BattleLayout.CELL
 	_piece.layout = _battle.layout
 	_piece.modulate.a = _fading(time)
 	_piece.follow(piece)
@@ -145,17 +153,20 @@ func _draw_corners() -> void:
 func _draw_hand() -> void:
 	if _gesture == "":
 		return
+	var pose: Dictionary = _pose()
+	if not pose.is_empty():
+		SpriteSheet.find("ui/hand").draw(_hand, pose["frame"], pose["tip"], false, 0.0, Color(Color.WHITE, pose["strength"]))
+
+
+## {"frame", "tip", "strength"} of the hand now, empty during the rest.
+func _pose() -> Dictionary:
 	var sheet: SpriteSheet = SpriteSheet.find("ui/hand")
 	if _is_dragging():
 		var time: float = fmod(_now - _since, DRAG_LOOP)
-		if time < GONE:
-			var pose: String = "point" if time < APPEAR else ("press" if time < PRESSED else "hold")
-			_show_hand(sheet, sheet.frame_at(pose, time - APPEAR if pose == "press" else time), _finger(time), minf(time / APPEAR, _fading(time)))
-		return
+		if time >= GONE:
+			return {}
+		var pose: String = "point" if time < APPEAR else ("press" if time < PRESSED else "hold")
+		return {"frame": sheet.frame_at(pose, time - APPEAR if pose == "press" else time), "tip": _finger(time), "strength": minf(time / APPEAR, _fading(time))}
 	var time: float = fmod(_now - _since, TAP_LOOP)
 	var is_down: bool = time >= APPEAR and time < RELEASED
-	_show_hand(sheet, sheet.frame_at("press", time - APPEAR) if is_down else sheet.frame_at("point", time), _battle.wave_place() + ON_BUTTON, minf(time / APPEAR, 1.0))
-
-
-func _show_hand(sheet: SpriteSheet, frame: int, tip: Vector2, strength: float) -> void:
-	sheet.draw(_hand, frame, tip, false, 0.0, Color(Color.WHITE, strength))
+	return {"frame": sheet.frame_at("press", time - APPEAR) if is_down else sheet.frame_at("point", time), "tip": _battle.wave_place() + ON_BUTTON, "strength": minf(time / APPEAR, 1.0)}

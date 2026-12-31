@@ -40,7 +40,7 @@ func setup(battle: Battle) -> void:
 		if Settings.is_volume(SWITCHES[i]):
 			_bars[SWITCHES[i]] = range(Settings.LOUDEST).map(_add_bar.bind(row))
 	var again: Button = UiKit.button(_page, Rect2(4, ROW_TOP + SWITCHES.size() * UiKit.TOUCH, 262, UiKit.TOUCH), battle.review_tutorial)
-	Icon.create(again, Vector2(16, 16), "book")
+	Icon.create(again, Vector2(16, 16), "hand_small")
 	UiKit.line(again, Vector2(32, 13), tr("ui.tutorial"))
 	var restart: Button = UiKit.button(_page, Rect2(4, BUTTONS_TOP, 129, 34), _start_over, "SoftButton")
 	Icon.create(restart, Vector2(20, 17), "retry")

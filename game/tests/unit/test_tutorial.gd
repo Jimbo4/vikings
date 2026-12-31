@@ -119,6 +119,41 @@ func test_corners_stay_while_the_piece_is_dragged() -> void:
 	_close()
 
 
+## The browser of a phone leaves a screen as short as this one. The hand is whole for the
+## whole loop of each gesture, and the piece starts from the middle of its card.
+func test_the_hand_stays_on_a_short_screen() -> void:
+	_open(Vector2i(270, 480))
+	_begin()
+	_battle.tutorial.touched()
+	for gesture: String in Lessons.ALL:
+		var s: SimState = _battle.simulation.state
+		if gesture == Lessons.RUNE:
+			s.runes.assign(["raidho", "ansuz", "kenaz"])
+		elif gesture == Lessons.FUSION:
+			s.runes.assign(["uruz", "laguz", s.content.bindrunes.values().filter(func(data: Dictionary) -> bool: return data["runes"].has(s.towers[0].runes[0]))[0]["runes"].filter(func(rune: String) -> bool: return rune != s.towers[0].runes[0])[0]])
+		_player.play(5.0)
+		equal(_hint(), gesture, "the gesture to look at")
+		var hint: TutorialHand = _battle._panels.tutorial
+		var hand: SpriteSheet = SpriteSheet.find("ui/hand")
+		for step: int in 26:
+			hint._now = hint._since + step * 0.1
+			var pose: Dictionary = hint._pose()
+			if pose.is_empty():
+				continue
+			var seen: Rect2 = hand.visible_region(pose["frame"])
+			seen.position += pose["tip"].round() - hand.pivot
+			check(Rect2(0, 0, 270, 480).encloses(seen), "%s after %.1f s: %s" % [gesture, step * 0.1, seen])
+		if _battle.tutorial.piece != null:
+			hint._now = hint._since + TutorialHand.PRESSED
+			hint._move_piece()
+			var start: Vector2 = _battle.layout.field + _battle.tutorial.piece.held_at * BattleLayout.CELL
+			check(start.distance_to(_battle.place_of(_battle.tutorial.piece)) < 0.5, "%s starts from its card" % gesture)
+		_follow()
+		if gesture == Lessons.WAVE:
+			_end_wave()
+	_close()
+
+
 func test_sentences_fit_in_a_line() -> void:
 	for language: String in ["it", "en"]:
 		TranslationServer.set_locale(language)
