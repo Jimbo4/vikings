@@ -453,3 +453,4 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - A difficile iniziare con cinque torri all'ingresso vince il 52 / 50 / 32%: mai meglio dello stile migliore. Ammassarsi alla confluenza vince il 5-10%. A medio nel primo terzo muore il 47 / 20 / 32% dei nemici, sotto il limite del 50%.
 - A medio Castoro e Tricheco hanno circa il 30% di vita in meno: con più ingressi le torri si dividono.
 - Livello 3, ondata 9: arriva un Lupetto e non il lupo, perché si apre il terzo ingresso.
+- **Boss:** la vita di un boss non scende mai salendo di difficoltà, regola fissa con un test di DEV. Per questo Castoro a facile passa da 15 a 11: a medio, con i valori nuovi, ne avrebbe avuta di meno. A difficile Castoro e Tricheco finali hanno il 23% e il 13% di vita in meno rispetto a V, perché la loro vita si moltiplica per `hp_factor`.
