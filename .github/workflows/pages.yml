@@ -1,8 +1,13 @@
 # Publishes the web version for friends to try. Manual only (D-028): start it
-# from the Actions page, or with: gh workflow run pages.yml
+# from the Actions page, or with: gh workflow run pages.yml -f animal=Castoro
 name: Publish test build
 on:
   workflow_dispatch:
+    inputs:
+      animal:
+        description: Name of this version, an animal never used before (2 to 14 letters, no accents)
+        required: true
+        type: string
 
 permissions: {}
 
@@ -20,7 +25,16 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+    env:
+      ANIMAL: ${{ inputs.animal }}
     steps:
+      - name: Check the name
+        run: |
+          LC_ALL=C
+          if [[ ! "$ANIMAL" =~ ^[A-Za-z]{2,14}$ ]]; then
+            echo "::error::The animal must have 2 to 14 letters, without accents or spaces."
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -44,7 +58,7 @@ jobs:
         run: game/tests/run.sh
       - name: Build
         run: |
-          printf '{ "version": "%s" }\n' "$(TZ=Europe/Rome date +%y.%m.%d)-${GITHUB_SHA::7}" > game/build_info.json
+          printf '{ "version": "%s" }\n' "$(TZ=Europe/Rome date +%y.%m.%d) $ANIMAL" > game/build_info.json
           game/tools/web.sh build "$RUNNER_TEMP/site"
           test -s "$RUNNER_TEMP/site/index.pck"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
