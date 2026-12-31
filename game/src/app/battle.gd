@@ -49,6 +49,8 @@ var awards: Array[Dictionary] = []
 var _field := FieldView.new()
 ## White veil of the flashes.
 var _veil := ColorRect.new()
+## Above everything, panels included; touches go through it.
+var _white := ColorRect.new()
 ## Null until the first match.
 var _panels: BattlePanels
 var _touches := FieldTouches.new(self)
@@ -62,10 +64,13 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_field)
-	_veil.color = Color(Palette.SNOW, 0.0)
-	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for sheet: ColorRect in [_veil, _white]:
+		sheet.color = Color(Palette.SNOW, 0.0)
+		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_veil)
+	_white.z_index = 1
+	add_child(_white)
 	add_child(dragged)
 	add_child(sounds)
 	add_child(music)
@@ -209,6 +214,7 @@ func advance(delta: float) -> void:
 	for event: Dictionary in voices.advance(_clock):
 		_show_event(event)
 	_veil.color.a = _field.actors.feel.veil()
+	_white.color.a = _field.actors.feel.white()
 	_field.planning.placement = placement
 	dragged.advance(real_clock)
 	_field.actors.falling_cell = dragged.falling_cell()

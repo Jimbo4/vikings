@@ -93,11 +93,11 @@ func test_never_two_whites_close_together() -> void:
 		feel.advance(100.0 + frame / 60.0)
 		if frame % 60 == 0:
 			feel.show_event(event, scene[0])
-		if feel.veil() > 0.0 and before == 0.0:
+		if feel.white() > 0.0 and before == 0.0:
 			starts.append(frame / 60.0)
-		highest = maxf(highest, feel.veil())
-		steepest = maxf(steepest, absf(feel.veil() - before))
-		before = feel.veil()
+		highest = maxf(highest, feel.white())
+		steepest = maxf(steepest, absf(feel.white() - before))
+		before = feel.white()
 	equal(starts.size(), 3, "in half a minute")
 	check(starts[1] - starts[0] >= 12.0, "ten seconds from the end of one to the next")
 	check(highest > 0.98 and steepest < 0.03, "full, and slow: %.2f %.3f" % [highest, steepest])
@@ -106,7 +106,7 @@ func test_never_two_whites_close_together() -> void:
 	feel.advance(100.0)
 	feel.show_event(event, scene[0])
 	feel.advance(100.0 + ImpactFeel.WHITE_RISE)
-	check(is_equal_approx(feel.veil(), 0.2), "faint")
+	check(is_equal_approx(feel.white(), 0.2), "faint")
 
 
 func test_each_step_sounds_higher() -> void:

@@ -790,3 +790,17 @@ func test_upgrade_arrows_only_between_waves_and_in_pause() -> void:
 	_battle.advance(0.0)
 	check(_battle._field.actors.signs.shows_upgrades, "in pause")
 	_close()
+
+
+## D-058: the whole screen goes white, and the buttons still answer.
+func test_the_white_covers_the_panel_and_lets_touches_through() -> void:
+	_open()
+	var tower: Tower = Laboratory.add_tower(_battle.simulation, "ragnarok", ROCK)
+	_battle._field.actors.show_event({"type": "shot_fired", "tower": tower.id, "target": -1, "projectiles": []})
+	_battle.advance(ImpactFeel.WHITE_RISE)
+	var white: ColorRect = _battle._white
+	check(white.color.a > 0.98 and white.get_global_rect().encloses(_battle._panels.home.get_global_rect()) and white.z_index > 0, "everything is white: %.2f" % white.color.a)
+	check(not _battle.paused, "playing")
+	_tap_button("pause")
+	check(_battle.paused, "the button answers")
+	_close()

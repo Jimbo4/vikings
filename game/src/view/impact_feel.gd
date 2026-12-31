@@ -122,18 +122,15 @@ func offset() -> Vector2:
 	return (Vector2.from_angle(hash(step) % 628 / 100.0) * _shake * sqrt(left)).round()
 
 
-## Opacity of the white veil over the field.
-func veil() -> float:
-	return maxf(_flash(), _white())
-
-
-func _white() -> float:
+## Opacity of the white over the whole screen.
+func white() -> float:
 	var since: float = _now - _white_start
 	var full: float = 1.0 if enabled else WHITE_FAINT
 	return full * clampf(minf(since / WHITE_RISE, 1.0 - (since - WHITE_RISE) / WHITE_FADE), 0.0, 1.0)
 
 
-func _flash() -> float:
+## Opacity of the white veil over the field.
+func veil() -> float:
 	return FLASH_ALPHA * clampf(1.0 - (_now - _flash_start) / FLASH_SECONDS, 0.0, 1.0) if enabled else 0.0
 
 
