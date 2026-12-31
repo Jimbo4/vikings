@@ -447,3 +447,9 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Torri:** il prezzo di un tipo cresce di 1 per ogni torre di quel tipo **in campo**, quindi vendendone una scende di 1: chi vuole spostarsi non è punito. Il rimborso si calcola su quanto è stata pagata quella torre. I potenziamenti non cambiano prezzo.
 - **Pozioni:** al massimo una per round, dall'ondata 3, in circa metà dei round: almeno due posti restano per le zattere. Si trascinano su una torre, anche durante l'ondata, e valgono fino alla fine di quell'ondata o della prossima. Una per torre.
 - **Aggiunta a D-062 (31/12/2026):** nelle mappe nuove le rive edificabili stavano attaccate agli ingressi e ci si ammassava senza comprare zattere (88% dei nemici morti nel primo terzo nel livello 2, a medio). Nel livello 2 le prime 7 righe e nel livello 1 il primo terzo non sono edificabili: all'ingresso si costruisce solo sulle zattere. L'ultimo ululato resta: spegne 2,1 torri a chi sta tutto all'ingresso, 1,2 agli altri.
+
+## D-064: valori del gruppo X
+**Data:** 01/01/2027. Proposta di QA approvata per intero, 40 partite per caso: facile 98-100%, medio inesperto circa 82-85% con circa 5 vichinghi, difficile esperto 52 / 52 / 42%.
+- A difficile iniziare con cinque torri all'ingresso vince il 52 / 50 / 32%: mai meglio dello stile migliore. Ammassarsi alla confluenza vince il 5-10%. A medio nel primo terzo muore il 47 / 20 / 32% dei nemici, sotto il limite del 50%.
+- A medio Castoro e Tricheco hanno circa il 30% di vita in meno: con più ingressi le torri si dividono.
+- Livello 3, ondata 9: arriva un Lupetto e non il lupo, perché si apre il terzo ingresso.

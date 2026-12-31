@@ -18,7 +18,7 @@ Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
 | X2 | Più nemici che stordiscono le torri: Lupetto dalle prime ondate, lupo in tutti i livelli. Con l'ultimo ululato (D-062) | DEV | pronta (14e50fe) |
 | X3 | Mappe con più ingressi (piano in fondo a `m2.md`, D-061) | DEV, ART | pronta (b09305c) |
 | X4 | Mappe 1 e 2 con rive non edificabili vicino agli ingressi: rimedio trovato da QA e approvato | DEV, ART | pronta (2dfb59e), ART aggiunge varianti di pini e montagne |
-| X9 | Valori sulle mappe corrette e rapporto | QA | in corso |
+| X9 | Valori sulle mappe corrette (D-064) | QA, DEV | approvati, DEV li inserisce |
 | X5 | Giro a schermo su mappe, ingressi e ululato | ART | fatto (2db80ef) |
 | X6 | Il segno dell'ingresso deve comparire dopo la rottura del blocco (0,8 s) | DEV | pronta |
 | X8 | Nel menù iniziale, dietro il logo, nascondere il segno del teschio e la bandierina con il numero. **Prima dell'uscita** | DEV | pronta (a28c0e8) |
@@ -35,7 +35,7 @@ Piano in fondo a `m2.md`, scelte in D-063. Esce subito dopo il gruppo X, insieme
 | Y2 | I tre posti cambiano a ogni round; ciò che si compra lascia il posto vuoto fino al round dopo | DEV | pronta dietro `--next` (73a9a48) |
 | Y3 | Ogni torre costa 1 moneta in più per ogni torre dello stesso tipo in campo | DEV | pronta dietro `--next` (73a9a48) |
 | Y4 | Pozioni da trascinare su una torre. Tavola di ART approvata (`sheet_y`), in esportazione | ART, DEV | pronta dietro `--next` (73a9a48) |
-| Y6 | Giro unico di QA su W e Y; il bot deve saper comprare e usare le pozioni | QA | da fare, dopo X |
+| Y6 | Giro unico di QA su W e Y; il bot deve saper comprare e usare le pozioni | QA | in corso |
 | Y7 | Giro a schermo | ART | fatto (33b1514) |
 | Y8 | Ritocchi alla bevuta: la freccia del potenziamento copre la bottiglia; la runa in bottiglia sparisce mentre si inclina | DEV | in corso |
 | Y9 | Prova e pubblicazione con un animale nuovo | GM | da fare |
