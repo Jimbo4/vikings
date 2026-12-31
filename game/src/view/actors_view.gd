@@ -15,6 +15,11 @@ const DEEP_BLUE := Color(0.122, 0.337, 0.561, 0.55)
 const TOWER_DROP := Vector2(0.0, 5.0)
 ## Towers drawn while they strike to their left; the others strike to their right.
 const LEFT_HANDED: Array[String] = ["little_kraken"]
+## In its last wave the sign of a potion fades down to this and back: seconds that it stays
+## whole, then to go down and again to come back. All the signs do it together.
+const FADED := 0.5
+const WHOLE_SECONDS := 1.0
+const FADING_SECONDS := 0.3
 ## From the first drop to the sign of the potion.
 const DRINK_SECONDS := 0.6
 ## A tower goes under with its slab of ice, or comes back.
@@ -228,6 +233,15 @@ func shows_potion(tower: Tower) -> bool:
 	return not tower.potion.is_empty() and not is_drinking(tower)
 
 
+## Whole, then fading and coming back when the wave is the last one.
+func potion_tint(tower: Tower) -> Color:
+	if tower.potion["waves"] > 1:
+		return Color.WHITE
+	var since: float = fmod(motion.clock, WHOLE_SECONDS + 2.0 * FADING_SECONDS) - WHOLE_SECONDS
+	var share: float = maxf(1.0 - absf(since - FADING_SECONDS) / FADING_SECONDS, 0.0)
+	return Color(Color.WHITE, lerpf(1.0, FADED, share))
+
+
 func is_drinking(tower: Tower) -> bool:
 	return motion.clock - _drinking.get(tower.id, -INF) < DRINK_SECONDS
 
@@ -240,7 +254,7 @@ func _draw_potion(tower: Tower) -> void:
 	var since: float = motion.clock - _unmoved.get(tower.id, -INF)
 	var is_hit: bool = sheet.animations.has("block") and since < sheet.duration("block")
 	var frame: int = sheet.frame_at("block", since) if is_hit else sheet.frame_at("idle", motion.clock, tower.id)
-	sheet.draw(self, frame, layout.to_canvas(tower.pos))
+	sheet.draw(self, frame, layout.to_canvas(tower.pos), false, 0.0, Color.WHITE if is_hit else potion_tint(tower))
 
 
 static func _tint(tower: Tower) -> Color:

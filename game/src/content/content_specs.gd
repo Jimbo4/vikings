@@ -22,6 +22,7 @@ static func all() -> Dictionary:
 		"elites": S.table(_elite()),
 		"potions": S.table(S.object({
 			"cost": S.integer(),
+			"waves": S.integer(1, 20),
 			"effect": S.text(["haste", "reach", "steady", "rune"]),
 		}, {
 			# A share for "haste", tiles for "reach".

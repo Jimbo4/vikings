@@ -86,7 +86,7 @@ func _show_details(tower: Tower) -> void:
 		for line: String in [together] if fits else [names, damage]:
 			news.append([line, Palette.GOLD])
 	if not tower.potion.is_empty():
-		news.append([tr("ui.has_drunk").format({"potion": tr("potion.%s.name" % tower.potion["id"])}), Palette.GREEN_LIGHT])
+		news.append([tr("ui.has_drunk" if tower.potion["waves"] > 1 else "ui.has_drunk_last").format({"potion": tr("potion.%s.name" % tower.potion["id"])}), Palette.GREEN_LIGHT])
 	if ice != "":
 		news.append([ice, Palette.ICE])
 	var y: float = minf(6.0 + loose, _battle.layout.gap * 2.0 + _battle.layout.below - news.size() * LINE + 4.0)

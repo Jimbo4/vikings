@@ -48,7 +48,7 @@ func _draw() -> void:
 			_draw_runes(tower)
 	for tower: Tower in motion.simulation.state.towers:
 		if tower.potion.get("rune", "") != "" and _actors.shows_potion(tower) and tower.cell != _actors.falling_cell:
-			SpriteSheet.find("runes_small/" + tower.potion["rune"]).draw(self, 0, (_actors.layout.to_canvas(tower.pos) * BattleLayout.FIELD_SCALE + BOTTLED).round())
+			SpriteSheet.find("runes_small/" + tower.potion["rune"]).draw(self, 0, (_actors.layout.to_canvas(tower.pos) * BattleLayout.FIELD_SCALE + BOTTLED).round(), false, 0.0, _actors.potion_tint(tower))
 	for enemy: Enemy in motion.simulation.state.enemies:
 		# The health of a boss is in BossBar.
 		if enemy.notches == 0 and enemy.hp < enemy.max_hp or enemy.holds != null:

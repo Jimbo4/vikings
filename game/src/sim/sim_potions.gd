@@ -1,7 +1,8 @@
 class_name SimPotions
 extends RefCounted
 ## Potions (D-063): one at a time in the last place of the bazaar, poured on a tower,
-## also during a wave. It works until that wave, or the next one, is over.
+## also during a wave. It works for a number of waves, the first
+## of which is the one going on or, before it, the next.
 
 
 ## Leaves the last place to a potion, sometimes.
@@ -42,7 +43,7 @@ static func pour(s: SimState, cell: Vector2i) -> void:
 	s.gold -= cost
 	s.stats.gold_spent += cost
 	SimStats.add(s.stats.potions, s.potion["id"], 1)
-	tower.potion = s.potion
+	tower.potion = s.potion.merged({"waves": s.content.potions[s.potion["id"]]["waves"]})
 	s.potion = {}
 	# During a wave it has already helped: nobody gives it back.
 	s.last_placement = {} if s.has_enemies() else {"drinker": tower.id, "gold": cost}
@@ -55,14 +56,16 @@ static func pour(s: SimState, cell: Vector2i) -> void:
 static func undo(s: SimState) -> void:
 	var tower: Tower = s.towers.filter(func(other: Tower) -> bool: return other.id == s.last_placement["drinker"])[0]
 	SimStats.add(s.stats.potions, tower.potion["id"], -1)
-	s.potion = tower.potion
+	s.potion = {"id": tower.potion["id"], "rune": tower.potion["rune"]}
 	tower.potion = {}
 	SimCommands.refresh_profiles(s)
 
 
 static func wave_over(s: SimState) -> void:
 	for tower: Tower in s.towers:
-		tower.potion = {}
+		if not tower.potion.is_empty():
+			var left: int = tower.potion["waves"] - 1
+			tower.potion = tower.potion.merged({"waves": left}, true) if left > 0 else {}
 	SimCommands.refresh_profiles(s)
 
 

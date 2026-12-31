@@ -153,14 +153,29 @@ func test_a_potion_is_paid_works_and_wears_off() -> void:
 	var gold: int = s.gold
 	equal(simulation.apply(POUR), "", "poured")
 	check(is_equal_approx(tower.profile.cooldown_ticks, before / 1.5), "half as fast again")
-	equal([s.gold, s.potion, tower.invested, s.stats.potions], [gold - 3, {}, 4, {"raging_mead": 1}], "paid, not part of the tower")
+	equal([s.gold, s.potion, tower.invested, s.stats.potions], [gold - 2, {}, 4, {"raging_mead": 1}], "paid, not part of the tower")
 	equal(simulation.check(POUR), "no_potion", "no more")
 	s.potion = {"id": "wax_earplugs", "rune": ""}
 	equal(simulation.check(POUR), "potion_drunk", "one for each tower")
 	s.potion = {}
 	_end_wave(simulation)
-	check(is_equal_approx(tower.profile.cooldown_ticks, before), "over with the wave")
+	check(is_equal_approx(tower.profile.cooldown_ticks, before / 1.5), "still there for the next wave")
+	equal(tower.potion["waves"], 1, "the last one")
+	_end_wave(simulation)
+	check(is_equal_approx(tower.profile.cooldown_ticks, before), "over with the second wave")
 	check(tower.potion.is_empty(), "empty")
+
+
+## The texts say "two waves", also poured during one.
+func test_every_potion_lasts_two_waves() -> void:
+	for id: String in Content.load_default().potions:
+		var simulation: Simulation = _with_potion(id, "isa" if id == "bottled_rune" else "")
+		var tower: Tower = simulation.state.towers[0]
+		simulation.apply({"type": "start_wave"})
+		equal(simulation.apply(POUR), "", id)
+		for left: int in [1, 0]:
+			SimPotions.wave_over(simulation.state)
+			equal(tower.potion.get("waves", 0), left, "%s after %d waves" % [id, 2 - left])
 
 
 func test_a_potion_can_be_taken_back_before_the_wave_only() -> void:
@@ -251,7 +266,14 @@ func test_a_potion_on_screen() -> void:
 		player.play(0.2)
 		check(player.drag_card("potions/bottled_rune", cells[0]), "%s: its card again" % size)
 		player.play(0.1)
-		equal([s.towers[0].potion, s.potion], [{"id": "bottled_rune", "rune": "isa"}, {}], "%s: poured" % size)
+		equal([s.towers[0].potion, s.potion], [{"id": "bottled_rune", "rune": "isa", "waves": 2}, {}], "%s: poured" % size)
 		player.play(1.0)
+		equal(battle._field.actors.potion_tint(s.towers[0]), Color.WHITE, "%s: whole" % size)
+		s.towers[0].potion["waves"] = 1
+		var seen: Array = []
+		for i: int in 20:
+			player.play(0.1)
+			seen.append(battle._field.actors.potion_tint(s.towers[0]).a)
+		check(seen.min() >= 0.5 and seen.min() < 0.8 and seen.count(1.0) >= 9, "%s: it fades and comes back in the last wave, %s" % [size, seen])
 		view.free()
 	Content.has_next = false

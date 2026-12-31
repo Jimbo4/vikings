@@ -229,8 +229,9 @@ ui.prizes_raised,Victories pay more now: +{rubies} rubies for you,Le vittorie or
 ui.at_once,At once,Subito
 ui.same_type_price,"Costs {more} more for each one already in the field.","Costa {more} in più per ognuna già in campo."
 ui.raft,Raft,Zattera
-ui.potion_hint,"Drag it onto a tower, also during a wave. It works until that wave, or the next one, is over.","Trascinala su una torre, anche durante l'ondata. Vale fino alla fine di quell'ondata o della prossima."
-ui.has_drunk,{potion}: until the wave is over,{potion}: fino a fine ondata
+ui.potion_hint,"Drag it onto a tower, also during a wave. It lasts two waves, counting the one going on.","Trascinala su una torre, anche durante l'ondata. Dura per due ondate, compresa quella in corso."
+ui.has_drunk,{potion}: two waves,{potion}: per due ondate
+ui.has_drunk_last,{potion}: last wave,{potion}: ultima ondata
 potion.raging_mead.name,Raging Mead,Idromele furioso
 potion.raging_mead.desc,The tower strikes {share}% faster.,La torre colpisce il {share}% più in fretta.
 potion.heimdalls_eye.name,Heimdall's Eye,Occhio di Heimdall
