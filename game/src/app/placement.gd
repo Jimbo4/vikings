@@ -101,10 +101,6 @@ func refusal() -> String:
 		return "" if simulation.state.runes.has(rune) else "rune_not_owned"
 	if is_potion() and simulation.state.potion.get("id") != potion:
 		return "no_potion"
-	if is_raft() and simulation.state.has_enemies():
-		return "enemies_on_field"
-	if is_afloat() and simulation.state.has_enemies():
-		return "only_between_waves"
 	if tower_type != "" and not simulation.state.unlocked.has(tower_type):
 		return "tower_locked"
 	return "" if simulation.state.gold >= cost() else "not_enough_gold"
@@ -152,10 +148,14 @@ func clear() -> void:
 	error = ""
 
 
-## The check can change while waiting, for example when gold arrives.
+## The check can change while waiting: gold arrives, a boat comes or goes.
 func refresh() -> void:
-	if has_cell():
-		error = simulation.check(command())
+	if not has_cell():
+		return
+	var now: String = simulation.check(command())
+	if is_raft() and now != error:
+		_try_raft(cell)
+	error = now
 
 
 func free_cells() -> Array[Vector2i]:
@@ -226,7 +226,7 @@ func _aim_raft(pos: Vector2) -> void:
 
 
 func _try_raft(origin: Vector2i) -> bool:
-	var preview: Dictionary = simulation.preview_raft(raft, origin, rotation)
+	var preview: Dictionary = simulation.preview_raft(raft, origin, rotation, false)
 	cell = origin
 	error = preview["error"]
 	cells = preview["cells"]

@@ -102,7 +102,7 @@ func _show_raft(s: SimState) -> void:
 	_piece.symbol = ("slab_" if s.level["raft_waves"] > 0 else "raft_") + s.rafts[_index]
 	_piece.rotation_degrees = 90.0 * _battle.raft_turns.get(_index, 0)
 	_piece.visible = not _battle.dragged.is_from_card("", _index)
-	UiKit.dim(self, s.has_enemies() or s.gold < cost)
+	UiKit.dim(self, s.gold < cost)
 
 
 func _move(height: float, strength: float) -> void:

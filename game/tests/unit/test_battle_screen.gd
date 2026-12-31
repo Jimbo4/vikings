@@ -261,6 +261,35 @@ func test_a_raft_as_the_first_move() -> void:
 	equal(s.waves_started, 1, "the wave starts")
 
 
+## D-067: the check follows the boats while the finger stays still.
+func test_a_raft_dragged_during_a_wave() -> void:
+	_open()
+	var s: SimState = _battle.simulation.state
+	s.rafts.assign(["single", "duo", "bend"])
+	var boat: Enemy = Laboratory.add_enemy(_battle.simulation, "skiff", SimGrid.center(s.grid.entries[0]))
+	_battle.advance(0.0)
+	var ahead := SimGrid.NO_CELL
+	for cell: Vector2i in SimGrid.route(boat.way, boat.next).slice(2):
+		if ahead == SimGrid.NO_CELL and _battle.simulation.check({"type": "place_raft", "raft": 0, "cell": cell, "rotation": 0}) == "":
+			ahead = cell
+	_player.hold(_card("raft_single"), _cell(ahead))
+	check(_battle.placement.can_confirm() and _battle.placement.cell == ahead, "free")
+	for i: int in 200:
+		if boat.next == ahead:
+			break
+		_play(0.05)
+	equal(_battle.placement.error, "enemy_in_the_way", "a boat has come")
+	for i: int in 200:
+		if boat.cell != ahead and boat.next != ahead:
+			break
+		_play(0.05)
+	check(_battle.placement.can_confirm(), "gone: " + _battle.placement.error)
+	_player.press(_cell(ahead), false)
+	equal(s.rafts_bought, 1, "bought")
+	check(not _player.tap_button("undo"), "it stays")
+	_close()
+
+
 func test_undo_the_last_placement() -> void:
 	_open()
 	var before: int = _battle.simulation.state_hash()

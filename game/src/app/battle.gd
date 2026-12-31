@@ -211,6 +211,8 @@ func advance(delta: float) -> void:
 			_field.actors.motion.remember()
 			simulation.step()
 			_handle_events()
+			if placement != null:
+				placement.refresh()
 	for event: Dictionary in voices.advance(_clock):
 		_show_event(event)
 	_veil.color.a = _field.actors.feel.veil()

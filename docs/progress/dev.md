@@ -42,7 +42,7 @@
 
 **In corso, gruppo AA** (`docs/m2.md`, D-067).
 1. [x] Bradipo: ogni boss al 75% della vita che aveva in Procione (e64c984) e 20% più lento. Castoro, Tricheco e Kraken hanno `speed` più bassa in `enemies.json`; i nemici comuni promossi a boss usano `speed_factor` nel guardiano. Invariati: scivolata del Tricheco, tempi di mira e tentacoli, vita degli altri nemici. Aspetta il controllo di QA, esce insieme alle spinte.
-2. [ ] Battaglia libera: scritta e provata in una copia, entra su `main` dopo l'uscita di Bradipo (`SimTraffic`: non sopra una barca, nessuna barca senza strada, chi trova chiuso cambia rotta).
+2. [x] Battaglia libera (`SimTraffic`, regole nel README di `game/`): non sopra una barca, nessuna barca o ingresso senza strada, chi trova chiuso cambia rotta. Una zattera posata durante l'ondata non si annulla; una torre sì, finché non spara, come prima. Con la Barba di Njord le zattere vuote si tolgono anche durante l'ondata. Trascinare una zattera non calcola più le rotte (`preview_raft` con `wants_routes` falso).
 3. [ ] Riepilogo dei rubini. Scene di ART `art/scenes/end_win.toml`, `end_loss.toml` e `_compact`, tavola `art/build/sheet_aa.png`. Misure in px da 270:
    - Fascia `k` a 102 px sotto il bordo alto del campo, alta 56 + 18 per riga. Titolo a +9 (scala 2), fiamme e nome del livello a +33, senza punteggio.
    - Riga i a y = 54 + 18i: icona x 48 (y+3); numero `saga` x 62 ("10/10", "34"); "1 ogni 5" `skald` colore 3, x 118; "+2" `saga` a destra a x 214; `ui/ruby` x 224 (y+4). Icone `viking`, `wave`, `coin`, `won`. "Prima vittoria" solo se c'è, `skald` x 62, senza regola. Voce a zero: riga spenta con "+0".
@@ -58,7 +58,7 @@
    - Via le due frecce. Area di tocco dei nodi mai sotto 33 px di schermo. Le stelle del fondo restano ferme.
    - Quando si vede, scrivere ad ART.
 
-**Prossimo passo:** passo 3; quando GM ha pubblicato Bradipo (8f687a9), portare su `main` il passo 2.
+**Prossimo passo:** passo 3, da `Progress.settle`/`earn` e `EndWindow`.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

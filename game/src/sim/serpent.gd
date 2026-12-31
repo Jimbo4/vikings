@@ -82,6 +82,16 @@ func place_pieces() -> void:
 			piece.heading = Vector2i(int(signf(ahead.x)), 0) if absf(ahead.x) > absf(ahead.y) else Vector2i(0, int(signf(ahead.y)))
 
 
+## Cells crossed from the head to the last piece.
+func cells(step: float) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for i: int in ceili(pieces[-1].wake_distance / step) + 1:
+		var cell := Vector2i(_wake_at(minf(i * step, pieces[-1].wake_distance)).floor())
+		if not result.has(cell):
+			result.append(cell)
+	return result
+
+
 func _wake_at(distance: float) -> Vector2:
 	var wanted: float = maxf(_travelled[-1] - distance, 0.0)
 	var i: int = clampi(_travelled.bsearch(wanted), 1, _points.size() - 1)

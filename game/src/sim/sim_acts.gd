@@ -76,6 +76,9 @@ static func _has_tower(s: SimState, raft: int) -> bool:
 
 static func _gnaw(s: SimState, enemy: Enemy, seconds: float) -> void:
 	if not s.grid.inside(enemy.next) or not meets_raft(s, enemy):
+		if enemy.act == GNAW:
+			# The player has taken it away.
+			enemy.act = ""
 		return
 	var raft: int = s.grid.raft_at(enemy.next)
 	if _has_tower(s, raft):
@@ -101,7 +104,7 @@ static func _gnaw(s: SimState, enemy: Enemy, seconds: float) -> void:
 static func gnawed(s: SimState) -> Dictionary[int, float]:
 	var result: Dictionary[int, float] = {}
 	for enemy: Enemy in s.enemies:
-		if enemy.act == GNAW:
+		if enemy.act == GNAW and s.grid.has_raft(enemy.next):
 			result[s.grid.raft_at(enemy.next)] = 1.0 - float(enemy.act_ticks) / SimState.ticks(s.content.enemies[enemy.type]["gnaws"])
 	return result
 

@@ -45,7 +45,7 @@ tower.ragnarok.bad.01,Charges only with enemies in sight,Carica solo con nemici 
 tower.little_kraken.short,Sits in the water and slaps passers-by.,Sta in acqua e schiaffeggia chi passa.
 tower.little_kraken.good.01,Shuts its cell like a raft,Chiude la sua casella come una zattera
 tower.little_kraken.good.02,Slaps more enemies at once,Schiaffeggia più nemici insieme
-tower.little_kraken.bad.01,Placed only between waves,Si posa solo tra un'ondata e l'altra
+tower.little_kraken.bad.01,Reaches only what is close,Arriva solo vicino
 enemy.skiff.good.01,Fast,Veloce
 enemy.skiff.good.02,Comes in groups,Arriva in gruppo
 enemy.skiff.bad.01,Sinks with a few hits,Affonda con pochi colpi

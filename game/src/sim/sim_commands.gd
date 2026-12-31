@@ -26,10 +26,10 @@ const MAX_NUMBER := 1000000
 const ERRORS: Array[String] = [
 	"unknown_command", "bad_arguments", "match_over", "outside_grid", "unknown_tower", "not_buildable",
 	"occupied", "not_enough_gold", "no_tower", "max_grade", "unknown_raft", "raft_not_on_water",
-	"raft_reserved_cell", "enemies_on_field", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
+	"raft_reserved_cell", "enemy_in_the_way", "raft_blocks_path", "rune_not_owned", "no_free_slot", "rune_at_max",
 	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_deep",
 	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
-	"rune_stays", "only_between_waves",
+	"rune_stays",
 	"no_potion", "potion_drunk", "potion_useless",
 ]
 
@@ -124,10 +124,13 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			var cost: int = SimBazaar.raft_cost(s, command["raft"])
 			s.gold -= cost
 			s.stats.gold_spent += cost
-			s.last_placement = {"raft": command["raft"], "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost}
+			# Boats have already changed their way: during a wave it stays.
+			s.last_placement = {"raft": command["raft"], "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost} if not s.has_enemies() else {}
 			s.grid.place_raft(s.rafts_bought, cells)
+			SimTraffic.turn_away(s, cells)
 			if s.level["raft_waves"] > 0:
-				s.slabs[s.rafts_bought] = s.level["raft_waves"]
+				# The wave that is going on does not count.
+				s.slabs[s.rafts_bought] = s.level["raft_waves"] + int(s.has_enemies())
 			s.rafts_bought += 1
 			s.raft_costs.append(cost)
 			SimBazaar.take_raft(s, command["raft"])
@@ -243,16 +246,17 @@ static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:
 
 ## Why a tower that stands in the water cannot take this cell: it follows the rules of a raft.
 static func water_error(s: SimState, cell: Vector2i) -> String:
-	if s.has_enemies():
-		return "only_between_waves"
 	var error: String = raft_cell_error(s, cell)
 	return error if error != "" else _way_error(s, [cell])
 
 
-## Boats must still get through once these cells are covered.
+## Boats must still get through once these cells are covered: those to come and those here.
 static func _way_error(s: SimState, cells: Array[Vector2i]) -> String:
+	if SimTraffic.is_busy(s, cells):
+		return "enemy_in_the_way"
 	var layer: PackedInt32Array = s.grid.with_every_raft(cells)
-	return "" if s.enemy_sizes.all(func(size: int) -> bool: return s.grid.has_route(size, layer)) else "raft_blocks_path"
+	var is_open: bool = s.enemy_sizes.all(func(size: int) -> bool: return s.grid.has_route(size, layer))
+	return "" if is_open and SimTraffic.keeps_ways(s, cells) else "raft_blocks_path"
 
 
 ## Why a raft cannot cover this cell; empty when it can.
@@ -269,8 +273,6 @@ static func raft_cell_error(s: SimState, cell: Vector2i) -> String:
 static func _check_raft(s: SimState, raft: int, origin: Vector2i, rotation: int) -> String:
 	if raft < 0 or raft >= s.rafts.size() or s.rafts[raft] == SimBazaar.EMPTY:
 		return "unknown_raft"
-	if s.has_enemies():
-		return "enemies_on_field"
 	var cells: Array[Vector2i] = raft_cells(s, raft, origin, rotation)
 	for cell: Vector2i in cells:
 		var cell_error: String = raft_cell_error(s, cell)
@@ -291,8 +293,6 @@ static func _check_remove_raft(s: SimState, cell: Vector2i) -> String:
 		return "raft_fixed"
 	if s.grid.raft_at(cell) < 0:
 		return "no_raft"
-	if s.has_enemies():
-		return "enemies_on_field"
 	return "raft_in_use" if s.grid.raft_cells(s.grid.raft_at(cell)).any(func(covered: Vector2i) -> bool: return s.tower_at.has(covered)) else ""
 
 
@@ -308,6 +308,7 @@ static func _build(s: SimState, type: String, cell: Vector2i) -> void:
 	s.tower_at[cell] = tower
 	if s.content.towers[type]["in_water"]:
 		s.grid.set_taken(cell, true)
+		SimTraffic.turn_away(s, [cell])
 	SimStats.add(s.stats.towers_built, type, 1)
 	s.last_placement = {"tower": tower.id}
 	refresh_profiles(s)

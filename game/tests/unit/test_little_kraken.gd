@@ -37,7 +37,7 @@ func test_it_never_shuts_the_last_way() -> void:
 	equal(simulation.check(_build(Vector2i(6, 4))), "raft_blocks_path", "the last one")
 
 
-func test_only_between_waves_and_the_cell_opens_again() -> void:
+func test_during_a_wave_too_and_the_cell_opens_again() -> void:
 	var simulation: Simulation = _match()
 	simulation.apply(_build(CELL))
 	simulation.apply({"type": "undo"})
@@ -48,8 +48,8 @@ func test_only_between_waves_and_the_cell_opens_again() -> void:
 		if simulation.state.has_enemies():
 			break
 		simulation.step()
-	equal(simulation.check(_build(Vector2i(7, 2))), "only_between_waves", "not now")
-	equal(Placement.for_tower(simulation, "little_kraken").refusal(), "only_between_waves", "nor picked up")
+	equal(simulation.check(_build(Vector2i(7, 2))), "", "another one")
+	equal(Placement.for_tower(simulation, "little_kraken").refusal(), "", "picked up")
 	equal(simulation.apply({"type": "sell", "cell": CELL}), "", "sold")
 	check(simulation.state.grid.is_open_water(SimGrid.index(CELL)), "open")
 

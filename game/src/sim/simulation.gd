@@ -168,17 +168,18 @@ func is_melted(cell: Vector2i) -> bool:
 
 ## Preview for dragging a raft: {"error", "cells", "blocked", "routes"}. `blocked`
 ## are the cells that prevent it, all of them when it closes the passage. `routes` is the
-## result after placing it, empty when the move is refused.
-func preview_raft(raft: int, cell: Vector2i, rotation: int = 0) -> Dictionary:
+## result after placing it, empty when the move is refused or for who does not want them:
+## they take long to find.
+func preview_raft(raft: int, cell: Vector2i, rotation: int = 0, wants_routes: bool = true) -> Dictionary:
 	var error: String = check({"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation})
 	var cells: Array[Vector2i] = []
 	if raft >= 0 and raft < state.rafts.size() and state.rafts[raft] != SimBazaar.EMPTY:
 		cells = SimCommands.raft_cells(state, raft, cell, rotation)
 	var after: Array[Array] = []
-	if error == "":
+	if error == "" and wants_routes:
 		after = state.grid.compute_routes(1, state.grid.with_raft(cells))
 	var blocked: Array[Vector2i] = cells.filter(func(covered: Vector2i) -> bool:
-		return error == "raft_blocks_path" or SimCommands.raft_cell_error(state, covered) != "")
+		return error == "raft_blocks_path" or SimCommands.raft_cell_error(state, covered) != "" or SimTraffic.is_busy(state, [covered]))
 	return {"error": error, "cells": cells, "blocked": blocked, "routes": after}
 
 

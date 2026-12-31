@@ -179,7 +179,7 @@ error.max_grade,This tower is already at the highest grade.,Questa torre è già
 error.unknown_raft,Unknown raft.,Zattera sconosciuta.
 error.raft_not_on_water,Open water is needed here.,Qui serve acqua libera.
 error.raft_reserved_cell,The entrance and the landing must stay free.,L'ingresso e l'approdo devono restare liberi.
-error.enemies_on_field,Rafts can be placed only when there are no enemies.,Le zattere si posano solo quando non ci sono nemici.
+error.enemy_in_the_way,There is an enemy here.,Qui c'è un nemico.
 error.raft_on_deep,The water is too deep here.,Qui l'acqua è troppo profonda.
 error.raft_blocks_path,Boats would have no way through. They must be able to reach the shore.,Le barche non avrebbero più un passaggio: devono poter raggiungere la riva.
 error.rune_not_owned,You do not have this rune.,Non hai questa runa.
@@ -193,7 +193,6 @@ error.no_raft,There is nothing to remove here.,Qui non c'è niente da togliere.
 error.raft_fixed,It cannot be removed without Njörðr's Beard.,Senza la Barba di Njörðr non si toglie.
 error.rune_stays,The runes stay where they are for now.,Per ora le rune restano dove sono.
 error.raft_in_use,There is a tower on it. Sell it first.,Qui sopra c'è una torre. Prima vendila.
-error.only_between_waves,It can be placed only when there are no enemies.,Si posa solo quando non ci sono nemici.
 error.no_potion,There is no potion here now.,Qui ora non c'è nessuna pozione.
 error.potion_drunk,This tower has already drunk. One is enough.,Questa torre ha già bevuto. Una basta.
 error.potion_useless,It would be of no use to this tower.,A questa torre non servirebbe a niente.
@@ -239,7 +238,7 @@ potion.wax_earplugs.name,Wax Earplugs,Tappi di cera
 potion.wax_earplugs.desc,"Nobody can put the tower out: no howls, no tentacles. If it is out, it wakes up.","Nessuno può spegnere la torre: né ululati né tentacoli. Se è spenta, si riaccende."
 potion.bottled_rune.name,Bottled Rune,Runa in bottiglia
 potion.bottled_rune.desc,"One more rune for the tower, {rune}, also beyond the third. It merges like the others.","Una runa in più per la torre, {rune}, anche oltre la terza. Si fonde come le altre."
-ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
+ui.raft_note,"Empty, it can go.","Vuota: puoi toglierla."
 ui.slab,Ice slab,Lastra
 ui.slab_hint,"Holds towers and blocks boats. It melts now and then, and comes back.","Regge le torri e blocca le barche. Ogni tanto si scioglie, poi torna."
 ui.slab_held,Isa keeps this slab frozen,Isa tiene ghiacciata la lastra

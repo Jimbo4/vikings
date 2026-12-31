@@ -168,15 +168,15 @@ func test_a_small_raft_is_always_in_hand() -> void:
 	equal(shapes.size(), content.rafts.size(), "every shape still comes")
 
 
-func test_rafts_need_an_empty_field() -> void:
+func test_rafts_are_sold_during_a_wave_too() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
 	var raft: Dictionary = {"type": "place_raft", "raft": 0, "cell": [4, 4], "rotation": 0}
 	simulation.apply({"type": "build", "tower": "spearman", "cell": [1, 1]})
 	equal(simulation.check(raft), "", "before the first wave")
 	simulation.apply({"type": "start_wave"})
-	equal(simulation.check(raft), "enemies_on_field", "wave called, nobody in sight yet")
+	equal(simulation.check(raft), "", "wave called, nobody in sight yet")
 	simulation.step(40)
-	equal(simulation.check(raft), "enemies_on_field", "enemies in sight")
+	equal(simulation.check(raft), "", "enemies in sight")
 
 
 ## G-02: boats keep to the route they chose, fliers to their line.
