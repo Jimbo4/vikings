@@ -49,7 +49,9 @@
 
 **Volpe** (D-068, D-069): difficile più debole, `late_hp` rende più forti i nemici comuni nelle ultime ondate del medio senza toccare i boss, novità nel titolo (`NewsWindow`, `changelog.json` di GM). Online da 98adb3d.
 
-**Prossimo passo:** giro di QA sui punti 2-4 di AA (rubini veri di un giocatore a ogni difficoltà, prezzi dei nodi), poi commit candidato, x86 e avvio vero.
+**Gufo:** prezzi dell'albero confermati (150), monete risparmiate al massimo 3 rubini (`at_most` in `rules.json`, D-073), livello 2 a difficile ritoccato (8785996).
+
+**Prossimo passo:** valori di QA per l'ondata 11 a difficile, poi candidato con serie pulita, x86 e avvio vero.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

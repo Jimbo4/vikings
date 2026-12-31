@@ -57,7 +57,8 @@ static func _rules() -> Dictionary:
 		prizes[id] = S.integer(0, 100)
 	var shares: Dictionary = {}
 	for reason: String in Progress.SHARES:
-		shares[reason] = S.integer(1, 1000)
+		# Without "at_most" there is no limit.
+		shares[reason] = S.object({"one_every": S.integer(1, 1000)}, {"at_most": [S.integer(1, 1000), 0]})
 	return S.object({
 		"sell_refund": S.num(0.0, 1.0),
 		# Of each tower, from its first grade.
@@ -85,7 +86,7 @@ static func _rules() -> Dictionary:
 		"elites": S.object({"first_wave": S.integer(1, 100), "chance": S.num(0.0, 1.0), "longest_gap": S.integer(0, 100)}),
 		# Coins of an elite, beyond those of its type, for who sinks it.
 		"elite_gold": S.integer(),
-		"rubies": S.object({"first_victory": S.object(prizes), "one_every": S.object(shares)}),
+		"rubies": S.object({"first_victory": S.object(prizes), "shares": S.object(shares)}),
 		# More jumps for the lightning that meets someone wet.
 		"wet_jumps": S.integer(0, 5),
 		# More damage for each fusion of a tower, as a share of what it has with its runes.

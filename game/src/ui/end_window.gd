@@ -9,6 +9,9 @@ const BAND_Y := 102.0
 const BAND_HEIGHT := 56.0
 const ROWS_Y := 54.0
 const ROW_STEP := 18.0
+const RULE_X := 118.0
+## Right end of the rubies of a row.
+const SHARE_X := 214.0
 ## Time before the first row, and between a row and the next one.
 const ROW_SECONDS := 0.4
 ## After the last row.
@@ -127,13 +130,14 @@ func _add_row(award: Dictionary, y: float) -> void:
 	_rows.append(row)
 	var reason: String = award["reason"]
 	var icons: Array[Icon] = [Icon.create(row, Vector2(48, y + 3.0), REASONS[reason]), Icon.create(row, Vector2(224, y + 4.0), "ruby")]
-	var texts: Array[Label] = [UiKit.title(row, Vector2(214, y), "+%d" % award["rubies"], UiKit.RIGHT)]
+	var texts: Array[Label] = [UiKit.title(row, Vector2(SHARE_X, y), "+%d" % award["rubies"], UiKit.RIGHT)]
 	if reason == Progress.WON:
 		texts.append(UiKit.line(row, Vector2(62, y), tr("ui.first_victory")))
 	else:
 		texts.append(UiKit.title(row, Vector2(62, y), "%d/%d" % [award["count"], award["of"]] if award["of"] > 0 else str(award["count"])))
-		var every: int = _battle.simulation.state.content.rules["rubies"]["one_every"][reason]
-		var rule: Label = UiKit.line(row, Vector2(118, y), tr("ui.one_every").format({"count": every}))
+		var share: Dictionary = _battle.simulation.state.content.rules["rubies"]["shares"][reason]
+		var said: String = tr("ui.one_every" if share["at_most"] == 0 else "ui.one_every_at_most").format({"count": share["one_every"], "most": share["at_most"]})
+		var rule: Label = UiKit.line(row, Vector2(RULE_X, y), said)
 		rule.modulate = Palette.STONE_LIGHT
 		if award["rubies"] == 0:
 			rule.modulate = Palette.STONE

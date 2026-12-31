@@ -202,7 +202,7 @@ lab.step(200)
 - La partita in corso è seme più mosse: riaprendola si rigioca in silenzio (circa 0,2 s) e si confronta `state_hash`. Se i dati del gioco sono cambiati l'impronta non torna e la partita si scarta, mentre progressi e rubini restano.
 - Si salva a ogni inizio ondata, a ogni perdita, alle offerte di rune e quando il gioco va in secondo piano.
 - Ogni fusione aggiunge alla sua torre `fusion_damage` (in `rules.json`) del danno che ha con le rune: +100%, due fusioni +200% (D-053). Scheda ed Edda leggono il numero da lì.
-- Rubini in `rules.json`, voce `rubies` (D-067): `Progress.finish` paga a ogni partita, vinta o persa, una parte per vichinghi, ondate completate e monete risparmiate, più la prima vittoria. Le monete di ciò che si vende (`SimState.resold`) si spendono per prime e non contano come risparmiate, altrimenti converrebbe vendere tutto prima della fine. `EndWindow` mostra le voci una alla volta.
+- Rubini in `rules.json`, voce `rubies` (D-067): `Progress.finish` paga a ogni partita, vinta o persa, una parte per vichinghi, ondate completate e monete risparmiate, più la prima vittoria. Le monete valgono al massimo `at_most` rubini (D-073). Le monete di ciò che si vende (`SimState.resold`) si spendono per prime e non contano come risparmiate, altrimenti converrebbe vendere tutto prima della fine. `EndWindow` mostra le voci una alla volta.
 - Se cambiano i prezzi di Yggdrasil si alza `SaveGame.TREE_SEASON` e si scrivono i vecchi in `WorldTree.OLD_COSTS`: i nodi e i rubini da spendere restano.
 - Ordine dei livelli in `voyage.json`: quelli senza file compaiono come "in arrivo".
 

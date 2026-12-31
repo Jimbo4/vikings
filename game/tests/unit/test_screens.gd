@@ -131,6 +131,16 @@ func test_the_recap_of_the_rubies() -> void:
 		_close()
 
 
+func test_the_rules_of_the_recap_fit() -> void:
+	var shares: Dictionary = Content.load_default().rules["rubies"]["shares"]
+	for language: String in ["it", "en"]:
+		TranslationServer.set_locale(language)
+		var said: String = tr("ui.one_every_at_most").format({"count": shares["coins"]["one_every"], "most": shares["coins"]["at_most"]})
+		var free: float = EndWindow.SHARE_X - UiKit.text_width("+%d" % shares["coins"]["at_most"], UiKit.SAGA) - 4.0 - EndWindow.RULE_X
+		check(UiKit.text_width(said) <= free, "%s: %.0f in %.0f" % [said, UiKit.text_width(said), free])
+	TranslationServer.set_locale("it")
+
+
 ## A swipe that starts on a button turns the page and presses nothing.
 func test_swipe_over_a_difficulty() -> void:
 	_open()

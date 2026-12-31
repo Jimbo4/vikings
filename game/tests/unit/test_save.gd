@@ -155,6 +155,19 @@ func _paid(awards: Array[Dictionary]) -> Array:
 	return awards.map(func(award: Dictionary) -> Array: return [award["reason"], award.get("count", -1), award["rubies"]])
 
 
+## D-073: otherwise it would be better to stop building and keep the coins.
+func test_saved_coins_are_worth_three_rubies_at_most() -> void:
+	for case: Array in [[9, 0], [29, 2], [30, 3], [39, 3], [200, 3]]:
+		var simulation: Simulation = _finished(true)
+		simulation.state.gold = case[0]
+		equal(_paid(Progress.new().finish(simulation))[2], ["coins", case[0], case[1]], "%d coins" % case[0])
+	var free: Content = content_with({"rules.rubies.shares.coins": {"one_every": 10}})
+	var rich := Simulation.new(free, "fjord_01", 1)
+	rich.state.phase = SimState.PHASE_LOST
+	rich.state.gold = 200
+	equal(Progress.new().finish(rich)[2]["rubies"], 20, "the limit is in the rules")
+
+
 ## Who sells everything before the end has saved nothing.
 func test_coins_from_sales_are_not_saved() -> void:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)

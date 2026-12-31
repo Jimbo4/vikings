@@ -254,6 +254,7 @@ ui.choose_rune,Choose a rune,Scegli una runa
 ui.fusion_damage,Damage +{share},Danno +{share}
 ui.new_bindrune,New bindrune!,Nuova bindrune!
 ui.one_every,1 every {count},1 ogni {count}
+ui.one_every_at_most,"1 every {count}, max {most}","1 ogni {count}, max {most}"
 ui.first_victory,First victory,Prima vittoria
 ui.levels,Levels,Livelli
 ui.choose_level,Choose the level,Scegli il livello

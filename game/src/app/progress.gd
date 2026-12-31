@@ -6,7 +6,8 @@ extends RefCounted
 const WON := "won"
 const MARKS: Array[String] = [WON]
 ## What every match pays for, won or lost, in the order to show it (D-067): a ruby for so
-## many vikings left, waves completed and coins saved. The rules say how many.
+## many vikings left, waves completed and coins saved. The rules say how many, and the most
+## that a reason can give: saving must not be worth more than building (D-073).
 const VIKINGS := "vikings"
 const WAVES := "waves"
 const COINS := "coins"
@@ -118,8 +119,11 @@ func finish(simulation: Simulation) -> Array[Dictionary]:
 	}
 	var awards: Array[Dictionary] = []
 	for reason: String in SHARES:
+		var rule: Dictionary = rules["shares"][reason]
 		@warning_ignore("integer_division")
-		var share: int = counts[reason].x / int(rules["one_every"][reason])
+		var share: int = counts[reason].x / int(rule["one_every"])
+		if rule["at_most"] > 0:
+			share = mini(share, rule["at_most"])
 		awards.append({"reason": reason, "rubies": share, "count": counts[reason].x, "of": counts[reason].y})
 	if simulation.is_won() and _add(s.level_id, s.difficulty, WON):
 		var prize: int = rules["first_victory"][s.difficulty]
