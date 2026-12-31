@@ -1,5 +1,12 @@
 [
   {
+    "version": "Elefante Rosa",
+    "notes": [
+      "Si posa anche con due tocchi: prima la carta, poi la casella. Vale per torri, zattere, lastre, pozioni e rune; il trascinamento resta com'era.",
+      "Le versioni hanno un animale e un colore."
+    ]
+  },
+  {
     "version": "Talpa",
     "notes": [
       "Tutorial: la mano si vede intera anche sugli schermi bassi.",

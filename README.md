@@ -38,7 +38,7 @@ Il piano in corso è in [docs/m2.md](docs/m2.md), le attività aperte in [docs/b
 Per pubblicare una nuova versione di prova, dopo averla provata (decisioni D-028 e D-059), con un animale mai usato prima e un colore:
 
 ```sh
-gh workflow run pages.yml --ref main -f animal="Elefante Rosa"
+gh workflow run pages.yml --ref main -f name="Elefante Rosa"
 ```
 
 Chi contribuisce, persona o agente, parte da [AGENTS.md](AGENTS.md).

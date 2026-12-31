@@ -36,7 +36,7 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AC1 | "Le prossima versioni chiamale animale + colore, come ad esempio Elefante Rosa" (31/12/2026, D-075): la pubblicazione deve accettare due parole | DEV | in corso |
+| AC1 | "Le prossima versioni chiamale animale + colore, come ad esempio Elefante Rosa" (31/12/2026, D-075): la pubblicazione deve accettare due parole | DEV | su main (eca22dc), si prova con Elefante Rosa |
 | AB6 | Ondata 7 a difficile: la più dura per chi arriva con soli 24 rubini (5 sconfitte su 31). Si alleggerisce solo se l'utente trova duro l'inizio | GM | dopo il parere dell'utente |
 | AB7 | Ripetere un livello già vinto rende circa 6 rubini a ogni difficoltà, quindi conviene ripetere il facile. Valutare un piccolo premio in più per medio e difficile | GM | da decidere |
 
@@ -44,7 +44,7 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 | N. | Attività | Stato |
 |---|---|---|
 | D1 | Tutorial (gruppo AC): online con Riccio, correzioni in uscita con Talpa | in uscita |
-| D2 | Accessibilità: posa con due tocchi, testo più grande, daltonismo (U-04, 05, 12): gruppo AD in `m2.md` | in corso, DEV e ART |
+| D2 | Accessibilità (gruppo AD in `m2.md`): posa con due tocchi in uscita con Elefante Rosa; poi testo più grande e daltonismo (U-04, 05, 12) | in corso, DEV e ART |
 | D4 | Codice delle scoperte dell'Edda da scambiare con gli amici | da fare |
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
