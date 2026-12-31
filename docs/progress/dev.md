@@ -40,7 +40,7 @@
 5. [x] Valori di QA approvati da GM, serie completa e avvio vero. Esce come "26.12.31 Castoro".
 6. [x] Musica (U-10): `MusicPlayer`, quattro brani, volumi separati nella pausa; il pulsante del menù spegne o riaccende tutto. Provata nel browser registrando l'uscita e confrontandola con i brani: cambi entro 13 ms dalla posizione giusta, giro senza stacco, silenzio con la pagina nascosta e ripresa dallo stesso punto.
 
-**In corso, gruppo AA** (`docs/m2.md`, D-067).
+**Fatto, gruppo AA** (`docs/m2.md`, D-067).
 1. [x] Bradipo: ogni boss al 75% della vita che aveva in Procione (e64c984) e 20% più lento. Castoro, Tricheco e Kraken hanno `speed` più bassa in `enemies.json`; i nemici comuni promossi a boss usano `speed_factor` nel guardiano. Invariati: scivolata del Tricheco, tempi di mira e tentacoli, vita degli altri nemici. Aspetta il controllo di QA, esce insieme alle spinte.
 2. [x] Battaglia libera (`SimTraffic`, regole nel README di `game/`): non sopra una barca, nessuna barca o ingresso senza strada, chi trova chiuso cambia rotta. Una zattera posata durante l'ondata non si annulla; una torre sì, finché non spara, come prima. Con la Barba di Njord le zattere vuote si tolgono anche durante l'ondata. Trascinare una zattera non calcola più le rotte (`preview_raft` con `wants_routes` falso).
 3. [x] Riepilogo dei rubini (`EndWindow`), premi in `rules.json`, prezzi dei nodi raddoppiati (150 in tutto), stagione dell'albero 5: chi aveva già un albero tiene nodi e rubini da spendere. Scelte mie: le monete di ciò che si vende non contano come risparmiate (`SimState.resold`), altrimenti si venderebbe tutto un attimo prima della fine; nella sconfitta l'ondata persa non è completata; il numero in alto è quello dei rubini da spendere, come nel menù; la carta di un livello già vinto non mostra più un premio.
@@ -49,9 +49,9 @@
 
 **Volpe** (D-068, D-069): difficile più debole, `late_hp` rende più forti i nemici comuni nelle ultime ondate del medio senza toccare i boss, novità nel titolo (`NewsWindow`, `changelog.json` di GM). Online da 98adb3d.
 
-**Gufo:** prezzi dell'albero confermati (150), monete risparmiate al massimo 3 rubini (`at_most` in `rules.json`, D-073), livello 2 a difficile ritoccato (8785996).
+**Gufo** (c49c71a, in pubblicazione): AA 3 e 4, prezzi dell'albero confermati (150), monete risparmiate al massimo 3 rubini (`at_most` in `rules.json`, D-073), difficile ritoccato: livello 2 e ondata 11 (D-074).
 
-**Prossimo passo:** valori di QA per l'ondata 11 a difficile, poi candidato con serie pulita, x86 e avvio vero.
+**Prossimo passo:** nessun compito aperto; guardare `docs/backlog.md` e aspettare GM.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
