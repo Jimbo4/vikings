@@ -430,3 +430,11 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Stordimento presto e in ogni livello:** un nemico piccolo dalle prime ondate, il **Lupetto**, che spegne poche torri per poco tempo; il lupo mannaro anche nel livello 1 e prima negli altri. Colpiscono di più chi ammassa.
 - Non si vieta la tattica e non si toglie forza alle torri: deve restare possibile, ma non la migliore. Obiettivo: "tutto all'ingresso" vince meno delle torri distribuite, a medio e a difficile.
 - Lo stordimento si annuncia sempre e si può prevenire (gelo, stordimento, abbatterlo prima): mai tutte le torri spente insieme senza rimedio.
+
+## D-062: il Lupetto ulula quando viene sconfitto
+**Data:** 31/12/2026. Misura di QA (`qa/reports/m2-entrance.md`): nel livello 1 a difficile la tattica "tutto all'ingresso" vince il 60% contro il 44% dello stile migliore (probabile, non certo); a medio due nemici su tre muoiono nel primo terzo. I lupi in più non la riducono: dove ci sono molte torri muoiono prima di agire, e se sono forti danneggiano tutti gli stili allo stesso modo.
+- **Rimedio principale:** ingressi lontani, già su main (b09305c), con due approdi ai lati della riva: nessun punto obbligato comune.
+- **Ultimo ululato:** il Lupetto non ulula più nuotando, ma quando viene sconfitto: spegne per 3 secondi le torri entro 2 caselle da dove cade. Più torri sono ammassate, più se ne spengono; chi le distribuisce ne perde una o due. Si evita sconfiggendolo da lontano o mentre è congelato o stordito.
+- **Limite di equità:** una torre che si riaccende non può essere spenta di nuovo per 3 secondi, da nessuno.
+- **Lupo mannaro:** prima posa dopo 3 secondi, poi ogni 8, ed entra in coda al suo gruppo.
+- **Soglie nuove per sempre:** a difficile "ingresso", "prime 5 all'ingresso" e "confluenza" non vincono più dello stile migliore, oltre il caso; a medio non più del 50% dei nemici muore nel primo terzo del percorso.
