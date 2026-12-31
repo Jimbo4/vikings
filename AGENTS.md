@@ -8,7 +8,7 @@
 
 | Ruolo | Responsabilità | Cartelle di cui è proprietario |
 |---|---|---|
-| **GM** (game master) | Direzione, vision, requisiti, priorità, coerenza, approvazione finale | `docs/` (tranne `docs/progress/<ruolo>.md`, che è di ciascuno), `AGENTS.md`, `README.md` |
+| **GM** (game master) | Direzione, vision, requisiti, priorità, coerenza, approvazione finale | `docs/` (tranne `docs/progress/<ruolo>.md`, che è di ciascuno), `AGENTS.md`, `README.md`, `game/changelog.json` |
 | **DEV** (developer) | Codice del gioco, architettura, build, CI, integrazione di pubblicità e acquisti | `game/` (tranne `game/assets/` e `game/tests/qa/`), `.github/`, `.githooks/` |
 | **ART** (artist) | Pixel art, animazioni, interfaccia, effetti, musica, suoni, font e strumenti per produrli | `art/`, `game/assets/`, `CREDITS.md` |
 | **QA** (quality assessment) | Prove su codice, sicurezza, divertimento, bilanciamento e accessibilità | `qa/`, `game/tests/qa/` |

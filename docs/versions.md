@@ -5,6 +5,7 @@ Registro di ciò che è uscito su https://jimbo4.github.io/vikings/ (D-059). Lo 
 - **Nome:** data e un animale mai usato prima, se possibile legato alla novità principale. È il nome che si usa con l'utente.
 - **Quando:** appena `main` è abbastanza stabile: test verdi e una prova di GM dall'avvio vero. I valori di bilanciamento possono essere provvisori, purché lo si dica.
 - **Prima:** DEV lancia la serie su x86 sul commit candidato, `gh workflow run test.yml --ref main`. Sul Mac (ARM) un errore di conversione dei numeri non si vedeva.
+- **Novità:** prima di pubblicare GM aggiunge la versione in cima a `game/changelog.json`, che si legge nel gioco toccando il nome della versione.
 - **Come:** l'animale si passa alla pubblicazione, `gh workflow run pages.yml --ref main -f animal=Castoro`. Poi si controlla il sito e si aggiunge una riga qui.
 
 | Versione | Commit | Novità |

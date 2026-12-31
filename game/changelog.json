@@ -1,0 +1,46 @@
+[
+  {
+    "version": "Volpe",
+    "notes": [
+      "Difficile: nemici e boss con molta meno vita.",
+      "Tocca il nome della versione per leggere le novità.",
+      "In battaglia si compra e si fa tutto, zattere comprese."
+    ]
+  },
+  {
+    "version": "Bradipo",
+    "notes": [
+      "Boss: 25% di vita in meno rispetto a Procione e 20% più lenti.",
+      "Laguz: le spinte non si perdono più con le torri veloci."
+    ]
+  },
+  {
+    "version": "Lontra",
+    "notes": [
+      "La prima mossa è libera: anche una zattera."
+    ]
+  },
+  {
+    "version": "Scoiattolo",
+    "notes": [
+      "Bazar: i tre posti cambiano a ogni round, nuovi prezzi, quattro pozioni.",
+      "Ogni torre uguale già in campo aumenta il prezzo di 1.",
+      "Yggdrasil a forma d'albero, con Ragnarok e il Piccolo kraken."
+    ]
+  },
+  {
+    "version": "Procione",
+    "notes": [
+      "Tre mappe nuove con più ingressi.",
+      "Lupetto: ulula quando viene sconfitto e spegne le torri vicine."
+    ]
+  },
+  {
+    "version": "Castoro",
+    "notes": [
+      "Boss finali: Re Castoro e Gran Tricheco.",
+      "Lupo mannaro, Balena e Fenice.",
+      "Musica."
+    ]
+  }
+]

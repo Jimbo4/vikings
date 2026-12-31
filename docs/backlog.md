@@ -34,6 +34,17 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 | AA5 | Yggdrasil: si trascina in ogni direzione e si ingrandisce | DEV, ART | da fare; tavola di ART approvata (`sheet_aa`) |
 | AA6 | Prezzo delle torri +1 alla volta: è già così da Scoiattolo (in Procione era fisso). Da chiarire con l'utente se intendeva i potenziamenti | GM | da decidere |
 
+## 1 ter. Feedback dell'utente su Lontra, 31/12/2026
+"Alcuni feedback su lontra:
+- cliccando sulla versione, si deve aprire un piccolo popup per noi dev con un changelog di questa versione
+- la vita dei nemici a livello difficile è troppo alta ed è quasi impossibile da finire"
+
+| N. | Attività | Chi | Stato |
+|---|---|---|---|
+| AB1 | Difficile: vita 2.4 / 2.4 / 2.1 (era 2.9 / 2.95 / 2.45), boss compresi (D-068). Esce per prima, come "Volpe" | DEV | in corso |
+| AB2 | Popup con le novità toccando il nome della versione; testi di GM in `game/changelog.json` | DEV | in corso |
+| AB3 | Confronto tra il bot esperto e una persona: abbassare il riferimento di QA per il difficile | QA | da fare |
+
 ## 2. Già previste
 | N. | Attività | Stato |
 |---|---|---|

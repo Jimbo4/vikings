@@ -478,3 +478,9 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Rubini a fine livello,** anche dopo una sconfitta: 1 ogni 5 vichinghi rimasti, 1 ogni 5 ondate completate, 1 ogni 10 monete risparmiate, più il bonus del primo completamento (4 / 8 / 14). Sostituiscono i premi per le vittorie ripetute e per la sconfitta. Si arrotonda per difetto, voce per voce.
 - **Yggdrasil:** una partita vinta dà circa 5-7 rubini oltre al bonus, quindi i prezzi dei nodi si alzano: punto di partenza il doppio, circa 150 in tutto. Chi arriva a difficile deve avere circa metà albero, come oggi. I nodi già comprati e i rubini restano.
 - **Schermata dell'albero:** si trascina in ogni direzione, si ingrandisce con due dita, con la rotella o con due pulsanti.
+
+## D-068: il difficile si tara su una persona, non sul bot esperto
+**Data:** 31/12/2026. Feedback dell'utente su Lontra: a difficile la vita dei nemici è troppo alta, "quasi impossibile da finire".
+- Vita a difficile da 2.9 / 2.95 / 2.45 a **2.4 / 2.4 / 2.1**; i boss scendono insieme, ma mai sotto quelli del medio.
+- I traguardi di D-065 erano per il bot esperto, che posa e fonde meglio di una persona. Nuovo riferimento con circa 25 rubini: bot esperto 80-95%, e il **bot inesperto** deve poter vincere, circa 20-35%. Il parere dell'utente vale più di entrambi.
+- **Novità nel gioco:** un tocco sul nome della versione apre un riquadro con le novità. I testi stanno in `game/changelog.json`, li scrive GM, solo in italiano perché servono al team. La pubblicazione si ferma se l'animale non è il primo dell'elenco.
