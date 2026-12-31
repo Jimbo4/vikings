@@ -43,13 +43,12 @@
 - X1, tattica "tutto all'ingresso": `qa/reports/m2-entrance.md`. Stili nuovi `entrance`, `entrance_first`, `spread`.
 
 - Gruppo X: `qa/reports/m2-group-x.md`, mappe 1 e 2 corrette e valori nuovi. Il bot conosce gli ingressi; stile nuovo `confluence`.
+- Gruppi W e Y: `qa/reports/m2-group-wy.md`. Il bot compra pozioni e conosce Ragnarok e il Piccolo kraken. `balance.py` controlla le soglie di D-062; `real_launch.gd` funziona anche con `--headless`, senza immagini.
 
 ## In corso
-Niente. Prossimo giro: W e Y insieme.
+Niente.
 
 ## Prossimo passo
-- [ ] Gruppo Y (D-063) insieme a W, con `play.gd --next`: i bot devono comprare e versare pozioni (`pour` quando `state.potion` non è vuoto). In `state.rafts` un posto comprato vale `""`.
-- [ ] Gruppo W: insegnare al bot Ragnarok (`nova`, `tower.charge`) e il piccolo kraken (`in_water`) prima del giro; oggi li ignora perché non sono sbloccati. Misurare anche Laguz con due Raidho sul piccolo kraken: i colpi tornano più fitti della pausa di 1 secondo tra due spinte.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
@@ -59,4 +58,6 @@ Niente. Prossimo giro: W e Y insieme.
 - Da rivedere in Q3: ombra del masso e barra della vita; fotogramma iniziale dei fulmini con due Vedette vicine; Thurisaz a 9 px accanto al pulsante dell'ondata; A-07 e A-08.
 - Dove `mixed` vince il 100% i confronti tra stili non dicono nulla: si alza `hp_factor` finché vince circa metà.
 - Una differenza di 15 punti tra due stili non si vede con 40 partite: ne servono almeno 160 per stile, su due gruppi di semi (con 80 un +14 è sparito sui semi nuovi).
+- Le prove in coda si aspettano con `wait` o con un file di fine, mai con `pgrep`: il 31/12/2026 un'attesa sbagliata è costata cinque ore. Dopo il lancio si controlla che le partite girino davvero.
+- Con lo schermo del computer spento una finestra di Godot non disegna mai: niente schermate, solo `--headless`.
 - GDScript prepara alcune operazioni alla prima esecuzione: più thread insieme fanno cadere Godot 4.8 (24 volte su 25 in una prova apposta, 0 su 25 se il codice è già stato eseguito). Nelle prove in parallelo si usa sempre `together.gd`.
