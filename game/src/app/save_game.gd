@@ -17,6 +17,7 @@ var progress := Progress.new()
 var settings := Settings.new()
 var tree := WorldTree.new(progress)
 var seen := Seen.new()
+var lessons := Lessons.new()
 ## See SavedMatch. Empty when there is none.
 var match_data: Dictionary = {}
 ## The last file could not be read: a copy is next to it.
@@ -39,6 +40,7 @@ static func open(path: String = file) -> SaveGame:
 	save.settings = Settings.from_data(data.get("settings"))
 	save.tree = WorldTree.new(save.progress, Loadout.from_data(data.get("tree")))
 	save.seen = Seen.from_data(data.get("seen"))
+	save.lessons = Lessons.from_data(data.get("lessons"))
 	# The value can be of any type: the file is not trusted.
 	var season: Variant = data.get("tree_season")
 	if season is float and WorldTree.OLD_COSTS.has(season):
@@ -63,6 +65,7 @@ func keep_match(simulation: Simulation) -> void:
 ## Pays the finished match, which can no longer be continued. See Progress.finish.
 func finish_match(simulation: Simulation) -> Array[Dictionary]:
 	var awards: Array[Dictionary] = progress.finish(simulation)
+	lessons.finish(simulation)
 	match_data = {}
 	write()
 	return awards
@@ -83,7 +86,7 @@ func open_match(content: Content) -> Simulation:
 func write() -> void:
 	if _path == "":
 		return
-	var text: String = JSON.stringify({"progress": progress.to_data(), "settings": settings.values, "tree": tree.loadout.to_data(), "tree_season": TREE_SEASON, "seen": seen.to_data(), "match": match_data})
+	var text: String = JSON.stringify({"progress": progress.to_data(), "settings": settings.values, "tree": tree.loadout.to_data(), "tree_season": TREE_SEASON, "seen": seen.to_data(), "lessons": lessons.to_data(), "match": match_data})
 	var draft: String = _path + ".tmp"
 	var output := FileAccess.open(draft, FileAccess.WRITE)
 	if output == null:

@@ -1,8 +1,11 @@
 keys,en,it
 story.fjord_01.1,"Hel's monsters want our shore: stop them all, or we'll jump on them ourselves.","I mostri di Hel vogliono la nostra riva: fermali tutti, o ci tocca saltargli addosso."
-story.fjord_01.2,"Drag a tower onto the grass, then press the golden button when you're ready.","Trascina una torre sull'erba, poi premi il pulsante d'oro quando sei pronto."
-story.fjord_01.3,"Rafts hold towers and can block a passage. The last one, though, always stays open.","Le zattere reggono le torri e possono bloccare un passaggio. L'ultimo, però, resta sempre aperto."
 story.fjord_02.1,"This is the ice sea. We are out of wood, so we float on ice slabs.","Siamo al mare di ghiaccio. Il legno è finito, quindi si galleggia sulle lastre."
 story.fjord_02.2,"Now and then they melt and the tower goes for a swim. Then the ice comes back, and so does the tower.","Ogni tanto si sciolgono e la torre finisce a mollo. Poi il ghiaccio torna, e lei pure."
 story.fjord_03.1,"The Kraken was on holiday. Somebody woke it up. It wasn't me.","Il Kraken era in ferie. Qualcuno l'ha svegliato. Non sono stato io."
 story.match_lost,"In my day the fjord was different. That was yesterday. The match you left cannot go on, but your rubies are safe.","Ai miei tempi il fiordo era diverso. Era ieri. La partita lasciata a metà non può continuare, ma i tuoi rubini sono salvi."
+tutorial.tower,Put a spearman here: they all pass by.,"Metti un lanciere qui: passano tutti di lì."
+tutorial.wave,We are ready. Let them in!,"Siamo pronti. Falli entrare!"
+tutorial.raft,A raft lengthens the way and holds a tower.,"Una zattera allunga la via e regge una torre."
+tutorial.rune,A rune! Drag it onto the tower.,"Una runa! Trascinala sulla torre."
+tutorial.fusion,Put it next to the other: they fuse!,"Mettila accanto all'altra: si fondono!"

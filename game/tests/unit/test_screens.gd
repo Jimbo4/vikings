@@ -76,7 +76,7 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	press.position = Vector2(-1, -1)
 	_screen.push_input(press)
 	_battle.tell_story()
-	equal(_player.hear_story(), ["viking_09", "viking_09", "viking_09"] as Array[String], "in three sentences")
+	equal(_player.hear_story(), ["viking_09"] as Array[String], "in a sentence")
 	check(_battle.explained == null and _battle.placement == null, "touches do nothing else")
 	equal(_battle.simulation.state.difficulty, Difficulty.EASY, "difficulty")
 	_finish(10)

@@ -30,6 +30,10 @@ func say_farewell(viking: String, text: String, anchor: Vector2, bounds: Rect2) 
 		_waiting.pop_front()
 
 
+func is_silent() -> bool:
+	return _bubble == null and _waiting.is_empty()
+
+
 ## False during a farewell.
 func can_answer() -> bool:
 	return _waiting.is_empty() and (_bubble == null or talking != "")

@@ -75,7 +75,7 @@ func arrange(layout: BattleLayout) -> void:
 func refresh() -> void:
 	var simulation: Simulation = _battle.simulation
 	var s: SimState = simulation.state
-	_undo.visible = simulation.check({"type": "undo"}) == ""
+	_undo.visible = _battle.can_undo()
 	_bag.refresh()
 	for place: BazaarPlace in _places:
 		place.refresh()
@@ -116,6 +116,10 @@ func place_of(piece: Placement) -> Vector2:
 		if column.type == piece.tower_type:
 			return column.feet() - ActorsView.TOWER_DROP
 	return position
+
+
+func wave_place() -> Vector2:
+	return _wave_icon.global_position
 
 
 ## Where the runes that fall fly to.

@@ -46,6 +46,8 @@ var _ended_at: float = INF
 ## Rubies of the match just finished: see Progress.finish.
 var awards: Array[Dictionary] = []
 
+var tutorial := Tutorial.new(self)
+
 var _field := FieldView.new()
 ## White veil of the flashes.
 var _veil := ColorRect.new()
@@ -82,7 +84,7 @@ func _ready() -> void:
 
 
 func start(content: Content, level_id: String, match_seed: int, difficulty: String = Difficulty.MEDIUM) -> void:
-	open_match(Simulation.new(content, level_id, match_seed, {"difficulty": difficulty, "loadout": save.tree.loadout}))
+	open_match(Simulation.new(content, level_id, match_seed, {"difficulty": difficulty, "loadout": save.tree.loadout, "tutorial": save.lessons.is_first_match(content, save.progress, level_id, difficulty)}))
 
 
 ## Shows a match, new or already begun.
@@ -108,6 +110,7 @@ func open_match(new_simulation: Simulation) -> void:
 	_clock = 0.0
 	_pending = 0.0
 	_ended_at = INF
+	tutorial.begin()
 	_build_interface()
 	_arrange()
 	_field.show_match(simulation)
@@ -236,6 +239,7 @@ func advance(delta: float) -> void:
 			sounds.play("defeat")
 	if _cover != null:
 		_cover.advance(real_clock)
+	tutorial.advance(real_clock)
 	_panels.refresh(real_clock)
 
 
@@ -243,7 +247,10 @@ func advance(delta: float) -> void:
 func _who_talks() -> String:
 	if _cover != null:
 		return _cover.speaker if _cover is TitleScreen else ""
-	return _panels.shouts.talking if _panels.story.narrator == "" else _panels.story.narrator
+	for narrator: String in [_panels.story.narrator, _panels.tutorial.narrator]:
+		if narrator != "":
+			return narrator
+	return _panels.shouts.talking
 
 
 ## The boss has its own as long as its bar is there.
@@ -264,6 +271,11 @@ func is_stopped() -> bool:
 	return _cover != null or paused or simulation.is_over() or _panels.is_asking()
 
 
+## The player has something to do or to read: not the moment for a hint.
+func is_busy() -> bool:
+	return is_stopped() or placement != null or dragged.piece != null or has_card() or _panels.is_telling()
+
+
 ## Leaving the game is the last chance to save.
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST]:
@@ -279,8 +291,10 @@ func _handle_events() -> void:
 	if selected_raft != SimGrid.NO_CELL and not has_news(selected_raft):
 		selected_raft = SimGrid.NO_CELL
 	var must_keep := false
+	var has_learned := false
 	for event: Dictionary in simulation.take_events():
 		save.seen.learn(event)
+		has_learned = save.lessons.learn(event, simulation) or has_learned
 		must_keep = must_keep or event["type"] in KEPT_AFTER
 		if event["type"] == "match_ended":
 			cancel()
@@ -293,6 +307,8 @@ func _handle_events() -> void:
 			_show_event(event)
 	if must_keep:
 		_keep_match()
+	if has_learned:
+		save.write()
 
 
 ## Sights, sounds and news of an event.
@@ -367,6 +383,15 @@ func toggle_pause() -> void:
 	sounds.play("pause_on" if paused else "pause_off")
 
 
+## The tutorial from the beginning, in this match and wherever it is.
+func review_tutorial() -> void:
+	save.lessons.ask()
+	save.write()
+	tutorial.begin()
+	toggle_pause()
+	notify(tr("ui.tutorial_again"))
+
+
 func toggle_speed() -> void:
 	speed = 3 - speed
 	sounds.play("ui_tap")
@@ -393,6 +418,15 @@ func _apply_settings() -> void:
 	sounds.volume_db = Settings.LOUDNESS[save.settings.values["sound"]]
 	music.level = save.settings.values["music"]
 	_field.actors.feel.enabled = save.settings.is_on("shake")
+
+
+## Where the card of a piece is, on the canvas.
+func place_of(piece: Placement) -> Vector2:
+	return _panels.home.place_of(piece)
+
+
+func wave_place() -> Vector2:
+	return _panels.home.wave_place()
 
 
 ## Not even with the last enemy still in sight on the shore: the simulation has already removed it.
@@ -507,6 +541,10 @@ func is_on_panel(pos: Vector2) -> bool:
 func undo() -> void:
 	cancel()
 	play({"type": "undo"})
+
+
+func can_undo() -> bool:
+	return simulation.check({"type": "undo"}) == ""
 
 
 ## False behind a screen and after the end.

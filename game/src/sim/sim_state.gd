@@ -94,6 +94,8 @@ var rerolls: int = 0
 var rune_taken_at: int = -1
 ## The rune that comes with each wave, empty when no elite does.
 var planned_runes: Array[String] = []
+## The first match of a new player, which has to meet a fusion soon: see SimRunes.plan.
+var tutorial := false
 var known_bindrunes: Array[String] = []
 
 var next_id: int = 1

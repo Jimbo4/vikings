@@ -211,6 +211,8 @@ ui.shake,Shakes and flashes,Scosse e lampi
 ui.yes,Yes,Sì
 ui.no,No,No
 ui.restart,Start over,Ricomincia
+ui.tutorial,Show me the tutorial again,Rivedi il tutorial
+ui.tutorial_again,"The gestures come back, one at a time.","I gesti tornano, uno alla volta."
 ui.sure,Really?,Davvero?
 ui.menu,Menu,Menù
 ui.tower_to_come,Surprise tower,Torre a sorpresa

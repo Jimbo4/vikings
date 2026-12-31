@@ -15,6 +15,7 @@ static func pack(simulation: Simulation) -> Dictionary:
 		"seed": simulation.state.match_seed,
 		"tick": simulation.state.tick,
 		"loadout": simulation.state.loadout.to_data(),
+		"tutorial": simulation.state.tutorial,
 		"moves": simulation.history.duplicate(true),
 		"hash": str(simulation.state_hash()),
 	}
@@ -24,7 +25,7 @@ static func pack(simulation: Simulation) -> Dictionary:
 static func restore(content: Content, data: Dictionary) -> Simulation:
 	if not _is_sound(content, data):
 		return null
-	var options: Dictionary = {"difficulty": data["difficulty"], "record_events": false, "loadout": Loadout.from_data(data.get("loadout"))}
+	var options: Dictionary = {"difficulty": data["difficulty"], "record_events": false, "loadout": Loadout.from_data(data.get("loadout")), "tutorial": is_same(data.get("tutorial"), true)}
 	var simulation: Simulation = Simulation.replay(content, data["level"], int(data["seed"]), data["moves"], int(data["tick"]), options)
 	if str(simulation.state_hash()) != data["hash"] or simulation.is_over() or simulation.history.size() != data["moves"].size():
 		return null

@@ -3,9 +3,9 @@ extends Panel
 ## The game is still: the panel rises over the shore and every symbol has its word.
 ## Layout from art/scenes/panel_pause.toml.
 
-const HEIGHT := 207.0
+const HEIGHT := 240.0
 const SWITCHES: Array[String] = ["music", "sound", "shake"]
-const BUTTONS_TOP := 167.0
+const BUTTONS_TOP := 200.0
 const ROW_TOP := 67.0
 ## Bars of a volume: where they end, how wide and how far apart, and how they grow.
 const BARS_RIGHT := 252.0
@@ -39,6 +39,9 @@ func setup(battle: Battle) -> void:
 		_switches[SWITCHES[i]] = [icon, UiKit.line(row, Vector2(252, 13), "", UiKit.RIGHT)]
 		if Settings.is_volume(SWITCHES[i]):
 			_bars[SWITCHES[i]] = range(Settings.LOUDEST).map(_add_bar.bind(row))
+	var again: Button = UiKit.button(_page, Rect2(4, ROW_TOP + SWITCHES.size() * UiKit.TOUCH, 262, UiKit.TOUCH), battle.review_tutorial)
+	Icon.create(again, Vector2(16, 16), "book")
+	UiKit.line(again, Vector2(32, 13), tr("ui.tutorial"))
 	var restart: Button = UiKit.button(_page, Rect2(4, BUTTONS_TOP, 129, 34), _start_over, "SoftButton")
 	Icon.create(restart, Vector2(20, 17), "retry")
 	_restart = UiKit.line(restart, Vector2(36, 14))

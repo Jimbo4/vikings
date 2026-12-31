@@ -5,16 +5,22 @@ extends RefCounted
 
 ## Runes at the start that are all different, so that a bindrune is possible soon.
 const DIFFERENT_AT_START := 3
+## In the tutorial a fusion must be possible by this wave.
+const TUTORIAL_FUSION := 8
 
 
 ## Draws at the start the waves with an elite and its rune (D-042), never the same rune
 ## twice in a row. They use their own random stream: they depend on the seed, not on
-## the play.
+## the play. In the tutorial the waves are the same, but each rune of the first ones fuses
+## with the one before.
 static func plan(s: SimState) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([s.match_seed, "runes"])
 	var rule: Dictionary = s.content.rules["elites"]
 	var gap: int = 0
+	var before: String = ""
+	var friends := RandomNumberGenerator.new()
+	friends.seed = hash([s.match_seed, "friends"])
 	for wave: int in s.level["waves"].size():
 		gap += 1
 		var comes: bool = wave + 1 >= rule["first_wave"] and (gap > rule["longest_gap"] or rng.randf() < rule["chance"])
@@ -22,6 +28,9 @@ static func plan(s: SimState) -> void:
 		if comes:
 			s.planned_runes[wave] = _draw(s, wave, "", rng)
 			gap = 0
+			if s.tutorial and wave + 1 < TUTORIAL_FUSION:
+				s.planned_runes[wave] = _friend_of(s, before, s.planned_runes[wave], friends)
+				before = s.planned_runes[wave]
 
 
 ## Another rune for the next wave.
@@ -119,6 +128,16 @@ static func discover(s: SimState, rune_list: Array[String], type: String) -> voi
 		if not s.known_bindrunes.has(id):
 			s.known_bindrunes.append(id)
 			s.emit("bindrune_discovered", {"bindrune": id, "tower_type": type})
+
+
+## `drawn`, or another rune when it does not fuse with the one before; the first must be able to
+## fuse with some other. Who dives is left out: it comes only later.
+static func _friend_of(s: SimState, before: String, drawn: String, rng: RandomNumberGenerator) -> String:
+	var known: Array = s.rune_pool.filter(func(id: String) -> bool: return s.content.elites[id]["dive"].is_empty())
+	var friends: Array = known.filter(func(id: String) -> bool:
+		return known.any(func(other: String) -> bool:
+			return (before == "" or other == before) and not ShotProfile.bindrunes_of(s.content, [id, other] as Array[String]).is_empty()))
+	return drawn if friends.has(drawn) or friends.is_empty() else friends[rng.randi_range(0, friends.size() - 1)]
 
 
 ## A rune for a wave that suits those of the elites before and after, different from

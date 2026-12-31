@@ -67,6 +67,12 @@ func to_data() -> Dictionary:
 	return {"rubies": rubies, "levels": _marks, "paid": _paid}
 
 
+## No level yet, at any difficulty.
+func has_never_won() -> bool:
+	return not _marks.values().any(func(difficulties: Dictionary) -> bool:
+		return difficulties.values().any(func(marks: Array) -> bool: return marks.has(WON)))
+
+
 func has(level: String, difficulty: String, mark: String) -> bool:
 	return _marks.get(level, {}).get(difficulty, []).has(mark)
 

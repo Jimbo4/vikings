@@ -13,6 +13,7 @@ var boss := BossBar.new()
 var notice := Notice.new()
 var flight := RuneFlight.new()
 var shouts := Shouts.new()
+var tutorial := TutorialHand.new()
 var story := Story.new()
 var runes := RuneWindow.new()
 var discovery := DiscoveryWindow.new()
@@ -28,9 +29,9 @@ func _init(battle: Battle) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_back = UiKit.panel(self, Rect2(), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
 	shouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for part: Control in [boss, home, hud, tower, raft, info, pause, flight, notice, shouts, runes, discovery, end, story]:
+	for part: Control in [boss, home, hud, tower, raft, info, pause, flight, notice, shouts, tutorial, runes, discovery, end, story]:
 		add_child(part)
-	for part: Control in [boss, home, hud, tower, raft, info, pause, runes, discovery, end, story]:
+	for part: Control in [boss, home, hud, tower, raft, info, pause, tutorial, runes, discovery, end, story]:
 		part.call("setup", battle)
 
 
@@ -45,6 +46,7 @@ func arrange(layout: BattleLayout) -> void:
 	for window: Modal in [runes, discovery, end]:
 		window.arrange()
 	notice.arrange(layout)
+	tutorial.arrange()
 	story.arrange()
 
 
@@ -62,6 +64,7 @@ func refresh(now: float) -> void:
 	boss.advance(now)
 	notice.advance(now)
 	flight.advance(home.bag_place(), now)
+	tutorial.advance(now)
 	if end.visible:
 		end.advance(now)
 
@@ -74,3 +77,8 @@ func covers(pos: Vector2) -> bool:
 ## A window that the player has to answer or close before going on.
 func is_asking() -> bool:
 	return runes.visible or discovery.visible
+
+
+## Somebody is speaking, or something has just been said.
+func is_telling() -> bool:
+	return story.visible or notice.visible or not shouts.is_silent()

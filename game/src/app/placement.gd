@@ -78,6 +78,11 @@ func drop_height() -> float:
 	return lowest
 
 
+## The same card of the panel. `other` can be null.
+func is_same_piece(other: Placement) -> bool:
+	return other != null and [tower_type, raft, rune, potion] == [other.tower_type, other.raft, other.rune, other.potion]
+
+
 func is_raft() -> bool:
 	return raft >= 0
 

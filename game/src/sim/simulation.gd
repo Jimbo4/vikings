@@ -10,6 +10,7 @@ var history: Array[Dictionary] = []
 
 
 ## Options: "difficulty" (medium when missing), "loadout" (a Loadout, empty when missing),
+## "tutorial" (the first match of a new player),
 ## "known_bindrunes" (Array of ids already in the player's codex) and "record_events" (false makes long batches of matches faster).
 func _init(content: Content, level_id: String, match_seed: int, options: Dictionary = {}) -> void:
 	assert(content.is_valid(), "Invalid content: " + "; ".join(content.errors))
@@ -39,6 +40,7 @@ func _init(content: Content, level_id: String, match_seed: int, options: Diction
 			s.hand.append(wave["guardian"]["unlocks"])
 	s.rune_pool = s.loadout.owned(content, "rune")
 	s.rerolls = s.boons.rerolls
+	s.tutorial = options.get("tutorial", false)
 	s.raft_rng.seed = hash([match_seed, "rafts"])
 	SimBazaar.fill(s)
 	SimRunes.plan(s)
