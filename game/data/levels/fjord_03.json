@@ -227,6 +227,7 @@
     "medium": {
       "hp_factor": 0.9,
       "shape": "duels",
+      "late_hp": [1.2, 1.4, 1.6, 1.8, 2, 1],
       "guardians": [
         { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 41.25, "speed_factor": 0.8 },
         { "wave": 17, "enemy": "whale", "boss": true, "hp_factor": 22.5, "speed_factor": 0.8 },

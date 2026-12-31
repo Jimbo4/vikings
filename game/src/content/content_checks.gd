@@ -179,6 +179,8 @@ static func _check_level(content: Content, id: String, errors: PackedStringArray
 			_reference(content.shapes, changes["shape"], "%s.difficulties.%s.shape" % [path, difficulty], "shape", errors)
 			if content.shapes.has(changes["shape"]) and content.shapes[changes["shape"]]["hp_factors"].size() != level["waves"].size():
 				errors.append("%s.difficulties.%s.shape: not as many waves as the level" % [path, difficulty])
+		if changes["late_hp"].size() > level["waves"].size():
+			errors.append("%s.difficulties.%s.late_hp: more waves than the level" % [path, difficulty])
 		for guardian: Dictionary in changes["guardians"]:
 			if guardian["wave"] > level["waves"].size():
 				errors.append("%s.difficulties.%s.guardians: there is no wave %d" % [path, difficulty, guardian["wave"]])

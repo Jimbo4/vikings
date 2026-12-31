@@ -366,6 +366,7 @@ static func _difficulties(wave: Dictionary) -> Array:
 		"final_waves": [S.list(wave, 0, 20), Difficulty.SAME["final_waves"]],
 		"shape": [S.text(), Difficulty.SAME["shape"]],
 		"guardians": [S.list(_guardian({"wave": S.integer(1, 20)}), 0, 20), Difficulty.SAME["guardians"]],
+		"late_hp": [S.list(S.num(0.1, 20.0), 0, 20), Difficulty.SAME["late_hp"]],
 	})
 	var fields: Dictionary = {}
 	var unchanged: Dictionary = {}

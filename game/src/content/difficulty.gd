@@ -13,8 +13,9 @@ const ALL: Array[String] = [EASY, MEDIUM, HARD]
 ## of the level; "thin_groups_from" is the size of the groups that lose an enemy, 0
 ## for none; "final_waves" replaces as many waves at the end of the level; "shape" is the
 ## one of shapes.json that gives its health to every wave, empty to keep it; "guardians"
-## take the place of those of their "wave", from 1.
-const SAME: Dictionary = {"gold": -1, "hp_factor": 1.0, "thin_groups_from": 0, "final_waves": [], "shape": "", "guardians": []}
+## take the place of those of their "wave", from 1; "late_hp" multiplies the health of as
+## many waves at the end of the level, but not the one of their bosses.
+const SAME: Dictionary = {"gold": -1, "hp_factor": 1.0, "thin_groups_from": 0, "final_waves": [], "shape": "", "guardians": [], "late_hp": []}
 
 
 static func apply(level: Dictionary, difficulty: String, shapes: Dictionary) -> Dictionary:
@@ -32,6 +33,7 @@ static func apply(level: Dictionary, difficulty: String, shapes: Dictionary) -> 
 		if guardian["wave"] <= waves.size():
 			waves[guardian["wave"] - 1]["guardian"] = guardian.duplicate()
 			waves[guardian["wave"] - 1]["guardian"].erase("wave")
+	_strengthen(waves.slice(maxi(0, waves.size() - changes["late_hp"].size())), changes["late_hp"])
 	for wave: Dictionary in waves:
 		wave["hp_factor"] *= changes["hp_factor"]
 		for group: Dictionary in wave["groups"]:
@@ -39,6 +41,15 @@ static func apply(level: Dictionary, difficulty: String, shapes: Dictionary) -> 
 				group["count"] -= 1
 	result["waves"] = waves
 	return result
+
+
+## A boss has the health of its wave times its own: the second goes down as the first goes up.
+static func _strengthen(waves: Array, factors: Array) -> void:
+	for i: int in waves.size():
+		waves[i]["hp_factor"] *= factors[i]
+		var guardian: Dictionary = waves[i].get("guardian", {})
+		if guardian.get("boss", false):
+			guardian["hp_factor"] = guardian.get("hp_factor", 1.0) / factors[i]
 
 
 static func _reshape(waves: Array, shape: Dictionary) -> void:

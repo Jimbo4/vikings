@@ -212,7 +212,7 @@ Ogni livello dichiara `towers` (sbloccate dall'inizio) e i Guardiani che portano
 
 **Mappe:** `godot --headless --path game --script res://tools/straits.gd -- [LIVELLO o FILE]` dà i passi di ogni rotta e i posti in cui una zattera da 1 o 2 caselle allunga il giro (`--least=0.3`). Nei livelli 1 e 2 ogni barriera ha uno stretto vicino e un'apertura lontana (G-29).
 
-**Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `final_waves` (sostituisce altrettante ondate alla fine), `shape` (la forma di `data/shapes.json`, comune a più livelli: vita di ogni ondata e gruppi più piccoli in alcune) e `guardians` (Guardiani o boss al posto di quelli della loro `wave`, da 1). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
+**Difficoltà:** ogni livello descrive il medio; in `difficulties` si scrive solo ciò che cambia: `gold`, `hp_factor` (moltiplica la vita di ogni ondata), `thin_groups_from` (i gruppi da quel numero in su perdono un nemico), `final_waves` (sostituisce altrettante ondate alla fine), `shape` (la forma di `data/shapes.json`, comune a più livelli: vita di ogni ondata e gruppi più piccoli in alcune), `guardians` (Guardiani o boss al posto di quelli della loro `wave`, da 1) e `late_hp` (moltiplica la vita di altrettante ondate alla fine, lasciando uguale quella dei boss). `Difficulty.apply` ne ricava il livello completo, che la simulazione legge in `state.level`.
 
 Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` scogliera, `P` acque profonde.
 

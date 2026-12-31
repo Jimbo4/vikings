@@ -149,6 +149,31 @@ func test_a_shape_gives_its_health_to_the_waves() -> void:
 	check(not content_with(changes).is_valid(), "more waves than the level")
 
 
+## D-069: the last waves are stronger, their bosses are not.
+func test_late_waves_are_stronger_but_not_their_bosses() -> void:
+	var changes: Dictionary = {"levels.test.difficulties": {"medium": {
+		"hp_factor": 2.0, "late_hp": [2.0, 4.0], "guardians": [{"wave": 3, "enemy": "elder_drake", "boss": true, "hp_factor": 6.0}],
+	}}}
+	var content: Content = content_with(changes)
+	var before: Array = content.levels[TEST_LEVEL]["waves"]
+	var waves: Array = content.level(TEST_LEVEL, Difficulty.MEDIUM)["waves"]
+	for i: int in 3:
+		check(is_equal_approx(waves[i]["hp_factor"], before[i]["hp_factor"] * [2.0, 4.0, 8.0][i]), "wave %d" % (i + 1))
+	check(is_equal_approx(waves[2]["hp_factor"] * waves[2]["guardian"]["hp_factor"], before[2]["hp_factor"] * 2.0 * 6.0), "the boss")
+	changes["levels.test.difficulties"]["medium"]["late_hp"] = [1.0, 1.0, 1.0, 1.0]
+	check(not content_with(changes).is_valid(), "more waves than the level")
+
+
+## D-069: in every wave, whoever comes has more health at the next difficulty.
+func test_every_wave_grows_with_the_difficulty() -> void:
+	var content: Content = Content.load_default()
+	for id: String in content.levels:
+		var waves: Array = Difficulty.ALL.map(func(difficulty: String) -> Array: return content.level(id, difficulty)["waves"])
+		for wave: int in waves[0].size():
+			var health: Array = waves.map(func(of: Array) -> float: return of[wave]["hp_factor"])
+			check(health[1] < health[2], "%s wave %d: medium %.2f, hard %.2f" % [id, wave + 1, health[1], health[2]])
+
+
 ## D-057: medium has its duels, and never in place of a guardian that brings a tower.
 func test_medium_has_its_duels() -> void:
 	var expected: Dictionary[String, Array] = {"fjord_01": [12, 14, 17, 20], "fjord_02": [12, 14, 17, 20], "fjord_03": [14, 17, 20]}
