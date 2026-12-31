@@ -99,6 +99,18 @@ func test_guardians_with_a_tower_have_no_notches() -> void:
 	equal(lab.state.vikings.size(), 8, "two vikings, however hurt")
 
 
+## D-068: hard is made for a person, but its last boss is never weaker than at medium.
+func test_the_last_boss_grows_with_the_difficulty() -> void:
+	var content: Content = Content.load_default()
+	for level: String in content.levels:
+		var before: float = 0.0
+		for difficulty: String in Difficulty.ALL:
+			var wave: Dictionary = Difficulty.apply(content.levels[level], difficulty, content.shapes)["waves"][-1]
+			var health: float = wave["hp_factor"] * wave["guardian"]["hp_factor"]
+			check(health > before, "%s %s: %.2f after %.2f" % [level, difficulty, health, before])
+			before = health
+
+
 func test_a_serpent_cannot_be_a_boss() -> void:
 	check(not content_with(_changes("sea_serpent")).is_valid(), "accepted")
 

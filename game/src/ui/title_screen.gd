@@ -9,6 +9,8 @@ signal continue_pressed
 signal tree_pressed
 signal edda_pressed
 signal sound_pressed
+signal news_opened
+signal news_closed
 
 const MAIN := Rect2(4, 5, 262, 42)
 const ROW_TOP := 51.0
@@ -29,6 +31,9 @@ var _back: Panel
 var _page := Control.new()
 var _corner := Control.new()
 var _sound: Icon
+var _layout: BattleLayout
+## Open or null.
+var _news: NewsWindow
 
 
 ## `rubies` are those still to spend.
@@ -54,7 +59,7 @@ func _init(can_continue: bool, rubies: int, sound_on: bool, note: String = "") -
 	UiKit.panel(sound, Rect2(4, 5, 24, 18), Palette.INK_SOFT)
 	_sound = Icon.create(sound, Vector2(16, 14), "")
 	show_sound(sound_on)
-	_add_version(_version())
+	_add_version()
 
 
 func show_sound(is_on: bool) -> void:
@@ -62,12 +67,16 @@ func show_sound(is_on: bool) -> void:
 
 
 func arrange(layout: BattleLayout) -> void:
+	_layout = layout
 	size = layout.size
 	UiKit.place(_back, Rect2(0.0, layout.panel.position.y + UiKit.PLANE_MARGIN, layout.size.x, layout.size.y - layout.panel.position.y))
 	_logo.position = Vector2(layout.left + BattleLayout.WIDTH / 2.0, maxf(layout.field.y, layout.top) + LOGO_CENTER).round()
 	_page.position = layout.panel.position
 	_corner.position = Vector2(layout.left, layout.hud_top)
 	_show_bubble()
+	if _news != null:
+		_news.arrange(layout)
+		_news.move_to_front()
 
 
 ## One of the crew says something until the player leaves the title.
@@ -109,12 +118,37 @@ func _add_rubies(button: Button, at: Vector2, rubies: int) -> void:
 	Icon.create(button, at + Vector2(UiKit.text_width(str(rubies), UiKit.SAGA) + 7.0, 4), "ruby")
 
 
-## On a dark plane, to be read over the mountains.
-func _add_version(text: String) -> void:
+## On a dark plane, to be read over the mountains. A touch opens the news. A build that has
+## no name is the one that comes first in the news.
+func _add_version() -> void:
+	var news: Array[Dictionary] = NewsWindow.read()
+	var text: String = _version()
+	if text == "" and not news.is_empty():
+		text = news[0]["version"]
 	if text == "":
 		return
-	var plate: Panel = UiKit.panel(_corner, Rect2(5, 5, UiKit.text_width(text) + 10.0, UiKit.FONT_SIZE + 6.0), Palette.INK_SOFT)
-	UiKit.line(plate, Vector2(5, 6), text)
+	var plate := Rect2(5, 5, UiKit.text_width(text) + 10.0, UiKit.FONT_SIZE + 6.0)
+	var button: Button = UiKit.button(_corner, Rect2(0, 0, maxf(plate.end.x + 5.0, UiKit.TOUCH), UiKit.TOUCH), _open_news.bind(news))
+	button.name = "version"
+	UiKit.line(UiKit.panel(button, plate, Palette.INK_SOFT), Vector2(5, 6), text)
+
+
+func _open_news(news: Array[Dictionary]) -> void:
+	if news.is_empty() or _news != null:
+		return
+	_news = NewsWindow.new(news)
+	_news.closed.connect(_close_news)
+	add_child(_news)
+	_news.arrange(_layout)
+	news_opened.emit()
+
+
+func _close_news() -> void:
+	# It goes away at the end of the frame: until then nobody can touch it.
+	_news.hide()
+	_news.queue_free()
+	_news = null
+	news_closed.emit()
 
 
 static func _version() -> String:

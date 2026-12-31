@@ -51,7 +51,7 @@ node.carpenters_eye.name,Carpenter's Eye,Occhio del falegname
 node.carpenters_eye.effect,Choose among four raft shapes instead of three.,Scegli tra quattro forme di zattera invece di tre.
 node.carpenters_eye.line,That was a branch of mine. Never mind.,Quello era un mio ramo. Fa niente.
 node.njords_beard.name,Njörðr's Beard,Barba di Njörðr
-node.njords_beard.effect,Remove an empty raft between waves: half its price comes back.,Togli una zattera vuota tra un'ondata e l'altra: torna metà prezzo.
+node.njords_beard.effect,Remove an empty raft: half its price comes back.,Togli una zattera vuota: torna metà prezzo.
 node.njords_beard.line,Something lives in that beard. We don't talk about it.,In quella barba vive qualcosa. Non ne parliamo.
 node.last_farewell.name,Last Farewell,Ultimo saluto
 node.last_farewell.effect,A leaping viking also hurts the enemies nearby.,Chi salta ferisce anche i nemici vicini.

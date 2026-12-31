@@ -45,6 +45,8 @@ func _open_title(note: String = "") -> TitleScreen:
 	title.sound_pressed.connect(func() -> void:
 		battle.toggle_all_sound()
 		title.show_sound(_save.settings.hears_anything()))
+	title.news_opened.connect(battle.sounds.play.bind("ui_open"))
+	title.news_closed.connect(battle.sounds.play.bind("ui_close"))
 	battle.cover(title)
 	return title
 

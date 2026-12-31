@@ -234,7 +234,7 @@
       ]
     },
     "hard": {
-      "hp_factor": 2.45,
+      "hp_factor": 2.1,
       "final_waves": [
         {
           "bonus": 3,
