@@ -22,7 +22,8 @@ Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
 | X5 | Giro a schermo su mappe, ingressi e ululato | ART | fatto (2db80ef) |
 | X6 | Il segno dell'ingresso deve comparire dopo la rottura del blocco (0,8 s) | DEV | pronta |
 | X8 | Nel menù iniziale, dietro il logo, nascondere il segno del teschio e la bandierina con il numero. **Prima dell'uscita** | DEV | pronta (a28c0e8) |
-| X7 | Prova e pubblicazione con un animale nuovo | GM | da fare |
+| X10 | Un numero enorme in un salvataggio rovinato vale diverso su ARM e x86 (`progress.gd`): il test ha fermato la pubblicazione su GitHub (run 52878428696) | DEV | in corso |
+| X7 | Pubblicazione come Procione: provata da GM (395ac18), da rilanciare dopo X10 | GM | in corso |
 
 ## 1 bis. Gruppo Y: il bazar, feedback dell'utente del 31/12/2026
 "Alcuni feedback: aumenta la frequenza con cui escono zattere 1 quadretto (costo 2), quelle a 2 quadretti costano 3 e quelle a 3 quadretti costano 4. Fai che le zattere ogni round rerollano invece che quando comprate, quindi il giocatore deve scegliere se prenderle in quel round o cambiano. Oltre alle zattere in quei tre slot del "bazaar" possiamo introdurre anche altri oggetti: pozioni che danno bonus temporanei quando trascianti su una torre ad esempio. Metti il malus che ogni volta che acquisti una torre il suo costo aumenta di 1, per disincentivare lo spam delle torri più forti"
