@@ -86,3 +86,39 @@ func test_laguz_wets_for_the_next_hit() -> void:
 	check(enemy.wet_ticks > 0 and enemy.frozen_ticks == 0, "the first hit wets and chills")
 	lab.step(20)
 	check(count_events(lab.take_events(), "reaction", {"reaction": "flash_freeze"}) > 0, "the second one freezes")
+
+
+## G-05, D-066: with laguz a faster tower never pushes less, whatever its type and grade.
+func test_more_raidho_never_pushes_less() -> void:
+	var content: Content = Content.load_default()
+	# After the first one they count but move nobody, or who is struck would leave the range.
+	content.rules["push"]["repeat_factor"] = 0.0
+	content.rules["push"]["min_factor"] = 0.0
+	for type: String in content.towers:
+		var attack: Dictionary = content.towers[type]["attack"]
+		if attack.is_empty():
+			continue
+		for grade: int in range(1, content.towers[type]["grades"].size() + 1):
+			var before: int = 0
+			for haste: int in 3:
+				var runes: Array[String] = ["laguz"]
+				for i: int in haste:
+					runes.append("raidho")
+				var pushes: int = _count_pushes(content, type, grade, runes, attack["targets"].has("floating"))
+				check(pushes > 0 and pushes >= before, "%s %d with %d raidho: %d pushes, %d before" % [type, grade, haste, pushes, before])
+				before = pushes
+
+
+## In a time that is long for the slowest too, on one enemy that stays there.
+func _count_pushes(content: Content, type: String, grade: int, runes: Array[String], is_boat: bool) -> int:
+	var lab: Simulation = Laboratory.create(content, 1)
+	Laboratory.add_tower(lab, type, Vector2i(4, 6), runes, grade)
+	var enemy: Enemy = Laboratory.add_enemy(lab, "skiff" if is_boat else "hel_raven", Vector2(4.5, 5.5), {"hp": 1000000.0, "speed": 0.0001})
+	var last: int = -SimState.TICK_RATE
+	for tick: int in 45 * SimState.TICK_RATE:
+		lab.step()
+		for event: Dictionary in lab.take_events():
+			if event["type"] == "pushed":
+				check(tick - last >= SimState.TICK_RATE, "%s: one push a second at most" % type)
+				last = tick
+	return enemy.push_count

@@ -286,6 +286,8 @@ func state_hash() -> int:
 			parts.append([enemy.id, enemy.heal_ticks])
 		if enemy.push_count > 0:
 			parts.append([enemy.id, enemy.push_left, enemy.push_rest, enemy.push_count])
+		if enemy.push_next > 0.0:
+			parts.append([enemy.id, enemy.push_next, enemy.push_next_by_water])
 	for enemy: Enemy in s.enemies:
 		if enemy.dive_down > 0:
 			parts.append([enemy.id, enemy.under, enemy.dive_ticks])

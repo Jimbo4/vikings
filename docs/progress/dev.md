@@ -28,9 +28,9 @@
 4. [x] Salvataggi di Procione: stagione dell'albero 4. Chi aveva due gradi di Mira riceve 1 rubino; chi ne aveva uno non paga la differenza, altrimenti `repair` avrebbe azzerato l'albero a chi non aveva rubini liberi. Provato con salvataggi scritti dal codice e64c984.
 5. [x] Serie 41 su 41, anche su x86; avvio vero; online come Scoiattolo (f3ba54b).
 
-**Proposta aperta, spinte e Raidho** (segnalata da QA, regola G-05): un colpo che arriva nella pausa di 1 s tra due spinte (`rules.push.rest`, `SimMovement.push`) non spinge. Con più Raidho la cadenza può perdere una spinta su due: al primo grado Piccolo kraken 73% e Braciere 74% del controllo; contando i gradi, 20 casi su 9 torri in cui le spinte utili si diradano.
-- Accorciare la pausa sposta il difetto: a 0,85 s restano 17 casi, a 0,75 s 10.
-- Rimedio provato in una copia: la spinta più forte arrivata nella pausa resta in attesa (`Enemy.push_next`) e parte quando la pausa finisce. Nessun problema nella misura al primo grado, il limite di una spinta al secondo resta. Con Laguz il controllo sale: arciere +32%, quercia +38%, lanciatore +28%; le torri lente non cambiano. Da applicare solo se GM approva, poi QA rimisura l'equilibrio.
+**Prima mossa libera** (D-066, online come Lontra, 4f611ae): zattere e lastre senza torri. `undo` toglie solo l'ultima posa; anche spendendo tutto l'ondata parte, e dopo due ondate le monete bastano per una torre.
+
+**Spinte in attesa** (D-066): una spinta che arriva nella pausa di 1 s aspetta in `Enemy.push_next` e parte alla fine. Prima, con più Raidho, si perdeva fino a una spinta su due (Piccolo kraken 73%, Braciere 74% del controllo). Accorciare la pausa spostava solo il difetto. Test: `test_more_raidho_never_pushes_less`, tutte le torri e i gradi. Con Laguz al primo grado il controllo sale: arciere +32%, quercia +38%, lanciatore +28%; le torri lente non cambiano. QA rimisura l'equilibrio. Le partite a metà in cui si era persa una spinta non si riaprono: lo dice Ketil.
 
 **Online (26.12.31 Castoro): gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
@@ -40,7 +40,7 @@
 5. [x] Valori di QA approvati da GM, serie completa e avvio vero. Esce come "26.12.31 Castoro".
 6. [x] Musica (U-10): `MusicPlayer`, quattro brani, volumi separati nella pausa; il pulsante del menù spegne o riaccende tutto. Provata nel browser registrando l'uscita e confrontandola con i brani: cambi entro 13 ms dalla posizione giusta, giro senza stacco, silenzio con la pagina nascosta e ripresa dallo stesso punto.
 
-**Prossimo passo:** aspettare la risposta di GM sulle spinte in attesa.
+**Prossimo passo:** la misura di QA su Laguz; poi serie su x86 e commit a GM.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

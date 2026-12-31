@@ -105,6 +105,9 @@ var trip: float
 var push_left: float
 var push_rest: int
 var push_count: int
+## Strongest push that came during the rest, in tiles: it starts when the rest is over.
+var push_next: float
+var push_next_by_water := false
 ## Since the last time it healed the others.
 var heal_ticks: int
 

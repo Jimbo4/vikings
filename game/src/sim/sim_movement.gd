@@ -14,6 +14,8 @@ static func step(s: SimState) -> void:
 		if not enemy.alive or enemy.holds != null or (enemy.serpent != null and enemy.part != Serpent.HEAD):
 			continue
 		enemy.push_rest = maxi(enemy.push_rest - 1, 0)
+		if enemy.push_rest == 0 and enemy.push_next > 0.0:
+			push(s, enemy, enemy.push_next, enemy.push_next_by_water)
 		if enemy.push_left > 0.0:
 			_drift(s, enemy, minf(DRIFT, enemy.push_left))
 			enemy.push_left = maxf(enemy.push_left - DRIFT, 0.0)
@@ -33,10 +35,16 @@ static func step(s: SimState) -> void:
 
 ## Like the ice, every push on the same enemy is shorter, so nobody is held back for
 ## ever. Large boats move less; serpents, who is steady and who does not move stay where
-## they are.
+## they are. One that comes too soon waits for its turn: a faster tower never pushes less.
 static func push(s: SimState, enemy: Enemy, tiles: float, by_water: bool) -> void:
-	if tiles <= 0.0 or not enemy.alive or enemy.push_rest > 0 or enemy.serpent != null or enemy.steady or enemy.speed <= 0.0:
+	if tiles <= 0.0 or not enemy.alive or enemy.serpent != null or enemy.steady or enemy.speed <= 0.0:
 		return
+	if enemy.push_rest > 0:
+		if tiles > enemy.push_next:
+			enemy.push_next = tiles
+			enemy.push_next_by_water = by_water
+		return
+	enemy.push_next = 0.0
 	var rule: Dictionary = s.content.rules["push"]
 	enemy.push_left = tiles / enemy.size * maxf(pow(rule["repeat_factor"], enemy.push_count), rule["min_factor"])
 	enemy.push_rest = SimState.ticks(rule["rest"])
