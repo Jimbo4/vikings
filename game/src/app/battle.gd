@@ -221,6 +221,7 @@ func advance(delta: float) -> void:
 	_field.planning.selected = selected
 	_field.actors.signs.shows_upgrades = not simulation.is_over() and (paused or simulation.state.phase in [SimState.PHASE_READY, SimState.PHASE_INTERMISSION])
 	_field.planning.raft_cells = simulation.state.grid.raft_cells(simulation.state.grid.raft_at(selected_raft)) if selected_raft != SimGrid.NO_CELL else ([] as Array[Vector2i])
+	_field.actors.signs.entries = SimEntries.next_in_use(simulation.state)
 	_field.advance(_clock, real_clock, _pending)
 	_panels.shouts.advance(real_clock)
 	_field.shore.cheering = voices.cheering
@@ -296,6 +297,9 @@ func _show_event(event: Dictionary) -> void:
 				_field.terrain.refresh()
 		"ice_cracking":
 			notify(tr("ui.ice_cracking"))
+		"entry_opened":
+			# A tower may have just been unlocked.
+			_panels.notice.say_after(tr("ui.entry_opened"), real_clock)
 		"guardian_coming":
 			var own: String = "enemy.%s.coming" % event["enemy_type"]
 			notify(tr(own) if event["tower_type"] == "" and tr(own) != own else tr("ui.guardian_coming").format({"guardian": tr("enemy.%s.name" % event["enemy_type"])}))

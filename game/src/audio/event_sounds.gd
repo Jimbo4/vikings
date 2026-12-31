@@ -46,6 +46,8 @@ static func id_for(event: Dictionary, simulation: Simulation) -> String:
 			return "shatter" if event["left"] == 0 else "hit_shard"
 		"frozen_burst":
 			return "shatter"
+		"entry_opened":
+			return "wave_started"
 		"ice_cracking", "ice_melted":
 			return "ice_crack"
 		"raft_placed" when event["melts"]:

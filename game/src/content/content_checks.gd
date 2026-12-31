@@ -191,9 +191,14 @@ static func _check_waves(content: Content, level: Dictionary, path: String, erro
 		return
 	_check_threats(content, level, path, errors)
 	var grid := SimGrid.new(level["map"])
-	for size: int in SimGrid.sizes_in_level(content, level):
-		if not grid.has_route(size, grid.raft):
-			errors.append("%s.map: enemies of size %d cannot reach the shore" % [path, size])
+	if grid.entries_for(1).size() < grid.entries.size():
+		errors.append("%s.map: every entry must reach the shore" % path)
+	if level["entry_waves"].size() not in [0, grid.entries.size()]:
+		errors.append("%s.entry_waves: %d entries in the map, %d here" % [path, grid.entries.size(), level["entry_waves"].size()])
+	for i: int in level["waves"].size():
+		for size: int in SimGrid.sizes_in(content, level["waves"][i]):
+			if SimEntries.open_for(grid, level, i, size).is_empty():
+				errors.append("%s.waves[%d]: no open entry for enemies of size %d" % [path, i, size])
 
 
 ## Without any node there is a tower for each guardian, and one that suits what it asks.

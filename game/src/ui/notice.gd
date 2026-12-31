@@ -9,6 +9,7 @@ const WIDEST := BattleLayout.WIDTH - 24.0
 
 var _until: float = 0.0
 var _layout: BattleLayout
+var _next: String = ""
 
 
 func _init() -> void:
@@ -27,11 +28,23 @@ func say(message: String, now: float) -> void:
 	arrange(_layout)
 
 
+## Said as soon as the one on the screen has been read.
+func say_after(message: String, now: float) -> void:
+	if now >= _until:
+		say(message, now)
+	else:
+		_next = message
+
+
 func dismiss() -> void:
 	_until = 0.0
+	_next = ""
 
 
 func advance(now: float) -> void:
+	if _next != "" and now >= _until:
+		say(_next, now)
+		_next = ""
 	visible = now < _until
 
 

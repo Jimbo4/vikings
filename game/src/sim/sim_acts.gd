@@ -177,6 +177,6 @@ static func _flex(s: SimState, enemy: Enemy, data: Dictionary) -> void:
 	if is_upset:
 		return
 	enemy.act_wait += 1
-	if enemy.act_wait >= SimState.ticks(data["interval"]) and enemy.pos.y > 0.0 and not SimAbilities.towers_near(s, enemy.pos, data["range"]).is_empty():
+	if enemy.act_wait >= SimState.ticks(data["interval"]) and not s.grid.is_outside(enemy.pos) and not SimAbilities.towers_near(s, enemy.pos, data["range"]).is_empty():
 		_begin(s, enemy, POSE, data["pose"])
 		s.emit("posed", {"enemy": enemy.id, "pos": enemy.pos})

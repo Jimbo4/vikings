@@ -99,3 +99,18 @@ func test_volley_starts_open_and_symmetric() -> void:
 		angles.sort()
 		equal(angles, [-22, 0, 22] as Array[int], type)
 		view.free()
+
+
+## A tower may have just been unlocked when an entry opens: both are read.
+func test_a_notice_can_wait_for_the_one_before() -> void:
+	var notice := Notice.new()
+	notice.arrange(BattleLayout.new(Vector2(270.0, 480.0), Vector2i(11, 15)))
+	notice.say("first", 0.0)
+	notice.say_after("second", 0.5)
+	notice.advance(1.0)
+	equal(notice.text, "first", "still there")
+	notice.advance(Notice.SECONDS + 0.1)
+	check(notice.text == "second" and notice.visible, "then the other")
+	notice.advance(Notice.SECONDS * 2.0 + 0.2)
+	check(not notice.visible, "and nothing more")
+	notice.free()

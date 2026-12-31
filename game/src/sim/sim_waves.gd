@@ -29,6 +29,7 @@ static func start_next(s: SimState) -> void:
 	var luck: RandomNumberGenerator = luck_of(s, wave_index, "groups")
 	var rune: String = s.planned_runes[wave_index]
 	var elite_group: int = SimElites.group_of(s.content, s.level["waves"][wave_index], rune) if rune != "" else -1
+	var entries: Array[int] = SimEntries.of_groups(s, wave_index)
 	for number: int in s.level["waves"][wave_index]["groups"].size():
 		var group: Dictionary = s.level["waves"][wave_index]["groups"][number]
 		var spawns: Array[Dictionary] = []
@@ -37,6 +38,7 @@ static func start_next(s: SimState) -> void:
 				"tick": s.tick + 1 + roundi((group["delay"] + i * group["interval"]) * SimState.TICK_RATE),
 				"enemy": group["enemy"],
 				"wave": wave_index,
+				"entry": entries[number],
 			})
 		if number == elite_group:
 			SimElites.enlist(s, spawns, rune)
@@ -108,7 +110,7 @@ static func _call_guardian(s: SimState, wave: int, guardian: Dictionary) -> void
 	s.spawn_queue.append({
 		"tick": s.tick + SimState.ticks(GUARDIAN_DELAY), "enemy": guardian["enemy"], "wave": wave, "order": 0,
 		"unlocks": guardian["unlocks"], "luck": [luck.randf(), luck.randf()],
-		"boss": guardian["boss"], "hp_factor": guardian["hp_factor"],
+		"boss": guardian["boss"], "hp_factor": guardian["hp_factor"], "entry": SimEntries.of_guardian(s, wave),
 	})
 	_sort_queue(s)
 	s.emit("guardian_coming", {"enemy_type": guardian["enemy"], "tower_type": guardian["unlocks"]})
@@ -150,6 +152,7 @@ static func check_progress(s: SimState) -> void:
 	else:
 		s.phase = SimState.PHASE_INTERMISSION
 		SimIce.wave_over(s)
+		SimEntries.announce(s)
 
 
 static func _finish(s: SimState, phase: String) -> void:
@@ -160,16 +163,17 @@ static func _finish(s: SimState, phase: String) -> void:
 static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	var enemy: Enemy = create_enemy(s, spawn["enemy"])
 	if s.content.enemies[enemy.type]["grips"]:
-		SimTentacles.come(s, enemy, spawn["wave"])
+		SimTentacles.come(s, enemy, spawn["wave"], s.grid.entries[spawn["entry"]])
 		return
 	enemy.unlocks = spawn.get("unlocks", "")
 	if s.content.enemies[enemy.type]["crosses"]:
 		SimVisitor.place(s, enemy, spawn["luck"])
 	else:
-		_choose_way(s, enemy, spawn["luck"])
+		_choose_way(s, enemy, spawn["luck"], spawn["entry"])
 		enemy.next = enemy.cell
-		# Enemies come into view from one tile above their entry.
-		enemy.pos = SimGrid.center(enemy.cell, enemy.size) + Vector2.UP
+		# Enemies come into view from one tile beyond their entry.
+		enemy.heading = s.grid.way_in(enemy.cell)
+		enemy.pos = SimGrid.center(enemy.cell, enemy.size) - Vector2(enemy.heading)
 	enter(s, enemy)
 	for piece: Enemy in pieces_of(enemy):
 		piece.wave = spawn["wave"]
@@ -183,9 +187,9 @@ static func _spawn(s: SimState, spawn: Dictionary) -> void:
 	s.emit("enemy_spawned", {"enemy": enemy.id, "enemy_type": enemy.type, "pos": enemy.pos, "elite": enemy.elite})
 
 
-## Boats take one of the open routes, fliers a straight line between any two columns.
+## Boats take one of the routes from their entry, fliers a straight line between any two columns.
 ## `luck` are two numbers from 0 to 1.
-static func _choose_way(s: SimState, enemy: Enemy, luck: Array) -> void:
+static func _choose_way(s: SimState, enemy: Enemy, luck: Array, entry: int = 0) -> void:
 	if enemy.layer == Enemy.LAYER_FLYING:
 		var columns: int = s.grid.width - 2 * FLIGHT_MARGIN
 		enemy.cell = Vector2i(FLIGHT_MARGIN + int(luck[0] * columns), 0)
@@ -193,17 +197,13 @@ static func _choose_way(s: SimState, enemy: Enemy, luck: Array) -> void:
 		return
 	if s.content.enemies[enemy.type]["gnaws"] > 0.0:
 		enemy.way = SimActs.shortest_way(s, enemy)
-		for entry: Vector2i in s.grid.entries:
-			if enemy.cell == Vector2i.ZERO or enemy.way[SimGrid.index(entry)] < enemy.way[SimGrid.index(enemy.cell)]:
-				enemy.cell = entry
+		enemy.cell = s.grid.entries[entry]
 		return
-	var ways: Array = s.grid.wide_ways(enemy.size) if s.content.enemies[enemy.type]["wide"] else []
+	var ways: Array = s.grid.wide_ways(enemy.size, entry) if s.content.enemies[enemy.type]["wide"] else []
 	if ways.is_empty():
-		ways = s.grid.ways(enemy.size)
+		ways = s.grid.ways(enemy.size, entry)
 	enemy.way = ways[mini(int(luck[0] * ways.size()), ways.size() - 1)]
-	for entry: Vector2i in s.grid.entries:
-		if enemy.way[SimGrid.index(entry)] >= 0:
-			enemy.cell = entry
+	enemy.cell = s.grid.entries[entry]
 
 
 ## The enemy itself, or every piece of a serpent.

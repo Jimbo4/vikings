@@ -214,6 +214,7 @@ ui.decimal,.,","
 ui.answers_flying,It hits those who fly.,Colpisce chi vola.
 ui.answers_submerged,It hits those who dive.,Colpisce chi si immerge.
 ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
+ui.entry_opened,A new entrance opens: enemies will come from there too.,Si apre un nuovo ingresso: i nemici arriveranno anche da lì.
 ui.ice_cracking,The ice is cracking: it melts after this wave.,Il ghiaccio scricchiola: a fine ondata si scioglie.
 ui.raft_hint,"Drag it onto the water, a touch turns it. Towers fit on it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
 ui.yggdrasil,Yggdrasil,Yggdrasil

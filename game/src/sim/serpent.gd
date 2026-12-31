@@ -44,7 +44,7 @@ func vikings_taken() -> int:
 ## Straight wake above the head: the pieces come into view one after the other.
 func start_wake() -> void:
 	var tail_distance: float = spacing * length
-	_points = [head().pos + Vector2.UP * tail_distance, head().pos]
+	_points = [head().pos - Vector2(head().heading) * tail_distance, head().pos]
 	_travelled = [0.0, tail_distance]
 	for i: int in pieces.size():
 		pieces[i].wake_distance = spacing * i

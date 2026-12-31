@@ -308,6 +308,9 @@ static func _level() -> Dictionary:
 		"visitor": [S.object({
 			"enemy": S.text(), "chance": S.num(0.0, 1.0), "first_wave": S.integer(1, 20), "last_wave": S.integer(1, 20),
 		}), {}],
+		# First wave of each entry of the map, row by row from the left; none = all from the
+		# start. See SimEntries.
+		"entry_waves": [S.list(S.integer(1, 20), 0, 8), []],
 		# Waves that a raft lasts, 0 for ever: with any it is a slab of ice, see SimIce. Then
 		# the waves before it comes back.
 		"raft_waves": [S.integer(0, 20), 0],

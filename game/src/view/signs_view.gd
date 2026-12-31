@@ -13,11 +13,16 @@ const RUNE_STEP := 10.0
 ## Space between a health bar and the head under it, and between the rune of an elite and the bar.
 const BAR_GAP := 6.0
 const RUNE_GAP := 14.0
+## How far the sign of an entry goes, and how long it takes.
+const ENTRY_SWING := 5.0
+const ENTRY_SECONDS := 1.0
 
 ## An arrow over the towers that the gold in hand can upgrade: the player has time to look
 ## at it. It moves also while the game is paused.
 var shows_upgrades := false
 var real_clock: float = 0.0
+## Entries that the next wave comes from.
+var entries: Array[Vector2i] = []
 var numbers := DamageNumbers.new()
 
 var _actors: ActorsView
@@ -43,6 +48,7 @@ func _draw() -> void:
 			_draw_health(enemy)
 		if enemy.elite != "":
 			SpriteSheet.find("runes/" + enemy.elite).draw(self, 0, _head_of(enemy) - Vector2(0.0, RUNE_GAP))
+	_draw_entries()
 	if shows_upgrades:
 		_draw_upgrades()
 	numbers.draw(self, motion.layout, motion.clock)
@@ -71,6 +77,15 @@ func _draw_health(enemy: Enemy) -> void:
 	draw_rect(Rect2(corner, Vector2(width, 4.0)), Palette.INK)
 	draw_rect(Rect2(corner + Vector2.ONE, Vector2(maxf(1.0, roundf((width - 2.0) * enemy.hp / enemy.max_hp)), 2.0)),
 			Palette.GREEN_LIGHT if enemy.hp > enemy.max_hp * 0.35 else Palette.RED_LIGHT)
+
+
+## The flag of the waves, swinging the way the boats will come in.
+func _draw_entries() -> void:
+	var flag: SpriteSheet = SpriteSheet.find("ui/wave")
+	var grid: SimGrid = _actors.motion.simulation.state.grid
+	for cell: Vector2i in entries:
+		var swing: float = roundf(ENTRY_SWING * absf(sin(real_clock * PI / ENTRY_SECONDS)))
+		flag.draw(self, flag.frame_at("idle", real_clock), (_actors.layout.to_canvas(SimGrid.center(cell)) * BattleLayout.FIELD_SCALE + Vector2(grid.way_in(cell)) * swing).round())
 
 
 func _draw_upgrades() -> void:

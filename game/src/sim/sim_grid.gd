@@ -32,8 +32,10 @@ var shore: Array[Vector2i] = []
 
 var _deep: PackedByteArray
 var _fields: Dictionary[int, PackedInt32Array] = {}
-## Size -> ways of the enemies of that size, as the steps left from each cell.
-var _ways: Dictionary[int, Array] = {}
+## Size and entry -> ways of the enemies of that size, as the steps left from each cell.
+var _ways: Dictionary[Vector2i, Array] = {}
+## Size -> entries where an enemy of that size fits without any raft.
+var _fitting: Dictionary[int, Array] = {}
 
 
 func _init(map: Array) -> void:
@@ -77,10 +79,18 @@ static func map_errors(map: Array, path: String) -> PackedStringArray:
 static func sizes_in_level(content: Content, level: Dictionary) -> Array[int]:
 	var sizes: Array[int] = []
 	for wave: Dictionary in level["waves"]:
-		for group: Dictionary in wave["groups"] + ([wave["guardian"]] if not wave["guardian"].is_empty() else []):
-			var enemy: Dictionary = content.enemies[group["enemy"]]
-			if enemy["layer"] != "flying" and not sizes.has(enemy["size"]):
-				sizes.append(enemy["size"])
+		for size: int in sizes_in(content, wave):
+			if not sizes.has(size):
+				sizes.append(size)
+	return sizes
+
+
+static func sizes_in(content: Content, wave: Dictionary) -> Array[int]:
+	var sizes: Array[int] = []
+	for group: Dictionary in wave["groups"] + ([wave["guardian"]] if not wave["guardian"].is_empty() else []):
+		var enemy: Dictionary = content.enemies[group["enemy"]]
+		if enemy["layer"] != "flying" and not sizes.has(enemy["size"]):
+			sizes.append(enemy["size"])
 	return sizes
 
 
@@ -220,17 +230,18 @@ func compute_field(size: int, raft_layer: PackedInt32Array) -> PackedInt32Array:
 	return distance
 
 
-## Every way that an enemy can choose now, from any entry: see SimRoutes. Each one is
-## like a `field` where only its cells can be reached.
-func ways(size: int) -> Array:
-	if not _ways.has(size):
-		_ways[size] = compute_routes(size, raft).map(SimRoutes.steps_of)
-	return _ways[size]
+## Every way that an enemy can choose now from an entry, given by its position in
+## `entries`: see SimRoutes. Each one is like a `field` where only its cells can be reached.
+func ways(size: int, entry: int) -> Array:
+	var key := Vector2i(size, entry)
+	if not _ways.has(key):
+		_ways[key] = _routes_from(entries[entry], size, _open_cells(size, raft)).map(SimRoutes.steps_of)
+	return _ways[key]
 
 
 ## The ways that never pass between two sides of land or rafts only one cell apart.
-func wide_ways(size: int) -> Array:
-	return ways(size).filter(func(way: PackedInt32Array) -> bool:
+func wide_ways(size: int, entry: int) -> Array:
+	return ways(size, entry).filter(func(way: PackedInt32Array) -> bool:
 		return range(CELLS).all(func(i: int) -> bool: return way[i] < 0 or not _is_narrow(cell_of(i))))
 
 
@@ -243,14 +254,31 @@ func _is_shut(cell: Vector2i) -> bool:
 	return cell.y >= 0 and cell.y < height and not (inside(cell) and is_open_water(index(cell)))
 
 
-## The same ways as lists of cells, with other rafts.
+## The ways from every entry as lists of cells, with other rafts.
 func compute_routes(size: int, raft_layer: PackedInt32Array) -> Array[Array]:
 	var open: PackedByteArray = _open_cells(size, raft_layer)
 	var routes: Array[Array] = []
 	for entry: Vector2i in entries:
-		if open[index(entry)] == 1:
-			routes.append_array(SimRoutes.find(open, entry, _goals(size, open)))
+		routes.append_array(_routes_from(entry, size, open))
 	return routes
+
+
+func _routes_from(entry: Vector2i, size: int, open: PackedByteArray) -> Array[Array]:
+	return SimRoutes.find(open, entry, _goals(size, open)) if open[index(entry)] == 1 else ([] as Array[Array])
+
+
+## Where boats go as they come through an entry: down from the first row, or from a side.
+func way_in(entry: Vector2i) -> Vector2i:
+	if entry.y == 0:
+		return Vector2i.DOWN
+	if entry.x == 0:
+		return Vector2i.RIGHT
+	return Vector2i.LEFT if entry.x == width - 1 else Vector2i.DOWN
+
+
+## Still beyond an entry.
+func is_outside(pos: Vector2) -> bool:
+	return pos.y < 0.0 or pos.x < 0.0 or pos.x > width
 
 
 ## Next cell on the shortest route, going straight when several are as short.
@@ -295,14 +323,22 @@ static func route(distance: PackedInt32Array, start: Vector2i) -> Array[Vector2i
 	return cells
 
 
-## Single cell enemies must be able to use every entry, larger ones at least one.
+## Every entry must keep a way, also those that are not open yet. Large enemies may not fit
+## in some of them even without rafts: those do not count.
 func has_route(size: int, raft_layer: PackedInt32Array) -> bool:
 	var distance: PackedInt32Array = compute_field(size, raft_layer)
-	var open_count: int = 0
-	for entry: Vector2i in entries:
-		if distance[index(entry)] >= 0:
-			open_count += 1
-	return open_count == entries.size() if size == 1 else open_count > 0
+	return entries_for(size).all(func(entry: int) -> bool: return distance[index(entries[entry])] >= 0)
+
+
+## Positions in `entries` of those with a way for an enemy of that size, rafts apart.
+func entries_for(size: int) -> Array[int]:
+	if not _fitting.has(size):
+		var bare: PackedInt32Array = []
+		bare.resize(CELLS)
+		bare.fill(-1)
+		var distance: PackedInt32Array = compute_field(size, bare)
+		_fitting[size] = range(entries.size()).filter(func(entry: int) -> bool: return distance[index(entries[entry])] >= 0)
+	return Array(_fitting[size], TYPE_INT, "", null)
 
 
 func _forget() -> void:

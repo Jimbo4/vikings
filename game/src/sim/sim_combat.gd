@@ -4,7 +4,8 @@ extends RefCounted
 
 const HIT_DISTANCE := 0.15
 const SHARD_SPEED := 7.0 / SimState.TICK_RATE
-## Towers do not aim at who is still out of sight.
+## Towers do not aim at who is still out of sight. On a phone the sides of the map are
+## those of the screen.
 const TOP_EDGE := -0.6
 const STRAY_SHARD_TICKS := 6
 ## Tiles between the shots of a piercing volley when they leave.
@@ -45,7 +46,7 @@ static func pick_target(s: SimState, pos: Vector2, reach: float, targets: int, p
 			return preferred
 	var best: Enemy = null
 	for enemy: Enemy in s.enemies:
-		if enemy.alive and enemy != visitor and enemy.pos.y > TOP_EDGE and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
+		if enemy.alive and enemy != visitor and enemy.pos.y > TOP_EDGE and enemy.pos.x > 0.0 and enemy.pos.x < s.grid.width and enemy.current_layer() & targets and (best == null or enemy.remaining < best.remaining) \
 				and enemy.pos.distance_to(pos) <= reach * enemy.sight and not spared.has(enemy):
 			best = enemy
 	return best
@@ -302,7 +303,7 @@ static func _pierce(s: SimState, shot: Projectile) -> void:
 static func _spread(s: SimState, shot: Projectile) -> void:
 	var damage: float = shot.damage
 	for enemy: Enemy in _enemies_near(s, shot.pos, INF if shot.ticks_left == 0 else ring_of(shot), shot.profile.targets):
-		if shot.passed.has(enemy.id) or not enemy.alive or enemy.pos.y <= TOP_EDGE or (enemy == s.visitor and not SimVisitor.is_in_sight(s)):
+		if shot.passed.has(enemy.id) or not enemy.alive or enemy.pos.y <= TOP_EDGE or (s.grid.is_outside(enemy.pos) and enemy.pos.y >= 0.0) or (enemy == s.visitor and not SimVisitor.is_in_sight(s)):
 			continue
 		shot.passed.append(enemy.id)
 		if shot.profile.specials.has("far_strike"):

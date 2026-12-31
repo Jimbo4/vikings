@@ -10,7 +10,7 @@ static func step(s: SimState) -> void:
 		if not enemy.alive or enemy.dive_down <= 0 or (enemy.serpent != null and enemy.part != Serpent.HEAD):
 			continue
 		# Ice holds it where it is, and nobody dives before coming into view.
-		if enemy.pos.y < 0.0 or SimWaves.pieces_of(enemy).any(func(piece: Enemy) -> bool: return piece.frozen_ticks > 0):
+		if s.grid.is_outside(enemy.pos) or SimWaves.pieces_of(enemy).any(func(piece: Enemy) -> bool: return piece.frozen_ticks > 0):
 			continue
 		if s.grid.is_deep(SimGrid.index_at(enemy.pos)):
 			enemy.in_deep = true

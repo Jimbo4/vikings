@@ -15,7 +15,7 @@ static func step(s: SimState) -> void:
 			continue
 		enemy.push_rest = maxi(enemy.push_rest - 1, 0)
 		if enemy.push_left > 0.0:
-			_drift(enemy, minf(DRIFT, enemy.push_left))
+			_drift(s, enemy, minf(DRIFT, enemy.push_left))
 			enemy.push_left = maxf(enemy.push_left - DRIFT, 0.0)
 			continue
 		if SimActs.holds(enemy):
@@ -47,7 +47,7 @@ static func push(s: SimState, enemy: Enemy, tiles: float, by_water: bool) -> voi
 	s.emit("pushed", {"enemy": enemy.id, "pos": enemy.pos, "way": way, "by_water": by_water})
 
 
-static func _drift(enemy: Enemy, distance: float) -> void:
+static func _drift(s: SimState, enemy: Enemy, distance: float) -> void:
 	if enemy.layer == Enemy.LAYER_FLYING:
 		var goal: Vector2 = enemy.landing
 		var back: Vector2 = enemy.pos + goal.direction_to(enemy.pos) * distance
@@ -56,7 +56,7 @@ static func _drift(enemy: Enemy, distance: float) -> void:
 			enemy.remaining = back.distance_to(goal)
 		return
 	# Who is still entering has nothing behind.
-	if enemy.next == enemy.cell and (enemy.pos.y < 0.0 or not _step_back(enemy)):
+	if enemy.next == enemy.cell and (s.grid.is_outside(enemy.pos) or not _step_back(enemy)):
 		return
 	while distance > 0.0:
 		var goal: Vector2 = SimGrid.center(enemy.cell, enemy.size)

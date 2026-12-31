@@ -18,18 +18,18 @@ static func step(s: SimState) -> void:
 				SimWaves.enemy_gone(s, enemy)
 			continue
 		var limbs: Dictionary = s.content.enemies[enemy.type]["limbs"]
-		if limbs.is_empty() or enemy.pos.y < 0.0 or _limbs_of(s, enemy).size() >= limbs["most"]:
+		if limbs.is_empty() or s.grid.is_outside(enemy.pos) or _limbs_of(s, enemy).size() >= limbs["most"]:
 			continue
 		enemy.limb_ticks += 1
 		if enemy.limb_ticks >= SimState.ticks(limbs["interval"]) and _put_out(s, enemy, limbs):
 			enemy.limb_ticks = 0
 
 
-## One that comes with a wave starts from the entry. When no tower suits, it stays away.
-static func come(s: SimState, tentacle: Enemy, wave: int) -> void:
+## One that comes with a wave starts from its entry. When no tower suits, it stays away.
+static func come(s: SimState, tentacle: Enemy, wave: int, entry: Vector2i) -> void:
 	tentacle.wave = wave
 	tentacle.strengthen(s.level["waves"][wave]["hp_factor"])
-	tentacle.pos = SimGrid.center(s.grid.entries[0])
+	tentacle.pos = SimGrid.center(entry)
 	if not rise(s, tentacle, tentacle.pos, INF):
 		SimWaves.enemy_gone(s, tentacle)
 
