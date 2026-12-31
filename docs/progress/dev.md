@@ -51,13 +51,9 @@
 
 **Gufo** (c49c71a, in pubblicazione): AA 3 e 4, prezzi dell'albero confermati (150), monete risparmiate al massimo 3 rubini (`at_most` in `rules.json`, D-073), difficile ritoccato: livello 2 e ondata 11 (D-074).
 
-**In corso, gruppo AC** (tutorial giocato, `docs/m2.md`):
-1. rune della prima partita (`SimRunes.plan`, opzione `tutorial`) e ciò che si ricorda (`src/app/lessons.gd`);
-2. quale gesto suggerire (`src/app/tutorial.gd`), mano segnaposto e frase (`src/ui/tutorial_hand.gd`);
-3. "rivedi il tutorial" nella pausa, frasi doppie tolte da `story.csv`;
-4. avvio vero: una partita che segue i cinque gesti, una che li ignora, una di chi ha già vinto.
+**Fatto, gruppo AC:** tutorial giocato su `main` (650f35c), con serie e tre avvii veri; non ancora pubblicato. Struttura nel README di `game/`.
 
-**Prossimo passo:** i punti 1-3 sono su `main` con la mano di ART; restano serie, x86 e i tre avvii veri.
+**Prossimo passo:** nessun compito aperto; aspettare GM per la pubblicazione.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
