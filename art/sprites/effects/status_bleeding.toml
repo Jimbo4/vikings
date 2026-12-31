@@ -1,20 +1,22 @@
-# Over a bleeding enemy: heavy drops that fall one after the other; pivot on its waterline.
+# Over a bleeding enemy: heavy drops that fall one after the other; pivot on its waterline. The
+# outline is white, or they would be lost on the red sails (U-04).
 size = [30, 26]
 pivot = [15, 22]
+outline = "6"
 [parts.drop]
 grid = """
 ..rr..
 ..rr..
 .rrrr.
-r66rrr
-r66rrr
+rrrrrr
+rrrrrr
 .rrrr.
 """
 [parts.small]
 grid = """
 .rr.
-66rr
-66rr
+rrrr
+rrrr
 .rr.
 """
 [parts.flat]

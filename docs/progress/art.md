@@ -149,3 +149,4 @@
     - [x] Elefante Rosa partita: esportati `cell_no` con croce bianca, `status_bleeding` con riflesso, `zone_boiling_steam` con fiammelle, e le icone `large_on`, `large_off`. Escono con Koala Blu.
     - [x] Carta scelta, freccia, angoli e avvisi guardati nel gioco (331175e): giusti. `tower_mark` stretto a 32 px, perché tra torri affiancate gli angoli si incrociavano.
     - [x] Guardati nel gioco: le tre correzioni (ec359eb), il danno forte e il testo grande (f222722), a 270x480 in italiano e inglese e a 270x585 in italiano. A posto; non visto il pulsante "Togli" della lastra. Gruppo AD finito per ART.
+    - [x] `status_bleeding` con contorno bianco: con il riflesso le gocce si perdevano ancora sulle vele rosse (visto da DEV).
