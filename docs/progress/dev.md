@@ -15,7 +15,9 @@
 2. [x] Tre mappe nuove, cercate con un programma partendo dalle bozze di ART: due approdi a riva ai lati, nessun punto da cui una torre di raggio 2,5 copra le strade di due ingressi, uno stretto utile per livello. I percorsi sono più corti di prima (15-18 passi il più breve, erano 18-20): QA misuri se serve compensare.
 3. [x] Lupetto e lupo nelle ondate, al posto di barchette e navi scudo uno a uno, così vita e monete totali cambiano poco. Valori di partenza miei: Lupetto 40 di vita, velocità 1,3.
 4. [x] D-062: il Lupetto ulula quando viene sconfitto (campo `howl`, `SimState.howls`), torri riaccese al sicuro per 3 s (`Tower.can_go_out`), lupo con `first` e in coda alle barche davanti a lui (campo `follows` dei gruppi: stesso ingresso, attesa contata dall'ultima), morti per terzo di percorso in `stats.kills_by_third` di `play.gd`, galleggianti e volanti separati.
-5. [ ] Misura di QA, valori approvati, avvio vero.
+5. [x] Valori di QA approvati, avvio vero sui tre livelli (e64c984, esce come Procione). Il boss finale ha sempre più vita salendo di difficoltà (test). **Numeri letti da file:** prima il limite, poi `int()`; al contrario un numero enorme cambia tra ARM e x86.
+
+**Prima di dire a GM di pubblicare:** serie su x86 con `gh workflow run test.yml --ref main`, poi `gh run watch`; controllare che `headSha` sia il commit candidato.
 
 **In corso, gruppo Y, il bazar** (`docs/m2.md`, D-063), tutto dietro `--next` finché X non è online; le correzioni di X hanno la precedenza.
 1. [x] Regole in `SimBazaar` e `rules.bazaar`: prezzi per quadretti, frequenze per grandezza (misurate 39,7 / 25,8 / 19,8 / 14,6%), posti che cambiano a ogni ondata finita e restano vuoti dopo l'acquisto, niente rincaro a difficile. Senza `--next` sorteggio e prezzi identici a prima.

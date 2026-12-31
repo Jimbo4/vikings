@@ -15,10 +15,6 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-env:
-  GODOT: Godot_v4.8-stable_linux.x86_64
-  GODOT_SHA512: 3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
-
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -38,14 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install Godot
-        run: |
-          curl -fsSL -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/4.8-stable/$GODOT.zip"
-          echo "$GODOT_SHA512  $RUNNER_TEMP/godot.zip" | sha512sum -c -
-          mkdir -p "$RUNNER_TEMP/bin"
-          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/bin"
-          mv "$RUNNER_TEMP/bin/$GODOT" "$RUNNER_TEMP/bin/godot"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/godot
       - id: templates
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

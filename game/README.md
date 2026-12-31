@@ -11,6 +11,7 @@ godot --headless --path game --import     # prepara il progetto
 godot --path game                         # avvia il gioco
 game/tests/run.sh                         # tutti i test, in parallelo
 game/tests/run.sh runes                   # solo i file di test che contengono "runes"
+gh workflow run test.yml --ref main       # tutti i test su GitHub (x86), prima di pubblicare
 godot --headless --path game --script res://tools/play.gd -- --help   # partite automatiche
 godot --path game --script res://tools/shoot.gd -- --help             # tocchi simulati e schermate
 game/tools/web.sh --help                  # versione web, servita solo sulla rete locale
