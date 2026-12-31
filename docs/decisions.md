@@ -438,3 +438,11 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 - **Limite di equità:** una torre che si riaccende non può essere spenta di nuovo per 3 secondi, da nessuno.
 - **Lupo mannaro:** prima posa dopo 3 secondi, poi ogni 8, ed entra in coda al suo gruppo.
 - **Soglie nuove per sempre:** a difficile "ingresso", "prime 5 all'ingresso" e "confluenza" non vincono più dello stile migliore, oltre il caso; a medio non più del 50% dei nemici muore nel primo terzo del percorso.
+
+## D-063: il bazar
+**Data:** 31/12/2026. Feedback dell'utente (testo in `backlog.md`, gruppo Y). Sostituisce in parte D-048: i prezzi non sono più fissi e la zattera comprata non si rimpiazza subito.
+- **Prezzi delle zattere:** 2, 3 e 4 monete per 1, 2 e 3 quadretti, come chiesto; 5 per quattro, con la stessa regola. Uguali a ogni difficoltà: il rincaro di difficile sparisce. Vale anche per le lastre di ghiaccio.
+- **Frequenza di partenza:** 1 quadretto 40%, 2 quadretti 25%, 3 quadretti 20%, 4 quadretti 15%.
+- **A ogni round** i tre posti cambiano tutti, comprato o no. Un posto comprato resta vuoto fino al round dopo.
+- **Torri:** il prezzo di un tipo cresce di 1 per ogni torre di quel tipo **in campo**, quindi vendendone una scende di 1: chi vuole spostarsi non è punito. Il rimborso si calcola su quanto è stata pagata quella torre. I potenziamenti non cambiano prezzo.
+- **Pozioni:** al massimo una per round, dall'ondata 3, in circa metà dei round: almeno due posti restano per le zattere. Si trascinano su una torre, anche durante l'ondata, e valgono fino alla fine di quell'ondata o della prossima. Una per torre.

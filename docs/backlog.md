@@ -23,6 +23,19 @@ Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
 | X8 | Nel menù iniziale, dietro il logo, nascondere il segno del teschio e la bandierina con il numero. **Prima dell'uscita** | DEV | in corso |
 | X7 | Prova e pubblicazione con un animale nuovo | GM | da fare |
 
+## 1 bis. Gruppo Y: il bazar, feedback dell'utente del 31/12/2026
+"Alcuni feedback: aumenta la frequenza con cui escono zattere 1 quadretto (costo 2), quelle a 2 quadretti costano 3 e quelle a 3 quadretti costano 4. Fai che le zattere ogni round rerollano invece che quando comprate, quindi il giocatore deve scegliere se prenderle in quel round o cambiano. Oltre alle zattere in quei tre slot del "bazaar" possiamo introdurre anche altri oggetti: pozioni che danno bonus temporanei quando trascianti su una torre ad esempio. Metti il malus che ogni volta che acquisti una torre il suo costo aumenta di 1, per disincentivare lo spam delle torri più forti"
+
+Piano in fondo a `m2.md`, scelte in D-063. Esce subito dopo il gruppo X, insieme all'albero (gruppo W), con un solo giro di QA.
+
+| N. | Attività | Chi | Stato |
+|---|---|---|---|
+| Y1 | Zattere: prezzi 2 / 3 / 4 (e 5 per quattro quadretti), quelle da 1 più frequenti | DEV | da fare |
+| Y2 | I tre posti cambiano a ogni round; ciò che si compra lascia il posto vuoto fino al round dopo | DEV | da fare |
+| Y3 | Ogni torre costa 1 moneta in più per ogni torre dello stesso tipo in campo | DEV | da fare |
+| Y4 | Pozioni da trascinare su una torre | ART, DEV | da fare |
+| Y5 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
+
 ## 2. Richieste dell'utente del 30/12/2026
 Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.
 
