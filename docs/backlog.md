@@ -22,6 +22,15 @@ Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, a
 
 **Richiesta dell'utente del 31/12/2026 (D-059):** "ricordati quando hai delle versioni sufficientemente stabili di pubblicarle, in modo che io le possa testare. Dai un nome più semplice per un essere umano alle versioni, ad esempio mettici sempre un nome di animale diverso dopo, così mi ricordo più facilmente quella a cui ho giocato". Registro in `versions.md`. Stato: in corso (DEV, nome nel titolo).
 
+## 1 bis. Gruppo X: feedback dell'utente del 31/12/2026, precede il gruppo W
+"un primo feedback: bisogna far spawnare più mostri che stunnano le torrette, perchè altrimenti il gioco si svolge tutto all'inizio: se fai testare a QA la tattica di mettere una zattera all'inizio del percorso per colpire subito tutti i nemici, vedrà che è la più potente e va nerfata con nemici che stunnano e con mappe che hanno piu ingressi"
+
+| N. | Attività | Chi | Stato |
+|---|---|---|---|
+| X1 | Misurare la tattica "tutto all'ingresso": zattera e torri ammassate all'inizio del percorso, contro torri distribuite | QA | in corso |
+| X2 | Più nemici che stordiscono le torri | GM, DEV | da fare, dopo X1 |
+| X3 | Mappe con più ingressi | GM, ART, DEV | da fare |
+
 ## 2. Richieste dell'utente del 30/12/2026
 Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.
 
