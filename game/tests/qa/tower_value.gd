@@ -330,8 +330,9 @@ func best_purchase(budget: int, max_towers: int, upgrades: bool = true) -> Dicti
 	return best
 
 
-## The tower that gains most from a potion, as `best_purchase`.
-func best_sip(potion: Dictionary) -> Dictionary:
+## The tower that gains most from a potion, as `best_purchase`. The rune of a bottle may
+## complete a bindrune, unless the style avoids them.
+func best_sip(potion: Dictionary, may_fuse: bool) -> Dictionary:
 	var data: Dictionary = _content.potions[potion["id"]]
 	var towers: Array[Dictionary] = _current_towers()
 	var threats: Array[Dictionary] = _threats()
@@ -340,6 +341,9 @@ func best_sip(potion: Dictionary) -> Dictionary:
 	for i: int in towers.size():
 		var tower: Tower = towers[i]["tower"]
 		if SimPotions.check(_simulation.state, tower.cell) != "":
+			continue
+		var fusions: int = _simulation.fusions(tower, potion["rune"]).size() if data["effect"] == "rune" else 0
+		if fusions > 0 and not may_fuse:
 			continue
 		var better: Array[Dictionary] = towers.duplicate()
 		better[i] = towers[i].duplicate()
@@ -351,7 +355,7 @@ func best_sip(potion: Dictionary) -> Dictionary:
 			"steady":
 				better[i]["steady"] = true
 			"rune":
-				better[i]["runes"] += 1 + 2 * _simulation.fusions(tower, potion["rune"]).size()
+				better[i]["runes"] += 1 + 2 * fusions
 		best = _better(best, {"type": "pour", "cell": tower.cell}, data["cost"], _score(better, threats) - before)
 	return best
 

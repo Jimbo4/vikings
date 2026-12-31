@@ -25,7 +25,7 @@ extends Bot
 ##   zone_towers how many towers follow the zone, before the others go anywhere
 ##   max_towers  stops building at this number and only upgrades
 ##   upgrades    false only builds
-##   potions     trust in the potions, that last one wave while the other purchases last
+##   potions     trust in the potions, that last a few waves while the other purchases last
 ##               for all those to come; 0 never buys them
 ##   drinks      the potions that it buys; empty means all
 ##   save        how much more than the gold in hand a purchase may cost before
@@ -58,6 +58,9 @@ var _gold_seen: int = -1
 var _rafts: Array[Dictionary] = []
 var _rafts_key: Array = []
 var _raft_wave: int = -1
+## The last potion that was judged, and what came out.
+var _sip: Dictionary = {}
+var _sip_key: Array = []
 
 
 func start(simulation: Simulation) -> void:
@@ -113,21 +116,31 @@ func _spend(simulation: Simulation) -> void:
 			_inscribe(simulation)
 
 
-## The potion on sale for the tower that gains most, or empty.
+## The potion on sale for the tower that gains most, or empty. The estimate is slow: it is
+## made again only for another potion, at each half of a wave, and once the coins are enough.
 func _best_sip(simulation: Simulation) -> Dictionary:
-	var potion: Dictionary = simulation.state.potion
-	if potion.is_empty() or _style["potions"] <= 0.0 or not (_style["drinks"].is_empty() or _style["drinks"].has(potion["id"])):
+	var state: SimState = simulation.state
+	if state.potion.is_empty() or _style["potions"] <= 0.0 or not (_style["drinks"].is_empty() or _style["drinks"].has(state.potion["id"])):
 		return {}
-	var sip: Dictionary = _value.best_sip(potion)
-	if not sip.is_empty():
-		# The coins may be on their way to something better, that is still too dear.
-		var goal: Dictionary = _value.best_purchase(SAVES_FOR, _style["max_towers"], _style["upgrades"])
-		var state: SimState = simulation.state
-		var waves_left: int = state.level["waves"].size() - state.waves_started + int(state.has_enemies())
-		sip["ratio"] *= _style["potions"] / maxi(waves_left, 1)
-		if sip["ratio"] <= goal.get("ratio", 0.0):
-			return {}
-	return sip
+	var data: Dictionary = state.content.potions[state.potion["id"]]
+	if state.gold < data["cost"] or (data["effect"] == "rune" and not _style["use_runes"]):
+		return {}
+	var key: Array = [state.potion, state.waves_started, state.has_enemies()]
+	if key != _sip_key:
+		_sip_key = key.duplicate(true)
+		_sip = _find_sip(state, data)
+	return _sip
+
+
+func _find_sip(state: SimState, data: Dictionary) -> Dictionary:
+	var sip: Dictionary = _value.best_sip(state.potion, _style["fusions"] != "avoid")
+	if sip.is_empty():
+		return {}
+	var waves_left: int = maxi(state.level["waves"].size() - state.waves_started + int(state.has_enemies()), 1)
+	sip["ratio"] *= _style["potions"] * mini(data["waves"], waves_left) / waves_left
+	# The coins may be on their way to something better, that is still too dear.
+	var goal: Dictionary = _value.best_purchase(SAVES_FOR, _style["max_towers"], _style["upgrades"])
+	return sip if sip["ratio"] > goal.get("ratio", 0.0) else {}
 
 
 func _call_wave(simulation: Simulation) -> void:

@@ -333,7 +333,6 @@ def main():
     parser.add_argument("--difficulty", choices=TARGETS, help="passed to play.gd")
     parser.add_argument("--level", help="passed to play.gd")
     parser.add_argument("--loadout", default="{}", help="nodes of Yggdrasil as JSON, see play.gd, or \"all\"")
-    parser.add_argument("--next", action="store_true", help="with what is still to come out, passed to play.gd")
     parser.add_argument("--pairs", action="store_true")
     parser.add_argument("--search", type=int, default=0, metavar="STEPS")
     parser.add_argument("--search-seed", type=int, default=1)
@@ -344,8 +343,6 @@ def main():
     setup = [f"--set={change}" for change in options.set]
     setup += [f"--{name}={getattr(options, name)}" for name in ("level", "difficulty") if getattr(options, name)]
     loadout = WHOLE_TREE if options.loadout == "all" else json.loads(options.loadout)
-    if options.next:
-        setup.append("--next")
     if loadout:
         setup.append(f"--loadout={json.dumps(loadout)}")
     if options.pairs:
