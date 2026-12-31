@@ -239,7 +239,7 @@
       "final_waves": [
         {
           "bonus": 3,
-          "hp_factor": 0.7,
+          "hp_factor": 0.5,
           "groups": [
             { "enemy": "shield_ship", "count": 1, "interval": 1 },
             { "enemy": "whale", "count": 1, "interval": 1, "delay": 3 },
