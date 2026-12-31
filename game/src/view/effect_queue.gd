@@ -7,6 +7,10 @@ const BOLT_SECONDS := 0.22
 const STARE_SECONDS := 0.3
 ## Place of the eyes of an idol above the centre of its cell, in cells.
 const STARE_EYES := Vector2(0.0, 0.5)
+## A bottle over the tower that drinks it, in cells above its centre, and how far it turns.
+const BOTTLE := Vector2(0.0, 34.0 / 32.0)
+const TILT := deg_to_rad(125.0)
+const TILT_SECONDS := 0.35
 const LIMIT := 120
 const BLAST_FLAMES := 6
 ## Grey spark of a hit on a crust of ice.
@@ -136,6 +140,9 @@ func add_for_event(event: Dictionary, clock: float, simulation: Simulation) -> v
 		"tower_built":
 			var in_water: bool = simulation.state.content.towers[event["tower_type"]]["in_water"]
 			add("splash" if in_water else "dust", SimGrid.center(event["cell"]), clock)
+		"potion_poured":
+			_items.append({"sheet": SpriteSheet.find("potions/" + event["potion"]), "pos": event["pos"] - BOTTLE, "start": clock, "tint": Color.WHITE, "play": "idle", "seconds": TILT_SECONDS, "tilt": TILT})
+			add("potion_drunk", event["pos"], clock + TILT_SECONDS)
 		"tower_upgraded":
 			for tower: Tower in simulation.state.towers:
 				if tower.id == event["tower"]:
@@ -158,7 +165,7 @@ func draw(canvas: CanvasItem, layout: BattleLayout, clock: float) -> void:
 		var animation: String = item.get("play", sheet.pick(["play", "loop"]))
 		if item.has("then") and clock - item["start"] >= sheet.duration(animation):
 			animation = item["then"]
-		sheet.draw(canvas, sheet.frame_at(animation, clock - item["start"]), layout.to_canvas(item["pos"]), item.get("flip", false), item.get("angle", 0.0), item["tint"])
+		sheet.draw(canvas, sheet.frame_at(animation, clock - item["start"]), layout.to_canvas(item["pos"]), item.get("flip", false), item.get("angle", item.get("tilt", 0.0) * (clock - item["start"]) / TILT_SECONDS), item["tint"])
 
 
 static func _seconds(item: Dictionary) -> float:

@@ -298,6 +298,8 @@ func _show_event(event: Dictionary) -> void:
 				_field.terrain.refresh()
 		"bazaar_changed":
 			raft_turns.clear()
+			if placement != null and placement.is_potion():
+				cancel()
 			_panels.home.change_places()
 		"ice_cracking":
 			notify(tr("ui.ice_cracking"))
@@ -401,6 +403,18 @@ func hold_tower(type: String) -> void:
 
 func hold_raft(index: int) -> void:
 	_touches.hold(Placement.for_raft(simulation, index, raft_turns.get(index, 0)))
+
+
+func has_potion_in(index: int) -> bool:
+	return not simulation.state.potion.is_empty() and index == simulation.state.rafts.size() - 1
+
+
+## Whatever that place of the bazaar has.
+func hold_place(index: int) -> void:
+	if has_potion_in(index):
+		_touches.hold(Placement.for_potion(simulation))
+	else:
+		hold_raft(index)
 
 
 func hold_rune(id: String) -> void:

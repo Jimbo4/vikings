@@ -63,6 +63,9 @@ static func wake(s: SimState, tower: Tower) -> void:
 static func switch_off(s: SimState, pos: Vector2, reach: float, seconds: float) -> Array[int]:
 	var hit: Array[int] = []
 	for tower: Tower in awake_near(s, pos, reach):
+		if SimPotions.is_steady(s, tower):
+			s.emit("tower_unmoved", {"tower": tower.id, "pos": tower.pos})
+			continue
 		tower.disabled_ticks = SimState.ticks(seconds)
 		hit.append(tower.id)
 	return hit

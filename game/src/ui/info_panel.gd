@@ -30,13 +30,15 @@ func refresh() -> void:
 		_refresh_wave()
 		return
 	var cost: int = _battle.simulation.build_cost(piece.tower_type) if piece.tower_type != "" else 0
-	var shown: Array = [piece.tower_type, piece.rune, cost]
+	var shown: Array = [piece.tower_type, piece.rune, piece.potion, piece.bottled, cost]
 	if shown == _shown:
 		return
 	_shown = shown
 	UiKit.clear(_page)
 	if piece.is_rune():
 		_explain_rune(piece.rune)
+	elif piece.is_potion():
+		_explain_potion(piece)
 	elif piece.refusal() == "tower_locked":
 		_explain_mystery(_battle.simulation.guardian_of(piece.tower_type))
 	else:
@@ -76,6 +78,19 @@ func _explain_rune(id: String) -> void:
 			Icon.create(_page, Vector2(LEFT + 4.0 + copy * 10.0, y + 4.0), "runes_small/" + id)
 		UiKit.line(_page, Vector2(LEFT + 24.0, y), RealTime.fill(tr("rune.%s.numbers" % id), levels[i], _battle.simulation.state.content))
 		y += LINE + 3.0
+
+
+func _explain_potion(piece: Placement) -> void:
+	var data: Dictionary = _battle.simulation.state.content.potions[piece.potion]
+	Icon.create(_page, Vector2(21, 40), "potions/" + piece.potion)
+	if piece.bottled != "":
+		Icon.create(_page, Vector2(21, 40) + DraggedPiece.BOTTLED, "runes/" + piece.bottled)
+	UiKit.title(_page, Vector2(LEFT, 8), tr("potion.%s.name" % piece.potion))
+	UiKit.title(_page, Vector2(212, 8), str(data["cost"]), UiKit.RIGHT)
+	Icon.create(_page, Vector2(219, 12), "coin")
+	var rune: String = tr("rune.%s.name" % piece.bottled) if piece.bottled != "" else ""
+	var y: float = _write(24.0, tr("potion.%s.desc" % piece.potion).format({"share": roundi(data["amount"] * 100.0), "tiles": UiKit.number(data["amount"]), "rune": rune})) + 6.0
+	_write(y, tr("ui.potion_hint"))
 
 
 func _explain_mystery(guardian: Dictionary) -> void:

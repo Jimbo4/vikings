@@ -1,0 +1,6 @@
+{
+  "raging_mead": { "cost": 3, "effect": "haste", "amount": 0.5 },
+  "heimdalls_eye": { "cost": 3, "effect": "reach", "amount": 1.0 },
+  "wax_earplugs": { "cost": 2, "effect": "steady" },
+  "bottled_rune": { "cost": 4, "effect": "rune" }
+}

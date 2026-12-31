@@ -96,7 +96,7 @@ static func _choose(s: SimState, from: Vector2, reach: float) -> Tower:
 		# Rafts first, then the distance.
 		var place := Vector2(int(not s.grid.has_raft(tower.cell)), tower.pos.distance_to(from))
 		# They leave their little cousin alone.
-		if tower.held_by == 0 and tower.awake_ticks == 0 and not tower.sunk and not s.content.towers[tower.type]["in_water"] and place.y <= reach and (best == null or place < best_place) and _can_be_cut(s, tower):
+		if tower.held_by == 0 and tower.awake_ticks == 0 and not tower.sunk and not s.content.towers[tower.type]["in_water"] and not SimPotions.is_steady(s, tower) and place.y <= reach and (best == null or place < best_place) and _can_be_cut(s, tower):
 			best = tower
 			best_place = place
 	return best

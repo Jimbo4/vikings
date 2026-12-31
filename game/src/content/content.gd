@@ -6,7 +6,7 @@ const DATA_DIR := "res://data"
 ## What is still to come out, as path -> value (see `set_raw`): only for who asks for it.
 const NEXT_FILE := "next"
 const FILES: Array[String] = [
-	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "elites", "rafts", "vikings", "voyage", "yggdrasil", "shapes",
+	"rules", "towers", "enemies", "statuses", "zones", "reactions", "runes", "bindrunes", "elites", "potions", "rafts", "vikings", "voyage", "yggdrasil", "shapes",
 ]
 
 static var has_next: bool = OS.get_cmdline_user_args().has("--next")
@@ -22,6 +22,7 @@ var bindrunes: Dictionary
 ## Rune -> what the enemy that carries it does.
 var elites: Dictionary
 var rafts: Dictionary
+var potions: Dictionary
 var vikings: Array
 var levels: Dictionary
 ## Ids in the order of the map; a level that is not in `levels` is still to come.

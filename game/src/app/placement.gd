@@ -1,6 +1,6 @@
 class_name Placement
 extends RefCounted
-## A tower, a raft or a rune being dragged. The piece itself is wherever the finger holds it;
+## A tower, a raft, a rune or a potion being dragged. The piece itself is wherever the finger holds it;
 ## `cell` is only where it would fall: the closest valid cell, or the one below it when
 ## none is near. It becomes a command only when it is dropped.
 
@@ -9,10 +9,13 @@ const SNAP_DISTANCE := 1.0
 const RUNE_SNAP := 1.3
 
 var simulation: Simulation
-## One of the three is set.
+## One of the four is set.
 var tower_type: String = ""
 var raft: int = -1
 var rune: String = ""
+var potion: String = ""
+## The rune inside a potion, empty for most of them.
+var bottled: String = ""
 var rotation: int = 0
 ## Cells of the raft from its origin.
 var shape: Array[Vector2i] = []
@@ -50,6 +53,15 @@ static func for_rune(new_simulation: Simulation, id: String) -> Placement:
 	return placement
 
 
+## The potion on sale.
+static func for_potion(new_simulation: Simulation) -> Placement:
+	var placement := Placement.new()
+	placement.simulation = new_simulation
+	placement.potion = new_simulation.state.potion["id"]
+	placement.bottled = new_simulation.state.potion["rune"]
+	return placement
+
+
 ## Centre of the raft from its origin, in cells.
 func middle() -> Vector2:
 	var sum := Vector2.ZERO
@@ -74,6 +86,10 @@ func is_rune() -> bool:
 	return rune != ""
 
 
+func is_potion() -> bool:
+	return potion != ""
+
+
 ## A tower that stands in the water: any cell may do, so none is marked.
 func is_afloat() -> bool:
 	return tower_type != "" and simulation.state.content.towers[tower_type]["in_water"]
@@ -83,18 +99,22 @@ func is_afloat() -> bool:
 func refusal() -> String:
 	if is_rune():
 		return "" if simulation.state.runes.has(rune) else "rune_not_owned"
+	if is_potion() and simulation.state.potion.get("id") != potion:
+		return "no_potion"
 	if is_raft() and simulation.state.has_enemies():
 		return "enemies_on_field"
 	if is_afloat() and simulation.state.has_enemies():
 		return "only_between_waves"
 	if is_raft() and simulation.state.towers.is_empty():
 		return "raft_before_tower"
-	if not is_raft() and not simulation.state.unlocked.has(tower_type):
+	if tower_type != "" and not simulation.state.unlocked.has(tower_type):
 		return "tower_locked"
 	return "" if simulation.state.gold >= cost() else "not_enough_gold"
 
 
 func cost() -> int:
+	if is_potion():
+		return simulation.state.content.potions[potion]["cost"]
 	return simulation.raft_cost(raft) if is_raft() else simulation.build_cost(tower_type)
 
 
@@ -106,9 +126,11 @@ func can_confirm() -> bool:
 	return has_cell() and error == ""
 
 
-func command() -> Dictionary:
+func command(at: Vector2i = cell) -> Dictionary:
 	if is_rune():
-		return {"type": "inscribe", "rune": rune, "cell": cell}
+		return {"type": "inscribe", "rune": rune, "cell": at}
+	if is_potion():
+		return {"type": "pour", "cell": at}
 	if is_raft():
 		return {"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation}
 	return {"type": "build", "tower": tower_type, "cell": cell}
@@ -118,8 +140,8 @@ func command() -> Dictionary:
 func aim(pos: Vector2) -> void:
 	if is_raft():
 		_aim_raft(pos)
-	elif is_rune():
-		_aim_rune(pos)
+	elif is_rune() or is_potion():
+		_aim_at_towers(pos)
 	else:
 		_aim_tower(pos)
 
@@ -151,7 +173,7 @@ func free_cells() -> Array[Vector2i]:
 
 
 ## The closest tower; nothing happens anywhere else.
-func _aim_rune(pos: Vector2) -> void:
+func _aim_at_towers(pos: Vector2) -> void:
 	clear()
 	var best_distance: float = RUNE_SNAP
 	for tower: Tower in simulation.state.towers:

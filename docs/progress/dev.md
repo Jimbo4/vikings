@@ -19,8 +19,8 @@
 
 **In corso, gruppo Y, il bazar** (`docs/m2.md`, D-063), tutto dietro `--next` finché X non è online; le correzioni di X hanno la precedenza.
 1. [x] Regole in `SimBazaar` e `rules.bazaar`: prezzi per quadretti, frequenze per grandezza (misurate 39,7 / 25,8 / 19,8 / 14,6%), posti che cambiano a ogni ondata finita e restano vuoti dopo l'acquisto, niente rincaro a difficile. Senza `--next` sorteggio e prezzi identici a prima.
-2. [x] Prezzo delle torri: +1 per ogni torre dello stesso tipo in campo; sul pannello sale con un salto dorato e la scheda lo spiega. Manca il posto vuoto di ART ("?" e bandierina).
-3. [ ] Pozioni: dati, regole, trascinamento, poi disegni di ART; avviso a QA per il giro di W e Y insieme.
+2. [x] Prezzo delle torri: +1 per ogni torre dello stesso tipo in campo; sul pannello sale con un salto dorato e la scheda lo spiega.
+3. [x] Pozioni: `data/potions.json`, `SimPotions`, comando `pour`, trascinamento, scheda, disegni di ART (`BazaarPlace`). Scelte: i tappi riaccendono la torre e la liberano da un tentacolo; una pozione inutile è rifiutata senza pagare (Occhio su Ragnarok, torre sott'acqua). Poi il giro di QA su W e Y insieme.
 
 **Online (26.12.31 Castoro): gruppo V** (`docs/m2.md`, D-056). L'Edda mostra solo chi è in qualche ondata (`Content.enemies_in_play`).
 1. [x] Lupo, balena, fenice: campi `flex`, `dive.spout`, `crosses` e `gift` dei nemici, `visitor` del livello; `SimActs` (ciò che un nemico si ferma a fare: `Enemy.act`), `SimVisitor`, `src/view/returns.gd`. Anche una spinta annulla la posa.
@@ -37,7 +37,7 @@
    Scelta mia: `hard_hitting` ha un grado solo, 3 rubini, +10% di danno. Con due gradi da 3, come i puntini nella scena di ART, l'albero costerebbe 79 e i rubini sono 78.
 3. [x] Rubini 4/8/14 in `next.json` e differenza a chi ha già vinto: `Progress` ricorda quanto ha pagato ogni prima vittoria (`paid`, senza il campo valgono 4/7/11) e `settle` versa solo ciò che manca, con un avviso nel menù. Provato con un salvataggio fatto dal codice di Castoro (6f1b7c9): 27 rubini diventano 31, una volta sola, e i 7 nodi restano. Manca l'avviso a QA per il giro di W, dopo X.
 
-**Prossimo passo:** valori di X quando GM li approva; dopo l'uscita di X, accendere l'albero (gruppo W, passo 2). Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
+**Prossimo passo:** valori di X quando GM li approva; dopo l'uscita di X, accendere insieme albero e bazar (gruppo W, passo 2: `next.json` si riporta nei file veri; con il bazar spariscono `raft_extra_cost`, il ramo senza `changes_each_wave` e quello con `raft_weights` vuoto). Il bianco di Ragnarok copre già tutto lo schermo (`Battle._white`, sopra i pannelli). I pareri dell'utente passano avanti.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

@@ -12,6 +12,8 @@ var grade: int = 1
 var runes: Array[String] = []
 ## Gold paid so far, used for the sell refund.
 var invested: int
+## What it has drunk, like SimState.potion.
+var potion: Dictionary = {}
 ## Ticks before the next shot; what is left below 0 shortens the following wait, so that
 ## the rate is exact.
 var cooldown: float

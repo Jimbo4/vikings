@@ -53,7 +53,7 @@ var tower_at: Dictionary[Vector2i, Tower] = {}
 var farewells: Array[Dictionary] = []
 ## Last howls that are about to be heard: {"tick", "enemy", "enemy_type", "pos"}.
 var howls: Array[Dictionary] = []
-## What the "undo" command takes back: {"tower": id} or {"raft": position, "cells",
+## What the "undo" command takes back: {"tower": id}, {"drinker": id, "gold"} or {"raft": position, "cells",
 ## "hand", "rng", "gold"}. Empty when it is too late.
 var last_placement: Dictionary = {}
 var projectiles: Array[Projectile] = []
@@ -69,6 +69,8 @@ var zones_changed := true
 ## Shapes on sale, by place: see SimBazaar.
 var rafts: Array[String] = []
 var rafts_bought: int = 0
+## On sale in the last place: {"id", "rune"}, empty when there is none. See SimPotions.
+var potion: Dictionary = {}
 ## Price paid for each raft, by its number.
 var raft_costs: Array[int] = []
 ## Number of each slab of ice -> waves before it melts, or forms again: see SimIce.

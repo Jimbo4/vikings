@@ -4,7 +4,7 @@
   "raft_hand": 3,
   "raft_same_max": 2,
   "raft_small_cells": 2,
-  "bazaar": { "changes_each_wave": false, "raft_prices": [1, 2, 3, 4], "raft_weights": [], "same_type_price": 0 },
+  "bazaar": { "changes_each_wave": false, "raft_prices": [1, 2, 3, 4], "raft_weights": [], "same_type_price": 0, "potions": { "first_wave": 3, "chance": 0.0 } },
   "awake_seconds": 3.0,
   "pace": 0.75,
   "elites": { "first_wave": 2, "chance": 0.35, "longest_gap": 2 },

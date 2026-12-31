@@ -97,6 +97,8 @@ func legal_moves() -> Array[Dictionary]:
 	for tower: Tower in state.towers:
 		candidates.append({"type": "upgrade", "cell": tower.cell})
 		candidates.append({"type": "sell", "cell": tower.cell})
+	for tower: Tower in state.towers:
+		candidates.append({"type": "pour", "cell": tower.cell})
 	for y: int in state.grid.height:
 		for x: int in state.grid.width:
 			var cell := Vector2i(x, y)
@@ -224,8 +226,9 @@ func guardian_of(tower_type: String) -> Dictionary:
 
 ## Named fusions that one more rune would add to a tower.
 func fusions(tower: Tower, rune: String) -> Array[String]:
-	var before: Array[String] = ShotProfile.bindrunes_of(state.content, tower.runes)
-	var after: Array[String] = ShotProfile.bindrunes_of(state.content, tower.runes + ([rune] as Array[String]))
+	var runes: Array[String] = SimPotions.runes_of(tower)
+	var before: Array[String] = ShotProfile.bindrunes_of(state.content, runes)
+	var after: Array[String] = ShotProfile.bindrunes_of(state.content, runes + ([rune] as Array[String]))
 	return after.filter(func(id: String) -> bool: return not before.has(id))
 
 
@@ -266,7 +269,11 @@ func state_hash() -> int:
 	var parts: Array = [s.tick, s.phase, s.gold, s.vikings, s.rng.state, s.waves_started, s.runes, s.unlocked, s.grid.raft, s.rafts, s.rafts_bought, s.raft_rng.state]
 	for enemy: Enemy in s.enemies:
 		parts.append([enemy.id, enemy.pos, enemy.hp, enemy.statuses(), enemy.chill_stacks, enemy.freeze_count, enemy.bleed_dps])
+	if not s.potion.is_empty():
+		parts.append(s.potion)
 	for tower: Tower in s.towers:
+		if not tower.potion.is_empty():
+			parts.append([tower.id, tower.potion])
 		parts.append([tower.id, tower.type, tower.cell, tower.grade, tower.cooldown, tower.runes])
 		for eagle: Eagle in tower.eagles:
 			parts.append([eagle.pos, eagle.returning])

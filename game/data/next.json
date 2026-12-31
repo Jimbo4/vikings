@@ -1,7 +1,7 @@
 {
   "rules.rubies.medium.won": 8,
   "rules.rubies.hard.won": 14,
-  "rules.bazaar": { "changes_each_wave": true, "raft_prices": [2, 3, 4, 5], "raft_weights": [40, 25, 20, 15], "same_type_price": 1 },
+  "rules.bazaar": { "changes_each_wave": true, "raft_prices": [2, 3, 4, 5], "raft_weights": [40, 25, 20, 15], "same_type_price": 1, "potions": { "first_wave": 3, "chance": 0.5 } },
   "levels.fjord_01.difficulties.hard.raft_extra_cost": 0,
   "levels.fjord_02.difficulties.hard.raft_extra_cost": 0,
   "levels.fjord_03.difficulties.hard.raft_extra_cost": 0,

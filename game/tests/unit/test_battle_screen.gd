@@ -95,7 +95,7 @@ func test_piece_follows_the_finger_everywhere() -> void:
 			check(_battle.dragged.piece != null and _battle.dragged.is_visible_in_tree(), "%s in sight at %s" % [card, place])
 			var above: float = BattleLayout.CELL * (1.5 if card == "raft_square" else 1.0)
 			check((_battle.dragged.point * BattleLayout.FIELD_SCALE).distance_to(place - Vector2(0, above)) < 0.01, "%s at %s, finger at %s" % [card, _battle.dragged.point, place])
-		check(ScreenPlayer._find_button(_battle, card).get_children().any(func(child: Node) -> bool: return child is Icon and not child.visible), "empty card")
+		check(ScreenPlayer._find_button(_battle, card).find_children("*", "", true, false).any(func(child: Node) -> bool: return child is Icon and child.symbol.ends_with(card) and not child.visible), "empty card")
 		_player.press(places[-1], false)
 		_play(0.3)
 		check(_battle.dragged.piece == null, "back on its card")

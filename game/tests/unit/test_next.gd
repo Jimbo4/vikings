@@ -129,6 +129,12 @@ func _check_scroll(player: ScreenPlayer, screen: YggdrasilScreen, size: Vector2i
 	player.play(0.2)
 	equal(screen.node, "", "%s: not a touch" % size)
 	equal(screen._scroll < before, screen._most() > 0.0, "%s: it moves only when something is hidden" % size)
+	if screen._most() > 0.0:
+		for way: int in [1, 0]:
+			var there: float = screen._scroll
+			player.tap(screen._arrows[way].get_global_rect().get_center())
+			player.play(0.6)
+			check(screen._scroll > there if way == 1 else screen._scroll < there, "%s: arrow %d" % [size, way])
 	screen._target = screen._most()
 	player.play(0.5)
 

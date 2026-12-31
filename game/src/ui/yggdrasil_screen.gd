@@ -9,6 +9,8 @@ signal closed
 ## Height of the whole tree, and where it is at the beginning: 0 is the crown, 1 the roots.
 const HEIGHT := 418.0
 const START := 0.8
+const ARROW := Vector2(28, 26)
+const ARROW_STEP := 0.7
 const SCROLL_SPEED := 500.0
 const WHEEL_STEP := 24.0
 ## Free space kept above and below a node that has just been touched.
@@ -47,7 +49,7 @@ var _held_from: float
 var _scroll: float = -1.0
 var _target: float
 ## Up and down, seen only when the tree goes on there.
-var _arrows: Array[Icon] = []
+var _arrows: Array[Button] = []
 var _now: float = -1.0
 var _bought_at: float
 
@@ -131,16 +133,22 @@ func _build() -> void:
 	_panel.open(_layout, node, _answer)
 	UiKit.place(_window, Rect2(0.0, _band(), size.x, _panel.top - _band()))
 	# One in the title band and one on the panel: over the tree they would cover its nodes.
-	_arrows.append(Icon.create(_head, Vector2(_layout.left + 200.0, _layout.hud_top + 10.0), "back"))
-	_arrows.append(Icon.create(_panel, Vector2(_layout.left + 256.0, _panel.top + 9.0), "back"))
-	_arrows[0].rotation = PI / 2.0
-	_arrows[1].rotation = -PI / 2.0
+	_add_arrow(_head, Vector2(_layout.left + 200.0, _layout.hud_top + 10.0), -1)
+	_add_arrow(_panel, Vector2(_layout.left + 256.0, _panel.top + 9.0), 1)
 	if _scroll < 0.0:
 		_scroll = roundf(_most() * START)
 		_target = _scroll
 	_target = clampf(_target, 0.0, _most())
 	_add_nodes()
 	_place_tree()
+
+
+## A touch goes most of a window up or down.
+func _add_arrow(parent: Control, at: Vector2, way: int) -> void:
+	var arrow: Button = UiKit.button(parent, Rect2(at - ARROW / 2.0, ARROW), func() -> void:
+		_target = clampf(_scroll + way * ARROW_STEP * _window.size.y, 0.0, _most()))
+	Icon.create(arrow, ARROW / 2.0, "back").rotation = -way * PI / 2.0
+	_arrows.append(arrow)
 
 
 func _band() -> float:

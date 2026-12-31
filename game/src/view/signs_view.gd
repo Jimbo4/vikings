@@ -13,6 +13,8 @@ const RUNE_STEP := 10.0
 ## Space between a health bar and the head under it, and between the rune of an elite and the bar.
 const BAR_GAP := 6.0
 const RUNE_GAP := 14.0
+## The rune of a bottle, in the bubble at the shoulder of its tower, from the centre of the cell.
+const BOTTLED := Vector2(8.0, -19.0)
 ## Flag of the waves under a closed gate, from its centre, and the number next to it.
 const OPENING := Vector2(-6.0, 28.0)
 const OPENING_NUMBER := Vector2(9.0, 4.0)
@@ -44,6 +46,9 @@ func _draw() -> void:
 	for tower: Tower in motion.simulation.state.towers:
 		if not tower.runes.is_empty() and not tower.sunk and tower.cell != _actors.falling_cell:
 			_draw_runes(tower)
+	for tower: Tower in motion.simulation.state.towers:
+		if tower.potion.get("rune", "") != "" and _actors.shows_potion(tower) and tower.cell != _actors.falling_cell:
+			SpriteSheet.find("runes_small/" + tower.potion["rune"]).draw(self, 0, (_actors.layout.to_canvas(tower.pos) * BattleLayout.FIELD_SCALE + BOTTLED).round())
 	for enemy: Enemy in motion.simulation.state.enemies:
 		# The health of a boss is in BossBar.
 		if enemy.notches == 0 and enemy.hp < enemy.max_hp or enemy.holds != null:

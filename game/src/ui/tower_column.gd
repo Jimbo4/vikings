@@ -9,12 +9,19 @@ const PRICE := Vector2(33, 9)
 const LAYERS := Vector2(36, 26)
 ## Between two rows of altitudes.
 const BELOW := 10.0
+## A price that changes: first by how much, then the new one that settles in its place.
+const PRICE_SECONDS := 0.4
+const DIFFERENCE_SECONDS := 0.16
+const PRICE_HEIGHT := 4.0
 const MYSTERY := Rect2(4, 4, 26, 31)
 const WAVE := Vector2(40, 11)
 
 var type: String
 
 var _figure: Icon
+var _cost: int
+var _price: Label
+var _difference: Label
 ## What hides a tower that nobody knows yet.
 var _mystery: Panel
 var _party: Icon
@@ -71,9 +78,24 @@ func show_wave(row: Control, wave: int) -> void:
 	UiKit.title(row, WAVE + Vector2(0.0, 12.0), str(wave), UiKit.CENTER)
 
 
+## `seconds` after the price was still `before`.
+func move_price(before: int, seconds: float) -> void:
+	var is_telling: bool = seconds < DIFFERENCE_SECONDS
+	var left: float = clampf((PRICE_SECONDS - seconds) / (PRICE_SECONDS - DIFFERENCE_SECONDS), 0.0, 1.0)
+	_price.text = str(before if is_telling else _cost)
+	_price.modulate = Palette.SPARKS if not is_telling and left > 0.0 else Color.WHITE
+	# A higher price comes down, a lower one comes up.
+	_price.position.y = _difference.position.y - (0.0 if is_telling else roundf(PRICE_HEIGHT * left) * signi(_cost - before))
+	_difference.text = "%+d" % (_cost - before) if is_telling else ""
+	_difference.position.x = PRICE.x + UiKit.text_width(_price.text, UiKit.SAGA) + 2.0
+
+
 func show_price(row: Control, cost: int, layers: Array) -> void:
 	UiKit.clear(row)
-	UiKit.title(row, PRICE, str(cost))
+	_cost = cost
+	_price = UiKit.title(row, PRICE, str(cost))
+	_difference = UiKit.title(row, PRICE)
+	_difference.modulate = Palette.SPARKS
 	# Three do not fit beside each other: the last one goes below.
 	var sorted: Array = LayerMarks.SYMBOLS.keys().filter(layers.has)
 	var deep: Array = sorted.slice(2)

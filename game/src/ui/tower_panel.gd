@@ -69,7 +69,7 @@ func _show_details(tower: Tower) -> void:
 	var s: SimState = simulation.state
 	var can_take: bool = simulation.check({"type": "take_rune", "cell": tower.cell, "slot": 0}) == ""
 	var ice: String = RaftPanel.slab_news(simulation, tower.cell)
-	var shown: Array = [tower.id, tower.grade, tower.runes.duplicate(), s.gold, can_take, ice, simulation.sell_value(tower), s.known_bindrunes.size(), _battle.layout.size]
+	var shown: Array = [tower.id, tower.grade, tower.runes.duplicate(), tower.potion, s.gold, can_take, ice, simulation.sell_value(tower), s.known_bindrunes.size(), _battle.layout.size]
 	if shown == _shown:
 		return
 	_shown = shown
@@ -77,7 +77,7 @@ func _show_details(tower: Tower) -> void:
 	var loose: float = floorf(_battle.layout.gap / 2.0)
 	# News that take a line only when there are any: on low screens they go over the beach.
 	var news: Array[Array] = []
-	var fusions: Array = ShotProfile.bindrunes_of(s.content, tower.runes).map(func(id: String) -> String: return tr("bindrune.%s.name" % id))
+	var fusions: Array = ShotProfile.bindrunes_of(s.content, SimPotions.runes_of(tower)).map(func(id: String) -> String: return tr("bindrune.%s.name" % id))
 	if not fusions.is_empty():
 		var names: String = ", ".join(fusions)
 		var damage: String = RealTime.fusion_damage(s.content, fusions.size())
@@ -85,6 +85,8 @@ func _show_details(tower: Tower) -> void:
 		var fits: bool = TEXT_LEFT + UiKit.text_width(together) <= TEXT_RIGHT
 		for line: String in [together] if fits else [names, damage]:
 			news.append([line, Palette.GOLD])
+	if not tower.potion.is_empty():
+		news.append([tr("ui.has_drunk").format({"potion": tr("potion.%s.name" % tower.potion["id"])}), Palette.GREEN_LIGHT])
 	if ice != "":
 		news.append([ice, Palette.ICE])
 	var y: float = minf(6.0 + loose, _battle.layout.gap * 2.0 + _battle.layout.below - news.size() * LINE + 4.0)
@@ -114,7 +116,7 @@ func _add_values(tower: Tower, y: float) -> void:
 	var s: SimState = _battle.simulation.state
 	var next_grade: int = mini(tower.grade + 1, s.content.towers[tower.type]["grades"].size())
 	var now: Dictionary = _values_of(tower.profile, s.content)
-	var next: Dictionary = _values_of(ShotProfile.build(s.content, tower.type, next_grade, tower.runes, s.boons), s.content)
+	var next: Dictionary = _values_of(SimPotions.profile_of(s, tower, next_grade), s.content)
 	for value: String in VALUES:
 		Icon.create(_details, Vector2(VALUES[value], y + 4.0), value)
 		var text: String = now[value]

@@ -6,6 +6,8 @@ extends Control
 
 const FALL_SECONDS := 0.1
 const RETURN_SECONDS := 0.18
+## The rune inside a bottle, from the pivot.
+const BOTTLED := Vector2(0, 3)
 
 ## In the pixels of the field, like all that is drawn here.
 var layout: BattleLayout:
@@ -47,8 +49,8 @@ func go_home(to: Vector2) -> void:
 
 
 ## The card stays empty while its piece is away.
-func is_from_card(tower_type: String, raft: int, rune: String = "") -> bool:
-	return piece != null and (not _is_flying or _goes_home) and piece.tower_type == tower_type and piece.raft == raft and piece.rune == rune
+func is_from_card(tower_type: String, raft: int, rune: String = "", potion: String = "") -> bool:
+	return piece != null and (not _is_flying or _goes_home) and piece.tower_type == tower_type and piece.raft == raft and piece.rune == rune and piece.potion == potion
 
 
 ## Cell of the tower that has not touched the ground yet.
@@ -90,6 +92,9 @@ func _draw() -> void:
 	if piece.is_rune():
 		SpriteSheet.find("runes_large/" + piece.rune).draw(self, 0, point)
 		return
+	if piece.is_potion():
+		_draw_bottle()
+		return
 	if not piece.is_raft():
 		ActorsView.draw_tower(self, piece.tower_type, 1, point.round(), _now)
 		return
@@ -102,6 +107,17 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	if not _is_flying:
 		_light_cells()
+
+
+## As large as in the bazaar: it belongs to the interface.
+func _draw_bottle() -> void:
+	draw_set_transform(point.round(), 0.0, Vector2.ONE / BattleLayout.FIELD_SCALE)
+	var sheet: SpriteSheet = SpriteSheet.find("potions/" + piece.potion)
+	if sheet != null:
+		sheet.draw(self, sheet.frame_at("idle", _now), Vector2.ZERO)
+	if piece.bottled != "":
+		SpriteSheet.find("runes/" + piece.bottled).draw(self, 0, BOTTLED)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## Where the raft would fall, over it: a red cross only on the cells in the way.

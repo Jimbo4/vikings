@@ -109,3 +109,149 @@ func test_moving_towers_around_earns_nothing() -> void:
 		for cell: Vector2i in [Vector2i(1, 1), Vector2i(7, 1)] if turn % 2 == 0 else [Vector2i(7, 1), Vector2i(1, 1)]:
 			simulation.apply({"type": "sell", "cell": cell})
 		equal(simulation.state.gold, 100, "turn %d" % turn)
+
+
+const POUR: Dictionary = {"type": "pour", "cell": TOWER}
+
+
+func _with_potion(id: String, rune: String = "", type: String = "spearman") -> Simulation:
+	var simulation: Simulation = _match()
+	_build(simulation, TOWER, type)
+	simulation.state.rafts.assign(["single", "duo", ""])
+	simulation.state.potion = {"id": id, "rune": rune}
+	return simulation
+
+
+## In half of the waves from the third, in the last place, with the rafts in the others.
+func test_when_a_potion_comes() -> void:
+	var kinds: Dictionary = {}
+	var count: int = 0
+	for match_seed: int in 200:
+		var simulation: Simulation = _match(match_seed)
+		var s: SimState = simulation.state
+		check(s.potion.is_empty(), "none at the start")
+		_end_wave(simulation)
+		equal([s.waves_started, s.potion.is_empty()], [1, true], "none for the second wave")
+		_end_wave(simulation)
+		equal(s.rafts.size(), 3, "three places")
+		equal(s.rafts.count(""), int(not s.potion.is_empty()), "%s" % [s.rafts])
+		if s.potion.is_empty():
+			continue
+		count += 1
+		SimStats.add(kinds, s.potion["id"], 1)
+		check(s.rafts[2] == "" and s.rafts.any(func(type: String) -> bool: return type != "" and SimBazaar.is_small(s.content, type)), "a small raft beside it")
+		equal(s.potion["rune"] != "", s.potion["id"] == "bottled_rune", "a rune only in its bottle")
+	check(count > 75 and count < 125, "%d of 200" % count)
+	equal(kinds.size(), 4, "every one of them")
+
+
+func test_a_potion_is_paid_works_and_wears_off() -> void:
+	var simulation: Simulation = _with_potion("raging_mead")
+	var s: SimState = simulation.state
+	var tower: Tower = s.towers[0]
+	var before: float = tower.profile.cooldown_ticks
+	var gold: int = s.gold
+	equal(simulation.apply(POUR), "", "poured")
+	check(is_equal_approx(tower.profile.cooldown_ticks, before / 1.5), "half as fast again")
+	equal([s.gold, s.potion, tower.invested, s.stats.potions], [gold - 3, {}, 4, {"raging_mead": 1}], "paid, not part of the tower")
+	equal(simulation.check(POUR), "no_potion", "no more")
+	s.potion = {"id": "wax_earplugs", "rune": ""}
+	equal(simulation.check(POUR), "potion_drunk", "one for each tower")
+	s.potion = {}
+	_end_wave(simulation)
+	check(is_equal_approx(tower.profile.cooldown_ticks, before), "over with the wave")
+	check(tower.potion.is_empty(), "empty")
+
+
+func test_a_potion_can_be_taken_back_before_the_wave_only() -> void:
+	var simulation: Simulation = _with_potion("heimdalls_eye")
+	var s: SimState = simulation.state
+	var tower: Tower = s.towers[0]
+	var before: Array = [s.gold, s.potion.duplicate(), tower.profile.attack_range]
+	simulation.apply(POUR)
+	check(is_equal_approx(tower.profile.attack_range, before[2] + 1.0), "one tile more")
+	equal(simulation.apply({"type": "undo"}), "", "undo")
+	equal([s.gold, s.potion, tower.profile.attack_range], before, "as before")
+	simulation.apply({"type": "start_wave"})
+	equal(simulation.apply(POUR), "", "also during a wave")
+	equal(simulation.check({"type": "undo"}), "nothing_to_undo", "it has already helped")
+	_check_sold_after_drinking()
+
+
+func _check_sold_after_drinking() -> void:
+	var simulation: Simulation = _with_potion("heimdalls_eye")
+	simulation.apply(POUR)
+	simulation.apply({"type": "sell", "cell": TOWER})
+	equal(simulation.check({"type": "undo"}), "nothing_to_undo", "gone with its tower")
+
+
+func test_earplugs_against_howls_and_grips() -> void:
+	var simulation: Simulation = _with_potion("wax_earplugs")
+	var s: SimState = simulation.state
+	var tower: Tower = s.towers[0]
+	tower.disabled_ticks = 50
+	equal(simulation.apply(POUR), "", "poured")
+	check(not tower.is_off(), "awake at once")
+	simulation.take_events()
+	equal(SimAbilities.switch_off(s, tower.pos, 2.0, 3.0), [] as Array[int], "it hears nothing")
+	check(not tower.is_off() and simulation.take_events().any(func(event: Dictionary) -> bool: return event["type"] == "tower_unmoved"), "seen to resist")
+	equal(SimTentacles._choose(s, tower.pos, INF), null, "no tentacle wants it")
+
+
+## Beyond its slots, and it merges with those.
+func test_a_bottled_rune() -> void:
+	var simulation: Simulation = _with_potion("bottled_rune", "kenaz")
+	var s: SimState = simulation.state
+	var tower: Tower = s.towers[0]
+	tower.runes.assign(["isa", "isa", "thurisaz"])
+	SimCommands.refresh_profiles(s)
+	var pair: Array[String] = ShotProfile.bindrunes_of(s.content, ["isa", "isa", "thurisaz", "kenaz"] as Array[String])
+	check(pair.size() > tower.profile.bindrunes.size(), "the test needs a fusion")
+	equal(simulation.apply(POUR), "", "poured")
+	equal([tower.profile.bindrunes, tower.runes.size()], [pair, 3], "merged, its slots untouched")
+	s.potion = {"id": "bottled_rune", "rune": "isa"}
+	tower.potion = {}
+	equal(simulation.check(POUR), "rune_at_max" if s.content.runes["isa"]["levels"].size() == 2 else "", "no more than useful")
+
+
+func test_a_potion_that_would_do_nothing_is_not_sold() -> void:
+	var simulation: Simulation = _with_potion("heimdalls_eye")
+	var tower: Tower = simulation.state.towers[0]
+	tower.sunk = true
+	equal(simulation.check(POUR), "potion_useless", "under water")
+	tower.sunk = false
+	tower.profile.nova = true
+	equal(simulation.check(POUR), "potion_useless", "it already reaches everybody")
+
+
+## Dragged from its place onto a tower, also during a wave; elsewhere it goes back.
+func test_a_potion_on_screen() -> void:
+	Content.has_next = true
+	for size: Vector2i in [Vector2i(270, 480), Vector2i(270, 585)]:
+		var view := SubViewport.new()
+		view.size = size
+		(Engine.get_main_loop() as SceneTree).root.add_child(view)
+		var player := ScreenPlayer.new(view)
+		var battle: Battle = player.battle
+		battle.uncover()
+		var s: SimState = battle.simulation.state
+		s.gold = 50
+		var cells: Array[Vector2i] = Placement.for_tower(battle.simulation, "spearman").free_cells()
+		battle.play({"type": "build", "tower": "spearman", "cell": cells[0]})
+		s.rafts.assign(["single", "duo", ""])
+		s.potion = {"id": "bottled_rune", "rune": "isa"}
+		player.play(0.3)
+		check(player.tap_button("potions/bottled_rune") and player.has_text(tr("potion.bottled_rune.name")), "%s: explained" % size)
+		battle.close_card()
+		player.play(0.1)
+		check(player.drag_card("potions/bottled_rune", cells[-1]), "%s: its card" % size)
+		check(not s.potion.is_empty(), "%s: nothing happens on an empty cell" % size)
+		player.play(0.5)
+		battle.play({"type": "start_wave"})
+		player.play(0.2)
+		check(player.drag_card("potions/bottled_rune", cells[0]), "%s: its card again" % size)
+		player.play(0.1)
+		equal([s.towers[0].potion, s.potion], [{"id": "bottled_rune", "rune": "isa"}, {}], "%s: poured" % size)
+		player.play(1.0)
+		view.free()
+	Content.has_next = false

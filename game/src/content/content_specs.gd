@@ -20,6 +20,13 @@ static func all() -> Dictionary:
 		"runes": S.table(_rune()),
 		"bindrunes": S.table(_bindrune()),
 		"elites": S.table(_elite()),
+		"potions": S.table(S.object({
+			"cost": S.integer(),
+			"effect": S.text(["haste", "reach", "steady", "rune"]),
+		}, {
+			# A share for "haste", tiles for "reach".
+			"amount": [S.num(0.0, 12.0), 0.0],
+		})),
 		"rafts": S.table(S.object({"cells": S.list(_cell(), 1, 4)})),
 		"vikings": S.list(S.text(), 1, 10),
 		"levels": S.table(_level()),
@@ -67,6 +74,8 @@ static func _rules() -> Dictionary:
 			"raft_weights": S.list(S.num(0.0, 100.0), 0, 16),
 			# More coins for each tower of the same type in the field.
 			"same_type_price": S.integer(0, 20),
+			# In the last place, at most one for each wave.
+			"potions": S.object({"first_wave": S.integer(1, 100), "chance": S.num(0.0, 1.0)}),
 		}),
 		# Seconds of a match in a real second at normal speed. Every other value is in
 		# seconds of the match.

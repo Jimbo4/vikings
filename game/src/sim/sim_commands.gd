@@ -17,6 +17,7 @@ const FIELDS: Dictionary = {
 	"undo": {},
 	"reroll": {},
 	"remove_raft": {"cell": "cell"},
+	"pour": {"cell": "cell"},
 }
 
 const ERRORS: Array[String] = [
@@ -26,6 +27,7 @@ const ERRORS: Array[String] = [
 	"no_offer", "wave_not_ready", "nothing_to_undo", "tower_locked", "raft_on_deep",
 	"no_reroll", "no_raft", "raft_fixed", "raft_in_use",
 	"rune_stays", "raft_before_tower", "only_between_waves",
+	"no_potion", "potion_drunk", "potion_useless",
 ]
 
 
@@ -93,6 +95,8 @@ static func check(s: SimState, command: Dictionary) -> String:
 			return SimRunes.check_reroll(s)
 		"remove_raft":
 			return _check_remove_raft(s, command["cell"])
+		"pour":
+			return SimPotions.check(s, command["cell"])
 	return "unknown_command"
 
 
@@ -148,6 +152,8 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			s.gold += refund
 			s.last_placement = {}
 			s.emit("raft_removed", {"cells": cells, "gold": refund})
+		"pour":
+			SimPotions.pour(s, command["cell"])
 
 
 ## Its runes go back to the bag.
@@ -157,7 +163,7 @@ static func remove_tower(s: SimState, tower: Tower) -> void:
 	s.tower_at.erase(tower.cell)
 	if s.content.towers[tower.type]["in_water"]:
 		s.grid.set_taken(tower.cell, false)
-	if s.last_placement.get("tower") == tower.id:
+	if tower.id in [s.last_placement.get("tower"), s.last_placement.get("drinker")]:
 		s.last_placement = {}
 	refresh_profiles(s)
 
@@ -171,6 +177,9 @@ static func _undo(s: SimState) -> void:
 		gold = tower.invested
 		SimStats.add(s.stats.towers_built, tower.type, -1)
 		remove_tower(s, tower)
+	elif last.has("drinker"):
+		gold = last["gold"]
+		SimPotions.undo(s)
 	else:
 		gold = last["gold"]
 		s.rafts_bought -= 1
@@ -210,8 +219,8 @@ static func raft_cells(s: SimState, raft: int, origin: Vector2i, rotation: int) 
 ## Recomputes what each tower shoots.
 static func refresh_profiles(s: SimState) -> void:
 	for tower: Tower in s.towers:
-		tower.profile = ShotProfile.build(s.content, tower.type, tower.grade, tower.runes, s.boons)
-		SimRunes.discover(s, tower.runes, tower.type)
+		tower.profile = SimPotions.profile_of(s, tower, tower.grade)
+		SimRunes.discover(s, SimPotions.runes_of(tower), tower.type)
 
 
 static func _check_build(s: SimState, type: String, cell: Vector2i) -> String:

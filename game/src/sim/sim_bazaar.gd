@@ -10,8 +10,12 @@ const EMPTY := ""
 static func wave_over(s: SimState) -> void:
 	if not s.content.rules["bazaar"]["changes_each_wave"]:
 		return
+	SimPotions.wave_over(s)
+	SimPotions.offer(s)
 	s.rafts.clear()
 	fill(s)
+	if not s.potion.is_empty():
+		s.rafts.append(EMPTY)
 	s.last_placement = {}
 	s.emit("bazaar_changed")
 
@@ -28,7 +32,7 @@ static func take_raft(s: SimState, place: int) -> void:
 ## Draws the missing shapes; new ones go to `position`, or to the end. The last one is
 ## small when no other is.
 static func fill(s: SimState, position: int = -1) -> void:
-	var full: int = s.content.rules["raft_hand"] + s.boons.raft_hand
+	var full: int = s.content.rules["raft_hand"] + s.boons.raft_hand - int(not s.potion.is_empty())
 	while s.rafts.size() < full:
 		var needs_small: bool = s.rafts.size() == full - 1 and not s.rafts.any(func(type: String) -> bool: return is_small(s.content, type))
 		var pool: Array = s.level["rafts"].filter(func(type: String) -> bool:

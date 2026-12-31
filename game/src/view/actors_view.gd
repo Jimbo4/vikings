@@ -15,6 +15,8 @@ const DEEP_BLUE := Color(0.122, 0.337, 0.561, 0.55)
 const TOWER_DROP := Vector2(0.0, 5.0)
 ## Towers drawn while they strike to their left; the others strike to their right.
 const LEFT_HANDED: Array[String] = ["little_kraken"]
+## From the first drop to the sign of the potion.
+const DRINK_SECONDS := 0.6
 ## A tower goes under with its slab of ice, or comes back.
 const SINK_SECONDS := 0.5
 const SINK_DEPTH := 10.0
@@ -38,6 +40,10 @@ var _shots := ShotPainter.new(self, motion)
 ## What is there to be read: whoever shows the field puts it in front.
 var signs := SignsView.new(self, _enemies)
 var _attack_times: Dictionary[int, float] = {}
+## Tower -> when it has shrugged off a howl.
+var _unmoved: Dictionary[int, float] = {}
+## Tower -> when it has begun to drink.
+var _drinking: Dictionary[int, float] = {}
 var _mirrored: Dictionary[int, bool] = {}
 ## Mouths of the fjord that are closed, or opening.
 var gates: Array[Gate] = []
@@ -59,6 +65,8 @@ func show_match(new_simulation: Simulation) -> void:
 	signs.numbers.clear()
 	_attack_times.clear()
 	_mirrored.clear()
+	_unmoved.clear()
+	_drinking.clear()
 	_turned.clear()
 	gates = Gate.all_of(new_simulation.state)
 	entries.clear()
@@ -89,6 +97,10 @@ func show_event(event: Dictionary) -> void:
 		for gate: Gate in gates:
 			if gate.entry == event["entry"]:
 				gate.opened_at = motion.clock
+	if event["type"] == "potion_poured":
+		_drinking[event["tower"]] = motion.clock
+	if event["type"] == "tower_unmoved":
+		_unmoved[event["tower"]] = motion.clock
 	if event["type"] == "tower_wrapped":
 		_enemies.risen[event["enemy"]] = motion.clock
 	if event["type"] == "damage":
@@ -201,12 +213,30 @@ func _draw_tower(tower: Tower) -> void:
 			Color(_tint(tower), above), tower.charge)
 	if tower.sunk:
 		return
+	if shows_potion(tower):
+		_draw_potion(tower)
 	if tower.disabled_ticks > 0 and tower.held_by == 0:
 		var stars: SpriteSheet = SpriteSheet.find("effects/stars")
 		var sheet: SpriteSheet = SpriteSheet.find("towers/" + tower.type)
 		if stars != null and sheet != null:
 			var top: float = sheet.height("idle_%d" % tower.grade) - TOWER_DROP.y
 			stars.draw(self, stars.frame_at("loop", motion.clock, tower.id), layout.to_canvas(tower.pos) - Vector2(0.0, top))
+
+
+## The sign of a potion comes when the bottle is empty.
+func shows_potion(tower: Tower) -> bool:
+	return not tower.potion.is_empty() and motion.clock - _drinking.get(tower.id, -INF) >= DRINK_SECONDS
+
+
+## What a tower has drunk, as long as it works.
+func _draw_potion(tower: Tower) -> void:
+	var sheet: SpriteSheet = SpriteSheet.find("effects/potion_" + tower.potion["id"])
+	if sheet == null:
+		return
+	var since: float = motion.clock - _unmoved.get(tower.id, -INF)
+	var is_hit: bool = sheet.animations.has("block") and since < sheet.duration("block")
+	var frame: int = sheet.frame_at("block", since) if is_hit else sheet.frame_at("idle", motion.clock, tower.id)
+	sheet.draw(self, frame, layout.to_canvas(tower.pos))
 
 
 static func _tint(tower: Tower) -> Color:

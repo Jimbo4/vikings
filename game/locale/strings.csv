@@ -195,6 +195,9 @@ error.raft_fixed,It cannot be removed without Njörðr's Beard.,Senza la Barba d
 error.rune_stays,The runes stay where they are for now.,Per ora le rune restano dove sono.
 error.raft_in_use,There is a tower on it. Sell it first.,Qui sopra c'è una torre. Prima vendila.
 error.only_between_waves,It can be placed only when there are no enemies.,Si posa solo quando non ci sono nemici.
+error.no_potion,There is no potion here now.,Qui ora non c'è nessuna pozione.
+error.potion_drunk,This tower has already drunk. One is enough.,Questa torre ha già bevuto. Una basta.
+error.potion_useless,It would be of no use to this tower.,A questa torre non servirebbe a niente.
 error.tower_locked,A guardian must bring this tower first.,Questa torre deve ancora portarla un Guardiano.
 ui.guardian_coming,Here comes a guardian: {guardian}!,Arriva un Guardiano: {guardian}!
 ui.guardian_brings,"It comes from wave {wave}, on board of the guardian: {guardian}.","Arriva dall'ondata {wave}, a bordo del Guardiano: {guardian}."
@@ -226,6 +229,16 @@ ui.prizes_raised,Victories pay more now: +{rubies} rubies for you,Le vittorie or
 ui.at_once,At once,Subito
 ui.same_type_price,"Costs {more} more for each one already in the field.","Costa {more} in più per ognuna già in campo."
 ui.raft,Raft,Zattera
+ui.potion_hint,"Drag it onto a tower, also during a wave. It works until that wave, or the next one, is over.","Trascinala su una torre, anche durante l'ondata. Vale fino alla fine di quell'ondata o della prossima."
+ui.has_drunk,{potion}: until the wave is over,{potion}: fino a fine ondata
+potion.raging_mead.name,Raging Mead,Idromele furioso
+potion.raging_mead.desc,The tower strikes {share}% faster.,La torre colpisce il {share}% più in fretta.
+potion.heimdalls_eye.name,Heimdall's Eye,Occhio di Heimdall
+potion.heimdalls_eye.desc,The tower sees farther: +{tiles} tile of range.,La torre vede più lontano: portata +{tiles} casella.
+potion.wax_earplugs.name,Wax Earplugs,Tappi di cera
+potion.wax_earplugs.desc,"Nobody can put the tower out: no howls, no tentacles. If it is out, it wakes up.","Nessuno può spegnere la torre: né ululati né tentacoli. Se è spenta, si riaccende."
+potion.bottled_rune.name,Bottled Rune,Runa in bottiglia
+potion.bottled_rune.desc,"One more rune for the tower, {rune}, also beyond the third. It merges like the others.","Una runa in più per la torre, {rune}, anche oltre la terza. Si fonde come le altre."
 ui.raft_note,"Empty, it can go before the next wave.","Vuota: puoi toglierla prima della prossima ondata."
 ui.slab,Ice slab,Lastra
 ui.slab_hint,"Holds towers and blocks boats. It melts now and then, and comes back.","Regge le torri e blocca le barche. Ogni tanto si scioglie, poi torna."

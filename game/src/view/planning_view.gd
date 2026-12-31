@@ -38,8 +38,8 @@ func _draw() -> void:
 		_draw_mark(cell, "cell_mark", Palette.GOLD)
 	if placement == null:
 		return
-	if placement.is_rune():
-		_draw_rune_targets()
+	if placement.is_rune() or placement.is_potion():
+		_draw_towers_to_choose()
 	elif not placement.is_raft():
 		_draw_tower()
 
@@ -77,9 +77,10 @@ func _draw_mark(cell: Vector2i, symbol: String, colour: Color = Color.WHITE) -> 
 
 
 ## Every tower that can take the rune, also in place of another one.
-func _draw_rune_targets() -> void:
+func _draw_towers_to_choose() -> void:
 	for tower: Tower in simulation.state.towers:
-		var error: String = simulation.check({"type": "inscribe", "rune": placement.rune, "cell": tower.cell})
+		var error: String = simulation.check(placement.command(tower.cell))
+		# A rune can take the place of another.
 		var is_open: bool = error in ["", "no_free_slot"]
 		if tower.cell == placement.cell:
 			_draw_mark(tower.cell, "cell_ok" if is_open else "cell_no")

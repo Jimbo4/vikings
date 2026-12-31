@@ -5,6 +5,7 @@ extends RefCounted
 var gold_earned: int
 var gold_spent: int
 var towers_built: Dictionary = {}
+var potions: Dictionary = {}
 var damage_by_tower: Dictionary = {}
 var damage_by_source: Dictionary = {}
 ## Damage of everything that carried each rune: one hit can count for several.
@@ -50,6 +51,7 @@ func to_dictionary() -> Dictionary:
 		"gold_earned": gold_earned,
 		"gold_spent": gold_spent,
 		"towers_built": towers_built.duplicate(),
+		"potions": potions.duplicate(),
 		"damage_by_tower": damage_by_tower.duplicate(),
 		"damage_by_source": damage_by_source.duplicate(),
 		"damage_by_rune": damage_by_rune.duplicate(),
