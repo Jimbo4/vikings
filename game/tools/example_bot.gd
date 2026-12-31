@@ -9,6 +9,8 @@ extends Bot
 const RAFTS_AFTER := 2
 ## Cells of a new route that the towers must gain to make a raft worth its price.
 const RAFT_GAIN := 1.0
+## An entry counts from this many waves before it opens: its sign tells when.
+const SEES_AHEAD := 2
 
 ## One purchase in three strikes who flies, as the game announces them. Same order as
 ## BEGINNER in qa/balance.py.
@@ -41,7 +43,7 @@ func act(simulation: Simulation) -> void:
 ## Buys the affordable raft that takes the enemies closest to the towers.
 func _buy_raft(simulation: Simulation) -> void:
 	var best: Dictionary = {}
-	var best_worth: float = _worth(simulation, simulation.routes()) + RAFT_GAIN
+	var best_worth: float = _worth(simulation, _open_routes(simulation, simulation.routes())) + RAFT_GAIN
 	for raft: int in simulation.state.rafts.size():
 		if simulation.state.gold < simulation.raft_cost(raft):
 			continue
@@ -49,12 +51,20 @@ func _buy_raft(simulation: Simulation) -> void:
 			for x: int in simulation.state.grid.width:
 				for rotation: int in 4:
 					var preview: Dictionary = simulation.preview_raft(raft, Vector2i(x, y), rotation)
-					var worth: float = _worth(simulation, preview["routes"]) if preview["error"] == "" else 0.0
+					var worth: float = _worth(simulation, _open_routes(simulation, preview["routes"])) if preview["error"] == "" else 0.0
 					if worth > best_worth:
 						best_worth = worth
 						best = {"type": "place_raft", "raft": raft, "cell": Vector2i(x, y), "rotation": rotation}
 	if not best.is_empty():
 		simulation.apply(best)
+
+
+## The routes from the entries that are open, or about to.
+func _open_routes(simulation: Simulation, routes: Array[Array]) -> Array[Array]:
+	var state: SimState = simulation.state
+	var wave: int = mini(state.waves_started + SEES_AHEAD, state.level["waves"].size() - 1)
+	var open: Array = SimEntries.open_for(state.grid, state.level, wave, 1).map(func(entry: int) -> Vector2i: return state.grid.entries[entry])
+	return routes.filter(func(route: Array) -> bool: return open.has(route[0]))
 
 
 ## Cells of the average route that the towers can strike.
@@ -104,7 +114,7 @@ func _next_type(simulation: Simulation) -> String:
 
 func _best_cell(simulation: Simulation, type: String) -> Vector2i:
 	var reach: float = simulation.state.content.towers[type]["grades"][0]["range"]
-	var routes: Array[Array] = simulation.routes()
+	var routes: Array[Array] = _open_routes(simulation, simulation.routes())
 	var best := SimGrid.NO_CELL
 	var best_score: int = -1
 	for y: int in simulation.state.grid.height:
