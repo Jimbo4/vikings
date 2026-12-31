@@ -53,7 +53,12 @@
 
 **Fatto, gruppo AC:** tutorial giocato su `main` (650f35c), con serie e tre avvii veri; approvato da GM, esce con Riccio. Struttura nel README di `game/`.
 
-**Prossimo passo:** nessun compito aperto; aspettare GM.
+**In corso, gruppo AD** (accessibilità, `docs/m2.md`):
+1. posa con due tocchi: su `main`, manca l'avvio vero con una partita di soli tocchi singoli (alla fine del gruppo);
+2. testo più grande: voce nella pausa, con le misure di ART;
+3. daltonismo: dopo la tavola di ART.
+
+**Prossimo passo:** punto 2, cercare dove si creano vignette, descrizioni e riepilogo (`UiKit.paragraph`, `SpeechBubble`, `InfoPanel`, `EndWindow`).
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

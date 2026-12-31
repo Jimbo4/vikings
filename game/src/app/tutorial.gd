@@ -52,7 +52,7 @@ func touched() -> void:
 
 ## `now` is real time in seconds.
 func advance(now: float) -> void:
-	var is_followed: bool = piece != null and piece.is_same_piece(_battle.placement)
+	var is_followed: bool = piece != null and piece.is_same_piece(_battle.placement if _battle.placement != null else _battle.chosen)
 	gesture = ""
 	if not is_followed:
 		cells = []

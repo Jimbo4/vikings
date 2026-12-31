@@ -222,7 +222,7 @@ ui.answers_submerged,It hits those who dive.,Colpisce chi si immerge.
 ui.tower_unlocked,New tower: {tower}!,Torre conquistata: {tower}!
 ui.entry_opened,A new entrance opens: enemies will come from there too.,Si apre un nuovo ingresso: i nemici arriveranno anche da lì.
 ui.ice_cracking,The ice is cracking: it melts after this wave.,Il ghiaccio scricchiola: a fine ondata si scioglie.
-ui.raft_hint,"Drag it onto the water, a touch turns it. Towers fit on it and the boats must go around it.","Trascinala sull'acqua, un tocco la gira. Regge le torri e le barche devono girarle attorno."
+ui.raft_hint,"Touch the water or drag it there: it holds towers and the boats go around it. Touch the card again to turn it.","Tocca l'acqua o trascinala lì: regge le torri e le barche le girano attorno. Tocca ancora la carta per girarla."
 ui.yggdrasil,Yggdrasil,Yggdrasil
 ui.touch_a_node,Touch a point to see what it does,Tocca un punto per vedere cosa fa
 ui.buy,Buy,Compra
@@ -243,7 +243,9 @@ potion.bottled_rune.name,Bottled Rune,Runa in bottiglia
 potion.bottled_rune.desc,"One more rune for the tower, {rune}, also beyond the third. It merges like the others.","Una runa in più per la torre, {rune}, anche oltre la terza. Si fonde come le altre."
 ui.raft_note,"Empty, it can go.","Vuota: puoi toglierla."
 ui.slab,Ice slab,Lastra
-ui.slab_hint,"Holds towers and blocks boats. It melts now and then, and comes back.","Regge le torri e blocca le barche. Ogni tanto si scioglie, poi torna."
+ui.slab_hint,"It holds towers and blocks boats. It melts now and then, and comes back. Touch the card again to turn it.","Regge le torri e blocca le barche. Ogni tanto si scioglie, poi torna. Tocca ancora la carta per girarla."
+ui.touch_a_cell,Touch where to put it.,Tocca dove metterla.
+ui.touch_a_tower,Touch the tower that gets it.,Tocca la torre che la riceve.
 ui.slab_held,Isa keeps this slab frozen,Isa tiene ghiacciata la lastra
 ui.slab_melts,Melts in {waves} waves,Si scioglie tra {waves} ondate
 ui.slab_melts_next,Melts in 1 wave,Si scioglie tra 1 ondata

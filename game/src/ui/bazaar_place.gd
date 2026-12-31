@@ -21,6 +21,8 @@ var _piece: Icon
 var _bottled: Icon
 var _price: Label
 var _empty := Control.new()
+## Under the card chosen with a touch.
+var _line: Panel
 var _changed_at: float = -INF
 
 
@@ -46,6 +48,7 @@ func _build() -> void:
 	Icon.create(_empty, MIDDLE + Vector2(NEXT_WAVE, 0.0), "wave")
 	_piece = Icon.create(_sight, MIDDLE, "")
 	_bottled = Icon.create(_sight, MIDDLE + DraggedPiece.BOTTLED, "")
+	_line = UiKit.panel(self, Rect2(2, size.y - 4.0, size.x - 6.0, 2), Palette.SPARKS)
 	_price = UiKit.title(_sight, Vector2(size.x - 9.0, PRICE_Y))
 
 
@@ -60,6 +63,7 @@ func centre() -> Vector2:
 
 
 func refresh() -> void:
+	_line.visible = _battle.chosen != null and _battle.chosen.raft == _index
 	var age: float = _battle.real_clock - _changed_at
 	if age < LEAVE_SECONDS:
 		# Still what was there before.

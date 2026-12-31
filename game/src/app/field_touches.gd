@@ -1,7 +1,7 @@
 class_name FieldTouches
 extends Node
-## Touches of the player: dragging towers, rafts and runes from the panel to the field,
-## and choosing a tower already built.
+## Touches of the player: dragging towers, rafts and runes from the panel to the field, or
+## touching a card and then the field, and choosing a tower already built.
 
 ## A finger hides what is under it: the piece stands on its tip, one cell above. A
 ## mouse does not.
@@ -12,6 +12,8 @@ var _battle: Battle
 var _press_pos := Vector2.INF
 ## Pressed in the panel and not moved yet: it can still be a simple touch.
 var _held: Placement
+## The piece in the hand comes from a touch on the field: it is right under the finger.
+var _is_landing := false
 
 
 func _init(battle: Battle) -> void:
@@ -48,6 +50,7 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_press_pos = event.position
+			_is_landing = false
 		elif _battle.placement != null:
 			if event.canceled:
 				_battle.cancel()
@@ -65,6 +68,9 @@ static func finger_offset(piece: Placement) -> Vector2:
 
 func _drag(event: InputEventMouse) -> void:
 	var piece: Placement = _battle.placement
+	if _is_landing:
+		_land(piece, event.position)
+		return
 	_hold_at(piece, event)
 	# Going back to the panel is the way to change idea.
 	if _battle.layout.in_field(_battle.layout.to_canvas(piece.held_at)) and event.position.y < _battle.layout.panel.position.y:
@@ -75,6 +81,16 @@ func _drag(event: InputEventMouse) -> void:
 	else:
 		piece.clear()
 	_battle.dragged.follow(piece)
+
+
+## The finger can still slide away before it is lifted.
+func _land(piece: Placement, pos: Vector2) -> bool:
+	var before: Vector2i = piece.cell
+	var fits: bool = piece.land((pos - _battle.layout.field) / BattleLayout.CELL)
+	if fits and piece.is_rune() and piece.cell != before:
+		_tell_fusion(piece)
+	_battle.dragged.follow(piece)
+	return fits
 
 
 func _hold_at(piece: Placement, event: InputEventMouse) -> void:
@@ -94,6 +110,13 @@ func _tell_fusion(piece: Placement) -> void:
 
 func _press(pos: Vector2) -> void:
 	if _battle.paused or _battle.is_on_panel(pos):
+		return
+	var chosen: Placement = _battle.chosen
+	if chosen != null and chosen.refusal() == "" and chosen.land((pos - _battle.layout.field) / BattleLayout.CELL):
+		_is_landing = true
+		_battle.pick_up(chosen)
+		chosen.clear()
+		_land(chosen, pos)
 		return
 	var was_open: bool = _battle.has_card()
 	# An open card is closed by any touch out of it, before the vikings can answer.

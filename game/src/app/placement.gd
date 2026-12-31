@@ -125,14 +125,18 @@ func can_confirm() -> bool:
 	return has_cell() and error == ""
 
 
-func command(at: Vector2i = cell) -> Dictionary:
+func command() -> Dictionary:
+	return command_at(cell)
+
+
+func command_at(at: Vector2i) -> Dictionary:
 	if is_rune():
 		return {"type": "inscribe", "rune": rune, "cell": at}
 	if is_potion():
 		return {"type": "pour", "cell": at}
 	if is_raft():
-		return {"type": "place_raft", "raft": raft, "cell": cell, "rotation": rotation}
-	return {"type": "build", "tower": tower_type, "cell": cell}
+		return {"type": "place_raft", "raft": raft, "cell": at, "rotation": rotation}
+	return {"type": "build", "tower": tower_type, "cell": at}
 
 
 ## Points at a position in cells, for example (4.5, 3.2).
@@ -143,6 +147,68 @@ func aim(pos: Vector2) -> void:
 		_aim_at_towers(pos)
 	else:
 		_aim_tower(pos)
+
+
+## With a touch on the field instead of a drag: only what covers the very cell under the
+## finger counts, so that a touch by mistake spends nothing. False when nothing fits there.
+func land(pos: Vector2) -> bool:
+	held_at = pos
+	clear()
+	var touched := Vector2i(pos.floor())
+	if not is_raft():
+		if _is_open_to(touched):
+			cell = touched
+			cells = [touched]
+			held_at = SimGrid.center(touched)
+			refresh()
+		return has_cell()
+	var best := SimGrid.NO_CELL
+	for offset: Vector2i in shape:
+		var origin: Vector2i = touched - offset
+		if simulation.check(command_at(origin)) == "" and (best == SimGrid.NO_CELL or pos.distance_to(Vector2(origin) + middle()) < pos.distance_to(Vector2(best) + middle())):
+			best = origin
+	if best != SimGrid.NO_CELL:
+		held_at = Vector2(best) + middle()
+		_try_raft(best)
+	return has_cell()
+
+
+## Every cell where `land` finds a place.
+func open_cells() -> Array[Vector2i]:
+	var found: Dictionary[Vector2i, bool] = {}
+	var grid: SimGrid = simulation.state.grid
+	var margin: int = shape.size()
+	for y: int in range(-margin, grid.height + margin):
+		for x: int in range(-margin, grid.width + margin):
+			var at := Vector2i(x, y)
+			if not is_raft():
+				if _is_open_to(at):
+					found[at] = true
+			elif simulation.check(command_at(at)) == "":
+				for offset: Vector2i in shape:
+					found[at + offset] = true
+	return found.keys()
+
+
+## A rune can also take the place of another.
+func _is_open_to(at: Vector2i) -> bool:
+	return simulation.check(command_at(at)) in (["", "no_free_slot"] if is_rune() else [""])
+
+
+## False for a shape that is the same from every side.
+func can_turn() -> bool:
+	if not is_raft():
+		return false
+	return _from_corner(SimCommands.raft_cells(simulation.state, raft, Vector2i.ZERO, (rotation + 1) % 4)) != _from_corner(shape)
+
+
+static func _from_corner(offsets: Array[Vector2i]) -> Array[Vector2i]:
+	var corner: Vector2i = offsets.reduce(func(least: Vector2i, offset: Vector2i) -> Vector2i: return least.min(offset), offsets[0])
+	var moved: Array[Vector2i] = []
+	for offset: Vector2i in offsets:
+		moved.append(offset - corner)
+	moved.sort()
+	return moved
 
 
 ## Away from the field: dropping it here costs nothing.

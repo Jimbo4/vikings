@@ -27,6 +27,8 @@ var selected: Tower
 var selected_raft := SimGrid.NO_CELL
 ## Card of the panel that the player wants to know about.
 var explained: Placement
+## Card that a touch on the field would place, without dragging (U-04).
+var chosen: Placement
 ## The player wants to know who comes with the next wave.
 var wave_explained := false
 ## Rune waiting for the player to choose which one of the selected tower it replaces.
@@ -40,6 +42,8 @@ var paused := false
 ## Seconds since the start, also while the game is paused.
 var real_clock: float = 0.0
 
+## See `_look_for_places`.
+var _looked: Array = []
 var _clock: float = 0.0
 var _pending: float = 0.0
 var _ended_at: float = INF
@@ -99,6 +103,7 @@ func open_match(new_simulation: Simulation) -> void:
 	dragged.stop()
 	selected = null
 	explained = null
+	chosen = null
 	wave_explained = false
 	replacing = ""
 	taking = false
@@ -221,6 +226,7 @@ func advance(delta: float) -> void:
 	_veil.color.a = _field.actors.feel.veil()
 	_white.color.a = _field.actors.feel.white()
 	_field.planning.placement = placement
+	_look_for_places()
 	dragged.advance(real_clock)
 	_field.actors.falling_cell = dragged.falling_cell()
 	_field.planning.selected = selected
@@ -241,6 +247,19 @@ func advance(delta: float) -> void:
 		_cover.advance(real_clock)
 	tutorial.advance(real_clock)
 	_panels.refresh(real_clock)
+
+
+## Where the chosen card can go. During a wave the boats move, so it is looked at again every
+## second: more often would be felt on a phone. The touch itself checks again.
+func _look_for_places() -> void:
+	if chosen == null or chosen.refusal() != "":
+		_field.planning.open_cells = []
+		_looked = []
+		return
+	var now: Array = [chosen, floori(real_clock) if simulation.state.has_enemies() else -1, simulation.state.phase, simulation.history.size()]
+	if now != _looked:
+		_looked = now
+		_field.planning.open_cells = chosen.open_cells()
 
 
 ## On the title, in the story of a level or during the battle.
@@ -302,6 +321,7 @@ func _handle_events() -> void:
 		elif event["type"] == "tower_unlocked":
 			# The surprise belongs to the party.
 			explained = null
+			chosen = null
 			_panels.home.await_party(event["tower_type"])
 		if not voices.holds_back(event):
 			_show_event(event)
@@ -323,7 +343,7 @@ func _show_event(event: Dictionary) -> void:
 				_field.terrain.refresh()
 		"bazaar_changed":
 			raft_turns.clear()
-			if placement != null and placement.is_potion():
+			if placement != null and placement.is_potion() or chosen != null and (chosen.is_raft() or chosen.is_potion()):
 				cancel()
 			_panels.home.change_places()
 		"ice_cracking":
@@ -436,6 +456,7 @@ func can_call_wave() -> bool:
 
 func call_wave() -> void:
 	if can_call_wave():
+		cancel()
 		play({"type": "start_wave"})
 
 
@@ -464,15 +485,24 @@ func hold_rune(id: String) -> void:
 	_touches.hold(Placement.for_rune(simulation, id))
 
 
-## A simple touch: it turns a raft and explains the rest.
+## A simple touch chooses the card, to place it with another one on the field. The next
+## touches turn a raft; the other cards are explained in the meantime.
 func touch_card(piece: Placement) -> void:
-	if piece.is_raft():
+	if not piece.is_same_piece(chosen):
+		cancel()
+		chosen = piece
+		explained = null if piece.is_raft() else piece
+		sounds.play("ui_open")
+		if piece.is_raft():
+			notify(tr("ui.slab_hint" if simulation.state.level["raft_waves"] > 0 else "ui.raft_hint"))
+		elif piece.refusal() == "":
+			notify(tr("ui.touch_a_cell" if piece.tower_type != "" else "ui.touch_a_tower"))
+	elif piece.can_turn():
 		raft_turns[piece.raft] = (piece.rotation + 1) % 4
-		notify(tr("ui.slab_hint" if simulation.state.level["raft_waves"] > 0 else "ui.raft_hint"))
+		chosen = Placement.for_raft(simulation, piece.raft, raft_turns[piece.raft])
 		sounds.play("ui_rotate")
 	else:
-		explained = piece
-		sounds.play("ui_open")
+		close_card()
 
 
 func explain_wave() -> void:
@@ -516,6 +546,7 @@ func cancel() -> void:
 	placement = null
 	selected = null
 	explained = null
+	chosen = null
 	wave_explained = false
 	replacing = ""
 	taking = false
@@ -525,7 +556,7 @@ func cancel() -> void:
 
 ## A tower, a card of the shop, a raft or the next wave is being looked at in the bottom panel.
 func has_card() -> bool:
-	return selected != null or explained != null or wave_explained or selected_raft != SimGrid.NO_CELL
+	return selected != null or explained != null or chosen != null or wave_explained or selected_raft != SimGrid.NO_CELL
 
 
 func close_card() -> void:

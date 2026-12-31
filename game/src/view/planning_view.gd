@@ -15,6 +15,8 @@ var placement: Placement
 var selected: Tower
 ## Cells of the raft being looked at.
 var raft_cells: Array[Vector2i] = []
+## Where a touch would put the chosen piece.
+var open_cells: Array[Vector2i] = []
 
 ## Range drawn for the tower in hand, 0 while there is none.
 var _reach: float = 0.0
@@ -37,6 +39,8 @@ func _draw() -> void:
 	for cell: Vector2i in raft_cells:
 		_draw_mark(cell, "cell_mark", Palette.GOLD)
 	if placement == null:
+		for cell: Vector2i in open_cells:
+			_draw_mark(cell, "cell_mark")
 		return
 	if placement.is_rune() or placement.is_potion():
 		_draw_towers_to_choose()
@@ -79,7 +83,7 @@ func _draw_mark(cell: Vector2i, symbol: String, colour: Color = Color.WHITE) -> 
 ## Every tower that can take the rune, also in place of another one.
 func _draw_towers_to_choose() -> void:
 	for tower: Tower in simulation.state.towers:
-		var error: String = simulation.check(placement.command(tower.cell))
+		var error: String = simulation.check(placement.command_at(tower.cell))
 		# A rune can take the place of another.
 		var is_open: bool = error in ["", "no_free_slot"]
 		if tower.cell == placement.cell:
