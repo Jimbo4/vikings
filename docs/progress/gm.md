@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** online dal 30/12/2026 la versione `26.12.30-4b24fac` (gruppo U), controllata sul sito. Gruppo V: DEV sul passo 4, poi il giro di QA. Gruppo W: disegni approvati, ART aspetta il parere di QA su Algiz.
+**In corso:** online dal 31/12/2026 la versione **26.12.31 Castoro** (6f1b7c9, gruppo V e musica), controllata sul sito. Gruppo X dal feedback dell'utente (più ingressi, Lupetto): DEV sugli ingressi, ART sulla tavola, QA misura la tattica "tutto all'ingresso". Gruppo W: torri fatte e nascoste, albero dopo X.
 
-**Prossimo passo:** pareri dell'utente, che hanno la precedenza; valori di V, prova dall'avvio vero, pubblicazione; poi W. Se Godot resta fermo all'avvio sul Mac è il servizio audio bloccato: `--audio-driver Dummy`.
+**Prossimo passo:** misura di QA, correggere i valori di D-061, approvare la tavola di ART; prova dall'avvio vero e pubblicazione con un animale nuovo (`versions.md`). Se Godot resta fermo all'avvio sul Mac è il servizio audio bloccato: `--audio-driver Dummy`.
 
 **Lista completa di ciò che resta da fare: `docs/backlog.md`.** Dopo il gruppo U vengono V (nemici e boss finali) e W (Yggdrasil e torri nuove), poi D.
 

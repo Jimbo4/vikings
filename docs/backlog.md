@@ -7,22 +7,9 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-## 1. In corso: gruppo V
-Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, ali, stretti).
+Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
 
-| Attività | Chi | Stato |
-|---|---|---|
-| Passo 4: ondate, Edda, annunci, piuma della fenice; musica collegata | DEV | pronta |
-| Giro a schermo sui nemici nuovi | ART | fatto, nessuna correzione ai disegni |
-| Ritocchi che non bloccano: freccia sopra le stelle, spruzzo sopra la punta dello stendardo, monete a tre cifre contro la bandierina | DEV | pronta (29c468f) |
-| Giro unico sui valori | QA | fatto, approvato (D-060) |
-| Schermata di Yggdrasil di oggi: usa già i nodi nuovi da 33 px nella disposizione vecchia, controllare che nulla si tocchi | ART | fatto, si legge bene |
-| Valori di QA e nome dell'animale nella versione | DEV | in corso |
-| Prova e pubblicazione della versione "Castoro" | GM | da fare |
-
-**Richiesta dell'utente del 31/12/2026 (D-059):** "ricordati quando hai delle versioni sufficientemente stabili di pubblicarle, in modo che io le possa testare. Dai un nome più semplice per un essere umano alle versioni, ad esempio mettici sempre un nome di animale diverso dopo, così mi ricordo più facilmente quella a cui ho giocato". Registro in `versions.md`. Stato: in corso (DEV, nome nel titolo).
-
-## 1 bis. Gruppo X: feedback dell'utente del 31/12/2026, precede il gruppo W
+## 1. In corso: gruppo X: feedback dell'utente del 31/12/2026, precede il gruppo W
 "un primo feedback: bisogna far spawnare più mostri che stunnano le torrette, perchè altrimenti il gioco si svolge tutto all'inizio: se fai testare a QA la tattica di mettere una zattera all'inizio del percorso per colpire subito tutti i nemici, vedrà che è la più potente e va nerfata con nemici che stunnano e con mappe che hanno piu ingressi"
 
 | N. | Attività | Chi | Stato |
@@ -33,16 +20,6 @@ Online: gruppo U, versione `26.12.30-4b24fac` (boss a tacche, cuori, anguilla, a
 
 ## 2. Richieste dell'utente del 30/12/2026
 Tra virgolette le parole dell'utente. Sotto, come le interpreta GM.
-
-### Gruppo V: nemici e boss finali
-Piano in fondo a `m2.md`.
-
-| N. | Parole dell'utente | Note di GM | Stato |
-|---|---|---|---|
-| V1 | "ogni fine livello, come 20esima ondata, arriva il boss finale: ogni livello ne ha uno diverso, tematico, caratterizzato da una meccanica o gimmick unica, con molta vita" | A **ogni difficoltà**. Livello 3: Kraken (tentacoli). Livello 1: Re Castoro. Livello 2: Gran Tricheco (D-056); sostituiscono il Drago anziano dell'ondata 20. Barra a tacche | in corso |
-| V2 | "fare nemico avanzato (lupo mannaro body builder con occhiali da sole che nuota) che ogni tot secondi fa un'onda d'urto che disabilita le torrette vicine" | Grande, 3 cuori. L'onda si annuncia con una posa da culturista: si capisce e si può prevenire. Le torri si riaccendono da sole | in corso |
-| V3 | "aggiungi la balena come nemico grande subacqueo" | Grande, 3 cuori, si immerge. Deve sempre riemergere a tratti | in corso |
-| V4 | "aggiungere nemico raro che è una fenice con drop coda di fenice, che fa risorgere una vita" | Volante, rara, passa e se ne va: premio se la abbatti, nessun danno se scappa. La coda riporta sulla spiaggia un vichingo caduto; con la ciurma completa dà oro | in corso |
 
 ### Gruppo W: Yggdrasil e torri nuove
 Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati. Passo 1 (le due torri) su main e nascosto (684c99a); resta il bianco anche sul pannello (D-060). Poi i passi 2 e 3.
@@ -60,7 +37,6 @@ Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati. Passo 1 (le due to
 |---|---|---|
 | D1 | Tutorial giocato (G-14) | da fare |
 | D2 | Accessibilità: posa con due tocchi, testo regolabile, volumi separati, daltonismo (U-04, 05, 10, 12) | da fare |
-| D3 | Musica per menu, preparazione, battaglia e boss (A-05); nessuno del team può ascoltarla, la giudica l'utente nel gioco | brani pronti (af5a139), DEV li collega con il gruppo V |
 | D4 | Codice delle scoperte dell'Edda da scambiare con gli amici | da fare |
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
@@ -75,4 +51,4 @@ Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati. Passo 1 (le due to
 | F1 | Altre rune (Fehu, Jera, Gebo, Perthro, Nauthiz) e le idee in "Dopo la prima versione" di `vision.md` | dopo |
 
 ## 4. Pareri attesi dall'utente
-Suoni (nessuno del team può ascoltarli), leggibilità e tocco sul telefono, difficoltà di facile e medio, gradimento delle lastre di ghiaccio.
+Musica e suoni (nessuno del team può ascoltarli), leggibilità e tocco sul telefono, difficoltà di facile e medio, gradimento delle lastre di ghiaccio.

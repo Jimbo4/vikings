@@ -9,3 +9,4 @@ Registro di ciò che è uscito su https://jimbo4.github.io/vikings/ (D-059). Lo 
 | Versione | Commit | Novità |
 |---|---|---|
 | 26.12.30-4b24fac (senza animale) | 4b24fac | Boss a tacche, cuori, anguilla, ali corrette, mappe con stretti |
+| **26.12.31 Castoro** | 6f1b7c9 | Re Castoro, Gran Tricheco, Mamma Balena, lupo mannaro, balena, fenice; musica e volumi separati; versioni con il nome di un animale |
