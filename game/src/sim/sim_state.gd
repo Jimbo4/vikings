@@ -29,6 +29,9 @@ var enemy_sizes: Array[int]
 var tick: int = 0
 var phase: String = PHASE_READY
 var gold: int
+## The part of it that comes from something sold. It is spent first, and never counts as
+## saved: see Progress.
+var resold: int = 0
 var vikings: Array[String] = []
 
 ## Waves started so far; the next one has this index.
@@ -54,7 +57,7 @@ var farewells: Array[Dictionary] = []
 ## Last howls that are about to be heard: {"tick", "enemy", "enemy_type", "pos"}.
 var howls: Array[Dictionary] = []
 ## What the "undo" command takes back: {"tower": id}, {"drinker": id, "gold"} or {"raft": position, "cells",
-## "hand", "rng", "gold"}. Empty when it is too late.
+## "hand", "rng", "gold"}, with what "resold" was. Empty when it is too late.
 var last_placement: Dictionary = {}
 var projectiles: Array[Projectile] = []
 ## Lightning still jumping.
@@ -115,6 +118,18 @@ func is_over() -> bool:
 
 func has_enemies() -> bool:
 	return not enemies.is_empty() or not spawn_queue.is_empty()
+
+
+func spend(cost: int) -> void:
+	gold -= cost
+	resold = maxi(resold - cost, 0)
+	stats.gold_spent += cost
+
+
+## Coins from something sold.
+func take_back(refund: int) -> void:
+	gold += refund
+	resold += refund
 
 
 func count_reaction(id: String, pos: Vector2) -> void:

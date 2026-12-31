@@ -1,27 +1,34 @@
 class_name EndWindow
 extends Modal
-## The result: a band over the field, the rubies that land one by one beside their
-## reason, and what to do next. The shore stays in sight, with whoever is left.
-## Layout from art/scenes/end_win.toml and end_loss.toml.
+## The result: a band over the field with the reasons for the rubies, which come one by one
+## while the total goes up, and what to do next. The shore stays in sight, with whoever is
+## left. Layout from art/scenes/end_win.toml and end_loss.toml.
 
 ## Distance of the band from the top of the field.
-const BAND_Y := 134.0
-const BAND_HEIGHT := 74.0
-const PRIZES_Y := 22.0
-const RUBY_STEP := 18.0
-const FIRST_LANDING := 0.5
-const LANDING_STEP := 0.3
-## Each ruby sounds a little higher than the one before.
-const PITCH_STEP := 1.06
+const BAND_Y := 102.0
+const BAND_HEIGHT := 56.0
+const ROWS_Y := 54.0
+const ROW_STEP := 18.0
+## Time before the first row, and between a row and the next one.
+const ROW_SECONDS := 0.4
+## After the last row.
+const TOTAL_SECONDS := 0.3
+## Each row sounds a little higher than the one before.
+const PITCH_STEP := 1.12
 ## Reason of an award -> its icon.
-const REASONS: Dictionary = {Progress.WON: "won", Progress.AGAIN: "won", Progress.DEFEAT: "wave"}
+const REASONS: Dictionary[String, String] = {Progress.VIKINGS: "viking", Progress.WAVES: "wave", Progress.COINS: "coin", Progress.WON: "won"}
 
 var _band := Control.new()
 var _top := Control.new()
+## Rubies to spend, in the band of the match.
+var _owned: Label
 var _total: Label
-## In landing order.
-var _rubies: Array[Icon] = []
-var _landed: int = 0
+var _ruby: Icon
+var _rows: Array[Control] = []
+## Rows on screen.
+var _shown: int = 0
+var _shown_at: float = 0.0
+var _is_over: bool = false
 
 
 func setup(battle: Battle) -> void:
@@ -33,19 +40,21 @@ func setup(battle: Battle) -> void:
 
 func arrange() -> void:
 	super()
-	_band.position = _battle.layout.field + Vector2(_battle.layout.field_size.x / 2.0, BAND_Y)
-	_band.position.x = _battle.layout.left
+	_band.position = Vector2(_battle.layout.left, _battle.layout.field.y + BAND_Y)
 	_top.position = Vector2(_battle.layout.left, _battle.layout.hud_top)
 
 
 func open_result() -> void:
 	open(0.0)
-	_rubies.clear()
-	_landed = 0
 	var won: bool = _battle.simulation.is_won()
 	_show_band(won)
-	_show_total()
-	_show_prizes()
+	_show_owned()
+	_total = UiKit.title(page, Vector2(139, 15), "", UiKit.RIGHT)
+	_total.add_theme_font_size_override("font_size", 2 * UiKit.FONT_SIZE)
+	_total.modulate = Palette.GOLD
+	_ruby = Icon.create(page, Vector2(152, 22), "ruby_large", "shine")
+	_is_over = false
+	_show_rows(0)
 	# "Again" comes first in the row, but gold is for what is best to do next.
 	var again: Button = _add_button(not won, _battle.restart, "ui.again", "retry")
 	var leave: Button = _add_button(won, _battle.leave, "ui.next" if won else "ui.map", "play" if won else "")
@@ -55,73 +64,93 @@ func open_result() -> void:
 
 ## `now` is real time in seconds.
 func advance(now: float) -> void:
-	for i: int in _rubies.size():
-		var since: float = now - _opened_at - FIRST_LANDING - i * LANDING_STEP
-		if since < 0.0:
-			continue
-		_rubies[i].show()
-		_rubies[i].seconds = since
-		if i == _landed:
-			_landed += 1
-			_battle.sounds.play("ruby", pow(PITCH_STEP, i))
-			_total.text = str(_battle.save.progress.rubies - _rubies.size() + _landed)
+	_ruby.seconds = now - _shown_at
+	if _is_over:
+		return
+	var rows: int = clampi(int((now - _opened_at) / ROW_SECONDS), 0, _rows.size())
+	if rows > _shown:
+		if _battle.awards[rows - 1]["rubies"] > 0:
+			_battle.sounds.play("ruby", pow(PITCH_STEP, rows - 1))
+		_show_rows(rows)
+	if now - _opened_at >= ROW_SECONDS * _rows.size() + TOTAL_SECONDS:
+		_finish()
+
+
+## A touch outside the buttons does not wait.
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and not _is_over and _battle.real_clock - _opened_at >= GUARD_SECONDS:
+		_finish()
+
+
+func _finish() -> void:
+	_is_over = true
+	_show_rows(_rows.size())
+	if Progress.total(_battle.awards) > 0:
+		_battle.sounds.play("rubies_total")
+
+
+func _show_rows(count: int) -> void:
+	_shown = count
+	_shown_at = _battle.real_clock
+	for i: int in _rows.size():
+		_rows[i].visible = i < count
+	var landed: int = Progress.total(_battle.awards.slice(0, count))
+	_total.text = "+%d" % landed
+	var save: SaveGame = _battle.save
+	_owned.text = str(save.tree.available(_battle.simulation.state.content) - Progress.total(_battle.awards) + landed)
 
 
 func _show_band(won: bool) -> void:
 	var s: SimState = _battle.simulation.state
 	UiKit.clear(_band)
-	UiKit.panel(_band, Rect2(-_battle.layout.left, 0.0, _battle.layout.size.x, BAND_HEIGHT), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
-	var title: Label = UiKit.title(_band, Vector2(BattleLayout.WIDTH / 2.0, 14), tr("ui.victory" if won else "ui.defeat"), UiKit.CENTER)
+	_rows.clear()
+	UiKit.panel(_band, Rect2(-_battle.layout.left, 0.0, _battle.layout.size.x, BAND_HEIGHT + ROW_STEP * _battle.awards.size()), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
+	var title: Label = UiKit.title(_band, Vector2(BattleLayout.WIDTH / 2.0, 9), tr("ui.victory" if won else "ui.defeat"), UiKit.CENTER)
 	title.add_theme_font_size_override("font_size", 2 * UiKit.FONT_SIZE)
 	title.modulate = Palette.GOLD if won else Color.WHITE
+	# One flame for each step of difficulty, then the level.
 	var place: String = tr("level.%s.name" % s.level_id)
-	var score: String = "%d/%d" % [s.vikings.size(), s.content.vikings.size()]
-	if not won:
-		score = "%d/%d" % [s.waves_started, s.level["waves"].size()]
-	# One flame for each step of difficulty, then the level, then the score.
 	var flames: float = 12.0 * (Difficulty.ALL.find(s.difficulty) + 1)
-	var name_width: float = UiKit.text_width(place)
-	var x: float = floorf((BattleLayout.WIDTH - flames - name_width - UiKit.text_width(score, UiKit.SAGA) - 50.0) / 2.0)
-	Icon.create(_band, Vector2(x + floorf(flames / 2.0), 53), "level_" + s.difficulty, "idle")
-	UiKit.line(_band, Vector2(x + flames + 6.0, 49), place)
-	x += flames + name_width + 38.0
-	Icon.create(_band, Vector2(x, 52), "viking" if won else "wave")
-	UiKit.title(_band, Vector2(x + 11.0, 49), score)
+	var x: float = floorf((BattleLayout.WIDTH - flames - 6.0 - UiKit.text_width(place)) / 2.0)
+	Icon.create(_band, Vector2(x + floorf(flames / 2.0), 37), "level_" + s.difficulty, "idle")
+	UiKit.line(_band, Vector2(x + flames + 6.0, 33), place)
+	for i: int in _battle.awards.size():
+		_add_row(_battle.awards[i], ROWS_Y + ROW_STEP * i)
 
 
-## Rubies owned, instead of the band of the match.
-func _show_total() -> void:
+## What there is, how much of it makes a ruby, and the rubies. A reason that gives nothing
+## stays, but off.
+func _add_row(award: Dictionary, y: float) -> void:
+	var row := Control.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_band.add_child(row)
+	_rows.append(row)
+	var reason: String = award["reason"]
+	var icons: Array[Icon] = [Icon.create(row, Vector2(48, y + 3.0), REASONS[reason]), Icon.create(row, Vector2(224, y + 4.0), "ruby")]
+	var texts: Array[Label] = [UiKit.title(row, Vector2(214, y), "+%d" % award["rubies"], UiKit.RIGHT)]
+	if reason == Progress.WON:
+		texts.append(UiKit.line(row, Vector2(62, y), tr("ui.first_victory")))
+	else:
+		texts.append(UiKit.title(row, Vector2(62, y), "%d/%d" % [award["count"], award["of"]] if award["of"] > 0 else str(award["count"])))
+		var every: int = _battle.simulation.state.content.rules["rubies"]["one_every"][reason]
+		var rule: Label = UiKit.line(row, Vector2(118, y), tr("ui.one_every").format({"count": every}))
+		rule.modulate = Palette.STONE_LIGHT
+		if award["rubies"] == 0:
+			rule.modulate = Palette.STONE
+	if award["rubies"] == 0:
+		for icon: Icon in icons:
+			UiKit.dim(icon, true)
+		for text: Label in texts:
+			text.modulate = Palette.STONE
+
+
+## Rubies to spend, instead of the band of the match.
+func _show_owned() -> void:
 	UiKit.clear(_top)
 	var above: float = _top.position.y
 	UiKit.panel(_top, Rect2(-_battle.layout.left, -above, _battle.layout.size.x, above + BattleLayout.BAND - UiKit.PLANE_MARGIN), Palette.INK_SOFT, UiKit.PLANE_MARGIN)
-	var won: int = _battle.awards.reduce(func(sum: int, award: Dictionary) -> int: return sum + award["rubies"], 0)
-	_total = UiKit.title(_top, Vector2(246, 6), str(_battle.save.progress.rubies - won), UiKit.RIGHT)
+	_owned = UiKit.title(_top, Vector2(246, 6), "", UiKit.RIGHT)
 	Icon.create(_top, Vector2(255, 10), "ruby")
-
-
-func _show_prizes() -> void:
-	if _battle.awards.is_empty():
-		UiKit.paragraph(page, Rect2(10, 14, 250, 24), tr("ui.defeat_text"), UiKit.CENTER)
-		return
-	const GAP := 14.0
-	var width: float = -GAP
-	var count: int = 0
-	for award: Dictionary in _battle.awards:
-		width += 20.0 + GAP
-		count += award["rubies"]
-	# The largest prizes are closer together.
-	var step: float = minf(RUBY_STEP, floorf((BattleLayout.WIDTH - 12.0 - width) / maxi(count, 1)))
-	width += count * step
-	var x: float = floorf((BattleLayout.WIDTH - width) / 2.0)
-	for award: Dictionary in _battle.awards:
-		Icon.create(page, Vector2(x + 6.0, PRIZES_Y), REASONS[award["reason"]])
-		x += 27.0
-		for i: int in award["rubies"]:
-			var ruby: Icon = Icon.create(page, Vector2(x, PRIZES_Y), "ruby_large", "shine")
-			ruby.hide()
-			_rubies.append(ruby)
-			x += step
-		x += GAP - 7.0
 
 
 func _add_button(is_gold: bool, action: Callable, key: String, symbol: String) -> Button:

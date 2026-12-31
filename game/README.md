@@ -202,7 +202,9 @@ lab.step(200)
 - La partita in corso è seme più mosse: riaprendola si rigioca in silenzio (circa 0,2 s) e si confronta `state_hash`. Se i dati del gioco sono cambiati l'impronta non torna e la partita si scarta, mentre progressi e rubini restano.
 - Si salva a ogni inizio ondata, a ogni perdita, alle offerte di rune e quando il gioco va in secondo piano.
 - Ogni fusione aggiunge alla sua torre `fusion_damage` (in `rules.json`) del danno che ha con le rune: +100%, due fusioni +200% (D-053). Scheda ed Edda leggono il numero da lì.
-- Premi in `rules.json`, voce `rubies`. Ordine dei livelli in `voyage.json`: quelli senza file compaiono come "in arrivo".
+- Rubini in `rules.json`, voce `rubies` (D-067): `Progress.finish` paga a ogni partita, vinta o persa, una parte per vichinghi, ondate completate e monete risparmiate, più la prima vittoria. Le monete di ciò che si vende (`SimState.resold`) si spendono per prime e non contano come risparmiate, altrimenti converrebbe vendere tutto prima della fine. `EndWindow` mostra le voci una alla volta.
+- Se cambiano i prezzi di Yggdrasil si alza `SaveGame.TREE_SEASON` e si scrivono i vecchi in `WorldTree.OLD_COSTS`: i nodi e i rubini da spendere restano.
+- Ordine dei livelli in `voyage.json`: quelli senza file compaiono come "in arrivo".
 
 ## Aggiungere contenuti
 
@@ -226,7 +228,7 @@ Nelle mappe: `.` acqua, `E` ingresso, `S` approdo, `R` roccia edificabile, `X` s
 
 **Yggdrasil:** i nodi sono in `data/yggdrasil.json`: ramo, prezzo di ogni grado ed effetto (tipi in `ContentSpecs._node`). Torri e rune nominate da un nodo non sono disponibili dall'inizio. `WorldTree` compra e riassegna, `Loadout` è ciò che la partita riceve (`nodes`, `first_rune`) e `Boons` gli effetti pronti per le regole. La partita in corso conserva la propria copia. Per le prove: `play.gd --loadout=all` oppure un oggetto JSON.
 
-**Schermata di Yggdrasil:** `YggdrasilScreen` (schermata, scorrimento, nodi), `TreeBranches` (posizioni, rami e crescita), `TreePanel` (Ratatoskr, testo e acquisto). Un nodo comprato resta anche se il suo ramo ora parte da un altro nodo (`WorldTree.is_known`). Se cambiano prezzi o gradi si alza `SaveGame.TREE_SEASON`: `WorldTree.renew` converte gli alberi della stagione prima, quelli più vecchi riavono tutti i rubini. Se un premio cresce, chi ha già vinto riceve la differenza una volta sola (`Progress.settle`).
+**Schermata di Yggdrasil:** `YggdrasilScreen` (schermata, nodi, pulsanti), `PanZoom` (trascinare e ingrandire con una o due dita, mouse e rotella; `has_moved` dice a chi risponde a un tocco che il dito si è mosso), `TreeBranches` (posizioni, rami e crescita), `TreePanel` (Ratatoskr, testo e acquisto). Un nodo comprato resta anche se il suo ramo ora parte da un altro nodo (`WorldTree.is_known`). Stagioni dell'albero: vedi Salvataggio; per le più vecchie della 3 tornano tutti i rubini. Se un premio cresce, chi ha già vinto riceve la differenza una volta sola (`Progress.settle`).
 
 **Bazar (D-063, `SimBazaar`, `bazaar` in `rules.json`):** `state.rafts` sono i posti in vendita. Cambiano tutti a fine ondata (evento `bazaar_changed`) e uno comprato resta `""` fino ad allora. `raft_weights` dice quanto spesso esce ogni grandezza, sempre con al massimo `raft_same_max` forme uguali e almeno una piccola. `same_type_price` è quanto costa in più una torre per ognuna dello stesso tipo in campo; il rimborso parte da `Tower.invested`.
 

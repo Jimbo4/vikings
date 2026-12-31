@@ -24,10 +24,6 @@ func _finished(won: bool, vikings: int = 10, waves: int = 20, difficulty: String
 	return simulation
 
 
-func _reasons(awards: Array[Dictionary]) -> Array:
-	return awards.map(func(award: Dictionary) -> String: return award["reason"])
-
-
 ## Plays with the example bot until some vikings are lost during a wave.
 func _match_in_progress() -> Simulation:
 	var simulation := Simulation.new(content_with(), TEST_LEVEL, 3, {"difficulty": Difficulty.HARD})
@@ -51,7 +47,7 @@ func test_everything_survives() -> void:
 	check(not FileAccess.file_exists(FILE + ".tmp"), "no draft is left")
 	var again: SaveGame = SaveGame.open(FILE)
 	check(not again.settings.is_on("sound") and again.settings.is_on("shake"), "settings")
-	equal(again.progress.rubies, 4, "rubies")
+	equal(again.progress.rubies, 10, "rubies")
 	check(again.progress.has("fjord_01", Difficulty.EASY, Progress.WON), "marks")
 	check(again.open_match(content_with()) != null, "match")
 	_clean()
@@ -62,7 +58,7 @@ func test_damaged_files_never_block() -> void:
 	var save: SaveGame = SaveGame.open(FILE)
 	save.finish_match(_finished(true))
 	var good: PackedByteArray = FileAccess.get_file_as_bytes(FILE)
-	var changed: PackedByteArray = good.get_string_from_utf8().replace("rubies\\\":4", "rubies\\\":9").to_utf8_buffer()
+	var changed: PackedByteArray = good.get_string_from_utf8().replace("rubies\\\":10", "rubies\\\":90").to_utf8_buffer()
 	check(changed != good, "the example changes the rubies")
 	var cases: Dictionary = {
 		"empty": PackedByteArray(), "cut": good.slice(0, good.size() / 2), "changed by hand": changed,
@@ -139,18 +135,49 @@ func test_wrong_matches_are_forgotten() -> void:
 	check(save.open_match(content_with({"enemies.skiff.hp": 51})) == null and save.match_data.is_empty(), "other rules, other match")
 
 
-## G-13: each prize is paid once.
-func test_rubies_are_paid_once() -> void:
+## D-067: every match pays for what is left, the first victory once more (G-13).
+func test_every_match_is_paid() -> void:
 	var progress := Progress.new()
-	equal(_reasons(progress.finish(_finished(false, 0, 10))), [], "a defeat in the first half")
-	equal(_reasons(progress.finish(_finished(false, 0, 11))), ["defeat"], "a defeat in the second half")
-	equal(_reasons(progress.finish(_finished(false, 0, 19))), [], "only the first time")
-	equal(progress.rubies, 1, "rubies after the defeats")
-	equal(_reasons(progress.finish(_finished(true, 4))), ["won"], "first victory")
-	equal(_reasons(progress.finish(_finished(true, 10))), ["again"], "then only the small prize, however good")
-	equal(progress.rubies, 1 + 4 + 1, "rubies at easy")
-	equal(_reasons(progress.finish(_finished(true, 10, 20, Difficulty.HARD))), ["won"], "every difficulty has its own")
-	equal(progress.rubies, 6 + 14, "rubies at hard")
+	var lost: Simulation = _finished(false, 0, 13)
+	lost.state.gold = 19
+	equal(_paid(progress.finish(lost)), [["vikings", 0, 0], ["waves", 12, 2], ["coins", 19, 1]], "a defeat in the wave 13")
+	var won: Simulation = _finished(true, 9)
+	won.state.gold = 34
+	equal(_paid(progress.finish(won)), [["vikings", 9, 1], ["waves", 20, 4], ["coins", 34, 3], ["won", -1, 4]], "the first victory")
+	equal(progress.rubies, 3 + 12, "rubies")
+	equal(_paid(progress.finish(won)).size(), 3, "then only the three shares")
+	equal(progress.rubies, 15 + 8, "however many times")
+	equal(_paid(progress.finish(_finished(true, 10, 20, Difficulty.HARD)))[-1], ["won", -1, 14], "every difficulty has its own")
+	equal(Progress.from_data(progress.to_data()).to_data(), progress.to_data(), "all of it is saved")
+
+
+func _paid(awards: Array[Dictionary]) -> Array:
+	return awards.map(func(award: Dictionary) -> Array: return [award["reason"], award.get("count", -1), award["rubies"]])
+
+
+## Who sells everything before the end has saved nothing.
+func test_coins_from_sales_are_not_saved() -> void:
+	var simulation := Simulation.new(content_with(), TEST_LEVEL, 1)
+	var s: SimState = simulation.state
+	s.gold = 100
+	var free: Array[Vector2i] = []
+	for y: int in s.grid.height:
+		for x: int in s.grid.width:
+			if s.grid.is_buildable(Vector2i(x, y)):
+				free.append(Vector2i(x, y))
+	var build: Callable = func(cell: Vector2i) -> void: equal(simulation.apply({"type": "build", "tower": s.hand[0], "cell": cell}), "", "built")
+	build.call(free[0])
+	var left: int = s.gold
+	simulation.apply({"type": "undo"})
+	equal([s.gold, s.resold], [100, 0], "taking it back is not a sale")
+	build.call(free[0])
+	simulation.apply({"type": "sell", "cell": free[0]})
+	equal(s.gold - s.resold, left, "the coins of the sale do not count")
+	var refund: int = s.resold
+	build.call(free[1])
+	equal(s.resold, 0, "they are the first to be spent")
+	simulation.apply({"type": "undo"})
+	equal([s.gold - s.resold, s.resold], [left, refund], "and come back as they were")
 
 
 func test_difficulties_and_levels_open_in_order() -> void:
@@ -189,8 +216,8 @@ func test_the_screen_saves_what_happens() -> void:
 	battle.simulation.state.waves_started = 11
 	player.play(60.0)
 	check(battle.simulation.is_over(), "defeat")
-	equal(battle.awards.size(), 1, "awards")
+	equal(battle.awards.size(), 3, "awards")
 	var after: SaveGame = SaveGame.open(FILE)
-	check(after.match_data.is_empty() and after.progress.rubies == 1, "the finished match is gone and paid")
+	check(after.match_data.is_empty() and after.progress.rubies == Progress.total(battle.awards) and after.progress.rubies >= 2, "the finished match is gone and paid")
 	screen.free()
 	_clean()

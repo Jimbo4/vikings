@@ -253,7 +253,8 @@ ui.upgrade,Upgrade,Potenzia
 ui.choose_rune,Choose a rune,Scegli una runa
 ui.fusion_damage,Damage +{share},Danno +{share}
 ui.new_bindrune,New bindrune!,Nuova bindrune!
-ui.defeat_text,"The shore is empty. They are having a great time, the fjord is not.","La riva è vuota. Loro si divertono un mondo, il fiordo meno."
+ui.one_every,1 every {count},1 ogni {count}
+ui.first_victory,First victory,Prima vittoria
 ui.levels,Levels,Livelli
 ui.choose_level,Choose the level,Scegli il livello
 layer.floating,Floating,Galleggianti

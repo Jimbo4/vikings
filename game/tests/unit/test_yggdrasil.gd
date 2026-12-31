@@ -15,7 +15,7 @@ func _with(node: String, grade: int = 1) -> Simulation:
 func test_every_purchase_reveals_the_next_ones() -> void:
 	var content: Content = content_with()
 	var progress := Progress.new()
-	progress.rubies = 5
+	progress.rubies = 10
 	var tree := WorldTree.new(progress)
 	equal(_known(tree, content), ["nest_egg"], "one point at the beginning")
 	equal(tree.refusal(content, "foundations"), WorldTree.HIDDEN, "not revealed")
@@ -23,16 +23,16 @@ func test_every_purchase_reveals_the_next_ones() -> void:
 	check(tree.buy(content, "nest_egg"), "the first grade")
 	equal(_known(tree, content).size(), 7, "six more")
 	check(tree.buy(content, "nest_egg"), "the second grade")
-	equal([tree.available(content), tree.price(content, "nest_egg")], [2, -1], "one ruby, then two")
+	equal([tree.available(content), tree.price(content, "nest_egg")], [4, -1], "two rubies, then four")
 	equal(tree.refusal(content, "nest_egg"), WorldTree.COMPLETE, "no third grade")
 	equal(tree.refusal(content, "war_horn"), WorldTree.POOR, "too expensive")
-	check(not tree.buy(content, "war_horn") and tree.available(content) == 2, "a refusal costs nothing")
+	check(not tree.buy(content, "war_horn") and tree.available(content) == 4, "a refusal costs nothing")
 
 
 func test_every_node_can_be_reached() -> void:
 	var content: Content = Content.load_default()
 	var progress := Progress.new()
-	progress.rubies = 100
+	progress.rubies = 200
 	var tree := WorldTree.new(progress)
 	for i: int in content.yggdrasil.size():
 		for id: String in _known(tree, content):
@@ -49,14 +49,14 @@ func test_tree_is_saved_and_old_files_still_open() -> void:
 	DirAccess.remove_absolute(FILE)
 	var content: Content = content_with()
 	var save: SaveGame = SaveGame.open(FILE)
-	save.progress.rubies = 10
+	save.progress.rubies = 20
 	save.tree.buy(content, "nest_egg")
 	save.tree.buy(content, "aim")
 	save.tree.loadout.first_rune = "isa"
 	save.keep_match(_simulation({"nodes": {"aim": 1, "nest_egg": 2}}))
 	var again: SaveGame = SaveGame.open(FILE)
 	again.tree.repair(content)
-	equal([again.tree.available(content), again.tree.loadout.first_rune], [6, "isa"], "tree")
+	equal([again.tree.available(content), again.tree.loadout.first_rune], [12, "isa"], "tree")
 	equal(again.open_match(content).state.gold, 17, "the match keeps its own nodes")
 	var outer: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 	var data: Dictionary = JSON.parse_string(outer["data"])
@@ -68,18 +68,18 @@ func test_tree_is_saved_and_old_files_still_open() -> void:
 	output.store_string(JSON.stringify({"version": 1, "checksum": text.sha256_text(), "data": text}))
 	output.close()
 	var old: SaveGame = SaveGame.open(FILE)
-	check(not old.was_damaged and old.progress.rubies == 10 and old.open_match(content) != null, "a file from before the tree")
+	check(not old.was_damaged and old.progress.rubies == 20 and old.open_match(content) != null, "a file from before the tree")
 	DirAccess.remove_absolute(FILE)
 
 
 func test_wrong_trees_are_repaired() -> void:
 	var content: Content = content_with()
 	var progress := Progress.new()
-	progress.rubies = 6
+	progress.rubies = 12
 	var tree := WorldTree.new(progress, Loadout.from_data({"nodes": {"nest_egg": 1, "aim": 7, "ghost": 1, "laguz": "x", 3: 1}, "first_rune": 5}))
 	tree.repair(content)
 	equal(tree.loadout.nodes.keys(), ["nest_egg", "aim"], "only what exists")
-	equal([tree.available(content), tree.loadout.first_rune], [2, ""], "grades and choices")
+	equal([tree.available(content), tree.loadout.first_rune], [4, ""], "grades and choices")
 	progress.rubies = 3
 	tree.repair(content)
 	equal(tree.available(content), 3, "worth more than the rubies earned: it starts again")
@@ -181,22 +181,37 @@ func test_rubies_come_back_when_the_nodes_change() -> void:
 	DirAccess.remove_absolute(FILE)
 
 
-## Aim cost 2 and 2 rubies, now 3 in one grade: nobody pays more or loses a node, and the
-## difference comes back once.
-func test_aim_of_the_season_before() -> void:
+## The prices have doubled (D-067), and before that aim had two grades of 2 rubies: nobody
+## loses a node or a ruby still to spend, however many times the file is opened.
+func test_trees_of_the_seasons_before() -> void:
 	var content: Content = Content.load_default()
-	var cases: Dictionary = {
-		{"nest_egg": 1, "aim": 2}: [5, 0, 1], {"nest_egg": 1, "aim": 1}: [3, 0, 0], {"nest_egg": 1, "aim": 1, "laguz": 1}: [9, 2, 2], {"nest_egg": 2}: [3, 0, 0],
-	}
-	for nodes: Dictionary in cases:
-		var rubies: int = cases[nodes][0]
-		var save: SaveGame = _from_season(3, rubies, nodes)
+	var whole: Dictionary = {}
+	for id: String in content.yggdrasil:
+		whole[id] = content.yggdrasil[id]["costs"].size()
+	# Season, rubies earned, nodes, rubies left.
+	var cases: Array[Array] = [
+		[3, 5, {"nest_egg": 1, "aim": 2}, 0], [3, 3, {"nest_egg": 1, "aim": 1}, 0], [3, 9, {"nest_egg": 1, "aim": 1, "laguz": 1}, 2],
+		[4, 3, {"nest_egg": 2}, 0], [4, 9, {"nest_egg": 1, "aim": 1, "laguz": 1}, 1], [4, 80, whole, 5], [4, 7, {}, 7],
+	]
+	for case: Array in cases:
+		var save: SaveGame = _from_season(case[0], case[1], case[2])
 		for opening: int in 3:
 			save.tree.repair(content)
-			check(save.tree.loadout.nodes.has_all(nodes.keys()) and save.tree.loadout.nodes.size() == nodes.size(), "%s: every node, opening %d" % [nodes, opening])
-			equal(save.tree.available(content), cases[nodes][2], "%s: rubies left, they were %d, opening %d" % [nodes, cases[nodes][1], opening])
-			save.write()
+			check(save.tree.loadout.nodes.has_all(case[2].keys()) and save.tree.loadout.nodes.size() == case[2].size(), "%s: every node, opening %d" % [case, opening])
+			equal(save.tree.available(content), case[3], "%s: rubies left, opening %d" % [case, opening])
+			# The second time without having written the first.
+			if opening > 0:
+				save.write()
 			save = SaveGame.open(FILE)
+	DirAccess.remove_absolute(FILE)
+
+
+## Nodes that were never paid give nothing back.
+func test_a_wrong_tree_of_the_season_before_earns_nothing() -> void:
+	var content: Content = Content.load_default()
+	var save: SaveGame = _from_season(4, 3, {"ragnarok": 1, "laguz": 1})
+	save.tree.repair(content)
+	equal([save.tree.available(content), save.tree.loadout.nodes.size()], [3, 0], "it starts again")
 	DirAccess.remove_absolute(FILE)
 
 

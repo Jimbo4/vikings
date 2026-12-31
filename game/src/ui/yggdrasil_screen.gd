@@ -1,23 +1,27 @@
 class_name YggdrasilScreen
 extends Screen
 ## Yggdrasil as a real tree (D-058): the first node in the middle, coins, runes and power in
-## the crown, new towers among the roots. It scrolls where the screen is too low for all
-## of it. Layout from art/scenes/yggdrasil_2.toml and its twins.
+## the crown, new towers among the roots. It is dragged in every direction and enlarged with
+## two fingers, the wheel or two buttons: see PanZoom. Layout from
+## art/scenes/yggdrasil_2.toml and its twins.
 
 signal closed
 
-## Height of the whole tree, and where it is at the beginning: 0 is the crown, 1 the roots.
-const HEIGHT := 418.0
-const START := 0.8
-const ARROW_STEP := 0.7
-const SCROLL_SPEED := 500.0
-const WHEEL_STEP := 24.0
-## Free space kept above and below a node that has just been touched.
-const MARGIN := 34.0
-const NODE := Vector2(34, 34)
+const WHOLE := Vector2(BattleLayout.WIDTH, 418.0)
+## A lower window shows all of the tree only when it is smaller.
+const TALL_ENOUGH := 405.0
+const SMALL := 0.75
+## Free space kept around a node that has just been touched, at scale 1.
+const MARGIN := 24.0
+## What a finger can touch, still large enough when the tree is small.
+const NODE := Vector2(44, 44)
+## The buttons over the tree, their step and how far they are from the panel.
+const ZOOM := Rect2(174, 0, 28, 28)
+const ZOOM_STEP := 32.0
+const ZOOM_ABOVE := 6.0
 ## The trunk goes on under the first one, and the last one touches the panel: their price is
-## on the right.
-const PRICED_ASIDE: Array[String] = ["nest_egg", "ragnarok"]
+## beside them, away from the buttons over the tree.
+const PRICED_ASIDE: Dictionary[String, Vector2] = {"nest_egg": Vector2(27, -3), "ragnarok": Vector2(-34, -3)}
 ## Names of the parts of the tree, around the first node.
 const PARTS: Dictionary[String, Vector2] = {
 	"tree.coins": Vector2(-90, -195), "tree.runes": Vector2(0, -211), "tree.power": Vector2(90, -205), "tree.new_towers": Vector2(-90, 161),
@@ -42,13 +46,10 @@ var _branches: TreeBranches
 var _nodes := Control.new()
 var _head := Control.new()
 var _panel: TreePanel
-var _swipe := Swipe.new(Vector2.AXIS_Y)
-var _held_from: float
-## How much of the tree is above the window, and where it is going.
-var _scroll: float = -1.0
-var _target: float
-## Up and down, seen only when the tree goes on there.
-var _arrows: Array[Button] = []
+var _view := PanZoom.new()
+var _zoom := Control.new()
+## Smaller, larger, whole.
+var _zoom_buttons: Array[Button] = []
 var _now: float = -1.0
 var _bought_at: float
 
@@ -64,21 +65,30 @@ func _init(content: Content, tree: WorldTree, sounds: SoundPlayer, keep: Callabl
 	_panel.rune_changed.connect(_choose_next)
 	_window.clip_contents = true
 	# Godot draws nothing of a Control whose own rectangle is off the screen.
-	_branches.size = Vector2(BattleLayout.WIDTH, HEIGHT)
+	_branches.size = WHOLE
+	_view.picture = WHOLE
 	add_child(_window)
 	_window.add_child(_branches)
 	_branches.add_child(_nodes)
-	for part: Control in [_window, _branches, _nodes, _head]:
+	for part: Control in [_window, _branches, _nodes, _zoom, _head]:
 		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_zoom)
 	add_child(_head)
 	add_child(_panel)
+	for i: int in 3:
+		_add_zoom_button(["zoom_out", "zoom_in", "zoom_whole"][i], i)
 
 
 func arrange(layout: BattleLayout) -> void:
+	var is_same: bool = _layout != null and size == layout.size
 	_layout = layout
 	size = layout.size
 	queue_redraw()
 	_build()
+	if not is_same:
+		_view.scale = _whole_scale()
+		_view.offset = Vector2.ZERO
+		_place_tree()
 
 
 func advance(now: float) -> void:
@@ -90,27 +100,12 @@ func advance(now: float) -> void:
 		if _branches.age >= TreeBranches.GROW_SECONDS + TreeBranches.REVEAL_SECONDS:
 			_branches.source = ""
 			_add_nodes()
-	if not _swipe.is_dragging:
-		_scroll = move_toward(_scroll, _target, delta * SCROLL_SPEED)
+	_view.advance(delta)
 	_place_tree()
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		var is_inside: bool = _window.get_global_rect().has_point(event.position)
-		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-			_target = clampf(_target + (WHEEL_STEP if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -WHEEL_STEP), 0.0, _most())
-			return
-		# The panel does not move the tree.
-		if event.pressed and not is_inside:
-			return
-	var was_dragging: bool = _swipe.is_dragging
-	_swipe.read(event)
-	if _swipe.is_dragging:
-		if not was_dragging:
-			_held_from = _scroll
-		_scroll = clampf(_held_from - _swipe.moved, 0.0, _most())
-		_target = _scroll
+	_view.read(event)
 
 
 func _draw() -> void:
@@ -123,7 +118,6 @@ func _draw() -> void:
 
 func _build() -> void:
 	UiKit.clear(_head)
-	_arrows.clear()
 	var back: Button = UiKit.button(_head, Rect2(_layout.left, _layout.hud_top, UiKit.TOUCH, UiKit.TOUCH), closed.emit)
 	Icon.create(back, Vector2(14, 9), "back")
 	UiKit.title(_head, Vector2(_layout.left + 135.0, _layout.hud_top + 6.0), tr("ui.yggdrasil"), UiKit.CENTER)
@@ -131,37 +125,48 @@ func _build() -> void:
 	Icon.create(_head, Vector2(_layout.left + 255.0, _layout.hud_top + 10.0), "ruby")
 	_panel.open(_layout, node, _answer)
 	UiKit.place(_window, Rect2(0.0, _band(), size.x, _panel.top - _band()))
-	# One in the title band and one on the panel: over the tree they would cover its nodes.
-	_add_arrow(_head, Vector2(_layout.left + 200.0 - UiKit.TOUCH / 2.0, _layout.hud_top), 10.0, -1)
-	_add_arrow(_panel, Vector2(_layout.left + BattleLayout.WIDTH - UiKit.TOUCH, _panel.top), 9.0, 1)
-	if _scroll < 0.0:
-		_scroll = roundf(_most() * START)
-		_target = _scroll
-	_target = clampf(_target, 0.0, _most())
+	_zoom.position = Vector2(_layout.left, _panel.top - ZOOM_ABOVE - ZOOM.size.y)
+	_view.window = Rect2(_window.position, _window.size)
+	_view.covered = Rect2(_zoom.position + ZOOM.position, Vector2(ZOOM_STEP * 2.0 + ZOOM.size.x, ZOOM.size.y)).grow(2.0)
 	_add_nodes()
 	_place_tree()
 
 
-## A touch goes most of a window up or down. `height` is the one of the picture inside.
-func _add_arrow(parent: Control, corner: Vector2, height: float, way: int) -> void:
-	var arrow: Button = UiKit.button(parent, Rect2(corner, Vector2.ONE * UiKit.TOUCH), func() -> void:
-		_target = clampf(_scroll + way * ARROW_STEP * _window.size.y, 0.0, _most()))
-	Icon.create(arrow, Vector2(UiKit.TOUCH / 2.0, height), "back").rotation = -way * PI / 2.0
-	_arrows.append(arrow)
+## The finger has a little more than what is seen.
+func _add_zoom_button(symbol: String, index: int) -> void:
+	var around: Vector2 = ((Vector2.ONE * UiKit.TOUCH - ZOOM.size) / 2.0).floor()
+	var button: Button = UiKit.button(_zoom, Rect2(ZOOM.position + Vector2(index * ZOOM_STEP, 0.0) - around, Vector2.ONE * UiKit.TOUCH), _change_view.bind(index))
+	button.name = symbol
+	UiKit.panel(button, Rect2(around, ZOOM.size), Palette.STONE_DARK)
+	Icon.create(button, around + ZOOM.size / 2.0, symbol)
+	_zoom_buttons.append(button)
+
+
+func _change_view(index: int) -> void:
+	if index == 2:
+		_view.glide(_whole_scale(), Vector2.ZERO)
+	else:
+		_view.step(1 if index == 1 else -1, _view.window.get_center())
+	_sounds.play("ui_tap")
 
 
 func _band() -> float:
 	return _layout.hud_top + BattleLayout.BAND
 
 
-func _most() -> float:
-	return maxf(HEIGHT - _window.size.y, 0.0)
+## The one that shows all of the tree, whatever the panel says.
+func _whole_scale() -> float:
+	return 1.0 if size.y - TreePanel.HEIGHT - _layout.below - _band() >= TALL_ENOUGH else SMALL
 
 
 func _place_tree() -> void:
-	_branches.position = Vector2(_layout.left, -roundf(_scroll))
-	_arrows[0].visible = _scroll > 1.0
-	_arrows[1].visible = _scroll < _most() - 1.0
+	_branches.scale = Vector2.ONE * _view.scale
+	_branches.position = (_view.to_screen(Vector2.ZERO) - _window.position).round()
+	var is_whole: bool = is_equal_approx(_view.goal_scale(), _whole_scale()) and _view.goal_offset().length() < 1.0
+	var can: Array[bool] = [_view.can_step(-1), _view.can_step(1), not is_whole]
+	for i: int in 3:
+		_zoom_buttons[i].disabled = not can[i]
+		UiKit.dim(_zoom_buttons[i].get_child(1), not can[i])
 
 
 func _add_nodes() -> void:
@@ -197,21 +202,32 @@ func _add_node(id: String) -> void:
 	if id != node and refusal != WorldTree.COMPLETE:
 		if not id in PRICED_ASIDE:
 			UiKit.panel(button, Rect2(middle + Vector2(-11, 15), Vector2(24, 12)), Palette.INK)
-		var at: Vector2 = middle + (Vector2(27, -3) if id in PRICED_ASIDE else Vector2(-2, 18))
+		var at: Vector2 = middle + PRICED_ASIDE.get(id, Vector2(-2, 18))
 		UiKit.dim(UiKit.title(button, at, str(_tree.price(_content, id)), UiKit.RIGHT), refusal == WorldTree.POOR)
 		UiKit.dim(Icon.create(button, at + Vector2(8, 4), "ruby"), refusal == WorldTree.POOR)
 
 
 ## A finger that has moved the tree chooses nothing.
 func _touch(id: String) -> void:
-	if _swipe.has_swiped:
+	if _view.has_moved:
 		return
 	_answer = ""
 	node = id
 	_sounds.play("ui_tap")
 	_build()
-	var y: float = TreeBranches.place_of(id).y
-	_target = clampf(clampf(_scroll, y + MARGIN - _window.size.y, y - MARGIN), 0.0, _most())
+	_bring_in_sight(TreeBranches.place_of(id))
+
+
+## The tree moves only as much as it has to, and never under the buttons.
+func _bring_in_sight(place: Vector2) -> void:
+	var margin: Vector2 = Vector2.ONE * MARGIN * _view.scale
+	var free := Rect2(_view.window.position + margin, _view.window.size - 2.0 * margin)
+	var at: Vector2 = _view.to_screen(place)
+	var goal: Vector2 = at.clamp(free.position, free.end.max(free.position))
+	if _view.covered.grow(margin.x * 0.6).has_point(goal):
+		goal.y = _view.covered.position.y - margin.y * 0.6
+	if goal != at:
+		_view.glide(_view.scale, _view.offset + goal - at)
 
 
 ## Only for the node that is being looked at.

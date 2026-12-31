@@ -40,13 +40,13 @@ static func check(s: SimState, cell: Vector2i) -> String:
 static func pour(s: SimState, cell: Vector2i) -> void:
 	var tower: Tower = s.tower_at[cell]
 	var cost: int = s.content.potions[s.potion["id"]]["cost"]
-	s.gold -= cost
-	s.stats.gold_spent += cost
+	var resold: int = s.resold
+	s.spend(cost)
 	SimStats.add(s.stats.potions, s.potion["id"], 1)
 	tower.potion = s.potion.merged({"waves": s.content.potions[s.potion["id"]]["waves"]})
 	s.potion = {}
 	# During a wave it has already helped: nobody gives it back.
-	s.last_placement = {} if s.has_enemies() else {"drinker": tower.id, "gold": cost}
+	s.last_placement = {} if s.has_enemies() else {"drinker": tower.id, "gold": cost, "resold": resold}
 	if is_steady(s, tower):
 		_free(s, tower)
 	SimCommands.refresh_profiles(s)

@@ -116,16 +116,16 @@ static func execute(s: SimState, command: Dictionary) -> void:
 		"sell":
 			var tower: Tower = s.tower_at[command["cell"]]
 			var refund: int = sell_value(s, tower)
-			s.gold += refund
+			s.take_back(refund)
 			remove_tower(s, tower)
 			s.emit("tower_sold", {"tower": tower.id, "gold": refund})
 		"place_raft":
 			var cells: Array[Vector2i] = raft_cells(s, command["raft"], command["cell"], command["rotation"])
 			var cost: int = SimBazaar.raft_cost(s, command["raft"])
-			s.gold -= cost
-			s.stats.gold_spent += cost
+			var resold: int = s.resold
+			s.spend(cost)
 			# Boats have already changed their way: during a wave it stays.
-			s.last_placement = {"raft": command["raft"], "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost} if not s.has_enemies() else {}
+			s.last_placement = {"raft": command["raft"], "hand": s.rafts.duplicate(), "rng": s.raft_rng.state, "gold": cost, "resold": resold} if not s.has_enemies() else {}
 			s.grid.place_raft(s.rafts_bought, cells)
 			SimTraffic.turn_away(s, cells)
 			if s.level["raft_waves"] > 0:
@@ -155,7 +155,7 @@ static func execute(s: SimState, command: Dictionary) -> void:
 			var cells: Array[Vector2i] = s.grid.raft_cells(number)
 			s.slabs.erase(number)
 			s.grid.remove_raft(number)
-			s.gold += refund
+			s.take_back(refund)
 			s.last_placement = {}
 			s.emit("raft_removed", {"cells": cells, "gold": refund})
 		"pour":
@@ -196,6 +196,7 @@ static func _undo(s: SimState) -> void:
 		s.raft_rng.state = last["rng"]
 	s.gold += gold
 	s.stats.gold_spent -= gold
+	s.resold = clampi(last["resold"], s.resold, s.gold)
 	s.last_placement = {}
 	s.emit("placement_undone", {"raft": last.has("raft"), "gold": gold})
 
@@ -303,6 +304,7 @@ static func _build(s: SimState, type: String, cell: Vector2i) -> void:
 	tower.type = type
 	tower.cell = cell
 	tower.pos = SimGrid.center(cell)
+	var resold: int = s.resold
 	_pay(s, tower, cost)
 	s.towers.append(tower)
 	s.tower_at[cell] = tower
@@ -310,14 +312,13 @@ static func _build(s: SimState, type: String, cell: Vector2i) -> void:
 		s.grid.set_taken(cell, true)
 		SimTraffic.turn_away(s, [cell])
 	SimStats.add(s.stats.towers_built, type, 1)
-	s.last_placement = {"tower": tower.id}
+	s.last_placement = {"tower": tower.id, "resold": resold}
 	refresh_profiles(s)
 	s.emit("tower_built", {"tower": tower.id, "tower_type": type, "cell": cell, "gold": cost})
 
 
 static func _pay(s: SimState, tower: Tower, cost: int) -> void:
-	s.gold -= cost
-	s.stats.gold_spent += cost
+	s.spend(cost)
 	tower.invested += cost
 
 

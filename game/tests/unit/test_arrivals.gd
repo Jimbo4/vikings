@@ -82,7 +82,7 @@ func test_news_wait_for_the_explosion() -> void:
 	s.vikings.resize(1)
 	s.waves_started = 11
 	_arrive("skiff")
-	check(_battle.simulation.is_over() and _battle.awards.size() == 1, "the match is over and paid")
+	check(_battle.simulation.is_over() and _battle.awards.size() == 3, "the match is over and paid")
 	equal(_battle._ended_at, INF, "the result waits")
 	_play(Arrivals.JUMP_SECONDS + 0.1)
 	check(_battle._ended_at < INF, "until the explosion")

@@ -47,9 +47,9 @@
 4. [x] Vista dell'albero (`PanZoom`): una o due dita, mouse, rotella, tre pulsanti. Il prezzo di Ragnarok è a sinistra: a due cifre finiva sotto il pulsante.
    Dita vere: contano gli eventi del tocco, quelli del mouse simulato si scartano (`DEVICE_ID_EMULATION`).
 
-**Volpe** (D-068, D-069): difficile più debole, `late_hp` rende più forti i nemici comuni nelle ultime ondate del medio senza toccare i boss, novità nel titolo (`NewsWindow`, `changelog.json` di GM). I punti 3 e 4 di AA restano fuori da `main` finché Volpe non è pubblicata.
+**Volpe** (D-068, D-069): difficile più debole, `late_hp` rende più forti i nemici comuni nelle ultime ondate del medio senza toccare i boss, novità nel titolo (`NewsWindow`, `changelog.json` di GM). Online da 98adb3d.
 
-**Prossimo passo:** valori definitivi del difficile da QA, commit candidato, x86, avvio vero; poi AA 3 e 4 su `main` e un giro solo di QA.
+**Prossimo passo:** giro di QA sui punti 2-4 di AA (rubini veri di un giocatore a ogni difficoltà, prezzi dei nodi), poi commit candidato, x86 e avvio vero.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 

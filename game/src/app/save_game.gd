@@ -7,7 +7,7 @@ extends RefCounted
 const VERSION := 1
 ## Raised when the nodes of the tree change. The trees of the season before go on, see
 ## WorldTree.renew; of older ones all the rubies spent come back.
-const TREE_SEASON := 4
+const TREE_SEASON := 5
 const MAX_BYTES := 4 * 1024 * 1024
 
 ## Where the player's file is. Empty for tests and tools, which leave no trace.
@@ -40,9 +40,10 @@ static func open(path: String = file) -> SaveGame:
 	save.tree = WorldTree.new(save.progress, Loadout.from_data(data.get("tree")))
 	save.seen = Seen.from_data(data.get("seen"))
 	# The value can be of any type: the file is not trusted.
-	if is_same(data.get("tree_season"), float(TREE_SEASON - 1)):
-		save.tree.renew()
-	elif not is_same(data.get("tree_season"), float(TREE_SEASON)):
+	var season: Variant = data.get("tree_season")
+	if season is float and WorldTree.OLD_COSTS.has(season):
+		save.tree.renew(int(season))
+	elif not is_same(season, float(TREE_SEASON)):
 		save.tree.reset()
 	if data.get("match") is Dictionary:
 		save.match_data = data["match"]

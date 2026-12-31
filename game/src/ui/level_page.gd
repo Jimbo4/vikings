@@ -120,7 +120,7 @@ func _add_choice(index: int, is_gold: bool) -> void:
 	var card: Button = UiKit.button(self, place, picked.emit.bind(difficulty), "GoldButton" if is_gold else "PlaneButton")
 	var flames: Icon = Icon.create(card, Vector2(38, 18), "level_" + difficulty, "on_gold" if is_gold else "idle")
 	var text: Label = UiKit.line(card, Vector2(38, 36), tr("difficulty." + difficulty), UiKit.CENTER)
-	var prize: Label = UiKit.title(card, Vector2(36, 61), str(_content.rules["rubies"][difficulty][Progress.AGAIN if is_won else Progress.WON]), UiKit.RIGHT)
+	var prize: Label = UiKit.title(card, Vector2(36, 61), str(_content.rules["rubies"]["first_victory"][difficulty]), UiKit.RIGHT)
 	var ruby: Icon = Icon.create(card, Vector2(46, 65), "ruby")
 	if is_gold:
 		UiKit.on_gold([prize])
@@ -128,6 +128,9 @@ func _add_choice(index: int, is_gold: bool) -> void:
 		text.add_theme_color_override("font_color", Palette.INK)
 	if is_won:
 		Icon.create(card, Vector2(65, 11), "won")
+		# The prize is only for the first victory.
+		prize.hide()
+		ruby.hide()
 	elif not can_play:
 		Icon.create(card, Vector2(63, 13), "lock")
 		for part: Control in [flames, ruby]:

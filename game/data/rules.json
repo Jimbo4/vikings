@@ -10,11 +10,8 @@
   "elites": { "first_wave": 2, "chance": 0.35, "longest_gap": 2 },
   "elite_gold": 2,
   "rubies": {
-    "easy": { "won": 4, "again": 1 },
-    "medium": { "won": 8, "again": 1 },
-    "hard": { "won": 14, "again": 2 },
-    "defeat": 1,
-    "defeat_after_wave": 10
+    "first_victory": { "easy": 4, "medium": 8, "hard": 14 },
+    "one_every": { "vikings": 5, "waves": 5, "coins": 10 }
   },
   "wet_jumps": 1,
   "fusion_damage": 1.0,

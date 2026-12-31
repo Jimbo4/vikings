@@ -4,11 +4,13 @@ extends RefCounted
 ## marks that can be paid only once.
 
 const WON := "won"
-## Defeat after half of the level, a small push for who is stuck.
-const DEFEAT := "defeat"
-const MARKS: Array[String] = [WON, DEFEAT]
-## Reason of an award that leaves no mark: a level already won.
-const AGAIN := "again"
+const MARKS: Array[String] = [WON]
+## What every match pays for, won or lost, in the order to show it (D-067): a ruby for so
+## many vikings left, waves completed and coins saved. The rules say how many.
+const VIKINGS := "vikings"
+const WAVES := "waves"
+const COINS := "coins"
+const SHARES: Array[String] = [VIKINGS, WAVES, COINS]
 
 const MAX_RUBIES := 1000000
 const MAX_PRIZE := 100
@@ -91,34 +93,44 @@ func suggested(content: Content, level: String) -> String:
 ## When first victories are worth more than before, who already has them receives the
 ## difference, only once. Returns the rubies received.
 func settle(content: Content) -> int:
-	var total: int = 0
+	var raise: int = 0
 	for level: String in content.levels:
 		for difficulty: String in Difficulty.ALL:
 			if has(level, difficulty, WON):
-				var prize: int = content.rules["rubies"][difficulty][WON]
+				var prize: int = content.rules["rubies"]["first_victory"][difficulty]
 				var missing: int = maxi(prize - _paid[level][difficulty], 0)
-				total += missing
+				raise += missing
 				_remember_prize(level, difficulty, _paid[level][difficulty] + missing)
-	rubies = mini(rubies + total, MAX_RUBIES)
-	return total
+	rubies = mini(rubies + raise, MAX_RUBIES)
+	return raise
 
 
 ## Records a finished match and pays for it. Returns the awards, in the order to show
-## them: {"reason", "rubies"}.
+## them: {"reason", "rubies"}, and for the shares also "count" and "of", 0 for the coins.
 func finish(simulation: Simulation) -> Array[Dictionary]:
 	var s: SimState = simulation.state
-	var prizes: Dictionary = s.content.rules["rubies"]
+	var rules: Dictionary = s.content.rules["rubies"]
+	var counts: Dictionary[String, Vector2i] = {
+		VIKINGS: Vector2i(s.vikings.size(), s.content.vikings.size()),
+		# The one that brings the defeat is not completed.
+		WAVES: Vector2i(s.waves_started if simulation.is_won() else maxi(s.waves_started - 1, 0), s.level["waves"].size()),
+		COINS: Vector2i(maxi(s.gold - s.resold, 0), 0),
+	}
 	var awards: Array[Dictionary] = []
-	if simulation.is_won():
-		var is_first: bool = _add(s.level_id, s.difficulty, WON)
-		if is_first:
-			_remember_prize(s.level_id, s.difficulty, prizes[s.difficulty][WON])
-		awards.append({"reason": WON if is_first else AGAIN, "rubies": prizes[s.difficulty][WON if is_first else AGAIN]})
-	elif s.waves_started > prizes["defeat_after_wave"] and _add(s.level_id, s.difficulty, DEFEAT):
-		awards.append({"reason": DEFEAT, "rubies": prizes["defeat"]})
-	for award: Dictionary in awards:
-		rubies = mini(rubies + award["rubies"], MAX_RUBIES)
+	for reason: String in SHARES:
+		@warning_ignore("integer_division")
+		var share: int = counts[reason].x / int(rules["one_every"][reason])
+		awards.append({"reason": reason, "rubies": share, "count": counts[reason].x, "of": counts[reason].y})
+	if simulation.is_won() and _add(s.level_id, s.difficulty, WON):
+		var prize: int = rules["first_victory"][s.difficulty]
+		_remember_prize(s.level_id, s.difficulty, prize)
+		awards.append({"reason": WON, "rubies": prize})
+	rubies = mini(rubies + total(awards), MAX_RUBIES)
 	return awards
+
+
+static func total(awards: Array[Dictionary]) -> int:
+	return awards.reduce(func(sum: int, award: Dictionary) -> int: return sum + award["rubies"], 0)
 
 
 func _remember_prize(level: String, difficulty: String, prize: int) -> void:

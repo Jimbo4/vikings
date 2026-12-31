@@ -82,7 +82,7 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	_finish(10)
 	check(_player.open_window() is EndWindow, "the result")
 	_player.play(3.0)
-	check(_player.has_text("4"), "four rubies in the end")
+	check(_player.has_text("+%d" % Progress.total(_battle.awards)), "the total in the end")
 	_tap(tr("ui.next"))
 	check(_battle._cover is LevelsScreen, "back to the levels")
 	_swipe(-90.0)
@@ -94,6 +94,41 @@ func test_from_the_title_to_the_next_difficulty() -> void:
 	_begin("level_medium")
 	equal(_battle.simulation.state.difficulty, Difficulty.MEDIUM, "and so is medium")
 	_close()
+
+
+## D-067: a row at a time while both totals go up; a touch shows everything.
+func test_the_recap_of_the_rubies() -> void:
+	for size: Vector2i in SIZES:
+		_open(size)
+		_tap(tr("ui.levels"))
+		_begin("level_easy")
+		_battle.simulation.state.gold = 34
+		_finish(10)
+		var window := _player.open_window() as EndWindow
+		# As when it opens, whatever has already been played.
+		window._opened_at = _battle.real_clock - 0.05
+		window._is_over = false
+		window._show_rows(0)
+		var seen: Array = []
+		for i: int in 5:
+			_battle.advance(0.0)
+			seen.append([window._rows.filter(func(row: Control) -> bool: return row.visible).size(), window._total.text, window._owned.text])
+			_player.play(EndWindow.ROW_SECONDS)
+		equal(seen, [[0, "+0", "0"], [1, "+2", "2"], [2, "+4", "4"], [3, "+7", "7"], [4, "+11", "11"]], "%s: one after the other" % size)
+		check(window._is_over, "and then the total")
+		window._opened_at = _battle.real_clock
+		window._is_over = false
+		window._show_rows(0)
+		_player.play(0.1)
+		_player.tap(_battle.layout.field + Vector2(130, 20))
+		check(not window._is_over, "not with the touch of the match")
+		_player.play(EndWindow.GUARD_SECONDS)
+		_player.tap(_battle.layout.field + Vector2(130, 20))
+		check(window._is_over and window._rows[3].visible and window._total.text == "+11", "%s: a touch shows everything" % size)
+		check(_player.open_window() == window, "and does not leave")
+		_tap(tr("ui.next"))
+		check(_battle._cover is LevelsScreen and not _player.open_window(), "the button does")
+		_close()
 
 
 ## A swipe that starts on a button turns the page and presses nothing.

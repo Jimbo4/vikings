@@ -11,13 +11,13 @@ func _tree(rubies: int, nodes: Dictionary = {}) -> WorldTree:
 	return WorldTree.new(progress, Loadout.from_data({"nodes": nodes}))
 
 
-func test_the_tree_costs_seventy_five_and_has_a_place_for_everybody() -> void:
+func test_the_tree_costs_a_hundred_and_fifty_and_has_a_place_for_everybody() -> void:
 	var content: Content = Content.load_default()
 	var total: int = 0
 	for id: String in content.yggdrasil:
 		for price: int in content.yggdrasil[id]["costs"]:
 			total += price
-	equal([total, content.yggdrasil.size()], [75, 23], "rubies and nodes")
+	equal([total, content.yggdrasil.size()], [150, 23], "rubies and nodes")
 	equal(_sorted(content.yggdrasil.keys()), _sorted(TreeBranches.PLACES.keys()), "places")
 	for a: String in TreeBranches.PLACES:
 		for b: String in TreeBranches.PLACES:
@@ -43,10 +43,10 @@ func test_branches_leave_the_trunk_at_different_heights() -> void:
 func test_nodes_already_bought_are_kept() -> void:
 	var content: Content = Content.load_default()
 	var old: Dictionary = {"nest_egg": 2, "laguz": 1, "carpenters_eye": 1, "wandering_rune": 1}
-	var tree: WorldTree = _tree(20, old)
+	var tree: WorldTree = _tree(40, old)
 	tree.repair(content)
 	equal(tree.loadout.nodes, old as Dictionary[String, int], "all of them")
-	equal(tree.available(content), 20 - 3 - 4 - 3 - 2, "at the same price")
+	equal(tree.available(content), 40 - 6 - 8 - 6 - 4, "at their price")
 	equal([tree.is_known(content, "heritage"), tree.is_known(content, "odins_eye")], [true, false], "and they reveal what comes after them")
 	check(Boons.of(content, tree.loadout).take_rune, "the effect")
 
@@ -79,7 +79,7 @@ func test_the_tree_on_screen() -> void:
 		(Engine.get_main_loop() as SceneTree).root.add_child(view)
 		var player := ScreenPlayer.new(view, null, 1, "", "")
 		var tree: WorldTree = player.battle.save.tree
-		player.battle.save.progress.rubies = 9
+		player.battle.save.progress.rubies = 18
 		check(player.tap_button(tr("ui.yggdrasil")), "the button of the title")
 		player.play(0.1)
 		var screen := player.battle._cover as YggdrasilScreen
@@ -92,36 +92,50 @@ func test_the_tree_on_screen() -> void:
 			player.play(0.1)
 		player.play(GROWTH - 0.8)
 		equal([_closed(screen), player.has_text(tr("tree.coins"))], [16, true], "%s: six to choose from" % size)
-		_check_scroll(player, screen, size)
+		_check_view(player, screen, size)
 		for button: Button in screen.find_children("*", "Button", true, false):
-			check(not button.is_visible_in_tree() or minf(button.size.x, button.size.y) >= UiKit.TOUCH, "%s: small %s" % [size, button.get_rect()])
+			check(not button.is_visible_in_tree() or minf(button.get_global_rect().size.x, button.get_global_rect().size.y) >= UiKit.TOUCH, "%s: small %s" % [size, button.get_global_rect()])
 		check(player.tap_button("tree/node_war_horn") and player.tap_button("buy"), "%s: a root" % size)
 		player.play(GROWTH)
 		check(player.tap_button("tree/node_ragnarok"), "%s: what comes after it" % size)
 		player.play(1.0)
-		var ring := Rect2(screen._branches.global_position + TreeBranches.place_of("ragnarok") - Vector2.ONE * 21.0, Vector2.ONE * 42.0)
+		var half: float = 21.0 * screen._view.scale
+		var ring := Rect2(screen._view.to_screen(TreeBranches.place_of("ragnarok")) - Vector2.ONE * half, Vector2.ONE * half * 2.0)
 		check(screen._window.get_global_rect().grow(1.0).encloses(ring), "%s: the chosen one is in sight, %s" % [size, ring])
 		check(player.tap_button("buy") and player.has_text(tr("ratatoskr.poor")), "%s: too poor" % size)
 		equal(tree.loadout.nodes, {"nest_egg": 1, "war_horn": 1} as Dictionary[String, int], "%s: one at a time" % size)
 		view.free()
 
 
-## A finger that slides moves the tree and chooses nothing.
-func _check_scroll(player: ScreenPlayer, screen: YggdrasilScreen, size: Vector2i) -> void:
-	var from: Vector2 = screen._branches.global_position + TreeBranches.place_of("second_thoughts")
-	var before: float = screen._scroll
-	player.drag(from, from + Vector2(0.0, 25.0))
-	player.play(0.2)
-	equal(screen.node, "", "%s: not a touch" % size)
-	equal(screen._scroll < before, screen._most() > 0.0, "%s: it moves only when something is hidden" % size)
-	if screen._most() > 0.0:
-		for way: int in [1, 0]:
-			var there: float = screen._scroll
-			player.tap(screen._arrows[way].get_global_rect().get_center())
-			player.play(0.6)
-			check(screen._scroll > there if way == 1 else screen._scroll < there, "%s: arrow %d" % [size, way])
-	screen._target = screen._most()
-	player.play(0.5)
+## A finger that slides moves the tree and chooses nothing, in every direction and at every
+## scale; the buttons over the tree press nothing below.
+func _check_view(player: ScreenPlayer, screen: YggdrasilScreen, size: Vector2i) -> void:
+	var view: PanZoom = screen._view
+	var whole: float = view.scale
+	equal([whole, view.offset], [1.0 if size.y > 480 else 0.75, Vector2.ZERO], "%s: all of the tree at first" % size)
+	check(screen._zoom_buttons[2].disabled, "%s: already whole" % size)
+	for scale: float in PanZoom.STEPS:
+		while view.scale < scale:
+			check(player.tap_button("zoom_in"), "%s: larger than %.2f" % [size, view.scale])
+			player.play(0.4)
+		equal(view.scale, maxf(scale, whole), "%s: a step" % size)
+		for id: String in ["second_thoughts", "nest_egg"]:
+			var button: Button = ScreenPlayer._find_button(screen, "tree/node_" + id)
+			check(minf(button.size.x, button.size.y) * view.scale >= UiKit.TOUCH, "%s: small at %.2f" % [size, view.scale])
+			var from: Vector2 = button.get_global_rect().get_center()
+			if not view.window.has_point(from):
+				continue
+			for way: Vector2 in [Vector2(0, 25), Vector2(-25, 0), Vector2(20, -20)]:
+				var before: Vector2 = view.offset
+				player.drag(from, from + way)
+				check(view.offset.distance_to(before) > 5.0, "%s at %.2f: moved by %s" % [size, view.scale, way])
+				player.play(0.6)
+				equal([screen.node, screen._tree.loadout.nodes.size()], ["", 1], "%s: nothing chosen or bought" % size)
+				from = button.get_global_rect().get_center()
+	check(screen._zoom_buttons[1].disabled and not player.tap_button("zoom_in"), "%s: nothing larger" % size)
+	check(player.tap_button("zoom_whole"), "%s: the whole tree" % size)
+	player.play(0.4)
+	equal([view.scale, view.offset, screen.node], [whole, Vector2.ZERO, ""], "%s: again as at first" % size)
 
 
 func _closed(screen: YggdrasilScreen) -> int:
@@ -140,7 +154,7 @@ func test_who_has_already_won_receives_the_difference_once() -> void:
 	equal(progress.settle(next), 0, "not twice")
 	var again: Progress = Progress.from_data(JSON.parse_string(JSON.stringify(progress.to_data())))
 	equal([again.settle(next), again.rubies], [0, 12], "nor after closing the game")
-	var older: Content = content_with({"rules.rubies.medium.won": 7})
+	var older: Content = content_with({"rules.rubies.first_victory": {"medium": 7}})
 	equal([again.settle(older), again.settle(next)], [0, 0], "nor going back to an older version")
 
 
@@ -151,8 +165,10 @@ func test_new_victories_are_paid_in_full_and_leave_nothing_to_settle() -> void:
 		for difficulty: String in Difficulty.ALL:
 			var simulation := Simulation.new(next, level, 1, {"difficulty": difficulty})
 			simulation.state.phase = SimState.PHASE_WON
+			simulation.state.vikings.clear()
+			simulation.state.gold = 0
 			progress.finish(simulation)
-	equal([progress.rubies, progress.settle(next)], [78, 0], "enough for the whole tree")
+	equal([progress.rubies, progress.settle(next)], [78, 0], "the first victories alone, half of the tree")
 
 
 func test_wrong_prizes_in_the_file() -> void:
@@ -184,7 +200,7 @@ func test_the_rune_of_heritage_is_chosen_on_the_tree() -> void:
 	(Engine.get_main_loop() as SceneTree).root.add_child(view)
 	var player := ScreenPlayer.new(view, null, 1, "", "")
 	var tree: WorldTree = player.battle.save.tree
-	player.battle.save.progress.rubies = 11
+	player.battle.save.progress.rubies = 22
 	for id: String in ["nest_egg", "second_thoughts", "laguz", "heritage"]:
 		check(tree.buy(Content.load_default(), id), id)
 	player.tap_button(tr("ui.yggdrasil"))
