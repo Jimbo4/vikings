@@ -7,28 +7,12 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-Online: **26.12.31 Castoro** (6f1b7c9). Storia in `versions.md`.
+Online: **26.12.31 Procione** (e64c984). Storia in `versions.md`.
 
-## 1. In corso: gruppo X: feedback dell'utente del 31/12/2026, precede il gruppo W
-"un primo feedback: bisogna far spawnare più mostri che stunnano le torrette, perchè altrimenti il gioco si svolge tutto all'inizio: se fai testare a QA la tattica di mettere una zattera all'inizio del percorso per colpire subito tutti i nemici, vedrà che è la più potente e va nerfata con nemici che stunnano e con mappe che hanno piu ingressi"
-
-| N. | Attività | Chi | Stato |
-|---|---|---|---|
-| X1 | Misurare la tattica "tutto all'ingresso": zattera e torri ammassate all'inizio del percorso, contro torri distribuite | QA | fatto: l'utente ha ragione (`qa/reports/m2-entrance.md`) |
-| X2 | Più nemici che stordiscono le torri: Lupetto dalle prime ondate, lupo in tutti i livelli. Con l'ultimo ululato (D-062) | DEV | pronta (14e50fe) |
-| X3 | Mappe con più ingressi (piano in fondo a `m2.md`, D-061) | DEV, ART | pronta (b09305c) |
-| X4 | Mappe 1 e 2 con rive non edificabili vicino agli ingressi: rimedio trovato da QA e approvato | DEV, ART | pronta (2dfb59e), ART aggiunge varianti di pini e montagne |
-| X9 | Valori sulle mappe corrette (D-064) | QA, DEV | approvati, DEV li inserisce |
-| X5 | Giro a schermo su mappe, ingressi e ululato | ART | fatto (2db80ef) |
-| X6 | Il segno dell'ingresso deve comparire dopo la rottura del blocco (0,8 s) | DEV | pronta |
-| X8 | Nel menù iniziale, dietro il logo, nascondere il segno del teschio e la bandierina con il numero. **Prima dell'uscita** | DEV | pronta (a28c0e8) |
-| X10 | Un numero enorme in un salvataggio rovinato vale diverso su ARM e x86 (`progress.gd`): il test ha fermato la pubblicazione su GitHub (run 52878428696) | DEV | in corso |
-| X7 | Pubblicazione come Procione: provata da GM (395ac18), da rilanciare dopo X10 | GM | in corso |
-
-## 1 bis. Gruppo Y: il bazar, feedback dell'utente del 31/12/2026
+## 1. In corso: gruppo Y: il bazar, feedback dell'utente del 31/12/2026
 "Alcuni feedback: aumenta la frequenza con cui escono zattere 1 quadretto (costo 2), quelle a 2 quadretti costano 3 e quelle a 3 quadretti costano 4. Fai che le zattere ogni round rerollano invece che quando comprate, quindi il giocatore deve scegliere se prenderle in quel round o cambiano. Oltre alle zattere in quei tre slot del "bazaar" possiamo introdurre anche altri oggetti: pozioni che danno bonus temporanei quando trascianti su una torre ad esempio. Metti il malus che ogni volta che acquisti una torre il suo costo aumenta di 1, per disincentivare lo spam delle torri più forti"
 
-Piano in fondo a `m2.md`, scelte in D-063. Esce subito dopo il gruppo X, insieme all'albero (gruppo W), con un solo giro di QA.
+Piano in fondo a `m2.md`, scelte in D-063. Esce insieme all'albero (gruppo W), con un solo giro di QA. Tutto il codice è su main, dietro `--next`.
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
@@ -40,6 +24,7 @@ Piano in fondo a `m2.md`, scelte in D-063. Esce subito dopo il gruppo X, insieme
 | Y7 | Giro a schermo | ART | fatto (33b1514) |
 | Y8 | Ritocchi alla bevuta: la freccia del potenziamento copre la bottiglia; la runa in bottiglia sparisce mentre si inclina | DEV | in corso |
 | Y9 | Prova e pubblicazione con un animale nuovo | GM | da fare |
+| Y10 | Workflow "Test" manuale su GitHub: la serie su x86 si lancia sul commit candidato prima di pubblicare | DEV | in corso |
 | Y5 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
 ## 2. Richieste dell'utente del 30/12/2026
@@ -65,6 +50,7 @@ Piano in fondo a `m2.md`, scelte in D-058. Disegni approvati. Passo 1 (le due to
 | D5 | Prova su telefoni veri: velocità, tocco, leggibilità (T-04) | serve l'utente |
 | D8 | Lastre del livello 2: farle convenire davvero (D-057), dopo il Gran Tricheco | da fare |
 | D9 | "Senza fusioni" a difficile sotto il 10% nei livelli 2 e 3 | con D6 |
+| D11 | Una partita a metà resa inutile da una versione nuova: 'Continua' porta ai livelli senza dirlo; serve una frase | da fare |
 | D10 | Audio e gioco su Safari per iPhone: finora provato solo Chrome | serve l'utente |
 | D6 | 400 partite per stile sui valori finali, prima di chiudere M2; guardare le zattere nel livello 1 a difficile (+9, ondate 14-15) | da fare |
 | D7 | Riordino di fine milestone: codice, asset e file troppo grandi | da fare |
