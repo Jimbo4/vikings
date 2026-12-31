@@ -343,8 +343,12 @@ func _show_event(event: Dictionary) -> void:
 				_field.terrain.refresh()
 		"bazaar_changed":
 			raft_turns.clear()
-			if placement != null and placement.is_potion() or chosen != null and (chosen.is_raft() or chosen.is_potion()):
-				cancel()
+			# What is in the hand is no longer on sale: something else would be paid.
+			_touches.let_go_of_goods()
+			for piece: Placement in [placement, chosen]:
+				if piece != null and piece.is_on_sale():
+					cancel()
+					break
 			_panels.home.change_places()
 		"ice_cracking":
 			notify(tr("ui.ice_cracking"))

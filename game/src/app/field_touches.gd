@@ -25,6 +25,12 @@ func hold(piece: Placement) -> void:
 	_held = piece
 
 
+## The bazaar has changed under the finger.
+func let_go_of_goods() -> void:
+	if _held != null and _held.is_on_sale():
+		_held = null
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _battle.placement != null:
 		_battle.cancel()

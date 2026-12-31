@@ -62,6 +62,11 @@ static func for_potion(new_simulation: Simulation) -> Placement:
 	return placement
 
 
+## It comes from the bazaar, which changes.
+func is_on_sale() -> bool:
+	return is_raft() or is_potion()
+
+
 ## Centre of the raft from its origin, in cells.
 func middle() -> Vector2:
 	var sum := Vector2.ZERO

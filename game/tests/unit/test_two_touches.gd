@@ -88,6 +88,38 @@ func test_a_raft_turns_from_the_second_touch() -> void:
 	_close()
 
 
+## The bazaar can change under the finger: nobody pays for what they have not chosen.
+func test_a_new_bazaar_takes_away_what_is_in_the_hand() -> void:
+	_open()
+	var s: SimState = _battle.simulation.state
+	var gold: int = s.gold
+	for step: String in ["pressed", "dragged", "chosen"]:
+		s.rafts.assign(["trio", "single", "square"])
+		s.potion = {}
+		_player.play(0.5)
+		var card: Vector2 = _battle.place_of(Placement.for_raft(_battle.simulation, 0))
+		var goal: Vector2 = _battle.layout.to_canvas(SimGrid.center(Placement.for_raft(_battle.simulation, 0).open_cells()[0]))
+		match step:
+			"pressed":
+				_player.press(card, true)
+			"dragged":
+				_player.hold(card, goal)
+				check(_battle.placement != null, "in the hand")
+			"chosen":
+				_player.tap(card)
+				check(_battle.chosen != null, "chosen")
+		s.rafts.assign(["", "duo", "square"])
+		s.emit("bazaar_changed")
+		_battle._handle_events()
+		_player.play(0.1)
+		if step != "chosen":
+			_player.press(goal if step == "dragged" else card, false)
+			_player.play(0.1)
+		check(_battle.placement == null and _battle.chosen == null, step + ": let go")
+		equal([s.rafts_bought, s.gold], [0, gold], step + ": nothing is paid")
+	_close()
+
+
 ## Frame and turn of each place of the bazaar.
 func _signs() -> Array:
 	return _battle._panels.home._places.map(func(place: BazaarPlace) -> Array: return [place._frame.visible, place._turn.visible])
