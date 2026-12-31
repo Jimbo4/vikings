@@ -44,15 +44,18 @@
 
 - Gruppo X: `qa/reports/m2-group-x.md`, mappe 1 e 2 corrette e valori nuovi. Il bot conosce gli ingressi; stile nuovo `confluence`.
 - Gruppi W e Y: `qa/reports/m2-group-wy.md`. Il bot compra pozioni e conosce Ragnarok e il Piccolo kraken. `balance.py` controlla le soglie di D-062; `real_launch.gd` funziona anche con `--headless`, senza immagini.
+- Gruppo AA, punto 1: `qa/reports/m2-group-aa.md`. Boss di Bradipo, medio (D-069), difficile (D-068) e Laguz misurati; valori approvati.
 
 ## In corso
 Niente.
 
 ## Prossimo passo
-- [ ] Se GM approva la spinta che aspetta invece di perdersi (proposta di DEV, numeri in `docs/progress/dev.md`): rimisurare Laguz sulle torri veloci (Arciere, Quercia, Braciere, Piccolo kraken) e il difficile con 25 rubini. `rune_lab.gd` misura solo il primo grado: aggiungere gli altri, e la scelta di torre e rune, perché completo è troppo lento.
+- [ ] Gruppo AA, punti 2-4 in un giro solo, quando GM avvisa: riepilogo dei rubini, prezzi dell'albero (quanti rubini si hanno davvero a ogni difficoltà), battaglia libera, e di nuovo il difficile. Prima: il bot deve comprare zattere anche con i nemici in campo (codice `enemy_in_the_way`); provare se conviene far girare le barche avanti e indietro posando e togliendo zattere.
+- [ ] Traguardi in `qa/balance.py` da aggiornare a D-068 e D-069: difficile con 25 rubini, inesperto 20-35%, esperto 80-95%.
 - [ ] Prima di chiudere la milestone: 400 partite per stile sui valori finali, compresi `no_fusions` e `mono_` a difficile, l'inesperto a difficile nel livello 2 e Yggdrasil con la forma nuova.
 
 ## Da sapere
+- Il bot esperto gioca molto meglio di una persona (D-068): il difficile si giudica con l'inesperto. Prima di abbassare la vita di tutto, guardare in quali ondate si perde.
 - Le prove lunghe si fanno su una copia di `game/` e `qa/`, e si avvisa DEV: falsano le sue misure di prestazioni.
 - Il bot valuta le zattere anche come posto per una torre. La torre iniziale è sempre ammessa finché non se ne sblocca una dello stile: `mono_catapult` comincia con i Lancieri.
 - Il bot può crollare per un cambio di apertura: un salto grande va controllato con le mosse (`--history`) prima di crederci.
