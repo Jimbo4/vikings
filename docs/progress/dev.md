@@ -53,12 +53,13 @@
 
 **Fatto, gruppo AC:** tutorial giocato su `main` (650f35c), con serie e tre avvii veri; approvato da GM, esce con Riccio. Struttura nel README di `game/`.
 
-**In corso, gruppo AD** (accessibilità, `docs/m2.md`):
-1. [x] Posa con due tocchi: online come Elefante Rosa. Due partite vere con soli tocchi singoli, vinte. Se il bazar cambia, zattera o pozione in mano tornano via senza spendere (`FieldTouches.let_go_of_goods`).
-2. [x] Testo grande e danno forte con "!" (`DamageNumbers`): su `main`, escono con Koala Blu. Struttura nel README di `game/`.
-3. [ ] Daltonismo: gli altri tre disegni li esporta ART e sostituiscono file che ci sono già, nel codice non resta nulla.
+**Fatto, gruppo AD** (accessibilità, `docs/m2.md`):
+1. [x] Posa con due tocchi: online come Elefante Rosa. Se il bazar cambia, zattera o pozione in mano tornano via senza spendere (`FieldTouches.let_go_of_goods`).
+2. [x] Testo grande e danno forte con "!" (`DamageNumbers`). Struttura nel README di `game/`.
+3. [x] Daltonismo: disegni di ART, guardati nel gioco. Le gocce del sanguinamento si notano poco sulle vele rosse.
+Candidato di Koala Blu: 3b569e7, con serie, x86 e una partita vera di soli tocchi singoli col testo grande a 270x480.
 
-**Prossimo passo:** quando ART ha esportato, guardare caselle vietate, sanguinamento e vapore bollente nel gioco, poi un avvio vero con il testo grande, serie, x86 e messaggio a GM per Koala Blu.
+**Prossimo passo:** aspettare GM.
 
 **Velocità** (`tools/bench.gd`, sul Mac, velocità doppia, circa 265 colpi, torri su ogni casella): 80 nemici 14,8 ms a fotogramma, 80 nemici tutti élite 17,3 ms (oltre i 16,7 dei 60 fps), 30 élite e 100 colpi 6,2 ms. In partita c'è un'élite per ondata, tre con Berkano.
 
@@ -69,6 +70,7 @@
 **Non provato:** telefono vero, suoni nuovi (nessuno li ha ascoltati), Guardiano girato a sinistra con la torre a bordo.
 
 **Da sapere:**
+- Prove a tocchi sugli schermi bassi: il centro della riva cade nell'area del pulsante della velocità, che sporge di 13 px sopra il pannello. Per annullare toccare la riva a sinistra.
 - Prove audio in Chrome su questo Mac: il servizio audio è bloccato e il contesto resta `suspended`; serve `--disable-audio-output`, che usa un'uscita finta.
 - Lastre (D-052): zattere con un conto di ondate (`SimState.slabs`, `SimIce`), regole nel README di `game/`. Scelta mia: Isa ferma il conto solo finché la lastra è intera, altrimenti disegnarla su una torre sott'acqua la terrebbe lì per sempre. Su una lastra sciolta non si costruisce.
 - Colore delle rune: `RuneColours` legge `assets/runes.json` (tinta e aura delle élite, luce della runa che cade). Niente shader: `SpriteSheet.find_shape` dà la sagoma bianca e `find_filling` la stessa senza inchiostro per il velo (idea di ART): 14 disegni, solo per le élite (`EnemyPainter._draw_body`). Costo con 80 nemici da misurare nella prova finale.
