@@ -10,6 +10,7 @@ uv run pix scene world_spring         # schermata finta, 5x
 uv run pix scene world_spring --scale 8 --crop 0 285 216 455
 uv run pix scene shots                # come si sommano i colpi; `battle` élite, `title` logo
 uv run pix compare world_spring --rev dbcd13c  # la scena com'era accanto a com'è
+uv run pix sight battle ~/shot.png --shrink 4  # scene o schermate viste con i tre tipi di daltonismo (U-04)
 uv run pix symbols                    # simboli dritti, specchiati e ruotati (D-006)
 uv run pix build                      # controlla ed esporta in game/assets, font compresi
 uv run pix build ui fonts             # solo alcune categorie

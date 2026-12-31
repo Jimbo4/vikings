@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from pix import ART, SCENES, export, font, lint, palette, scene, sprite
+from pix import ART, SCENES, export, font, lint, palette, scene, sight, sprite
 from pix.canvas import Canvas
 from pix.gen import heights, slabs
 from pix.world import World
@@ -119,12 +119,25 @@ class FontTest(unittest.TestCase):
         shown = [re.sub(r"\{\w+\}", "0", cell) for cell in cells]  # the game puts a number in place of {damage_factor}
         used = {ch for cell in shown for ch in cell} - {"\n"}
         self.assertEqual(used - set(font.glyphs("skald")), set())
+        self.assertEqual(set(font.glyphs("skald")), set(font.glyphs("skald_large")))
         self.assertEqual({ch.upper() for ch in used} - set(font.glyphs("saga")), set())
 
     def test_exported_fonts_are_reproducible(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             for one, two in zip(export.fonts(Path(a)), export.fonts(Path(b))):
                 self.assertEqual(one.read_bytes(), two.read_bytes(), one.name)
+
+
+class SightTest(unittest.TestCase):
+    def test_greys_stay_and_red_loses_its_colour(self):
+        for kind in sight.KINDS:
+            self.assertTrue(all(abs(v - 128) <= 2 for v in sight.seen((128, 128, 128), kind)), kind)
+        red, green, _ = sight.seen((220, 40, 40), "deuteranopia")
+        self.assertLess(red - green, 60)
+
+    def test_a_sheet_has_the_picture_and_every_kind(self):
+        sheet = sight.sheet([Image.new("RGB", (10, 5), "red")])
+        self.assertEqual(sheet.size, (16 * 4, 16 + 11))
 
 
 class LintTest(unittest.TestCase):

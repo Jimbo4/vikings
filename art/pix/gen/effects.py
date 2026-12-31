@@ -136,14 +136,28 @@ def arc(length: int = 24, steps: int = 4, fps: int = 14):
     return _strip(frames, fps, loop=True)
 
 
-def cloud(ramp: str, puffs: list[list[float]], size: int = 30, steps: int = 6, fps: int = 6):
-    """Looping steam: a few large puffs that swell and drift. Each one is x, y, radius."""
-    frames = []
+FLAME = """
+...ii...
+..iiii..
+.iiyyii.
+iiyyyyii
+iiyyyyii
+.iiiiii.
+"""
+
+
+def cloud(ramp: str, puffs: list[list[float]], size: int = 30, steps: int = 6, fps: int = 6, flames: tuple = ()):
+    """Looping steam: a few large puffs that swell and drift. Each one is x, y, radius. `flames`
+    are the corners of the small fires under it."""
+    fire, frames = Canvas.from_text(FLAME).outlined("r"), []
     for step in range(steps):
         c, turn = Canvas(size, size), step / steps * math.tau
         _puffs(c, [(x + math.sin(turn + i * 2.1) * 1.5, y + math.cos(turn + i * 1.7) * 1.5,
                     r * (.9 + .15 * math.sin(turn + i * 1.3))) for i, (x, y, r) in enumerate(puffs)], ramp)
-        frames.append(c.cleaned())
+        c = c.cleaned()
+        for i, (x, y) in enumerate(flames):
+            c.blit(fire.flipped() if (step // 2 + i) % 2 else fire, x, y)
+        frames.append(c)
     return _strip(frames, fps, loop=True)
 
 

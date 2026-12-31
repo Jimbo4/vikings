@@ -1,22 +1,28 @@
-"""Bitmap fonts from text files: `saga` for titles and numbers, `skald` for sentences."""
+"""Bitmap fonts from text files: `saga` for titles and numbers, `skald` for sentences,
+`skald_large` for the same sentences in bigger text."""
 from functools import cache
 
 from . import ART
 from .canvas import Canvas
 
-NAMES = ("saga", "skald")
 ABOVE = 3  # rows over the cap line, for accents on capitals
-BELOW = 2  # rows under the baseline
-CAP = 7
-HEIGHT = ABOVE + CAP + BELOW
+CAPS = {"saga": 7, "skald": 7, "skald_large": 10}
+BELOW = {"saga": 2, "skald": 2, "skald_large": 3}  # rows under the baseline
+NAMES = ("saga", "skald")  # those that the game has
 ACCENTS = {"grave": ["#.", ".#"], "acute": [".#", "#."], "dots": ["#.#", "..."], "ring": [".#.", "#.#", ".#."]}
 
 
-def _accented(base: list[str], letter: str, accent: str) -> list[str]:
+def height(name: str) -> int:
+    return ABOVE + CAPS[name] + BELOW[name]
+
+
+def _accented(base: list[str], letter: str, accent: str, is_large: bool) -> list[str]:
     w, rows = len(base[0]), [["."] * len(base[0]) for _ in range(ABOVE)] + [list(r) for r in base]
     mark = ACCENTS[accent]
+    if is_large:  # as thick as its stems
+        mark = [row.replace("#", "##")[:5] if accent == "dots" else "".join("#" if "#" in (row + ".")[max(i - 1, 0):i + 1] else "." for i in range(len(row) + 1)) for row in mark]
     if letter == "i":
-        rows[ABOVE] = ["."] * w  # the accent replaces the dot
+        rows[ABOVE:ABOVE + 1 + is_large] = [["."] * w] * (1 + is_large)  # the accent replaces the dot
     if w < len(mark[0]):
         rows = [["."] * (len(mark[0]) - w) + r for r in rows]
         w = len(mark[0])
@@ -30,7 +36,7 @@ def _accented(base: list[str], letter: str, accent: str) -> list[str]:
 
 @cache
 def glyphs(name: str = "saga") -> dict[str, list[str]]:
-    """Rows of every glyph, HEIGHT each, from the tallest accent to the lowest descender."""
+    """Rows of every glyph, `height` each, from the tallest accent to the lowest descender."""
     out, current, built = {}, None, []
     for line in (ART / "fonts" / f"{name}.txt").read_text().splitlines():
         if line.startswith("= "):
@@ -39,9 +45,10 @@ def glyphs(name: str = "saga") -> dict[str, list[str]]:
             built.append(line.split()[1:])
         elif line and not line.startswith(";"):
             current.append(line)
-    accented = {letter: _accented(out[base], base, accent) for letter, base, accent in built}
+    accented = {letter: _accented(out[base], base, accent, CAPS[name] > 7) for letter, base, accent in built}
     out = {ch: ["." * len(rows[0])] * ABOVE + rows for ch, rows in out.items()} | accented
-    return {ch: (rows + ["." * len(rows[0])] * HEIGHT)[:HEIGHT] for ch, rows in out.items()}
+    tall = height(name)
+    return {ch: (rows + ["." * len(rows[0])] * tall)[:tall] for ch, rows in out.items()}
 
 
 def text(string: str, colour: str = "6", outline: str | None = "K", spacing: int = 1, name: str = "saga") -> Canvas:
@@ -50,7 +57,7 @@ def text(string: str, colour: str = "6", outline: str | None = "K", spacing: int
     if missing := set(string) - set(table):
         raise ValueError(f"font {name} has no glyph for {sorted(missing)}")
     width = sum(len(table[ch][0]) + spacing for ch in string) - spacing
-    c, x = Canvas(width, HEIGHT), 0
+    c, x = Canvas(width, height(name)), 0
     for ch in string:
         for y, row in enumerate(table[ch]):
             for dx, bit in enumerate(row):

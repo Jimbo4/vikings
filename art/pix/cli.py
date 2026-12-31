@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import ART, ASSETS, BUILD, SCENES, export, lint, preview, scene, sprite
+from . import ART, ASSETS, BUILD, SCENES, export, lint, preview, scene, sight, sprite
 
 
 def _load(ids: list[str]) -> list[sprite.Sprite]:
@@ -101,6 +101,17 @@ def cmd_compare(a) -> int:
     return 0
 
 
+def cmd_sight(a) -> int:
+    images = []
+    for name in a.pictures:
+        img = Image.open(name) if name.endswith(".png") else scene.render(SCENES / f"{name}.toml")
+        images.append(img.resize((img.width // a.shrink, img.height // a.shrink), Image.NEAREST))
+    if a.crop:
+        images = [img.crop(tuple(a.crop)) for img in images]
+    _save(sight.sheet(images, a.scale), Path(a.out) if a.out else BUILD / "sight.png")
+    return 0
+
+
 def cmd_symbols(a) -> int:
     found = [sprite.load(p) for p in sprite.all_paths() if p.parent.name.startswith("runes") or p.parent.name == "bindrunes"]
     _save(preview.symbols(found), BUILD / "symbols.png")
@@ -142,6 +153,12 @@ def main() -> None:
     q.add_argument("name")
     q.add_argument("--rev", default="4259184", help="revision of the old version (default: first approved style)")
     q.add_argument("--scale", type=int, default=3)
+    q = add("sight", cmd_sight, "scenes or PNG screenshots as the three kinds of colour blindness see them", ids=False)
+    q.add_argument("pictures", nargs="+", help="names of scenes, or paths that end in .png")
+    q.add_argument("--shrink", type=int, default=1, help="4 for a screenshot of the game 1080 pixels wide")
+    q.add_argument("--scale", type=int, default=2)
+    q.add_argument("--crop", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"), help="after shrinking")
+    q.add_argument("--out", help="another output file")
     add("symbols", cmd_symbols, "runes and bindrunes upright, mirrored and rotated", ids=False)
     add("palette", cmd_palette, "palette swatches", ids=False)
 

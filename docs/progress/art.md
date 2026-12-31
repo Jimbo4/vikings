@@ -141,3 +141,8 @@
     - [x] Tavola approvata da GM, due frasi cambiate; `hand` e `hint_corner` esportati, misure mandate a DEV.
     - [x] Cinque momenti guardati nel gioco (bbafa53) a 270x480 e 270x585, dito e mouse: a posto. Nuova `ui/hand_small` per "Rivedi il tutorial" nella pausa (il libro è già l'Edda perduta); scene `panel_pause*` con la riga nuova.
     - [x] Riguardate nel gioco le due correzioni di DEV (90a6526): mano intera sulla carta della torre a 270x480, `hand_small` nella pausa. Gruppo AC finito per ART.
+17. [ ] **Gruppo AD, accessibilità (fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
+    - [x] Comando `pix sight`: una scena o una schermata come la vedono i tre tipi di daltonismo.
+    - [x] Tavola mandata a GM: `art/build/sheet_ad_1..4.png` (carta scelta, testo grande, daltonismo, inverno e vulcano). Le misure del testo grande sono in `STYLE.md`.
+    - [ ] **Prossimo passo, dopo l'approvazione:** `git mv` di `sprites/next/{ui,effects}` in `sprites/`, `skald_large` in `font.NAMES`, `pix build`, poi avvisare DEV.
+    - Bozze: `cell_no` con croce bianca, `card_chosen`, `turn`, `tower_mark`, `status_bleeding` con riflesso, `zone_boiling_steam` con fiammelle.

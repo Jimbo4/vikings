@@ -19,6 +19,7 @@ LISTS = {"object", "ground", "effect", "ui", "rafts"}
 SHOT_ORDER = ["ansuz", "laguz", "raidho", "kenaz", "isa", "thurisaz", "body", "hagalaz", "uruz"]
 FAN = 22  # degrees
 DIM = .35  # opacity of a tower that costs too much
+LINES = {"skald_large": 16}  # rows from one line of text to the next, 10 for the other fonts
 
 
 @cache
@@ -242,7 +243,7 @@ class Scene:
                     big = u.get("scale", 1)  # whole multiples, for titles only
                     x -= {"left": 0, "centre": c.w * big // 2, "right": c.w * big}[u.get("align", "left")]
                     img = c.to_image()
-                    self.paste(img.resize((c.w * big, c.h * big), Image.NEAREST), x, y - font.ABOVE * big + k * 10 * big)
+                    self.paste(img.resize((c.w * big, c.h * big), Image.NEAREST), x, y - font.ABOVE * big + k * LINES.get(name, 10) * big)
             elif "bar" in u:
                 x, y, w, h = u["rect"]
                 c = Canvas(w, h)

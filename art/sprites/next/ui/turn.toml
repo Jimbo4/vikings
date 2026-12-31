@@ -1,0 +1,17 @@
+# On the card of the chosen raft: another touch turns it.
+size = [11, 11]
+pivot = [5, 5]
+[parts.p]
+grid = """
+...yyy..y
+..yyyyyyy
+.yy...yyy
+yy...yyyy
+yy.......
+yy.....yy
+.yy...yy.
+..yyyyy..
+...yyy...
+"""
+[animations.idle]
+frames = [[["p", 1, 1]]]

@@ -1,0 +1,32 @@
+# Over a bleeding enemy: heavy drops that fall one after the other; pivot on its waterline.
+size = [30, 26]
+pivot = [15, 22]
+[parts.drop]
+grid = """
+..rr..
+..rr..
+.rrrr.
+r66rrr
+r66rrr
+.rrrr.
+"""
+[parts.small]
+grid = """
+.rr.
+66rr
+66rr
+.rr.
+"""
+[parts.flat]
+grid = """
+.rrrrrr.
+rrrrrrrr
+"""
+[animations.loop]
+fps = 7
+frames = [
+  [["drop", 5, 4], ["small", 20, 14]],
+  [["drop", 5, 9], ["flat", 18, 20]],
+  [["drop", 5, 14], ["drop", 19, 3]],
+  [["flat", 4, 20], ["drop", 19, 8]],
+]

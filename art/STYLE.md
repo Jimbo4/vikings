@@ -148,6 +148,14 @@ Minimale (D-021). Riferimento: le scene `panel`, `panel_tower` e `panel_pause`, 
 - **Quote:** `layer_water`, `layer_air`, `layer_deep`, larghe 9 px, una ogni 11.
 - **Ratatoskr:** `tree/ratatoskr`, `talk` mentre appare il testo. Effetto in `6`, battuta in `q`.
 - **Caratteri:** `fonts/saga` per titoli e numeri (solo maiuscole: passare il testo in maiuscolo), `fonts/skald` per le frasi. Sempre a dimensione 12 o multipli interi. `_outline` ha già il contorno `ink`; la versione liscia serve sul bianco del fumetto.
+- **Testo grande** (U-05): `skald_large`, dimensione 16, maiuscole di 10 px e aste da 2 px. Vale per ogni paragrafo: vignette, avvisi, descrizioni, riepilogo. Titoli, numeri in `saga`, pulsanti, tabelle dell'Edda e righe della torre costruita restano com'erano. Misure a 270x480, provate in italiano e inglese:
+  - riga di 16 px al posto di 12, stessi rientri e stesse larghezze;
+  - vignetta: larghezza massima x1,25, mai oltre i bordi (con la freccia 14 px in meno);
+  - pannello delle carte: se il testo non ci sta sale sulla riva, come quello della torre (al massimo 34 px), insieme alla X; i numeri delle rune vanno a capo in 196 px;
+  - fusione scoperta: la finestra cresce di quanto cresce il testo;
+  - riepilogo: icona a x 34, quantità a 48, regola a 90 e 2 px più su; righe sempre ogni 18 px;
+  - Edda: righe delle tabelle ogni 14 px (17), "La vita cresce" 16 (20); la scena si abbassa di quanto manca, al massimo 64 px (Gran Tricheco).
+- **Mai solo il colore** (U-04): `uv run pix sight` prima di approvare un segno nuovo. Vietato = croce bianca, scelto = cornice, forte = "!", bollente = fiammelle.
 - **Fumetto:** `ui/plane` senza tinta, `ui/tail` sotto, testo `skald` color `K`.
 - Aree da toccare di almeno 31x31 px (base 270 px) anche quando il simbolo è più piccolo.
 - I tre colpi di Berkano partono già aperti: 22 gradi e almeno 34 px dalla torre, così si contano.

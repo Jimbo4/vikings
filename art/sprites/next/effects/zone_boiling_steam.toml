@@ -1,0 +1,10 @@
+# Zone boiling_steam (loyly): warm steam over small flames, so that it is not only its colour
+# that tells it from zone_steam (U-04).
+generator = "effects.cloud"
+pivot = [19, 19]
+[params]
+ramp = "6i"
+puffs = [[9, 17, 5.5], [17, 9, 7], [28, 13, 6.5], [18, 21, 6.5], [30, 21, 4.5]]
+flames = [[5, 28], [15, 30], [25, 28]]
+size = 38
+fps = 8

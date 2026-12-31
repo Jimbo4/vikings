@@ -82,8 +82,8 @@ def _font(path: Path, name: str, edge: int, width: int = 128) -> list[Path]:
     for img, left, top in drawn:
         page.paste(img, (left, top))
     page.save(path.with_suffix(".png"), optimize=True)
-    head = [f'info face="{name}" size={font.HEIGHT} bold=0 italic=0 unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=0,0',
-            f"common lineHeight={font.HEIGHT} base={font.ABOVE + font.CAP} scaleW={page.width} scaleH={page.height} pages=1 packed=0",
+    head = [f'info face="{name}" size={font.height(name)} bold=0 italic=0 unicode=1 stretchH=100 smooth=0 aa=1 padding=0,0,0,0 spacing=0,0',
+            f"common lineHeight={font.height(name)} base={font.ABOVE + font.CAPS[name]} scaleW={page.width} scaleH={page.height} pages=1 packed=0",
             f'page id=0 file="{path.name}.png"', f"chars count={len(rows)}"]
     path.with_suffix(".fnt").write_text("\n".join(head + rows) + "\n")
     return [path.with_suffix(".png"), path.with_suffix(".fnt")]
