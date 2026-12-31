@@ -16,3 +16,4 @@ Registro di ciò che è uscito su https://jimbo4.github.io/vikings/ (D-059). Lo 
 | **26.12.31 Scoiattolo** | f3ba54b | Bazar con posti che cambiano a ogni round e quattro pozioni, torri uguali sempre più care, Yggdrasil a forma d'albero, Ragnarok, piccolo kraken, difficile ritarato sui talenti |
 | **26.12.31 Lontra** | 4f611ae | La prima mossa è libera: zattere e lastre anche senza torri |
 | **26.12.31 Bradipo** | 0d956a2 | Boss con il 25% di vita in meno rispetto a Procione e 20% più lenti; le spinte non si perdono più |
+| **26.12.31 Volpe** | 98adb3d | Difficile molto più abbordabile, nemici comuni del medio più robusti a fine partita, in battaglia si compra e si fa tutto, novità toccando il nome della versione |

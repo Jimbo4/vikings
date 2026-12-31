@@ -14,9 +14,9 @@
 
 **Fatto:** suoni nuovi online (26.12.30-e926c66). Rapporto di QA sul gruppo G accettato (D-047).
 
-**In corso:** online la versione **26.12.31 Lontra** (4f611ae), controllata sul sito. Gruppo AA dal feedback dell'utente su Procione (D-067): prima **Bradipo** (boss al 75% della vita di Procione e più lenti, spinte), poi battaglia libera, riepilogo dei rubini, albero navigabile.
+**In corso:** online la versione **26.12.31 Volpe** (98adb3d), controllata sul sito. Su main c'è già **Gufo**: riepilogo dei rubini, albero navigabile, prezzi dei nodi al doppio (150), ritocco del difficile nel livello 2.
 
-**Prossimo passo:** risultato breve di QA su Bradipo, prova di GM a medio, pubblicazione; approvare la tavola di ART. Se un agente non dà notizie per più di mezz'ora, guardare il suo schermo: il 31/12 QA è rimasta ferma cinque ore su un'attesa sbagliata.
+**Prossimo passo:** giro unico di QA (prezzi, difficile al primo arrivo e ondate in cui si perde, battaglia libera, rubini accumulati apposta); decidere i prezzi; candidato di DEV con x86; prova di GM; pubblicare Gufo. Aspetto dall'utente: se "+1 alla volta" riguardava i potenziamenti, a che ondata perde a difficile e con quanti talenti. Se un agente non dà notizie per più di mezz'ora, guardare il suo schermo.
 
 **Lista completa di ciò che resta da fare: `docs/backlog.md`.** Dopo il gruppo U vengono V (nemici e boss finali) e W (Yggdrasil e torri nuove), poi D.
 

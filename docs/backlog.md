@@ -7,7 +7,7 @@
 
 Stati: `da fare`, `in corso`, `pronta` (su main, non ancora online), `da decidere`.
 
-Online: **26.12.31 Bradipo** (0d956a2). Storia in `versions.md`.
+Online: **26.12.31 Volpe** (98adb3d). Storia in `versions.md`.
 
 ## 1. In corso
 | N. | Attività | Chi | Stato |
@@ -27,7 +27,6 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AA3 | In battaglia si compra e si fa tutto, zattere comprese | DEV | da fare |
 | AA4 | Riepilogo dei rubini a fine livello e nuova economia di Yggdrasil | DEV, ART, QA | su main (4db0655); QA misura i prezzi, poi esce come "Gufo" |
 | AA5 | Yggdrasil: si trascina in ogni direzione e si ingrandisce | DEV, ART | su main (4db0655); QA misura i prezzi, poi esce come "Gufo" |
 | AA6 | Prezzo delle torri +1 alla volta: è già così da Scoiattolo (in Procione era fisso). Da chiarire con l'utente se intendeva i potenziamenti | GM | da decidere |
@@ -39,10 +38,8 @@ Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
 
 | N. | Attività | Chi | Stato |
 |---|---|---|---|
-| AB1 | Difficile: vita 2.2 / 2.0 / 1.5 e ondate più leggere dove si perdeva di colpo (D-070). Medio: nemici comuni di fine partita più robusti (D-069). Esce come "Volpe" | DEV, GM | in corso |
-| AB2 | Popup con le novità toccando il nome della versione; testi di GM in `game/changelog.json` | DEV | in corso |
 | AB3 | Rimisurare il difficile con la battaglia libera e la nuova economia, insieme al giro di AA | QA | da fare |
-| AB5 | Difficile, livello 2: ritocco di D-072 | DEV | in corso, esce con Gufo |
+| AB5 | Difficile, livello 2: ritocco di D-072 | DEV | su main (8785996), esce con Gufo |
 
 ## 2. Già previste
 | N. | Attività | Stato |
