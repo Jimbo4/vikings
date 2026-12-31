@@ -1,0 +1,70 @@
+# Group X: mouths of the fjord that open, and the wolf cub. Names follow the events of the game.
+
+[entry_opened]
+about = "A mouth of the fjord gives way: a crack, blocks that tumble, then water rushing in"
+kind = "event"
+longest = 1.4
+[[entry_opened.layer]]
+wave = "noise"
+low = [5200, 1200]
+high = 500
+decay = 0.12
+[[entry_opened.layer]]
+wave = "triangle"
+notes = [[330, 150], [280, 130], [360, 160], [240, 110]]
+fm = [1.4, 1.2]
+at = 0.12
+step = 0.11
+volume = 0.9
+decay = 0.12
+[[entry_opened.layer]]
+wave = "noise"
+low = [700, 3400]
+high = [200, 500]
+at = 0.4
+volume = 0.8
+attack = 0.15
+hold = 0.12
+decay = 0.5
+
+[howl]
+about = "The wolf cub tries a big howl: a small voice that climbs, cracks at the top and squeaks"
+kind = "act"
+longest = 1.0
+[[howl.layer]]
+wave = "triangle"
+freq = [520, 900]
+fm = [0.5, 0.5]
+vibrato = [7, 0.03]
+low = 3200
+attack = 0.05
+hold = 0.14
+decay = 0.08
+[[howl.layer]]
+wave = "triangle"
+freq = [1180, 760]
+fm = [0.5, 0.5]
+vibrato = [11, 0.06]
+low = 3200
+at = 0.25
+volume = 0.85
+attack = 0.02
+hold = 0.12
+decay = 0.3
+
+[kill_wolf_cub]
+about = "A puzzled yip, a smaller one, then the glasses go plop"
+kind = "act"
+[[kill_wolf_cub.layer]]
+wave = "triangle"
+notes = [[700, 980], [820, 520]]
+fm = [0.5, 0.8]
+low = 3000
+step = 0.13
+decay = 0.1
+[[kill_wolf_cub.layer]]
+wave = "sine"
+notes = [[340, 680]]
+at = 0.34
+volume = 0.7
+decay = 0.1

@@ -376,6 +376,27 @@
     "gap": 0.3,
     "voices": 1
   },
+  "entry_opened": {
+    "files": [
+      "entry_opened.wav"
+    ],
+    "gap": 0.3,
+    "voices": 1
+  },
+  "howl": {
+    "files": [
+      "howl.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
+  "kill_wolf_cub": {
+    "files": [
+      "kill_wolf_cub.wav"
+    ],
+    "gap": 0.08,
+    "voices": 3
+  },
   "fire_spearman": {
     "files": [
       "fire_spearman_1.wav",

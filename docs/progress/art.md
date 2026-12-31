@@ -116,6 +116,6 @@
     - [x] Tre mappe proposte a DEV (scene `mouths_spring|winter|volcano`); le griglie definitive le decide DEV con `tools/straits.gd`: se cambiano, rifare le scene.
     - [x] Ingresso chiuso nei tre mondi (`<mondo>/gate`: `closed`, `open`, 0,8 s) e segno `effects/mouth_mark` (`down`, `side` da sinistra, specchiato per la destra).
     - [x] Lupetto `enemies/wolf_cub` (`down`, `side`, `up`, `pose` di 1 s), ritratto `ui/enemy_wolf_cub`, onda `effects/howl_wave` da 48 px.
-    - [ ] Tavola mandata a GM (`art/build/sheet_x.png`): aspettare il sì.
-    - [ ] Suoni: ululato (nome dell'evento da concordare con DEV), `kill_wolf_cub`, apertura dell'ingresso.
-    - [ ] Dopo il sì: `git mv` da `sprites/next`, togliere `next = true` dalle scene, esportare, avvisare DEV.
+    - [x] Tavola approvata da GM senza correzioni; sì alla bandierina `ui/wave` con il numero dell'ondata sotto l'ingresso chiuso (la mette DEV).
+    - [x] Suoni in `sounds/mouths.toml`: `entry_opened`, `howl`, `kill_wolf_cub`. Esportato tutto.
+    - [ ] Quando DEV mette su main le mappe definitive: rifare le griglie delle scene `mouths_*` e guardare le bocche nel gioco.

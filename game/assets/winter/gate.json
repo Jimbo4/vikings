@@ -1,0 +1,24 @@
+{
+  "frame": [
+    56,
+    60
+  ],
+  "pivot": [
+    28,
+    32
+  ],
+  "animations": {
+    "closed": {
+      "from": 0,
+      "count": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "open": {
+      "from": 1,
+      "count": 8,
+      "fps": 10,
+      "loop": false
+    }
+  }
+}
