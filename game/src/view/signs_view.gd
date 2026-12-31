@@ -20,6 +20,8 @@ const OPENING_NUMBER := Vector2(9.0, 4.0)
 ## An arrow over the towers that the gold in hand can upgrade: the player has time to look
 ## at it. It moves also while the game is paused.
 var shows_upgrades := false
+## Not behind the logo.
+var shows_openings := true
 var real_clock: float = 0.0
 var numbers := DamageNumbers.new()
 
@@ -46,7 +48,8 @@ func _draw() -> void:
 			_draw_health(enemy)
 		if enemy.elite != "":
 			SpriteSheet.find("runes/" + enemy.elite).draw(self, 0, _head_of(enemy) - Vector2(0.0, RUNE_GAP))
-	_draw_openings()
+	if shows_openings:
+		_draw_openings()
 	if shows_upgrades:
 		_draw_upgrades()
 	numbers.draw(self, motion.layout, motion.clock)

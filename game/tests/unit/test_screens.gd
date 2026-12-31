@@ -51,6 +51,8 @@ func _finish(vikings: int) -> void:
 func test_from_the_title_to_the_next_difficulty() -> void:
 	_open()
 	check(_battle._cover is TitleScreen, "the title comes first")
+	_player.play(0.1)
+	check(_battle._field.actors.entries.is_empty() and not _battle._field.actors.signs.shows_openings, "no signs behind the logo")
 	check(not _player.tap_button(tr("ui.continue")), "nothing to continue")
 	_tap(tr("ui.levels"))
 	_tap("level_medium")
