@@ -211,7 +211,7 @@
         { "wave": 12, "enemy": "fire_ship", "boss": true, "hp_factor": 68.7 },
         { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 83.3 },
         { "wave": 17, "enemy": "flagship", "boss": true, "hp_factor": 97.7 },
-        { "wave": 20, "enemy": "king_beaver", "boss": true, "hp_factor": 35 }
+        { "wave": 20, "enemy": "king_beaver", "boss": true, "hp_factor": 20 }
       ]
     },
     "hard": {
@@ -305,7 +305,7 @@
             { "enemy": "eel", "count": 3, "interval": 1.4, "delay": 13 },
             { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 18 }
           ],
-          "guardian": { "enemy": "king_beaver", "boss": true, "hp_factor": 20 }
+          "guardian": { "enemy": "king_beaver", "boss": true, "hp_factor": 6 }
         }
       ]
     }

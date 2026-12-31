@@ -22,9 +22,9 @@ func test_the_pose_warns_and_then_towers_go_out() -> void:
 	lab.step(29)
 	equal(scene[1].disabled_ticks, 0, "time to react")
 	lab.step()
-	equal([scene[1].disabled_ticks, far.disabled_ticks, scene[2].act], [60, 0, ""], "only who is close, for three seconds")
+	equal([scene[1].disabled_ticks, far.disabled_ticks, scene[2].act], [80, 0, ""], "only who is close, for four seconds")
 	equal(count_events(lab.take_events(), "flex"), 1, "one wave")
-	lab.step(60)
+	lab.step(80)
 	equal(scene[1].disabled_ticks, 0, "it starts again")
 	equal(lab.state.towers.size(), 2, "nothing is destroyed")
 

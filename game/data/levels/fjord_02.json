@@ -215,7 +215,7 @@
         { "enemy": "eel", "count": 3, "interval": 1.6, "delay": 9 },
         { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 16 }
       ],
-      "guardian": { "enemy": "great_walrus", "boss": true, "hp_factor": 16 }
+      "guardian": { "enemy": "great_walrus", "boss": true, "hp_factor": 11 }
     }
   ],
   "visitor": { "enemy": "phoenix", "chance": 0.5, "first_wave": 8, "last_wave": 18 },
@@ -228,11 +228,11 @@
         { "wave": 12, "enemy": "fire_ship", "boss": true, "hp_factor": 53.4 },
         { "wave": 14, "enemy": "shield_ship", "boss": true, "hp_factor": 66.8 },
         { "wave": 17, "enemy": "flagship", "boss": true, "hp_factor": 81.4 },
-        { "wave": 20, "enemy": "great_walrus", "boss": true, "hp_factor": 42 }
+        { "wave": 20, "enemy": "great_walrus", "boss": true, "hp_factor": 13 }
       ]
     },
     "hard": {
-      "hp_factor": 2.35,
+      "hp_factor": 2.42,
       "raft_extra_cost": 1,
       "final_waves": [
         {
@@ -333,7 +333,7 @@
             { "enemy": "eel", "count": 2, "interval": 1.4, "delay": 10 },
             { "enemy": "hel_raven", "count": 4, "interval": 0.8, "delay": 18 }
           ],
-          "guardian": { "enemy": "great_walrus", "boss": true, "hp_factor": 24 }
+          "guardian": { "enemy": "great_walrus", "boss": true, "hp_factor": 4.5 }
         }
       ]
     }
