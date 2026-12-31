@@ -40,7 +40,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-10 | M1 | 10 vichinghi visibili sulla riva come punti vita; chi supera le difese ne fa partire 1 o 2 secondo il nemico (mai più di 2, boss escluso); il nemico resta visibile finché il salto non lo colpisce (D-034); schermate di vittoria e sconfitta | Prova manuale |
 | G-11 | M1 | Bindrune con nome, simbolo e annuncio alla prima scoperta (almeno 3) | Prova manuale |
 | G-12 | M2 | 3 livelli, ognuno a facile, medio e difficile, definiti nei dati; sblocco progressivo; salvataggio a ogni inizio ondata | Chiudere e riaprire non annulla le perdite e non cambia le rune offerte |
-| G-13 | M2 | Rubini per la vittoria secondo la tabella in `vision.md`, un solo numero per difficoltà; mai acquistabili | Test: premio di prima vittoria dato una sola volta |
+| G-13 | M2 | Rubini a fine livello con riepilogo: 1 ogni 5 vichinghi, 1 ogni 5 ondate, 1 ogni 10 monete, più il bonus di prima vittoria (D-067); mai acquistabili | Test: premio di prima vittoria dato una sola volta |
 | G-14 | M2 | Tutorial giocato, senza pagine di testo: si impara a costruire, posare una zattera e fondere due rune entro il primo livello | Una persona che non conosce il gioco ci riesce senza aiuto |
 | G-15 | M2 | Edda perduta: pagine da sfogliare con torri, mostri, rune e fusioni; numeri letti dai dati, nessuna battuta; le voci mai viste sono pagine strappate | Test: i numeri mostrati coincidono con i dati |
 | G-16 | M2 | Yggdrasil: all'inizio un solo nodo; ogni acquisto scopre i vicini. Prima si tocca un nodo e si legge cosa fa, poi si preme "Compra"; nulla è già selezionato e dopo un acquisto non si seleziona altro | Test: nessun acquisto senza aver scelto il nodo |
@@ -48,7 +48,7 @@ Ogni requisito ha un ID, la milestone in cui serve e un modo per verificarlo. In
 | G-18 | M2 | Élite a caso, dalla seconda ondata, con garanzia dopo due ondate senza: almeno 6 rune in 20 ondate; comportamento coerente con la runa, che va nella sacca e si trascina su una torre | Test su 1000 semi: mai meno di 6; runa ottenuta anche se arriva a riva |
 | G-20 | M2 | Facile: l'inesperto vince quasi sempre (almeno 95%) con almeno 6 vichinghi in media. Medio: l'inesperto vince spesso (75-90%) con 2-4 vichinghi in media. Difficile: l'esperto 40-60%, l'esperto senza fusioni meno del 10%, l'inesperto quasi mai | Bot, vittorie **e vichinghi rimasti**, con albero vuoto |
 | G-21 | M1 | Un vichingo dice una battuta in un fumetto quando salta e quando viene toccato, senza fermare il gioco: 10 e 10 a testa, in `vikings.csv` | Prova manuale; nessuna ripetizione finché non sono finite; il salto ha la precedenza sul tocco |
-| G-19 | M1 | Le zattere si posano solo senza nemici in campo; movimento in 4 direzioni | Test |
+| G-19 | M2 | Durante l'ondata si compra e si fa tutto, zattere comprese; mai su un nemico e mai lasciandolo senza strada; movimento in 4 direzioni (D-067) | Test con posizionamenti casuali durante le ondate |
 
 ## Interfaccia e accessibilità
 

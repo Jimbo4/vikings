@@ -16,6 +16,26 @@ Online: **26.12.31 Scoiattolo** (f3ba54b). Storia in `versions.md`. Tutte le ric
 | Z1 | Spinte: più Raidho insieme a Laguz tolgono spinta (20 casi su 9 torri), contro G-05. Approvato (D-066): la spinta arrivata nella pausa aspetta. Poi QA rimisura Laguz | DEV, QA | da fare, dopo Z0 |
 | Z2 | Altri oggetti del bazar, se le pozioni piacciono | GM | dopo il parere dell'utente |
 
+## 1 bis. Feedback dell'utente su Procione, 31/12/2026
+Testo: "Alcuni feedback su procione:
+- togli il blocco che mi costringe a comprare una torre come prima cosa, posso comprare quello che voglio
+- allo stesso modo, durante la battaglia si può comprare tutto e fare tutto
+- i boss hanno una quantità di vita troppo alta: arrivo a un punto in cui distruggo facilmente qualsiasi nemico appena spawna ma ai boss non tolgo neanche metà vita. Rallentali un po' e riduci la vita tipo del 25%
+- a fine livello, va fatto un recap dei rubini ottenuti, sulla base di quante vite sono rimaste (1 rubino ogni 5), quante ondate si ha completato (1 rubino ogni 5), quanti soldi si ha risparmiato (1 rubino ogni 10) e bonus primo completamento. Rivedi l'economia di yggdrasil in base a questi nuovi valori
+- la schermata di yggrdasil dev'essere navigabile in tutte e 5 le direzioni e zoomabile
+- il prezzo delle torri deve aumentare solo di 1 alla volta"
+
+Scelte in D-067, piano in fondo a `m2.md` (gruppo AA).
+
+| N. | Attività | Chi | Stato |
+|---|---|---|---|
+| AA1 | Prima mossa libera | DEV, GM | in uscita con Lontra |
+| AA2 | Boss: vita -25% rispetto a Procione, più lenti; nemici comuni di fine partita un po' più robusti. Esce per primo, come "Bradipo" | DEV, QA | in corso |
+| AA3 | In battaglia si compra e si fa tutto, zattere comprese | DEV | da fare |
+| AA4 | Riepilogo dei rubini a fine livello e nuova economia di Yggdrasil | DEV, ART, QA | da fare |
+| AA5 | Yggdrasil: si trascina in ogni direzione e si ingrandisce | DEV, ART | da fare |
+| AA6 | Prezzo delle torri +1 alla volta: è già così da Scoiattolo (in Procione era fisso). Da chiarire con l'utente se intendeva i potenziamenti | GM | da decidere |
+
 ## 2. Già previste
 | N. | Attività | Stato |
 |---|---|---|

@@ -470,3 +470,11 @@ Rapporto di QA in `qa/reports/m2-group-g.md`. **Proposta accettata per intero:**
 **Data:** 31/12/2026.
 - **Prima mossa:** feedback dell'utente, "togli il fatto che devo per forza comprare una torre come prima cosa". Zattere e lastre si comprano anche senza torri: sostituisce la regola di prima. Chi resta senza monete per una torre può annullare la posa, e l'ondata si può sempre avviare.
 - **Spinte:** oggi un colpo che arriva nella pausa di 1 secondo tra due spinte non spinge, quindi una torre più veloce può spingere meno (contro G-05). La spinta arrivata durante la pausa ora aspetta e parte appena finisce, al massimo una al secondo. QA rimisura Laguz.
+
+## D-067: boss più morbidi, battaglia libera, rubini a riepilogo
+**Data:** 31/12/2026. Feedback dell'utente su Procione (testo in `backlog.md`).
+- **Boss:** a ogni difficoltà la vita scende al 75% di quella **di Procione**, la versione giocata dall'utente (a difficile Scoiattolo l'aveva alzata), e la velocità cala del 20%. Vale per tutti i boss con la barra, Kraken compreso. Resta la regola: mai meno vita a una difficoltà più alta. Se si vince troppo, si irrobustiscono i **nemici comuni** delle ultime ondate, non i boss.
+- **Battaglia libera:** durante l'ondata si compra e si fa tutto. Le zattere si posano anche con i nemici in campo, ma non su una casella occupata da un nemico e mai in modo da lasciare un nemico o un ingresso senza strada; le barche cambiano rotta. Sostituisce G-19. "Annulla" resta solo prima dell'ondata; niente ondate anticipate, come chiesto dall'utente.
+- **Rubini a fine livello,** anche dopo una sconfitta: 1 ogni 5 vichinghi rimasti, 1 ogni 5 ondate completate, 1 ogni 10 monete risparmiate, più il bonus del primo completamento (4 / 8 / 14). Sostituiscono i premi per le vittorie ripetute e per la sconfitta. Si arrotonda per difetto, voce per voce.
+- **Yggdrasil:** una partita vinta dà circa 5-7 rubini oltre al bonus, quindi i prezzi dei nodi si alzano: punto di partenza il doppio, circa 150 in tutto. Chi arriva a difficile deve avere circa metà albero, come oggi. I nodi già comprati e i rubini restano.
+- **Schermata dell'albero:** si trascina in ogni direzione, si ingrandisce con due dita, con la rotella o con due pulsanti.
