@@ -1,0 +1,24 @@
+# Heimdall's Eye (D-063): a round flask that looks back. Pivot: centre of the slot.
+size = [26, 30]
+pivot = [13, 16]
+[lint]
+detail = "glint and pupil"
+[parts.cork]
+shapes = [["box", "o", 10,3,6,5], ["on_box", "p", 10,3,6,2]]
+[parts.neck]
+shapes = [["box", "e", 9,8,8,4], ["on_box", "f", 9,8,3,4]]
+[parts.belly]
+shapes = [["oval", "e", 13,19, 9.5,8.5], ["on_outside", "f", 16,22, 10,9]]
+[parts.white]
+outline = ""
+shapes = [["oval", "6", 13,19, 7,6.2]]
+[parts.iris]
+outline = ""
+shapes = [["oval", "M", 13,19, 4,4], ["oval", "K", 13,19, 2.1,2.1], ["box", "6", 14,16,2,2]]
+[parts.lid]
+outline = ""
+shapes = [["oval", "e", 13,19, 7,6.2], ["box", "K", 7,19,12,2]]
+[animations.idle]
+fps = 3
+base = [["cork", 0, 0], ["neck", 0, 0], ["belly", 0, 0], ["white", 0, 0]]
+frames = [[["iris", 0, 0]], [["iris", 0, 0]], [["iris", -2, 0]], [["iris", -2, 0]], [["iris", 2, 0]], [["iris", 2, 0]], [["iris", 0, 0]], [["lid", 0, 0]]]

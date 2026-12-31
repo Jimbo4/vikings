@@ -1,0 +1,21 @@
+# Glug: the tower empties a bottle in one go. A ring of drops, then nothing; the sign of the potion comes after it.
+size = [48, 56]
+pivot = [24, 36]
+[lint]
+detail = "drops"
+[parts.drop]
+outline = ""
+shapes = [["box", "6", 0,0,3,3]]
+[parts.star]
+outline = ""
+shapes = [["box", "y", 0,0,2,2]]
+[animations.play]
+fps = 12
+loop = false
+frames = [
+  [["star", 29, 25], ["drop", 26, 28], ["star", 21, 29], ["drop", 18, 26], ["star", 17, 23], ["drop", 20, 20], ["star", 25, 19], ["drop", 28, 22]],
+  [["star", 34, 27], ["drop", 28, 32], ["star", 20, 32], ["drop", 13, 28], ["star", 12, 21], ["drop", 18, 16], ["star", 26, 16], ["drop", 33, 20]],
+  [["star", 37, 28], ["drop", 30, 35], ["star", 19, 35], ["drop", 10, 30], ["star", 9, 20], ["drop", 16, 13], ["star", 27, 13], ["drop", 36, 18]],
+  [["star", 40, 28], ["drop", 31, 37], ["star", 18, 38], ["drop", 7, 31], ["star", 6, 20], ["drop", 15, 11], ["star", 28, 10], ["drop", 39, 17]],
+  [["star", 42, 29], ["drop", 32, 38], ["star", 17, 39], ["drop", 5, 31], ["star", 4, 19], ["drop", 14, 10], ["star", 29, 9], ["drop", 41, 17]],
+]

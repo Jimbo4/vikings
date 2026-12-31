@@ -1,0 +1,21 @@
+# A tower full of Raging Mead: foam and drops of mead climb fast along its sides.
+size = [48, 56]
+pivot = [24, 36]
+[lint]
+detail = "bubbles"
+[parts.big]
+shapes = [["box", "j", 0,1,5,3], ["box", "j", 1,0,3,5], ["on_box", "6", 1,1,2,2]]
+[parts.small]
+shapes = [["box", "y", 0,0,3,3]]
+[animations.idle]
+fps = 8
+frames = [
+  [["big", 4, 36], ["small", 41, 24], ["small", 37, 12], ["small", 9, 16]],
+  [["big", 5, 32], ["small", 40, 20], ["small", 8, 12]],
+  [["big", 4, 28], ["small", 41, 16], ["big", 37, 36]],
+  [["big", 5, 24], ["small", 40, 12], ["big", 38, 32], ["small", 8, 36]],
+  [["big", 4, 20], ["big", 37, 28], ["small", 9, 32]],
+  [["small", 5, 16], ["small", 40, 36], ["big", 38, 24], ["small", 8, 28]],
+  [["small", 4, 12], ["small", 41, 32], ["big", 37, 20], ["small", 9, 24]],
+  [["small", 40, 28], ["small", 38, 16], ["small", 8, 20]],
+]

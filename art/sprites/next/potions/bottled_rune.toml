@@ -1,0 +1,17 @@
+# Bottled Rune (D-063): clear glass around a rune. The game puts `runes/<id>` 3 px under the pivot, the centre of the slot.
+size = [26, 30]
+pivot = [13, 16]
+[lint]
+detail = "glints"
+[parts.cork]
+shapes = [["box", "o", 9,1,8,5], ["on_box", "p", 9,1,8,2]]
+[parts.neck]
+shapes = [["box", "3", 9,6,8,5], ["on_box", "6", 9,6,3,5]]
+[parts.belly]
+shapes = [["poly", "3", 4,12, 7,10, 19,10, 22,12, 22,26, 20,28, 6,28, 4,26], ["on_box", "6", 3,9,3,20]]
+[parts.inside]
+outline = ""
+shapes = [["box", "K", 6,12,14,14]]
+[animations.idle]
+fps = 1
+frames = [[["cork", 0, 0], ["neck", 0, 0], ["belly", 0, 0], ["inside", 0, 0]]]

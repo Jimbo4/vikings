@@ -1,0 +1,22 @@
+# A tower that nobody can switch off: a big plug of wax on each side. `block`: a howl bounces off.
+size = [48, 56]
+pivot = [24, 36]
+[lint]
+detail = "plugs"
+[parts.plug]
+shapes = [["box", "q", 2,15,4,12], ["box", "q", 6,18,5,6], ["on_box", "p", 2,23,9,5]]
+[parts.note]
+outline = ""
+shapes = [["box", "V", 0,16,2,10], ["box", "b", 3,18,2,6]]
+[animations.idle]
+fps = 1
+frames = [[["plug", 0, 0], ["plug", 0, 0, "flip"]]]
+[animations.block]
+fps = 12
+loop = false
+frames = [
+  [["plug", 1, 0], ["plug", -1, 0, "flip"], ["note", 0, 0]],
+  [["plug", -1, 0], ["plug", 1, 0, "flip"], ["note", 0, 0, "flip"]],
+  [["plug", 1, 0], ["plug", -1, 0, "flip"], ["note", 0, 0]],
+  [["plug", 0, 0], ["plug", 0, 0, "flip"]],
+]

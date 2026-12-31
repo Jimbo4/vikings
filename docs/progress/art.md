@@ -122,3 +122,8 @@
     - [x] Ululato alla sconfitta (D-062): `effects/wolf_cub_last` (animazione `last`, 2,1 s, ululato da 0,6 a 1,2 s: l'onda parte a 1 s), onda `howl_wave` da 64 px. Parti condivise in `sprites/_wolf_cub.toml`.
     - [x] Ululato e segno guardati nel gioco nei tre mondi (14e50fe): a posto. Tolta `pose` da `enemies/wolf_cub`.
 12. [x] **Giro sulla schermata dell'albero** (27b75de, `--next`), 270x585 e 270x480, primo acquisto fotogramma per fotogramma: fedele alle scene, ombre dei nodi chiusi sempre visibili. Chiesto a DEV: frecce fuori dai nodi, niente segni degli ingressi dietro il logo. Scene `yggdrasil_*` allineate alle sue scelte (Compra, danno a un grado, prezzo di Ragnarok a destra).
+13. [ ] **Gruppo Y, il bazar (D-063, fondo di `docs/m2.md`).** Bozze in `sprites/next`, una tavola per GM, poi esportazione.
+    - [x] Quattro bottiglie `potions/<id>` (`raging_mead`, `heimdalls_eye`, `wax_earplugs`, `bottled_rune`; la runa `runes/<id>` va 3 px sotto il centro) e i segni sulla torre `effects/potion_<id>` (`idle` in ciclo; i tappi hanno anche `block`), `effects/potion_drunk`.
+    - [x] Posto vuoto ("?" e bandierina, come le torri non estratte), cambio dei tre posti, prezzo della torre che sale. Scene `bazaar`, `bazaar_empty`: usano la mappa 1 con le rive non edificabili, da riallineare quando DEV la mette su main.
+    - [ ] Tavola mandata a GM (`art/build/sheet_y.png`): aspettare il sì, poi suoni ed esportazione.
+14. [ ] **Rive non edificabili ai livelli 1 e 2:** quando sono su main, guardare che si capisca e che non sia un muro monotono di rocce.

@@ -1,0 +1,13 @@
+# A tower with one more rune: it floats in a bubble at its shoulder. The game puts `runes_small/<id>` in the middle, 11 px right and 25 up.
+size = [48, 56]
+pivot = [24, 36]
+[lint]
+detail = "glint"
+[parts.bubble]
+shapes = [["oval", "f", 35,11, 8,8], ["on_oval", "K", 35,11, 6.4,6.4]]
+[parts.glint]
+outline = ""
+shapes = [["box", "6", 30,6,2,2]]
+[animations.idle]
+fps = 1
+frames = [[["bubble", 0, 0], ["glint", 0, 0]]]
