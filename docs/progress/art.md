@@ -128,5 +128,5 @@
     - [x] Tavola approvata da GM; bottiglie strette a 18 px: 6 px d'aria dal prezzo accanto, 4 dal proprio.
     - [x] Suoni in `sounds/potions.toml`, con i nomi degli eventi: `bazaar_changed`, `potion_poured`, `tower_unmoved`. Esportato tutto.
     - [x] Guardato nel gioco con `--next` (73a9a48) a 270x585 e 270x480: segni, cambio dei posti, prezzi. `block` dei tappi ridisegnato con onde chiare: in viola si perdeva nell'ululato.
-    - [ ] Chiesto a DEV: niente freccia del potenziamento mentre la torre beve, e la runa dentro la bottiglia che si inclina. Poi riguardare la bevuta.
+    - [x] Bevuta riguardata dopo i ritocchi di DEV (81fc29f): niente freccia davanti alla bottiglia, la runa resta visibile. Gruppo Y finito per ART; suoni mai ascoltati.
 14. [x] **Rive non edificabili ai livelli 1 e 2** (2dfb59e), guardate nel gioco: massi e ciliegi contro prato, pini e montagne contro neve liscia, si capisce. I blocchi invernali bassi 2x1 e 1x2 si ripetevano: ora hanno quattro varianti diverse (`_winter_low`). Chiesto a DEV un fondo scuro sotto il numero dell'ondata, che sulla neve si perde.
