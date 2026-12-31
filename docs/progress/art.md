@@ -133,4 +133,5 @@
 15. [ ] **Gruppo AA (D-067, fondo di `docs/m2.md`).** Una tavola per GM, poi esportazione.
     - [x] Riepilogo dei rubini: scene `end_win`, `end_loss` e le `_compact` a 270x480. Righe icona, numero, "1 ogni N", rubini; il totale sale sopra i pulsanti. Una riga ogni 0,4 s, un tocco le mostra tutte.
     - [x] Yggdrasil a 0,75 (vista intera a 270x480), 1 (vista intera a 270x585) e 2; bozze `ui/zoom_out`, `zoom_in`, `zoom_whole` in `sprites/next`. Bordo: 48 px di notte oltre l'albero, poi torna indietro.
-    - [ ] **Prossimo passo:** tavola mandata a GM (`art/build/sheet_aa.png`); dopo il sì `git mv` delle tre icone fuori da `next`, esportazione, istruzioni a DEV, regole in `STYLE.md`.
+    - [x] Tavola approvata da GM: pulsante "Livelli" nella sconfitta, albero trascinabile anche a vista intera. Icone esportate; suono nuovo `rubies_total`, le righe usano `ruby` sempre più acuto.
+    - [ ] **Prossimo passo:** quando DEV l'ha collegato, guardarlo nel gioco a 270x585 e 270x480. Le scene `yggdrasil_*` hanno ancora le frecce, i prezzi vecchi e nessun pulsante: riallinearle allora.

@@ -214,6 +214,23 @@ high = 3500
 decay = 0.02
 volume = 0.25
 
+[rubies_total]
+about = "The count of the rubies is over: a small bell chord that stays, after the rows have climbed"
+kind = "act"
+longest = 1.0
+[[rubies_total.layer]]
+wave = "sine"
+notes = ["G5", "B5", "D6"]
+step = 0.03
+fm = [3.5, 0.7]
+decay = 0.3
+volume = 0.8
+[[rubies_total.layer]]
+wave = "noise"
+high = 3500
+decay = 0.03
+volume = 0.2
+
 [node_bought]
 about = "A node of Yggdrasil lights up: leaves open, a warm rising chord"
 kind = "event"

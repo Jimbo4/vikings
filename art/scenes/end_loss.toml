@@ -20,82 +20,82 @@ sprite = "ui/ruby"
 at = [255, 10]
 [[ui]]
 plane = "k"
-rect = [-6, 164, 282, 110]
+rect = [-6, 152, 282, 110]
 [[ui]]
 text = "FIORDO CADUTO"
 scale = 2
 colour = "6"
 align = "centre"
-at = [135, 173]
+at = [135, 161]
 [[ui]]
 sprite = "ui/level_medium"
-at = [94, 201]
+at = [94, 189]
 [[ui]]
 text = "Fiordo di casa"
 font = "skald"
-at = [112, 197]
+at = [112, 185]
 [[ui]]
 sprite = "ui/viking"
-at = [48, 221]
+at = [48, 209]
 dim = true
 [[ui]]
 text = "0/10"
-at = [62, 218]
+at = [62, 206]
 colour = "2"
 [[ui]]
 text = "1 ogni 5"
 font = "skald"
-at = [118, 218]
+at = [118, 206]
 colour = "2"
 [[ui]]
 text = "+0"
-at = [214, 218]
+at = [214, 206]
 align = "right"
 colour = "2"
 [[ui]]
 sprite = "ui/ruby"
-at = [224, 222]
+at = [224, 210]
 dim = true
 [[ui]]
 sprite = "ui/wave"
-at = [48, 239]
+at = [48, 227]
 [[ui]]
 text = "12/20"
-at = [62, 236]
+at = [62, 224]
 colour = "6"
 [[ui]]
 text = "1 ogni 5"
 font = "skald"
-at = [118, 236]
+at = [118, 224]
 colour = "3"
 [[ui]]
 text = "+2"
-at = [214, 236]
+at = [214, 224]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [224, 240]
+at = [224, 228]
 [[ui]]
 sprite = "ui/coin"
-at = [48, 257]
+at = [48, 245]
 [[ui]]
 text = "14"
-at = [62, 254]
+at = [62, 242]
 colour = "6"
 [[ui]]
 text = "1 ogni 10"
 font = "skald"
-at = [118, 254]
+at = [118, 242]
 colour = "3"
 [[ui]]
 text = "+1"
-at = [214, 254]
+at = [214, 242]
 align = "right"
 colour = "6"
 [[ui]]
 sprite = "ui/ruby"
-at = [224, 258]
+at = [224, 246]
 [[ui]]
 anchor = "panel"
 plane = "k"
@@ -119,7 +119,7 @@ plane = "1"
 rect = [4, 44, 100, 36]
 [[ui]]
 anchor = "panel"
-text = "Mappa"
+text = "Livelli"
 font = "skald"
 at = [54, 59]
 align = "centre"
